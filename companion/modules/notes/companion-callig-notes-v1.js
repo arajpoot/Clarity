@@ -112,6 +112,7 @@
     if (!c) return;
     var ctx = c.getContext("2d");
     if (!ctx) return;
+    if (!c.width || !c.height) fitCanvas(c);
     var w = c.width;
     var h = c.height;
     ctx.clearRect(0, 0, w, h);
@@ -160,41 +161,106 @@
     });
   }
 
+  function fitCanvas(c) {
+    if (!c) return;
+    var rect = c.getBoundingClientRect();
+    var dpr = Math.min(w.devicePixelRatio || 1, 2);
+    var cssW = Math.max(1, Math.floor(rect.width));
+    var cssH = Math.max(1, Math.floor(rect.width * 0.48));
+    if (cssW < 2) {
+      cssW = 900;
+      cssH = 420;
+    }
+    var bw = Math.floor(cssW * dpr);
+    var bh = Math.floor(cssH * dpr);
+    if (c.width !== bw || c.height !== bh) {
+      c.width = bw;
+      c.height = bh;
+    }
+    c.style.width = cssW + "px";
+    c.style.height = cssH + "px";
+    state._dpr = dpr;
+    state._cssW = cssW;
+    state._cssH = cssH;
+  }
+
   function pos(ev, c) {
     var r = c.getBoundingClientRect();
-    var src = ev.touches && ev.touches[0] ? ev.touches[0] : ev;
-    return {
-      x: (src.clientX - r.left) * (c.width / Math.max(1, r.width)),
-      y: (src.clientY - r.top) * (c.height / Math.max(1, r.height))
-    };
+    var clientX = ev.clientX;
+    var clientY = ev.clientY;
+    if ((clientX == null || clientY == null) && ev.touches && ev.touches[0]) {
+      clientX = ev.touches[0].clientX;
+      clientY = ev.touches[0].clientY;
+    }
+    if ((clientX == null || clientY == null) && ev.changedTouches && ev.changedTouches[0]) {
+      clientX = ev.changedTouches[0].clientX;
+      clientY = ev.changedTouches[0].clientY;
+    }
+    if (clientX == null || clientY == null || !isFinite(clientX) || !isFinite(clientY)) {
+      return null;
+    }
+    var x = ((clientX - r.left) / Math.max(1, r.width)) * c.width;
+    var y = ((clientY - r.top) / Math.max(1, r.height)) * c.height;
+    if (!isFinite(x) || !isFinite(y)) return null;
+    x = Math.max(0, Math.min(c.width, x));
+    y = Math.max(0, Math.min(c.height, y));
+    return { x: x, y: y };
   }
 
   function bindCanvas(c) {
-    if (!c || c.getAttribute("data-cn-bound") === "1") return;
+    if (!c) return;
+    if (c.getAttribute("data-cn-bound") === "1") return;
     c.setAttribute("data-cn-bound", "1");
+    fitCanvas(c);
+    var activeId = null;
+
     function start(ev) {
-      ev.preventDefault();
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
+      try {
+        ev.preventDefault();
+      } catch (e) {}
+      fitCanvas(c);
+      var p = pos(ev, c);
+      if (!p) return;
       state.drawing = true;
-      state.strokes.push({ pts: [pos(ev, c)], ink: state.ink, size: state.size });
+      activeId = ev.pointerId != null ? ev.pointerId : "touch";
+      try {
+        if (ev.pointerId != null && c.setPointerCapture) c.setPointerCapture(ev.pointerId);
+      } catch (e2) {}
+      state.strokes.push({ pts: [p], ink: state.ink, size: state.size * (state._dpr || 1) });
       redraw();
     }
+
     function move(ev) {
       if (!state.drawing) return;
-      ev.preventDefault();
+      if (activeId != null && ev.pointerId != null && ev.pointerId !== activeId) return;
+      try {
+        ev.preventDefault();
+      } catch (e) {}
+      var p = pos(ev, c);
+      if (!p) return;
       var st = state.strokes[state.strokes.length - 1];
-      if (st) st.pts.push(pos(ev, c));
+      if (!st) return;
+      var last = st.pts[st.pts.length - 1];
+      if (last && Math.abs(last.x - p.x) < 0.5 && Math.abs(last.y - p.y) < 0.5) return;
+      st.pts.push(p);
       redraw();
     }
-    function end() {
+
+    function end(ev) {
+      if (activeId != null && ev && ev.pointerId != null && ev.pointerId !== activeId) return;
       state.drawing = false;
+      activeId = null;
+      try {
+        if (ev && ev.pointerId != null && c.releasePointerCapture) c.releasePointerCapture(ev.pointerId);
+      } catch (e) {}
     }
+
     c.addEventListener("pointerdown", start);
     c.addEventListener("pointermove", move);
     c.addEventListener("pointerup", end);
-    c.addEventListener("pointerleave", end);
-    c.addEventListener("touchstart", start, { passive: false });
-    c.addEventListener("touchmove", move, { passive: false });
-    c.addEventListener("touchend", end);
+    c.addEventListener("pointercancel", end);
+    /* no parallel touch handlers — pointer events cover mobile and avoid double strokes */
   }
 
   function render() {
@@ -268,7 +334,8 @@
       "</div>" +
       '<p class="cn-callig-foot">Educational practice only — not a fatwa · guide is a memory aid · learn with a teacher for real proportions</p>';
 
-    bindCanvas(qs("#cn-callig-canvas", host));
+    var canvas = qs("#cn-callig-canvas", host);
+    if (canvas) { fitCanvas(canvas); bindCanvas(canvas); }
     redraw();
 
     qs("#cn-callig-script", host).onchange = function () {
@@ -335,5 +402,5 @@
   else setTimeout(boot, 200);
   w.addEventListener("load", function () { setTimeout(boot, 600); });
 
-  w.CompanionCalligNotes = { render: render, version: "20261128CALLIG" };
+  w.CompanionCalligNotes = { render: render, version: "20261128CALLIG2" };
 })(window, document);
