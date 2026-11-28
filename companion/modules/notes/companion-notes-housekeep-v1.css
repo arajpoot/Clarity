@@ -1,0 +1,107 @@
+/*! companion-notes-housekeep-v1.css · Notes dedupe · order · chrome
+ * Educational only — not a fatwa · Version 20261128NOTES
+ */
+
+/* Hide P6 thin callig door when full glyph module exists */
+html[data-clarity-room="companion"] #c6-callig-door {
+  display: none !important;
+}
+
+/* Collapse duplicate Notes ladder intros */
+html[data-clarity-room="companion"] #cs-mount .cs-ladder-g2 + .cs-ladder-g2,
+html[data-clarity-room="companion"] #cs-mount [data-g2-ladder="notes"] + [data-g2-ladder="notes"] {
+  display: none !important;
+}
+
+/* Notes chrome shell */
+#cn-notes-rail {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.45rem 0.35rem;
+  margin: 0 auto 0.65rem;
+  max-width: 44rem;
+  background: linear-gradient(180deg, rgba(7, 17, 14, 0.96), rgba(7, 17, 14, 0.88));
+  border-bottom: 1px solid rgba(201, 162, 39, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#cn-notes-rail[hidden] { display: none !important; }
+#cn-notes-rail button {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  background: rgba(0, 0, 0, 0.35);
+  color: #e7efe9;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.32rem 0.7rem;
+  cursor: pointer;
+}
+#cn-notes-rail button.is-on {
+  background: #1e7d5e;
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Section cards subtle gold hairline when data-cn-group set */
+html[data-clarity-room="companion"] #cs-mount [data-cn-notes-group] {
+  border-radius: 14px;
+}
+html[data-clarity-room="companion"] #cs-mount [data-cn-notes-group="vault"] {
+  border-color: rgba(201, 162, 39, 0.28) !important;
+}
+html[data-clarity-room="companion"] #cs-mount [data-cn-notes-group="tools"] {
+  border-color: rgba(90, 158, 200, 0.35) !important;
+}
+
+/* Hero strip for Notes */
+#cn-notes-hero {
+  margin: 0.35rem auto 0.85rem;
+  max-width: 44rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(30, 125, 94, 0.25), transparent 55%),
+    linear-gradient(165deg, #0f1c18, #0a1410 70%);
+  color: #e7efe9;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+#cn-notes-hero[hidden] { display: none !important; }
+#cn-notes-hero h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+  color: #e8d5a3;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+#cn-notes-hero p {
+  margin: 0;
+  font-size: 0.84rem;
+  opacity: 0.9;
+  line-height: 1.45;
+}
+#cn-notes-hero .cn-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+#cn-notes-hero .cn-hero-chips span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  background: rgba(0, 0, 0, 0.28);
+  color: #d8efe4;
+}
+
+/* Soft-hide marked noise */
+[data-cn-notes-hide="1"] {
+  display: none !important;
+}
