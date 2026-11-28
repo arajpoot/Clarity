@@ -43,7 +43,7 @@
       chips: [
         { label: "Today", href: "#today" },
         { label: "Tajweed", href: "#tajweed", tool: "tajweed" },
-        { label: "Calligraphy", href: "#calligraphy", tool: "calligraphy" }
+        { label: "Calligraphy", href: "#callig-lab-card", tool: "calligraphy" }
       ]
     },
     {
@@ -59,10 +59,10 @@
     {
       id: "creative",
       title: "Creative reminder",
-      blurb: "Ayah cards & craft — beauty without inventing meanings.",
+      blurb: "Ayah cards · Notes atelier (meme · calligraphy) — beauty without inventing meanings.",
       chips: [
-        { label: "Meme studio", href: "#meme", tool: "meme" },
-        { label: "Calligraphy", href: "#calligraphy", tool: "calligraphy" },
+        { label: "Meme studio", href: "#meme-section", tool: "meme" },
+        { label: "Calligraphy", href: "#callig-lab-card", tool: "calligraphy" },
         { label: "Today", href: "#today" }
       ]
     }
@@ -99,6 +99,19 @@
 
   function goHref(href, tool) {
     if (tool) lsSet(KEY_LAST_TOOL, { tool: tool, at: Date.now() });
+    /* HK2: meme/calligraphy live on Notes atelier */
+    if (tool === "meme" || tool === "calligraphy" || href === "#meme" || href === "#calligraphy" || href === "#meme-section" || href === "#callig-lab-card") {
+      href = tool === "calligraphy" || href === "#calligraphy" || href === "#callig-lab-card" ? "#callig-lab-card" : "#meme-section";
+      try {
+        var nb = document.querySelector('[data-rail-tab="notes"], .cs-door-btn[data-rail-tab="notes"]');
+        if (nb) nb.click();
+      } catch (e0) {}
+      setTimeout(function () {
+        var el = document.getElementById(href.slice(1));
+        if (el) try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e1) {}
+      }, 120);
+      return;
+    }
     if (!href) return;
     if (href.charAt(0) === "#") {
       var id = href.slice(1);
@@ -200,7 +213,7 @@
         '<button type="button" data-go="#learn"><strong>Learn</strong><span>Heart & grave · Seerah · ordered tracks.</span></button>' +
         '<button type="button" data-go="#prepare"><strong>Prepare</strong><span>Legacy path · wasiyyah tools · print pack.</span></button>' +
         '<button type="button" data-go="#vault"><strong>Amanah vault</strong><span>Trusts & notes on device — not a court document.</span></button>' +
-        '<button type="button" data-go="#tajweed"><strong>Studios</strong><span>Tajweed · Calligraphy · Meme craft.</span></button>' +
+        '<button type="button" data-go="#meme-section"><strong>Studios</strong><span>Tajweed · Notes atelier (Meme · Calligraphy).</span></button>' +
         "</div>" +
         '<div class="cguide-actions">' +
         '<button type="button" id="cguide-map-orient">Change path interest</button>' +
@@ -279,8 +292,8 @@
     [
       { label: "Vault", href: "#vault", tool: "vault" },
       { label: "Tajweed", href: "#tajweed", tool: "tajweed" },
-      { label: "Meme", href: "#meme", tool: "meme" },
-      { label: "Calligraphy", href: "#calligraphy", tool: "calligraphy" }
+      { label: "Meme", href: "#meme-section", tool: "meme" },
+      { label: "Calligraphy", href: "#callig-lab-card", tool: "calligraphy" }
     ].forEach(function (c) {
       var a = document.createElement("button");
       a.type = "button";
