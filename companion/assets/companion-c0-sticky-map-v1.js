@@ -244,7 +244,7 @@
       hall("learn", "Learn", "Heart & grave · Seerah · ordered tracks.") +
       hall("prepare", "Prepare", "Legacy path · wasiyyah tools · print pack · Hajj checklist.") +
       hall("amanah", "Amanah vault", "Trusts & notes on device — not a court document.") +
-      hall("studios", "Studios", "Tajweed · Calligraphy · Meme craft.") +
+      hall("studios", "Studios", "Tajweed · Notes atelier (Meme · Calligraphy).") +
       "</div>" +
       '<div class="c0-map-actions">' +
       '<button type="button" class="c0-primary" data-c0="path-interest">Change path interest</button>' +
@@ -275,7 +275,7 @@
       interest("new_muslim", "New Muslim", "Prayer, purification, character — one step at a time.") +
       interest("practicing", "Daily consistency", "Ṣalāh awareness, one deed, short practice.") +
       interest("dai", "Family & legacy", "Wasiyyah tools, print pack, Amanah vault — intention aids only.") +
-      interest("practicing", "Creative reminder", "Ayah cards & craft — beauty without inventing meanings.") +
+      interest("practicing", "Creative reminder", "Ayah cards · Notes atelier (meme · calligraphy) — beauty without inventing meanings.") +
       "</div>" +
       '<div class="c0-map-actions">' +
       '<button type="button" data-c0="close">Skip for now</button>' +
@@ -380,7 +380,11 @@
       return;
     }
     if (id === "studios") {
-      clickRail("action");
+      clickRail("notes");
+      setTimeout(function () {
+        var el = document.getElementById("meme-section") || document.getElementById("notes-atelier-desk");
+        if (el) try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+      }, 120);
       return;
     }
   }
