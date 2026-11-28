@@ -1,9 +1,9 @@
-/*! companion-notes-housekeep-v1.js · Notes dedupe · logical groups · chrome
- * Notes tab only · educational only — not a fatwa · Version 20261128NOTES
+/*! companion-notes-housekeep-v1.js · Notes calm v2
+ * Dedupe · hide path-noise · one hero · tools last · Notes only
+ * Educational only — not a fatwa · Version 20261128NOTES2
  */
 (function (w, d) {
   "use strict";
-  if (w.__COMPANION_NOTES_HOUSEKEEP_V1__) return;
   w.__COMPANION_NOTES_HOUSEKEEP_V1__ = true;
 
   function qs(sel, root) {
@@ -21,7 +21,19 @@
     return !!btn;
   }
 
-  function hideEl(el) {
+  function activePath() {
+    try {
+      var b = qs("[data-cs-path].is-active");
+      if (b) return (b.getAttribute("data-cs-path") || "").toLowerCase();
+    } catch (e) {}
+    try {
+      return (localStorage.getItem("cu_companion_path_v1") || "seeker").toLowerCase();
+    } catch (e2) {
+      return "seeker";
+    }
+  }
+
+  function hide(el) {
     if (!el) return;
     el.setAttribute("data-cn-notes-hide", "1");
     try {
@@ -29,43 +41,57 @@
     } catch (e) {}
   }
 
-  function dedupeLadders(mount) {
-    var ladders = mount.querySelectorAll(
-      '.cs-ladder-g2, [data-g2-ladder="notes"], section'
-    );
-    var seen = {};
-    ladders.forEach(function (el) {
-      var t = (el.textContent || "").replace(/\s+/g, " ").trim();
-      if (t.length < 40 || t.length > 220) return;
-      if (!/Notes ladder|On-device notes|private vault/i.test(t)) return;
-      var key = t.slice(0, 100);
-      if (seen[key]) hideEl(el);
-      else seen[key] = true;
-    });
-    /* duplicate plain Notes intro plaques */
-    var intros = [];
-    mount.querySelectorAll("section, .cs-plaque, .card").forEach(function (el) {
-      var t = (el.textContent || "").replace(/\s+/g, " ").trim();
-      if (/^Notes\b/i.test(t) && /Educational only/i.test(t) && t.length < 200) {
-        intros.push(el);
-      }
-    });
-    intros.slice(1).forEach(hideEl);
+  function show(el) {
+    if (!el) return;
+    el.removeAttribute("data-cn-notes-hide");
+    el.removeAttribute("hidden");
+    try {
+      el.style.removeProperty("display");
+    } catch (e) {}
   }
 
-  function hideRedundantDoors(mount) {
-    /* P6 thin calligraphy door — full module replaces it */
-    hideEl(qs("#c6-callig-door", mount));
-    hideEl(qs("#c6-callig-door"));
-    /* If full callig module present, never show "Show pad here" door */
-    if (qs("#cn-callig-notes") || qs("#cn-callig-canvas")) {
-      mount.querySelectorAll("section, .cs-plaque").forEach(function (el) {
-        var t = (el.textContent || "").replace(/\s+/g, " ");
-        if (/Calligraphy · practice pad/i.test(t) && /Show pad here/i.test(t)) {
-          hideEl(el);
-        }
-      });
-    }
+  function calmNoise(mount) {
+    /* 1) Ladder intros */
+    mount.querySelectorAll(".cs-ladder-g2, [data-g2-ladder='notes']").forEach(hide);
+
+    /* 2) Glory rail "Notes · content glory" — hero replaces it */
+    mount.querySelectorAll(".p4-glory-rail, [data-p4-tab='notes']").forEach(hide);
+
+    /* 3) Path emphasis noise: hide ALL path-only, then show at most ONE matching path card (prefer non-emphasis titles) */
+    var path = activePath();
+    var pathMap = {
+      seeker: "seeker",
+      new_muslim: "new_muslim",
+      newmuslim: "new_muslim",
+      practicing: "practicing",
+      daily: "practicing",
+      dai: "dai",
+      aspiring: "dai"
+    };
+    var want = pathMap[path] || path;
+    var pathCards = [].slice.call(mount.querySelectorAll("[data-cs-path-only]"));
+    pathCards.forEach(hide);
+    /* Show single primary path card if it is ledger-adjacent content (One line / Questions / Weekly / Transmission) — skip *emphasis* titles */
+    var primary = null;
+    pathCards.forEach(function (el) {
+      var p = (el.getAttribute("data-cs-path-only") || "").toLowerCase();
+      var t = (el.textContent || "").slice(0, 100);
+      if (p !== want) return;
+      if (/emphasis/i.test(t)) return;
+      if (!primary) primary = el;
+    });
+    if (primary) show(primary);
+
+    /* 4) Duplicate thin doors */
+    hide(qs("#c6-callig-door"));
+    mount.querySelectorAll("section, .cs-plaque").forEach(function (el) {
+      var t = (el.textContent || "").replace(/\s+/g, " ");
+      if (/Calligraphy · practice pad/i.test(t) && /Show pad here/i.test(t)) hide(el);
+      /* duplicate Notes-only intros */
+      if (/^Notes\b/i.test(t.trim()) && /On-device notes/i.test(t) && t.length < 180) hide(el);
+    });
+
+    /* 5) Keep study list / quick note / amanah / ledger visible — no hide */
   }
 
   function ensureHero(mount) {
@@ -74,17 +100,13 @@
       hero = d.createElement("div");
       hero.id = "cn-notes-hero";
       hero.innerHTML =
-        "<h2>Notes · vault &amp; tools</h2>" +
-        "<p>Write what you will carry — ledger, study lines, calligraphy, scenery studio. Everything stays on this device. Educational only — not a fatwa.</p>" +
-        '<div class="cn-hero-chips">' +
-        "<span>On-device</span><span>Ledger</span><span>Calligraphy</span><span>Meme door</span><span>Not a fatwa</span>" +
-        "</div>";
+        "<h2>Notes · calm vault</h2>" +
+        "<p>Ledger · Clarity Notes · one path card · calligraphy · meme door. Private on this device. Educational only — not a fatwa.</p>" +
+        '<div class="cn-hero-chips"><span>On-device</span><span>Not a fatwa</span><span>Notes only</span></div>';
     }
-    /* place near top of mount */
-    if (mount.firstChild) mount.insertBefore(hero, mount.firstChild);
-    else mount.appendChild(hero);
+    if (mount.firstChild !== hero) mount.insertBefore(hero, mount.firstChild);
+    show(hero);
     hero.removeAttribute("hidden");
-    hero.style.display = "";
     return hero;
   }
 
@@ -97,10 +119,9 @@
       rail.innerHTML =
         '<button type="button" data-jump="hero" class="is-on">Overview</button>' +
         '<button type="button" data-jump="ledger">Ledger</button>' +
-        '<button type="button" data-jump="clarity">Clarity Notes</button>' +
+        '<button type="button" data-jump="clarity">Notes app</button>' +
         '<button type="button" data-jump="callig">Calligraphy</button>' +
-        '<button type="button" data-jump="meme">Meme</button>' +
-        '<button type="button" data-jump="amanah">Amānah</button>';
+        '<button type="button" data-jump="meme">Meme</button>';
       rail.addEventListener("click", function (ev) {
         var b = ev.target.closest("button[data-jump]");
         if (!b) return;
@@ -108,26 +129,20 @@
           x.classList.toggle("is-on", x === b);
         });
         var j = b.getAttribute("data-jump");
-        var map = {
-          hero: "#cn-notes-hero",
-          ledger: null,
-          clarity: null,
-          callig: "#cn-callig-notes",
-          meme: "#c6-meme-door",
-          amanah: null
-        };
-        var sel = map[j];
-        var el = sel ? qs(sel, mount) : null;
-        if (!el) {
-          /* fuzzy text targets */
-          mount.querySelectorAll("section, .cs-plaque, .card, h2").forEach(function (node) {
-            if (el) return;
-            var t = (node.textContent || "").slice(0, 80);
-            if (j === "ledger" && /Ledger of return/i.test(t)) el = node;
-            if (j === "clarity" && /Clarity Notes/i.test(t)) el = node;
-            if (j === "amanah" && /Amānah is its own room/i.test(t)) el = node;
-            if (j === "meme" && /Meme Studio/i.test(t)) el = node;
-          });
+        var el = null;
+        if (j === "hero") el = qs("#cn-notes-hero");
+        if (j === "callig") el = qs("#cn-callig-notes");
+        if (j === "meme") el = qs("#c6-meme-door");
+        if (j === "ledger") {
+          el = qs("#ledger-return-card");
+        }
+        if (j === "clarity") {
+          el = qs("#notes-shell");
+          if (!el) {
+            mount.querySelectorAll("h2, section").forEach(function (n) {
+              if (!el && /Clarity Notes/i.test(n.textContent || "")) el = n;
+            });
+          }
         }
         if (el && el.scrollIntoView) {
           try {
@@ -138,26 +153,17 @@
         }
       });
     }
-    var hero = qs("#cn-notes-hero", mount);
-    if (hero && hero.nextSibling) mount.insertBefore(rail, hero.nextSibling);
-    else if (hero) hero.parentNode.insertBefore(rail, hero.nextSibling);
-    else mount.insertBefore(rail, mount.firstChild);
+    var hero = qs("#cn-notes-hero");
+    if (hero && hero.nextSibling !== rail) {
+      if (hero.nextSibling) mount.insertBefore(rail, hero.nextSibling);
+      else mount.appendChild(rail);
+    }
+    show(rail);
     rail.removeAttribute("hidden");
-    rail.style.display = "";
     return rail;
   }
 
-  function tagGroups(mount) {
-    mount.querySelectorAll("section, .cs-plaque, .card").forEach(function (el) {
-      if (el.id === "cn-notes-hero" || el.id === "cn-notes-rail") return;
-      var t = (el.textContent || "").slice(0, 120);
-      if (/Calligraphy|Meme Studio/i.test(t)) el.setAttribute("data-cn-notes-group", "tools");
-      else if (/Ledger|Quick note|Study list|Transmission|Clarity Notes/i.test(t))
-        el.setAttribute("data-cn-notes-group", "vault");
-    });
-  }
-
-  function orderToolsLast(mount) {
+  function orderBottom(mount) {
     var callig = qs("#cn-callig-notes", mount);
     var meme = qs("#c6-meme-door", mount);
     var foot = qs("#cn-review-footer", mount);
@@ -167,16 +173,13 @@
   }
 
   function hideChrome() {
-    var hero = qs("#cn-notes-hero");
-    var rail = qs("#cn-notes-rail");
-    if (hero) {
-      hero.setAttribute("hidden", "");
-      hero.style.display = "none";
-    }
-    if (rail) {
-      rail.setAttribute("hidden", "");
-      rail.style.display = "none";
-    }
+    ["#cn-notes-hero", "#cn-notes-rail"].forEach(function (id) {
+      var el = qs(id);
+      if (el) {
+        el.setAttribute("hidden", "");
+        hide(el);
+      }
+    });
   }
 
   function run() {
@@ -186,18 +189,16 @@
       hideChrome();
       return;
     }
-    dedupeLadders(mount);
-    hideRedundantDoors(mount);
+    calmNoise(mount);
     ensureHero(mount);
     ensureRail(mount);
-    tagGroups(mount);
-    orderToolsLast(mount);
+    orderBottom(mount);
   }
 
   function onTab() {
-    setTimeout(run, 60);
-    setTimeout(run, 350);
-    setTimeout(run, 900);
+    setTimeout(run, 40);
+    setTimeout(run, 250);
+    setTimeout(run, 700);
   }
 
   d.addEventListener("clarity:tab-mounted", onTab);
@@ -213,18 +214,20 @@
 
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", onTab);
   else onTab();
-  w.addEventListener("load", function () {
-    onTab();
-  });
+  w.addEventListener("load", onTab);
 
   try {
     var mo = new MutationObserver(function () {
       if (isNotes()) {
-        hideRedundantDoors(qs("#cs-mount") || d);
+        var m = qs("#cs-mount");
+        if (m) {
+          calmNoise(m);
+          hide(qs("#c6-callig-door"));
+        }
       }
     });
     mo.observe(d.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 
-  w.CompanionNotesHousekeep = { run: run, version: "20261128NOTES" };
+  w.CompanionNotesHousekeep = { run: run, version: "20261128NOTES2" };
 })(window, document);
