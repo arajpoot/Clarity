@@ -39,7 +39,7 @@
     if (!fr) return;
     var want = "/companion/meme/?embed=1";
     var cur = fr.getAttribute("src") || "";
-    if (!cur || cur.indexOf("/companion/meme/") < 0) {
+    if (!cur || cur === "about:blank" || cur.indexOf("/companion/meme/") < 0) {
       fr.setAttribute("src", want);
     }
   }
@@ -51,20 +51,18 @@
     if (mode === "compact") m.classList.add("is-compact");
     status(mode === "expand" ? "Studio expanded" : mode === "compact" ? "Studio compact" : "Studio default height");
   }
-  function gate() {
+    function gate() {
     var sec = d.getElementById("meme-section");
     var m = mount();
     if (!sec) return;
-    if (allowed()) {
-      sec.setAttribute("data-path-gate", "open");
-      if (m) m.style.removeProperty("display");
-      ensureSrc();
-      status("Path · Daily/Daʿī · studio available");
-    } else {
-      sec.setAttribute("data-path-gate", "locked");
-      if (m) m.style.setProperty("display", "none", "important");
-      status("Path · Seeker/New · open isolated studio link when ready · Daily/Daʿī unlock in-section host");
-    }
+    var onNotes = !!(sec.getAttribute("data-rrra") === "notes" || sec.getAttribute("data-notes-home") === "meme" || d.body && d.body.getAttribute("data-cs-tab") === "notes");
+    /* HK4: Notes atelier always mounts; path chip is advisory only */
+    sec.setAttribute("data-path-gate", allowed() || onNotes ? "open" : "open-notes");
+    if (m) m.style.removeProperty("display");
+    ensureSrc();
+    if (allowed()) status("Path · Daily/Daʿī · studio available");
+    else if (onNotes) status("Notes atelier · studio mounted · educational only — not a fatwa");
+    else status("Studio link available · Daily/Daʿī preferred paths");
   }
   function onMessage(ev) {
     // Same-origin soft protocol for future height handshake
