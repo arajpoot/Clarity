@@ -1,0 +1,58 @@
+/*! companion-path-align-v1.css · Path tile → tab section realign
+ * Educational only — not a fatwa · Version 20261128PATH
+ */
+
+/* Active tile chrome */
+html[data-clarity-room="companion"] .cs-path-tile {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+html[data-clarity-room="companion"] .cs-path-tile.is-active {
+  border-color: rgba(224, 195, 106, 0.55) !important;
+  box-shadow: 0 0 0 1px rgba(224, 195, 106, 0.35), 0 8px 20px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Path-only visibility driven by html[data-cs-path] */
+html[data-clarity-room="companion"][data-cs-path="seeker"] #cs-mount [data-cs-path-only]:not([data-cs-path-only="seeker"]),
+html[data-clarity-room="companion"][data-cs-path="new_muslim"] #cs-mount [data-cs-path-only]:not([data-cs-path-only="new_muslim"]),
+html[data-clarity-room="companion"][data-cs-path="practicing"] #cs-mount [data-cs-path-only]:not([data-cs-path-only="practicing"]),
+html[data-clarity-room="companion"][data-cs-path="dai"] #cs-mount [data-cs-path-only]:not([data-cs-path-only="dai"]) {
+  display: none !important;
+}
+
+/* Notes tab: still hide ALL path-only (calm NOTES3) */
+html[data-clarity-room="companion"] body[data-active-tab="notes"] #cs-mount [data-cs-path-only],
+html[data-clarity-room="companion"] #clarity-door-rail [data-rail-tab="notes"].is-active ~ * {
+  /* JS also enforces notes calm */
+}
+
+/* Path ribbon under focus */
+#cn-path-ribbon {
+  margin: 0.5rem auto 0.75rem;
+  max-width: 42rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  background: linear-gradient(165deg, rgba(15, 28, 24, 0.95), rgba(10, 20, 16, 0.92));
+  color: #e7efe9;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+#cn-path-ribbon[hidden] { display: none !important; }
+#cn-path-ribbon strong {
+  color: #e8d5a3;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.95rem;
+}
+#cn-path-ribbon .cn-path-deed {
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 8px;
+  border-left: 3px solid #1e7d5e;
+  background: rgba(30, 125, 94, 0.12);
+}
+#cn-path-ribbon .cn-path-foot {
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
