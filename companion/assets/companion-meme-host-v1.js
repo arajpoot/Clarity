@@ -55,14 +55,16 @@
     var sec = d.getElementById("meme-section");
     var m = mount();
     if (!sec) return;
-    var onNotes = !!(sec.getAttribute("data-rrra") === "notes" || sec.getAttribute("data-notes-home") === "meme" || d.body && d.body.getAttribute("data-cs-tab") === "notes");
-    /* HK4: Notes atelier always mounts; path chip is advisory only */
-    sec.setAttribute("data-path-gate", allowed() || onNotes ? "open" : "open-notes");
-    if (m) m.style.removeProperty("display");
+    var onNotes = !!(sec.getAttribute("data-rrra") === "notes" || sec.getAttribute("data-notes-home") === "meme" || (d.body && d.body.getAttribute("data-cs-tab") === "notes"));
+    /* HK4: Notes atelier always mounts; path chip advisory only */
+    sec.setAttribute("data-path-gate", "open");
+    if (m) {
+      try { m.style.removeProperty("display"); } catch (e0) {}
+    }
     ensureSrc();
     if (allowed()) status("Path · Daily/Daʿī · studio available");
     else if (onNotes) status("Notes atelier · studio mounted · educational only — not a fatwa");
-    else status("Studio link available · Daily/Daʿī preferred paths");
+    else status("Studio available on Notes · educational only — not a fatwa");
   }
   function onMessage(ev) {
     // Same-origin soft protocol for future height handshake
