@@ -1,12 +1,10 @@
-/*! companion-reminder-core-v1.js · Reminder banks + buttons after shell mount
- * Educational only — not a fatwa · Version 20261129RB2
- * Shell injects tab via innerHTML — scripts inside the tab do NOT run.
- * This file must be loaded from companion/index.html.
+/*! companion-reminder-core-v1.js · RB3 survive remount · no fetch dependency
+ * Educational only — not a fatwa · Version 20261129RB3
  */
 (function (w, d) {
   "use strict";
-  if (w.__COMPANION_REMINDER_CORE_V1__) return;
-  w.__COMPANION_REMINDER_CORE_V1__ = true;
+  /* allow upgrade */
+  w.__COMPANION_REMINDER_CORE_V1__ = "20261129RB3";
 
   var NAMES = [
     { ar: "الرَّحْمَٰنُ", en: "ar-Raḥmān", meaning: "The Most Merciful — mercy that embraces creation.", deed: "Make one duʿāʾ today asking Allah by this Name for someone else." },
@@ -17,7 +15,6 @@
     { ar: "الْعَلِيمُ", en: "al-ʿAlīm", meaning: "The All-Knowing.", deed: "Ask Allah for beneficial knowledge, then open one page of Qurʾān." },
     { ar: "الصَّبُورُ", en: "aṣ-Ṣabūr", meaning: "The Patient.", deed: "Meet one frustration today with ṣabr instead of complaint." }
   ];
-
   var COMMANDS = [
     { ref: "2:153", ar: "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ", en: "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient." },
     { ref: "2:183", ar: "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُتِبَ عَلَيْكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ", en: "O you who have believed, fasting has been prescribed for you as it was for those before you, that you may become righteous." },
@@ -27,42 +24,39 @@
     { ref: "49:12", ar: "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱجْتَنِبُوا۟ كَثِيرًۭا مِّنَ ٱلظَّنِّ", en: "O you who have believed, avoid much assumption. Indeed, some assumption is sin." },
     { ref: "57:28", ar: "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَءَامِنُوا۟ بِرَسُولِهِۦ", en: "O you who have believed, fear Allah and believe in His Messenger." }
   ];
-
   var SAMINA = [
     { ref: "4:80", ar: "مَّن يُطِعِ ٱلرَّسُولَ فَقَدْ أَطَاعَ ٱللَّهَ ۖ وَمَن تَوَلَّىٰ فَمَآ أَرْسَلْنَٰكَ عَلَيْهِمْ حَفِيظًۭا", en: "He who obeys the Messenger has obeyed Allah; but those who turn away — We have not sent you over them as a guardian." },
     { ref: "24:51", ar: "إِنَّمَا كَانَ قَوْلَ ٱلْمُؤْمِنِينَ إِذَا دُعُوٓا۟ إِلَى ٱللَّهِ وَرَسُولِهِۦ لِيَحْكُمَ بَيْنَهُمْ أَن يَقُولُوا۟ سَمِعْنَا وَأَطَعْنَا", en: "The only statement of the believers when called to Allah and His Messenger to judge between them is that they say: We hear and we obey." },
     { ref: "8:24", ar: "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَجِيبُوا۟ لِلَّهِ وَلِلرَّسُولِ إِذَا دَعَاكُمْ لِمَا يُحْيِيكُمْ", en: "O you who have believed, respond to Allah and to the Messenger when he calls you to that which gives you life." },
     { ref: "2:285", ar: "وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ", en: "And they say: We hear and we obey. Grant us Your forgiveness, our Lord, and to You is the destination." }
   ];
-
   var SPARKS = [
     { text: "The strong person is the one who controls himself when angry.", src: "Ṣaḥīḥ · Bukhārī 6114 · Muslim 2609 — verify on Sunnah.com", seerah: "He ﷺ taught strength as self-control — not striking in anger." },
     { text: "None of you truly believes until he loves for his brother what he loves for himself.", src: "Ṣaḥīḥ · Bukhārī 13 · Muslim 45 — verify on Sunnah.com", seerah: "Brotherhood was built on preferring others in small daily goods." },
     { text: "The most beloved of deeds to Allah are the most consistent, even if small.", src: "Ṣaḥīḥ · Bukhārī 6464 · Muslim 783 — verify on Sunnah.com", seerah: "Consistency over bursts framed the prophetic day." },
     { text: "Make things easy and do not make them difficult; give glad tidings and do not repel people.", src: "Ṣaḥīḥ · Bukhārī 69 · Muslim 1734 — verify on Sunnah.com", seerah: "Ease and glad tidings marked how he ﷺ taught the people." }
   ];
-
   var PNAMES = [
     { ar: "الأَمِين", en: "al-Amīn", meaning: "The Trustworthy — honesty that framed his call." },
     { ar: "الْمُصْطَفَى", en: "al-Muṣṭafā", meaning: "The Chosen — selected for the message." },
     { ar: "الْحَبِيب", en: "al-Ḥabīb", meaning: "The Beloved — dear to Allah and to the believers." },
     { ar: "مُحَمَّد", en: "Muḥammad", meaning: "The Praised — named in the Qurʾān (3:144, 33:40, 48:29)." }
   ];
-
   var AYAHS = [
     { ref: "1:5", ar: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", en: "It is You we worship and You we ask for help." },
     { ref: "2:152", ar: "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ", en: "So remember Me; I will remember you. And be grateful to Me and do not deny Me." },
     { ref: "13:28", ar: "أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ", en: "Unquestionably, by the remembrance of Allah hearts are assured." },
     { ref: "94:5", ar: "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", en: "For indeed, with hardship comes ease." }
   ];
-
   var QUIZ = [
     { q: "Saying “Bismillah” before eating is primarily:", opts: ["Forbidden", "A recommended adab / sunnah practice", "Only for guests", "Only in Ramaḍān"], a: 1 },
     { q: "The Hijrah was primarily a migration from:", opts: ["Madinah to Makkah", "Makkah to Madinah", "Yemen to Syria", "Egypt to Iraq"], a: 1 },
     { q: "Wudūʾ is required before:", opts: ["Any conversation", "Ṣalāh (when required)", "Sleeping only", "Travel only"], a: 1 }
   ];
 
-  var state = { asma: 0, cmd: 0, sam: 0, sp: 0, pn: 0, tf: 0, quiz: 0 };
+  var state = w.__CN_REM_STATE__ || (w.__CN_REM_STATE__ = {
+    asma: 0, cmd: 0, sam: 0, sp: 0, pn: 0, tf: 0, quiz: 0, seeded: false
+  });
 
   function qs(sel, root) {
     try { return (root || d).querySelector(sel); } catch (e) { return null; }
@@ -72,13 +66,10 @@
       qs('.cs-door [data-rail-tab="reminder"].is-active') ||
       qs('#cs-mount [data-cs-mounted="reminder"]') ||
       qs('#cs-mount #cn-rem-hero') ||
-      qs('#cs-mount #cs-tab-hero'));
-  }
-  function root() {
-    return qs('#cs-mount [data-cs-mounted="reminder"]') || qs("#cs-mount") || d;
+      qs('#cs-mount #command-ar'));
   }
   function el(id) {
-    return qs("#" + id, root()) || d.getElementById(id);
+    return qs("#cs-mount #" + id) || d.getElementById(id);
   }
   function daySeed() {
     var t = new Date();
@@ -166,26 +157,8 @@
     paintQuiz();
   }
 
-  function onClick(ev) {
-    if (!isReminder()) return;
-    var t = ev.target;
-    if (!t || !t.id) {
-      t = t && t.closest && t.closest("[id]");
-    }
-    if (!t || !t.id) return;
-    var id = t.id;
-    if (id === "asma-another") { state.asma++; paintAsma(); }
-    else if (id === "command-next") { state.cmd++; paintCmd(); }
-    else if (id === "command-prev") { state.cmd = (state.cmd + COMMANDS.length - 1) % COMMANDS.length; paintCmd(); }
-    else if (id === "samina-another") { state.sam++; paintSamina(); }
-    else if (id === "spark-another") { state.sp++; paintSpark(); }
-    else if (id === "pname-another") { state.pn++; paintPname(); }
-    else if (id === "tf-another") { state.tf++; paintTf(); }
-    else if (id === "siq-next") { state.quiz = (state.quiz + 1) % QUIZ.length; paintQuiz(); }
-    else if (id === "siq-reset") { state.quiz = 0; paintQuiz(); }
-  }
-
-  function boot() {
+  function seedOnce() {
+    if (state.seeded) return;
     var seed = daySeed();
     state.asma = seed % NAMES.length;
     state.cmd = seed % COMMANDS.length;
@@ -193,24 +166,83 @@
     state.sp = seed % SPARKS.length;
     state.pn = seed % PNAMES.length;
     state.tf = seed % AYAHS.length;
+    state.seeded = true;
+  }
+
+  function boot() {
+    seedOnce();
     paintAll();
   }
 
-  d.addEventListener("click", onClick, true);
-  d.addEventListener("clarity:tab-mounted", function () { setTimeout(boot, 30); setTimeout(boot, 200); });
-  w.addEventListener("clarity:tab-mounted", function () { setTimeout(boot, 30); });
+  /* Disable legacy calm interference if present */
+  try {
+    w.__COMPANION_REMINDER_CALM5__ = true; /* prevent double init */
+    w.__COMPANION_REMINDER_CALM4__ = true;
+    if (w.CompanionReminderCalm && typeof w.CompanionReminderCalm.run === "function") {
+      w.CompanionReminderCalm.run = function () {};
+      w.CompanionReminderCalm.nuke = function () {};
+    }
+  } catch (e) {}
+
+  if (!w.__CN_REM_CLICK__) {
+    w.__CN_REM_CLICK__ = true;
+    d.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t) return;
+      var node = t.id ? t : (t.closest && t.closest("[id]"));
+      if (!node || !node.id) return;
+      if (!isReminder()) return;
+      var id = node.id;
+      if (id === "asma-another") { state.asma++; paintAsma(); }
+      else if (id === "command-next") { state.cmd++; paintCmd(); }
+      else if (id === "command-prev") { state.cmd = (state.cmd + COMMANDS.length - 1) % COMMANDS.length; paintCmd(); }
+      else if (id === "samina-another") { state.sam++; paintSamina(); }
+      else if (id === "spark-another") { state.sp++; paintSpark(); }
+      else if (id === "pname-another") { state.pn++; paintPname(); }
+      else if (id === "tf-another") { state.tf++; paintTf(); }
+      else if (id === "siq-next") { state.quiz = (state.quiz + 1) % QUIZ.length; paintQuiz(); }
+      else if (id === "siq-reset") { state.quiz = 0; paintQuiz(); }
+    }, true);
+  }
+
+  function scheduleBoot() {
+    setTimeout(boot, 20);
+    setTimeout(boot, 100);
+    setTimeout(boot, 300);
+    setTimeout(boot, 700);
+    setTimeout(boot, 1500);
+  }
+
+  d.addEventListener("clarity:tab-mounted", scheduleBoot);
+  w.addEventListener("clarity:tab-mounted", scheduleBoot);
   d.addEventListener("click", function (ev) {
     var t = ev.target && ev.target.closest && ev.target.closest("[data-rail-tab]");
-    if (t && (t.getAttribute("data-rail-tab") || "") === "reminder") {
-      setTimeout(boot, 40);
-      setTimeout(boot, 250);
-      setTimeout(boot, 800);
-    }
+    if (t && (t.getAttribute("data-rail-tab") || "") === "reminder") scheduleBoot();
   }, true);
 
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
-  else boot();
-  w.addEventListener("load", boot);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", scheduleBoot);
+  else scheduleBoot();
+  w.addEventListener("load", scheduleBoot);
+
+  /* Re-paint when shell replaces mount */
+  try {
+    var last = "";
+    setInterval(function () {
+      if (!isReminder()) return;
+      var a = el("command-ar");
+      var cur = a ? (a.textContent || "").slice(0, 40) : "";
+      if (a && !cur.trim()) {
+        paintAll();
+        return;
+      }
+      /* if calm/error wiped hero */
+      if (!el("cn-rem-hero") && !el("cs-tab-hero") && qs("#cs-mount")) {
+        /* cannot rebuild full tab here; shell must refetch */
+        return;
+      }
+      if (cur && cur !== last) last = cur;
+    }, 600);
+  } catch (e) {}
 
   try {
     var timer = null;
@@ -218,10 +250,13 @@
       if (!isReminder()) return;
       if (timer) clearTimeout(timer);
       timer = setTimeout(function () {
-        if (el("command-ar") && !(el("command-ar").textContent || "").trim()) paintCmd();
-      }, 50);
+        var a = el("command-ar");
+        if (a && !(a.textContent || "").trim()) paintCmd();
+        var ar = el("asma-ar");
+        if (ar && !(ar.textContent || "").trim()) paintAsma();
+      }, 40);
     }).observe(d.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 
-  w.CompanionReminderCore = { paint: paintAll, version: "20261129RB2" };
+  w.CompanionReminderCore = { paint: paintAll, version: "20261129RB3" };
 })(window, document);
