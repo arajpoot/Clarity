@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion">
 <head>
-<meta name="clarity-build" content="CM21-REMINDER-R3-20261129"/>
+<meta name="clarity-build" content="CM21-REMINDER-R4-20261129"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Reminder · Companion</title>
@@ -327,41 +327,35 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
   <p class="lead" style="margin:.5rem 0 0;font-size:.9rem"><strong>Samiʿnā wa aṭaʿnā</strong> — We hear and we obey. One command; one obedience today. Educational only — not a fatwa.</p>
 </section>
 
-<section class="cs-plaque cs-plaque-glass" id="hadith-spark-anchor" data-cs-primary="0" data-engine="hadith" data-rrra="reminder">
-  <div class="cs-plaque-head"><span class="cs-ico">🕊</span><div>
-    <h2>Ḥadīth spark</h2>
-    <p class="lead">Verify on Sunnah.com · prefer graded reports</p>
-  </div></div>
-  <p class="eng-en" data-hadith-text id="hadith-spark-text">The strong person is the one who controls himself when angry.</p>
-  <p class="eng-status" data-hadith-src id="hadith-spark-src">Bukhārī &amp; Muslim — educational; verify on Sunnah.com</p>
-<div class="cs-fetch-actions" id="hadith-spark-actions">
-  <button type="button" class="primary" id="hadith-another">Another</button>
-  <a class="primary" href="https://sunnah.com" target="_blank" rel="noopener noreferrer">Sunnah.com</a>
-  <a href="https://dorar.net" target="_blank" rel="noopener noreferrer">Dorar</a>
-  <a href="https://islamqa.info" target="_blank" rel="noopener noreferrer">IslamQA</a>
-</div>
-  <div class="cs-actions" style="display:flex;flex-wrap:wrap;gap:.4rem">
-    <button type="button" class="cs-btn" data-hadith-next id="hadith-another">Another</button>
-    <a class="cs-btn" href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>
-  </div>
-  <p class="disc">Educational only — not a fatwa.</p>
-</section>
 
-<section class="cs-plaque cs-plaque-glass" id="saying-prophet-card" data-rrra="reminder">
-  <h2>A Saying of the Prophet ﷺ</h2>
-  <p class="lead">This card prefers ṣaḥīḥ reports and shows grade · collection · number when available. Educational only — not a fatwa.</p>
-  <p id="saying-text" style="font-size:1.02rem;margin:.5rem 0">Paradise is surrounded by hardships and the Fire is surrounded by desires.</p>
-  <p id="saying-src" class="disc">Muslim — verify on Sunnah.com · educational only</p>
-<div class="cs-fetch-actions" id="saying-actions">
-  <button type="button" class="primary" id="saying-another">Another saying</button>
-  <a class="primary" href="https://sunnah.com" target="_blank" rel="noopener noreferrer">Sunnah.com</a>
-  <a href="https://dorar.net" target="_blank" rel="noopener noreferrer">Dorar</a>
-</div>
-  <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem">
-    <a class="cs-chip" href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>
-    <a class="cs-chip" href="https://dorar.net" target="_blank" rel="noopener">Dorar</a>
-    <a class="cs-chip" href="https://islamqa.info" target="_blank" rel="noopener">IslamQA</a>
+<section class="cs-plaque cs-plaque-glass cs-plaque-rich" id="prophetic-spark-card" data-rrra="reminder" data-visibility="required" data-enrichment="prophetic-merge-r4">
+  <!-- legacy anchors kept for deep links / map -->
+  <div id="hadith-spark-anchor" style="display:contents"></div>
+  <div class="cs-plaque-head">
+    <span class="cs-ico">🕊</span>
+    <div>
+      <h2>Prophetic spark · ḥadīth &amp; seerah</h2>
+      <p class="lead">One graded report · one seerah note. Verify on Sunnah.com. Educational only — not a fatwa.</p>
+    </div>
   </div>
+  <p class="td-src" id="prophetic-kind">Ḥadīth · educational only</p>
+  <p class="eng-en" id="prophetic-text" data-hadith-text style="font-size:1.05rem;margin:.45rem 0">The strong person is the one who controls himself when angry.</p>
+  <p class="eng-status disc" id="prophetic-src" data-hadith-src>Ṣaḥīḥ · Bukhārī 6114 · Muslim 2609 — verify on Sunnah.com</p>
+  <p id="prophetic-seerah" class="lead" style="margin:.55rem 0 .25rem;padding-top:.45rem;border-top:1px solid rgba(201,162,39,.2)">
+    <strong>Seerah note:</strong> He ﷺ taught strength as self-control — not striking in anger.
+  </p>
+  <div class="cs-rich-chips" id="prophetic-actions">
+    <button type="button" class="cs-btn primary" id="prophetic-another">Another</button>
+    <a class="cs-rich-chip" id="prophetic-sunnah" href="https://sunnah.com/bukhari:6114" target="_blank" rel="noopener">Sunnah.com</a>
+    <a class="cs-rich-chip ghost" href="https://dorar.net" target="_blank" rel="noopener">Dorar</a>
+    <a class="cs-rich-chip ghost" href="https://islamqa.info" target="_blank" rel="noopener">IslamQA</a>
+  </div>
+  <!-- legacy ids for R12 painters (hidden, synced) -->
+  <p id="hadith-spark-text" hidden></p>
+  <p id="hadith-spark-src" hidden></p>
+  <p id="saying-text" hidden></p>
+  <p id="saying-src" hidden></p>
+  <p class="disc">Educational only — not a fatwa. Not a ruling. Prefer grade · collection · number.</p>
 </section>
 
 <section class="cs-plaque cs-plaque-glass cs-plaque-deep" id="prophet-name-section" data-rrra="reminder">
@@ -644,7 +638,10 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="/companion/modules/reminder/reminder-all-fetch-r12.js?v=20261129R12"></script>
 <script src="/companion/modules/reminder/reminder-r3-enrich.js?v=20261129R3"></script>
+<script src="/companion/modules/reminder/reminder-r4-prophetic.js?v=20261129R4"></script>
 
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
