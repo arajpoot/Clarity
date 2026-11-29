@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-clarity-room="companion" data-cs-path="dai">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hard live sim · blockers</title>
+<link rel="stylesheet" href="/companion/modules/tafseer-studio/tafseer-studio-v1.css"/>
+<link rel="stylesheet" href="/companion/modules/reminder/companion-reminder-unblock-v1.css"/>
+<style>
+html,body{margin:0;background:#0a1410;color:#e7efe9;font-family:system-ui,sans-serif}
+#cs-mount{padding:1rem;max-width:720px;margin:0 auto;min-height:50vh}
+/* Simulated aggressive blockers */
+.blocker-hide { display: none !important; }
+</style>
+</head>
+<body data-active-tab="reminder">
+<main id="cs-mount"><p id="cs-mount-status">Loading reminder…</p></main>
+<pre id="sim-log" style="font-size:12px;opacity:.8;padding:1rem;white-space:pre-wrap"></pre>
+<script>
+window.__SIM_ERRORS__=[]; window.__SIM_LOG__=[];
+function slog(m){ __SIM_LOG__.push(m); var e=document.getElementById('sim-log'); if(e) e.textContent=__SIM_LOG__.join('\n'); }
+window.onerror=function(m){ __SIM_ERRORS__.push(String(m)); slog('ERR '+m); };
+</script>
+<script>
+(function(w,d){
+  function mount(){
+    return fetch('/companion/tabs/reminder/index.html').then(function(r){
+      slog('HTTP '+r.status); return r.text();
+    }).then(function(html){
+      var doc=new DOMParser().parseFromString(html,'text/html');
+      var body=doc.querySelector('[data-cs-tab-body]')||doc.body;
+      var mount=d.getElementById('cs-mount');
+      mount.innerHTML='';
+      var wrap=d.createElement('div');
+      wrap.setAttribute('data-cs-mounted','reminder');
+      wrap.innerHTML=body.innerHTML;
+      doc.querySelectorAll('style').forEach(function(s){ var n=d.createElement('style'); n.textContent=s.textContent; wrap.appendChild(n); });
+      mount.appendChild(wrap);
+      // APPLY BLOCKERS (simulate path-align + stream)
+      ['tafseer-studio-card','fiqh-quiz-card','reminder-first-session','commands-card'].forEach(function(id){
+        var el=d.getElementById(id);
+        if(!el) return;
+        el.setAttribute('data-cn-path-hide','1');
+        el.classList.add('cc-stream-secondary');
+        el.style.setProperty('display','none','important');
+        slog('blocked '+id);
+      });
+      d.dispatchEvent(new CustomEvent('clarity:tab-mounted',{detail:{tab:'reminder'}}));
+      w.dispatchEvent(new CustomEvent('clarity:tab-mounted',{detail:{tab:'reminder'}}));
+    });
+  }
+  d.addEventListener('DOMContentLoaded', function(){ mount(); });
+})(window,document);
+</script>
+<script src="/companion/modules/reminder/companion-reminder-core-v1.js"></script>
+<script src="/companion/modules/tafseer-studio/tafseer-studio-v1.js"></script>
+<script src="/companion/modules/reminder/companion-reminder-unblock-v1.js"></script>
+<script>
+setTimeout(function(){
+  var ids=['reminder-first-session','commands-card','tafseer-studio-card','fiqh-quiz-card'];
+  ids.forEach(function(id){
+    var el=document.getElementById(id);
+    var visible = el && el.style.display !== 'none' && !el.hidden;
+    // computed might still be none without layout - check style important
+    var shown = el && el.style.getPropertyValue('display').indexOf('block')>=0;
+    slog(id+' shown='+!!shown+' hideAttr='+(el&&el.getAttribute('data-cn-path-hide')));
+    window['__vis_'+id] = shown;
+  });
+  slog('errors='+JSON.stringify(window.__SIM_ERRORS__));
+}, 2500);
+</script>
+</body>
+</html>

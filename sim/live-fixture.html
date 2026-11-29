@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-clarity-room="companion">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Live sim · Reminder</title>
+<link rel="stylesheet" href="/companion/modules/tafseer-studio/tafseer-studio-v1.css?v=20261129TS3"/>
+<style>
+html,body{margin:0;background:#0a1410;color:#e7efe9;font-family:system-ui,sans-serif}
+#cs-mount{padding:1rem;max-width:720px;margin:0 auto;min-height:40vh}
+.cs-door{display:flex;gap:.35rem;flex-wrap:wrap;padding:.75rem;position:sticky;bottom:0;background:#0a1410;border-top:1px solid rgba(201,162,39,.3);z-index:20}
+.cs-door button{appearance:none;border-radius:999px;border:1px solid rgba(201,162,39,.4);background:#12261f;color:#e7efe9;padding:.4rem .85rem;font-weight:700}
+.cs-door button.is-active{background:#1e7d5e}
+#cs-mount-status{text-align:center;opacity:.85;padding:1rem}
+#sim-log{font-size:.75rem;opacity:.7;padding:.5rem 1rem;max-height:6rem;overflow:auto;white-space:pre-wrap}
+</style>
+</head>
+<body data-cs-tab="reminder">
+<main id="cs-mount" aria-live="polite">
+  <p class="cs-mount-status" id="cs-mount-status">Loading reminder…</p>
+</main>
+<nav class="cs-door" id="clarity-door-rail">
+  <button type="button" data-rail-tab="reminder" class="is-active">Reminder</button>
+  <button type="button" data-rail-tab="reality">Reality</button>
+</nav>
+<pre id="sim-log"></pre>
+<script>
+window.__SIM_ERRORS__ = [];
+window.__SIM_LOG__ = [];
+function slog(m){
+  window.__SIM_LOG__.push(m);
+  var el = document.getElementById('sim-log');
+  if(el) el.textContent = window.__SIM_LOG__.join('\n');
+}
+window.addEventListener('error', function(e){
+  window.__SIM_ERRORS__.push(String(e.message||e));
+  slog('ERR ' + (e.message||e));
+});
+window.addEventListener('unhandledrejection', function(e){
+  window.__SIM_ERRORS__.push('rejection:' + String(e.reason||e));
+  slog('REJ ' + String(e.reason||e));
+});
+</script>
+<script>
+(function(w,d){
+  function clearStatus(){
+    var st = d.getElementById('cs-mount-status');
+    if(st){ st.textContent=''; st.hidden=true; }
+  }
+  function mountReminder(){
+    var mount = d.getElementById('cs-mount');
+    if(!mount) return Promise.resolve();
+    slog('fetch /companion/tabs/reminder/');
+    return fetch('/companion/tabs/reminder/index.html', {cache:'no-cache'})
+      .then(function(r){
+        slog('HTTP ' + r.status);
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
+      .then(function(html){
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var body = doc.querySelector('[data-cs-tab-body]') || doc.body;
+        mount.innerHTML = '';
+        var wrap = d.createElement('div');
+        wrap.setAttribute('data-cs-mounted', 'reminder');
+        wrap.innerHTML = body.innerHTML;
+        // also inject tab styles from head
+        doc.querySelectorAll('style').forEach(function(s){
+          var n = d.createElement('style');
+          n.textContent = s.textContent;
+          wrap.appendChild(n);
+        });
+        mount.appendChild(wrap);
+        clearStatus();
+        slog('mounted bytes ' + (body.innerHTML||'').length);
+        d.dispatchEvent(new CustomEvent('clarity:tab-mounted', {detail:{tab:'reminder'}}));
+        w.dispatchEvent(new CustomEvent('clarity:tab-mounted', {detail:{tab:'reminder'}}));
+        // counts
+        var ids = ['reminder-first-session','commands-card','tafseer-studio-card','fiqh-quiz-card'];
+        ids.forEach(function(id){
+          slog(id + ': ' + (!!d.getElementById(id)));
+        });
+      })
+      .catch(function(err){
+        slog('FAIL ' + err);
+        mount.innerHTML = '<div class="cs-plaque"><h2>Could not load tab</h2><p>' + String(err) + '</p></div>';
+      });
+  }
+  d.addEventListener('DOMContentLoaded', function(){
+    setTimeout(mountReminder, 30);
+  });
+  d.querySelectorAll('[data-rail-tab]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.getAttribute('data-rail-tab')==='reminder') mountReminder();
+    });
+  });
+  w.ClarityCompanionShell = { mountTab: function(t){ if(t==='reminder') return mountReminder(); } };
+})(window, document);
+</script>
+<script src="/companion/modules/reminder/companion-reminder-core-v1.js?v=20261129MERGE1"></script>
+<script src="/companion/modules/tafseer-studio/tafseer-studio-v1.js?v=20261129TS3"></script>
+</body>
+</html>
