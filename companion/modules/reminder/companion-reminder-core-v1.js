@@ -1,10 +1,10 @@
 /*! companion-reminder-core-v1.js · RB3 survive remount · no fetch dependency
- * Educational only — not a fatwa · Version 20261129RB4
+ * Educational only — not a fatwa · Version 20261129RB5
  */
 (function (w, d) {
   "use strict";
   /* allow upgrade */
-  w.__COMPANION_REMINDER_CORE_V1__ = "20261129RB4";
+  w.__COMPANION_REMINDER_CORE_V1__ = "20261129RB5";
 
   var NAMES = [
     { ar: "الرَّحْمَٰنُ", en: "ar-Raḥmān", meaning: "The Most Merciful — mercy that embraces creation.", deed: "Make one duʿāʾ today asking Allah by this Name for someone else." },
@@ -53,6 +53,15 @@
     { q: "The Hijrah was primarily a migration from:", opts: ["Madinah to Makkah", "Makkah to Madinah", "Yemen to Syria", "Egypt to Iraq"], a: 1 },
     { q: "Wudūʾ is required before:", opts: ["Any conversation", "Ṣalāh (when required)", "Sleeping only", "Travel only"], a: 1 }
   ];
+
+  var TF_BANK = [
+    { ref: "1:5", ar: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", en: "It is You we worship and You we ask for help.", note: "Worship and reliance — both directed only to Allah.", deed: "Begin one task by saying إِيَّاكَ نَعْبُدُ with presence.", words: [{ ar: "إِيَّاكَ", en: "You alone" }, { ar: "نَعْبُدُ", en: "we worship" }, { ar: "نَسْتَعِينُ", en: "we seek help" }] },
+    { ref: "2:152", ar: "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ", en: "So remember Me; I will remember you. And be grateful to Me and do not deny Me.", note: "Dhikr is answered with remembrance from Allah.", deed: "Make one quiet dhikr after a daily prayer today.", words: [{ ar: "فَٱذْكُرُونِىٓ", en: "so remember Me" }, { ar: "أَذْكُرْكُمْ", en: "I will remember you" }, { ar: "ٱشْكُرُوا۟", en: "be grateful" }] },
+    { ref: "13:28", ar: "أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ", en: "Unquestionably, by the remembrance of Allah hearts are assured.", note: "Tranquility is tied to remembrance of Allah.", deed: "When anxious, sit for one minute of dhikr before reacting.", words: [{ ar: "بِذِكْرِ", en: "by the remembrance of" }, { ar: "ٱللَّهِ", en: "Allah" }, { ar: "تَطْمَئِنُّ", en: "are assured / find rest" }] },
+    { ref: "94:5", ar: "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", en: "For indeed, with hardship comes ease.", note: "Ease is paired with hardship — not after it only.", deed: "Name one hardship and one ease Allah already gave with it.", words: [{ ar: "مَعَ", en: "with" }, { ar: "ٱلْعُسْرِ", en: "the hardship" }, { ar: "يُسْرًا", en: "ease" }] },
+    { ref: "3:159", ar: "فَبِمَا رَحْمَةٍۢ مِّنَ ٱللَّهِ لِنتَ لَهُمْ", en: "So by mercy from Allah, you were lenient with them.", note: "Prophetic gentleness is a mercy from Allah.", deed: "Choose one soft reply where you could have been harsh.", words: [{ ar: "رَحْمَةٍ", en: "mercy" }, { ar: "لِنتَ", en: "you were gentle / lenient" }, { ar: "لَهُمْ", en: "with them" }] }
+  ];
+
 
   var state = w.__CN_REM_STATE__ || (w.__CN_REM_STATE__ = {
     asma: 0, cmd: 0, sam: 0, sp: 0, pn: 0, tf: 0, quiz: 0, seeded: false
@@ -115,12 +124,45 @@
     if (m) m.textContent = p.meaning;
   }
   function paintTf() {
-    var a = AYAHS[state.tf % AYAHS.length];
-    var r = el("tf-ref"), ar = el("tf-ar"), en = el("tf-en"), o = el("tf-quran");
-    if (r) r.textContent = "Qurʾān " + a.ref + " · educational only";
-    if (ar) ar.textContent = a.ar;
-    if (en) en.textContent = a.en;
-    if (o) o.href = "https://quran.com/" + a.ref.replace(":", "/");
+    var item = (typeof TF_BANK !== "undefined" ? TF_BANK : AYAHS)[state.tf % (typeof TF_BANK !== "undefined" ? TF_BANK.length : AYAHS.length)];
+    var r = el("tf-ref"), ar = el("tf-ar"), en = el("tf-en"), note = el("tf-note");
+    var o = el("tf-quran"), deed = el("tf-deed"), words = el("tf-words");
+    if (r) r.textContent = "Qurʾān " + item.ref + " · educational only";
+    if (ar) ar.textContent = item.ar;
+    if (en) en.textContent = item.en;
+    if (note && item.note) note.innerHTML = "<strong>Focus:</strong> " + item.note;
+    if (o) o.href = "https://quran.com/" + String(item.ref).replace(":", "/");
+    if (deed && item.deed) deed.innerHTML = "<strong>Today's act — not a ruling:</strong> " + item.deed;
+    if (words && item.words) {
+      words.innerHTML = item.words.map(function (w) {
+        return "<li><span dir=\"rtl\" lang=\"ar\">" + w.ar + "</span> — " + w.en + "</li>";
+      }).join("");
+    }
+  }
+
+  function bindStudioTabs() {
+    var rootEl = el("tafseer-studio-card");
+    if (!rootEl) rootEl = qs("#cs-mount #door-tafseer");
+    if (!rootEl) return;
+    var tabs = rootEl.querySelectorAll("[data-ts-tab]");
+    for (var i = 0; i < tabs.length; i++) {
+      (function (btn) {
+        if (btn.getAttribute("data-ts-bound") === "1") return;
+        btn.setAttribute("data-ts-bound", "1");
+        btn.addEventListener("click", function () {
+          var name = btn.getAttribute("data-ts-tab");
+          for (var j = 0; j < tabs.length; j++) {
+            tabs[j].classList.toggle("is-active", tabs[j] === btn);
+          }
+          var panels = rootEl.querySelectorAll("[data-ts-panel]");
+          for (var k = 0; k < panels.length; k++) {
+            var on = panels[k].getAttribute("data-ts-panel") === name;
+            panels[k].hidden = !on;
+            panels[k].classList.toggle("is-active", on);
+          }
+        });
+      })(tabs[i]);
+    }
   }
   function paintQuiz() {
     var item = QUIZ[state.quiz % QUIZ.length];
@@ -154,6 +196,7 @@
     paintSpark();
     paintPname();
     paintTf();
+    try { bindStudioTabs(); } catch (e) {}
     paintQuiz();
   }
 
@@ -258,5 +301,5 @@
     }).observe(d.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 
-  w.CompanionReminderCore = { paint: paintAll, version: "20261129RB4" };
+  w.CompanionReminderCore = { paint: paintAll, version: "20261129RB5" };
 })(window, document);
