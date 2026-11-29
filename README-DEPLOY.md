@@ -1,16 +1,11 @@
-# Reminder · Tafsīr studio assets (modules/tafseer-studio)
+# Tafsīr studio TS3 · enriched section card (meme-studio shape)
 
-## Assets
-- `companion/modules/tafseer-studio/studio-full.fragment.html` — original full studio
-- `companion/modules/tafseer-studio/studio-clean.fragment.html` — onclicks removed
-- `companion/modules/tafseer-studio/tafseer-studio-v1.css` — night theme
-- Mounted inside Reminder `#door-tafseer` (closed by default)
-
-## Studio tabs
-1 Live āyah · 2 Learning path · 3 Reflect & act · 4 Teacher shelf · 5 Tools
-
-Rotation: offline TF_BANK via core (live-tafsir-new / deep-path-new / tf-another).
-Notes: on-device localStorage only.
+## Change
+- Removed `<details id="door-tafseer">` pill
+- Studio is a **visible section card** on Reminder scroll
+- Internal tabs: Live · Path · Reflect · Shelf · Tools
+- Default tab: Live āyah only
+- SIQ remains a closed door
 
 ## Deploy
 ```bash
@@ -19,4 +14,3 @@ rsync -av companion/tabs/reminder/index.html /path/to/site/companion/tabs/remind
 rsync -av companion/modules/reminder/companion-reminder-core-v1.js /path/to/site/companion/modules/reminder/
 rsync -av companion/index.html /path/to/site/companion/index.html
 ```
-Hard-refresh. Open Tafsīr door only when you want depth.
