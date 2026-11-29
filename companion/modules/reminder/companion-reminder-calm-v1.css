@@ -1,7 +1,6 @@
-/*! companion-reminder-calm-v1.css · CALM4 nuclear + fetch recovery · 20261129CALM4 */
+/*! companion-reminder-calm-v1.css · CALM5 fetch-intercept · 20261129CALM5 */
 html[data-clarity-room="companion"] #cs-mount [data-cs-mounted="reminder"],
-html[data-clarity-room="companion"] #cs-mount [data-cs-mounted="reminder"] > section,
-html[data-clarity-room="companion"] #cs-mount #cn-rem-hero {
+html[data-clarity-room="companion"] #cs-mount [data-cs-mounted="reminder"] > section {
   max-width: none !important;
   width: 100% !important;
   box-sizing: border-box !important;
@@ -14,7 +13,6 @@ html[data-clarity-room="companion"] #cs-mount [data-cs-mounted="reminder"] {
   gap: 0.75rem !important;
   padding: 0 0.65rem 1.25rem !important;
 }
-
 #cn-rem-hero {
   padding: 1rem 1.1rem !important;
   border-radius: 16px !important;
@@ -29,7 +27,7 @@ html[data-clarity-room="companion"] #cs-mount [data-cs-mounted="reminder"] {
   text-transform: uppercase; color: #e8d5a3; margin: 0 0 0.35rem;
 }
 #cn-rem-hero h2 {
-  margin: 0 0 0.35rem !important; font-size: 1.3rem !important; color: #f7f0dd !important;
+  margin: 0 0 0.35rem !important; font-size: 1.28rem !important; color: #f7f0dd !important;
   font-family: "Cormorant Garamond", Georgia, serif !important;
 }
 #cn-rem-hero .cn-rem-lead { margin: 0; font-size: 0.9rem; line-height: 1.45; opacity: 0.92; }
@@ -39,11 +37,9 @@ html[data-clarity-room="companion"] #cs-mount [data-cs-mounted="reminder"] {
   border: 1px solid rgba(201, 162, 39, 0.35); background: rgba(0,0,0,0.28); color: #d8efe4;
 }
 
-/* HARD hide deep modules unless explicitly opened */
+/* Nuclear hide deep modules unless opened */
 #tafseer-studio-card:not([data-cn-open="1"]),
-#fiqh-quiz-card:not([data-cn-open="1"]),
-section#tafseer-studio-card:not([data-cn-open="1"]),
-section#fiqh-quiz-card:not([data-cn-open="1"]) {
+#fiqh-quiz-card:not([data-cn-open="1"]) {
   display: none !important;
   visibility: hidden !important;
   height: 0 !important;
@@ -54,8 +50,8 @@ section#fiqh-quiz-card:not([data-cn-open="1"]) {
   border: 0 !important;
   position: absolute !important;
   left: -9999px !important;
+  pointer-events: none !important;
 }
-
 #tafseer-studio-card[data-cn-open="1"],
 #fiqh-quiz-card[data-cn-open="1"] {
   display: block !important;
@@ -65,6 +61,7 @@ section#fiqh-quiz-card:not([data-cn-open="1"]) {
   position: relative !important;
   left: auto !important;
   overflow: visible !important;
+  pointer-events: auto !important;
 }
 
 .cn-door-card {
@@ -83,5 +80,5 @@ section#fiqh-quiz-card:not([data-cn-open="1"]) {
 }
 .cn-door-card button.cn-soft { background: rgba(0,0,0,0.35); color: #e7efe9; }
 
-/* Hide shell error plaque when we recovered */
-#cs-mount .cn-fetch-error-gone { display: none !important; }
+/* Kill error plaque if it leaks */
+#cs-mount h2 { }
