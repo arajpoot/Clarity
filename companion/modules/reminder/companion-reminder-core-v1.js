@@ -1,10 +1,10 @@
 /*! companion-reminder-core-v1.js · RB3 survive remount · no fetch dependency
- * Educational only — not a fatwa · Version 20261129RB5
+ * Educational only — not a fatwa · Version 20261129RB5TS1
  */
 (function (w, d) {
   "use strict";
   /* allow upgrade */
-  w.__COMPANION_REMINDER_CORE_V1__ = "20261129RB5";
+  w.__COMPANION_REMINDER_CORE_V1__ = "20261129RB5TS1";
 
   var NAMES = [
     { ar: "الرَّحْمَٰنُ", en: "ar-Raḥmān", meaning: "The Most Merciful — mercy that embraces creation.", deed: "Make one duʿāʾ today asking Allah by this Name for someone else." },
@@ -124,41 +124,113 @@
     if (m) m.textContent = p.meaning;
   }
   function paintTf() {
-    var item = (typeof TF_BANK !== "undefined" ? TF_BANK : AYAHS)[state.tf % (typeof TF_BANK !== "undefined" ? TF_BANK.length : AYAHS.length)];
-    var r = el("tf-ref"), ar = el("tf-ar"), en = el("tf-en"), note = el("tf-note");
-    var o = el("tf-quran"), deed = el("tf-deed"), words = el("tf-words");
-    if (r) r.textContent = "Qurʾān " + item.ref + " · educational only";
-    if (ar) ar.textContent = item.ar;
-    if (en) en.textContent = item.en;
+    var bank = (typeof TF_BANK !== "undefined" && TF_BANK.length) ? TF_BANK : (typeof AYAHS !== "undefined" ? AYAHS : []);
+    if (!bank.length) return;
+    var item = bank[state.tf % bank.length];
+    var ref = "Qurʾān " + item.ref + " · educational only";
+    var pairs = [
+      ["tf-ref", ref], ["tafseer-live-ref", ref], ["deep-path-ref", ref]
+    ];
+    pairs.forEach(function (p) {
+      var n = el(p[0]);
+      if (n) n.textContent = p[1];
+    });
+    [["tf-ar", item.ar], ["tafseer-live-ar", item.ar], ["deep-path-ar", item.ar]].forEach(function (p) {
+      var n = el(p[0]); if (n) n.textContent = p[1];
+    });
+    [["tf-en", item.en], ["tafseer-live-en", item.en], ["deep-path-en", item.en]].forEach(function (p) {
+      var n = el(p[0]); if (n) n.textContent = p[1];
+    });
+    var note = el("tf-note");
     if (note && item.note) note.innerHTML = "<strong>Focus:</strong> " + item.note;
-    if (o) o.href = "https://quran.com/" + String(item.ref).replace(":", "/");
+    var frame = el("deep-path-frame");
+    if (frame && item.note) frame.textContent = item.note;
+    var deed = el("tf-deed") || el("deep-path-deed");
     if (deed && item.deed) deed.innerHTML = "<strong>Today's act — not a ruling:</strong> " + item.deed;
+    var o = el("tf-quran") || el("deep-path-quran") || el("tafseer-live-full");
+    if (o) o.href = "https://quran.com/" + String(item.ref).replace(":", "/");
+    var tafsir = el("tafseer-live-tafsir") || el("deep-path-tafsir");
+    if (tafsir) tafsir.href = "https://quran.com/" + String(item.ref).replace(":", "/") + "/tafsirs";
+    var corpus = el("tafseer-live-corpus") || el("deep-path-corpus");
+    if (corpus) corpus.href = "https://corpus.quran.com";
+    var words = el("tf-words");
     if (words && item.words) {
       words.innerHTML = item.words.map(function (w) {
         return "<li><span dir=\"rtl\" lang=\"ar\">" + w.ar + "</span> — " + w.en + "</li>";
       }).join("");
     }
+    var st = el("ts-live-status");
+    if (st) st.textContent = "Ready · " + item.ref + " · educational only";
+  }
+
+  
+  function bindStudioNotes() {
+    var save = el("ts-save-notes");
+    var clear = el("ts-clear-notes");
+    var status = el("ts-notes-status");
+    function key() {
+      var r = el("tafseer-live-ref");
+      return "cn_ts_notes_" + ((r && r.textContent) || "default").slice(0, 40);
+    }
+    ["ts-prompt-1", "ts-prompt-2", "ts-prompt-3"].forEach(function (id) {
+      var n = el(id);
+      if (!n || n.getAttribute("data-ts-note-bound") === "1") return;
+      n.setAttribute("data-ts-note-bound", "1");
+      try {
+        var stored = localStorage.getItem(key() + "_" + id);
+        if (stored) n.value = stored;
+      } catch (e) {}
+    });
+    if (save && save.getAttribute("data-ts-bound") !== "1") {
+      save.setAttribute("data-ts-bound", "1");
+      save.addEventListener("click", function () {
+        try {
+          ["ts-prompt-1", "ts-prompt-2", "ts-prompt-3"].forEach(function (id) {
+            var n = el(id);
+            if (n) localStorage.setItem(key() + "_" + id, n.value || "");
+          });
+          if (status) status.textContent = "Saved on this device only.";
+        } catch (e) {
+          if (status) status.textContent = "Could not save (storage blocked).";
+        }
+      });
+    }
+    if (clear && clear.getAttribute("data-ts-bound") !== "1") {
+      clear.setAttribute("data-ts-bound", "1");
+      clear.addEventListener("click", function () {
+        ["ts-prompt-1", "ts-prompt-2", "ts-prompt-3"].forEach(function (id) {
+          var n = el(id);
+          if (n) n.value = "";
+          try { localStorage.removeItem(key() + "_" + id); } catch (e) {}
+        });
+        if (status) status.textContent = "Cleared.";
+      });
+    }
   }
 
   function bindStudioTabs() {
     var rootEl = el("tafseer-studio-card");
-    if (!rootEl) rootEl = qs("#cs-mount #door-tafseer");
     if (!rootEl) return;
     var tabs = rootEl.querySelectorAll("[data-ts-tab]");
     for (var i = 0; i < tabs.length; i++) {
       (function (btn) {
         if (btn.getAttribute("data-ts-bound") === "1") return;
         btn.setAttribute("data-ts-bound", "1");
-        btn.addEventListener("click", function () {
+        btn.addEventListener("click", function (ev) {
+          try { ev.preventDefault(); } catch (e) {}
           var name = btn.getAttribute("data-ts-tab");
           for (var j = 0; j < tabs.length; j++) {
-            tabs[j].classList.toggle("is-active", tabs[j] === btn);
+            var on = tabs[j] === btn;
+            tabs[j].classList.toggle("is-on", on);
+            tabs[j].classList.toggle("is-active", on);
+            tabs[j].setAttribute("aria-selected", on ? "true" : "false");
           }
           var panels = rootEl.querySelectorAll("[data-ts-panel]");
           for (var k = 0; k < panels.length; k++) {
-            var on = panels[k].getAttribute("data-ts-panel") === name;
-            panels[k].hidden = !on;
-            panels[k].classList.toggle("is-active", on);
+            var show = panels[k].getAttribute("data-ts-panel") === name;
+            panels[k].hidden = !show;
+            panels[k].classList.toggle("is-on", show);
+            panels[k].classList.toggle("is-active", show);
           }
         });
       })(tabs[i]);
@@ -196,7 +268,7 @@
     paintSpark();
     paintPname();
     paintTf();
-    try { bindStudioTabs(); } catch (e) {}
+    try { bindStudioTabs(); bindStudioNotes(); } catch (e) {}
     paintQuiz();
   }
 
@@ -242,7 +314,7 @@
       else if (id === "samina-another") { state.sam++; paintSamina(); }
       else if (id === "spark-another") { state.sp++; paintSpark(); }
       else if (id === "pname-another") { state.pn++; paintPname(); }
-      else if (id === "tf-another") { state.tf++; paintTf(); }
+      else if (id === "live-tafsir-new" || id === "deep-path-new" || id === "tf-another") { state.tf++; paintTf(); }
       else if (id === "siq-next") { state.quiz = (state.quiz + 1) % QUIZ.length; paintQuiz(); }
       else if (id === "siq-reset") { state.quiz = 0; paintQuiz(); }
     }, true);
@@ -301,5 +373,5 @@
     }).observe(d.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 
-  w.CompanionReminderCore = { paint: paintAll, version: "20261129RB5" };
+  w.CompanionReminderCore = { paint: paintAll, version: "20261129RB5TS1" };
 })(window, document);
