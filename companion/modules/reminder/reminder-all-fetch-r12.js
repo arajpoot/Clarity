@@ -96,7 +96,7 @@
   }
 
   function wireDeepLinks(key, opts) {
-    if (opts && opts.cardId === 'fiqh-quiz-card') return;
+    if (opts && (opts.cardId === 'fiqh-quiz-card' || opts.cardId === 'tafseer-studio-card')) return;
     opts = opts || {};
     var q = qurl(key), t = tafsirUrl(key), c = corpusUrl(key);
     (opts.quranIds || []).forEach(function (id) {
@@ -156,10 +156,7 @@
     forceCards();
   }
 
-  async function paintLive(){
-    /* disabled — studio owns #tafseer-live-* */
-    return;
-  }
+  async function paintLive(){ /* NUKE: studio owns live āyah */ return; }
 
   function paintHadith(i) {
     hI = ((i % HADITH.length) + HADITH.length) % HADITH.length;

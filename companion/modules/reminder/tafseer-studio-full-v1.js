@@ -2,7 +2,7 @@
 (function (w, d) {
   "use strict";
   /* v2 arch: allow rebind after DOM fix */
-  w.__TAFSEER_STUDIO_FULL_V1B__ = true;
+  w.__TAFSEER_STUDIO_FULL_V1C__ = true;
 
   var LIVE_POOL = ["1:5","2:152","2:186","3:173","13:28","14:7","16:98","17:80","18:10","20:25","21:87","23:97","25:74","33:41","39:10","39:53","59:22","94:5","112:1","2:153","4:59","49:12"];
   var PATH = ["1:1","1:5","2:152","2:186","3:173","13:28","14:7","16:98","17:80","18:10","20:25","21:87","25:74","33:41","39:53","94:5","112:1","2:153"];
@@ -215,4 +215,6 @@
   w.addEventListener("clarity:tab-mounted", onMount);
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
+  setTimeout(function(){ try { boot(); } catch (e) {} }, 400);
+  setTimeout(function(){ try { boot(); } catch (e) {} }, 1200);
 })(window, document);
