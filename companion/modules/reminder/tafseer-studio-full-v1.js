@@ -213,5 +213,4 @@
   w.addEventListener("clarity:tab-mounted", onMount);
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  setTimeout(function(){ try { boot(); } catch (e) {} }, 500);
 })(window, document);
