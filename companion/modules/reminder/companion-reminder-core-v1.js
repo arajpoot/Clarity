@@ -1,10 +1,10 @@
 /*! companion-reminder-core-v1.js · RB3 survive remount · no fetch dependency
- * Educational only — not a fatwa · Version 20261129RB5TS2TS2
+ * Educational only — not a fatwa · Version 20261129RB5TS3TS3TS2
  */
 (function (w, d) {
   "use strict";
   /* allow upgrade */
-  w.__COMPANION_REMINDER_CORE_V1__ = "20261129RB5TS2TS2";
+  w.__COMPANION_REMINDER_CORE_V1__ = "20261129RB5TS3TS3TS2";
 
   var NAMES = [
     { ar: "الرَّحْمَٰنُ", en: "ar-Raḥmān", meaning: "The Most Merciful — mercy that embraces creation.", deed: "Make one duʿāʾ today asking Allah by this Name for someone else." },
@@ -373,5 +373,5 @@
     }).observe(d.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 
-  w.CompanionReminderCore = { paint: paintAll, version: "20261129RB5TS2TS2" };
+  w.CompanionReminderCore = { paint: paintAll, version: "20261129RB5TS3TS3TS2" };
 })(window, document);
