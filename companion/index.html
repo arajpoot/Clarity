@@ -189,9 +189,9 @@ body > :not(script):first-child { }
 
 <main id="cs-mount" aria-live="polite" data-cs-p1="1">
   <p class="cs-mount-status" id="cs-mount-status" role="status">Loading reminder…</p>
-</div>
+</main>
 
-id="cs-tab-adhkar" class="cs-tab-adhkar is-on" role="status" aria-live="polite">
+<div id="cs-tab-adhkar" class="cs-tab-adhkar is-on" role="status" aria-live="polite">
   <p class="cs-tab-adhkar-kicker" id="cs-tab-adhkar-kicker">Adhkār · reminder</p>
   <p class="cs-tab-adhkar-ar" id="cs-tab-adhkar-ar" dir="rtl" lang="ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
   <p class="cs-tab-adhkar-en" id="cs-tab-adhkar-en">Glory be to Allah and His is the praise.</p>
@@ -302,10 +302,9 @@ id="cs-tab-adhkar" class="cs-tab-adhkar is-on" role="status" aria-live="polite">
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 
+
 <script src="/companion/modules/reminder/companion-reminder-core-v1.js?v=20261129RB5TS3" defer></script>
 <script src="/companion/modules/tafseer-studio/tafseer-studio-v1.js?v=20261129TS3" defer></script>
-
-
 <script>
 /* clear mount status after tab paint · educational only — not a fatwa */
 (function(w,d){
@@ -315,12 +314,13 @@ id="cs-tab-adhkar" class="cs-tab-adhkar is-on" role="status" aria-live="polite">
   }
   d.addEventListener("clarity:tab-mounted", clearStatus);
   w.addEventListener("clarity:tab-mounted", clearStatus);
-  var _mo=new MutationObserver(function(){
-    var m=d.getElementById("cs-mount");
-    if(m && m.querySelector("[data-cs-mounted]")) clearStatus();
-  });
-  try{ _mo.observe(d.documentElement,{childList:true,subtree:true}); }catch(e){}
-  setTimeout(clearStatus, 3000);
+  try{
+    new MutationObserver(function(){
+      var m=d.getElementById("cs-mount");
+      if(m && m.querySelector("[data-cs-mounted]")) clearStatus();
+    }).observe(d.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+  setTimeout(clearStatus, 4000);
 })(window,document);
 </script>
 
