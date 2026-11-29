@@ -74,9 +74,7 @@
     el.textContent = msg || "";
   }
   function forceCards() {
-    ["commands-card", "samina-verse-card", "hadith-spark-anchor", "saying-prophet-card",
-      "prophet-name-section", "tafseer-live-card", "tafseer-deep-learning", "najiha-tafseer-card"
-    ].forEach(function (id) { vis($(id)); });
+    ["commands-card", "samina-verse-card", "prophetic-spark-card", "prophet-name-section", "tafseer-studio-card", "cs-tab-hero"].forEach(function (id) { vis($(id)); });
   }
 
   async function ayah(key) {
@@ -98,6 +96,7 @@
   }
 
   function wireDeepLinks(key, opts) {
+    if (opts && opts.cardId === 'fiqh-quiz-card') return;
     opts = opts || {};
     var q = qurl(key), t = tafsirUrl(key), c = corpusUrl(key);
     (opts.quranIds || []).forEach(function (id) {
@@ -200,28 +199,36 @@
     forceCards();
   }
 
+  
   function bind() {
-    d.querySelectorAll("button").forEach(function (b) {
-      if (b._r12) return;
-      var t = (b.textContent || "").toLowerCase().replace(/\s+/g, " ").trim();
-      var id = b.id || "";
-      function mark(fn) { b._r12 = true; b.addEventListener("click", fn); }
-      if (id === "live-tafsir-new" || t.indexOf("new ayah") >= 0) {
-        mark(function () { paintLive(LIVE_POOL[Math.floor(Math.random() * LIVE_POOL.length)]); });
-      } else if (t.indexOf("next command") >= 0) {
-        mark(function () { paintCommand(cmdI + 1); });
-      } else if (t.indexOf("previous") >= 0 && t.indexOf("command") >= 0) {
-        mark(function () { paintCommand(cmdI - 1); });
-      } else if (t.indexOf("another verse") >= 0) {
-        mark(function () { paintSamina(samI + 1); });
-      } else if (t.indexOf("another saying") >= 0) {
-        mark(function () { paintSaying(sI + 1); });
-      } else if (t.indexOf("another name") >= 0) {
-        mark(function () { paintName(nI + 1); });
-      } else if (t === "another" || (t.indexOf("another") === 0 && t.indexOf("name") < 0 && t.indexOf("verse") < 0 && t.indexOf("saying") < 0)) {
-        mark(function () { paintHadith(hI + 1); });
-      }
+    /* HARD SCOPE: never bind quiz or foreign buttons */
+    function within(rootId, sel) {
+      var root = $(rootId);
+      if (!root) return [];
+      return Array.prototype.slice.call(root.querySelectorAll(sel));
+    }
+    function oneClick(el, fn) {
+      if (!el || el._r12s) return;
+      el._r12s = true;
+      el.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        fn();
+      });
+    }
+    within("commands-card", "button").forEach(function (b) {
+      var t = (b.textContent || "").toLowerCase();
+      if (t.indexOf("next") >= 0) oneClick(b, function () { paintCommand(cmdI + 1); });
+      else if (t.indexOf("prev") >= 0) oneClick(b, function () { paintCommand(cmdI - 1); });
     });
+    oneClick($("command-next"), function () { paintCommand(cmdI + 1); });
+    oneClick($("command-prev"), function () { paintCommand(cmdI - 1); });
+    within("samina-verse-card", "button").forEach(function (b) {
+      var t = (b.textContent || "").toLowerCase();
+      if (t.indexOf("another") >= 0 || t.indexOf("verse") >= 0) oneClick(b, function () { paintSamina(samI + 1); });
+    });
+    oneClick($("samina-another"), function () { paintSamina(samI + 1); });
+    /* live ayah is owned by tafseer-studio-full — do not bind live-tafsir-new here */
   }
 
   async function boot(reason) {
