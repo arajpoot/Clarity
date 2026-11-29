@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion">
 <head>
-<meta name="clarity-build" content="CM21-LEGACY-NUKE-FINAL-20261129"/>
+<meta name="clarity-build" content="CM21-QUIZ-TO-NOTES-20261129"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Reminder · Companion</title>
@@ -76,7 +76,7 @@ section.cs-plaque-glass{display:block!important;visibility:visible!important;opa
 /* Ilm pathway must not swallow siblings */
 
 
-#fiqh-quiz-card{position:relative}
+#quiz-moved-pointer{position:relative}
 </style>
 
 <style id="reminder-rich-hk19">
@@ -103,14 +103,14 @@ section.cs-plaque-rich,
 .cs-plaque-rich h2,
 #commands-card h2,
 #samina-verse-card h2,
-#nuked-shell h2,
-#nuked-shell h2,
+#hadith-spark-anchor h2,
+#saying-prophet-card h2,
 #prophet-name-section h2,
-#nuked-shell h2,
-#nuked-shell h2,
-#nuked-shell h2,
-#nuked-shell h2,
-#nuked-shell h2{
+#reminder-deep-study h2,
+#tafseer-resources-card h2,
+#najiha-tafseer-card h2,
+#tafseer-deep-learning h2,
+#tafseer-live-card h2{
   color:#f3e2a8 !important;
   font-family:"Cormorant Garamond", Georgia, serif;
   font-size:1.28rem;
@@ -145,11 +145,18 @@ section.cs-plaque-rich,
 body.cs-rich-tab[data-cs-tab="reminder"] #commands-card,
 body.cs-rich-tab[data-cs-tab="reminder"] #command-box,
 body.cs-rich-tab[data-cs-tab="reminder"] #samina-verse-card,
-body.cs-rich-tab[data-cs-tab="reminder"] body.cs-rich-tab[data-cs-tab="reminder"] body.cs-rich-tab[data-cs-tab="reminder"] #prophet-name-section,
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"] #prophet-name-section,
 body.cs-rich-tab[data-cs-tab="reminder"] #prophet-name-display,
-body.cs-rich-tab[data-cs-tab="reminder"] body.cs-rich-tab[data-cs-tab="reminder"] body.cs-rich-tab[data-cs-tab="reminder"] body.cs-rich-tab[data-cs-tab="reminder"] body.cs-rich-tab[data-cs-tab="reminder"] body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-live-ar,
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-live-ar,
 body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-live-en,
-body.cs-rich-tab[data-cs-tab="reminder"] #fiqh-quiz-card,
+body.cs-rich-tab[data-cs-tab="reminder"] #quiz-moved-pointer,
 body.cs-rich-tab[data-cs-tab="reminder"] #cs-tab-hero,
 body.cs-rich-tab[data-cs-tab="reminder"] #reminder-tab-banner{
   display:block !important;
@@ -171,8 +178,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 }
 </style>
 
-<style id="live-ayah-visibility-hk23">
-#tafseer-live-ar,#tafseer-live-en,#tafseer-live-meta,#tafseer-live-ref{
+<style id="live-ayah-visibility-hk23">,#tafseer-live-ar,#tafseer-live-en,#tafseer-live-meta,#tafseer-live-ref{
   display:block !important; visibility:visible !important; opacity:1 !important; max-height:none !important;
 }
 #tafseer-live-ar{ font-family:Amiri,serif !important; color:#f6f1e6 !important; min-height:1.6em; }
@@ -201,7 +207,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 <style id="r62-visibility-fortify">
 /* R62 — required Reminder cards must stay visible */
 #cs-tab-hero, #commands-card, #samina-verse-card, #prophetic-spark-card,
-#prophet-name-section, #tafseer-studio-card, #fiqh-quiz-card, #reminder-content-map {
+#prophet-name-section, #tafseer-studio-card, #quiz-moved-pointer, #reminder-content-map {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -222,16 +228,20 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 }
 </style>
 
-<link rel="stylesheet" href="/companion/modules/reminder/tafseer-studio-full-v1.css?v=20261129FINAL"/>
+<link rel="stylesheet" href="/companion/modules/reminder/tafseer-studio-full-v1.css?v=20261129NUKE"/>
 
 <style id="ts-arch-nuke-v2">
 /* Architecture fix: do NOT plaque-style missing legacy shells */
-#nuked-shell:empty,
-#nuked-shell:empty,
-#nuked-shell:empty,
-#nuked-shell:empty,
-#nuked-shell:empty,
-#nuked-shell.#nuked-shell.#nuked-shell.#nuked-shell.#nuked-shell.nuked-anchor {
+#tafseer-deep-learning:empty,
+#tafseer-resources-card:empty,
+#najiha-tafseer-card:empty,
+#reminder-deep-study:empty,
+#tafseer-live-card:empty,
+#tafseer-live-card.ts-anchor,
+#tafseer-deep-learning.ts-anchor,
+#tafseer-resources-card.ts-anchor,
+#najiha-tafseer-card.ts-anchor,
+#reminder-deep-study.ts-anchor {
   display: none !important;
   height: 0 !important;
   max-height: 0 !important;
@@ -266,17 +276,46 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
 }
 </style>
 
-<style id="ts-blocker-nuke-final">
-#tafseer-live-card,#tafseer-deep-learning,#najiha-tafseer-card,#tafseer-resources-card,
-#hadith-spark-anchor,#saying-prophet-card,#reminder-deep-study,#ts-anchor,[id^="ts-anchor"]{
-  display:none!important;visibility:hidden!important;height:0!important;max-height:0!important;
-  margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;pointer-events:none!important;
+
+<style id="ts-blocker-nuke-v3">
+/* Obliterate dead tafsīr shells — do not paint plaques for removed cards */
+#tafseer-live-card,
+#tafseer-deep-learning,
+#najiha-tafseer-card,
+#tafseer-resources-card,
+#ts-anchor,
+[id^="ts-anchor"],
+.legacy-tafseer-shell {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  pointer-events: none !important;
 }
-#tafseer-studio-card,#tafseer-studio-card .ts-panel.is-on,#tafseer-live-ar,#tafseer-live-en{
-  display:block!important;visibility:visible!important;opacity:1!important;
+/* Studio must win */
+#tafseer-studio-card,
+#tafseer-studio-card .ts-panel.is-on,
+#tafseer-studio-card .ts-ayah,
+#tafseer-live-ar,
+#tafseer-live-en {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
-#tafseer-studio-card .ts-panel[hidden]{display:none!important}
-#tafseer-studio-card .ts-tab{display:inline-flex!important;pointer-events:auto!important}
+#tafseer-studio-card .ts-panel[hidden] {
+  display: none !important;
+}
+#tafseer-studio-card .ts-tabs,
+#tafseer-studio-card .ts-tab {
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+#tafseer-studio-card .ts-tab { display: inline-flex !important; }
 </style>
 
 </head>
@@ -289,7 +328,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
   4. prophetic-spark-card
   5. prophet-name-section
   6. tafseer-studio-card (live|path|shelf|tools)
-  7. fiqh-quiz-card
+  7. quiz-moved-pointer
   8. reminder-content-map
 -->
 
@@ -305,7 +344,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
       <a class="cs-chip" href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>
     </div>
   </div>
-</section>
+
 
 
 <section class="cs-plaque cs-plaque-glass cs-plaque-rich" id="reminder-content-map" data-rrra="reminder" data-enrichment="map-r62">
@@ -318,7 +357,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
     <a class="cs-chip" href="#prophetic-spark-card">Prophetic spark</a>
     <a class="cs-chip" href="#prophet-name-section">Prophet ﷺ name</a>
     <a class="cs-chip" href="#tafseer-studio-card">Tafsīr studio</a>
-    <a class="cs-chip" href="#fiqh-quiz-card">Sharia IQ</a>
+    <a class="cs-chip" href="#quiz-moved-pointer">Sharia IQ</a>
     <a class="cs-chip" href="/companion/" data-rail-go="notes">Notes atelier</a>
   </div>
   <p class="disc" style="margin-top:.4rem">Study tip: Arabic → Quran.com → Sunnah.com → one act. Educational only — not a fatwa.</p>
@@ -393,6 +432,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
 
 <section class="cs-plaque cs-plaque-glass cs-plaque-rich" id="prophetic-spark-card" data-rrra="reminder" data-visibility="required" data-enrichment="prophetic-merge-r4">
   <!-- legacy anchors kept for deep links / map -->
+  <div id="hadith-spark-anchor" style="display:contents"></div>
   <div class="cs-plaque-head">
     <span class="cs-ico">🕊</span>
     <div>
@@ -614,134 +654,25 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
 </section>
 
  
+
+<section class="cs-plaque cs-plaque-glass" id="quiz-moved-pointer" data-rrra="reminder">
+  <p class="lead" style="margin:0"><strong>Sharia IQ &amp; Daily Fiqh</strong> moved to the <a href="/companion/" data-rail-go="notes">Notes</a> tab — keeps Reminder fetch paths clear. Educational only — not a fatwa.</p>
+</section>
+
 <section class="cs-plaque cs-plaque-glass" id="reminder-atelier-pointer" data-rrra="reminder">
   <p class="lead" style="margin:0"><strong>Atelier</strong> · Meme Studio and Calligraphy are on the <a href="/companion/" data-rail-go="notes">Notes</a> tab. Educational only — not a fatwa.</p>
 </section>
 
 
-<section class="cs-plaque cs-plaque-glass" id="fiqh-quiz-card" data-quiz-root="true" data-fetch-scope="quiz-only" data-isolate="true" data-rrra="reminder">
-  <div class="quiz-seal-head">
-    <h2 style="margin:0;color:var(--gold,#d4b45a)">🧠 Sharia IQ &amp; Daily Fiqh</h2>
-    <p class="td-src" style="font-size:.8rem;margin:.25rem 0 0">
-      <strong>Educational only — not a fatwa.</strong> Self-check quizzes; verify every answer with authentic sources.
-    </p>
-    <p class="siq-sub" style="margin:.2rem 0 0;font-size:.85rem;opacity:.9">Train the heart and mind · on-device bank · new draw every day</p>
-  </div>
-
-  <div class="quiz-seal-tabs" role="tablist">
-    <button type="button" class="quiz-seal-tab is-on" data-quiz-tab="daily">📚 Daily Fiqh</button>
-    <button type="button" class="quiz-seal-tab" data-quiz-tab="iq">🎯 Sharia IQ Test</button>
-  </div>
-
-  <!-- DAILY FIQH -->
-  <div class="quiz-seal-panel is-on" data-quiz-panel="daily" id="quiz-seal-panel-daily">
-    <div class="quiz-seal-stats" aria-label="Progress">
-      <span class="quiz-pill gold" id="quiz-seal-streak">🔥 Streak 0</span>
-      <span class="quiz-pill" id="quiz-seal-today">Today 0/10</span>
-      <span class="quiz-pill green" id="quiz-seal-best">Best 0</span>
-      <span class="quiz-pill" id="quiz-seal-total">All-time 0</span>
-    </div>
-
-    <div class="quiz-seal-row" role="group" aria-label="Level">
-      <button type="button" class="quiz-chip is-on" data-quiz-level="beginner">Beginner</button>
-      <button type="button" class="quiz-chip" data-quiz-level="intermediate">Intermediate</button>
-      <button type="button" class="quiz-chip" data-quiz-level="advanced">Advanced</button>
-      <button type="button" class="quiz-chip" data-quiz-act="new-deck" title="New unused cards">↻ New unused deck</button>
-      <button type="button" class="quiz-chip" data-quiz-act="reset-seen" title="Clear memory and shuffle">↺ Reset seen</button>
-    </div>
-
-    <div class="quiz-seal-row" role="group" aria-label="Topic">
-      <button type="button" class="quiz-chip is-on" data-quiz-topic="all">All</button>
-      <button type="button" class="quiz-chip" data-quiz-topic="Fiqh">Fiqh</button>
-      <button type="button" class="quiz-chip" data-quiz-topic="Tafseer">📖 Tafseer</button>
-      <button type="button" class="quiz-chip" data-quiz-topic="Seerah">🕊 Seerah</button>
-      <button type="button" class="quiz-chip" data-quiz-topic="Daily">Daily</button>
-    </div>
-
-    <div id="quiz-seal-question" class="quiz-seal-q">Loading question…</div>
-    <div id="quiz-seal-options" class="quiz-seal-opts"></div>
-    <div id="quiz-seal-feedback" class="quiz-seal-fb disc" aria-live="polite"></div>
-    <div class="quiz-seal-actions">
-      <button type="button" class="quiz-seal-btn" data-quiz-act="next">Next question</button>
-      <button type="button" class="quiz-seal-btn ghost" data-quiz-act="reset-today">Reset today</button>
-    </div>
-    <p class="disc">On-device bank only · does not call āyah fetch engines · educational only — not a fatwa.</p>
-  </div>
-
-  <!-- SHARIA IQ -->
-  <div class="quiz-seal-panel" data-quiz-panel="iq" id="quiz-seal-panel-iq" hidden>
-    <p class="lead" style="margin:.3rem 0">Short self-check. Not a grade of īmān. Not a certificate.</p>
-    <div class="quiz-seal-stats">
-      <span class="quiz-pill" id="quiz-iq-score">Score 0</span>
-      <span class="quiz-pill" id="quiz-iq-qnum">Question 0</span>
-    </div>
-    <div id="quiz-seal-iq-box" class="quiz-seal-q">Tap Start for one question.</div>
-    <div id="quiz-seal-iq-opts" class="quiz-seal-opts"></div>
-    <div id="quiz-seal-iq-feedback" class="disc" aria-live="polite"></div>
-    <div class="quiz-seal-actions">
-      <button type="button" class="quiz-seal-btn" data-quiz-act="iq-start">Start</button>
-      <button type="button" class="quiz-seal-btn ghost" data-quiz-act="iq-next">Next</button>
-    </div>
-    <p class="disc">Educational only — not a fatwa. Prefer Qur’an + ṣaḥīḥ sources when you review.</p>
-  </div>
-</section>
-<style id="quiz-seal-css">
-#fiqh-quiz-card[data-quiz-root="true"]{
-  display:block !important; isolation:isolate; position:relative; z-index:1;
-  min-height:14rem; margin:.75rem 0; padding:1.05rem 1.05rem 1rem;
-  border-radius:20px; border:1px solid rgba(232,197,71,.38);
-  background:
-    radial-gradient(120% 80% at 10% -10%, rgba(232,197,71,.14), transparent 50%),
-    linear-gradient(165deg,rgba(14,30,24,.97),rgba(8,16,12,.95));
-  box-shadow:0 14px 40px rgba(0,0,0,.28);
-}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-tab{
-  border-radius:999px;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.28);
-  color:#e8d5a3;padding:.38rem .85rem;font-weight:700;font-size:.8rem;cursor:pointer;
-}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-tab.is-on{
-  background:linear-gradient(135deg,#1e7d5e,#0f5c45);color:#fff;border-color:rgba(232,197,71,.5);
-}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-panel[hidden]{display:none!important}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-stats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0;font-size:.8rem}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-pill{
-  display:inline-flex;align-items:center;padding:.25rem .55rem;border-radius:999px;
-  border:1px solid rgba(201,162,39,.3);background:rgba(0,0,0,.25);color:#e8d5a3;
-}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-pill.gold{border-color:rgba(232,197,71,.55);color:#f3e2a8}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-pill.green{border-color:rgba(64,140,110,.5);color:#b8e0c8}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-row{display:flex;flex-wrap:wrap;gap:.35rem;margin:.35rem 0}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-chip{
-  border-radius:999px;border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.22);
-  color:#e8d5a3;padding:.28rem .65rem;font-size:.75rem;font-weight:650;cursor:pointer;
-}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-chip.is-on{
-  background:rgba(30,125,94,.35);border-color:rgba(232,197,71,.45);color:#fff;
-}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-q{font-weight:700;color:#f3e2a8;margin:.55rem 0 .4rem;line-height:1.45;font-size:1.02rem}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-opts{display:grid;gap:.35rem;margin:.4rem 0}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-opts button{
-  text-align:left;border-radius:12px;border:1px solid rgba(201,162,39,.35);
-  background:rgba(0,0,0,.28);color:#f0ebe3;padding:.55rem .7rem;cursor:pointer;font:inherit;
-}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-btn{
-  border-radius:999px;border:1px solid rgba(201,162,39,.4);background:linear-gradient(135deg,#1e7d5e,#0f5c45);
-  color:#fff;padding:.4rem .85rem;font-weight:700;font-size:.82rem;cursor:pointer;
-}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-btn.ghost{background:transparent;color:#e8d5a3}
-#fiqh-quiz-card[data-quiz-root="true"] .disc{font-size:.78rem;opacity:.85}
-</style>
-<script src="/companion/modules/reminder/reminder-all-fetch-r12.js?v=20261129FINAL"></script>
-<script src="/companion/modules/reminder/reminder-quiz-seal-v3.js?v=20261129SEAL3"></script>
+<script src="/companion/modules/reminder/reminder-all-fetch-r12.js?v=20261129NUKE"></script>
 <script src="/companion/modules/reminder/reminder-r3-enrich.js?v=20261129R62"></script>
 <script src="/companion/modules/reminder/reminder-r4-prophetic.js?v=20261129R62"></script>
-<script src="/companion/modules/reminder/tafseer-studio-full-v1.js?v=20261129FINAL"></script>
+<script src="/companion/modules/reminder/tafseer-studio-full-v1.js?v=20261129NUKE"></script>
 
 
 
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
