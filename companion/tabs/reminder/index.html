@@ -167,6 +167,48 @@ details.cn-door[open] > summary {
 }
 /* Cap path injects: one character card already elsewhere — keep quiet */
 #cs-mount [data-cs-mounted="reminder"] .cn-char-extra { display: none !important; }
+
+.cn-studio { margin-top: 0.35rem; }
+.cn-studio-tabs {
+  display: flex; flex-wrap: wrap; gap: 0.35rem;
+  margin: 0.5rem 0 0.75rem;
+}
+.cn-studio-tab {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: rgba(0, 0, 0, 0.35);
+  color: #e7efe9;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+}
+.cn-studio-tab.is-active {
+  background: #1e7d5e;
+  color: #fff;
+  border-color: rgba(201, 162, 39, 0.5);
+}
+.cn-studio-panel[hidden] { display: none !important; }
+.cn-word-list {
+  margin: 0.5rem 0;
+  padding-left: 1.1rem;
+  line-height: 1.7;
+  font-size: 0.92rem;
+}
+.cn-word-list span[dir="rtl"] {
+  color: #e8d5a3;
+  font-family: Amiri, "Noto Naskh Arabic", serif;
+  font-size: 1.15rem;
+}
+.cn-path-steps {
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+  line-height: 1.65;
+  font-size: 0.92rem;
+}
+
 </style>
 </head>
 <body data-cs-tab="reminder">
@@ -269,18 +311,63 @@ details.cn-door[open] > summary {
   </section>
 
   <!-- Door: Tafsīr -->
+  <!-- Door: Tafsīr studio (complete · calm · offline) -->
   <details class="cn-door" id="door-tafseer">
     <summary>Tafsīr studio — one āyah path · open when you want depth</summary>
-    <p class="td-src">Educational only — not a fatwa. Not a full tafsīr.</p>
-    <p class="td-src" id="tf-ref">Qurʾān 1:5 · educational only</p>
-    <p class="arabic" id="tf-ar" dir="rtl" lang="ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</p>
-    <p id="tf-en" class="lead">It is You we worship and You we ask for help.</p>
-    <p class="lead"><strong>How to use:</strong> Arabic slowly → English for orientation → one act that fits.</p>
-    <div class="btn-row">
-      <button type="button" id="tf-another">Another āyah</button>
-      <a class="cs-btn soft" id="tf-quran" href="https://quran.com/1/5" target="_blank" rel="noopener">Quran.com</a>
+    <div id="tafseer-studio-card" data-rrra="reminder" class="cn-studio">
+      <p class="td-src">Educational only — not a fatwa. Not a full tafsīr shelf. Prefer a local teacher for rulings.</p>
+
+      <div class="cn-studio-tabs" role="tablist" aria-label="Tafsīr path">
+        <button type="button" class="cn-studio-tab is-active" data-ts-tab="ayah" id="ts-tab-ayah">Āyah</button>
+        <button type="button" class="cn-studio-tab" data-ts-tab="words" id="ts-tab-words">Words</button>
+        <button type="button" class="cn-studio-tab" data-ts-tab="path" id="ts-tab-path">Path</button>
+        <button type="button" class="cn-studio-tab" data-ts-tab="links" id="ts-tab-links">Libraries</button>
+      </div>
+
+      <div class="cn-studio-panel is-active" data-ts-panel="ayah" id="ts-panel-ayah">
+        <p class="td-src" id="tf-ref">Qurʾān 1:5 · educational only</p>
+        <p class="arabic" id="tf-ar" dir="rtl" lang="ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</p>
+        <p id="tf-en" class="lead">It is You we worship and You we ask for help.</p>
+        <p id="tf-note" class="lead"><strong>Focus:</strong> Worship and reliance — both directed only to Allah.</p>
+        <div class="btn-row">
+          <button type="button" id="tf-another">Another āyah</button>
+          <a class="cs-btn soft" id="tf-quran" href="https://quran.com/1/5" target="_blank" rel="noopener">Quran.com</a>
+        </div>
+      </div>
+
+      <div class="cn-studio-panel" data-ts-panel="words" id="ts-panel-words" hidden>
+        <p class="lead">Slow reading — one difficult word at a time.</p>
+        <ul class="cn-word-list" id="tf-words">
+          <li><span dir="rtl" lang="ar">إِيَّاكَ</span> — You alone</li>
+          <li><span dir="rtl" lang="ar">نَعْبُدُ</span> — we worship</li>
+          <li><span dir="rtl" lang="ar">نَسْتَعِينُ</span> — we seek help</li>
+        </ul>
+        <p class="disc">Grammar tools are for learning orientation — not a ruling. <a href="https://corpus.quran.com" target="_blank" rel="noopener">corpus.quran.com</a></p>
+      </div>
+
+      <div class="cn-studio-panel" data-ts-panel="path" id="ts-panel-path" hidden>
+        <ol class="cn-path-steps">
+          <li><strong>Read</strong> the Arabic slowly, twice.</li>
+          <li><strong>Understand</strong> the English for orientation only.</li>
+          <li><strong>Act</strong> — one small deed that fits the meaning today.</li>
+        </ol>
+        <p id="tf-deed" class="lead"><strong>Today’s act — not a ruling:</strong> Begin one task by saying <span dir="rtl" lang="ar">إِيَّاكَ نَعْبُدُ</span> with presence.</p>
+        <p class="disc">Path: Arabic → Quran.com → one act. Educational only — not a fatwa.</p>
+      </div>
+
+      <div class="cn-studio-panel" data-ts-panel="links" id="ts-panel-links" hidden>
+        <p class="lead">Trusted libraries (external). Verify with a teacher.</p>
+        <div class="cs-chip-row">
+          <a class="cs-chip" href="https://quran.com" target="_blank" rel="noopener">Quran.com</a>
+          <a class="cs-chip" href="https://corpus.quran.com" target="_blank" rel="noopener">Corpus grammar</a>
+          <a class="cs-chip" href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a>
+          <a class="cs-chip" href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>
+        </div>
+        <p class="disc">Not affiliated. Educational companion only — not a fatwa.</p>
+      </div>
+
+      <p class="disc" style="margin-top:0.75rem">Last reviewed Nov 2026 · Quran.com · educational companion · not a fatwa.</p>
     </div>
-    <p class="disc">Last reviewed Nov 2026 · Quran.com · not a fatwa.</p>
   </details>
 
   <!-- Door: SIQ -->
