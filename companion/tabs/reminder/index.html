@@ -3,599 +3,166 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Reminder · Companion · Clarity Dawah</title>
-<style id="reminder-rebuild-v1">
-/* Reminder RB4 · Reflection-parity hero · no fetch for rotation · educational only — not a fatwa */
-[data-cs-tab-body="reminder"] {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  width: 100%;
-  max-width: none;
-  padding: 0 0.65rem 1.5rem;
-  box-sizing: border-box;
-  color: #e7efe9;
-}
-[data-cs-tab-body="reminder"] > header.cs-tab-hero {
-  width: 100%;
-  max-width: none;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 1.15rem 1.15rem 1.05rem;
-  border-radius: 22px;
-  border: 1px solid rgba(232, 197, 71, 0.45);
-  background:
-    radial-gradient(120% 90% at 10% -10%, rgba(232, 197, 71, 0.22), transparent 55%),
-    radial-gradient(90% 80% at 100% 0%, rgba(64, 140, 110, 0.2), transparent 50%),
-    linear-gradient(165deg, rgba(16, 36, 28, 0.96), rgba(8, 16, 12, 0.94));
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-    0 18px 50px rgba(0, 0, 0, 0.35);
-}
-[data-cs-tab-body="reminder"] > header.cs-tab-hero .cs-tab-title {
-  margin: 0 0 0.25rem;
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: #f7f0dd;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  letter-spacing: 0.01em;
-}
-[data-cs-tab-body="reminder"] > header.cs-tab-hero .cs-tab-sub {
-  margin: 0 0 0.45rem;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  color: #d8efe4;
-  opacity: 0.95;
-}
-[data-cs-tab-body="reminder"] > header.cs-tab-hero .edu-chip {
-  display: inline-block;
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid rgba(201, 162, 39, 0.4);
-  background: rgba(0, 0, 0, 0.28);
-  color: #e8d5a3;
-}
-[data-cs-tab-body="reminder"] .cs-plaque {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  box-sizing: border-box;
-  padding: 0.95rem 1.05rem;
-  border-radius: 14px;
-  border: 1px solid rgba(201, 162, 39, 0.32);
-  background: linear-gradient(165deg, #0f1c18, #0a1410 70%);
-}
-[data-cs-tab-body="reminder"] h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1.15rem;
-  color: #e8d5a3;
-  font-family: "Cormorant Garamond", Georgia, serif;
-}
-[data-cs-tab-body="reminder"] .lead {
-  margin: 0 0 0.45rem;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  opacity: 0.92;
-}
-[data-cs-tab-body="reminder"] .disc,
-[data-cs-tab-body="reminder"] .td-src {
-  margin: 0.4rem 0 0;
-  font-size: 0.75rem;
-  opacity: 0.85;
-}
-[data-cs-tab-body="reminder"] .arabic {
-  font-family: Amiri, "Noto Naskh Arabic", serif;
-  font-size: 1.45rem;
-  line-height: 1.7;
-  color: #e8d5a3;
-  margin: 0.35rem 0;
-}
-[data-cs-tab-body="reminder"] .cs-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0.35rem 0;
-}
-[data-cs-tab-body="reminder"] .cs-chip {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  border: 1px solid rgba(201, 162, 39, 0.35);
-  background: rgba(0, 0, 0, 0.28);
-  color: #d8efe4;
-  text-decoration: none;
-}
-[data-cs-tab-body="reminder"] .btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.55rem;
-}
-[data-cs-tab-body="reminder"] button,
-[data-cs-tab-body="reminder"] .cs-btn {
-  appearance: none;
-  border-radius: 999px;
-  border: 1px solid rgba(201, 162, 39, 0.35);
-  background: #1e7d5e;
-  color: #fff;
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 0.35rem 0.85rem;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-}
-[data-cs-tab-body="reminder"] button.soft,
-[data-cs-tab-body="reminder"] a.soft {
-  background: rgba(0, 0, 0, 0.35);
-  color: #e7efe9;
-}
-details.cn-door {
-  width: 100%;
-  max-width: none;
-  box-sizing: border-box;
-  padding: 0.85rem 1.05rem;
-  border-radius: 14px;
-  border: 1px solid rgba(201, 162, 39, 0.32);
-  background: linear-gradient(165deg, #0f1c18, #0a1410 65%);
-  color: #e7efe9;
-}
-details.cn-door > summary {
-  cursor: pointer;
-  color: #e8d5a3;
-  font-weight: 700;
-  font-size: 0.95rem;
-  list-style: none;
-}
-details.cn-door > summary::-webkit-details-marker { display: none; }
-details.cn-door[open] > summary {
-  margin-bottom: 0.65rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid rgba(201, 162, 39, 0.22);
-}
-.quiz-q { margin: 0.75rem 0 0.35rem; font-weight: 700; }
-.quiz-opts { display: flex; flex-direction: column; gap: 0.35rem; }
-.quiz-opts button {
-  text-align: left;
-  background: rgba(0, 0, 0, 0.35);
-  width: 100%;
-}
-/* Cap path injects: one character card already elsewhere — keep quiet */
-#cs-mount [data-cs-mounted="reminder"] .cn-char-extra { display: none !important; }
-
-.cn-studio { margin-top: 0.35rem; }
-.cn-studio-tabs {
-  display: flex; flex-wrap: wrap; gap: 0.35rem;
-  margin: 0.5rem 0 0.75rem;
-}
-.cn-studio-tab {
-  appearance: none;
-  border-radius: 999px;
-  border: 1px solid rgba(201, 162, 39, 0.35);
-  background: rgba(0, 0, 0, 0.35);
-  color: #e7efe9;
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.3rem 0.75rem;
-  cursor: pointer;
-}
-.cn-studio-tab.is-active {
-  background: #1e7d5e;
-  color: #fff;
-  border-color: rgba(201, 162, 39, 0.5);
-}
-.cn-studio-panel[hidden] { display: none !important; }
-.cn-word-list {
-  margin: 0.5rem 0;
-  padding-left: 1.1rem;
-  line-height: 1.7;
-  font-size: 0.92rem;
-}
-.cn-word-list span[dir="rtl"] {
-  color: #e8d5a3;
-  font-family: Amiri, "Noto Naskh Arabic", serif;
-  font-size: 1.15rem;
-}
-.cn-path-steps {
-  margin: 0.5rem 0;
-  padding-left: 1.2rem;
-  line-height: 1.65;
-  font-size: 0.92rem;
-}
-
-
-/* SIQ merged card */
-#fiqh-quiz-card.siq-suite {
-  width: 100%; max-width: none; box-sizing: border-box;
-  border-top: 3px solid rgba(212, 180, 90, 0.85);
-}
-#fiqh-quiz-card .siq-hero h2 {
-  margin: 0 0 0.25rem;
-  color: #e8d5a3;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.25rem;
-}
-#fiqh-quiz-card .siq-tabs {
-  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.65rem 0 0.75rem;
-}
-#fiqh-quiz-card .siq-tab {
-  appearance: none; border-radius: 999px;
-  border: 1px solid rgba(201, 162, 39, 0.35);
-  background: rgba(0, 0, 0, 0.35); color: #e7efe9;
-  font: inherit; font-size: 0.75rem; font-weight: 700;
-  padding: 0.35rem 0.8rem; cursor: pointer;
-}
-#fiqh-quiz-card .siq-tab.is-active {
-  background: #1e7d5e; color: #fff; border-color: rgba(201, 162, 39, 0.5);
-}
-#fiqh-quiz-card .siq-panel[hidden] { display: none !important; }
-#fiqh-quiz-card .quiz-q { margin: 0.5rem 0; font-weight: 700; }
-#fiqh-quiz-card .quiz-opts { display: flex; flex-direction: column; gap: 0.35rem; }
-#fiqh-quiz-card .quiz-opts button {
-  text-align: left; width: 100%;
-  background: rgba(0, 0, 0, 0.35);
-}
-
-</style>
-<link rel="stylesheet" href="/companion/modules/tafseer-studio/tafseer-studio-v1.css?v=20261129TS3"/>
-
-<style id="reminder-first-session-css">
-#reminder-first-session.cs-ssr-first-card {
-  width: 100%; max-width: none; box-sizing: border-box;
-  padding: 1rem 1.1rem 1.15rem;
-  border-radius: 16px;
-  border: 1px solid rgba(201, 162, 39, 0.42);
-  background:
-    radial-gradient(ellipse at 12% 0%, rgba(30, 125, 94, 0.3), transparent 55%),
-    linear-gradient(165deg, #12261f, #0a1410 72%);
-  color: #e7efe9;
-}
-#reminder-first-session .cs-ssr-kicker {
-  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
-  text-transform: uppercase; color: #e8d5a3; margin: 0 0 0.3rem;
-}
-#reminder-first-session .cs-ssr-title {
-  margin: 0 0 0.3rem; font-size: 1.35rem; color: #f7f0dd;
-  font-family: "Cormorant Garamond", Georgia, serif;
-}
-#reminder-first-session .cs-ssr-sub {
-  margin: 0 0 0.75rem; font-size: 0.9rem; opacity: 0.92;
-}
-#reminder-first-session .cs-ssr-card {
-  margin: 0.55rem 0;
-  padding: 0.75rem 0.85rem;
-  border-radius: 12px;
-  border: 1px solid rgba(201, 162, 39, 0.28);
-  background: rgba(0, 0, 0, 0.28);
-}
-#reminder-first-session .cs-ssr-label {
-  font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
-  color: #c4a574; margin: 0 0 0.35rem;
-}
-#reminder-first-session .cs-ssr-ar {
-  font-family: Amiri, "Noto Naskh Arabic", serif;
-  font-size: 1.3rem; line-height: 1.85; color: #f7f0dd; margin: 0.2rem 0 0.45rem;
-}
-#reminder-first-session .cs-ssr-en { margin: 0.2rem 0 0.4rem; line-height: 1.5; color: #e6efe8; }
-#reminder-first-session .cs-ssr-ref { font-size: 0.8rem; color: #aeb8b0; margin: 0; }
-#reminder-first-session .cs-ssr-ref a { color: #d4b483; }
-#reminder-first-session .cs-ssr-tip { font-size: 0.85rem; color: #c5d0c6; margin: 0.45rem 0 0; line-height: 1.4; }
-</style>
-
+<title>Reminder · Companion · Clarity</title>
+<link rel="stylesheet" href="/companion/modules/reminder/reminder-clean-v1.css?v=20261129CL1"/>
 </head>
 <body data-cs-tab="reminder">
-<div data-cs-tab-body="reminder">
+<div data-cs-tab-body="reminder" id="rc-reminder-root">
 
-  <section class="cs-plaque cs-ssr-first-card" id="reminder-first-session" data-rrra="reminder" data-visibility="required" data-enrichment="first-session-v1">
-    <header class="cs-ssr-hero">
-      <p class="cs-ssr-kicker">Reminder · first session</p>
-      <h2 class="cs-ssr-title">✦ What Allah ﷻ taught</h2>
-      <p class="cs-ssr-sub">One āyah · one ḥadīth · one small step — educational only, not a fatwa.</p>
-    </header>
-    <article class="cs-ssr-card" data-ssr="ayah">
-      <p class="cs-ssr-label">Command-verse · Qur’an 59:18</p>
-      <p class="cs-ssr-ar" dir="rtl" lang="ar">يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ ۖ وَاتَّقُوا اللَّهَ ۚ إِنَّ اللَّهَ خَبِيرٌ بِمَا تَعْمَلُونَ</p>
-      <p class="cs-ssr-en">O you who believe, fear Allah, and let every soul look to what it has put forth for tomorrow — and fear Allah. Indeed, Allah is Aware of what you do.</p>
-      <p class="cs-ssr-ref"><a href="https://quran.com/59/18" target="_blank" rel="noopener">quran.com/59/18</a> · educational</p>
-    </article>
-    <article class="cs-ssr-card" data-ssr="hadith">
-      <p class="cs-ssr-label">A saying of the Prophet ﷺ</p>
-      <p class="cs-ssr-en">“Actions are but by intention, and every person shall have only that which they intended.”</p>
-      <p class="cs-ssr-ref">Ṣaḥīḥ · Bukhārī 1 · Muslim 1907 · <a href="https://sunnah.com/bukhari:1" target="_blank" rel="noopener">sunnah.com/bukhari:1</a></p>
-      <p class="cs-ssr-tip">One way to act — not a ruling: renew intention before the next ordinary task.</p>
-    </article>
-    <p class="disc">Educational only — not a fatwa. Prefer a local teacher for rulings.</p>
-  </section>
-
-
-  <!-- Top hero — Reflection parity -->
-
-
-  <!-- Path map -->
-  <section class="cs-plaque" id="reminder-content-map" data-rrra="reminder">
-    <h2>Reminder · path map</h2>
-    <div class="cs-chip-row">
-      <a class="cs-chip" href="#cs-tab-hero">Names</a>
-      <a class="cs-chip" href="#commands-card">Commands</a>
-      <a class="cs-chip" href="#samina-verse-card">Samiʿnā</a>
-      <a class="cs-chip" href="#prophetic-spark-card">Spark</a>
-      <a class="cs-chip" href="#prophet-name-section">Prophet ﷺ</a>
-      <a class="cs-chip" href="#tafseer-studio-card">Tafsīr studio</a>
-      <a class="cs-chip" href="#fiqh-quiz-card">Quiz</a>
+  <section class="rc-card" id="rc-first">
+    <p class="rc-kicker">Reminder · first session</p>
+    <h2>✦ What Allah ﷻ taught</h2>
+    <p class="rc-lead">One āyah · one ḥadīth · one small step — educational only, not a fatwa.</p>
+    <div class="rc-callout">
+      <p class="rc-kicker">Command-verse · Qurʾān 59:18</p>
+      <p class="rc-ar" dir="rtl" lang="ar">يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ ۖ وَاتَّقُوا اللَّهَ ۚ إِنَّ اللَّهَ خَبِيرٌ بِمَا تَعْمَلُونَ</p>
+      <p class="rc-en">O you who believe, fear Allah, and let every soul look to what it has put forth for tomorrow — and fear Allah. Indeed, Allah is Aware of what you do.</p>
+      <p class="rc-src"><a href="https://quran.com/59/18" target="_blank" rel="noopener">quran.com/59/18</a> · educational</p>
     </div>
-    <p class="disc">Study tip: Arabic → Quran.com → Sunnah.com → one act. Educational only — not a fatwa.</p>
-  </section>
-
-  <!-- Beautiful Names -->
-  <section class="cs-plaque" id="cs-tab-hero" data-rrra="reminder">
-    <h2>Living with the Beautiful Names</h2>
-    <p class="lead">Allah’s Names shape how the servant hopes, fears, and acts. Qurʾān 7:180.</p>
-    <p class="td-src" id="asma-ref">Today’s Name · educational only — not a fatwa</p>
-    <p class="arabic" id="asma-ar" dir="rtl" lang="ar">الرَّحْمَٰنُ</p>
-    <p id="asma-en" style="font-weight:700;color:#f3e2a8;font-size:1.05rem">ar-Raḥmān</p>
-    <p id="asma-meaning" class="lead">The Most Merciful — mercy that embraces creation.</p>
-    <p id="asma-deed" class="lead"><strong>One way to act — not a ruling:</strong> Make one duʿāʾ today asking Allah by this Name for someone else.</p>
-    <div class="btn-row">
-      <button type="button" id="asma-another">Another Name</button>
-      <a class="cs-btn soft" id="asma-quran" href="https://quran.com/7/180" target="_blank" rel="noopener">Qurʾān 7:180</a>
+    <div class="rc-callout">
+      <p class="rc-kicker">A saying of the Prophet ﷺ</p>
+      <p class="rc-en">“Actions are but by intention, and every person shall have only that which they intended.”</p>
+      <p class="rc-src">Ṣaḥīḥ · Bukhārī 1 · Muslim 1907 · <a href="https://sunnah.com/bukhari:1" target="_blank" rel="noopener">sunnah.com/bukhari:1</a></p>
+      <p class="rc-disc">One way to act — not a ruling: renew intention before the next ordinary task.</p>
     </div>
-    <p class="disc">Educational only — not a fatwa. Not a fixed liturgical list claim.</p>
   </section>
 
-  <!-- Commands -->
-  <section class="cs-plaque" id="commands-card" data-rrra="reminder">
-    <h2>Allah’s Commands to the Believers</h2>
-    <p class="lead">Verses that call the believers — live one command today.</p>
-    <p class="td-src" id="command-ref">Qurʾān 2:153 · educational only</p>
-    <p class="arabic" id="command-ar" dir="rtl" lang="ar">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ</p>
-    <p id="command-en" class="lead">O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.</p>
-    <div class="btn-row">
-      <button type="button" id="command-prev" class="soft">Previous</button>
-      <button type="button" id="command-next">Next command</button>
-      <a class="cs-btn soft" id="command-open" href="https://quran.com/2/153" target="_blank" rel="noopener">Open on Quran.com</a>
+  <section class="rc-card" id="rc-map">
+    <p class="rc-kicker">Path map</p>
+    <h2>Reminder · this session</h2>
+    <div class="rc-chips">
+      <a class="rc-chip" href="#rc-names">Names</a>
+      <a class="rc-chip" href="#rc-commands">Commands</a>
+      <a class="rc-chip" href="#rc-spark">Spark</a>
+      <a class="rc-chip" href="#rc-tafseer">Tafsīr</a>
+      <a class="rc-chip" href="#rc-quiz">Quiz</a>
     </div>
-    <p class="disc">Educational only — not a fatwa. Prefer a local teacher for rulings. Verses rotate offline — no network required.</p>
+    <p class="rc-disc">Study tip: Arabic → Quran.com → Sunnah.com → one act. Educational only — not a fatwa.</p>
   </section>
 
-  <!-- Samiʿnā -->
-  <section class="cs-plaque" id="samina-verse-card" data-rrra="reminder">
-    <h2>Daily command-verse — Samiʿnā wa aṭaʿnā</h2>
-    <p class="lead">We hear and we obey. One command, one obedience today.</p>
-    <p class="td-src" id="samina-ref">Qurʾān 4:80 · educational only</p>
-    <p class="arabic" id="samina-ar" dir="rtl" lang="ar">مَّن يُطِعِ ٱلرَّسُولَ فَقَدْ أَطَاعَ ٱللَّهَ</p>
-    <p id="samina-en" class="lead">He who obeys the Messenger has obeyed Allah; but those who turn away — We have not sent you over them as a guardian.</p>
-    <div class="btn-row">
-      <button type="button" id="samina-another">Another verse</button>
-      <a class="cs-btn soft" id="samina-open" href="https://quran.com/4/80" target="_blank" rel="noopener">Open on Quran.com</a>
+  <section class="rc-card" id="rc-names">
+    <p class="rc-kicker">Beautiful Names</p>
+    <h2>Living with the Names</h2>
+    <p class="rc-ar" id="rc-name-ar" dir="rtl" lang="ar">الرَّحْمَٰنُ</p>
+    <p class="rc-en" id="rc-name-en" style="font-weight:700;color:#f3e2a8">ar-Raḥmān</p>
+    <p class="rc-lead" id="rc-name-mean">The Entirely Merciful</p>
+    <p class="rc-disc">Today’s act — not a ruling: <span id="rc-name-deed">Speak to someone with gentleness today.</span></p>
+    <div class="rc-actions">
+      <button type="button" class="rc-btn" data-rc="name-next">Another Name</button>
     </div>
-    <p class="disc">Educational only — not a fatwa. Offline bank — no fetch for rotation.</p>
   </section>
 
-  <!-- Prophetic spark -->
-  <section class="cs-plaque" id="prophetic-spark-card" data-rrra="reminder">
-    <h2>Prophetic spark · ḥadīth &amp; seerah</h2>
-    <p class="lead">One graded report · one seerah note. Verify on Sunnah.com.</p>
-    <p class="td-src" id="spark-kind">Ḥadīth · educational only</p>
-    <p id="spark-text" style="font-size:1.05rem;margin:0.4rem 0">The strong person is the one who controls himself when angry.</p>
-    <p class="td-src" id="spark-src">Ṣaḥīḥ · Bukhārī 6114 · Muslim 2609 — verify on Sunnah.com</p>
-    <p id="spark-seerah" class="lead">Seerah note: He ﷺ taught strength as self-control — not striking in anger.</p>
-    <div class="btn-row">
-      <button type="button" id="spark-another">Another</button>
-      <a class="cs-btn soft" href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>
+  <section class="rc-card" id="rc-commands">
+    <p class="rc-kicker">Commands · Samiʿnā wa aṭaʿnā</p>
+    <h2>Allah’s address to the believers</h2>
+    <p class="rc-src" id="rc-cmd-ref">Qurʾān 2:152 · educational only</p>
+    <p class="rc-ar" id="rc-cmd-ar" dir="rtl" lang="ar">فَاذْكُرُونِي أَذْكُرْكُمْ</p>
+    <p class="rc-en" id="rc-cmd-en">So remember Me; I will remember you.</p>
+    <p class="rc-disc">Today’s act — not a ruling: <span id="rc-cmd-deed">Sit one minute in dhikr after the next ṣalāh.</span></p>
+    <div class="rc-actions">
+      <button type="button" class="rc-btn" data-rc="cmd-next">Next command</button>
+      <a class="rc-btn soft" id="rc-cmd-link" href="https://quran.com/2/152" target="_blank" rel="noopener">Open on Quran.com</a>
     </div>
-    <p class="disc">Educational only — not a fatwa. Prefer grade · collection · number.</p>
   </section>
 
-  <!-- Prophet’s name -->
-  <section class="cs-plaque" id="prophet-name-section" data-rrra="reminder">
+  <section class="rc-card" id="rc-spark">
+    <p class="rc-kicker">Prophetic spark</p>
+    <h2>A saying of the Prophet ﷺ</h2>
+    <p class="rc-en" id="rc-spark-text" style="font-size:1.05rem">Actions are but by intention…</p>
+    <p class="rc-src" id="rc-spark-src">Ṣaḥīḥ · Bukhārī 1 · Muslim 1907 · verify on Sunnah.com</p>
+    <p class="rc-disc">Today’s act — not a ruling: <span id="rc-spark-deed">Renew intention before your next ordinary task.</span></p>
+    <div class="rc-actions">
+      <button type="button" class="rc-btn" data-rc="spark-next">Another spark</button>
+    </div>
+  </section>
+
+  <section class="rc-card" id="rc-pname">
+    <p class="rc-kicker">Prophet ﷺ</p>
     <h2>Daily Name of the Prophet ﷺ</h2>
-    <p class="lead">One name from the Qurʾān and authentic reports — with meaning. Educational; not a fixed “99” claim.</p>
-    <p class="arabic" id="pname-ar" dir="rtl" lang="ar">الأَمِين</p>
-    <p id="pname-en" style="font-weight:700;color:#f3e2a8">al-Amīn</p>
-    <p id="pname-meaning" class="lead">The Trustworthy — honesty that framed his call.</p>
-    <div class="btn-row">
-      <button type="button" id="pname-another">Another Name</button>
-      <a class="cs-btn soft" href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>
+    <p class="rc-ar" id="rc-pname-ar" dir="rtl" lang="ar">مُحَمَّدٌ</p>
+    <p class="rc-en" id="rc-pname-en" style="font-weight:700;color:#f3e2a8">Muḥammad</p>
+    <p class="rc-lead" id="rc-pname-note">The praised one ﷺ.</p>
+    <div class="rc-actions">
+      <button type="button" class="rc-btn" data-rc="pname-next">Another name</button>
     </div>
-    <p class="disc">Educational only — not a fatwa.</p>
+    <p class="rc-disc">Send ṣalawāt · educational only — not a fatwa.</p>
   </section>
 
-  <!-- Door: Tafsīr -->
-  <!-- Door: Tafsīr studio (complete · calm · offline) -->
-
-<section class="cs-plaque cs-plaque-glass cs-plaque-rich ts-studio" id="tafseer-studio-card" data-rrra="reminder" data-visibility="required" data-enrichment="tafseer-studio-card-v1">
-  <!-- paint targets for R12/R3 (never hide the studio) -->
-
-
-
-
-<header class="ts-head">
-    <div class="ts-head-ico" aria-hidden="true">📖</div>
-    <div>
-      <h2>Tafsīr studio · deep learning</h2>
-      <p class="lead">A full path for one āyah: read · understand · act · go deeper. Educational only — not a fatwa.</p>
+  <!-- Tafsīr studio · section card -->
+  <section class="rc-card" id="rc-tafseer">
+    <p class="rc-kicker">Tafsīr studio · deep learning</p>
+    <h2>One āyah path</h2>
+    <p class="rc-lead">Read · understand · act · go deeper. Educational only — not a fatwa.</p>
+    <div class="rc-chips">
+      <span class="rc-chip">Live āyah first</span>
+      <span class="rc-chip">Offline bank</span>
+      <span class="rc-chip">Not a fatwa</span>
     </div>
-  </header>
+    <div class="ts-tabs" role="tablist" aria-label="Tafsīr sections">
+      <button type="button" class="ts-tab is-on" data-ts-tab="live">1 · Live āyah</button>
+      <button type="button" class="ts-tab" data-ts-tab="path">2 · Path</button>
+      <button type="button" class="ts-tab" data-ts-tab="tools">3 · Tools</button>
+    </div>
 
-  <nav class="ts-tabs" role="tablist" aria-label="Tafsīr studio sections">
-    <button type="button" class="ts-tab is-on" data-ts-tab="live" role="tab" aria-selected="true">1 · Live āyah</button>
-    <button type="button" class="ts-tab" data-ts-tab="path" role="tab" aria-selected="false">2 · Learning path</button>
-    <button type="button" class="ts-tab" data-ts-tab="reflect" role="tab" aria-selected="false">3 · Reflect &amp; act</button>
-    <button type="button" class="ts-tab" data-ts-tab="shelf" role="tab" aria-selected="false">4 · Teacher shelf</button>
-    <button type="button" class="ts-tab" data-ts-tab="tools" role="tab" aria-selected="false">5 · Tools</button>
-  </nav>
+    <div class="ts-panel" data-ts-panel="live">
+      <p class="rc-src" id="rc-ayah-ref">Qurʾān 1:5 · educational only</p>
+      <p class="rc-ar" id="rc-ayah-ar" dir="rtl" lang="ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</p>
+      <p class="rc-en" id="rc-ayah-en">It is You we worship and You we ask for help.</p>
+      <div class="rc-callout">
+        <strong>Focus:</strong> <span id="rc-ayah-note">Worship and reliance are paired.</span><br/>
+        <strong>Today’s act — not a ruling:</strong> <span id="rc-ayah-deed">Before a task, say: I seek help from Allah alone.</span>
+      </div>
+      <div class="rc-actions">
+        <button type="button" class="rc-btn" data-rc="ayah-next">Another āyah</button>
+        <a class="rc-btn soft" id="rc-ayah-quran" href="https://quran.com/1/5" target="_blank" rel="noopener">Quran.com</a>
+        <a class="rc-btn soft" id="rc-ayah-tafsir" href="https://quran.com/1/5/tafsirs" target="_blank" rel="noopener">Tafsīrs</a>
+      </div>
+    </div>
 
-  <!-- ========== 1 LIVE ========== -->
-  <div class="ts-panel is-on" data-ts-panel="live" role="tabpanel">
-    <p class="ts-kicker">Read slowly · translation is a door</p>
-    <div class="ts-status" id="ts-live-status">Ready · educational only</div>
-    <p class="td-src" id="tafseer-live-ref">Qur’an 1:5 · educational only</p>
-    <div class="arabic ts-ayah" id="tafseer-live-ar" dir="rtl" lang="ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div>
-    <p id="tafseer-live-en" class="ts-en">It is You we worship and You we ask for help.</p>
-    <div class="ts-callout">
-      <strong>How to use this tab</strong>
-      <ol>
-        <li>Read the Arabic once, even slowly.</li>
+    <div class="ts-panel" data-ts-panel="path" hidden>
+      <p class="rc-kicker">Guided path</p>
+      <p class="rc-src" id="rc-path-ref">Qurʾān 1:5</p>
+      <p class="rc-ar" id="rc-path-ar" dir="rtl" lang="ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</p>
+      <p class="rc-en" id="rc-path-en">It is You we worship and You we ask for help.</p>
+      <ol class="rc-lead" style="padding-left:1.2rem">
+        <li>Read the Arabic slowly.</li>
         <li>Read the English for orientation — not as full tafsīr.</li>
-        <li>Open word-by-word for one difficult word.</li>
-        <li>Open tafsir.app for a short classical note on this āyah.</li>
+        <li>Do the small act: <strong id="rc-path-deed">Before a task, say: I seek help from Allah alone.</strong></li>
+        <li>Verify with Quran.com and a local teacher.</li>
       </ol>
+      <p class="rc-disc">Educational only — not a fatwa.</p>
     </div>
-    <div class="ts-actions">
-      <button type="button" class="ts-btn primary" id="live-tafsir-new">New ayah</button>
-      <button type="button" class="ts-btn" id="ts-live-today">Today’s ayah</button>
-      <a class="ts-btn ghost" id="tafseer-live-full" href="https://quran.com/1/5" target="_blank" rel="noopener">Quran.com</a>
-      <a class="ts-btn ghost" id="tafseer-live-tafsir" href="https://tafsir.app/1/5" target="_blank" rel="noopener">tafsir.app</a>
-      <a class="ts-btn ghost" id="tafseer-live-corpus" href="https://corpus.quran.com/wordbyword.jsp?chapter=1&amp;verse=5" target="_blank" rel="noopener">Word-by-word</a>
-    </div>
-    <p class="disc">Translation is not full tafsīr. Educational only — not a fatwa.</p>
-  </div>
 
-  <!-- ========== 2 PATH ========== -->
-  <div class="ts-panel" data-ts-panel="path" role="tabpanel" hidden>
-    <p class="ts-kicker">Guided path · āyah → meaning → practice</p>
-    <p class="td-src" id="deep-path-ref">Path āyah · educational only</p>
-    <div class="arabic ts-ayah" id="deep-path-ar" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-    <p id="deep-path-en" class="ts-en">In the name of Allah, the Entirely Merciful, the Especially Merciful.</p>
-    <div class="ts-frame" id="deep-path-frame-box">
-      <p id="deep-path-frame" class="lead">Begin with His name. Translation is a door, not the whole house of meaning.</p>
-    </div>
-    <div class="ts-steps">
-      <div class="ts-step"><span>1</span><div><strong>Recite</strong><p>Read the Arabic of the path āyah once with presence.</p></div></div>
-      <div class="ts-step"><span>2</span><div><strong>Word help</strong><p>Open word-by-word; learn one root or hard word only.</p></div></div>
-      <div class="ts-step"><span>3</span><div><strong>Short tafsīr</strong><p>Read a brief note on tafsir.app for this āyah — not a binge playlist.</p></div></div>
-      <div class="ts-step"><span>4</span><div><strong>One deed</strong><p id="deep-path-deed"><strong>One way to act — not a ruling:</strong> Say the basmalah aloud before your next task.</p></div></div>
-    </div>
-    <div class="ts-actions">
-      <button type="button" class="ts-btn primary" id="deep-path-new">New path āyah</button>
-      <a class="ts-btn ghost" id="deep-path-quran" href="https://quran.com/1/1" target="_blank" rel="noopener">Quran.com</a>
-      <a class="ts-btn ghost" id="deep-path-tafsir" href="https://tafsir.app/1/1" target="_blank" rel="noopener">tafsir.app</a>
-      <a class="ts-btn ghost" id="deep-path-corpus" href="https://corpus.quran.com/wordbyword.jsp?chapter=1&amp;verse=1" target="_blank" rel="noopener">Word grammar</a>
-    </div>
-    <p class="ts-flow"><strong>Wider flow:</strong> Qur’an command → Sunnah practice → Beautiful Name matching the deed → one small act.</p>
-  </div>
-
-  <!-- ========== 3 REFLECT ========== -->
-  <div class="ts-panel" data-ts-panel="reflect" role="tabpanel" hidden>
-    <p class="ts-kicker">Reflect · write · act (on-device only)</p>
-    <p class="lead">Use the live āyah above. These prompts are educational — not a spiritual grade.</p>
-    <div class="ts-prompts">
-      <label class="ts-prompt">What is one word that stopped you?
-        <textarea id="ts-prompt-1" rows="2" placeholder="Optional private note…"></textarea>
-      </label>
-      <label class="ts-prompt">What does this āyah ask you to do or leave?
-        <textarea id="ts-prompt-2" rows="2" placeholder="Optional private note…"></textarea>
-      </label>
-      <label class="ts-prompt">One action before sleep (not a ruling)
-        <textarea id="ts-prompt-3" rows="2" placeholder="e.g. ask Allah alone for help once…"></textarea>
-      </label>
-    </div>
-    <div class="ts-actions">
-      <button type="button" class="ts-btn primary" id="ts-save-notes">Save notes on this device</button>
-      <button type="button" class="ts-btn" id="ts-clear-notes">Clear</button>
-    </div>
-    <p class="disc" id="ts-notes-status">Notes stay in localStorage on this device unless you export them.</p>
-  </div>
-
-  <!-- ========== 4 SHELF ========== -->
-  <div class="ts-panel" data-ts-panel="shelf" role="tabpanel" hidden>
-    <p class="ts-kicker">Teacher shelf · verify independently</p>
-    <h3 class="ts-subh">Ustazah Najiha Hashmi · lesson shelf</h3>
-    <ul class="ts-list">
-      <li><strong>How to use:</strong> one lesson → notes → one deed. Not a binge queue.</li>
-      <li><strong>Source care:</strong> prefer lessons that cite āyah and authentic reports.</li>
-      <li><strong>Limit:</strong> shelf of links — not an ijāzah, not a fatwa desk, not a grade of īmān.</li>
-    </ul>
-    <div class="ts-actions">
-      <a class="ts-btn primary" href="https://www.youtube.com/results?search_query=Najiha+Hashmi+tafsir+quran" target="_blank" rel="noopener">Search lessons</a>
-      <a class="ts-btn ghost" href="https://www.arrahmah.org/" target="_blank" rel="noopener">arrahmah.org</a>
-      <a class="ts-btn ghost" href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a>
-      <a class="ts-btn ghost" href="https://seekersguidance.org" target="_blank" rel="noopener">SeekersGuidance</a>
-    </div>
-    <h3 class="ts-subh">Careful study pattern</h3>
-    <ul class="ts-list">
-      <li>Qur’an text first (Quran.com).</li>
-      <li>Word help second (corpus.quran.com).</li>
-      <li>Short tafsīr third (tafsir.app) — then stop and act.</li>
-      <li>Ask a local teacher when the text does not settle a point.</li>
-    </ul>
-    <p class="disc">Not affiliated with any teacher or seminary. Educational only — not a fatwa.</p>
-  </div>
-
-  <!-- ========== 5 TOOLS ========== -->
-  <div class="ts-panel" data-ts-panel="tools" role="tabpanel" hidden>
-    <p class="ts-kicker">Study tools · outward links</p>
-    <div class="ts-tools">
-      <a class="ts-tool" href="https://quran.com" target="_blank" rel="noopener"><strong>Quran.com</strong><span>Text · audio · translations</span></a>
-      <a class="ts-tool" href="https://tafsir.app" target="_blank" rel="noopener"><strong>tafsir.app</strong><span>Āyah-level tafsīr entries</span></a>
-      <a class="ts-tool" href="https://corpus.quran.com" target="_blank" rel="noopener"><strong>Quranic Arabic Corpus</strong><span>Word-by-word grammar</span></a>
-      <a class="ts-tool" href="https://sunnah.com" target="_blank" rel="noopener"><strong>Sunnah.com</strong><span>Graded reports</span></a>
-      <a class="ts-tool" href="https://seekersguidance.org" target="_blank" rel="noopener"><strong>SeekersGuidance</strong><span>Structured answers</span></a>
-      <a class="ts-tool" href="https://dorar.net/en" target="_blank" rel="noopener"><strong>Dorar</strong><span>Ḥadīth research aid</span></a>
-    </div>
-    <p class="disc">Path: āyah → word help → short tafsīr → one deed. Educational only — not a fatwa.</p>
-  </div>
-
-  <footer class="ts-foot">
-    Educational only — not a fatwa. Not a grade of īmān. Not affiliated with any seminary. Last reviewed Nov 2026 · Quran.com / Sunnah.com.
-  </footer>
-</section>
-
-
-
-  <!-- Door: SIQ -->
-  
-  <section class="cs-plaque cs-plaque-deep siq-suite" id="fiqh-quiz-card" data-rrra="reminder" data-visibility="required" data-enrichment="siq-merged-v1">
-    <div class="siq-hero">
-      <div class="siq-hero-text">
-        <h2>Sharia IQ &amp; Daily Fiqh</h2>
-        <p class="td-src"><strong>Educational only — not a fatwa.</strong> Self-check practice; verify every answer with authentic sources.</p>
-        <p class="lead">Train the heart and mind · on-device bank · short rounds</p>
+    <div class="ts-panel" data-ts-panel="tools" hidden>
+      <p class="rc-kicker">Study tools</p>
+      <div class="rc-chips">
+        <a class="rc-chip" href="https://quran.com" target="_blank" rel="noopener">Quran.com</a>
+        <a class="rc-chip" href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a>
+        <a class="rc-chip" href="https://corpus.quran.com" target="_blank" rel="noopener">Corpus</a>
+        <a class="rc-chip" href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>
       </div>
-    </div>
-
-    <div class="siq-tabs" role="tablist" aria-label="Quiz mode">
-      <button type="button" class="siq-tab is-active" data-siq-tab="daily" id="siq-tab-daily">Daily Fiqh</button>
-      <button type="button" class="siq-tab" data-siq-tab="iq" id="siq-tab-iq">Sharia IQ</button>
-    </div>
-
-    <div class="siq-panel is-active" data-siq-panel="daily" id="siq-panel-daily">
-      <p class="td-src">Max three questions this round · offline bank · not a fatwa</p>
-      <p class="quiz-q" id="siq-q">Loading…</p>
-      <div class="quiz-opts" id="siq-opts"></div>
-      <p class="disc" id="siq-feedback"></p>
-      <div class="btn-row">
-        <button type="button" id="siq-next">Next question</button>
-        <button type="button" class="soft" id="siq-reset">Reset round</button>
-      </div>
-      <p class="disc">Educational only · verify on Sunnah.com / Quran.com · not a fatwa</p>
-    </div>
-
-    <div class="siq-panel" data-siq-panel="iq" id="siq-panel-iq" hidden>
-      <p class="lead">Short practice index (not a secular IQ score and not a ruling).</p>
-      <p class="td-src">Same offline bank · mark misses for your own review later</p>
-      <p class="quiz-q" id="siq-iq-q">Open Daily Fiqh for the same questions, or press Next there.</p>
-      <p class="disc">Tip: answer on Daily Fiqh tab · treat misses as study prompts with a teacher.</p>
-      <div class="btn-row">
-        <button type="button" id="siq-goto-daily" class="soft">Back to Daily Fiqh</button>
-      </div>
-      <p class="disc">Educational only — not a fatwa.</p>
+      <p class="rc-disc">Outward links for study · verify independently · educational only — not a fatwa.</p>
     </div>
   </section>
 
+  <section class="rc-card" id="rc-quiz">
+    <p class="rc-kicker">Sharia IQ · Daily Fiqh</p>
+    <h2>Short practice round</h2>
+    <p class="rc-lead">Max three questions · offline bank · educational only — not a fatwa.</p>
+    <p class="quiz-q" id="rc-quiz-q">Loading…</p>
+    <div class="quiz-opts" id="rc-quiz-opts"></div>
+    <p class="rc-disc" id="rc-quiz-fb"></p>
+    <div class="rc-actions">
+      <button type="button" class="rc-btn" data-rc="quiz-next">Next question</button>
+      <button type="button" class="rc-btn soft" data-rc="quiz-reset">Reset round</button>
+    </div>
+    <p class="rc-disc">Verify on Sunnah.com / Quran.com · prefer a local teacher for rulings.</p>
+  </section>
 
-  <p class="disc" style="text-align:center;opacity:0.8;margin:0.5rem 0 0">
-    Last reviewed Nov 2026 · Quran.com / Sunnah.com · educational companion · not a fatwa.
+  <p class="rc-disc" style="text-align:center;padding:0.5rem 0 1.5rem">
+    Last reviewed Nov 2026 · Quran.com · Sunnah.com · educational companion · <strong>not a fatwa</strong>
   </p>
 
 </div>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
