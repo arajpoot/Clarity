@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion">
 <head>
-<meta name="clarity-build" content="CM21-STUDIO-SHELL-FIX-20261129"/>
+<meta name="clarity-build" content="CM21-STUDIO-PURE-ONCLICK-20261129"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Reminder · Companion</title>
@@ -530,11 +530,11 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
   </header>
 
   <nav class="ts-tabs" role="tablist" aria-label="Tafsīr studio sections">
-    <button type="button" class="ts-tab is-on" data-ts-tab="live" role="tab" aria-selected="true" onclick="try{window.ClarityTafsirStudio&&ClarityTafsirStudio.showTab('live')}catch(e){}" >1 · Live āyah</button>
-    <button type="button" class="ts-tab" data-ts-tab="path" role="tab" aria-selected="false" onclick="try{window.ClarityTafsirStudio&&ClarityTafsirStudio.showTab('path')}catch(e){}" >2 · Learning path</button>
-    <button type="button" class="ts-tab" data-ts-tab="reflect" role="tab" aria-selected="false" onclick="try{window.ClarityTafsirStudio&&ClarityTafsirStudio.showTab('reflect')}catch(e){}" >3 · Reflect &amp; act</button>
-    <button type="button" class="ts-tab" data-ts-tab="shelf" role="tab" aria-selected="false" onclick="try{window.ClarityTafsirStudio&&ClarityTafsirStudio.showTab('shelf')}catch(e){}" >4 · Teacher shelf</button>
-    <button type="button" class="ts-tab" data-ts-tab="tools" role="tab" aria-selected="false" onclick="try{window.ClarityTafsirStudio&&ClarityTafsirStudio.showTab('tools')}catch(e){}" >5 · Tools</button>
+    <button type="button" class="ts-tab is-on" data-ts-tab="live" role="tab" aria-selected="true"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">1 · Live āyah</button>
+    <button type="button" class="ts-tab" data-ts-tab="path" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">2 · Learning path</button>
+    <button type="button" class="ts-tab" data-ts-tab="reflect" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">3 · Reflect &amp; act</button>
+    <button type="button" class="ts-tab" data-ts-tab="shelf" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">4 · Teacher shelf</button>
+    <button type="button" class="ts-tab" data-ts-tab="tools" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">5 · Tools</button>
   </nav>
 
   <!-- ========== 1 LIVE ========== -->
@@ -554,8 +554,8 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
       </ol>
     </div>
     <div class="ts-actions">
-      <button type="button" class="ts-btn primary" id="live-tafsir-new" onclick="try{window.ClarityTafsirStudio&&ClarityTafsirStudio.paintLive()}catch(e){}">New ayah</button>
-      <button type="button" class="ts-btn" id="ts-live-today" onclick="try{window.ClarityTafsirStudio&&ClarityTafsirStudio.paintLive()}catch(e){}">Today’s ayah</button>
+      <button type="button" class="ts-btn primary" id="live-tafsir-new" onclick="(async function(btn){try{var pool=['1:5','2:152','2:153','2:186','13:28','14:7','16:98','17:80','18:10','20:25','21:87','25:74','33:41','39:53','94:5','112:1','2:255','4:59','3:173'];var key=pool[Math.floor(Math.random()*pool.length)];var res=await fetch('https://api.alquran.cloud/v1/ayah/'+encodeURIComponent(key)+'/editions/quran-uthmani,en.sahih',{credentials:'omit'});var data=await res.json();var eds=(data&&data.data)||[];var ar='',en='';eds.forEach(function(ed){if(!ed)return;var id=(ed.edition&&ed.edition.identifier)||'';if(id==='quran-uthmani')ar=ed.text||ar;if(/sahih|english/i.test(id))en=ed.text||en;});if(!ar&&eds[0])ar=eds[0].text||'';if(!en&&eds[1])en=eds[1].text||'';var a=document.getElementById('tafseer-live-ar');var e=document.getElementById('tafseer-live-en');var rf=document.getElementById('tafseer-live-ref');var st=document.getElementById('ts-live-status');if(a)a.textContent=ar;if(e)e.textContent=en;if(rf)rf.textContent='Qur\u2019an '+key+' \u00b7 educational only';if(st)st.textContent='Online \u00b7 Qur\u2019an '+key+' \u00b7 educational only \u2014 not a fatwa';var p=String(key).split(':');var ch=p[0]||'1',vs=p[1]||'1';var f=document.getElementById('tafseer-live-full');var t=document.getElementById('tafseer-live-tafsir');var c=document.getElementById('tafseer-live-corpus');if(f)f.href='https://quran.com/'+ch+'/'+vs;if(t)t.href='https://tafsir.app/'+ch+'/'+vs;if(c)c.href='https://corpus.quran.com/wordbyword.jsp?chapter='+ch+'&verse='+vs;}catch(err){var st2=document.getElementById('ts-live-status');if(st2)st2.textContent='Offline sample \u00b7 educational only \u2014 not a fatwa';}})(this);return false;">New ayah</button>
+      <button type="button" class="ts-btn" id="ts-live-today" onclick="(async function(btn){try{var pool=['1:5','2:152','2:153','2:186','13:28','14:7','16:98','17:80','18:10','20:25','21:87','25:74','33:41','39:53','94:5','112:1','2:255','4:59','3:173'];var key=pool[Math.floor(Math.random()*pool.length)];var res=await fetch('https://api.alquran.cloud/v1/ayah/'+encodeURIComponent(key)+'/editions/quran-uthmani,en.sahih',{credentials:'omit'});var data=await res.json();var eds=(data&&data.data)||[];var ar='',en='';eds.forEach(function(ed){if(!ed)return;var id=(ed.edition&&ed.edition.identifier)||'';if(id==='quran-uthmani')ar=ed.text||ar;if(/sahih|english/i.test(id))en=ed.text||en;});if(!ar&&eds[0])ar=eds[0].text||'';if(!en&&eds[1])en=eds[1].text||'';var a=document.getElementById('tafseer-live-ar');var e=document.getElementById('tafseer-live-en');var rf=document.getElementById('tafseer-live-ref');var st=document.getElementById('ts-live-status');if(a)a.textContent=ar;if(e)e.textContent=en;if(rf)rf.textContent='Qur\u2019an '+key+' \u00b7 educational only';if(st)st.textContent='Online \u00b7 Qur\u2019an '+key+' \u00b7 educational only \u2014 not a fatwa';var p=String(key).split(':');var ch=p[0]||'1',vs=p[1]||'1';var f=document.getElementById('tafseer-live-full');var t=document.getElementById('tafseer-live-tafsir');var c=document.getElementById('tafseer-live-corpus');if(f)f.href='https://quran.com/'+ch+'/'+vs;if(t)t.href='https://tafsir.app/'+ch+'/'+vs;if(c)c.href='https://corpus.quran.com/wordbyword.jsp?chapter='+ch+'&verse='+vs;}catch(err){var st2=document.getElementById('ts-live-status');if(st2)st2.textContent='Offline sample \u00b7 educational only \u2014 not a fatwa';}})(this);return false;">Today’s ayah</button>
       <a class="ts-btn ghost" id="tafseer-live-full" href="https://quran.com/1/5" target="_blank" rel="noopener">Quran.com</a>
       <a class="ts-btn ghost" id="tafseer-live-tafsir" href="https://tafsir.app/1/5" target="_blank" rel="noopener">tafsir.app</a>
       <a class="ts-btn ghost" id="tafseer-live-corpus" href="https://corpus.quran.com/wordbyword.jsp?chapter=1&amp;verse=5" target="_blank" rel="noopener">Word-by-word</a>
@@ -579,7 +579,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
       <div class="ts-step"><span>4</span><div><strong>One deed</strong><p id="deep-path-deed"><strong>One way to act — not a ruling:</strong> Say the basmalah aloud before your next task.</p></div></div>
     </div>
     <div class="ts-actions">
-      <button type="button" class="ts-btn primary" id="deep-path-new" onclick="try{window.ClarityTafsirStudio&&ClarityTafsirStudio.paintPath()}catch(e){}">New path āyah</button>
+      <button type="button" class="ts-btn primary" id="deep-path-new" onclick="(async function(){try{var pool=['1:1','1:5','2:152','2:153','13:28','14:7','17:80','18:10','20:25','21:87','25:74','94:5','112:1','2:255'];var key=pool[Math.floor(Math.random()*pool.length)];var res=await fetch('https://api.alquran.cloud/v1/ayah/'+encodeURIComponent(key)+'/editions/quran-uthmani,en.sahih',{credentials:'omit'});var data=await res.json();var eds=(data&&data.data)||[];var ar='',en='';eds.forEach(function(ed){if(!ed)return;var id=(ed.edition&&ed.edition.identifier)||'';if(id==='quran-uthmani')ar=ed.text||ar;if(/sahih|english/i.test(id))en=ed.text||en;});if(!ar&&eds[0])ar=eds[0].text||'';if(!en&&eds[1])en=eds[1].text||'';var a=document.getElementById('deep-path-ar');var e=document.getElementById('deep-path-en');var rf=document.getElementById('deep-path-ref');if(a)a.textContent=ar;if(e)e.textContent=en;if(rf)rf.textContent='Path ayah · Qur\u2019an '+key+' · educational only';var p=String(key).split(':');var ch=p[0]||'1',vs=p[1]||'1';var f=document.getElementById('deep-path-quran');var t=document.getElementById('deep-path-tafsir');var c=document.getElementById('deep-path-corpus');if(f)f.href='https://quran.com/'+ch+'/'+vs;if(t)t.href='https://tafsir.app/'+ch+'/'+vs;if(c)c.href='https://corpus.quran.com/wordbyword.jsp?chapter='+ch+'&verse='+vs;}catch(err){}})();return false;">New path āyah</button>
       <a class="ts-btn ghost" id="deep-path-quran" href="https://quran.com/1/1" target="_blank" rel="noopener">Quran.com</a>
       <a class="ts-btn ghost" id="deep-path-tafsir" href="https://tafsir.app/1/1" target="_blank" rel="noopener">tafsir.app</a>
       <a class="ts-btn ghost" id="deep-path-corpus" href="https://corpus.quran.com/wordbyword.jsp?chapter=1&amp;verse=1" target="_blank" rel="noopener">Word grammar</a>
@@ -653,116 +653,6 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
   </footer>
 </section>
 
-<script id="tafseer-studio-inline-boot">
-(function(w,d){
-  "use strict";
-  /* Shell-safe: works when tab HTML is injected into #cs-mount */
-  function $(id){ return d.getElementById(id); }
-  function root(){ return $("tafseer-studio-card"); }
-  function showTab(name){
-    var r = root(); if(!r) return;
-    r.querySelectorAll("[data-ts-tab]").forEach(function(b){
-      var on = b.getAttribute("data-ts-tab") === name;
-      b.classList.toggle("is-on", on);
-    });
-    r.querySelectorAll("[data-ts-panel]").forEach(function(p){
-      var on = p.getAttribute("data-ts-panel") === name;
-      p.hidden = !on;
-      p.classList.toggle("is-on", on);
-    });
-  }
-  var LIVE_POOL = ["1:5","2:152","2:153","2:186","3:173","13:28","14:7","16:98","17:80","18:10","20:25","21:87","25:74","33:41","39:53","94:5","112:1","2:255","4:59"];
-  var PATH = ["1:1","1:5","2:152","2:153","2:186","13:28","14:7","16:98","17:80","18:10","20:25","21:87","25:74","33:41","39:53","94:5","112:1","2:255"];
-  function daySeed(){ var x=new Date(); return x.getFullYear()*372+x.getMonth()*31+x.getDate(); }
-  function qurl(k){ var p=String(k).split(":"); return "https://quran.com/"+(p[0]||"1")+(p[1]?"/"+p[1]:""); }
-  function turl(k){ var p=String(k).split(":"); return "https://tafsir.app/"+(p[0]||"1")+(p[1]?"/"+p[1]:""); }
-  function curl(k){ var p=String(k).split(":"); return "https://corpus.quran.com/wordbyword.jsp?chapter="+(p[0]||"1")+"&verse="+(p[1]||"1"); }
-  function wireLive(key){
-    if($("tafseer-live-full")) $("tafseer-live-full").href=qurl(key);
-    if($("tafseer-live-tafsir")) $("tafseer-live-tafsir").href=turl(key);
-    if($("tafseer-live-corpus")) $("tafseer-live-corpus").href=curl(key);
-  }
-  function wirePath(key){
-    if($("deep-path-quran")) $("deep-path-quran").href=qurl(key);
-    if($("deep-path-tafsir")) $("deep-path-tafsir").href=turl(key);
-    if($("deep-path-corpus")) $("deep-path-corpus").href=curl(key);
-  }
-  async function ayah(key){
-    var url="https://api.alquran.cloud/v1/ayah/"+encodeURIComponent(key)+"/editions/quran-uthmani,en.sahih";
-    var res=await fetch(url,{credentials:"omit"});
-    if(!res.ok) throw new Error("ayah");
-    var data=await res.json();
-    var eds=(data&&data.data)||[];
-    var ar="", en="";
-    eds.forEach(function(ed){
-      if(!ed) return;
-      var id=(ed.edition&&ed.edition.identifier)||"";
-      if(id==="quran-uthmani") ar=ed.text||ar;
-      if(/sahih|english/i.test(id)) en=ed.text||en;
-    });
-    if(!ar&&eds[0]) ar=eds[0].text||"";
-    if(!en&&eds[1]) en=eds[1].text||"";
-    return {key:key, ar:ar, en:en};
-  }
-  async function paintLive(key){
-    key=key||LIVE_POOL[Math.abs(daySeed()+3)%LIVE_POOL.length];
-    try{
-      var a=await ayah(key);
-      if($("tafseer-live-ar")) $("tafseer-live-ar").textContent=a.ar;
-      if($("tafseer-live-en")) $("tafseer-live-en").textContent=a.en;
-      if($("tafseer-live-ref")) $("tafseer-live-ref").textContent="Qur’an "+a.key+" · educational only";
-      if($("ts-live-status")) $("ts-live-status").textContent="Online · Qur’an "+a.key+" · educational only — not a fatwa";
-      wireLive(a.key);
-    }catch(e){
-      if($("ts-live-status")) $("ts-live-status").textContent="Offline sample · educational only — not a fatwa";
-    }
-  }
-  async function paintPath(key){
-    key=key||PATH[Math.abs(daySeed()+2)%PATH.length];
-    try{
-      var a=await ayah(key);
-      if($("deep-path-ar")) $("deep-path-ar").textContent=a.ar;
-      if($("deep-path-en")) $("deep-path-en").textContent=a.en;
-      if($("deep-path-ref")) $("deep-path-ref").textContent="Path āyah · Qur’an "+a.key+" · educational only";
-      wirePath(a.key);
-    }catch(e){}
-  }
-  function bind(){
-    var r=root(); if(!r || r._tsInlineBound) return;
-    r._tsInlineBound=true;
-    r.addEventListener("click", function(ev){
-      var t=ev.target; if(!t||!t.closest) return;
-      var tab=t.closest("[data-ts-tab]");
-      if(tab && r.contains(tab)){ ev.preventDefault(); showTab(tab.getAttribute("data-ts-tab")); return; }
-      if(t.closest("#live-tafsir-new")){ ev.preventDefault(); paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]); return; }
-      if(t.closest("#ts-live-today")){ ev.preventDefault(); paintLive(LIVE_POOL[Math.abs(daySeed()+3)%LIVE_POOL.length]); return; }
-      if(t.closest("#deep-path-new")){ ev.preventDefault(); paintPath(PATH[Math.floor(Math.random()*PATH.length)]); return; }
-    });
-  }
-  async function boot(){
-    if(!root()) return false;
-    bind();
-    showTab("live");
-    await Promise.all([paintLive(), paintPath()]);
-    return true;
-  }
-  w.ClarityTafsirStudio = { showTab: showTab, paintLive: paintLive, paintPath: paintPath, boot: boot };
-  function tryBoot(){ boot().catch(function(){}); }
-  tryBoot();
-  d.addEventListener("clarity:tab-mounted", function(ev){
-    var tab=""; try{ tab=String((ev&&ev.detail&&ev.detail.tab)||"").toLowerCase(); }catch(e){}
-    if(!tab || tab==="reminder") setTimeout(tryBoot, 30);
-  });
-  /* Observe shell mount */
-  var mo=new MutationObserver(function(){ if(root() && !root()._tsInlineBound) tryBoot(); });
-  mo.observe(d.documentElement, {childList:true, subtree:true});
-  setTimeout(tryBoot, 300);
-  setTimeout(tryBoot, 1000);
-  setTimeout(tryBoot, 2500);
-})(window, document);
-</script>
-
-
  
 
 <section class="cs-plaque cs-plaque-glass" id="quiz-moved-pointer" data-rrra="reminder">
@@ -782,6 +672,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
 
 
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
