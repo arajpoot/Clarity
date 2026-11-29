@@ -1,39 +1,19 @@
-/*! companion-meme-host-v1 · Phase 2 · banner-style embed · educational only */
+/*! companion-meme-host-v1 · HK5 nuke blockers · educational only */
 (function (w, d) {
   "use strict";
-  if (w.__COMPANION_MEME_HOST_V2__) return;
+  // Allow re-boot after prior host versions
   w.__COMPANION_MEME_HOST_V2__ = true;
+  w.__COMPANION_MEME_HOST_HK5__ = true;
 
-  function norm(p) {
-    p = String(p || "dai").toLowerCase().replace(/\s+/g, "_");
-    if (p === "daily" || p === "daily_muslim") return "practicing";
-    if (p === "new" || p === "newmuslim") return "new_muslim";
-    return p;
-  }
-  function path() {
-    try {
-      var b = d.querySelector("[data-cs-path].is-active");
-      if (b) return norm(b.getAttribute("data-cs-path"));
-    } catch (e) {}
-    try {
-      return norm(localStorage.getItem("cu_companion_path_v1") || "dai");
-    } catch (e2) {}
-    return "dai";
-  }
-  function allowed() {
-    var p = path();
-    return p === "practicing" || p === "dai";
-  }
+  function frame() { return d.getElementById("cs-meme-frame"); }
+  function mount() { return d.getElementById("cs-meme-mount"); }
+  function section() { return d.getElementById("meme-section"); }
+
   function status(msg) {
     var el = d.getElementById("cs-meme-host-status");
     if (el) el.textContent = msg || "";
   }
-  function frame() {
-    return d.getElementById("cs-meme-frame");
-  }
-  function mount() {
-    return d.getElementById("cs-meme-mount");
-  }
+
   function ensureSrc() {
     var fr = frame();
     if (!fr) return;
@@ -43,31 +23,50 @@
       fr.setAttribute("src", want);
     }
   }
+
+  function forceVisible() {
+    var sec = section();
+    var m = mount();
+    var fr = frame();
+    if (sec) {
+      sec.setAttribute("data-path-gate", "open");
+      sec.removeAttribute("hidden");
+      try {
+        sec.style.removeProperty("display");
+        sec.style.setProperty("display", "block", "important");
+      } catch (e) {}
+    }
+    if (m) {
+      m.removeAttribute("hidden");
+      try {
+        m.style.removeProperty("display");
+        m.style.setProperty("display", "block", "important");
+        m.style.setProperty("min-height", "280px", "important");
+        m.style.setProperty("visibility", "visible", "important");
+        m.style.setProperty("opacity", "1", "important");
+      } catch (e2) {}
+    }
+    if (fr) {
+      try {
+        fr.style.setProperty("display", "block", "important");
+        fr.style.setProperty("width", "100%", "important");
+        fr.style.setProperty("min-height", "280px", "important");
+        fr.style.setProperty("border", "0", "important");
+      } catch (e3) {}
+    }
+    ensureSrc();
+  }
+
   function setHeightMode(mode) {
     var m = mount();
     if (!m) return;
     m.classList.remove("is-expanded", "is-compact");
     if (mode === "expand") m.classList.add("is-expanded");
     if (mode === "compact") m.classList.add("is-compact");
-    status(mode === "expand" ? "Studio expanded" : mode === "compact" ? "Studio compact" : "Studio default height");
+    status(mode === "expand" ? "Studio expanded" : "Studio ready");
   }
-    function gate() {
-    var sec = d.getElementById("meme-section");
-    var m = mount();
-    if (!sec) return;
-    var onNotes = !!(sec.getAttribute("data-rrra") === "notes" || sec.getAttribute("data-notes-home") === "meme" || (d.body && d.body.getAttribute("data-cs-tab") === "notes"));
-    /* HK4: Notes atelier always mounts; path chip advisory only */
-    sec.setAttribute("data-path-gate", "open");
-    if (m) {
-      try { m.style.removeProperty("display"); } catch (e0) {}
-    }
-    ensureSrc();
-    if (allowed()) status("Path · Daily/Daʿī · studio available");
-    else if (onNotes) status("Notes atelier · studio mounted · educational only — not a fatwa");
-    else status("Studio available on Notes · educational only — not a fatwa");
-  }
+
   function onMessage(ev) {
-    // Same-origin soft protocol for future height handshake
     try {
       if (!ev || !ev.data || typeof ev.data !== "object") return;
       if (ev.data.source !== "clarity-companion-meme") return;
@@ -80,8 +79,10 @@
       }
     } catch (e) {}
   }
+
   function boot() {
-    gate();
+    forceVisible();
+    status("Notes atelier · studio mounted · educational only — not a fatwa");
     d.addEventListener(
       "click",
       function (ev) {
@@ -92,20 +93,24 @@
           var act = actBtn.getAttribute("data-meme-host-act");
           if (act === "expand") setHeightMode("expand");
           if (act === "compact") setHeightMode("compact");
+          forceVisible();
           return;
         }
-        if (t.closest("[data-cs-path],[data-rail-tab]")) setTimeout(gate, 50);
+        if (t.closest("[data-cs-path],[data-rail-tab]")) {
+          setTimeout(forceVisible, 40);
+          setTimeout(forceVisible, 200);
+        }
       },
       true
     );
     w.addEventListener("message", onMessage);
-    var m = d.getElementById("cs-mount");
-    if (m) {
+    var root = d.getElementById("cs-mount");
+    if (root && w.MutationObserver) {
       var t = null;
       new MutationObserver(function () {
         if (t) clearTimeout(t);
-        t = setTimeout(gate, 60);
-      }).observe(m, { childList: true, subtree: true });
+        t = setTimeout(forceVisible, 50);
+      }).observe(root, { childList: true, subtree: true });
     }
     var fr = frame();
     if (fr) {
@@ -116,8 +121,12 @@
         } catch (e) {}
       });
     }
+    // Belt-and-braces against late path governance
+    setTimeout(forceVisible, 100);
+    setTimeout(forceVisible, 500);
+    setTimeout(forceVisible, 1500);
   }
+
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  w.ClarityMemeHost = { gate: gate, setHeightMode: setHeightMode, version: "P2" };
 })(window, document);

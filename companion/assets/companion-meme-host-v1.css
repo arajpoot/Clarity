@@ -92,10 +92,35 @@
     height: 90vh;
   }
 }
-/* Path gate: seeker/new — mount collapsed */
-.cs-meme-host[data-path-gate="locked"] .cs-meme-mount {
-  display: none !important;
-}
-.cs-meme-host[data-path-gate="locked"] .meme-host-note-lock {
+/* HK5: path-gate hide NUKED — mount always visible */
+/* locked rule removed HK5 */
+
+
+/* HK5 nuke blockers — force mount visible */
+.cs-meme-host,
+.cs-meme-host[data-path-gate],
+.cs-meme-host[data-path-gate="locked"],
+.cs-meme-host[data-path-gate="open"] {
   display: block !important;
+  visibility: visible !important;
+}
+.cs-meme-host .cs-meme-mount,
+.cs-meme-host[data-path-gate="locked"] .cs-meme-mount,
+#cs-meme-mount.cs-meme-mount {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 280px !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+#cs-meme-frame.cs-meme-frame {
+  display: block !important;
+  width: 100% !important;
+  min-height: 280px !important;
+  border: 0 !important;
+}
+.cs-meme-mount.is-expanded,
+.cs-meme-mount.is-expanded #cs-meme-frame {
+  min-height: 70vh !important;
 }
