@@ -1,10 +1,9 @@
-/*! tafseer-studio-v1.js · tabs · nuke blockers · open pill · 20261129TS2
+/*! tafseer-studio-v1.js · section card tabs · 20261129TS3
  * Educational only — not a fatwa
  */
 (function (w, d) {
   "use strict";
-  if (w.__TAFSEER_STUDIO_V1__ === "20261129TS2") return;
-  w.__TAFSEER_STUDIO_V1__ = "20261129TS2";
+  w.__TAFSEER_STUDIO_V1__ = "20261129TS3";
 
   function qs(sel, root) {
     try { return (root || d).querySelector(sel); } catch (e) { return null; }
@@ -13,7 +12,11 @@
     try { return Array.prototype.slice.call((root || d).querySelectorAll(sel)); } catch (e) { return []; }
   }
 
-  function nukeBlockers(root) {
+  function card() {
+    return qs("#cs-mount #tafseer-studio-card") || qs("#tafseer-studio-card");
+  }
+
+  function nuke(root) {
     if (!root) return;
     root.style.setProperty("display", "block", "important");
     root.style.setProperty("visibility", "visible", "important");
@@ -21,10 +24,27 @@
     root.style.setProperty("max-height", "none", "important");
     root.style.setProperty("overflow", "visible", "important");
     root.style.setProperty("pointer-events", "auto", "important");
-    qsa(".ts-panel.is-on, .ts-panel.is-active, .ts-tabs, .ts-tab", root).forEach(function (n) {
-      n.style.setProperty("visibility", "visible", "important");
-      n.style.setProperty("opacity", "1", "important");
+  }
+
+  function ensureDefaultPanel(root) {
+    var panels = qsa("[data-ts-panel]", root);
+    if (!panels.length) return;
+    var anyOn = panels.some(function (p) {
+      return p.classList.contains("is-on") || p.classList.contains("is-active") || !p.hidden;
     });
+    if (!anyOn) {
+      panels.forEach(function (p, i) {
+        var on = i === 0 || p.getAttribute("data-ts-panel") === "live";
+        p.hidden = !on;
+        p.classList.toggle("is-on", on);
+        p.classList.toggle("is-active", on);
+      });
+      qsa("[data-ts-tab]", root).forEach(function (b, i) {
+        var on = i === 0 || b.getAttribute("data-ts-tab") === "live";
+        b.classList.toggle("is-on", on);
+        b.classList.toggle("is-active", on);
+      });
+    }
   }
 
   function bindTabs(root) {
@@ -48,54 +68,26 @@
           p.classList.toggle("is-on", show);
           p.classList.toggle("is-active", show);
         });
-        nukeBlockers(root);
+        nuke(root);
       });
     });
   }
 
-  function enhancePill() {
-    var door = qs("#cs-mount #door-tafseer") || qs("#door-tafseer");
-    if (!door) return;
-    var sum = door.querySelector(":scope > summary") || door.querySelector("summary");
-    if (!sum || sum.getAttribute("data-pill-rich") === "1") return;
-    sum.setAttribute("data-pill-rich", "1");
-    sum.classList.add("cn-studio-pill");
-    if (!sum.querySelector(".pill-title")) {
-      sum.innerHTML =
-        '<span class="pill-ico" aria-hidden="true">📖</span>' +
-        '<span class="pill-title">Tafsīr studio · deep learning</span>' +
-        '<span class="pill-badge">Closed · calm</span>' +
-        '<span class="pill-sub">One āyah path · read · understand · act · open only when you want depth · educational only — not a fatwa</span>';
-    }
-    door.addEventListener("toggle", function () {
-      var badge = sum.querySelector(".pill-badge");
-      if (badge) badge.textContent = door.open ? "Open · focus" : "Closed · calm";
-      if (door.open) {
-        var card = qs("#tafseer-studio-card", door);
-        bindTabs(card);
-        nukeBlockers(card);
-        if (w.CompanionReminderCore && typeof w.CompanionReminderCore.paint === "function") {
-          try { w.CompanionReminderCore.paint(); } catch (e) {}
-        }
-      }
-    });
-  }
-
   function boot() {
-    enhancePill();
-    var card = qs("#cs-mount #tafseer-studio-card") || qs("#tafseer-studio-card");
-    if (card) {
-      bindTabs(card);
-      var door = qs("#cs-mount #door-tafseer") || qs("#door-tafseer");
-      if (door && door.open) nukeBlockers(card);
+    var root = card();
+    if (!root) return;
+    nuke(root);
+    ensureDefaultPanel(root);
+    bindTabs(root);
+    if (w.CompanionReminderCore && typeof w.CompanionReminderCore.paint === "function") {
+      try { w.CompanionReminderCore.paint(); } catch (e) {}
     }
   }
 
   function schedule() {
-    setTimeout(boot, 30);
-    setTimeout(boot, 200);
-    setTimeout(boot, 600);
-    setTimeout(boot, 1200);
+    [30, 150, 400, 900, 1600].forEach(function (ms) {
+      setTimeout(boot, ms);
+    });
   }
 
   d.addEventListener("clarity:tab-mounted", schedule);
@@ -111,9 +103,9 @@
 
   try {
     new MutationObserver(function () {
-      if (qs("#cs-mount #door-tafseer") || qs("#cs-mount #tafseer-studio-card")) boot();
+      if (card()) boot();
     }).observe(d.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 
-  w.TafseerStudio = { boot: boot, bindTabs: bindTabs, nuke: nukeBlockers, version: "20261129TS2" };
+  w.TafseerStudio = { boot: boot, bindTabs: bindTabs, nuke: nuke, version: "20261129TS3" };
 })(window, document);
