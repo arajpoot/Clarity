@@ -120,8 +120,7 @@
 /* strip broken text nodes leaking above banner */
 body > :not(script):first-child { }
 </style>
-<link rel="stylesheet" href="/companion/modules/tafseer-studio/tafseer-studio-v1.css?v=20261129TS3"/>
-<link rel="stylesheet" href="/companion/modules/reminder/companion-reminder-unblock-v1.css?v=20261129UB1"/>
+<link rel="stylesheet" href="/companion/modules/reminder/reminder-clean-v1.css?v=20261129CL1"/>
 </head>
 <body class="cs-shariah-quiet" data-shariah-ui="1" data-cs-tab="reminder">
 <nav class="cs-room-nav" aria-label="Clarity rooms">
@@ -303,28 +302,9 @@ body > :not(script):first-child { }
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 
-<script src="/companion/modules/reminder/companion-reminder-core-v1.js?v=20261129MERGE1" defer></script>
-<script src="/companion/modules/tafseer-studio/tafseer-studio-v1.js?v=20261129TS3" defer></script>
-<script src="/companion/modules/reminder/companion-reminder-unblock-v1.js?v=20261129UB1" defer></script>
-<script>
-/* clear mount status after tab paint · educational only — not a fatwa */
-(function(w,d){
-  function clearStatus(){
-    var s=d.getElementById("cs-mount-status");
-    if(s){ s.textContent=""; s.hidden=true; }
-  }
-  d.addEventListener("clarity:tab-mounted", clearStatus);
-  w.addEventListener("clarity:tab-mounted", clearStatus);
-  try{
-    new MutationObserver(function(){
-      var m=d.getElementById("cs-mount");
-      if(m && m.querySelector("[data-cs-mounted]")) clearStatus();
-    }).observe(d.documentElement,{childList:true,subtree:true});
-  }catch(e){}
-  setTimeout(clearStatus, 4000);
-})(window,document);
-</script>
+<script src="/companion/modules/reminder/reminder-clean-v1.js?v=20261129CL1" defer></script>
 
 </body>
 </html>
