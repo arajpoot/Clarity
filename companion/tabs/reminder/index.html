@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/companion/assets/companion-engines-v1.css?v=20261128HK2B"/>
 <link rel="stylesheet" href="/companion/assets/companion-rich-restore-v1.css?v=20261128HK2B"/>
 <link rel="stylesheet" href="/companion/assets/companion-ux-polish-hk2.css?v=20261128HK2B"/>
-<meta name="clarity-build" content="CM28-REMINDER-UNTANGLE-HK11"/>
+<meta name="clarity-build" content="CM28-REMINDER-NIGHT-HK12"/>
 
 <style id="clarity-embed-fold-css">
 .clarity-embed-fold:not([open]) .clarity-embed-body { display:none!important;height:0!important;overflow:hidden!important; }
@@ -173,28 +173,87 @@ section.cs-plaque-glass .card-commands{
 <div data-rrra="reminder" class="card card-seerah"><h2>🕊️
 </section>
 
-<section class="cs-plaque cs-plaque-glass" id="prophet-name-box" data-rrra="reminder">
-<h2>🕊️ Daily Name of the Prophet ﷺ</h2><p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.55rem;">One name each day from the Qurʾān and authentic hadith — with meaning and blessing. Educational; not a fixed “99” in every narration.</p><div class="asma-box" id="prophet-name-box"><div class="loading-msg"><span class="cs-loading-soft">Fetching from allowed educational sources…</span></div></div>
-
-<section class="cs-plaque cs-plaque-deep" id="reminder-deep-study" data-enrichment="added">
-  <h2>Deepen Reminder · study path</h2>
-  <p class="lead">Qur’an command → Prophetic practice → Name of Allah that matches the deed → one small act.</p>
-  <ul style="margin:.35rem 0;padding-left:1.2rem;font-size:.9rem">
-    <li>Qur’an: <em>yā ayyuhā alladhīna āmanū</em> — Quran.com</li>
-    <li>Sunnah: parallel action — Sunnah.com</li>
-    <li>Names: one Name → one matching deed</li>
-    <li>Tafsīr: short reliable lessons; verify the teacher</li>
-  </ul>
-  <div style="display:flex;flex-wrap:wrap;gap:.35rem">
-    <a class="cs-chip" href="https://quran.com" target="_blank" rel="noopener">Quran.com</a>
-    <a class="cs-chip" href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>
-    <a class="cs-chip" href="https://seekersguidance.org" target="_blank" rel="noopener">SeekersGuidance</a>
-    <a class="cs-chip" href="#tafseer-resources-card">Tafseer resources</a>
-  </div>
-  <p class="disc">Educational only — not a fatwa.</p>
-</section>
 <div data-rrra="reminder" class="card card-tools"
 </section>
+
+
+<section class="cs-plaque cs-plaque-glass cs-plaque-deep" id="prophet-name-section" data-rrra="reminder">
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">🕊️</span>
+    <div>
+      <h2>Daily Name of the Prophet ﷺ</h2>
+      <p class="lead">One name from the Qurʾān and authentic reports — with meaning. Educational; not a fixed “99” claim in every narration.</p>
+    </div>
+  </div>
+  <div class="prophet-name-display" id="prophet-name-display" style="display:grid;gap:.35rem;margin:.5rem 0;padding:.75rem .85rem;border-radius:14px;border:1px solid rgba(201,162,39,.3);background:rgba(0,0,0,.22)">
+    <p class="arabic" id="prophet-name-ar" lang="ar" dir="rtl" style="font-family:Amiri,serif;font-size:1.6rem;margin:0;color:#e8d5a3">الأَمِين</p>
+    <p id="prophet-name-en" style="margin:0;font-size:1.15rem;font-weight:750;color:#f3efe6">al-Amīn</p>
+    <p id="prophet-name-meaning" style="margin:0;font-size:.92rem;color:rgba(220,230,224,.9)">The Trustworthy — known among his people for honesty before and after revelation. Educational only — not a fatwa.</p>
+    <p id="prophet-name-note" class="disc" style="margin:0">ṣallā Allāhu ʿalayhi wa sallam · verify on Sunnah.com / Qur’an context</p>
+  </div>
+  <div class="asma-box" id="prophet-name-box" hidden>
+    <div class="loading-msg"><span class="cs-loading-soft">Engine slot</span></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem">
+    <button type="button" class="cs-btn" id="prophet-name-next" data-prophet-name-next>Another Name</button>
+    <button type="button" class="cs-btn" id="prophet-name-today" data-prophet-name-today>Today’s Name</button>
+    <a class="cs-btn" href="https://sunnah.com/search?q=amin" target="_blank" rel="noopener">Sunnah.com</a>
+  </div>
+  <details class="cs-plaque" style="margin-top:.55rem;padding:.5rem .65rem;border-radius:12px;border:1px solid rgba(201,162,39,.22)">
+    <summary style="cursor:pointer;font-weight:750;color:#e8d5a3">Show names shelf (educational)</summary>
+    <ul id="prophet-names-list" style="margin:.4rem 0 0;padding-left:1.1rem;font-size:.9rem;line-height:1.45">
+      <li><strong>Muḥammad</strong> — the Praised · Qur’an 3:144, 33:40, 47:2, 48:29</li>
+      <li><strong>Aḥmad</strong> — most praiseworthy · Qur’an 61:6</li>
+      <li><strong>al-Amīn</strong> — the Trustworthy · seerah / community title</li>
+      <li><strong>al-Muṣṭafā</strong> — the Chosen · educational traditional title</li>
+      <li><strong>Rasūl Allāh</strong> — Messenger of Allah · Qur’an passim</li>
+      <li><strong>an-Nabī</strong> — the Prophet · Qur’an passim</li>
+      <li><strong>Raḥmatan lil-ʿālamīn</strong> — mercy to the worlds · 21:107</li>
+      <li><strong>Ṭāhā / Yāsīn</strong> — recited as surah openings; classical discussion of reference — educational only</li>
+    </ul>
+    <p class="disc">Educational list for reflection and ṣalawāt — not an exhaustive or contested “99 names” claim.</p>
+  </details>
+</section>
+<script>
+(function(){
+  var NAMES=[
+    {ar:"الأَمِين", en:"al-Amīn", meaning:"The Trustworthy — honesty that preceded revelation and framed his call."},
+    {ar:"مُحَمَّد", en:"Muḥammad", meaning:"The Praised · named in the Qur’an (e.g. 3:144, 33:40, 48:29)."},
+    {ar:"أَحْمَد", en:"Aḥmad", meaning:"Most praiseworthy · Qur’an 61:6."},
+    {ar:"المُصْطَفَى", en:"al-Muṣṭafā", meaning:"The Chosen — traditional educational title of selection by Allah."},
+    {ar:"رَسُولُ الله", en:"Rasūl Allāh", meaning:"Messenger of Allah — the office of conveying revelation."},
+    {ar:"النَّبِيّ", en:"an-Nabī", meaning:"The Prophet — recipient of divine news for guidance."},
+    {ar:"رَحْمَةً لِّلْعَالَمِينَ", en:"Mercy to the worlds", meaning:"Mission frame · Qur’an 21:107 — mercy with truth, not softness without guidance."},
+    {ar:"الشَّاهِد", en:"ash-Shāhid", meaning:"The Witness · Qur’anic descriptions of the Messenger’s role — educational."},
+    {ar:"المُبَشِّر", en:"al-Mubashshir", meaning:"Bearer of good news · paired with warning in the Qur’an."},
+    {ar:"السِّرَاجُ المُنِير", en:"as-Sirāj al-Munīr", meaning:"The illuminating lamp · Qur’an 33:46."}
+  ];
+  var i=0;
+  function dayIndex(){
+    var d=new Date();
+    return (d.getFullYear()*372+d.getMonth()*31+d.getDate()) % NAMES.length;
+  }
+  function paint(idx){
+    i=((idx%NAMES.length)+NAMES.length)%NAMES.length;
+    var n=NAMES[i];
+    var ar=document.getElementById("prophet-name-ar");
+    var en=document.getElementById("prophet-name-en");
+    var me=document.getElementById("prophet-name-meaning");
+    if(ar) ar.textContent=n.ar;
+    if(en) en.textContent=n.en;
+    if(me) me.textContent=n.meaning+" Educational only — not a fatwa.";
+  }
+  function boot(){
+    paint(dayIndex());
+    var n=document.getElementById("prophet-name-next");
+    var t=document.getElementById("prophet-name-today");
+    if(n) n.addEventListener("click", function(){ paint(i+1); });
+    if(t) t.addEventListener("click", function(){ paint(dayIndex()); });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
 
 <section class="cs-plaque cs-plaque-glass cs-plaque-deep" id="reminder-deep-study" data-rrra="reminder">
   <h2>Deepen Reminder · study path</h2>
@@ -213,47 +272,13 @@ section.cs-plaque-glass .card-commands{
   </div>
   <p class="disc">Educational only — not a fatwa.</p>
 </section>
-<div data-rrra="reminder" class="card card-tools" id="ilm-pathway-card" style="border-top:3px solid var(--accent)">
-<details id="ilm-pathway-details" class="ilm-pathway-details">
-<summary class="ilm-pathway-summary">
-  <span class="ilm-sum-icon" aria-hidden="true">🗺️</span>
-  <span class="ilm-sum-text">
-    <strong>Ilm Pathway — 7-day starter</strong>
-    <span class="ilm-sum-meta" id="ilm-pathway-summary-meta">Tap to open · one focus per day</span>
-  </span>
-  <span class="ilm-sum-chevron" aria-hidden="true">▾</span>
-</summary>
-<div class="ilm-pathway-body">
-  <p style="font-size:.88rem;color:var(--text-muted);margin:0 0 .5rem">A light weekly path: one focus per day. Mark done on this device. Pairs with the stack above.</p>
-  <div id="ilm-pathway-list"></div>
-  <button type="button" class="btn-soft" style="margin-top:.5rem" onclick="ilmPathwayReset()">Reset week</button>
+<button type="button" class="btn-soft" style="margin-top:.5rem" onclick="ilmPathwayReset()">Reset week</button>
 </div>
 </details>
 </div>
-<div data-rrra="reminder" class="card card-tafseer" 
-<div data-rrra="reminder" class="card card-tafseer" 
-<div data-rrra="reminder" class="card card-tafseer" id="tafseer-resources-card">
-  <h2 data-i18n="tafseer_res">Tafseer Resources</h2>
-  <div class="deep-learn"><strong>Tafsīr libraries</strong>
-  <a href="https://corpus.quran.com" target="_blank" rel="noopener">word grammar</a> ·
-  <a href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a> ·
-  <a href="https://islamqa.info" target="_blank" rel="noopener">fiqh of the ayah</a>.
-  </div>
-  <p class="td-src" style="font-size:.82rem;margin:.4rem 0 0">Educational only — verify with a local scholar. Ustazah Najiha lessons and video shelf sit in <a href="#tafseer-deep-learning">Tafseer · deep learning</a> and the tracker below.</p>
+<p class="td-src" style="font-size:.82rem;margin:.4rem 0 0">Educational only — verify with a local scholar. Ustazah Najiha lessons and video shelf sit in <a href="#tafseer-deep-learning">Tafseer · deep learning</a> and the tracker below.</p>
 </div>
 
-<div data-rrra="reminder" class="card card-tafseer" id="najiha-tafseer-card">
-<details id="najiha-tafseer-details">
-<summary>
-  <h2 style="display:inline;font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--accent);margin:0">Tafseer by Ustazah Najiha Hashmi</h2>
-  <span style="font-weight:600;opacity:.8;font-size:.8em;margin-left:.35rem">(tap to expand)</span>
-</summary>
-<div class="najiha-body">
-<p style="margin-bottom:0.75rem;font-size:0.94rem">
- From <strong>ArRahmah Islamic Institute</strong>. Track the lessons you study. Progress is saved only on this device.
-</p>
-<div class="tafseer-progress"><strong>Lessons studied:</strong> <span id="tafseer-count">0</span><br>
-<span id="tafseer-last" style="font-size:0.86rem;color:#666;"></span></div>
 <div style="margin-bottom:0.85rem;">
 <label style="font-size:0.88rem;color:#555;">Select a lesson:</label>
 <select id="tafseer-select" onchange="focusTafseerLesson(this.value)" style="margin-top:0.35rem;">
@@ -271,49 +296,6 @@ section.cs-plaque-glass .card-commands{
 
 
 <!-- TAFSEER deep learning · Archive3 form · enrichment: added · Bismillah -->
-<section class="cs-plaque cs-plaque-deep p4-glory-rail" id="tafseer-deep-learning" data-rrra="reminder" data-enrichment="added" data-cs-primary="1" data-p5-deep="tafseer">
-  <div class="cs-plaque-head">
-    <span class="cs-ico a3-ico" aria-hidden="true">📖</span>
-    <div>
-      <h2>Tafseer · deep learning</h2>
-      <p class="lead">Study shelf · libraries · ArRahmah lessons. Verify with Qur’an, Sunnah, and a local scholar. <strong>Educational only — not a fatwa.</strong></p>
-    </div>
-  </div>
-  <div class="p4-glory-chips" style="margin:.55rem 0">
-    <a href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a>
-    <a href="https://corpus.quran.com" target="_blank" rel="noopener">Word grammar</a>
-    <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a>
-    <a href="https://www.arrahmah.org/" target="_blank" rel="noopener">arrahmah.org</a>
-    <a href="https://www.youtube.com/c/arrahmahislamicinstitute" target="_blank" rel="noopener">ArRahmah YouTube</a>
-  </div>
-  <details class="clarity-embed-fold" open>
-    <summary>▶ Ustazah Najiha Hashmi · sample lesson playlist (ArRahmah)</summary>
-    <div class="clarity-embed-body" style="margin-top:.55rem">
-      <iframe
-        loading="lazy"
-        src="https://www.youtube-nocookie.com/embed/videoseries?list=PLVnvYMcW6CAEZSZcuwfeTO7EdqpPS3_qs&amp;rel=0"
-        width="100%"
-        height="280"
-        title="Ustazah Najiha Hashmi — Tafseer lessons"
-        allowfullscreen
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        style="border:0;border-radius:12px;background:#0a101c"
-      ></iframe>
-      <p class="edu" style="font-size:.75rem;margin-top:.4rem">Educational only — not a fatwa · progress tools in the card above · verify with a local scholar</p>
-    </div>
-  </details>
-  <details class="clarity-embed-fold" style="margin-top:.45rem">
-    <summary>▶ More study doors</summary>
-    <ul class="cs-list" style="font-size:.88rem;margin:.5rem 0">
-      <li><a href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a> — word &amp; ayah tools</li>
-      <li><a href="https://quran.com" target="_blank" rel="noopener">quran.com</a> — read &amp; listen</li>
-      <li><a href="https://www.arrahmah.org/" target="_blank" rel="noopener">arrahmah.org</a> — institute courses</li>
-      <li><a href="https://islamqa.info" target="_blank" rel="noopener">islamqa.info</a> — fiqh of the ayah (verify)</li>
-    </ul>
-  </details>
-</section>
-
-
 <!-- Meme SoT host · isolated · untangled from Tafseer · Bismillah -->
 
 <script src="/companion/modules/clarity-callig-nuke-v1.js?v=20261127NUKE2"></script>
@@ -333,6 +315,66 @@ section.cs-plaque-glass .card-commands{
 <strong>
 </div>
 <strong>Atelier moved</strong> · Meme Studio and Calligraphy practice pad now live on the <strong>Notes</strong> tab (linked migration). Educational only — not a fatwa.</p>
+</section>
+
+
+
+<section class="cs-plaque cs-plaque-glass" id="ilm-pathway-card" data-rrra="reminder">
+<details id="ilm-pathway-details" class="ilm-pathway-details">
+<summary class="ilm-pathway-summary">
+  <span class="ilm-sum-icon" aria-hidden="true">🗺️</span>
+  <span class="ilm-sum-text">
+    <strong>Ilm Pathway — 7-day starter</strong>
+    <span class="ilm-sum-meta" id="ilm-pathway-summary-meta">Tap to open · one focus per day</span>
+  </span>
+  <span class="ilm-sum-chevron" aria-hidden="true">▾</span>
+</summary>
+<div class="ilm-pathway-body">
+  <p style="font-size:.88rem;color:var(--text-muted);margin:0 0 .5rem">A light weekly path: one focus per day. Mark done on this device. Pairs with the stack above.</p>
+  <div id="ilm-pathway-list"></div>
+  <button type="button" class="btn-soft" style="margin-top:.5rem" onclick="ilmPathwayReset()">Reset week</button>
+</div>
+</details>
+</div>
+<div data-rrra="reminder" class="card card-tafseer" 
+<div data-rrra="reminder" class="card card-tafseer" 
+<div data-rrra="reminder" class="card card-tafseer"
+</section>
+<section class="cs-plaque cs-plaque-glass" id="tafseer-resources-card" data-rrra="reminder">
+  <h2>Tafseer Resources</h2>
+  <p class="lead">Libraries for word, tafsīr, and careful fiqh of the āyah. Verify with a local scholar.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0">
+    <a class="cs-chip" href="https://corpus.quran.com" target="_blank" rel="noopener">Word grammar</a>
+    <a class="cs-chip" href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a>
+    <a class="cs-chip" href="https://quran.com" target="_blank" rel="noopener">quran.com</a>
+    <a class="cs-chip" href="https://islamqa.info" target="_blank" rel="noopener">IslamQA</a>
+    <a class="cs-chip" href="#tafseer-deep-learning">Deep learning shelf</a>
+  </div>
+  <p class="disc">Educational only — not a fatwa.</p>
+</section>
+<section class="cs-plaque cs-plaque-glass" id="najiha-tafseer-card" data-rrra="reminder">
+  <details id="najiha-tafseer-details" open>
+    <summary style="cursor:pointer;font-weight:750;color:#e8d5a3;font-size:1.1rem">Tafseer by Ustazah Najiha Hashmi</summary>
+    <p class="lead" style="margin:.45rem 0">Lesson shelf — unfold videos when you have focus time. Prefer verified teachers; confirm with Qur’an, Sunnah, and a local scholar.</p>
+    <div class="p4-glory-chips" style="display:flex;flex-wrap:wrap;gap:.35rem">
+      <a class="cs-chip" href="https://www.youtube.com/results?search_query=Najiha+Hashmi+tafsir" target="_blank" rel="noopener">Search lessons</a>
+      <a class="cs-chip" href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a>
+      <a class="cs-chip" href="#tafseer-deep-learning">More deep learning</a>
+    </div>
+    <p class="disc">Educational only — not a fatwa.</p>
+  </details>
+</section>
+<section class="cs-plaque cs-plaque-glass cs-plaque-deep" id="tafseer-deep-learning" data-rrra="reminder" data-enrichment="added">
+  <h2>Tafseer · deep learning</h2>
+  <p class="lead">Study shelf · libraries · careful teachers. Educational only — not a fatwa.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0">
+    <a class="cs-chip" href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a>
+    <a class="cs-chip" href="https://corpus.quran.com" target="_blank" rel="noopener">Word grammar</a>
+    <a class="cs-chip" href="https://quran.com" target="_blank" rel="noopener">quran.com</a>
+    <a class="cs-chip" href="https://seekersguidance.org" target="_blank" rel="noopener">SeekersGuidance</a>
+  </div>
+  <p style="font-size:.9rem;margin:.35rem 0">Path: read the āyah → word help → short tafsīr → one action. Avoid binge-playing unvetted clips.</p>
+  <p class="disc">Educational only — not a fatwa.</p>
 </section>
 
 <div data-rrra="reminder" data-siq-home="reminder" class="card card-tools siq-suite cs-plaque-deep" id="fiqh-quiz-card" data-disc="1" style="border-top:3px solid var(--gold,#d4b45a)">
