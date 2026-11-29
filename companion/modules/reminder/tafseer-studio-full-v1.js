@@ -210,6 +210,14 @@
   }
 
   d.addEventListener("clarity:tab-mounted", onMount);
+  try {
+    new MutationObserver(function(){
+      var c=d.getElementById("tafseer-studio-card");
+      if(c && !c._tsBound && !c._tsInlineBound) boot();
+    }).observe(d.documentElement,{childList:true,subtree:true});
+  } catch (e) {}
+  setTimeout(function(){ try{boot()}catch(e){} }, 500);
+  setTimeout(function(){ try{boot()}catch(e){} }, 2000);
   w.addEventListener("clarity:tab-mounted", onMount);
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
