@@ -209,6 +209,39 @@ details.cn-door[open] > summary {
   font-size: 0.92rem;
 }
 
+
+/* SIQ merged card */
+#fiqh-quiz-card.siq-suite {
+  width: 100%; max-width: none; box-sizing: border-box;
+  border-top: 3px solid rgba(212, 180, 90, 0.85);
+}
+#fiqh-quiz-card .siq-hero h2 {
+  margin: 0 0 0.25rem;
+  color: #e8d5a3;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+}
+#fiqh-quiz-card .siq-tabs {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.65rem 0 0.75rem;
+}
+#fiqh-quiz-card .siq-tab {
+  appearance: none; border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: rgba(0, 0, 0, 0.35); color: #e7efe9;
+  font: inherit; font-size: 0.75rem; font-weight: 700;
+  padding: 0.35rem 0.8rem; cursor: pointer;
+}
+#fiqh-quiz-card .siq-tab.is-active {
+  background: #1e7d5e; color: #fff; border-color: rgba(201, 162, 39, 0.5);
+}
+#fiqh-quiz-card .siq-panel[hidden] { display: none !important; }
+#fiqh-quiz-card .quiz-q { margin: 0.5rem 0; font-weight: 700; }
+#fiqh-quiz-card .quiz-opts { display: flex; flex-direction: column; gap: 0.35rem; }
+#fiqh-quiz-card .quiz-opts button {
+  text-align: left; width: 100%;
+  background: rgba(0, 0, 0, 0.35);
+}
+
 </style>
 <link rel="stylesheet" href="/companion/modules/tafseer-studio/tafseer-studio-v1.css?v=20261129TS3"/>
 
@@ -294,7 +327,7 @@ details.cn-door[open] > summary {
       <a class="cs-chip" href="#prophetic-spark-card">Spark</a>
       <a class="cs-chip" href="#prophet-name-section">Prophet ﷺ</a>
       <a class="cs-chip" href="#tafseer-studio-card">Tafsīr studio</a>
-      <a class="cs-chip" href="#door-siq">Quiz</a>
+      <a class="cs-chip" href="#fiqh-quiz-card">Quiz</a>
     </div>
     <p class="disc">Study tip: Arabic → Quran.com → Sunnah.com → one act. Educational only — not a fatwa.</p>
   </section>
@@ -517,20 +550,45 @@ details.cn-door[open] > summary {
 
 
   <!-- Door: SIQ -->
-  <details class="cn-door" id="door-siq">
-    <summary>Sharia IQ — short self-check · not a fatwa</summary>
-    <p class="lead">Max three questions. Verify every answer with authentic sources.</p>
-    <div id="siq-stage">
+  
+  <section class="cs-plaque cs-plaque-deep siq-suite" id="fiqh-quiz-card" data-rrra="reminder" data-visibility="required" data-enrichment="siq-merged-v1">
+    <div class="siq-hero">
+      <div class="siq-hero-text">
+        <h2>Sharia IQ &amp; Daily Fiqh</h2>
+        <p class="td-src"><strong>Educational only — not a fatwa.</strong> Self-check practice; verify every answer with authentic sources.</p>
+        <p class="lead">Train the heart and mind · on-device bank · short rounds</p>
+      </div>
+    </div>
+
+    <div class="siq-tabs" role="tablist" aria-label="Quiz mode">
+      <button type="button" class="siq-tab is-active" data-siq-tab="daily" id="siq-tab-daily">Daily Fiqh</button>
+      <button type="button" class="siq-tab" data-siq-tab="iq" id="siq-tab-iq">Sharia IQ</button>
+    </div>
+
+    <div class="siq-panel is-active" data-siq-panel="daily" id="siq-panel-daily">
+      <p class="td-src">Max three questions this round · offline bank · not a fatwa</p>
       <p class="quiz-q" id="siq-q">Loading…</p>
       <div class="quiz-opts" id="siq-opts"></div>
       <p class="disc" id="siq-feedback"></p>
       <div class="btn-row">
         <button type="button" id="siq-next">Next question</button>
-        <button type="button" class="soft" id="siq-reset">Reset</button>
+        <button type="button" class="soft" id="siq-reset">Reset round</button>
       </div>
+      <p class="disc">Educational only · verify on Sunnah.com / Quran.com · not a fatwa</p>
     </div>
-    <p class="disc">Practice index only — not a secular IQ number and not a ruling.</p>
-  </details>
+
+    <div class="siq-panel" data-siq-panel="iq" id="siq-panel-iq" hidden>
+      <p class="lead">Short practice index (not a secular IQ score and not a ruling).</p>
+      <p class="td-src">Same offline bank · mark misses for your own review later</p>
+      <p class="quiz-q" id="siq-iq-q">Open Daily Fiqh for the same questions, or press Next there.</p>
+      <p class="disc">Tip: answer on Daily Fiqh tab · treat misses as study prompts with a teacher.</p>
+      <div class="btn-row">
+        <button type="button" id="siq-goto-daily" class="soft">Back to Daily Fiqh</button>
+      </div>
+      <p class="disc">Educational only — not a fatwa.</p>
+    </div>
+  </section>
+
 
   <p class="disc" style="text-align:center;opacity:0.8;margin:0.5rem 0 0">
     Last reviewed Nov 2026 · Quran.com / Sunnah.com · educational companion · not a fatwa.
