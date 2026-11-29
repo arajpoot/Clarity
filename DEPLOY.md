@@ -1,7 +1,16 @@
-# CM12CLEAN
+# Full deploy · Reminder SOS HK25
 
-1. companion/tabs/action/index.html — stubs + everything below Ask Grok removed
-2. companion/tabs/reminder/index.html — Tafseer video shelf
-3. companion/meme/assets/js/companion-meme-owner-v1.js — text spacing
+Upload **preserving paths**:
 
-Hard refresh Action + Reminder + Meme.
+```
+companion/index.html
+companion/assets/companion-mount-sos-v1.js
+companion/tabs/reminder/index.html
+```
+
+Then hard-refresh:
+https://clarity-dawah.fyi/companion/#reminder
+
+No manual script tags needed — shell is pre-wired.
+
+Educational only — not a fatwa.

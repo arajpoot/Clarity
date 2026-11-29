@@ -1,9 +1,7 @@
-# Bismillāh · Reminder untangle HK11 · GREEN
+# GREEN · Full deploy HK25
 
-Each major block is its own `section.cs-plaque.cs-plaque-glass` — no single nested “A” card shell.
-
-Order: Banner → Names hero → path plaques → map → Commands → Samiʿnā → Ḥadīth → Saying → Daily Name → Deep study → Tafseer → Quiz.
+- Shell patched with mount SOS
+- Reminder tab full SSR + fetch
+- Paths ready for GitHub/static host root
 
 Educational only — not a fatwa.
-
-Deploy: companion/tabs/reminder/index.html
