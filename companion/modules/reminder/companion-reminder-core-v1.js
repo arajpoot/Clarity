@@ -1,10 +1,10 @@
 /*! companion-reminder-core-v1.js · RB3 survive remount · no fetch dependency
- * Educational only — not a fatwa · Version 20261129RB5TS3TS3TS2
+ * Educational only — not a fatwa · Version 20261129MERGE1TS3TS2
  */
 (function (w, d) {
   "use strict";
   /* allow upgrade */
-  w.__COMPANION_REMINDER_CORE_V1__ = "20261129RB5TS3TS3TS2";
+  w.__COMPANION_REMINDER_CORE_V1__ = "20261129MERGE1TS3TS2";
 
   var NAMES = [
     { ar: "الرَّحْمَٰنُ", en: "ar-Raḥmān", meaning: "The Most Merciful — mercy that embraces creation.", deed: "Make one duʿāʾ today asking Allah by this Name for someone else." },
@@ -51,7 +51,13 @@
   var QUIZ = [
     { q: "Saying “Bismillah” before eating is primarily:", opts: ["Forbidden", "A recommended adab / sunnah practice", "Only for guests", "Only in Ramaḍān"], a: 1 },
     { q: "The Hijrah was primarily a migration from:", opts: ["Madinah to Makkah", "Makkah to Madinah", "Yemen to Syria", "Egypt to Iraq"], a: 1 },
-    { q: "Wudūʾ is required before:", opts: ["Any conversation", "Ṣalāh (when required)", "Sleeping only", "Travel only"], a: 1 }
+    { q: "Wudūʾ is required before:", opts: ["Any conversation", "Ṣalāh (when required)", "Sleeping only", "Travel only"], a: 1 },
+    { q: "The first pillar of Islam is:", opts: ["Hajj", "Shahādah (testimony of faith)", "Sawm only", "Zakāh only"], a: 1 },
+    { q: "Ṣalāh is performed facing:", opts: ["Any direction", "The Qiblah (Kaʿbah in Makkah)", "Only east", "Only north"], a: 1 },
+    { q: "Zakāh is primarily:", opts: ["Optional gift only", "An obligatory alms on qualifying wealth", "Only for Ramaḍān", "A tax to any state"], a: 1 },
+    { q: "The Qurʾān was revealed over approximately:", opts: ["1 year", "23 years", "100 years", "40 days"], a: 1 },
+    { q: "Before touching the muṣḥaf, many scholars teach one should have:", opts: ["Wudūʾ (as commonly taught)", "No preparation ever", "Only perfume", "Only silence"], a: 0 },
+
   ];
 
   var TF_BANK = [
@@ -236,6 +242,36 @@
       })(tabs[i]);
     }
   }
+  
+  function bindSiqTabs() {
+    var root = el("fiqh-quiz-card");
+    if (!root) return;
+    var tabs = root.querySelectorAll("[data-siq-tab]");
+    tabs.forEach(function (btn) {
+      if (btn.getAttribute("data-siq-bound") === "1") return;
+      btn.setAttribute("data-siq-bound", "1");
+      btn.addEventListener("click", function () {
+        var name = btn.getAttribute("data-siq-tab");
+        tabs.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        root.querySelectorAll("[data-siq-panel]").forEach(function (p) {
+          var on = p.getAttribute("data-siq-panel") === name;
+          p.hidden = !on;
+          p.classList.toggle("is-active", on);
+        });
+        if (name === "daily") try { bindSiqTabs(); } catch (e) {}
+    paintQuiz();
+      });
+    });
+    var back = el("siq-goto-daily");
+    if (back && back.getAttribute("data-siq-bound") !== "1") {
+      back.setAttribute("data-siq-bound", "1");
+      back.addEventListener("click", function () {
+        var dtab = el("siq-tab-daily");
+        if (dtab) dtab.click();
+      });
+    }
+  }
+
   function paintQuiz() {
     var item = QUIZ[state.quiz % QUIZ.length];
     var q = el("siq-q"), box = el("siq-opts"), fb = el("siq-feedback");
@@ -268,7 +304,7 @@
     paintSpark();
     paintPname();
     paintTf();
-    try { bindStudioTabs(); bindStudioNotes(); } catch (e) {}
+    try { bindStudioTabs(); bindStudioNotes(); bindSiqTabs(); } catch (e) {}
     paintQuiz();
   }
 
@@ -373,5 +409,5 @@
     }).observe(d.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 
-  w.CompanionReminderCore = { paint: paintAll, version: "20261129RB5TS3TS3TS2" };
+  w.CompanionReminderCore = { paint: paintAll, version: "20261129MERGE1TS3TS2" };
 })(window, document);
