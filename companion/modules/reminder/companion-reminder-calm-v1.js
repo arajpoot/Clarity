@@ -1,20 +1,24 @@
-/*! companion-reminder-calm-v1.js · CALM2 hard quiet Reminder
- * Educational only — not a fatwa · Version 20261129CALM2
+/*! companion-reminder-calm-v1.js · CALM3 nuclear doors + full-width + hero
+ * Educational only — not a fatwa · Version 20261129CALM3
  */
 (function (w, d) {
   "use strict";
   w.__COMPANION_REMINDER_CALM_V1__ = true;
 
-  var DEEP = [
+  var STORE = w.__CN_REM_CALM_STORE__ || (w.__CN_REM_CALM_STORE__ = {});
+
+  var DOORS = [
     {
       id: "tafseer-studio-card",
+      doorId: "cn-door-tafseer",
       title: "Tafsīr studio",
-      blurb: "One āyah path — open when you want depth."
+      blurb: "One āyah: read · understand · act. Opens only when you ask — keeps Reminder calm."
     },
     {
       id: "fiqh-quiz-card",
+      doorId: "cn-door-siq",
       title: "Sharia IQ & Daily Fiqh",
-      blurb: "Self-check quiz — open when ready."
+      blurb: "Self-check quiz. Verify every answer with authentic sources. Not a fatwa."
     }
   ];
 
@@ -32,101 +36,160 @@
       qs('.cs-door [data-rail-tab="reminder"].is-active');
     if (btn) return true;
     try {
-      var t = d.body.getAttribute("data-cs-tab") || d.body.getAttribute("data-active-tab") || "";
-      return t === "reminder";
+      return (d.body.getAttribute("data-cs-tab") || d.body.getAttribute("data-active-tab") || "") === "reminder";
     } catch (e) {
       return false;
     }
   }
 
-  function wrapBody(card) {
-    if (!card) return null;
-    var existing = qs(".cn-calm-body", card);
-    if (existing) return existing;
-
-    var body = d.createElement("div");
-    body.className = "cn-calm-body";
-
-    var children = Array.prototype.slice.call(card.children);
-    children.forEach(function (ch) {
-      if (ch.classList && ch.classList.contains("cn-calm-bar")) return;
-      if (ch.classList && ch.classList.contains("cn-calm-body")) return;
-      if (ch.classList && (ch.classList.contains("ts-head") || ch.classList.contains("siq-hero") || ch.classList.contains("cs-plaque-head")))
-        return;
-      if (ch.tagName === "HEADER") return;
-      /* keep single h2 title outside if first */
-      if (ch.tagName === "H2" && !qs("h2", body) && children.indexOf(ch) < 3) return;
-      body.appendChild(ch);
-    });
-    card.appendChild(body);
-    return body;
+  function root() {
+    return (
+      qs('#cs-mount [data-cs-mounted="reminder"]') ||
+      qs("#cs-mount") ||
+      qs('[data-cs-tab-body="reminder"]')
+    );
   }
 
-  function ensureBar(card, meta) {
-    var bar = qs(".cn-calm-bar", card);
-    if (!bar) {
-      bar = d.createElement("div");
-      bar.className = "cn-calm-bar";
-      bar.innerHTML =
-        '<button type="button" data-cn-calm-toggle="1">Open ' +
-        meta.title +
-        '</button><p class="cn-calm-hint">' +
-        meta.blurb +
-        " Educational only — not a fatwa.</p>";
-      var head =
-        qs(".ts-head", card) ||
-        qs(".siq-hero", card) ||
-        qs("header", card) ||
-        qs("h2", card);
-      if (head && head.parentNode === card) {
-        if (head.nextSibling) card.insertBefore(bar, head.nextSibling);
-        else card.appendChild(bar);
-      } else {
-        card.insertBefore(bar, card.firstChild);
-      }
+  function ensureHero(mount) {
+    var hero = qs("#cn-rem-hero");
+    if (!hero) {
+      hero = d.createElement("section");
+      hero.id = "cn-rem-hero";
+      hero.className = "cs-plaque";
+      hero.setAttribute("data-rrra", "reminder");
+      hero.innerHTML =
+        '<p class="cn-rem-kicker">✦ Reminder · remember &amp; obey</p>' +
+        "<h2>Live one Name · one command · one small act</h2>" +
+        '<p class="cn-rem-lead">Arabic first. Then meaning. Then a deed that fits. Modules for tafsīr and quiz stay behind doors so the scroll stays readable.</p>' +
+        '<div class="cn-rem-chips"><span>Educational only</span><span>Not a fatwa</span><span>Full width</span><span>Calm scroll</span></div>';
     }
-    var btn = qs("[data-cn-calm-toggle]", bar);
-    if (btn && btn.getAttribute("data-bound") !== "1") {
-      btn.setAttribute("data-bound", "1");
-      btn.addEventListener("click", function () {
-        var collapsed = card.getAttribute("data-cn-calm") !== "open";
-        setCollapsed(card, meta, !collapsed);
+    if (mount && hero.parentNode !== mount) {
+      mount.insertBefore(hero, mount.firstChild);
+    }
+    hero.removeAttribute("hidden");
+    return hero;
+  }
+
+  function hideOriginal(card) {
+    if (!card) return;
+    card.setAttribute("data-cn-door", "1");
+    try {
+      card.style.setProperty("display", "none", "important");
+    } catch (e) {}
+  }
+
+  function showOriginal(card) {
+    if (!card) return;
+    card.removeAttribute("data-cn-door");
+    try {
+      card.style.removeProperty("display");
+    } catch (e) {}
+  }
+
+  function ensureDoor(mount, meta) {
+    var card = d.getElementById(meta.id);
+    if (!card) return null;
+
+    /* snapshot once */
+    if (!STORE[meta.id]) {
+      try {
+        STORE[meta.id] = card.innerHTML;
+      } catch (e) {}
+    }
+
+    hideOriginal(card);
+
+    var door = qs("#" + meta.doorId);
+    if (!door) {
+      door = d.createElement("section");
+      door.id = meta.doorId;
+      door.className = "cs-plaque cn-door-card";
+      door.setAttribute("data-cn-calm-door", meta.id);
+      door.innerHTML =
+        "<h2>" +
+        meta.title +
+        "</h2><p>" +
+        meta.blurb +
+        '</p><button type="button" data-cn-open="1">Open ' +
+        meta.title +
+        "</button>";
+      if (card.parentNode) {
+        card.parentNode.insertBefore(door, card);
+      } else if (mount) {
+        mount.appendChild(door);
+      }
+      door.querySelector("[data-cn-open]").addEventListener("click", function () {
+        openDoor(meta);
       });
     }
-    return bar;
+    door.style.display = "";
+    door.removeAttribute("hidden");
+    return door;
   }
 
-  function setCollapsed(card, meta, collapsed) {
-    card.setAttribute("data-cn-calm", collapsed ? "collapsed" : "open");
-    var btn = qs("[data-cn-calm-toggle]", card);
-    if (btn) {
-      btn.textContent = collapsed ? "Open " + meta.title : "Close · keep scroll calm";
-      btn.classList.toggle("cn-soft", !collapsed);
+  function openDoor(meta) {
+    var card = d.getElementById(meta.id);
+    var door = qs("#" + meta.doorId);
+    if (!card) return;
+    showOriginal(card);
+    if (door) {
+      door.innerHTML =
+        "<h2>" +
+        meta.title +
+        '</h2><p>Open below. Close anytime to restore calm scroll.</p>' +
+        '<button type="button" class="cn-soft" data-cn-close="1">Close · keep scroll calm</button>';
+      door.querySelector("[data-cn-close]").addEventListener("click", function () {
+        closeDoor(meta);
+      });
+    }
+    try {
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      card.scrollIntoView(true);
     }
   }
 
-  function calmCard(meta) {
+  function closeDoor(meta) {
     var card = d.getElementById(meta.id);
-    if (!card) return;
-    wrapBody(card);
-    ensureBar(card, meta);
-    /* always start collapsed on each Reminder visit unless user opened */
-    if (card.getAttribute("data-cn-calm") !== "open") {
-      setCollapsed(card, meta, true);
+    var door = qs("#" + meta.doorId);
+    hideOriginal(card);
+    if (door) {
+      door.innerHTML =
+        "<h2>" +
+        meta.title +
+        "</h2><p>" +
+        meta.blurb +
+        '</p><button type="button" data-cn-open="1">Open ' +
+        meta.title +
+        "</button>";
+      door.querySelector("[data-cn-open]").addEventListener("click", function () {
+        openDoor(meta);
+      });
+      try {
+        door.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (e) {}
     }
   }
 
   function run() {
-    if (!isReminder()) return;
-    DEEP.forEach(calmCard);
+    if (!isReminder()) {
+      var hero = qs("#cn-rem-hero");
+      if (hero) hero.setAttribute("hidden", "");
+      return;
+    }
+    var mount = root();
+    if (!mount) return;
+    ensureHero(mount);
+    DOORS.forEach(function (meta) {
+      ensureDoor(mount, meta);
+    });
   }
 
   function onTab() {
     setTimeout(run, 30);
-    setTimeout(run, 150);
-    setTimeout(run, 400);
-    setTimeout(run, 1000);
-    setTimeout(run, 2000);
+    setTimeout(run, 200);
+    setTimeout(run, 600);
+    setTimeout(run, 1500);
   }
 
   d.addEventListener("clarity:tab-mounted", onTab);
@@ -135,14 +198,7 @@
     "click",
     function (ev) {
       var t = ev.target && ev.target.closest && ev.target.closest("[data-rail-tab]");
-      if (t && (t.getAttribute("data-rail-tab") || "") === "reminder") {
-        /* force re-collapse when entering reminder */
-        DEEP.forEach(function (meta) {
-          var card = d.getElementById(meta.id);
-          if (card) card.removeAttribute("data-cn-calm");
-        });
-        onTab();
-      }
+      if (t) onTab();
     },
     true
   );
@@ -152,21 +208,18 @@
   w.addEventListener("load", onTab);
 
   try {
-    var busy = false;
     new MutationObserver(function () {
-      if (!isReminder() || busy) return;
-      busy = true;
-      setTimeout(function () {
-        busy = false;
-        DEEP.forEach(function (meta) {
-          var card = d.getElementById(meta.id);
-          if (card && card.getAttribute("data-cn-calm") === "collapsed") {
-            wrapBody(card);
-          }
-        });
-      }, 80);
+      if (!isReminder()) return;
+      DOORS.forEach(function (meta) {
+        var card = d.getElementById(meta.id);
+        if (card && card.getAttribute("data-cn-door") === "1") {
+          try {
+            card.style.setProperty("display", "none", "important");
+          } catch (e) {}
+        }
+      });
     }).observe(d.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 
-  w.CompanionReminderCalm = { run: run, version: "20261129CALM2" };
+  w.CompanionReminderCalm = { run: run, version: "20261129CALM3" };
 })(window, document);

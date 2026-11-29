@@ -1,87 +1,108 @@
-/*! companion-reminder-calm-v1.css · CALM2 hard quiet · 20261129CALM2
+/*! companion-reminder-calm-v1.css · CALM3 full-width · nuclear doors · 20261129CALM3
  * Educational only — not a fatwa
  */
 
-/* —— Primary column —— */
+/* Full viewport width for Reminder plaques (override 42rem untangle) */
+html[data-clarity-room="companion"] #cs-mount [data-cs-mounted="reminder"],
 html[data-clarity-room="companion"] #cs-mount [data-cs-mounted="reminder"] > section.cs-plaque,
-html[data-clarity-room="companion"] #cs-mount > section.cs-plaque {
-  max-width: 40rem;
-  margin-left: auto;
-  margin-right: auto;
+html[data-clarity-room="companion"] #cs-mount #reminder-content-map,
+html[data-clarity-room="companion"] #cs-mount #cs-tab-hero,
+html[data-clarity-room="companion"] #cs-mount #commands-card,
+html[data-clarity-room="companion"] #cs-mount #samina-verse-card,
+html[data-clarity-room="companion"] #cs-mount #prophetic-spark-card,
+html[data-clarity-room="companion"] #cs-mount #prophet-name-section,
+html[data-clarity-room="companion"] #cs-mount #tafseer-studio-card,
+html[data-clarity-room="companion"] #cs-mount #fiqh-quiz-card,
+html[data-clarity-room="companion"] #cs-mount #cn-rem-hero {
+  max-width: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
 
-/* Path map: compact */
-#reminder-content-map p.lead { font-size: 0.8rem; margin: 0.2rem 0 0.4rem; }
+html[data-clarity-room="companion"] #cs-mount [data-cs-mounted="reminder"] {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.75rem !important;
+  padding: 0 0.65rem 1rem !important;
+}
+
+/* Tab hero banner — Reflection-style */
+#cn-rem-hero {
+  margin: 0 0 0.35rem !important;
+  padding: 1rem 1.1rem 1.05rem !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(201, 162, 39, 0.4) !important;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(30, 125, 94, 0.35), transparent 55%),
+    linear-gradient(165deg, #12261f, #0a1410 70%) !important;
+  color: #e7efe9 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+#cn-rem-hero .cn-rem-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e8d5a3;
+  margin: 0 0 0.35rem;
+}
+#cn-rem-hero h2 {
+  margin: 0 0 0.35rem !important;
+  font-size: 1.35rem !important;
+  color: #f7f0dd !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+}
+#cn-rem-hero .cn-rem-lead {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  opacity: 0.92;
+}
+#cn-rem-hero .cn-rem-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+#cn-rem-hero .cn-rem-chips span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: rgba(0, 0, 0, 0.28);
+  color: #d8efe4;
+}
+
+/* Slim path map */
 #reminder-content-map .cs-chip,
 #reminder-content-map a.cs-chip {
-  font-size: 0.7rem !important;
-  padding: 0.18rem 0.5rem !important;
+  font-size: 0.72rem !important;
+  padding: 0.22rem 0.55rem !important;
 }
 
-/* Path ribbon: one tight strip */
-#cn-path-ribbon {
-  max-width: 40rem;
-  margin: 0.35rem auto 0.5rem;
-  padding: 0.45rem 0.75rem !important;
-  font-size: 0.8rem !important;
+/* Nuclear door cards */
+.cn-door-card {
+  padding: 0.85rem 1rem !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(201, 162, 39, 0.32) !important;
+  background: linear-gradient(165deg, #0f1c18, #0a1410 65%) !important;
+  color: #e7efe9 !important;
 }
-#cn-path-ribbon .cn-path-foot { display: none !important; }
-
-/* —— HARD collapse for deep modules —— */
-#tafseer-studio-card[data-cn-calm="collapsed"] .cn-calm-body,
-#fiqh-quiz-card[data-cn-calm="collapsed"] .cn-calm-body,
-#tafseer-studio-card[data-cn-calm="collapsed"] .ts-tabs,
-#tafseer-studio-card[data-cn-calm="collapsed"] [data-ts-panel],
-#tafseer-studio-card[data-cn-calm="collapsed"] .ts-frame,
-#tafseer-studio-card[data-cn-calm="collapsed"] nav,
-#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-tabs,
-#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-panel,
-#fiqh-quiz-card[data-cn-calm="collapsed"] #siq-panel-daily,
-#fiqh-quiz-card[data-cn-calm="collapsed"] #siq-panel-iq,
-#fiqh-quiz-card[data-cn-calm="collapsed"] #fq-stage,
-#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-iq-intro,
-#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-iq-stage,
-#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-iq-result {
-  display: none !important;
-  height: 0 !important;
-  overflow: hidden !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
+.cn-door-card h2 {
+  margin: 0 0 0.25rem !important;
+  font-size: 1.05rem !important;
+  color: #e8d5a3 !important;
 }
-
-/* When collapsed, hide everything except head + calm bar */
-#tafseer-studio-card[data-cn-calm="collapsed"] > *:not(.ts-head):not(header):not(.cn-calm-bar):not(.cs-plaque-head),
-#fiqh-quiz-card[data-cn-calm="collapsed"] > *:not(.siq-hero):not(header):not(.cn-calm-bar):not(.cs-plaque-head):not(h2) {
-  display: none !important;
+.cn-door-card p {
+  margin: 0 0 0.55rem;
+  font-size: 0.84rem;
+  opacity: 0.9;
+  line-height: 1.4;
 }
-/* always show bar + head */
-#tafseer-studio-card .cn-calm-bar,
-#fiqh-quiz-card .cn-calm-bar,
-#tafseer-studio-card[data-cn-calm="collapsed"] .ts-head,
-#tafseer-studio-card[data-cn-calm="collapsed"] .cn-calm-bar,
-#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-hero,
-#fiqh-quiz-card[data-cn-calm="collapsed"] .cn-calm-bar {
-  display: flex !important;
-  height: auto !important;
-  overflow: visible !important;
-}
-#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-hero {
-  display: block !important;
-}
-#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-hero .siq-hero-glow,
-#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-sub {
-  display: none !important;
-}
-
-.cn-calm-bar {
-  display: flex !important;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  align-items: center;
-  margin: 0.4rem 0 0.2rem;
-}
-.cn-calm-bar button {
+.cn-door-card button {
   appearance: none;
   border-radius: 999px;
   border: 1px solid rgba(201, 162, 39, 0.35);
@@ -93,22 +114,14 @@ html[data-clarity-room="companion"] #cs-mount > section.cs-plaque {
   padding: 0.4rem 0.95rem;
   cursor: pointer;
 }
-.cn-calm-bar button.cn-soft {
-  background: rgba(0, 0, 0, 0.4);
+.cn-door-card button.cn-soft {
+  background: rgba(0, 0, 0, 0.35);
   color: #e7efe9;
-}
-.cn-calm-hint {
-  margin: 0;
-  flex: 1 1 12rem;
-  font-size: 0.78rem;
-  opacity: 0.9;
-  line-height: 1.35;
+  margin-inline-start: 0.35rem;
 }
 
-/* Open state: body visible */
-#tafseer-studio-card[data-cn-calm="open"] .cn-calm-body,
-#fiqh-quiz-card[data-cn-calm="open"] .cn-calm-body {
-  display: block !important;
-  height: auto !important;
-  overflow: visible !important;
+/* Hide originals while door mode */
+#tafseer-studio-card[data-cn-door="1"],
+#fiqh-quiz-card[data-cn-door="1"] {
+  display: none !important;
 }
