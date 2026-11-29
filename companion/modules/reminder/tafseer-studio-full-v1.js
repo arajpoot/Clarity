@@ -1,7 +1,7 @@
 /*! tafseer-studio-full-v1.js · self-contained studio · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  /* v2 arch: allow rebind after DOM fix */
+  if (w.__TAFSEER_STUDIO_FULL_V1__) return;
   w.__TAFSEER_STUDIO_FULL_V1__ = true;
 
   var LIVE_POOL = ["1:5","2:152","2:186","3:173","13:28","14:7","16:98","17:80","18:10","20:25","21:87","23:97","25:74","33:41","39:10","39:53","59:22","94:5","112:1","2:153","4:59","49:12"];
