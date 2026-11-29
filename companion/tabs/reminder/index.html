@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/companion/assets/companion-engines-v1.css?v=20261128HK2B"/>
 <link rel="stylesheet" href="/companion/assets/companion-rich-restore-v1.css?v=20261128HK2B"/>
 <link rel="stylesheet" href="/companion/assets/companion-ux-polish-hk2.css?v=20261128HK2B"/>
-<meta name="clarity-build" content="CM28-LIVE-AYAH-HK23"/>
+<meta name="clarity-build" content="CM28-REMINDER-ALL-FETCH-HK24"/>
 
 <style id="clarity-embed-fold-css">
 .clarity-embed-fold:not([open]) .clarity-embed-body { display:none!important;height:0!important;overflow:hidden!important; }
@@ -189,7 +189,31 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
   display:block !important; visibility:visible !important; opacity:1 !important; max-height:none !important;
 }
 #tafseer-live-ar{ font-family:Amiri,serif !important; color:#f6f1e6 !important; min-height:1.6em; }
-</style></head>
+</style>
+<style id="reminder-all-fetch-hk24-css">
+#commands-card,#command-box,#samina-verse-card,#samina-verse-ar,#samina-verse-en,
+#hadith-spark-anchor,#hadith-spark-text,#saying-prophet-card,#saying-text,
+#prophet-name-section,#prophet-name-display,#prophet-name-ar,#prophet-name-en,
+#tafseer-live-card,#tafseer-live-ar,#tafseer-live-en,#tafseer-resources-card,
+#najiha-tafseer-card,#tafseer-deep-learning,#reminder-deep-study{
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  max-height:none !important;
+}
+.cs-fetch-host .arabic{ font-family:Amiri,serif !important; color:#f6f1e6; }
+.cs-fetch-actions{ display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.45rem; }
+.cs-fetch-actions a,.cs-fetch-actions button{
+  display:inline-flex; align-items:center; gap:.3rem;
+  padding:.32rem .65rem; border-radius:999px; font-size:.8rem; font-weight:650;
+  border:1px solid rgba(201,162,39,.4); background:rgba(0,0,0,.2); color:#e8d5a3; cursor:pointer;
+  text-decoration:none;
+}
+.cs-fetch-actions a.primary, .cs-fetch-actions button.primary{
+  background:linear-gradient(180deg,#f0d78a,#c9a227); color:#1a1410; border-color:transparent;
+}
+.cs-fetch-host{ border-radius:18px; }
+</style>
+
+</head>
 
 <body class="cs-rich-tab" data-cs-tab="reminder">
 <article data-cs-tab-body data-tab="reminder" class="reminder-stack">
@@ -212,7 +236,19 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
  <a href="https://seekersguidance.org" target="_blank" rel="noopener">SeekersGuidance answers</a> ·
  <a href="https://islamqa.info" target="_blank" rel="noopener">IslamQA</a>.</div><p style="margin-bottom:0.75rem; font-size:0.94rem;">
  Verses beginning with <strong>يَا أَيُّهَا الَّذِينَ آمَنُوا</strong> — loaded live.
- </p><div class="command-box" id="command-box"><div class="loading-msg"><span class="cs-loading-soft">Fetching from allowed educational sources…</span></div></div><div style="margin-top:0.75rem;"><button type="button" onclick="prevCommand()" class="btn-secondary">← Previous</button><button type="button" onclick="nextCommand()">Next Command →</button></div></div>
+ </p><div class="command-box" id="command-box">
+<div class="cs-fetch-host" data-visibility="required">
+  <p class="td-src" id="command-ref">Qur’an 2:153 · educational only</p>
+  <div class="arabic" id="command-ar" dir="rtl" lang="ar" style="font-size:1.25rem;margin:.35rem 0">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ</div>
+  <p id="command-en">O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.</p>
+  <div class="cs-fetch-actions">
+    <button type="button" class="primary" id="cmd-prev">← Previous</button>
+    <button type="button" class="primary" id="cmd-next">Next Command →</button>
+    <a class="primary" id="cmd-open" href="https://quran.com/2/153" target="_blank" rel="noopener noreferrer">Open on Quran.com</a>
+    <a href="https://sunnah.com" target="_blank" rel="noopener noreferrer">Sunnah.com</a>
+  </div>
+</div>
+</div></div><div style="margin-top:0.75rem;"><button type="button" onclick="prevCommand()" class="btn-secondary">← Previous</button><button type="button" onclick="nextCommand()">Next Command →</button></div></div>
 <div data-rrra="reminder" class="card card-commands" 
 
 <section class="cs-plaque" id="commands-enrich-note" data-enrichment="added">
@@ -262,9 +298,9 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 <section class="cs-plaque cs-plaque-glass" id="samina-verse-card" data-rrra="reminder">
   <h2>📜 Daily command-verse — Samiʿnā wa aṭaʿnā</h2>
   <p class="td-src">Verses that call believers to submit to Allah and follow the Messenger ﷺ. Educational only.</p>
-  <p id="samina-verse-ref" style="font-weight:700;color:var(--gold,#d4b45a);margin:.3rem 0"></p>
-  <div class="arabic" id="samina-verse-ar" dir="rtl" lang="ar" style="font-family:Amiri,serif;font-size:1.2rem"></div>
-  <p id="samina-verse-en"></p>
+  <p id="samina-verse-ref" style="font-weight:700;color:var(--gold,#d4b45a);margin:.3rem 0">Qur’an 4:80</p>
+  <div class="arabic" id="samina-verse-ar" dir="rtl" lang="ar" style="font-family:Amiri,serif;font-size:1.2rem">مَّن يُطِعِ ٱلرَّسُولَ فَقَدْ أَطَاعَ ٱللَّهَ ۖ وَمَن تَوَلَّىٰ فَمَآ أَرْسَلْنَٰكَ عَلَيْهِمْ حَفِيظًۭا</div>
+  <p id="samina-verse-en">He who obeys the Messenger has obeyed Allah; but those who turn away - We have not sent you over them as a guardian.</p>
   <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem">
     <button type="button" class="cs-btn" id="samina-another">Another verse</button>
     <a class="cs-btn" href="https://quran.com/4/80" target="_blank" rel="noopener">Open on Quran.com</a>
@@ -279,6 +315,12 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
   </div></div>
   <p class="eng-en" data-hadith-text id="hadith-spark-text">The strong person is the one who controls himself when angry.</p>
   <p class="eng-status" data-hadith-src id="hadith-spark-src">Bukhārī &amp; Muslim — educational; verify on Sunnah.com</p>
+<div class="cs-fetch-actions" id="hadith-spark-actions">
+  <button type="button" class="primary" id="hadith-another">Another</button>
+  <a class="primary" href="https://sunnah.com" target="_blank" rel="noopener noreferrer">Sunnah.com</a>
+  <a href="https://dorar.net" target="_blank" rel="noopener noreferrer">Dorar</a>
+  <a href="https://islamqa.info" target="_blank" rel="noopener noreferrer">IslamQA</a>
+</div>
   <div class="cs-actions" style="display:flex;flex-wrap:wrap;gap:.4rem">
     <button type="button" class="cs-btn" data-hadith-next id="hadith-another">Another</button>
     <a class="cs-btn" href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>
@@ -291,6 +333,11 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
   <p class="lead">This card prefers ṣaḥīḥ reports and shows grade · collection · number when available. Educational only — not a fatwa.</p>
   <p id="saying-text" style="font-size:1.02rem;margin:.5rem 0">Paradise is surrounded by hardships and the Fire is surrounded by desires.</p>
   <p id="saying-src" class="disc">Muslim — verify on Sunnah.com · educational only</p>
+<div class="cs-fetch-actions" id="saying-actions">
+  <button type="button" class="primary" id="saying-another">Another saying</button>
+  <a class="primary" href="https://sunnah.com" target="_blank" rel="noopener noreferrer">Sunnah.com</a>
+  <a href="https://dorar.net" target="_blank" rel="noopener noreferrer">Dorar</a>
+</div>
   <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem">
     <a class="cs-chip" href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>
     <a class="cs-chip" href="https://dorar.net" target="_blank" rel="noopener">Dorar</a>
@@ -396,6 +443,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 </div>
 <p class="disc">Path: āyah → word help → short tafsīr → one deed. Educational only — not a fatwa.</p>
 
+<div class="cs-fetch-actions" data-hk24-links="tafseer-resources-card"><a class="primary" href="https://corpus.quran.com" target="_blank" rel="noopener noreferrer">Word grammar</a><a class="" href="https://tafsir.app" target="_blank" rel="noopener noreferrer">tafsir.app</a><a class="" href="https://quran.com" target="_blank" rel="noopener noreferrer">quran.com</a><a class="" href="https://seekersguidance.org" target="_blank" rel="noopener noreferrer">SeekersGuidance</a></div>
 </section>
 <section class="cs-plaque cs-plaque-glass" id="najiha-tafseer-card" data-rrra="reminder">
   <h2>Tafseer by Ustazah Najiha Hashmi</h2>
@@ -414,6 +462,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 </div>
 <p class="disc">Open lessons when you have focus. Verify with Qur’an, Sunnah, and a local scholar. Educational only — not a fatwa.</p>
 
+<div class="cs-fetch-actions" data-hk24-links="najiha-tafseer-card"><a class="primary" href="https://www.youtube.com/results?search_query=Najiha+Hashmi+tafsir" target="_blank" rel="noopener noreferrer">Search lessons</a><a class="" href="https://www.arrahmah.org/" target="_blank" rel="noopener noreferrer">arrahmah.org</a><a class="" href="https://tafsir.app" target="_blank" rel="noopener noreferrer">tafsir.app</a></div>
 </section>
 <section class="cs-plaque cs-plaque-glass" id="tafseer-deep-learning" data-rrra="reminder">
   <h2>Tafseer · deep learning</h2>
@@ -433,9 +482,10 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 </div>
 <p class="disc">Path: āyah → word help → short tafsīr → one deed. Educational only — not a fatwa.</p>
 
+<div class="cs-fetch-actions" data-hk24-links="tafseer-deep-learning"><a class="primary" href="https://tafsir.app" target="_blank" rel="noopener noreferrer">tafsir.app</a><a class="" href="https://corpus.quran.com" target="_blank" rel="noopener noreferrer">Word grammar</a><a class="" href="https://seekersguidance.org" target="_blank" rel="noopener noreferrer">SeekersGuidance</a></div>
 </section>
 
-  <p id="tafseer-live-en" class="verse-en" style="font-size:.95rem"></p>
+  <p id="tafseer-live-en" class="verse-en" style="font-size:.95rem">It is You we worship and You we ask for help.</p>
   <p id="tafseer-live-meta" class="td-src"> <button type="button" class="btn-soft" style="font-size:.72rem;padding:.2rem .5rem;margin-left:.35rem" >☁ Online</button></p>
   <div id="tafseer-live-full" style="font-size:.88rem;max-height:12rem;overflow:auto;line-height:1.55"></div>
   <button type="button" class="btn-soft" onclick="clarityLiveTafseer(true)">↻ New ayah</button>
@@ -565,17 +615,38 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 
-<script id="reminder-live-ayah-hk23">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script id="reminder-all-fetch-hk24">
 (function(){
+  "use strict";
+  var CMD_KEYS=["2:153","2:183","2:254","3:100","3:102","3:130","4:1","4:19","4:29","4:43","4:59","4:135","5:1","5:6","5:8","5:90","8:20","8:46","9:119","22:77","33:70","49:1","49:6","49:11","49:12","59:18","66:6","66:8"];
+  var SAMINA_KEYS=["4:80","4:59","3:32","3:132","8:1","8:20","8:46","24:51","24:54","33:36","47:33","59:7"];
   var LIVE_POOL=["1:5","2:152","2:186","3:173","13:28","14:7","16:98","17:80","18:10","20:25","21:87","23:97","25:74","33:41","39:10","59:22","94:5","112:1"];
-  var CMD_KEYS=["2:153","2:183","3:102","4:1","4:59","4:135","5:6","5:8","5:90","8:20","8:46","9:119","22:77","33:70","49:1","49:6","49:11","59:18","66:6"];
-  var SAMINA_KEYS=["4:80","4:59","3:32","3:132","8:20","8:46","24:51","33:36","47:33","59:7"];
-  var cmdI=0,samI=0;
+  var HADITH=[
+    ["The strong person is the one who controls himself when angry.","Bukhārī & Muslim — verify on Sunnah.com"],
+    ["Paradise is surrounded by hardships and the Fire is surrounded by desires.","Muslim — verify on Sunnah.com"],
+    ["None of you truly believes until he loves for his brother what he loves for himself.","Bukhārī & Muslim — verify on Sunnah.com"],
+    ["The most beloved of deeds to Allah are those that are most consistent, even if small.","Bukhārī & Muslim — verify on Sunnah.com"],
+    ["Whoever believes in Allah and the Last Day, let him speak good or remain silent.","Bukhārī & Muslim — verify on Sunnah.com"],
+    ["A Muslim is the one from whose tongue and hand the Muslims are safe.","Bukhārī & Muslim — verify on Sunnah.com"],
+    ["Smiling at your brother is charity.","Tirmidhī — verify grade on Sunnah.com / teacher"],
+    ["The best of you are those who learn the Qur’an and teach it.","Bukhārī — verify on Sunnah.com"]
+  ];
+  var NAMES=[
+    ["الأَمِين","al-Amīn","The Trustworthy — honesty that framed his call."],
+    ["مُحَمَّد","Muḥammad","The Praised · named in the Qur’an."],
+    ["أَحْمَد","Aḥmad","Most praiseworthy · Qur’an 61:6."],
+    ["المُصْطَفَى","al-Muṣṭafā","The Chosen — educational traditional title."],
+    ["رَسُولُ الله","Rasūl Allāh","Messenger of Allah."],
+    ["السِّرَاجُ المُنِير","as-Sirāj al-Munīr","The illuminating lamp · Qur’an 33:46."]
+  ];
+  var cmdI=0,samI=0,hI=0,sI=1,nI=0;
   function daySeed(){var d=new Date();return d.getFullYear()*372+d.getMonth()*31+d.getDate();}
   function qurl(k){return "https://quran.com/"+String(k).replace(":","/");}
   function el(id){return document.getElementById(id);}
   function vis(n){if(!n)return;n.hidden=false;n.removeAttribute("hidden");n.style.setProperty("display","block","important");n.style.setProperty("visibility","visible","important");n.style.setProperty("opacity","1","important");}
-  function force(){["tafseer-live-card","tafseer-live-ar","tafseer-live-en","tafseer-live-meta","tafseer-live-ref","command-box","samina-verse-ar","samina-verse-en"].forEach(function(id){vis(el(id));});}
+  function force(){["commands-card","command-box","command-ar","command-en","samina-verse-card","samina-verse-ar","samina-verse-en","hadith-spark-anchor","hadith-spark-text","saying-prophet-card","saying-text","prophet-name-section","prophet-name-ar","tafseer-live-card","tafseer-live-ar","tafseer-live-en","tafseer-resources-card","najiha-tafseer-card","tafseer-deep-learning"].forEach(function(id){vis(el(id));});}
   async function ayah(key){
     var res=await fetch("https://api.alquran.cloud/v1/ayah/"+encodeURIComponent(key)+"/editions/quran-uthmani,en.sahih",{credentials:"omit"});
     if(!res.ok) throw new Error("ayah");
@@ -584,40 +655,110 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
     if(!ar&&eds[0])ar=eds[0].text||""; if(!en&&eds[1])en=eds[1].text||"";
     return {ar:ar,en:en,key:key};
   }
-  async function paintLive(key){
-    key=key||LIVE_POOL[Math.abs(daySeed()+3)%LIVE_POOL.length]; force();
+  async function paintCommand(i){
+    cmdI=((i%CMD_KEYS.length)+CMD_KEYS.length)%CMD_KEYS.length; var key=CMD_KEYS[cmdI];
     try{
       var a=await ayah(key);
-      if(el("tafseer-live-ar")){el("tafseer-live-ar").textContent=a.ar;vis(el("tafseer-live-ar"));}
-      if(el("tafseer-live-en")){el("tafseer-live-en").textContent=a.en;vis(el("tafseer-live-en"));}
-      if(el("tafseer-live-ref"))el("tafseer-live-ref").textContent="Qur’an "+a.key+" · educational only";
-      if(el("tafseer-live-full"))el("tafseer-live-full").href=qurl(a.key);
-      force(); return true;
-    }catch(e){ force(); return false; }
-  }
-  async function paintCommand(i){
-    cmdI=((i%CMD_KEYS.length)+CMD_KEYS.length)%CMD_KEYS.length; var key=CMD_KEYS[cmdI], box=el("command-box"); if(!box)return;
-    try{ var a=await ayah(key); box.innerHTML="";
-      var src=document.createElement("p");src.className="td-src";src.textContent="Qur’an "+a.key+" · educational only";
-      var ard=document.createElement("div");ard.className="arabic";ard.dir="rtl";ard.lang="ar";ard.style.cssText="font-family:Amiri,serif;font-size:1.25rem;margin:.35rem 0";ard.textContent=a.ar;
-      var enp=document.createElement("p");enp.textContent=a.en;
-      var link=document.createElement("a");link.href=qurl(a.key);link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open on Quran.com";link.className="cs-btn";
-      box.appendChild(src);box.appendChild(ard);box.appendChild(enp);box.appendChild(link);
-    }catch(e){ box.textContent="Open Quran.com for "+key; }
+      if(el("command-ref")) el("command-ref").textContent="Qur’an "+a.key+" · educational only";
+      if(el("command-ar")){ el("command-ar").textContent=a.ar; vis(el("command-ar")); }
+      if(el("command-en")) el("command-en").textContent=a.en;
+      if(el("cmd-open")) el("cmd-open").href=qurl(a.key);
+      // legacy box only
+      var box=el("command-box");
+      if(box && !el("command-ar")){
+        box.innerHTML="";
+        var ard=document.createElement("div"); ard.className="arabic"; ard.dir="rtl"; ard.textContent=a.ar;
+        var enp=document.createElement("p"); enp.textContent=a.en;
+        box.appendChild(ard); box.appendChild(enp);
+      }
+    }catch(e){ if(el("cmd-open")) el("cmd-open").href=qurl(key); }
+    force();
   }
   async function paintSamina(i){
     samI=((i%SAMINA_KEYS.length)+SAMINA_KEYS.length)%SAMINA_KEYS.length; var key=SAMINA_KEYS[samI];
-    try{ var a=await ayah(key); if(el("samina-verse-ref"))el("samina-verse-ref").textContent="Qur’an "+a.key; if(el("samina-verse-ar")){el("samina-verse-ar").textContent=a.ar;vis(el("samina-verse-ar"));} if(el("samina-verse-en"))el("samina-verse-en").textContent=a.en; }catch(e){}
+    try{
+      var a=await ayah(key);
+      if(el("samina-verse-ref")) el("samina-verse-ref").textContent="Qur’an "+a.key;
+      if(el("samina-verse-ar")){ el("samina-verse-ar").textContent=a.ar; vis(el("samina-verse-ar")); }
+      if(el("samina-verse-en")) el("samina-verse-en").textContent=a.en;
+      var card=el("samina-verse-card");
+      if(card) card.querySelectorAll('a[href*="quran.com"]').forEach(function(ael){ ael.href=qurl(key); });
+    }catch(e){}
+    force();
   }
-  window.nextCommand=function(){paintCommand(cmdI+1);};
-  window.prevCommand=function(){paintCommand(cmdI-1);};
-  window.clarityRefreshSection=function(name){ if(/tafseer|live/i.test(String(name||""))) paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]); };
+  async function paintLive(key){
+    key=key||LIVE_POOL[Math.abs(daySeed()+3)%LIVE_POOL.length];
+    try{
+      var a=await ayah(key);
+      if(el("tafseer-live-ar")){ el("tafseer-live-ar").textContent=a.ar; vis(el("tafseer-live-ar")); }
+      if(el("tafseer-live-en")) el("tafseer-live-en").textContent=a.en;
+      if(el("tafseer-live-ref")) el("tafseer-live-ref").textContent="Qur’an "+a.key+" · educational only";
+      if(el("tafseer-live-full")) el("tafseer-live-full").href=qurl(a.key);
+    }catch(e){}
+    force();
+  }
+  function paintHadith(i){
+    hI=((i%HADITH.length)+HADITH.length)%HADITH.length;
+    if(el("hadith-spark-text")) el("hadith-spark-text").textContent=HADITH[hI][0];
+    if(el("hadith-spark-src")) el("hadith-spark-src").textContent=HADITH[hI][1];
+    force();
+  }
+  function paintSaying(i){
+    sI=((i%HADITH.length)+HADITH.length)%HADITH.length;
+    if(el("saying-text")) el("saying-text").textContent=HADITH[sI][0];
+    if(el("saying-src")) el("saying-src").textContent=HADITH[sI][1];
+    force();
+  }
+  function paintName(i){
+    nI=((i%NAMES.length)+NAMES.length)%NAMES.length;
+    if(el("prophet-name-ar")) el("prophet-name-ar").textContent=NAMES[nI][0];
+    if(el("prophet-name-en")) el("prophet-name-en").textContent=NAMES[nI][1];
+    if(el("prophet-name-meaning")) el("prophet-name-meaning").textContent=NAMES[nI][2]+" Educational only — not a fatwa.";
+    force();
+  }
+  window.nextCommand=function(){ paintCommand(cmdI+1); };
+  window.prevCommand=function(){ paintCommand(cmdI-1); };
+  window.clarityRefreshSection=function(name){
+    name=String(name||"");
+    if(/tafseer|live/i.test(name)) paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]);
+    if(/command/i.test(name)) paintCommand(cmdI+1);
+  };
   function bind(){
-    var b=el("live-tafsir-new"); if(b&&!b._hk23){b._hk23=true;b.addEventListener("click",function(){paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]);});}
-    var sa=el("samina-another"); if(sa&&!sa._hk23){sa._hk23=true;sa.addEventListener("click",function(){paintSamina(samI+1);});}
+    function on(id, fn){ var n=el(id); if(n && !n._hk24){ n._hk24=true; n.addEventListener("click", fn); } }
+    on("cmd-next", function(){ paintCommand(cmdI+1); });
+    on("cmd-prev", function(){ paintCommand(cmdI-1); });
+    on("samina-another", function(){ paintSamina(samI+1); });
+    on("hadith-another", function(){ paintHadith(hI+1); });
+    on("saying-another", function(){ paintSaying(sI+1); });
+    on("prophet-name-next", function(){ paintName(nI+1); });
+    on("prophet-name-today", function(){ paintName(daySeed()%NAMES.length); });
+    on("live-tafsir-new", function(){ paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]); });
+    document.querySelectorAll("button").forEach(function(b){
+      if(b._hk24) return;
+      var t=(b.textContent||"").toLowerCase();
+      if(t.indexOf("next command")>=0){ b._hk24=true; b.addEventListener("click", function(){ paintCommand(cmdI+1); }); }
+      if(t.indexOf("previous")>=0){ b._hk24=true; b.addEventListener("click", function(){ paintCommand(cmdI-1); }); }
+      if(t.indexOf("new ayah")>=0){ b._hk24=true; b.addEventListener("click", function(){ paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]); }); }
+      if(t.indexOf("another verse")>=0){ b._hk24=true; b.addEventListener("click", function(){ paintSamina(samI+1); }); }
+      if(t==="another" || t.indexOf("another")===0 && t.indexOf("name")<0){ b._hk24=true; b.addEventListener("click", function(){ paintHadith(hI+1); }); }
+    });
   }
-  async function boot(){ force(); bind(); await paintLive(); await Promise.all([paintCommand(daySeed()%CMD_KEYS.length), paintSamina(daySeed()%SAMINA_KEYS.length)]); force(); setTimeout(force,500); setTimeout(function(){paintLive();},1200); }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  async function boot(){
+    force(); bind();
+    paintHadith(daySeed()%HADITH.length);
+    paintSaying((daySeed()+1)%HADITH.length);
+    paintName(daySeed()%NAMES.length);
+    await Promise.all([
+      paintCommand(daySeed()%CMD_KEYS.length),
+      paintSamina(daySeed()%SAMINA_KEYS.length),
+      paintLive()
+    ]);
+    force();
+    setTimeout(force, 400);
+    setTimeout(force, 1500);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
 </script>
 
