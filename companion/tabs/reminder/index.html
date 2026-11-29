@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/companion/assets/companion-engines-v1.css?v=20261128HK2B"/>
 <link rel="stylesheet" href="/companion/assets/companion-rich-restore-v1.css?v=20261128HK2B"/>
 <link rel="stylesheet" href="/companion/assets/companion-ux-polish-hk2.css?v=20261128HK2B"/>
-<meta name="clarity-build" content="CM28-REMINDER-FETCH-HK20"/>
+<meta name="clarity-build" content="CM28-REMINDER-AUDIT-HK21"/>
 
 <style id="clarity-embed-fold-css">
 .clarity-embed-fold:not([open]) .clarity-embed-body { display:none!important;height:0!important;overflow:hidden!important; }
@@ -514,141 +514,143 @@ section.cs-plaque-rich,
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 
-<script id="reminder-online-fetch-hk20">
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script id="reminder-online-fetch-hk21">
 (function(){
   "use strict";
-  var CMD_KEYS=[
-    "2:153","2:183","2:254","2:278","3:100","3:102","3:118","3:130","3:149","3:156",
-    "4:1","4:19","4:29","4:43","4:59","4:71","4:94","4:135","4:136","4:144",
-    "5:1","5:2","5:6","5:8","5:35","5:51","5:54","5:57","5:90","5:101",
-    "8:15","8:20","8:24","8:27","8:29","8:45","8:46","9:23","9:28","9:34",
-    "9:38","9:119","9:123","22:77","24:21","24:27","33:49","33:53","33:56","33:70",
-    "47:7","49:1","49:2","49:6","49:11","49:12","57:28","59:18","60:1","60:10","61:10","61:14","66:6","66:8"
-  ];
-  var SAMINA_KEYS=["4:80","4:59","3:32","3:132","8:1","8:20","8:46","24:51","24:54","33:33","33:36","47:33","59:7"];
-  var LIVE_POOL=["1:5","2:152","2:186","3:8","3:173","13:28","14:7","16:98","17:80","18:10","18:24","20:25","21:87","23:97","25:74","27:19","28:24","33:41","39:10","40:44","46:15","59:22","73:8","94:5","112:1"];
+  var CMD_KEYS=["2:153","2:183","2:254","2:278","3:100","3:102","3:118","3:130","3:149","3:156","4:1","4:19","4:29","4:43","4:59","4:71","4:94","4:135","4:136","5:1","5:2","5:6","5:8","5:35","5:90","5:101","8:20","8:24","8:27","8:45","8:46","9:119","22:77","24:21","33:56","33:70","49:1","49:6","49:11","49:12","59:18","61:14","66:6","66:8"];
+  var SAMINA_KEYS=["4:80","4:59","3:32","3:132","8:1","8:20","8:46","24:51","24:54","33:36","47:33","59:7"];
+  var LIVE_POOL=["1:5","2:152","2:186","3:8","3:173","13:28","14:7","16:98","17:80","18:10","20:25","21:87","23:97","25:74","27:19","33:41","39:10","40:44","59:22","73:8","94:5","112:1"];
   var cmdI=0, samI=0;
 
-  function daySeed(){
-    var d=new Date();
-    return d.getFullYear()*372+d.getMonth()*31+d.getDate();
-  }
-  function pick(arr, salt){
-    return arr[Math.abs(daySeed()+(salt||0)) % arr.length];
-  }
+  function daySeed(){ var d=new Date(); return d.getFullYear()*372+d.getMonth()*31+d.getDate(); }
+  function qurl(key){ return "https://quran.com/"+String(key).replace(":","/"); }
+  function apiUrl(key){ return "https://api.alquran.cloud/v1/ayah/"+encodeURIComponent(key)+"/editions/quran-uthmani,en.sahih"; }
+
   async function ayah(key){
-    // key "2:153"
-    var url="https://api.alquran.cloud/v1/ayah/"+encodeURIComponent(key)+"/editions/quran-uthmani,en.sahih";
-    var res=await fetch(url, {credentials:"omit"});
-    if(!res.ok) throw new Error("ayah "+key);
+    var res=await fetch(apiUrl(key), {credentials:"omit"});
+    if(!res.ok) throw new Error("ayah");
     var data=await res.json();
     var eds=(data && data.data) || [];
-    var ar="", en="", ref=key;
+    var ar="", en="";
     eds.forEach(function(ed){
-      if(ed && ed.edition && ed.edition.identifier==="quran-uthmani") ar=ed.text||ar;
-      if(ed && ed.edition && /sahih|english/i.test(ed.edition.identifier||"")) en=ed.text||en;
-      if(ed && ed.surah && ed.numberInSurah){
-        ref=(ed.surah.number||"")+":"+(ed.numberInSurah||"");
-        if(ed.surah.englishName) ref = ed.surah.englishName+" "+ed.numberInSurah+" · "+ref;
-      }
+      if(!ed) return;
+      var id=(ed.edition && ed.edition.identifier) || "";
+      if(id==="quran-uthmani") ar=ed.text||ar;
+      if(/sahih|english/i.test(id)) en=ed.text||en;
     });
     if(!ar && eds[0]) ar=eds[0].text||"";
     if(!en && eds[1]) en=eds[1].text||"";
-    return {ar:ar, en:en, ref:ref, key:key};
+    return {ar:ar, en:en, key:key};
   }
-  function setHTML(id, v){ var el=document.getElementById(id); if(el) el.textContent=v; }
-  function setHTMLHtml(id, v){ var el=document.getElementById(id); if(el) el.innerHTML=v; }
+
+  function el(id){ return document.getElementById(id); }
+  function text(id, v){ var n=el(id); if(n) n.textContent=v; }
+
+  function linkBtn(href, label){
+    var a=document.createElement("a");
+    a.href=href; a.target="_blank"; a.rel="noopener noreferrer";
+    a.className="cs-btn"; a.textContent=label;
+    return a;
+  }
 
   async function paintCommand(i){
     cmdI=((i%CMD_KEYS.length)+CMD_KEYS.length)%CMD_KEYS.length;
-    var box=document.getElementById("command-box");
-    if(box) box.innerHTML='<div class="loading-msg"><span class="cs-loading-soft">Fetching…</span></div>';
+    var key=CMD_KEYS[cmdI];
+    var box=el("command-box");
+    if(!box) return;
+    box.textContent="";
+    var loading=document.createElement("div");
+    loading.className="loading-msg";
+    loading.textContent="Fetching…";
+    box.appendChild(loading);
     try{
-      var a=await ayah(CMD_KEYS[cmdI]);
-      if(box){
-        box.innerHTML=
-          '<p class="td-src" style="margin:0 0 .35rem">Qur’an '+a.key+' · educational only</p>'+
-          '<div class="arabic" dir="rtl" lang="ar" style="font-family:Amiri,serif;font-size:1.25rem;margin:.35rem 0">'+a.ar+'</div>'+
-          '<p class="verse-en" style="margin:.35rem 0">'+a.en+'</p>'+
-          '<p class="disc"><a href="https://quran.com/'+a.key.replace(":","/")+'" target="_blank" rel="noopener noreferrer">Open on Quran.com</a></p>';
-      }
-    }catch(e){
-      if(box) box.innerHTML='<p class="disc">Could not reach Qur’an API right now. Open <a href="https://quran.com/'+CMD_KEYS[cmdI].replace(":","/")+'" target="_blank" rel="noopener">Quran.com</a>.</p>';
+      var a=await ayah(key);
+      box.textContent="";
+      var src=document.createElement("p"); src.className="td-src"; src.textContent="Qur’an "+a.key+" · educational only";
+      var ar=document.createElement("div"); ar.className="arabic"; ar.dir="rtl"; ar.lang="ar";
+      ar.style.cssText="font-family:Amiri,serif;font-size:1.25rem;margin:.35rem 0";
+      ar.textContent=a.ar;
+      var en=document.createElement("p"); en.className="verse-en"; en.textContent=a.en;
+      var p=document.createElement("p"); p.className="disc"; p.appendChild(linkBtn(qurl(a.key), "Open on Quran.com"));
+      box.appendChild(src); box.appendChild(ar); box.appendChild(en); box.appendChild(p);
+    }catch(err){
+      box.textContent="";
+      var p=document.createElement("p"); p.className="disc";
+      p.appendChild(document.createTextNode("Could not reach Qur’an API. "));
+      p.appendChild(linkBtn(qurl(key), "Open on Quran.com"));
+      box.appendChild(p);
     }
   }
+
   async function paintSamina(i){
     samI=((i%SAMINA_KEYS.length)+SAMINA_KEYS.length)%SAMINA_KEYS.length;
     var key=SAMINA_KEYS[samI];
     try{
       var a=await ayah(key);
-      setHTML("samina-verse-ref","Qur’an "+a.key);
-      setHTML("samina-verse-ar", a.ar);
-      setHTML("samina-verse-en", a.en);
-      var link=document.querySelector('#samina-verse-card a[href*="quran.com"]');
-      if(link) link.href="https://quran.com/"+key.replace(":","/");
-    }catch(e){
-      setHTML("samina-verse-ref","Qur’an "+key);
-      setHTML("samina-verse-en","Open on Quran.com — network fetch unavailable.");
+      text("samina-verse-ref", "Qur’an "+a.key);
+      text("samina-verse-ar", a.ar);
+      text("samina-verse-en", a.en);
+      var card=el("samina-verse-card");
+      if(card){
+        card.querySelectorAll('a[href*="quran.com"]').forEach(function(ael){ ael.href=qurl(key); });
+      }
+    }catch(err){
+      text("samina-verse-ref", "Qur’an "+key);
+      text("samina-verse-en", "Network fetch unavailable — use Open on Quran.com.");
     }
   }
+
   async function paintLive(key){
-    key=key||pick(LIVE_POOL, 7);
+    key=key||LIVE_POOL[Math.abs(daySeed()+3)%LIVE_POOL.length];
     try{
       var a=await ayah(key);
-      setHTML("tafseer-live-ar", a.ar);
-      setHTML("tafseer-live-en", a.en);
-      var meta=document.getElementById("tafseer-live-meta");
+      text("tafseer-live-ar", a.ar);
+      text("tafseer-live-en", a.en);
+      var meta=el("tafseer-live-meta");
       if(meta){
-        // keep buttons; update text node lightly
-        var base='Qur’an '+a.key+' · <a href="https://quran.com/'+a.key.replace(":","/")+'" target="_blank" rel="noopener noreferrer">Quran.com</a> · educational only';
-        // if meta only has button, prepend
-        if(!/Qur/.test(meta.textContent||"")){
-          meta.insertAdjacentHTML("afterbegin", base+" · ");
-        } else {
-          // replace leading text carefully
-          meta.innerHTML=base+' <button type="button" class="cs-btn" id="live-tafsir-new">New ayah</button>';
-          bindLiveBtn();
+        // preserve structure; set data attr and ensure a quran link exists
+        meta.setAttribute("data-ayah-key", a.key);
+        var found=false;
+        meta.querySelectorAll('a[href*="quran.com"]').forEach(function(ael){ ael.href=qurl(a.key); found=true; });
+        if(!found){
+          var ael=linkBtn(qurl(a.key), "Quran.com");
+          ael.className="cs-chip";
+          meta.appendChild(document.createTextNode(" · "));
+          meta.appendChild(ael);
         }
       }
-      var full=document.getElementById("tafseer-live-full");
-      if(full) full.setAttribute("href", "https://quran.com/"+a.key.replace(":","/"));
-    }catch(e){
-      setHTML("tafseer-live-en","Could not fetch ayah — open Quran.com.");
+      var full=el("tafseer-live-full");
+      if(full){ if(full.tagName==="A") full.href=qurl(a.key); else full.setAttribute("data-href", qurl(a.key)); }
+    }catch(err){
+      text("tafseer-live-en", "Could not fetch ayah — open Quran.com.");
     }
   }
-  function bindLiveBtn(){
-    var b=document.getElementById("live-tafsir-new");
-    if(!b || b._hk20) return;
-    b._hk20=true;
-    b.addEventListener("click", function(){
-      var k=LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)];
-      paintLive(k);
-    });
-  }
-  // global next/prev for legacy onclick
+
   window.nextCommand=function(){ paintCommand(cmdI+1); };
   window.prevCommand=function(){ paintCommand(cmdI-1); };
 
   function bind(){
-    var sa=document.getElementById("samina-another");
-    if(sa && !sa._hk20){ sa._hk20=true; sa.addEventListener("click", function(){ paintSamina(samI+1); }); }
-    bindLiveBtn();
-    // also any button with New ayah text
+    var sa=el("samina-another");
+    if(sa && !sa._hk21){ sa._hk21=true; sa.addEventListener("click", function(){ paintSamina(samI+1); }); }
     document.querySelectorAll("button").forEach(function(b){
-      if(/new ayah/i.test(b.textContent||"") && !b._hk20){
-        b._hk20=true;
-        b.addEventListener("click", function(){ paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]); });
-      }
+      if(b._hk21) return;
+      var t=(b.textContent||"").toLowerCase();
+      if(t.indexOf("new ayah")>=0){ b._hk21=true; b.addEventListener("click", function(){ paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]); }); }
+      if(t.indexOf("next command")>=0){ b._hk21=true; b.addEventListener("click", function(){ paintCommand(cmdI+1); }); }
+      if(t.indexOf("previous")>=0 && t.indexOf("command")>=0){ b._hk21=true; b.addEventListener("click", function(){ paintCommand(cmdI-1); }); }
     });
+    var nb=el("live-tafsir-new");
+    if(nb && !nb._hk21){ nb._hk21=true; nb.addEventListener("click", function(){ paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]); }); }
   }
 
   async function boot(){
     bind();
-    // parallel population on landing
     await Promise.all([
       paintCommand(daySeed()%CMD_KEYS.length),
       paintSamina(daySeed()%SAMINA_KEYS.length),
-      paintLive(pick(LIVE_POOL, 3))
+      paintLive()
     ]);
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot);
