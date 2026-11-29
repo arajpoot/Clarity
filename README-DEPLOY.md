@@ -1,31 +1,22 @@
-# Reminder tab rebuild RB1 · shell-linked
+# Reminder · Tafsīr studio assets (modules/tafseer-studio)
 
-## Scope
-Only: `companion/tabs/reminder/index.html`
-Other rooms / shell / path tiles: untouched.
+## Assets
+- `companion/modules/tafseer-studio/studio-full.fragment.html` — original full studio
+- `companion/modules/tafseer-studio/studio-clean.fragment.html` — onclicks removed
+- `companion/modules/tafseer-studio/tafseer-studio-v1.css` — night theme
+- Mounted inside Reminder `#door-tafseer` (closed by default)
 
-## Shell contract
-- `body data-cs-tab="reminder"`
-- `div data-cs-tab-body="reminder"`
-- Shell fetch: `/companion/tabs/reminder/?path=…` → DOMParser → mounts body into `#cs-mount`
+## Studio tabs
+1 Live āyah · 2 Learning path · 3 Reflect & act · 4 Teacher shelf · 5 Tools
 
-## Default scroll (calm)
-1. Hero
-2. Slim path map
-3. Beautiful Names
-4. Commands
-5. Samiʿnā
-6. Prophetic spark (grade · collection · number)
-7. Prophet’s name
-
-## Closed doors
-- Tafsīr — short one-āyah path + Quran.com
-- Sharia IQ — max 3 practice questions (not the old deck)
+Rotation: offline TF_BANK via core (live-tafsir-new / deep-path-new / tf-another).
+Notes: on-device localStorage only.
 
 ## Deploy
 ```bash
+rsync -av companion/modules/tafseer-studio/ /path/to/site/companion/modules/tafseer-studio/
 rsync -av companion/tabs/reminder/index.html /path/to/site/companion/tabs/reminder/index.html
+rsync -av companion/modules/reminder/companion-reminder-core-v1.js /path/to/site/companion/modules/reminder/
+rsync -av companion/index.html /path/to/site/companion/index.html
 ```
-Hard-refresh Reminder tab.
-
-Optional later: remove CALM5 script tags from companion/index.html (no longer needed).
+Hard-refresh. Open Tafsīr door only when you want depth.
