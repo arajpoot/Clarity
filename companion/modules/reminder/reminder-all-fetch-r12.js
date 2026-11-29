@@ -156,26 +156,9 @@
     forceCards();
   }
 
-  async function paintLive(key) {
-    key = key || LIVE_POOL[Math.abs(daySeed() + 3) % LIVE_POOL.length];
-    try {
-      var a = await ayah(key);
-      if ($("tafseer-live-ar")) { $("tafseer-live-ar").textContent = a.ar; vis($("tafseer-live-ar")); }
-      if ($("tafseer-live-en")) $("tafseer-live-en").textContent = a.en;
-      if ($("tafseer-live-ref")) $("tafseer-live-ref").textContent = "Qur’an " + a.key + " · educational only";
-      if ($("tafseer-live-full")) $("tafseer-live-full").href = qurl(a.key);
-      wireDeepLinks(a.key, {
-        cardId: "tafseer-live-card",
-        quranIds: ["tafseer-live-full"],
-        forceTafsir: true
-      });
-      /* deep-learning chips track live ayah */
-      wireDeepLinks(a.key, { cardId: "tafseer-deep-learning", forceTafsir: true });
-      wireDeepLinks(a.key, { cardId: "tafseer-resources-card", forceTafsir: true });
-    } catch (e) {
-      setStatus("Live ayah · offline sample · educational only — not a fatwa");
-    }
-    forceCards();
+  async function paintLive(){
+    /* disabled — studio owns #tafseer-live-* */
+    return;
   }
 
   function paintHadith(i) {
@@ -232,7 +215,7 @@
   }
 
   async function boot(reason) {
-    if (!$("commands-card") && !$("samina-verse-card") && !$("tafseer-live-card")) return;
+    if (!$("commands-card") && !$("samina-verse-card") && !$("tafseer-studio-card") && !$("cs-tab-hero")) return;
     if (booting) return;
     booting = true;
     try {
@@ -243,9 +226,9 @@
       paintName(daySeed() % NAMES.length);
       await Promise.all([
         paintCommand(daySeed() % CMD_KEYS.length),
-        paintSamina(daySeed() % SAMINA_KEYS.length),
-        paintLive()
+        paintSamina(daySeed() % SAMINA_KEYS.length)
       ]);
+      /* live āyah owned by tafseer-studio-full-v1.js only */
       forceCards();
       setStatus("Reminder cards · ready · educational only — not a fatwa");
     } catch (e) {
