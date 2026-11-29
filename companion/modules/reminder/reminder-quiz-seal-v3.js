@@ -201,9 +201,9 @@
   }
 
   function neutralizeGlobals() {
-    ["siqShow","fqSetLevel","fqSetTopic","fqForceNewDeck","fqResetSeenDecks","fqNext",
+    ["__dead_siqShow","__dead_fqSetLevel","__dead_fqSetTopic","__dead_fqForceNewDeck","__dead_fqResetSeenDecks","fqNext",
      "fqResetToday","fqLogDailyProgress","fqShowDailyLog","siqStart","siqShowDailyLog",
-     "fqFetchOnlineDeck","fqUseStoredOnly","siqFetchOnlineBank"].forEach(function (name) {
+     "__dead_fqFetchOnlineDeck","fqUseStoredOnly","siqFetchOnlineBank"].forEach(function (name) {
       w[name] = function () { return false; };
     });
   }

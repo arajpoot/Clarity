@@ -2,7 +2,7 @@
 (function (w, d) {
   "use strict";
   /* v2 arch: allow rebind after DOM fix */
-  w.__TAFSEER_STUDIO_FULL_V1C__ = true;
+  w.__TAFSEER_STUDIO_FULL_V1__ = true;
 
   var LIVE_POOL = ["1:5","2:152","2:186","3:173","13:28","14:7","16:98","17:80","18:10","20:25","21:87","23:97","25:74","33:41","39:10","39:53","59:22","94:5","112:1","2:153","4:59","49:12"];
   var PATH = ["1:1","1:5","2:152","2:186","3:173","13:28","14:7","16:98","17:80","18:10","20:25","21:87","25:74","33:41","39:53","94:5","112:1","2:153"];
@@ -69,17 +69,14 @@
     return { key: key, ar: ar, en: en };
   }
 
-  function wireLive(key) {
+  function wire(key) {
     if ($("tafseer-live-full")) $("tafseer-live-full").href = qurl(key);
     if ($("tafseer-live-tafsir")) $("tafseer-live-tafsir").href = turl(key);
     if ($("tafseer-live-corpus")) $("tafseer-live-corpus").href = curl(key);
-  }
-  function wirePath(key) {
     if ($("deep-path-quran")) $("deep-path-quran").href = qurl(key);
     if ($("deep-path-tafsir")) $("deep-path-tafsir").href = turl(key);
     if ($("deep-path-corpus")) $("deep-path-corpus").href = curl(key);
   }
-  function wire(key) { wireLive(key); wirePath(key); }
 
   async function paintLive(key) {
     key = key || LIVE_POOL[Math.abs(daySeed() + 3) % LIVE_POOL.length];
@@ -88,7 +85,7 @@
       if ($("tafseer-live-ar")) $("tafseer-live-ar").textContent = a.ar;
       if ($("tafseer-live-en")) $("tafseer-live-en").textContent = a.en;
       if ($("tafseer-live-ref")) $("tafseer-live-ref").textContent = "Qur’an " + a.key + " · educational only";
-      wireLive(a.key);
+      wire(a.key);
       setStatus("Online · Qur’an " + a.key + " · educational only — not a fatwa");
       w.__TS_LIVE_KEY__ = a.key;
     } catch (e) {
@@ -127,57 +124,62 @@
   }
 
   function bind() {
-    var root = $("tafseer-studio-card");
-    if (!root || root._tsBoundV2) return;
-    root._tsBoundV2 = true;
-    root.addEventListener("click", function (ev) {
-      var t = ev.target;
-      if (!t || !t.closest) return;
-      var tab = t.closest("[data-ts-tab]");
-      if (tab && root.contains(tab)) {
-        ev.preventDefault();
-        showTab(tab.getAttribute("data-ts-tab"));
-        return;
-      }
-      if (t.closest("#live-tafsir-new")) {
-        ev.preventDefault();
+    d.querySelectorAll("#tafseer-studio-card [data-ts-tab]").forEach(function (b) {
+      if (b._ts) return;
+      b._ts = true;
+      b.addEventListener("click", function () { showTab(b.getAttribute("data-ts-tab")); });
+    });
+    var n = $("live-tafsir-new");
+    if (n && !n._ts) {
+      n._ts = true;
+      n.addEventListener("click", function () {
         paintLive(LIVE_POOL[Math.floor(Math.random() * LIVE_POOL.length)]);
-        return;
-      }
-      if (t.closest("#ts-live-today")) {
-        ev.preventDefault();
+      });
+    }
+    var t = $("ts-live-today");
+    if (t && !t._ts) {
+      t._ts = true;
+      t.addEventListener("click", function () {
         paintLive(LIVE_POOL[Math.abs(daySeed() + 3) % LIVE_POOL.length]);
-        return;
-      }
-      if (t.closest("#deep-path-new")) {
-        ev.preventDefault();
+      });
+    }
+    var p = $("deep-path-new");
+    if (p && !p._ts) {
+      p._ts = true;
+      p.addEventListener("click", function () {
         paintPath(PATH[Math.floor(Math.random() * PATH.length)]);
-        return;
-      }
-      if (t.closest("#ts-save-notes")) {
-        ev.preventDefault();
+      });
+    }
+    var save = $("ts-save-notes");
+    if (save && !save._ts) {
+      save._ts = true;
+      save.addEventListener("click", function () {
         try {
-          w.localStorage.setItem("clarity_ts_notes_v1", JSON.stringify({
+          var payload = {
+            k: w.__TS_LIVE_KEY__ || "",
             p1: ($("ts-prompt-1") || {}).value || "",
             p2: ($("ts-prompt-2") || {}).value || "",
             p3: ($("ts-prompt-3") || {}).value || "",
             at: Date.now()
-          }));
+          };
+          w.localStorage.setItem("clarity_ts_notes_v1", JSON.stringify(payload));
           if ($("ts-notes-status")) $("ts-notes-status").textContent = "Saved on this device · educational only — not a fatwa.";
         } catch (e) {
           if ($("ts-notes-status")) $("ts-notes-status").textContent = "Could not save (storage blocked).";
         }
-        return;
-      }
-      if (t.closest("#ts-clear-notes")) {
-        ev.preventDefault();
-        ["ts-prompt-1","ts-prompt-2","ts-prompt-3"].forEach(function (id) {
+      });
+    }
+    var clr = $("ts-clear-notes");
+    if (clr && !clr._ts) {
+      clr._ts = true;
+      clr.addEventListener("click", function () {
+        ["ts-prompt-1", "ts-prompt-2", "ts-prompt-3"].forEach(function (id) {
           if ($(id)) $(id).value = "";
         });
         try { w.localStorage.removeItem("clarity_ts_notes_v1"); } catch (e) {}
         if ($("ts-notes-status")) $("ts-notes-status").textContent = "Cleared.";
-      }
-    });
+      });
+    }
   }
 
   function loadNotes() {
@@ -196,11 +198,7 @@
     bind();
     showTab("live");
     loadNotes();
-    try {
-      await Promise.all([paintLive(), paintPath()]);
-    } catch (e) {
-      setStatus("Offline sample · educational only — not a fatwa");
-    }
+    await Promise.all([paintLive(), paintPath()]);
   }
 
   function onMount(ev) {
@@ -215,6 +213,5 @@
   w.addEventListener("clarity:tab-mounted", onMount);
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  setTimeout(function(){ try { boot(); } catch (e) {} }, 400);
-  setTimeout(function(){ try { boot(); } catch (e) {} }, 1200);
+  setTimeout(function(){ try { boot(); } catch (e) {} }, 500);
 })(window, document);
