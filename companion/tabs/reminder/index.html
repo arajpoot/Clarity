@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion">
 <head>
-<meta name="clarity-build" content="CM21-REMINDER-R61-20261129"/>
+<meta name="clarity-build" content="CM21-REMINDER-R62-20261129"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Reminder · Companion</title>
@@ -214,7 +214,44 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 .cs-fetch-host{ border-radius:18px; }
 </style>
 
+
+<style id="r62-visibility-fortify">
+/* R62 — required Reminder cards must stay visible */
+#cs-tab-hero, #commands-card, #samina-verse-card, #prophetic-spark-card,
+#prophet-name-section, #tafseer-studio-card, #fiqh-quiz-card, #reminder-content-map {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  position: relative !important;
+}
+#command-ar, #command-en, #samina-verse-ar, #samina-verse-en,
+#asmā-ar, #asmā-en, #prophetic-text, #prophet-name-ar,
+#tafseer-live-ar, #deep-path-ar {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#r6-panel-path[hidden], #r6-panel-shelf[hidden], #r6-panel-tools[hidden] {
+  display: none !important;
+}
+</style>
+
 </head>
+
+
+<!-- R62 CARD INVENTORY (must all exist):
+  1. cs-tab-hero Beautiful Names (asmā-ar)
+  2. commands-card (command-ar)
+  3. samina-verse-card (samina-verse-ar)
+  4. prophetic-spark-card
+  5. prophet-name-section
+  6. tafseer-studio-card (live|path|shelf|tools)
+  7. fiqh-quiz-card
+  8. reminder-content-map
+-->
 
 <body class="cs-rich-tab" data-cs-tab="reminder">
 <article data-cs-tab-body data-tab="reminder" class="reminder-stack">
@@ -231,18 +268,17 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 </section>
 
 
-<section class="cs-plaque cs-plaque-glass cs-plaque-rich" id="reminder-content-map" data-rrra="reminder" data-enrichment="map-r5">
+<section class="cs-plaque cs-plaque-glass cs-plaque-rich" id="reminder-content-map" data-rrra="reminder" data-enrichment="map-r62">
   <h2>Reminder · path map</h2>
-  <p class="lead" style="font-size:.9rem;margin:.2rem 0 .45rem">Commands · Names · Samiʿnā · Prophetic spark · Tafseer · Quiz. Atelier on Notes.</p>
+  <p class="lead" style="font-size:.9rem;margin:.2rem 0 .45rem">Names · Commands · Samiʿnā · Prophetic spark · Tafsīr studio · Quiz</p>
   <div style="display:flex;flex-wrap:wrap;gap:.35rem">
+    <a class="cs-chip" href="#cs-tab-hero">Beautiful Names</a>
     <a class="cs-chip" href="#commands-card">Commands</a>
-    <a class="cs-chip" href="#cs-tab-hero">Names</a>
-    <a class="cs-chip" href="#samina-verse-card">Samiʿnā</a>
+    <a class="cs-chip" href="#samina-verse-card">Samiʿnā wa aṭaʿnā</a>
     <a class="cs-chip" href="#prophetic-spark-card">Prophetic spark</a>
     <a class="cs-chip" href="#prophet-name-section">Prophet ﷺ name</a>
-    <a class="cs-chip" href="#tafseer-studio-card">Tafseer path</a>
-    <a class="cs-chip" href="#tafseer-studio-card">Live āyah</a>
-    <a class="cs-chip" href="#fiqh-quiz-card">Quiz</a>
+    <a class="cs-chip" href="#tafseer-studio-card">Tafsīr studio</a>
+    <a class="cs-chip" href="#fiqh-quiz-card">Sharia IQ</a>
     <a class="cs-chip" href="/companion/" data-rail-go="notes">Notes atelier</a>
   </div>
   <p class="disc" style="margin-top:.4rem">Study tip: Arabic → Quran.com → Sunnah.com → one act. Educational only — not a fatwa.</p>
@@ -623,10 +659,10 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script src="/companion/modules/reminder/reminder-all-fetch-r12.js?v=20261129R12"></script>
-<script src="/companion/modules/reminder/reminder-r3-enrich.js?v=20261129R3"></script>
-<script src="/companion/modules/reminder/reminder-r4-prophetic.js?v=20261129R4"></script>
-<script src="/companion/modules/reminder/reminder-r6-studio.js?v=20261129R61"></script>
+<script src="/companion/modules/reminder/reminder-all-fetch-r12.js?v=20261129R62"></script>
+<script src="/companion/modules/reminder/reminder-r3-enrich.js?v=20261129R62"></script>
+<script src="/companion/modules/reminder/reminder-r4-prophetic.js?v=20261129R62"></script>
+<script src="/companion/modules/reminder/reminder-r6-studio.js?v=20261129R62"></script>
 
 
 
