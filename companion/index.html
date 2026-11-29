@@ -188,30 +188,10 @@ body > :not(script):first-child { }
 
 
 <main id="cs-mount" aria-live="polite" data-cs-p1="1">
-  <div class="cs-ssr-first" data-cs-ssr-first="1">
-    <header class="cs-ssr-hero">
-      <p class="cs-ssr-kicker">Reminder · first session</p>
-      <h2 class="cs-ssr-title">✦ What Allah ﷻ taught</h2>
-      <p class="cs-ssr-sub">One āyah · one ḥadīth · one small step — educational only, not a fatwa.</p>
-    </header>
-    <article class="cs-ssr-card" data-ssr="ayah">
-      <p class="cs-ssr-label">Command-verse · Qur’an 59:18</p>
-      <p class="cs-ssr-ar" dir="rtl" lang="ar">يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ ۖ وَاتَّقُوا اللَّهَ ۚ إِنَّ اللَّهَ خَبِيرٌ بِمَا تَعْمَلُونَ</p>
-      <p class="cs-ssr-en">O you who believe, fear Allah, and let every soul look to what it has put forth for tomorrow — and fear Allah. Indeed, Allah is Aware of what you do.</p>
-      <p class="cs-ssr-ref"><a href="https://quran.com/59/18" rel="noopener">quran.com/59/18</a> · educational</p>
-    </article>
-    <article class="cs-ssr-card" data-ssr="hadith">
-      <p class="cs-ssr-label">A saying of the Prophet ﷺ</p>
-      <p class="cs-ssr-en">“Actions are but by intention, and every person shall have only that which they intended.”</p>
-      <p class="cs-ssr-ref">Ṣaḥīḥ · Bukhārī 1 · Muslim 1907 · <a href="https://sunnah.com/bukhari:1" rel="noopener">sunnah.com/bukhari:1</a></p>
-      <p class="cs-ssr-tip">One way to act — not a ruling: renew intention before the next ordinary task.</p>
-    </article>
-    <p class="cs-ssr-more">Tabs load from <code>/companion/tabs/</code> · banner and meme stay their own pages.</p>
-  </div>
-  <p class="cs-mount-status" id="cs-mount-status">Loading Companion…</p>
-</main>
+  <p class="cs-mount-status" id="cs-mount-status" role="status">Loading reminder…</p>
+</div>
 
-<div id="cs-tab-adhkar" class="cs-tab-adhkar is-on" role="status" aria-live="polite">
+id="cs-tab-adhkar" class="cs-tab-adhkar is-on" role="status" aria-live="polite">
   <p class="cs-tab-adhkar-kicker" id="cs-tab-adhkar-kicker">Adhkār · reminder</p>
   <p class="cs-tab-adhkar-ar" id="cs-tab-adhkar-ar" dir="rtl" lang="ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
   <p class="cs-tab-adhkar-en" id="cs-tab-adhkar-en">Glory be to Allah and His is the praise.</p>
@@ -320,8 +300,29 @@ body > :not(script):first-child { }
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
 <script src="/companion/modules/reminder/companion-reminder-core-v1.js?v=20261129RB5TS3" defer></script>
 <script src="/companion/modules/tafseer-studio/tafseer-studio-v1.js?v=20261129TS3" defer></script>
+
+
+<script>
+/* clear mount status after tab paint · educational only — not a fatwa */
+(function(w,d){
+  function clearStatus(){
+    var s=d.getElementById("cs-mount-status");
+    if(s){ s.textContent=""; s.hidden=true; }
+  }
+  d.addEventListener("clarity:tab-mounted", clearStatus);
+  w.addEventListener("clarity:tab-mounted", clearStatus);
+  var _mo=new MutationObserver(function(){
+    var m=d.getElementById("cs-mount");
+    if(m && m.querySelector("[data-cs-mounted]")) clearStatus();
+  });
+  try{ _mo.observe(d.documentElement,{childList:true,subtree:true}); }catch(e){}
+  setTimeout(clearStatus, 3000);
+})(window,document);
+</script>
 
 </body>
 </html>
