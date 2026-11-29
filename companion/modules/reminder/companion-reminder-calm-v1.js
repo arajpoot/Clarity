@@ -1,14 +1,21 @@
-/*! companion-reminder-calm-v1.js · Collapse deep modules · readable Reminder
- * Educational only — not a fatwa · Version 20261129CALM
+/*! companion-reminder-calm-v1.js · CALM2 hard quiet Reminder
+ * Educational only — not a fatwa · Version 20261129CALM2
  */
 (function (w, d) {
   "use strict";
-  if (w.__COMPANION_REMINDER_CALM_V1__) return;
   w.__COMPANION_REMINDER_CALM_V1__ = true;
 
   var DEEP = [
-    { id: "tafseer-studio-card", title: "Tafsīr studio", blurb: "One āyah path — open when you want depth." },
-    { id: "fiqh-quiz-card", title: "Sharia IQ & Daily Fiqh", blurb: "Self-check quiz — open when ready. Not a fatwa." }
+    {
+      id: "tafseer-studio-card",
+      title: "Tafsīr studio",
+      blurb: "One āyah path — open when you want depth."
+    },
+    {
+      id: "fiqh-quiz-card",
+      title: "Sharia IQ & Daily Fiqh",
+      blurb: "Self-check quiz — open when ready."
+    }
   ];
 
   function qs(sel, root) {
@@ -25,37 +32,30 @@
       qs('.cs-door [data-rail-tab="reminder"].is-active');
     if (btn) return true;
     try {
-      return (d.body.getAttribute("data-cs-tab") || d.body.getAttribute("data-active-tab") || "") === "reminder";
+      var t = d.body.getAttribute("data-cs-tab") || d.body.getAttribute("data-active-tab") || "";
+      return t === "reminder";
     } catch (e) {
       return false;
     }
   }
 
   function wrapBody(card) {
-    if (!card || qs(".cn-calm-body", card)) return qs(".cn-calm-body", card);
+    if (!card) return null;
+    var existing = qs(".cn-calm-body", card);
+    if (existing) return existing;
+
     var body = d.createElement("div");
     body.className = "cn-calm-body";
-    /* move all children except head-like and bar into body */
-    var keep = [];
-    var move = [];
-    Array.prototype.slice.call(card.children).forEach(function (ch) {
+
+    var children = Array.prototype.slice.call(card.children);
+    children.forEach(function (ch) {
       if (ch.classList && ch.classList.contains("cn-calm-bar")) return;
-      if (ch.classList && (ch.classList.contains("ts-head") || ch.classList.contains("cs-plaque-head") || ch.classList.contains("siq-hero"))) {
-        keep.push(ch);
+      if (ch.classList && ch.classList.contains("cn-calm-body")) return;
+      if (ch.classList && (ch.classList.contains("ts-head") || ch.classList.contains("siq-hero") || ch.classList.contains("cs-plaque-head")))
         return;
-      }
-      if (ch.tagName === "HEADER") {
-        keep.push(ch);
-        return;
-      }
-      /* first h2 + first lead stay in summary */
-      if ((ch.tagName === "H2" || (ch.classList && ch.classList.contains("lead"))) && keep.filter(function (k) { return k.tagName === "H2" || (k.classList && k.classList.contains("lead")); }).length < 2) {
-        keep.push(ch);
-        return;
-      }
-      move.push(ch);
-    });
-    move.forEach(function (ch) {
+      if (ch.tagName === "HEADER") return;
+      /* keep single h2 title outside if first */
+      if (ch.tagName === "H2" && !qs("h2", body) && children.indexOf(ch) < 3) return;
       body.appendChild(ch);
     });
     card.appendChild(body);
@@ -64,40 +64,42 @@
 
   function ensureBar(card, meta) {
     var bar = qs(".cn-calm-bar", card);
-    if (bar) return bar;
-    bar = d.createElement("div");
-    bar.className = "cn-calm-bar";
-    bar.innerHTML =
-      '<button type="button" data-cn-calm-toggle="1">Open ' +
-      meta.title +
-      "</button>" +
-      '<p class="cn-calm-hint">' +
-      meta.blurb +
-      " Educational only — not a fatwa.</p>";
-    /* place after head */
-    var head =
-      qs(".ts-head", card) ||
-      qs(".cs-plaque-head", card) ||
-      qs(".siq-hero", card) ||
-      qs("header", card) ||
-      qs("h2", card);
-    if (head && head.parentNode === card) {
-      if (head.nextSibling) card.insertBefore(bar, head.nextSibling);
-      else card.appendChild(bar);
-    } else {
-      card.insertBefore(bar, card.firstChild);
+    if (!bar) {
+      bar = d.createElement("div");
+      bar.className = "cn-calm-bar";
+      bar.innerHTML =
+        '<button type="button" data-cn-calm-toggle="1">Open ' +
+        meta.title +
+        '</button><p class="cn-calm-hint">' +
+        meta.blurb +
+        " Educational only — not a fatwa.</p>";
+      var head =
+        qs(".ts-head", card) ||
+        qs(".siq-hero", card) ||
+        qs("header", card) ||
+        qs("h2", card);
+      if (head && head.parentNode === card) {
+        if (head.nextSibling) card.insertBefore(bar, head.nextSibling);
+        else card.appendChild(bar);
+      } else {
+        card.insertBefore(bar, card.firstChild);
+      }
+    }
+    var btn = qs("[data-cn-calm-toggle]", bar);
+    if (btn && btn.getAttribute("data-bound") !== "1") {
+      btn.setAttribute("data-bound", "1");
+      btn.addEventListener("click", function () {
+        var collapsed = card.getAttribute("data-cn-calm") !== "open";
+        setCollapsed(card, meta, !collapsed);
+      });
     }
     return bar;
   }
 
-  function setCollapsed(card, collapsed) {
-    if (!card) return;
+  function setCollapsed(card, meta, collapsed) {
     card.setAttribute("data-cn-calm", collapsed ? "collapsed" : "open");
     var btn = qs("[data-cn-calm-toggle]", card);
-    var meta = DEEP.filter(function (x) {
-      return x.id === card.id;
-    })[0];
-    if (btn && meta) {
+    if (btn) {
       btn.textContent = collapsed ? "Open " + meta.title : "Close · keep scroll calm";
       btn.classList.toggle("cn-soft", !collapsed);
     }
@@ -107,36 +109,24 @@
     var card = d.getElementById(meta.id);
     if (!card) return;
     wrapBody(card);
-    var bar = ensureBar(card, meta);
-    var btn = qs("[data-cn-calm-toggle]", bar);
-    if (btn && btn.getAttribute("data-bound") !== "1") {
-      btn.setAttribute("data-bound", "1");
-      btn.addEventListener("click", function () {
-        var now = card.getAttribute("data-cn-calm") === "collapsed";
-        setCollapsed(card, !now);
-      });
+    ensureBar(card, meta);
+    /* always start collapsed on each Reminder visit unless user opened */
+    if (card.getAttribute("data-cn-calm") !== "open") {
+      setCollapsed(card, meta, true);
     }
-    /* default collapsed */
-    if (!card.getAttribute("data-cn-calm")) setCollapsed(card, true);
-  }
-
-  function slimMap() {
-    var map = d.getElementById("reminder-content-map");
-    if (!map) return;
-    var tip = qs(".disc, .lead", map);
-    /* leave structure; CSS tightens chips */
   }
 
   function run() {
     if (!isReminder()) return;
     DEEP.forEach(calmCard);
-    slimMap();
   }
 
   function onTab() {
-    setTimeout(run, 50);
-    setTimeout(run, 300);
-    setTimeout(run, 800);
+    setTimeout(run, 30);
+    setTimeout(run, 150);
+    setTimeout(run, 400);
+    setTimeout(run, 1000);
+    setTimeout(run, 2000);
   }
 
   d.addEventListener("clarity:tab-mounted", onTab);
@@ -145,7 +135,14 @@
     "click",
     function (ev) {
       var t = ev.target && ev.target.closest && ev.target.closest("[data-rail-tab]");
-      if (t && (t.getAttribute("data-rail-tab") || "") === "reminder") onTab();
+      if (t && (t.getAttribute("data-rail-tab") || "") === "reminder") {
+        /* force re-collapse when entering reminder */
+        DEEP.forEach(function (meta) {
+          var card = d.getElementById(meta.id);
+          if (card) card.removeAttribute("data-cn-calm");
+        });
+        onTab();
+      }
     },
     true
   );
@@ -154,5 +151,22 @@
   else onTab();
   w.addEventListener("load", onTab);
 
-  w.CompanionReminderCalm = { run: run, version: "20261129CALM" };
+  try {
+    var busy = false;
+    new MutationObserver(function () {
+      if (!isReminder() || busy) return;
+      busy = true;
+      setTimeout(function () {
+        busy = false;
+        DEEP.forEach(function (meta) {
+          var card = d.getElementById(meta.id);
+          if (card && card.getAttribute("data-cn-calm") === "collapsed") {
+            wrapBody(card);
+          }
+        });
+      }, 80);
+    }).observe(d.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+
+  w.CompanionReminderCalm = { run: run, version: "20261129CALM2" };
 })(window, document);

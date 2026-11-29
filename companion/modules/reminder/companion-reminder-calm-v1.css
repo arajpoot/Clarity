@@ -1,52 +1,85 @@
-/*! companion-reminder-calm-v1.css · quiet Reminder scroll · 20261129CALM
+/*! companion-reminder-calm-v1.css · CALM2 hard quiet · 20261129CALM2
  * Educational only — not a fatwa
  */
 
-/* Primary cards breathe */
-html[data-clarity-room="companion"] #cs-mount #cs-tab-hero,
-html[data-clarity-room="companion"] #cs-mount #commands-card,
-html[data-clarity-room="companion"] #cs-mount #samina-verse-card,
-html[data-clarity-room="companion"] #cs-mount #prophetic-spark-card,
-html[data-clarity-room="companion"] #cs-mount #prophet-name-section {
+/* —— Primary column —— */
+html[data-clarity-room="companion"] #cs-mount [data-cs-mounted="reminder"] > section.cs-plaque,
+html[data-clarity-room="companion"] #cs-mount > section.cs-plaque {
   max-width: 40rem;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Path map → slim one-liner chips */
-html[data-clarity-room="companion"] #cs-mount #reminder-content-map .cs-chip-row,
-html[data-clarity-room="companion"] #cs-mount #reminder-content-map nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-}
-html[data-clarity-room="companion"] #cs-mount #reminder-content-map .cs-chip,
-html[data-clarity-room="companion"] #cs-mount #reminder-content-map a.cs-chip {
-  font-size: 0.72rem;
-  padding: 0.2rem 0.55rem;
+/* Path map: compact */
+#reminder-content-map p.lead { font-size: 0.8rem; margin: 0.2rem 0 0.4rem; }
+#reminder-content-map .cs-chip,
+#reminder-content-map a.cs-chip {
+  font-size: 0.7rem !important;
+  padding: 0.18rem 0.5rem !important;
 }
 
-/* Deep modules collapsed by default */
+/* Path ribbon: one tight strip */
+#cn-path-ribbon {
+  max-width: 40rem;
+  margin: 0.35rem auto 0.5rem;
+  padding: 0.45rem 0.75rem !important;
+  font-size: 0.8rem !important;
+}
+#cn-path-ribbon .cn-path-foot { display: none !important; }
+
+/* —— HARD collapse for deep modules —— */
+#tafseer-studio-card[data-cn-calm="collapsed"] .cn-calm-body,
+#fiqh-quiz-card[data-cn-calm="collapsed"] .cn-calm-body,
 #tafseer-studio-card[data-cn-calm="collapsed"] .ts-tabs,
 #tafseer-studio-card[data-cn-calm="collapsed"] [data-ts-panel],
 #tafseer-studio-card[data-cn-calm="collapsed"] .ts-frame,
-#tafseer-studio-card[data-cn-calm="collapsed"] .ts-tools,
-#tafseer-studio-card[data-cn-calm="collapsed"] nav.ts-tabs,
-#tafseer-studio-card[data-cn-calm="collapsed"] > *:not(header):not(.ts-head):not(.cn-calm-bar):not(h2):not(.lead):not(.cs-plaque-head) {
-  /* JS sets body hide more precisely */
+#tafseer-studio-card[data-cn-calm="collapsed"] nav,
+#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-tabs,
+#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-panel,
+#fiqh-quiz-card[data-cn-calm="collapsed"] #siq-panel-daily,
+#fiqh-quiz-card[data-cn-calm="collapsed"] #siq-panel-iq,
+#fiqh-quiz-card[data-cn-calm="collapsed"] #fq-stage,
+#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-iq-intro,
+#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-iq-stage,
+#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-iq-result {
+  display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
 }
 
-#tafseer-studio-card[data-cn-calm="collapsed"] .cn-calm-body,
-#fiqh-quiz-card[data-cn-calm="collapsed"] .cn-calm-body {
+/* When collapsed, hide everything except head + calm bar */
+#tafseer-studio-card[data-cn-calm="collapsed"] > *:not(.ts-head):not(header):not(.cn-calm-bar):not(.cs-plaque-head),
+#fiqh-quiz-card[data-cn-calm="collapsed"] > *:not(.siq-hero):not(header):not(.cn-calm-bar):not(.cs-plaque-head):not(h2) {
+  display: none !important;
+}
+/* always show bar + head */
+#tafseer-studio-card .cn-calm-bar,
+#fiqh-quiz-card .cn-calm-bar,
+#tafseer-studio-card[data-cn-calm="collapsed"] .ts-head,
+#tafseer-studio-card[data-cn-calm="collapsed"] .cn-calm-bar,
+#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-hero,
+#fiqh-quiz-card[data-cn-calm="collapsed"] .cn-calm-bar {
+  display: flex !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-hero {
+  display: block !important;
+}
+#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-hero .siq-hero-glow,
+#fiqh-quiz-card[data-cn-calm="collapsed"] .siq-sub {
   display: none !important;
 }
 
 .cn-calm-bar {
-  display: flex;
+  display: flex !important;
   flex-wrap: wrap;
   gap: 0.4rem;
   align-items: center;
-  margin: 0.45rem 0 0.15rem;
+  margin: 0.4rem 0 0.2rem;
 }
 .cn-calm-bar button {
   appearance: none;
@@ -55,24 +88,27 @@ html[data-clarity-room="companion"] #cs-mount #reminder-content-map a.cs-chip {
   background: #1e7d5e;
   color: #fff;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  padding: 0.35rem 0.85rem;
+  padding: 0.4rem 0.95rem;
   cursor: pointer;
 }
 .cn-calm-bar button.cn-soft {
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.4);
   color: #e7efe9;
 }
 .cn-calm-hint {
   margin: 0;
-  font-size: 0.8rem;
-  opacity: 0.88;
-  line-height: 1.4;
+  flex: 1 1 12rem;
+  font-size: 0.78rem;
+  opacity: 0.9;
+  line-height: 1.35;
 }
 
-/* Reduce repeated disc noise slightly */
-html[data-clarity-room="companion"] #cs-mount #reminder-content-map .disc,
-html[data-clarity-room="companion"] #cs-mount .td-src {
-  font-size: 0.75rem;
+/* Open state: body visible */
+#tafseer-studio-card[data-cn-calm="open"] .cn-calm-body,
+#fiqh-quiz-card[data-cn-calm="open"] .cn-calm-body {
+  display: block !important;
+  height: auto !important;
+  overflow: visible !important;
 }
