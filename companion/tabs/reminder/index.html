@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion">
 <head>
-<meta name="clarity-build" content="CM21-STUDIO-TABS-FETCH-20261129"/>
+<meta name="clarity-build" content="CM21-STUDIO-NUKE-20261129"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Reminder · Companion</title>
@@ -76,7 +76,7 @@ section.cs-plaque-glass{display:block!important;visibility:visible!important;opa
 /* Ilm pathway must not swallow siblings */
 
 
-#fiqh-quiz-card,#tafseer-resources-card,#najiha-tafseer-card,#tafseer-deep-learning{position:relative}
+#fiqh-quiz-card{position:relative}
 </style>
 
 <style id="reminder-rich-hk19">
@@ -85,14 +85,7 @@ section.cs-plaque-glass{display:block!important;visibility:visible!important;opa
 section.cs-plaque-rich,
 #commands-card.cs-plaque-rich,
 #samina-verse-card,
-#hadith-spark-anchor,
-#saying-prophet-card,
-#prophet-name-section,
-#reminder-deep-study,
-#tafseer-resources-card,
-#najiha-tafseer-card,
-#tafseer-deep-learning,
-#tafseer-live-card{
+#prophet-name-section{
   position:relative;
   overflow:hidden;
   margin:0.65rem 0 !important;
@@ -152,15 +145,15 @@ section.cs-plaque-rich,
 body.cs-rich-tab[data-cs-tab="reminder"] #commands-card,
 body.cs-rich-tab[data-cs-tab="reminder"] #command-box,
 body.cs-rich-tab[data-cs-tab="reminder"] #samina-verse-card,
-body.cs-rich-tab[data-cs-tab="reminder"] #hadith-spark-anchor,
-body.cs-rich-tab[data-cs-tab="reminder"] #saying-prophet-card,
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"],
 body.cs-rich-tab[data-cs-tab="reminder"] #prophet-name-section,
 body.cs-rich-tab[data-cs-tab="reminder"] #prophet-name-display,
-body.cs-rich-tab[data-cs-tab="reminder"] #reminder-deep-study,
-body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-resources-card,
-body.cs-rich-tab[data-cs-tab="reminder"] #najiha-tafseer-card,
-body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-deep-learning,
-body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-live-card,
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"],
+body.cs-rich-tab[data-cs-tab="reminder"],
 body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-live-ar,
 body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-live-en,
 body.cs-rich-tab[data-cs-tab="reminder"] #fiqh-quiz-card,
@@ -185,18 +178,14 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 }
 </style>
 
-<style id="live-ayah-visibility-hk23">
-#tafseer-live-card,#tafseer-live-ar,#tafseer-live-en,#tafseer-live-meta,#tafseer-live-ref{
+<style id="live-ayah-visibility-hk23">,#tafseer-live-ar,#tafseer-live-en,#tafseer-live-meta,#tafseer-live-ref{
   display:block !important; visibility:visible !important; opacity:1 !important; max-height:none !important;
 }
 #tafseer-live-ar{ font-family:Amiri,serif !important; color:#f6f1e6 !important; min-height:1.6em; }
 </style>
 <style id="reminder-all-fetch-r12-legacy-css">
-#commands-card,#command-box,#samina-verse-card,#samina-verse-ar,#samina-verse-en,
-#hadith-spark-anchor,#hadith-spark-text,#saying-prophet-card,#saying-text,
-#prophet-name-section,#prophet-name-display,#prophet-name-ar,#prophet-name-en,
-#tafseer-live-card,#tafseer-live-ar,#tafseer-live-en,#tafseer-resources-card,
-#najiha-tafseer-card,#tafseer-deep-learning,#reminder-deep-study{
+#commands-card,#command-box,#samina-verse-card,#samina-verse-ar,#samina-verse-en,#hadith-spark-text,#saying-text,
+#prophet-name-section,#prophet-name-display,#prophet-name-ar,#prophet-name-en,#tafseer-live-ar,#tafseer-live-en{
   display:block !important; visibility:visible !important; opacity:1 !important;
   max-height:none !important;
 }
@@ -239,7 +228,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 }
 </style>
 
-<link rel="stylesheet" href="/companion/modules/reminder/tafseer-studio-full-v1.css?v=20261129TSFIX"/>
+<link rel="stylesheet" href="/companion/modules/reminder/tafseer-studio-full-v1.css?v=20261129NUKE"/>
 
 <style id="ts-arch-nuke-v2">
 /* Architecture fix: do NOT plaque-style missing legacy shells */
@@ -285,6 +274,48 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-meta,
 body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
   display: none !important;
 }
+</style>
+
+
+<style id="ts-blocker-nuke-v3">
+/* Obliterate dead tafsīr shells — do not paint plaques for removed cards */
+#tafseer-live-card,
+#tafseer-deep-learning,
+#najiha-tafseer-card,
+#tafseer-resources-card,
+#ts-anchor,
+[id^="ts-anchor"],
+.legacy-tafseer-shell {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+/* Studio must win */
+#tafseer-studio-card,
+#tafseer-studio-card .ts-panel.is-on,
+#tafseer-studio-card .ts-ayah,
+#tafseer-live-ar,
+#tafseer-live-en {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#tafseer-studio-card .ts-panel[hidden] {
+  display: none !important;
+}
+#tafseer-studio-card .ts-tabs,
+#tafseer-studio-card .ts-tab {
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+#tafseer-studio-card .ts-tab { display: inline-flex !important; }
 </style>
 
 </head>
@@ -840,15 +871,16 @@ body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
 #fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-btn.ghost{background:transparent;color:#e8d5a3}
 #fiqh-quiz-card[data-quiz-root="true"] .disc{font-size:.78rem;opacity:.85}
 </style>
-<script src="/companion/modules/reminder/reminder-all-fetch-r12.js?v=20261129GOLD"></script>
+<script src="/companion/modules/reminder/reminder-all-fetch-r12.js?v=20261129NUKE"></script>
 <script src="/companion/modules/reminder/reminder-quiz-seal-v3.js?v=20261129SEAL3"></script>
 <script src="/companion/modules/reminder/reminder-r3-enrich.js?v=20261129R62"></script>
 <script src="/companion/modules/reminder/reminder-r4-prophetic.js?v=20261129R62"></script>
-<script src="/companion/modules/reminder/tafseer-studio-full-v1.js?v=20261129TSFIX"></script>
+<script src="/companion/modules/reminder/tafseer-studio-full-v1.js?v=20261129NUKE"></script>
 
 
 
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
