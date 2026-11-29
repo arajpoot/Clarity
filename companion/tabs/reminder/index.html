@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion">
 <head>
-<meta name="clarity-build" content="CM21-TAFSEER-STUDIO-FULL-20261129"/>
+<meta name="clarity-build" content="CM21-TAFSEER-ARCH-FIX-20261129"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Reminder · Companion</title>
@@ -239,7 +239,54 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 }
 </style>
 
-<link rel="stylesheet" href="/companion/modules/reminder/tafseer-studio-full-v1.css?v=20261129TS1"/>
+<link rel="stylesheet" href="/companion/modules/reminder/tafseer-studio-full-v1.css?v=20261129TS2"/>
+
+<style id="ts-arch-nuke-v2">
+/* Architecture fix: do NOT plaque-style missing legacy shells */
+#tafseer-deep-learning:empty,
+#tafseer-resources-card:empty,
+#najiha-tafseer-card:empty,
+#reminder-deep-study:empty,
+#tafseer-live-card:empty,
+#tafseer-live-card.ts-anchor,
+#tafseer-deep-learning.ts-anchor,
+#tafseer-resources-card.ts-anchor,
+#najiha-tafseer-card.ts-anchor,
+#reminder-deep-study.ts-anchor {
+  display: none !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+/* Studio is the only tafsīr surface */
+#tafseer-studio-card.ts-studio {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#tafseer-studio-card .ts-ayah,
+#tafseer-studio-card #tafseer-live-ar,
+#tafseer-studio-card #tafseer-live-en,
+#tafseer-studio-card #deep-path-ar,
+#tafseer-studio-card #deep-path-en {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  max-height: none !important;
+}
+/* Kill orphan meta rows if any remain */
+body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-en,
+body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-meta,
+body.cs-rich-tab[data-cs-tab="reminder"] > #tafseer-live-full {
+  display: none !important;
+}
+</style>
+
 </head>
 
 
@@ -437,23 +484,13 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 </script>
 
 
-<p id="tafseer-live-en" class="verse-en" style="font-size:.95rem">It is You we worship and You we ask for help.</p>
-  <p id="tafseer-live-meta" class="td-src"> <button type="button" class="btn-soft" style="font-size:.72rem;padding:.2rem .5rem;margin-left:.35rem" >☁ Online</button></p>
-  <div id="tafseer-live-full" style="font-size:.88rem;max-height:12rem;overflow:auto;line-height:1.55"></div>
-  <button type="button" class="btn-soft" onclick="clarityLiveTafseer(true)">↻ New ayah</button>
-</div>
-
-
-
 <section class="cs-plaque cs-plaque-glass cs-plaque-rich ts-studio" id="tafseer-studio-card" data-rrra="reminder" data-visibility="required" data-enrichment="tafseer-studio-full-v1">
   <!-- paint targets for R12/R3 (never hide the studio) -->
-  <div id="tafseer-deep-learning" class="ts-anchor" aria-hidden="true"></div>
-  <div id="tafseer-live-card" class="ts-anchor" aria-hidden="true"></div>
-  <div id="tafseer-resources-card" class="ts-anchor" aria-hidden="true"></div>
-  <div id="najiha-tafseer-card" class="ts-anchor" aria-hidden="true"></div>
-  <div id="reminder-deep-study" class="ts-anchor" aria-hidden="true"></div>
 
-  <header class="ts-head">
+
+
+
+<header class="ts-head">
     <div class="ts-head-ico" aria-hidden="true">📖</div>
     <div>
       <h2>Tafsīr studio · deep learning</h2>
@@ -585,9 +622,11 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
   </footer>
 </section>
 
- data-rrra="reminder">
+ 
+<section class="cs-plaque cs-plaque-glass" id="reminder-atelier-pointer" data-rrra="reminder">
   <p class="lead" style="margin:0"><strong>Atelier</strong> · Meme Studio and Calligraphy are on the <a href="/companion/" data-rail-go="notes">Notes</a> tab. Educational only — not a fatwa.</p>
 </section>
+
 
 <section class="cs-plaque cs-plaque-glass" id="fiqh-quiz-card" data-rrra="reminder">
   <div class="siq-hero">
@@ -691,7 +730,7 @@ body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
 <script src="/companion/modules/reminder/reminder-r3-enrich.js?v=20261129R62"></script>
 <script src="/companion/modules/reminder/reminder-r4-prophetic.js?v=20261129R62"></script>
 <script src="/companion/modules/reminder/reminder-r6-studio.js?v=20261129R62"></script>
-<script src="/companion/modules/reminder/tafseer-studio-full-v1.js?v=20261129TS1"></script>
+<script src="/companion/modules/reminder/tafseer-studio-full-v1.js?v=20261129TS2"></script>
 
 
 
