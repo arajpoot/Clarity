@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/companion/assets/companion-engines-v1.css?v=20261128HK2B"/>
 <link rel="stylesheet" href="/companion/assets/companion-rich-restore-v1.css?v=20261128HK2B"/>
 <link rel="stylesheet" href="/companion/assets/companion-ux-polish-hk2.css?v=20261128HK2B"/>
-<meta name="clarity-build" content="CM28-REMINDER-AUDIT-HK21"/>
+<meta name="clarity-build" content="CM28-REMINDER-NUKE-HK22"/>
 
 <style id="clarity-embed-fold-css">
 .clarity-embed-fold:not([open]) .clarity-embed-body { display:none!important;height:0!important;overflow:hidden!important; }
@@ -145,6 +145,45 @@ section.cs-plaque-rich,
 #commands-enrich-note + #commands-enrich-note{display:none}
 </style>
 
+
+<style id="reminder-nuke-calm-hk22-css">
+/* Obliterate hide fights — Reminder content stays visible */
+body.cs-rich-tab[data-cs-tab="reminder"] #commands-card,
+body.cs-rich-tab[data-cs-tab="reminder"] #command-box,
+body.cs-rich-tab[data-cs-tab="reminder"] #samina-verse-card,
+body.cs-rich-tab[data-cs-tab="reminder"] #hadith-spark-anchor,
+body.cs-rich-tab[data-cs-tab="reminder"] #saying-prophet-card,
+body.cs-rich-tab[data-cs-tab="reminder"] #prophet-name-section,
+body.cs-rich-tab[data-cs-tab="reminder"] #prophet-name-display,
+body.cs-rich-tab[data-cs-tab="reminder"] #reminder-deep-study,
+body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-resources-card,
+body.cs-rich-tab[data-cs-tab="reminder"] #najiha-tafseer-card,
+body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-deep-learning,
+body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-live-card,
+body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-live-ar,
+body.cs-rich-tab[data-cs-tab="reminder"] #tafseer-live-en,
+body.cs-rich-tab[data-cs-tab="reminder"] #fiqh-quiz-card,
+body.cs-rich-tab[data-cs-tab="reminder"] #cs-tab-hero,
+body.cs-rich-tab[data-cs-tab="reminder"] #reminder-tab-banner{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  max-height:none !important;
+  height:auto !important;
+  overflow:visible !important;
+  pointer-events:auto !important;
+  position:relative !important;
+  clip:auto !important;
+}
+body.cs-rich-tab[data-cs-tab="reminder"] #prophet-name-box[hidden]{
+  display:none !important;
+}
+body.cs-rich-tab[data-cs-tab="reminder"] .arabic{
+  visibility:visible !important;
+  opacity:1 !important;
+}
+</style>
+
 </head>
 
 <body class="cs-rich-tab" data-cs-tab="reminder">
@@ -264,7 +303,7 @@ section.cs-plaque-rich,
     <p id="prophet-name-en" style="margin:0;font-size:1.15rem;font-weight:750">al-Amīn</p>
     <p id="prophet-name-meaning" style="margin:0;font-size:.92rem">The Trustworthy — honesty that framed his call. Educational only — not a fatwa.</p>
   </div>
-  <div id="prophet-name-box" hidden></div>
+  <div id="prophet-name-box"></div>
   <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem">
     <button type="button" class="cs-btn" id="prophet-name-next">Another Name</button>
     <button type="button" class="cs-btn" id="prophet-name-today">Today’s Name</button>
@@ -468,13 +507,13 @@ section.cs-plaque-rich,
       <span id="fq-online-status" style="color:var(--text-muted);font-size:.78rem;flex:1;min-width:8rem">Offline bank ready · online optional</span>
     </div>
     <div class="fq-extra-controls" style="display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.35rem 0 .5rem">
-      <label style="display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;cursor:pointer" title="Off by default: correctly answered cards stay hidden for the day">
+      <label style="display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;cursor:pointer" title="Off by default: correctly answered cards stay for the day">
         <input type="checkbox" id="fq-show-correct" onchange="fqToggleShowCorrect(this.checked)"> Show correctly answered cards
       </label>
       <button type="button" class="btn-soft" onclick="fqLogDailyProgress()" title="Save today score for this level">📝 Log this level</button>
       <button type="button" class="btn-secondary" onclick="fqShowDailyLog()" title="View per-level daily log">View log</button>
     </div>
-    <div id="fq-daily-log-panel" hidden style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:.65rem .8rem;margin-bottom:.55rem;font-size:.86rem;max-height:220px;overflow:auto"></div>
+    <div id="fq-daily-log-panel" style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:.65rem .8rem;margin-bottom:.55rem;font-size:.86rem;max-height:220px;overflow:auto"></div>
     <div id="fq-stage" class="fq-stage"></div>
     <div class="fq-actions" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem">
       <button type="button" class="btn-soft" id="fq-next-btn" onclick="fqNext()">Next →</button>
@@ -484,7 +523,7 @@ section.cs-plaque-rich,
   </div>
 
   <!-- SHARIA IQ TEST -->
-  <div id="siq-panel-iq" class="siq-panel" hidden>
+  <div id="siq-panel-iq" class="siq-panel">
     <div class="siq-iq-intro" id="siq-iq-intro">
       <p>Modeled on structured aptitude tests: <strong>15 questions</strong>, rising difficulty, mixed domains (ʿaqīdah, fiqh, Qurʾān, seerah, character). Score is a <em>Sharia practice index</em> — not a secular IQ number.</p>
       <div class="siq-iq-opts" style="display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center">
@@ -498,10 +537,10 @@ section.cs-plaque-rich,
         <button type="button" class="btn-soft" onclick="siqShowDailyLog()">📋 Daily IQ log</button>
       </div>
       <p id="siq-online-status" class="td-src" style="margin-top:.4rem;font-size:.82rem"></p>
-      <div id="siq-daily-log" class="siq-daily-log" hidden style="margin-top:.5rem;padding:.5rem .65rem;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.2);font-size:.85rem"></div>
+      <div id="siq-daily-log" class="siq-daily-log" style="margin-top:.5rem;padding:.5rem .65rem;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.2);font-size:.85rem"></div>
     </div>
-    <div id="siq-iq-stage" class="siq-iq-stage" hidden></div>
-    <div id="siq-iq-result" class="siq-iq-result" hidden></div>
+    <div id="siq-iq-stage" class="siq-iq-stage"></div>
+    <div id="siq-iq-result" class="siq-iq-result"></div>
   </div>
 </div>
 
@@ -510,121 +549,121 @@ section.cs-plaque-rich,
 
 </div>
 </article>
-<script src="/companion/assets/js/cs-tab-theme-v1.js?v=20261128HK14" defer></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
-
-<script id="reminder-online-fetch-hk21">
+<script id="reminder-nuke-calm-hk22">
 (function(){
   "use strict";
-  var CMD_KEYS=["2:153","2:183","2:254","2:278","3:100","3:102","3:118","3:130","3:149","3:156","4:1","4:19","4:29","4:43","4:59","4:71","4:94","4:135","4:136","5:1","5:2","5:6","5:8","5:35","5:90","5:101","8:20","8:24","8:27","8:45","8:46","9:119","22:77","24:21","33:56","33:70","49:1","49:6","49:11","49:12","59:18","61:14","66:6","66:8"];
-  var SAMINA_KEYS=["4:80","4:59","3:32","3:132","8:1","8:20","8:46","24:51","24:54","33:36","47:33","59:7"];
-  var LIVE_POOL=["1:5","2:152","2:186","3:8","3:173","13:28","14:7","16:98","17:80","18:10","20:25","21:87","23:97","25:74","27:19","33:41","39:10","40:44","59:22","73:8","94:5","112:1"];
-  var cmdI=0, samI=0;
+  var IDS=["commands-card","command-box","samina-verse-card","hadith-spark-anchor","saying-prophet-card","prophet-name-section","prophet-name-display","reminder-deep-study","tafseer-resources-card","najiha-tafseer-card","tafseer-deep-learning","tafseer-live-card","tafseer-live-ar","tafseer-live-en","fiqh-quiz-card","cs-tab-hero","reminder-tab-banner"];
+
+  function forceShow(root){
+    IDS.forEach(function(id){
+      var n=(root||document).getElementById(id);
+      if(!n) return;
+      if(id==="prophet-name-box") return;
+      try{
+        n.hidden=false;
+        n.removeAttribute("hidden");
+        n.style.setProperty("display","block","important");
+        n.style.setProperty("visibility","visible","important");
+        n.style.setProperty("opacity","1","important");
+        n.style.setProperty("max-height","none","important");
+        n.classList.remove("hidden","is-hidden","d-none","hide","cs-path-hide");
+      }catch(e){}
+    });
+  }
+
+  // Observe attribute fights from shell governance
+  try{
+    var mo=new MutationObserver(function(){ forceShow(document); });
+    mo.observe(document.documentElement, {attributes:true, subtree:true, attributeFilter:["style","class","hidden","data-cs-path-only"]});
+  }catch(e){}
+
+  var CMD_KEYS=["2:153","2:183","2:254","2:278","3:100","3:102","3:118","3:130","4:1","4:19","4:29","4:43","4:59","4:135","5:1","5:6","5:8","5:90","8:20","8:46","9:119","22:77","33:70","49:1","49:6","49:11","49:12","59:18","66:6"];
+  var SAMINA_KEYS=["4:80","4:59","3:32","3:132","8:20","8:46","24:51","24:54","33:36","47:33","59:7"];
+  var LIVE_POOL=["1:5","2:152","2:186","3:173","13:28","14:7","16:98","17:80","18:10","20:25","21:87","23:97","25:74","33:41","39:10","59:22","94:5","112:1"];
+  var cmdI=0, samI=0, booted=false;
 
   function daySeed(){ var d=new Date(); return d.getFullYear()*372+d.getMonth()*31+d.getDate(); }
   function qurl(key){ return "https://quran.com/"+String(key).replace(":","/"); }
-  function apiUrl(key){ return "https://api.alquran.cloud/v1/ayah/"+encodeURIComponent(key)+"/editions/quran-uthmani,en.sahih"; }
+  function el(id){ return document.getElementById(id); }
+  function text(id,v){ var n=el(id); if(n) n.textContent=v; }
 
   async function ayah(key){
-    var res=await fetch(apiUrl(key), {credentials:"omit"});
+    var res=await fetch("https://api.alquran.cloud/v1/ayah/"+encodeURIComponent(key)+"/editions/quran-uthmani,en.sahih",{credentials:"omit"});
     if(!res.ok) throw new Error("ayah");
     var data=await res.json();
-    var eds=(data && data.data) || [];
-    var ar="", en="";
+    var eds=(data&&data.data)||[];
+    var ar="",en="";
     eds.forEach(function(ed){
       if(!ed) return;
-      var id=(ed.edition && ed.edition.identifier) || "";
+      var id=(ed.edition&&ed.edition.identifier)||"";
       if(id==="quran-uthmani") ar=ed.text||ar;
       if(/sahih|english/i.test(id)) en=ed.text||en;
     });
-    if(!ar && eds[0]) ar=eds[0].text||"";
-    if(!en && eds[1]) en=eds[1].text||"";
-    return {ar:ar, en:en, key:key};
+    if(!ar&&eds[0]) ar=eds[0].text||"";
+    if(!en&&eds[1]) en=eds[1].text||"";
+    return {ar:ar,en:en,key:key};
   }
 
-  function el(id){ return document.getElementById(id); }
-  function text(id, v){ var n=el(id); if(n) n.textContent=v; }
-
-  function linkBtn(href, label){
+  function aLink(href,label,cls){
     var a=document.createElement("a");
     a.href=href; a.target="_blank"; a.rel="noopener noreferrer";
-    a.className="cs-btn"; a.textContent=label;
+    a.textContent=label; if(cls) a.className=cls;
     return a;
   }
 
   async function paintCommand(i){
     cmdI=((i%CMD_KEYS.length)+CMD_KEYS.length)%CMD_KEYS.length;
-    var key=CMD_KEYS[cmdI];
-    var box=el("command-box");
+    var key=CMD_KEYS[cmdI], box=el("command-box");
     if(!box) return;
-    box.textContent="";
-    var loading=document.createElement("div");
-    loading.className="loading-msg";
-    loading.textContent="Fetching…";
-    box.appendChild(loading);
+    forceShow();
+    box.textContent="Fetching…";
     try{
       var a=await ayah(key);
       box.textContent="";
       var src=document.createElement("p"); src.className="td-src"; src.textContent="Qur’an "+a.key+" · educational only";
       var ar=document.createElement("div"); ar.className="arabic"; ar.dir="rtl"; ar.lang="ar";
-      ar.style.cssText="font-family:Amiri,serif;font-size:1.25rem;margin:.35rem 0";
-      ar.textContent=a.ar;
-      var en=document.createElement("p"); en.className="verse-en"; en.textContent=a.en;
-      var p=document.createElement("p"); p.className="disc"; p.appendChild(linkBtn(qurl(a.key), "Open on Quran.com"));
+      ar.style.cssText="font-family:Amiri,serif;font-size:1.25rem;margin:.35rem 0"; ar.textContent=a.ar;
+      var en=document.createElement("p"); en.textContent=a.en;
+      var p=document.createElement("p"); p.className="disc"; p.appendChild(aLink(qurl(a.key),"Open on Quran.com","cs-btn"));
       box.appendChild(src); box.appendChild(ar); box.appendChild(en); box.appendChild(p);
-    }catch(err){
+    }catch(e){
       box.textContent="";
       var p=document.createElement("p"); p.className="disc";
-      p.appendChild(document.createTextNode("Could not reach Qur’an API. "));
-      p.appendChild(linkBtn(qurl(key), "Open on Quran.com"));
+      p.appendChild(document.createTextNode("API unavailable. "));
+      p.appendChild(aLink(qurl(key),"Open on Quran.com","cs-btn"));
       box.appendChild(p);
     }
   }
-
   async function paintSamina(i){
     samI=((i%SAMINA_KEYS.length)+SAMINA_KEYS.length)%SAMINA_KEYS.length;
     var key=SAMINA_KEYS[samI];
+    forceShow();
     try{
       var a=await ayah(key);
-      text("samina-verse-ref", "Qur’an "+a.key);
-      text("samina-verse-ar", a.ar);
-      text("samina-verse-en", a.en);
+      text("samina-verse-ref","Qur’an "+a.key);
+      text("samina-verse-ar",a.ar);
+      text("samina-verse-en",a.en);
       var card=el("samina-verse-card");
-      if(card){
-        card.querySelectorAll('a[href*="quran.com"]').forEach(function(ael){ ael.href=qurl(key); });
-      }
-    }catch(err){
-      text("samina-verse-ref", "Qur’an "+key);
-      text("samina-verse-en", "Network fetch unavailable — use Open on Quran.com.");
+      if(card) card.querySelectorAll('a[href*="quran.com"]').forEach(function(n){ n.href=qurl(key); });
+    }catch(e){
+      text("samina-verse-ref","Qur’an "+key);
+      text("samina-verse-en","Use Open on Quran.com.");
     }
   }
-
   async function paintLive(key){
     key=key||LIVE_POOL[Math.abs(daySeed()+3)%LIVE_POOL.length];
+    forceShow();
     try{
       var a=await ayah(key);
-      text("tafseer-live-ar", a.ar);
-      text("tafseer-live-en", a.en);
+      text("tafseer-live-ar",a.ar);
+      text("tafseer-live-en",a.en);
       var meta=el("tafseer-live-meta");
       if(meta){
-        // preserve structure; set data attr and ensure a quran link exists
-        meta.setAttribute("data-ayah-key", a.key);
-        var found=false;
-        meta.querySelectorAll('a[href*="quran.com"]').forEach(function(ael){ ael.href=qurl(a.key); found=true; });
-        if(!found){
-          var ael=linkBtn(qurl(a.key), "Quran.com");
-          ael.className="cs-chip";
-          meta.appendChild(document.createTextNode(" · "));
-          meta.appendChild(ael);
-        }
+        meta.querySelectorAll('a[href*="quran.com"]').forEach(function(n){ n.href=qurl(a.key); });
       }
-      var full=el("tafseer-live-full");
-      if(full){ if(full.tagName==="A") full.href=qurl(a.key); else full.setAttribute("data-href", qurl(a.key)); }
-    }catch(err){
-      text("tafseer-live-en", "Could not fetch ayah — open Quran.com.");
+    }catch(e){
+      text("tafseer-live-en","Open Quran.com for this āyah.");
     }
   }
 
@@ -633,28 +672,37 @@ section.cs-plaque-rich,
 
   function bind(){
     var sa=el("samina-another");
-    if(sa && !sa._hk21){ sa._hk21=true; sa.addEventListener("click", function(){ paintSamina(samI+1); }); }
+    if(sa && !sa._hk22){ sa._hk22=true; sa.addEventListener("click", function(){ paintSamina(samI+1); }); }
     document.querySelectorAll("button").forEach(function(b){
-      if(b._hk21) return;
+      if(b._hk22) return;
       var t=(b.textContent||"").toLowerCase();
-      if(t.indexOf("new ayah")>=0){ b._hk21=true; b.addEventListener("click", function(){ paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]); }); }
-      if(t.indexOf("next command")>=0){ b._hk21=true; b.addEventListener("click", function(){ paintCommand(cmdI+1); }); }
-      if(t.indexOf("previous")>=0 && t.indexOf("command")>=0){ b._hk21=true; b.addEventListener("click", function(){ paintCommand(cmdI-1); }); }
+      if(t.indexOf("new ayah")>=0){ b._hk22=true; b.addEventListener("click", function(){ paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]); }); }
+      if(t.indexOf("next command")>=0){ b._hk22=true; b.addEventListener("click", function(){ nextCommand(); }); }
+      if(t.indexOf("previous")>=0){ b._hk22=true; b.addEventListener("click", function(){ prevCommand(); }); }
     });
-    var nb=el("live-tafsir-new");
-    if(nb && !nb._hk21){ nb._hk21=true; nb.addEventListener("click", function(){ paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]); }); }
   }
 
   async function boot(){
+    if(booted) return; booted=true;
+    forceShow();
     bind();
     await Promise.all([
       paintCommand(daySeed()%CMD_KEYS.length),
       paintSamina(daySeed()%SAMINA_KEYS.length),
       paintLive()
     ]);
+    forceShow();
+    // late shell scripts sometimes re-hide
+    setTimeout(forceShow, 400);
+    setTimeout(forceShow, 1500);
+    setTimeout(forceShow, 3000);
   }
+
+  forceShow();
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+  window.addEventListener("hashchange", function(){ forceShow(); });
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) forceShow(); });
 })();
 </script>
 
