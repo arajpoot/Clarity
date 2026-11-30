@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM30-REMINDER-PEAK-R3F"/>
+<meta name="clarity-build" content="CM30-REMINDER-PEAK-R3G"/>
 <title>Reminder · Companion · Clarity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -306,6 +306,25 @@
   text-align: center; font-size: 0.88rem; color: var(--muted); margin: 1.35rem 0;
 }
 #rp-root .rp-disc a { color: #e0c56a; }
+
+/* Double-nuke polish empty-state injects */
+#rp-root .cs-engine-empty,
+#rp-root .cs-loading-soft {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: 0 !important;
+}
+#rp-root .arabic, #rp-root .rp-ar {
+  font-family: Amiri, "Scheherazade New", "Noto Naskh Arabic", serif !important;
+  font-size: clamp(1.5rem, 4.5vw, 2.15rem) !important;
+  line-height: 2 !important;
+}
 </style>
 </head>
 <body class="cs-rich-tab" data-cs-tab="reminder">
@@ -544,7 +563,8 @@
 
 <p class="rp-disc">Educational only — not a fatwa. Verify on <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a> / <a href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>.</p>
 </div>
-<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261130R3F"></script>
+<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261130R3G"></script>
+<script src="/companion/assets/companion-reminder-fetch-guard-v1.js?v=20261130R3G"></script>
 <script>
 /* Inline safety net: Names rotate even if external script is late */
 (function(){
@@ -605,5 +625,16 @@
 })();
 </script>
 
+
+<script>
+(function(){
+  function rpGuardStrip(){
+    var r=document.getElementById("rp-root"); if(!r) return;
+    r.querySelectorAll(".cs-engine-empty,.cs-loading-soft").forEach(function(el){ try{el.remove();}catch(e){} });
+  }
+  setInterval(rpGuardStrip, 900);
+  document.addEventListener("clarity:tab-mounted", function(){ setTimeout(rpGuardStrip,40); setTimeout(rpGuardStrip,300); });
+})();
+</script>
 </body>
 </html>
