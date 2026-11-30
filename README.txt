@@ -1,7 +1,3 @@
-R3G double-nuke fetch blockers
-Deploy ALL three:
-  companion/tabs/reminder/index.html
-  companion/assets/companion-reminder-peak-r3.js
-  companion/assets/companion-reminder-fetch-guard-v1.js
-Hard-refresh Companion → Reminder.
-Āyah library uses on-device bank first; Fetch online is optional enhance.
+R3K Reminder architecture polish to match Reality/Action tabs
+Deploy companion/tabs/reminder/index.html (+ peak js optional)
+Soak already on shell.
