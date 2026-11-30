@@ -3,60 +3,98 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM30-REMINDER-PEAK-R2"/>
-<meta name="description" content="Companion Reminder peak — Names, Commands, Samiʿnā, Prophetic spark, character, āyah library, tafsīr doors. Educational only — not a fatwa."/>
+<meta name="clarity-build" content="CM30-REMINDER-PEAK-R3-WIRE"/>
 <title>Reminder · Companion · Clarity</title>
-<style id="reminder-peak-r2-css">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style id="reminder-peak-r3-css">
 :root{--gold:#c9a227;--gold2:#e8d5a3;--bg:#0b1410;--text:#e8eee9;--muted:#a8b5ad}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-[data-cs-tab-body]{max-width:760px;margin:0 auto;padding:.7rem .9rem 5.75rem}
-.rp-plaque{margin:.75rem 0;padding:1.05rem 1.1rem;border-radius:1.15rem;border:1px solid rgba(201,162,39,.38);background:radial-gradient(120% 90% at 6% -10%,rgba(232,197,71,.16),transparent 50%),linear-gradient(165deg,rgba(18,40,30,.97),rgba(8,16,12,.95));box-shadow:0 14px 40px rgba(0,0,0,.3)}
-.rp-kicker{margin:0 0 .2rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(212,184,74,.92);font-weight:800}
-.rp-plaque h2{margin:0 0 .4rem;font-size:1.18rem;color:#f3ead0;font-weight:780}
-.rp-lead{margin:0 0 .55rem;font-size:.9rem;color:var(--muted)}
-.rp-ar{font-size:1.42rem;line-height:1.9;direction:rtl;text-align:right;color:#f7f0dc;margin:.45rem 0}
-.rp-en{font-size:.96rem;color:#dce8e0;margin:.3rem 0}
-.rp-meta{font-size:.78rem;color:rgba(200,218,208,.84);margin:.35rem 0}
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+[data-cs-tab-body]{max-width:780px;margin:0 auto;padding:.55rem .85rem 5.75rem}
+.rp-hero{
+  margin:0 0 .85rem;padding:1.15rem 1.15rem 1.25rem;border-radius:1.25rem;text-align:center;
+  border:1px solid rgba(201,162,39,.45);
+  background:
+    radial-gradient(90% 80% at 50% 0%, rgba(232,197,71,.22), transparent 55%),
+    linear-gradient(165deg, rgba(22,48,36,.98), rgba(6,14,10,.96));
+  box-shadow:0 16px 48px rgba(0,0,0,.35);
+}
+.rp-hero-bismillah{font-family:Amiri,serif;font-size:1.55rem;color:#f5edd8;margin:0 0 .35rem;line-height:1.8}
+.rp-hero h1{
+  font-family:"Cormorant Garamond",Georgia,serif;font-size:1.65rem;font-weight:700;
+  color:#f3ead0;margin:.15rem 0 .35rem;letter-spacing:.02em
+}
+.rp-hero p{margin:0;font-size:.92rem;color:rgba(200,218,208,.9)}
+.rp-plaque{
+  margin:.8rem 0;padding:1.15rem 1.15rem;border-radius:1.2rem;
+  border:1px solid rgba(201,162,39,.4);
+  background:
+    radial-gradient(120% 90% at 6% -10%, rgba(232,197,71,.15), transparent 50%),
+    linear-gradient(165deg, rgba(18,40,30,.97), rgba(8,16,12,.95));
+  box-shadow:0 14px 40px rgba(0,0,0,.3);
+}
+.rp-kicker{margin:0 0 .3rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(212,184,74,.95);font-weight:800}
+.rp-plaque h2{
+  font-family:"Cormorant Garamond",Georgia,serif;margin:0 0 .45rem;
+  font-size:1.38rem;color:#f3ead0;font-weight:700;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap
+}
+.rp-ico{font-size:1.15rem;line-height:1}
+.rp-lead{margin:0 0 .6rem;font-size:1rem;color:var(--muted);line-height:1.5}
+.rp-ar{
+  font-family:Amiri,serif !important;font-size:1.65rem !important;line-height:2 !important;
+  direction:rtl;text-align:right;color:#f7f0dc !important;margin:.5rem 0;min-height:1.5em
+}
+.rp-en{font-size:1.05rem !important;color:#dce8e0 !important;margin:.35rem 0;min-height:1.2em;line-height:1.55}
+.rp-meta{font-size:.88rem;color:rgba(200,218,208,.88);margin:.4rem 0;min-height:1.1em}
 .rp-meta a,.rp-plaque a:not(.rp-btn):not(.rp-bridge){color:#d4b84a}
-.rp-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem;align-items:center}
-.rp-btn{appearance:none;border:1px solid rgba(201,162,39,.48);background:linear-gradient(165deg,#2a9d6e,#145a40);color:#fff9e8;border-radius:999px;padding:.42rem .9rem;font-size:.8rem;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.rp-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem;align-items:center}
+.rp-btn{
+  appearance:none;border:1px solid rgba(201,162,39,.5);background:linear-gradient(165deg,#2a9d6e,#145a40);
+  color:#fff9e8;border-radius:999px;padding:.48rem 1rem;font-size:.88rem;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center
+}
 .rp-btn.soft{background:rgba(14,32,24,.92);color:#e8f0ea}
-.rp-btn:active{transform:scale(.98)}
-.rp-chip{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;padding:.18rem .58rem;font-size:.68rem;font-weight:780;border:1px solid rgba(201,162,39,.4);background:rgba(30,125,94,.2);color:#f0e6c8;margin:0 .25rem .35rem 0}
-.rp-map{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0 0}
-.rp-map a{text-decoration:none;color:#e8f0ea;font-size:.74rem;font-weight:750;padding:.32rem .68rem;border-radius:999px;border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.28)}
-.rp-deed{margin:.5rem 0 0;padding:.6rem .75rem;border-radius:12px;border:1px dashed rgba(201,162,39,.4);background:rgba(0,0,0,.22);font-size:.88rem;color:#dce8e0}
-.rp-path{display:grid;grid-template-columns:1fr;gap:.45rem;margin-top:.55rem}
+.rp-chip{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;padding:.2rem .65rem;font-size:.75rem;font-weight:780;border:1px solid rgba(201,162,39,.45);background:rgba(30,125,94,.22);color:#f0e6c8;margin:0 .25rem .4rem 0}
+.rp-map{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 0}
+.rp-map a{text-decoration:none;color:#e8f0ea;font-size:.82rem;font-weight:750;padding:.38rem .75rem;border-radius:999px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.28)}
+.rp-deed{margin:.55rem 0 0;padding:.7rem .85rem;border-radius:12px;border:1px dashed rgba(201,162,39,.45);background:rgba(0,0,0,.24);font-size:.95rem;color:#dce8e0;line-height:1.5;min-height:1.2em}
+.rp-path{display:grid;grid-template-columns:1fr;gap:.5rem;margin-top:.6rem}
 @media(min-width:560px){.rp-path{grid-template-columns:1fr 1fr}}
-.rp-path-card{padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(201,162,39,.28);background:rgba(0,0,0,.22)}
-.rp-path-card strong{display:block;color:#f0e6c8;font-size:.86rem;margin-bottom:.2rem}
-.rp-path-card span{font-size:.78rem;color:rgba(200,218,208,.88);line-height:1.4}
-.rp-bridge-grid{display:grid;grid-template-columns:1fr;gap:.5rem;margin-top:.5rem}
+.rp-path-card{padding:.75rem .85rem;border-radius:12px;border:1px solid rgba(201,162,39,.3);background:rgba(0,0,0,.24)}
+.rp-path-card strong{display:block !important;color:#f0e6c8;font-size:.95rem;margin-bottom:.35rem;font-weight:750}
+.rp-path-card span{display:block !important;font-size:.86rem;color:rgba(200,218,208,.9);line-height:1.45}
+.rp-bridge-grid{display:grid;grid-template-columns:1fr;gap:.55rem;margin-top:.55rem}
 @media(min-width:560px){.rp-bridge-grid{grid-template-columns:1fr 1fr 1fr}}
-.rp-bridge{display:flex;flex-direction:column;gap:.28rem;padding:.8rem .85rem;border-radius:14px;border:1px solid rgba(201,162,39,.34);background:linear-gradient(165deg,rgba(30,70,55,.48),rgba(10,22,18,.88));text-decoration:none;color:inherit}
-.rp-bridge strong{color:#f5edd8;font-size:.9rem}
-.rp-bridge span{font-size:.75rem;color:rgba(200,218,208,.86);line-height:1.35}
-.rp-bridge em{font-style:normal;font-size:.72rem;font-weight:750;color:#7dcea0;margin-top:auto}
-.rp-status{min-height:1.1em;font-size:.78rem;color:#7dcea0;margin-top:.35rem}
-.rp-disc{text-align:center;font-size:.78rem;color:var(--muted);margin:1.1rem 0}
+.rp-bridge{display:flex;flex-direction:column;gap:.3rem;padding:.9rem .9rem;border-radius:14px;border:1px solid rgba(201,162,39,.36);background:linear-gradient(165deg,rgba(30,70,55,.5),rgba(10,22,18,.9));text-decoration:none;color:inherit}
+.rp-bridge strong{color:#f5edd8;font-size:1rem}
+.rp-bridge span{font-size:.82rem;color:rgba(200,218,208,.88);line-height:1.4}
+.rp-bridge em{font-style:normal;font-size:.78rem;font-weight:750;color:#7dcea0;margin-top:auto}
+.rp-status{min-height:1.2em;font-size:.85rem;color:#7dcea0;margin-top:.4rem}
+.rp-disc{text-align:center;font-size:.85rem;color:var(--muted);margin:1.2rem 0}
 .rp-disc a{color:#d4b84a}
-textarea.rp-ta{width:100%;min-height:3.4rem;border-radius:12px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.28);color:#e8f0ec;padding:.55rem .7rem;font:inherit;resize:vertical}
-.rp-steps{display:flex;flex-direction:column;gap:.7rem;margin-top:.5rem}
-.rp-step{display:grid;grid-template-columns:1.9rem 1fr;gap:.55rem;align-items:start}
-.rp-num{width:1.9rem;height:1.9rem;border-radius:999px;display:grid;place-items:center;font-weight:850;font-size:.82rem;background:linear-gradient(165deg,#2a9d6e,#145a40);border:1px solid rgba(212,184,74,.45);color:#fff9e8}
-.rp-lib{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.45rem;max-height:6.5rem;overflow:auto;padding:.35rem;border-radius:10px;background:rgba(0,0,0,.18);border:1px solid rgba(201,162,39,.2)}
-.rp-lib button{appearance:none;border:1px solid rgba(201,162,39,.28);background:rgba(16,36,28,.85);color:#e4efe8;border-radius:8px;padding:.25rem .5rem;font-size:.72rem;cursor:pointer;font-weight:650}
-.rp-lib button.is-on{border-color:rgba(212,184,74,.65);background:rgba(42,157,110,.35)}
+textarea.rp-ta{width:100%;min-height:3.6rem;border-radius:12px;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.28);color:#e8f0ec;padding:.6rem .75rem;font:inherit;font-size:1rem;resize:vertical}
+.rp-steps{display:flex;flex-direction:column;gap:.75rem;margin-top:.55rem}
+.rp-step{display:grid;grid-template-columns:2rem 1fr;gap:.6rem;align-items:start}
+.rp-num{width:2rem;height:2rem;border-radius:999px;display:grid;place-items:center;font-weight:850;font-size:.9rem;background:linear-gradient(165deg,#2a9d6e,#145a40);border:1px solid rgba(212,184,74,.5);color:#fff9e8}
+.rp-lib{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem;max-height:7rem;overflow:auto;padding:.4rem;border-radius:10px;background:rgba(0,0,0,.2);border:1px solid rgba(201,162,39,.25)}
+.rp-lib button{appearance:none;border:1px solid rgba(201,162,39,.3);background:rgba(16,36,28,.88);color:#e4efe8;border-radius:8px;padding:.3rem .55rem;font-size:.8rem;cursor:pointer;font-weight:650}
+.rp-lib button.is-on{border-color:rgba(212,184,74,.7);background:rgba(42,157,110,.4)}
 </style>
 </head>
 <body>
 <div data-cs-tab-body id="rp-root">
 
+<section class="rp-hero" id="rp-hero" data-arch-skip="1">
+  <p class="rp-hero-bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <h1>Reminder · What Allah taught</h1>
+  <p>Names · Commands · Samiʿnā · Prophetic spark · Character · Āyah library · Tafsīr. Educational only — not a fatwa.</p>
+</section>
+
 <section class="rp-plaque" id="rp-map" data-arch-skip="1">
   <p class="rp-kicker">Companion · Reminder · Peak</p>
-  <h2>What Allah and His Messenger taught</h2>
-  <p class="rp-lead">Names · Commands · Samiʿnā · Prophetic spark · Character · Āyah library · Tafsīr doors. Study tip: Arabic → Quran.com → Sunnah.com → one act. Educational only — not a fatwa.</p>
+  <h2><span class="rp-ico" aria-hidden="true">🗺</span> Path on this shelf</h2>
+  <p class="rp-lead">Study tip: Arabic → Quran.com → Sunnah.com → one act.</p>
   <div class="rp-map">
     <a href="#rp-names">Names</a><a href="#rp-commands">Commands</a><a href="#rp-samina">Samiʿnā</a>
     <a href="#rp-spark">Ḥadīth</a><a href="#rp-char">Character</a><a href="#rp-pname">Prophet ﷺ</a>
@@ -66,8 +104,8 @@ textarea.rp-ta{width:100%;min-height:3.4rem;border-radius:12px;border:1px solid 
 
 <section class="rp-plaque" id="rp-names" data-arch-level="1">
   <span class="rp-chip">L1 · Asmāʾ</span>
-  <h2>Living with the Beautiful Names</h2>
-  <p class="rp-lead">Allah’s Names shape hope, fear, and action. <span class="rp-meta">Qurʾān 7:180 · educational only</span></p>
+  <h2><span class="rp-ico" aria-hidden="true">✦</span> Living with the Beautiful Names</h2>
+  <p class="rp-lead">Allah’s Names shape hope, fear, and action. Qurʾān 7:180 · educational only</p>
   <p class="rp-ar" id="rp-name-ar" lang="ar" dir="rtl">…</p>
   <p class="rp-en" id="rp-name-en">…</p>
   <p class="rp-meta" id="rp-name-mean">…</p>
@@ -86,7 +124,7 @@ textarea.rp-ta{width:100%;min-height:3.4rem;border-radius:12px;border:1px solid 
 
 <section class="rp-plaque" id="rp-commands" data-arch-level="1">
   <span class="rp-chip">L1 · Commands</span>
-  <h2>Allah’s Commands to the Believers</h2>
+  <h2><span class="rp-ico" aria-hidden="true">📜</span> Allah’s Commands to the Believers</h2>
   <p class="rp-lead">Address verses — online library expands via educational API when available.</p>
   <p class="rp-meta" id="rp-cmd-ref">—</p>
   <p class="rp-ar" id="rp-cmd-ar" lang="ar" dir="rtl">…</p>
@@ -103,8 +141,8 @@ textarea.rp-ta{width:100%;min-height:3.4rem;border-radius:12px;border:1px solid 
 
 <section class="rp-plaque" id="rp-samina" data-arch-level="1">
   <span class="rp-chip">L1 · Hear &amp; obey</span>
-  <h2>Samiʿnā wa aṭaʿnā — we hear and we obey</h2>
-  <p class="rp-lead">Verses that model the believer’s response to Allah and His Messenger ﷺ.</p>
+  <h2><span class="rp-ico" aria-hidden="true">👂</span> Samiʿnā wa aṭaʿnā</h2>
+  <p class="rp-lead">We hear and we obey — the believer’s response to Allah and His Messenger ﷺ.</p>
   <p class="rp-meta" id="rp-sam-ref">—</p>
   <p class="rp-ar" id="rp-sam-ar" lang="ar" dir="rtl">…</p>
   <p class="rp-en" id="rp-sam-en">…</p>
@@ -119,8 +157,8 @@ textarea.rp-ta{width:100%;min-height:3.4rem;border-radius:12px;border:1px solid 
 
 <section class="rp-plaque" id="rp-spark" data-arch-level="1">
   <span class="rp-chip">L1 · Ḥadīth</span>
-  <h2>Prophetic spark · ḥadīth &amp; seerah note</h2>
-  <p class="rp-lead">Grade · collection · number when known. Verify on Sunnah.com. Educational only — not a fatwa.</p>
+  <h2><span class="rp-ico" aria-hidden="true">✧</span> Prophetic spark · ḥadīth &amp; seerah</h2>
+  <p class="rp-lead">Grade · collection · number when known. Verify on Sunnah.com.</p>
   <p class="rp-en" id="rp-spark-text">…</p>
   <p class="rp-meta" id="rp-spark-src">—</p>
   <div class="rp-deed" id="rp-spark-seerah">…</div>
@@ -132,9 +170,9 @@ textarea.rp-ta{width:100%;min-height:3.4rem;border-radius:12px;border:1px solid 
 
 <section class="rp-plaque" id="rp-char" data-arch-level="3">
   <span class="rp-chip">L3 · Character</span>
-  <h2>Prophetic character card</h2>
-  <p class="rp-lead">One graded character trait — rotate the bank. Educational only.</p>
-  <p class="rp-en" id="rp-char-title" style="font-weight:750;color:#f0e6c8">…</p>
+  <h2><span class="rp-ico" aria-hidden="true">♥</span> Prophetic character card</h2>
+  <p class="rp-lead">One graded trait — rotate the bank. Educational only.</p>
+  <p class="rp-en" id="rp-char-title" style="font-weight:750;color:#f0e6c8;font-size:1.1rem">…</p>
   <p class="rp-en" id="rp-char-text">…</p>
   <p class="rp-meta" id="rp-char-ref">—</p>
   <div class="rp-deed" id="rp-char-ponder">…</div>
@@ -146,8 +184,8 @@ textarea.rp-ta{width:100%;min-height:3.4rem;border-radius:12px;border:1px solid 
 
 <section class="rp-plaque" id="rp-pname" data-arch-level="1">
   <span class="rp-chip">L1 · Prophet ﷺ</span>
-  <h2>Daily Name of the Prophet ﷺ</h2>
-  <p class="rp-lead">Names and attributes from the Qurʾān and authentic reports — not a fixed “99” claim in every narration.</p>
+  <h2><span class="rp-ico" aria-hidden="true">☪</span> Daily Name of the Prophet ﷺ</h2>
+  <p class="rp-lead">Names and attributes from the Qurʾān and authentic reports.</p>
   <p class="rp-ar" id="rp-pname-ar" lang="ar" dir="rtl">…</p>
   <p class="rp-en" id="rp-pname-en">…</p>
   <p class="rp-meta" id="rp-pname-note">…</p>
@@ -156,7 +194,7 @@ textarea.rp-ta{width:100%;min-height:3.4rem;border-radius:12px;border:1px solid 
 
 <section class="rp-plaque" id="rp-ayah" data-arch-level="1">
   <span class="rp-chip">L1 · Āyah library</span>
-  <h2>One āyah path · online library</h2>
+  <h2><span class="rp-ico" aria-hidden="true">📖</span> One āyah path · online library</h2>
   <p class="rp-lead">Live fetch (Uthmani + Saheeh International) with local pool fallback.</p>
   <p class="rp-meta" id="rp-ayah-ref">—</p>
   <p class="rp-ar" id="rp-ayah-ar" lang="ar" dir="rtl">…</p>
@@ -172,8 +210,8 @@ textarea.rp-ta{width:100%;min-height:3.4rem;border-radius:12px;border:1px solid 
 </section>
 
 <section class="rp-plaque" id="rp-tafsir" data-arch-level="3">
-  <span class="rp-chip">L3 · Tafsīr doors</span>
-  <h2>Tafsīr · deep learning doors</h2>
+  <span class="rp-chip">L3 · Tafsīr</span>
+  <h2><span class="rp-ico" aria-hidden="true">🕮</span> Tafsīr · deep learning doors</h2>
   <p class="rp-lead">Open trusted libraries — then return to one act.</p>
   <p class="rp-meta" id="rp-tf-ref">—</p>
   <p class="rp-ar" id="rp-tf-ar" lang="ar" dir="rtl">…</p>
@@ -183,14 +221,13 @@ textarea.rp-ta{width:100%;min-height:3.4rem;border-radius:12px;border:1px solid 
     <button type="button" class="rp-btn" data-rp="tf-next">Another focus →</button>
     <a class="rp-btn soft" href="https://quran.com/tafsirs" target="_blank" rel="noopener">Quran.com tafsīrs</a>
     <a class="rp-btn soft" href="https://quran.com" target="_blank" rel="noopener">Muṣḥaf</a>
-    <a class="rp-btn soft" href="/craft/">Craft atelier</a>
   </div>
 </section>
 
 <section class="rp-plaque" id="rp-deepen" data-arch-level="4">
   <span class="rp-chip">L4 · Iḥsān</span>
-  <h2>One-minute deepen</h2>
-  <p class="rp-lead">Read · name one obedience · optional craft. Private, on this device. Educational only — not a fatwa.</p>
+  <h2><span class="rp-ico" aria-hidden="true">🕊</span> One-minute deepen</h2>
+  <p class="rp-lead">Read · name one obedience · optional craft. Private, on this device.</p>
   <div class="rp-steps">
     <div class="rp-step"><span class="rp-num">1</span><div><strong>Read one command or Name above</strong><p class="rp-meta">Arabic once, English once — with presence.</p></div></div>
     <div class="rp-step"><span class="rp-num">2</span><div>
@@ -214,73 +251,30 @@ textarea.rp-ta{width:100%;min-height:3.4rem;border-radius:12px;border:1px solid 
 </section>
 
 <section class="rp-plaque" id="rp-craft" data-arch-level="5">
-  <span class="rp-chip">L5 · Tools serve learning</span>
-  <h2>Study doors · Craft room</h2>
-  <p class="rp-lead">Full studios live in Craft. Quiz / Sharia IQ lives under <strong>Notes</strong> and Craft — not duplicated here.</p>
+  <span class="rp-chip">L5 · Tools</span>
+  <h2><span class="rp-ico" aria-hidden="true">🎨</span> Study doors · Craft room</h2>
+  <p class="rp-lead">Full studios in Craft. Quiz / Sharia IQ under Notes and Craft — not duplicated here.</p>
   <div class="rp-bridge-grid">
-    <a class="rp-bridge" href="/craft/meme/"><strong>🎨 Meme Studio</strong><span>Scenery · verse cards · export</span><em>Open →</em></a>
+    <a class="rp-bridge" href="/craft/meme/"><strong>🎨 Meme Studio</strong><span>Scenery · verse cards</span><em>Open →</em></a>
     <a class="rp-bridge" href="/craft/calligraphy/"><strong>✒️ Calligraphy</strong><span>One letter or basmala</span><em>Open →</em></a>
     <a class="rp-bridge" href="/craft/tajweed/"><strong>🔤 Tajweed</strong><span>Deep studio · path</span><em>Open →</em></a>
   </div>
   <div class="rp-row" style="margin-top:.65rem">
     <a class="rp-btn soft" href="/craft/quiz/">Sharia IQ · Craft</a>
     <a class="rp-btn soft" href="/companion/" data-rail-go="notes">Notes atelier</a>
-    <a class="rp-btn soft" href="/craft/">Craft hub</a>
   </div>
 </section>
 
-<p class="rp-disc">Educational only — not a fatwa. Verify on <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a> / <a href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>. Ask a local teacher when practice needs detail.</p>
+<p class="rp-disc">Educational only — not a fatwa. Verify on <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a> / <a href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>.</p>
 </div>
-
-<script id="reminder-peak-r2-js">
-/*! Reminder Peak R2 · educational only — not a fatwa */
-(function(w,d){
-"use strict";
-if(w.__REMINDER_PEAK_R2__) return;
-w.__REMINDER_PEAK_R2__=true;
-var B = {"NAMES": [{"ar": "الرَّحْمَٰنُ", "en": "ar-Raḥmān", "meaning": "The Most Merciful — mercy that embraces creation.", "deed": "Make one duʿāʾ today asking Allah by this Name for someone else."}, {"ar": "الرَّحِيمُ", "en": "ar-Raḥīm", "meaning": "The Especially Merciful — near mercy for the servants.", "deed": "Show one gentle mercy to someone who does not expect it."}, {"ar": "الْغَفُورُ", "en": "al-Ghafūr", "meaning": "The Oft-Forgiving.", "deed": "Seek forgiveness once with presence, then forgive one small slight."}, {"ar": "الْحَكِيمُ", "en": "al-Ḥakīm", "meaning": "The Wise — wisdom in command and decree.", "deed": "Pause before one decision and ask Allah for ḥikmah."}, {"ar": "الْوَدُودُ", "en": "al-Wadūd", "meaning": "The Loving.", "deed": "Do one quiet act of love for family for Allah’s sake."}, {"ar": "الْعَلِيمُ", "en": "al-ʿAlīm", "meaning": "The All-Knowing.", "deed": "Ask Allah for beneficial knowledge, then open one page of Qurʾān."}, {"ar": "الصَّبُورُ", "en": "aṣ-Ṣabūr", "meaning": "The Patient.", "deed": "Meet one frustration today with ṣabr instead of complaint."}, {"ar": "الْحَفِيظُ", "en": "al-Ḥafīẓ", "meaning": "The Preserver.", "deed": "Guard one trust (speech, glance, or promise) more carefully today."}, {"ar": "التَّوَّابُ", "en": "at-Tawwāb", "meaning": "The Accepter of Repentance.", "deed": "Make one sincere tawbah and change one small habit."}, {"ar": "السَّلَامُ", "en": "as-Salām", "meaning": "The Source of Peace.", "deed": "Bring calm into one tense moment without feeding the fire."}, {"ar": "الْعَزِيزُ", "en": "al-ʿAzīz", "meaning": "The Almighty.", "deed": "Stand for a known right gently, without arrogance."}, {"ar": "الْبَصِيرُ", "en": "al-Baṣīr", "meaning": "The All-Seeing.", "deed": "Remember you are seen — refine one private deed."}, {"ar": "الْمَلِكُ", "en": "al-Malik", "meaning": "The King.", "deed": "Submit one preference to Allah’s command today."}, {"ar": "الْقُدُّوسُ", "en": "al-Quddūs", "meaning": "The Most Pure.", "deed": "Clean one place of worship or one impure habit."}], "CMD_REFS": ["2:153", "2:183", "2:254", "3:100", "3:102", "3:130", "4:1", "4:19", "4:29", "4:43", "4:59", "4:135", "5:1", "5:6", "5:8", "5:90", "8:20", "8:46", "9:119", "22:77", "33:70", "49:1", "49:6", "49:11", "49:12", "59:18", "66:6", "66:8", "2:208", "3:200", "4:136", "5:35", "8:24", "24:21", "33:41", "33:53", "57:28", "61:2", "61:14", "64:14", "65:1"], "CMD_SEED": {"2:153": {"ref": "2:153", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ", "en": "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient."}, "2:183": {"ref": "2:183", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُتِبَ عَلَيْكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ", "en": "O you who have believed, fasting has been prescribed for you as it was for those before you, that you may become righteous."}, "4:59": {"ref": "4:59", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَطِيعُوا۟ ٱللَّهَ وَأَطِيعُوا۟ ٱلرَّسُولَ وَأُو۟لِى ٱلْأَمْرِ مِنكُمْ", "en": "O you who have believed, obey Allah and obey the Messenger and those in authority among you."}, "5:8": {"ref": "5:8", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُونُوا۟ قَوَّٰمِينَ لِلَّهِ شُهَدَآءَ بِٱلْقِسْطِ", "en": "O you who have believed, be persistently standing firm for Allah, witnesses in justice."}, "33:70": {"ref": "33:70", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَقُولُوا۟ قَوْلًۭا سَدِيدًۭا", "en": "O you who have believed, fear Allah and speak words of appropriate justice."}, "49:12": {"ref": "49:12", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱجْتَنِبُوا۟ كَثِيرًۭا مِّنَ ٱلظَّنِّ", "en": "O you who have believed, avoid much assumption. Indeed, some assumption is sin."}, "57:28": {"ref": "57:28", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَءَامِنُوا۟ بِرَسُولِهِۦ", "en": "O you who have believed, fear Allah and believe in His Messenger."}, "49:6": {"ref": "49:6", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن جَآءَكُمْ فَاسِقٌۢ بِنَبَإٍ فَتَبَيَّنُوٓا۟", "en": "O you who have believed, if there comes to you a disobedient one with information, investigate."}, "59:18": {"ref": "59:18", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ", "en": "O you who have believed, fear Allah. And let every soul look to what it has put forth for tomorrow."}, "66:8": {"ref": "66:8", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ تُوبُوٓا۟ إِلَى ٱللَّهِ تَوْبَةً نَّصُوحًا", "en": "O you who have believed, repent to Allah with sincere repentance."}, "8:20": {"ref": "8:20", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَطِيعُوا۟ ٱللَّهَ وَرَسُولَهُۥ وَلَا تَوَلَّوْا۟ عَنْهُ وَأَنتُمْ تَسْمَعُونَ", "en": "O you who have believed, obey Allah and His Messenger and do not turn from him while you hear [his order]."}, "9:119": {"ref": "9:119", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَكُونُوا۟ مَعَ ٱلصَّٰدِقِينَ", "en": "O you who have believed, fear Allah and be with those who are true."}, "22:77": {"ref": "22:77", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱرْكَعُوا۟ وَٱسْجُدُوا۟ وَٱعْبُدُوا۟ رَبَّكُمْ وَٱفْعَلُوا۟ ٱلْخَيْرَ", "en": "O you who have believed, bow and prostrate and worship your Lord and do good."}, "5:1": {"ref": "5:1", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَوْفُوا۟ بِٱلْعُقُودِ", "en": "O you who have believed, fulfill [all] contracts."}, "2:254": {"ref": "2:254", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَنفِقُوا۟ مِمَّا رَزَقْنَٰكُم", "en": "O you who have believed, spend from that which We have provided for you."}, "4:135": {"ref": "4:135", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُونُوا۟ قَوَّٰمِينَ بِٱلْقِسْطِ شُهَدَآءَ لِلَّهِ", "en": "O you who have believed, be persistently standing firm in justice, witnesses for Allah."}, "49:11": {"ref": "49:11", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ", "en": "O you who have believed, let not a people ridicule [another] people."}, "3:200": {"ref": "3:200", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱصْبِرُوا۟ وَصَابِرُوا۟ وَرَابِطُوا۟ وَٱتَّقُوا۟ ٱللَّهَ", "en": "O you who have believed, persevere and endure and remain stationed and fear Allah."}, "33:41": {"ref": "33:41", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًا كَثِيرًا", "en": "O you who have believed, remember Allah with much remembrance."}}, "SAMINA": [{"ref": "4:80", "ar": "مَّن يُطِعِ ٱلرَّسُولَ فَقَدْ أَطَاعَ ٱللَّهَ ۖ وَمَن تَوَلَّىٰ فَمَآ أَرْسَلْنَٰكَ عَلَيْهِمْ حَفِيظًۭا", "en": "He who obeys the Messenger has obeyed Allah; but those who turn away — We have not sent you over them as a guardian."}, {"ref": "24:51", "ar": "إِنَّمَا كَانَ قَوْلَ ٱلْمُؤْمِنِينَ إِذَا دُعُوٓا۟ إِلَى ٱللَّهِ وَرَسُولِهِۦ لِيَحْكُمَ بَيْنَهُمْ أَن يَقُولُوا۟ سَمِعْنَا وَأَطَعْنَا", "en": "The only statement of the believers when called to Allah and His Messenger to judge between them is that they say: We hear and we obey."}, {"ref": "8:24", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَجِيبُوا۟ لِلَّهِ وَلِلرَّسُولِ إِذَا دَعَاكُمْ لِمَا يُحْيِيكُمْ", "en": "O you who have believed, respond to Allah and to the Messenger when he calls you to that which gives you life."}, {"ref": "2:285", "ar": "وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ", "en": "And they say: We hear and we obey. Grant us Your forgiveness, our Lord, and to You is the destination."}, {"ref": "33:36", "ar": "وَمَا كَانَ لِمُؤْمِنٍ وَلَا مُؤْمِنَةٍ إِذَا قَضَى ٱللَّهُ وَرَسُولُهُۥٓ أَمْرًا أَن يَكُونَ لَهُمُ ٱلْخِيَرَةُ مِنْ أَمْرِهِمْ", "en": "It is not for a believing man or woman, when Allah and His Messenger have decided a matter, that they should [thereafter] have any choice about their affair."}, {"ref": "59:7", "ar": "وَمَآ ءَاتَىٰكُمُ ٱلرَّسُولُ فَخُذُوهُ وَمَا نَهَىٰكُمْ عَنْهُ فَٱنتَهُوا۟", "en": "And whatever the Messenger has given you — take; and what he has forbidden you — refrain from."}, {"ref": "3:32", "ar": "قُلْ أَطِيعُوا۟ ٱللَّهَ وَٱلرَّسُولَ ۖ فَإِن تَوَلَّوْا۟ فَإِنَّ ٱللَّهَ لَا يُحِبُّ ٱلْكَٰفِرِينَ", "en": "Say, \"Obey Allah and the Messenger.\" But if they turn away — then indeed, Allah does not like the disbelievers."}, {"ref": "8:46", "ar": "وَأَطِيعُوا۟ ٱللَّهَ وَرَسُولَهُۥ وَلَا تَنَٰزَعُوا۟ فَتَفْشَلُوا۟ وَتَذْهَبَ رِيحُكُمْ", "en": "And obey Allah and His Messenger, and do not dispute and [thus] lose courage and [then] your strength would depart."}, {"ref": "47:33", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَطِيعُوا۟ ٱللَّهَ وَأَطِيعُوا۟ ٱلرَّسُولَ وَلَا تُبْطِلُوٓا۟ أَعْمَٰلَكُمْ", "en": "O you who have believed, obey Allah and obey the Messenger and do not invalidate your deeds."}, {"ref": "4:59", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَطِيعُوا۟ ٱللَّهَ وَأَطِيعُوا۟ ٱلرَّسُولَ وَأُو۟لِى ٱلْأَمْرِ مِنكُمْ", "en": "O you who have believed, obey Allah and obey the Messenger and those in authority among you."}], "SPARKS": [{"t": "The strong person is the one who controls himself when angry.", "g": "Ṣaḥīḥ · Bukhārī 6114 · Muslim 2609 — verify on Sunnah.com", "u": "https://sunnah.com/bukhari:6114", "s": "He ﷺ defined strength as holding the self in anger — not overpowering others."}, {"t": "Paradise is surrounded by hardships and the Fire is surrounded by desires.", "g": "Ṣaḥīḥ · Muslim 2822 — verify on Sunnah.com", "u": "https://sunnah.com/muslim:2822", "s": "The path he ﷺ walked preferred patience over appetite when they conflicted."}, {"t": "None of you truly believes until he loves for his brother what he loves for himself.", "g": "Ṣaḥīḥ · Bukhārī 13 · Muslim 45 — verify on Sunnah.com", "u": "https://sunnah.com/bukhari:13", "s": "Brotherhood in his city was taught as shared good — not slogans alone."}, {"t": "The most beloved of deeds to Allah are those that are most consistent, even if small.", "g": "Ṣaḥīḥ · Bukhārī 6465 · Muslim 783 — verify on Sunnah.com", "u": "https://sunnah.com/bukhari:6465", "s": "His household remembered steady worship more than rare bursts."}, {"t": "Whoever believes in Allah and the Last Day, let him speak good or remain silent.", "g": "Ṣaḥīḥ · Bukhārī 6018 · Muslim 47 — verify on Sunnah.com", "u": "https://sunnah.com/bukhari:6018", "s": "He ﷺ guarded the tongue in the marketplace and the home."}, {"t": "A Muslim is the one from whose tongue and hand the Muslims are safe.", "g": "Ṣaḥīḥ · Bukhārī 10 · Muslim 40 — verify on Sunnah.com", "u": "https://sunnah.com/bukhari:10", "s": "Safety of others was a mark of faith he ﷺ made practical."}, {"t": "The best of you are those who learn the Qur’an and teach it.", "g": "Ṣaḥīḥ · Bukhārī 5027 — verify on Sunnah.com", "u": "https://sunnah.com/bukhari:5027", "s": "Teaching in his masjid was service — not performance."}, {"t": "Smiling at your brother is charity.", "g": "Verify grade · Tirmidhī 1956 — Sunnah.com / teacher", "u": "https://sunnah.com/tirmidhi:1956", "s": "His face was described as cheerful; cheer was part of daʿwah manners."}], "CHAR": [{"title": "Truthfulness", "text": "The Prophet ﷺ said: “Upon you is truthfulness. Truthfulness leads to righteousness, and righteousness leads to Paradise…”", "ref": "Bukhari 6094 · Muslim 2607", "ponder": "One honest sentence today is heavier than ten polished excuses.", "collection": "Bukhari", "number": "6094", "grade": "Ṣaḥīḥ", "sunnah": "https://sunnah.com/bukhari:6094"}, {"title": "Gentleness", "text": "“Wherever gentleness is found, it beautifies what it is in; and when it is removed, it disfigures.”", "ref": "Muslim 2594", "ponder": "Where can you lower your voice and raise your adab?", "collection": "Muslim", "number": "2594", "grade": "Ṣaḥīḥ", "sunnah": "https://sunnah.com/muslim:2594"}, {"title": "Guarding the tongue", "text": "“Whoever believes in Allah and the Last Day, let him speak good or remain silent.”", "ref": "Bukhari 6018 · Muslim 47", "ponder": "Silence is a ṣadaqah when speech would bruise.", "collection": "Bukhari", "number": "6018", "grade": "Ṣaḥīḥ", "sunnah": "https://sunnah.com/bukhari:6018"}, {"title": "Modesty", "text": "“Modesty is part of faith.”", "ref": "Bukhari 24 · Muslim 36", "ponder": "Modesty is not weakness — it is light that restrains the self.", "collection": "Bukhari", "number": "24", "grade": "Ṣaḥīḥ", "sunnah": "https://sunnah.com/bukhari:24"}, {"title": "Reliance", "text": "“If you relied on Allah as He should be relied on, He would provide for you as He provides for the birds…”", "ref": "Tirmidhi 2344", "ponder": "Tie your camel — then trust. Effort without tawakkul is noise.", "collection": "Tirmidhi", "number": "2344", "grade": "verify grade", "sunnah": "https://sunnah.com/search?q=Reliance"}, {"title": "Removing harm", "text": "“Faith has over seventy branches… the removal of harm from the road is a branch of faith.”", "ref": "Muslim 35", "ponder": "What small harm can you clear from someone’s path today?", "collection": "Muslim", "number": "35", "grade": "Ṣaḥīḥ", "sunnah": "https://sunnah.com/muslim:35"}, {"title": "Loving for others", "text": "“None of you truly believes until he loves for his brother what he loves for himself.”", "ref": "Bukhari 13 · Muslim 45", "ponder": "Wish for them the ease you beg for yourself.", "collection": "Bukhari", "number": "13", "grade": "Ṣaḥīḥ", "sunnah": "https://sunnah.com/bukhari:13"}, {"title": "Controlling anger", "text": "“The strong is not the one who overcomes people by his strength, but the one who controls himself while angry.”", "ref": "Bukhari 6114 · Muslim 2609", "ponder": "When heat rises: seek refuge, sit or lie down, renew wuḍūʾ.", "collection": "Bukhari", "number": "6114", "grade": "Ṣaḥīḥ", "sunnah": "https://sunnah.com/bukhari:6114"}, {"title": "Honouring parents", "text": "“The pleasure of the Lord is in the pleasure of the parents…”", "ref": "Tirmidhi 1899", "ponder": "One kind call can outweigh a day of empty busyness.", "collection": "Tirmidhi", "number": "1899", "grade": "verify grade", "sunnah": "https://sunnah.com/search?q=Honouring+parents"}, {"title": "Consistency", "text": "“The most beloved of deeds to Allah are the most consistent, even if small.”", "ref": "Bukhari 6464 · Muslim 783", "ponder": "A small daily deed that survives is better than a burst that dies.", "collection": "Bukhari", "number": "6464", "grade": "Ṣaḥīḥ", "sunnah": "https://sunnah.com/bukhari:6464"}], "PNAMES": [{"ar": "الأَمِين", "en": "al-Amīn", "meaning": "The Trustworthy — honesty that framed his call."}, {"ar": "الْمُصْطَفَى", "en": "al-Muṣṭafā", "meaning": "The Chosen — selected for the message."}, {"ar": "الْحَبِيب", "en": "al-Ḥabīb", "meaning": "The Beloved — dear to Allah and to the believers."}, {"ar": "مُحَمَّد", "en": "Muḥammad", "meaning": "The Praised — named in the Qurʾān (3:144, 33:40, 48:29)."}, {"ar": "أَحْمَدُ", "en": "Aḥmad", "meaning": "Most praiseworthy — mentioned in earlier scripture by this name."}, {"ar": "نَبِيُّ الرَّحْمَةِ", "en": "Nabī ar-Raḥmah", "meaning": "Prophet of mercy — sent as a mercy to the worlds."}, {"ar": "الرَّسُولُ", "en": "ar-Rasūl", "meaning": "The Messenger — conveys what he was commanded."}, {"ar": "الْمُزَّمِّلُ", "en": "al-Muzzammil", "meaning": "The Enwrapped — called to night prayer in early revelation."}, {"ar": "الْمُدَّثِّرُ", "en": "al-Muddaththir", "meaning": "The Cloaked — commanded to arise and warn."}], "LIVE": ["13:28", "2:152", "2:186", "3:173", "14:7", "16:98", "17:80", "18:10", "20:25", "21:87", "25:74", "33:41", "39:10", "51:55", "94:5", "112:1", "1:5", "23:97", "2:286", "3:8", "7:180", "9:129", "18:24", "24:35", "55:1", "59:22"], "TF": [{"ref": "1:5", "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "en": "It is You we worship and You we ask for help.", "note": "Worship and reliance — both directed only to Allah.", "deed": "Begin one task by saying إِيَّاكَ نَعْبُدُ with presence.", "words": [{"ar": "إِيَّاكَ", "en": "You alone"}, {"ar": "نَعْبُدُ", "en": "we worship"}, {"ar": "نَسْتَعِينُ", "en": "we seek help"}]}, {"ref": "2:152", "ar": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ", "en": "So remember Me; I will remember you. And be grateful to Me and do not deny Me.", "note": "Dhikr is answered with remembrance from Allah.", "deed": "Make one quiet dhikr after a daily prayer today.", "words": [{"ar": "فَٱذْكُرُونِىٓ", "en": "so remember Me"}, {"ar": "أَذْكُرْكُمْ", "en": "I will remember you"}, {"ar": "ٱشْكُرُوا۟", "en": "be grateful"}]}, {"ref": "13:28", "ar": "أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ", "en": "Unquestionably, by the remembrance of Allah hearts are assured.", "note": "Tranquility is tied to remembrance of Allah.", "deed": "When anxious, sit for one minute of dhikr before reacting.", "words": [{"ar": "بِذِكْرِ", "en": "by the remembrance of"}, {"ar": "ٱللَّهِ", "en": "Allah"}, {"ar": "تَطْمَئِنُّ", "en": "are assured / find rest"}]}, {"ref": "94:5", "ar": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", "en": "For indeed, with hardship comes ease.", "note": "Ease is paired with hardship — not after it only.", "deed": "Name one hardship and one ease Allah already gave with it.", "words": [{"ar": "مَعَ", "en": "with"}, {"ar": "ٱلْعُسْرِ", "en": "the hardship"}, {"ar": "يُسْرًا", "en": "ease"}]}, {"ref": "3:159", "ar": "فَبِمَا رَحْمَةٍۢ مِّنَ ٱللَّهِ لِنتَ لَهُمْ", "en": "So by mercy from Allah, you were lenient with them.", "note": "Prophetic gentleness is a mercy from Allah.", "deed": "Choose one soft reply where you could have been harsh.", "words": [{"ar": "رَحْمَةٍ", "en": "mercy"}, {"ar": "لِنتَ", "en": "you were gentle / lenient"}, {"ar": "لَهُمْ", "en": "with them"}]}]};
-var NAMES=B.NAMES, CMD_REFS=B.CMD_REFS, cmdCache=Object.assign({}, B.CMD_SEED);
-var SAMINA=B.SAMINA, SPARKS=B.SPARKS, CHAR=B.CHAR, PNAMES=B.PNAMES, LIVE=B.LIVE, TF=B.TF;
-var st={cmd:0,sam:0,spark:0,char:0,name:0,pname:0,ayah:0,tf:0};
-function el(id){return d.getElementById(id)}
-function text(id,v){var n=el(id); if(n) n.textContent=v}
-function daySeed(){var n=new Date(); return n.getFullYear()*1000+(n.getMonth()+1)*40+n.getDate()}
-function qUrl(ref){var p=String(ref).split(":"); return "https://quran.com/"+p[0]+(p[1]?"/"+p[1]:"")}
-function fetchAyah(ref){
-  var p=String(ref).split(":");
-  var url="https://api.alquran.cloud/v1/ayah/"+p[0]+":"+p[1]+"/editions/quran-uthmani,en.sahih";
-  return fetch(url,{credentials:"omit"}).then(function(r){return r.json()}).then(function(j){
-    if(!j||!j.data||!j.data.length) throw new Error("empty");
-    var ar="",en="";
-    j.data.forEach(function(ed){
-      var id=(ed.edition&&ed.edition.identifier)||"";
-      if(/uthmani/i.test(id)) ar=ed.text||ar;
-      if(/sahih/i.test(id)) en=ed.text||en;
-    });
-    if(!ar&&j.data[0]) ar=j.data[0].text||"";
-    if(!en&&j.data[1]) en=j.data[1].text||"";
-    return {ref:ref,ar:ar,en:en};
-  });
-}
-function paintName(i){st.name=((i%NAMES.length)+NAMES.length)%NAMES.length; var n=NAMES[st.name]; text("rp-name-ar",n.ar); text("rp-name-en",n.en); text("rp-name-mean",n.meaning); text("rp-name-deed","Today’s deed: "+n.deed)}
-function paintSpark(i){st.spark=((i%SPARKS.length)+SPARKS.length)%SPARKS.length; var h=SPARKS[st.spark]; text("rp-spark-text",h.t||h.text||""); text("rp-spark-src",(h.g||h.src||"")+" · educational only"); text("rp-spark-seerah",h.s||h.seerah||"Walk with the Prophet ﷺ in this trait today."); var a=el("rp-spark-link"); if(a) a.href=h.u||h.sunnah||"https://sunnah.com"}
-function paintChar(i){st.char=((i%CHAR.length)+CHAR.length)%CHAR.length; var c=CHAR[st.char]; text("rp-char-title",c.title); text("rp-char-text",c.text); text("rp-char-ref",(c.grade||"")+" · "+(c.ref||"")+" · verify on Sunnah.com"); text("rp-char-ponder","Ponder: "+(c.ponder||"")); var a=el("rp-char-link"); if(a) a.href=c.sunnah||"https://sunnah.com"}
-function paintPName(i){st.pname=((i%PNAMES.length)+PNAMES.length)%PNAMES.length; var n=PNAMES[st.pname]; text("rp-pname-ar",n.ar); text("rp-pname-en",n.en); text("rp-pname-note",(n.meaning||"")+" Educational only — not a fatwa.")}
-function paintTf(i){st.tf=((i%TF.length)+TF.length)%TF.length; var t=TF[st.tf]; text("rp-tf-ref","Focus · Qurʾān "+t.ref+" · educational only"); text("rp-tf-ar",t.ar||"…"); text("rp-tf-en",t.en||""); text("rp-tf-note",(t.note||"")+(t.deed?" · Deed: "+t.deed:""))}
-function setCmdUI(ref,ar,en,status){text("rp-cmd-ref","Qurʾān "+ref+" · Saheeh International · educational only"); text("rp-cmd-ar",ar||"…"); text("rp-cmd-en",en||""); var a=el("rp-cmd-link"); if(a) a.href=qUrl(ref); if(status!=null) text("rp-cmd-status",status); var lib=el("rp-cmd-lib"); if(lib) lib.querySelectorAll("button").forEach(function(b){b.classList.toggle("is-on", b.getAttribute("data-ref")===ref)})}
-function paintCmd(i,doFetch){st.cmd=((i%CMD_REFS.length)+CMD_REFS.length)%CMD_REFS.length; var ref=CMD_REFS[st.cmd]; var seed=cmdCache[ref]; if(seed&&seed.ar) setCmdUI(ref,seed.ar,seed.en,doFetch?"":"Local library · fetch to refresh online"); else setCmdUI(ref,"…","Fetching educational rendering…","Online fetch…"); if(doFetch||!seed||!seed.ar){text("rp-cmd-status","Fetching from educational API…"); return fetchAyah(ref).then(function(x){cmdCache[ref]={ref:ref,ar:x.ar,en:x.en}; setCmdUI(ref,x.ar,x.en,"Fetched online · verify on Quran.com")}).catch(function(){if(seed&&seed.ar) setCmdUI(ref,seed.ar,seed.en,"Offline · showing local seed"); else setCmdUI(ref,"﴿ افتح المصدر للتحقق ﴾","Could not fetch. Open Quran.com.","Network fallback")})}}
-function buildCmdLib(){var lib=el("rp-cmd-lib"); if(!lib) return; lib.innerHTML=""; CMD_REFS.forEach(function(ref,idx){var b=d.createElement("button"); b.type="button"; b.textContent=ref; b.setAttribute("data-ref",ref); b.addEventListener("click",function(){st.cmd=idx; paintCmd(idx,true)}); lib.appendChild(b)})}
-function paintSam(i,doFetch){st.sam=((i%SAMINA.length)+SAMINA.length)%SAMINA.length; var c=SAMINA[st.sam]; function apply(ar,en,stt){text("rp-sam-ref","Qurʾān "+c.ref+" · educational only"); text("rp-sam-ar",ar); text("rp-sam-en",en); var a=el("rp-sam-link"); if(a) a.href=qUrl(c.ref); text("rp-sam-status",stt||""); var lib=el("rp-sam-lib"); if(lib) lib.querySelectorAll("button").forEach(function(b){b.classList.toggle("is-on", b.getAttribute("data-ref")===c.ref)})} apply(c.ar||"…",c.en||"",doFetch?"":"Local library"); if(doFetch){text("rp-sam-status","Fetching…"); fetchAyah(c.ref).then(function(x){c.ar=x.ar; c.en=x.en; apply(x.ar,x.en,"Fetched online · verify on Quran.com")}).catch(function(){apply(c.ar,c.en,"Offline · local text")})}}
-function buildSamLib(){var lib=el("rp-sam-lib"); if(!lib) return; lib.innerHTML=""; SAMINA.forEach(function(c,idx){var b=d.createElement("button"); b.type="button"; b.textContent=c.ref; b.setAttribute("data-ref",c.ref); b.addEventListener("click",function(){st.sam=idx; paintSam(idx,true)}); lib.appendChild(b)})}
-function paintAyah(i){st.ayah=((i%LIVE.length)+LIVE.length)%LIVE.length; var ref=LIVE[st.ayah]; text("rp-ayah-ref","Qurʾān "+ref); text("rp-ayah-ar","…"); text("rp-ayah-en","…"); var a=el("rp-ayah-quran"); if(a) a.href=qUrl(ref); var lib=el("rp-ayah-lib"); if(lib) lib.querySelectorAll("button").forEach(function(b){b.classList.toggle("is-on", b.getAttribute("data-ref")===ref)}); text("rp-ayah-status","Fetching educational rendering…"); return fetchAyah(ref).then(function(x){text("rp-ayah-ref","Qurʾān "+ref+" · Saheeh International · educational only"); text("rp-ayah-ar",x.ar||"…"); text("rp-ayah-en",x.en||""); text("rp-ayah-note","Educational rendering — verify in a muṣḥaf."); text("rp-ayah-status","Fetched online")}).catch(function(){text("rp-ayah-ref","Qurʾān "+ref+" · offline fallback"); text("rp-ayah-ar","﴿ افتح المصدر للتحقق ﴾"); text("rp-ayah-en","Could not fetch live text. Use Quran.com."); text("rp-ayah-status","Network fallback")})}
-function buildAyahLib(){var lib=el("rp-ayah-lib"); if(!lib) return; lib.innerHTML=""; LIVE.forEach(function(ref,idx){var b=d.createElement("button"); b.type="button"; b.textContent=ref; b.setAttribute("data-ref",ref); b.addEventListener("click",function(){st.ayah=idx; paintAyah(idx)}); lib.appendChild(b)})}
-function bindDeepen(){var KEY="clarity_reminder_deepen_v1"; var ta=el("rp-deepen-ta"), btn=el("rp-deepen-save"), stEl=el("rp-deepen-status"); if(!ta||!btn||btn._bound) return; try{var prev=localStorage.getItem(KEY); if(prev&&!ta.value) ta.value=prev}catch(e){} btn._bound=true; btn.addEventListener("click",function(){var v=(ta.value||"").trim().slice(0,280); try{if(v) localStorage.setItem(KEY,v); else localStorage.removeItem(KEY); if(stEl) stEl.textContent=v?"Saved on this device · private":"Cleared"}catch(err){if(stEl) stEl.textContent="Could not save"}})}
-function bind(){d.querySelectorAll("[data-rp]").forEach(function(b){if(b._r2) return; b._r2=true; b.addEventListener("click",function(){var a=b.getAttribute("data-rp"); if(a==="name-next") paintName(st.name+1); if(a==="cmd-next") paintCmd(st.cmd+1,true); if(a==="cmd-prev") paintCmd(st.cmd-1,true); if(a==="cmd-fetch") paintCmd(st.cmd,true); if(a==="sam-next") paintSam(st.sam+1,true); if(a==="sam-fetch") paintSam(st.sam,true); if(a==="spark-next") paintSpark(st.spark+1); if(a==="char-next") paintChar(st.char+1); if(a==="pname-next") paintPName(st.pname+1); if(a==="ayah-next") paintAyah(st.ayah+1); if(a==="ayah-fetch") paintAyah(st.ayah); if(a==="tf-next") paintTf(st.tf+1)})}); bindDeepen()}
-function boot(){if(!el("rp-root")) return; bind(); buildCmdLib(); buildSamLib(); buildAyahLib(); var seed=daySeed(); paintName(seed%NAMES.length); paintSpark(seed%SPARKS.length); paintChar(seed%CHAR.length); paintPName(seed%PNAMES.length); paintTf(seed%TF.length); paintCmd(seed%CMD_REFS.length,true); paintSam(seed%SAMINA.length,true); paintAyah(seed%LIVE.length)}
-w.ClarityReminderPeakR2={boot:boot};
-if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot); else boot();
-d.addEventListener("clarity:tab-mounted", function(ev){try{if(ev&&ev.detail&&ev.detail.tab&&ev.detail.tab!=="reminder") return}catch(e){} setTimeout(boot,40)});
-})(window, document);
+<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261130R3"></script>
+<script>
+/* inline nudge if external delayed */
+(function(){
+  function nudge(){ try{ if(window.ClarityReminderPeakR3) window.ClarityReminderPeakR3.boot(); }catch(e){} }
+  setTimeout(nudge, 80); setTimeout(nudge, 400); setTimeout(nudge, 1000);
+  document.addEventListener("clarity:tab-mounted", function(){ setTimeout(nudge, 60); });
+})();
 </script>
 </body>
 </html>
