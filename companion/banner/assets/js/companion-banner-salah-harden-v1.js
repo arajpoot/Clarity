@@ -122,11 +122,17 @@
     });
   }
 
+  function setSourceLine(msg) {
+    var s = $("salah-source");
+    if (s) s.textContent = msg || "Schedule: Aladhan · educational only — not a fatwa";
+  }
+
   function applyTimes(times, label, tz) {
     state.times = times;
     state.tz = tz || state.tz || null;
     state.label = label || state.label;
     renderList(times);
+    setSourceLine("Aladhan timings · method 2 (ISNA) · " + (label || "local") + (tz ? " · " + tz : "") + " · educational only");
     setCityLabel(state.label);
     paintNext();
     if (state.timer) clearInterval(state.timer);
@@ -208,8 +214,9 @@
     var st = $("np-count");
     if (st) st.textContent = "…";
     /* 1) GPS  2) IP  3) soft city  4) static offline */
-    geoLocate()
-      .catch(function () { return ipLocate(); })
+    /* IP first (reliable without permission), then GPS refine, then city fallbacks */
+    ipLocate()
+      .catch(function () { return geoLocate(); })
       .catch(function () { return fetchCity("Edmonton", "Canada", "Edmonton"); })
       .catch(function () { return fetchCity("Makkah", "SA", "Makkah"); })
       .catch(function () {
