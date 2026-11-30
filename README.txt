@@ -1,3 +1,2 @@
-Companion Arch ladder v3 repair
-Deploy companion/ tree from this zip.
-Hard-refresh. Empty shelves hidden; Reminder hero stays top; rich PIN sections fill L1–L6.
+Reminder Peak R2
+Deploy ONLY: companion/tabs/reminder/index.html
