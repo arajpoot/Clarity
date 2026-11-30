@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM30-REMINDER-PEAK-R3G"/>
+<meta name="clarity-build" content="CM30-REMINDER-PEAK-R3H"/>
 <title>Reminder · Companion · Clarity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -325,10 +325,27 @@
   font-size: clamp(1.5rem, 4.5vw, 2.15rem) !important;
   line-height: 2 !important;
 }
+
+/* R3H obliterate font fighters — beat #cs-mount [lang=ar] {font-size:1.2rem} */
+#cs-mount #rp-root .arabic,
+#cs-mount #rp-root .rp-ar,
+#cs-mount [data-cs-mounted="reminder"] .arabic,
+#cs-mount [data-cs-mounted="reminder"] .rp-ar,
+#cs-mount [data-cs-mounted] [lang="ar"].rp-ar {
+  font-family: Amiri, "Noto Naskh Arabic", "Scheherazade New", serif !important;
+  font-size: clamp(1.55rem, 4.8vw, 2.2rem) !important;
+  line-height: 2.05 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #faf6ea !important;
+  display: block !important;
+}
+
 </style>
 </head>
 <body class="cs-rich-tab" data-cs-tab="reminder">
-<div data-cs-tab-body id="rp-root" class="cs-rich-tab">
+<div data-cs-tab-body class="cs-rich-tab">
+<div id="rp-root" class="rp-inner">
 
 <header class="cs-tab-hero" data-cs-primary="1" data-visual-hero="1" id="reminder-tab-banner">
   <h1 class="cs-tab-title">Reminder</h1>
@@ -562,9 +579,9 @@
 </section>
 
 <p class="rp-disc">Educational only — not a fatwa. Verify on <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a> / <a href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>.</p>
-</div>
-<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261130R3G"></script>
-<script src="/companion/assets/companion-reminder-fetch-guard-v1.js?v=20261130R3G"></script>
+</div><!-- /#rp-root -->
+<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261130R3H"></script>
+<script src="/companion/assets/companion-reminder-fetch-guard-v1.js?v=20261130R3H"></script>
 <script>
 /* Inline safety net: Names rotate even if external script is late */
 (function(){
@@ -636,5 +653,6 @@
   document.addEventListener("clarity:tab-mounted", function(){ setTimeout(rpGuardStrip,40); setTimeout(rpGuardStrip,300); });
 })();
 </script>
+</div><!-- /data-cs-tab-body -->
 </body>
 </html>
