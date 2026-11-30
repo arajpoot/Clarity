@@ -13,6 +13,43 @@
 #clarity-next-prayer .np-count{color:#9fd6b5}
 #salah-times-list .salah-row.is-next{outline:1px solid rgba(201,162,39,.55);border-radius:8px;background:rgba(42,157,110,.12)}
 </style>
+<style id="banner-r3i-temps">
+/* R3I desktop: keep Haramain temps in view under calendar */
+.hijri-cal-section .hijri-cal-grid{
+  max-height: 11.5rem;
+  overflow: auto;
+}
+.hijri-temps{
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 0.35rem 0.75rem !important;
+  margin-top: 0.35rem !important;
+  margin-bottom: 0.15rem !important;
+  font-size: 0.78rem !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.hijri-temps .ht-item{
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+  padding: 0.2rem 0.45rem !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(201,162,39,.35) !important;
+  background: rgba(0,0,0,.25) !important;
+}
+.next-event-plaque, #hijri-next-event{
+  margin-top: 0.2rem !important;
+  margin-bottom: 0 !important;
+  padding: 0.25rem 0.35rem !important;
+  order: 3;
+}
+@media (min-width: 900px){
+  .hijri-cal-section .hijri-cal-grid{ max-height: 12.5rem; }
+}
+</style>
 </head>
 <body>
 <main class="banner" id="clarity-final-banner-controls-v2">
@@ -34,13 +71,13 @@
       </div>
       <p id="hijri-cal-meta">…</p>
       <div id="hijri-cal-grid" class="hijri-cal-grid"></div>
-      <div class="next-strip next-event-plaque" id="hijri-next-event" role="status">
-        <span class="next-strip-label">Next event</span>
-        <span class="next-strip-main" id="hijri-ms-event">Next: Ramadan · …</span>
-      </div>
       <div id="hijri-temps" class="hijri-temps" data-temps-lock="1">
         <span class="ht-item"><span class="ht-label"><svg class="ht-svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 10h6v4H9z" fill="currentColor"/></svg><span class="ht-name">Makkah</span></span><strong id="temp-makkah">—</strong><span class="ht-unit">°C</span></span>
         <span class="ht-item"><span class="ht-label"><svg class="ht-svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l7 4v3H5V7l7-4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 10h12v9H6z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 19v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="ht-name">Madinah</span></span><strong id="temp-madinah">—</strong><span class="ht-unit">°C</span></span>
+      </div>
+<div class="next-strip next-event-plaque" id="hijri-next-event" role="status">
+        <span class="next-strip-label">Next event</span>
+        <span class="next-strip-main" id="hijri-ms-event">Next: Ramadan · …</span>
       </div>
     </section>
 
@@ -291,6 +328,7 @@
 })(window,document);
 </script>
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
