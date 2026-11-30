@@ -120,17 +120,80 @@
   <link rel="stylesheet" href="/companion/assets/companion-archive3-chrome-hydrate-v1.css?v=20261126P6U"/>
   <link rel="stylesheet" href="/companion/assets/companion-archive3-chrome-hydrate-v2.css?v=20261126SOAK"/>
   <!-- COMPANION-FOUNDATION-SEAL-v1 · binding · see /companion/FOUNDATION_SEAL.json + docs/COMPANION_FOUNDATION_SEAL.md -->
+
+<style id="cs-top-chrome-r3i">
+.cs-top-chrome{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .75rem;
+  padding:.45rem .75rem;margin:0;border-bottom:1px solid rgba(201,162,39,.35);
+  background:linear-gradient(180deg,rgba(12,28,22,.98),rgba(8,16,12,.96));
+  position:sticky;top:0;z-index:80;
+}
+.cs-top-brand{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#f0e6c8;flex-shrink:0}
+.cs-top-mark{
+  width:2rem;height:2rem;border-radius:10px;display:grid;place-items:center;
+  font-family:Amiri,serif;font-size:1.15rem;font-weight:700;
+  background:linear-gradient(165deg,#2a9d6e,#145a40);border:1px solid rgba(201,162,39,.5);color:#fff9e8;
+}
+.cs-top-brand-text{display:flex;flex-direction:column;line-height:1.15}
+.cs-top-brand-text strong{font-size:.95rem}
+.cs-top-brand-text small{font-size:.65rem;color:rgba(200,218,208,.85);font-weight:600}
+.cs-room-nav-inline{
+  display:flex;flex-wrap:wrap;gap:.25rem;align-items:center;justify-content:center;flex:1;
+  background:transparent;border:0;padding:0;margin:0;
+}
+.cs-room-nav-inline a{
+  text-decoration:none;color:#dce8e0;font-size:.78rem;font-weight:750;
+  padding:.28rem .55rem;border-radius:999px;border:1px solid transparent;
+}
+.cs-room-nav-inline a.is-here,.cs-room-nav-inline a[aria-current="page"]{
+  border-color:rgba(201,162,39,.55);background:rgba(42,157,110,.28);color:#f5edd8;
+}
+.cs-theme-pills{display:flex;gap:.25rem;flex-shrink:0}
+.cs-theme-pill{
+  appearance:none;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.28);
+  color:#e8f0ea;border-radius:999px;padding:.28rem .55rem;font-size:.72rem;font-weight:750;cursor:pointer;
+}
+.cs-theme-pill.is-on{background:rgba(42,157,110,.4);border-color:rgba(212,184,74,.65);color:#fff9e8}
+.cs-top-seal{text-align:center;font-size:.68rem;color:rgba(168,181,173,.9);margin:.25rem 0 .35rem}
+/* light theme */
+html[data-theme="light"] body,html[data-theme="light"] .cs-top-chrome{
+  background:#f7f3e8;color:#1a241c;
+}
+html[data-theme="light"] .cs-top-chrome{border-bottom-color:rgba(120,100,40,.35);background:linear-gradient(180deg,#fffcf5,#f3ecdd)}
+html[data-theme="light"] .cs-top-brand{color:#3d3418}
+html[data-theme="light"] .cs-room-nav-inline a{color:#2a332c}
+html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
+@media(max-width:720px){
+  .cs-top-chrome{padding:.35rem .5rem}
+  .cs-top-brand-text small{display:none}
+  .cs-room-nav-inline a{font-size:.72rem;padding:.22rem .4rem}
+}
+</style>
+
 </head>
 <body class="cs-shariah-quiet" data-shariah-ui="1" data-cs-tab="reminder">
-<nav class="cs-room-nav" aria-label="Clarity rooms">
-  <a href="/">Port</a>
-  <a href="/companion/" class="is-here" aria-current="page">Companion</a>
-  <a href="/daily/">Yawm</a>
-  <a href="/campus/">University</a>
-  <a href="/amana/">Amānah</a>
-  <a href="/craft/">Craft</a>
-  <p class="crn-seal">Five rooms · educational only · not a fatwa</p>
-</nav>
+<!-- R3I unified top chrome: logo · rooms · Day/Night/Auto -->
+<header class="cs-top-chrome" id="cs-top-chrome" role="banner">
+  <a class="cs-top-brand" href="/" title="Clarity · Port">
+    <span class="cs-top-mark" aria-hidden="true">ن</span>
+    <span class="cs-top-brand-text"><strong>Clarity</strong><small>NurOS · on-device</small></span>
+  </a>
+  <nav class="cs-room-nav cs-room-nav-inline" aria-label="Clarity rooms">
+    <a href="/">Port</a>
+    <a href="/companion/" class="is-here" aria-current="page">Companion</a>
+    <a href="/daily/">Yawm</a>
+    <a href="/campus/">University</a>
+    <a href="/amana/">Amānah</a>
+    <a href="/craft/">Craft</a>
+  </nav>
+  <div class="cs-theme-pills" role="group" aria-label="Color theme">
+    <button type="button" class="cs-theme-pill" data-cs-theme="light" title="Day">Day</button>
+    <button type="button" class="cs-theme-pill" data-cs-theme="dark" title="Night">Night</button>
+    <button type="button" class="cs-theme-pill" data-cs-theme="system" title="System">Auto</button>
+  </div>
+</header>
+<p class="crn-seal cs-top-seal">Five rooms · educational only · not a fatwa</p>
+
 
 <section class="companion-banner-shell" id="companion-banner-shell" aria-label="Companion banner">
   <iframe
@@ -367,5 +430,39 @@
   <script src="/companion/assets/companion-archive3-chrome-hydrate-v1.js?v=20261126P6U" defer></script>
   <script src="/companion/assets/companion-archive3-chrome-hydrate-v2.js?v=20261126SOAK" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="/companion/assets/companion-reminder-soak-v1.js?v=20261130R3I"></script>
+
+<script id="cs-theme-r3i">
+(function(w,d){
+  if(w.__CS_THEME_R3I__) return; w.__CS_THEME_R3I__=true;
+  var KEY="clarity_cs_theme_v1";
+  function apply(t){
+    t=t||"dark";
+    if(t==="system"){
+      var dark=w.matchMedia&&w.matchMedia("(prefers-color-scheme: dark)").matches;
+      d.documentElement.setAttribute("data-theme", dark?"dark":"light");
+    } else {
+      d.documentElement.setAttribute("data-theme", t);
+    }
+    d.querySelectorAll("[data-cs-theme]").forEach(function(b){
+      b.classList.toggle("is-on", b.getAttribute("data-cs-theme")===t);
+    });
+    try{ localStorage.setItem(KEY,t);}catch(e){}
+  }
+  function boot(){
+    var saved="dark";
+    try{ saved=localStorage.getItem(KEY)||"dark"; }catch(e){}
+    apply(saved);
+    d.addEventListener("click", function(ev){
+      var b=ev.target.closest&&ev.target.closest("[data-cs-theme]");
+      if(!b) return;
+      apply(b.getAttribute("data-cs-theme"));
+    });
+  }
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot); else boot();
+})(window,document);
+</script>
+
 </body>
 </html>
