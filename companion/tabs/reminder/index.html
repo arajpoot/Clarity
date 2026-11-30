@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM30-REMINDER-PEAK-R3E"/>
+<meta name="clarity-build" content="CM30-REMINDER-PEAK-R3F"/>
 <title>Reminder · Companion · Clarity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -125,14 +125,15 @@
 }
 /* Islamic typography */
 #rp-root .arabic, #rp-root .rp-ar {
-  font-family: Amiri, "Times New Roman", serif !important;
-  font-size: 1.7rem !important;
-  line-height: 2.05 !important;
+  font-family: Amiri, "Scheherazade New", "Noto Naskh Arabic", "Times New Roman", serif !important;
+  font-size: clamp(1.45rem, 4.2vw, 2.05rem) !important;
+  line-height: 1.95 !important;
   direction: rtl !important;
   text-align: right !important;
-  color: #faf4e6 !important;
-  margin: 0.65rem 0 !important;
-  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  color: #faf6ea !important;
+  margin: 0.7rem 0 !important;
+  font-weight: 400 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.3);
 }
 #rp-root .rp-en {
   font-size: 1.08rem !important;
@@ -461,9 +462,9 @@
       <p class="lead">Live fetch (Uthmani + Saheeh International) · session cache · local fallback.</p>
     </div>
   </div>
-  <p class="rp-meta" id="rp-verse-ref">Qurʾān 13:28 · open Quran.com or wait for fetch</p>
-  <p class="arabic rp-ar" id="rp-verse-ar" lang="ar" dir="rtl">…</p>
-  <p class="rp-en" id="rp-verse-en">Tap Fetch online for educational rendering.</p>
+  <p class="rp-meta" id="rp-verse-ref">Qurʾān 13:28 · on-device library · educational only</p>
+  <p class="arabic rp-ar" id="rp-verse-ar" lang="ar" dir="rtl">ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
+  <p class="rp-en" id="rp-verse-en">Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured."</p>
   <p class="rp-meta" id="rp-verse-note">Educational rendering — verify in a muṣḥaf.</p>
   <div class="rp-lib" id="rp-verse-lib" aria-label="Āyah library"></div>
   <div class="rp-row">
@@ -543,7 +544,7 @@
 
 <p class="rp-disc">Educational only — not a fatwa. Verify on <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a> / <a href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>.</p>
 </div>
-<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261130R3E"></script>
+<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261130R3F"></script>
 <script>
 /* Inline safety net: Names rotate even if external script is late */
 (function(){
@@ -573,5 +574,36 @@
   document.addEventListener("clarity:tab-mounted", function(){ setTimeout(nudge, 80); });
 })();
 </script>
+
+<script>
+(function(){
+  var VERSES = [{"ref": "13:28", "ar": "ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ", "en": "Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured.\""}, {"ref": "2:152", "ar": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ", "en": "So remember Me; I will remember you. And be grateful to Me and do not deny Me."}, {"ref": "2:186", "ar": "وَإِذَا سَأَلَكَ عِبَادِى عَنِّى فَإِنِّى قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ ٱلدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا۟ لِى وَلْيُؤْمِنُوا۟ بِى لَعَلَّهُمْ يَرْشُدُونَ", "en": "And when My servants ask you, [O Muhammad], concerning Me - indeed I am near. I respond to the invocation of the supplicant when he calls upon Me. So let them respond to Me [by obedience] and believe in Me that they may be [rightly] guided."}, {"ref": "3:173", "ar": "ٱلَّذِينَ قَالَ لَهُمُ ٱلنَّاسُ إِنَّ ٱلنَّاسَ قَدْ جَمَعُوا۟ لَكُمْ فَٱخْشَوْهُمْ فَزَادَهُمْ إِيمَٰنًۭا وَقَالُوا۟ حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ", "en": "Those to whom hypocrites said, \"Indeed, the people have gathered against you, so fear them.\" But it [merely] increased them in faith, and they said, \"Sufficient for us is Allah, and [He is] the best Disposer of affairs.\""}, {"ref": "14:7", "ar": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِى لَشَدِيدٌۭ", "en": "And [remember] when your Lord proclaimed, 'If you are grateful, I will surely increase you [in favor]; but if you deny, indeed, My punishment is severe.' \""}, {"ref": "16:98", "ar": "فَإِذَا قَرَأْتَ ٱلْقُرْءَانَ فَٱسْتَعِذْ بِٱللَّهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ", "en": "So when you recite the Qur'an, [first] seek refuge in Allah from Satan, the expelled [from His mercy]."}, {"ref": "17:80", "ar": "وَقُل رَّبِّ أَدْخِلْنِى مُدْخَلَ صِدْقٍۢ وَأَخْرِجْنِى مُخْرَجَ صِدْقٍۢ وَٱجْعَل لِّى مِن لَّدُنكَ سُلْطَٰنًۭا نَّصِيرًۭا", "en": "And say, \"My Lord, cause me to enter a sound entrance and to exit a sound exit and grant me from Yourself a supporting authority.\""}, {"ref": "18:10", "ar": "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا", "en": "[Mention] when the youths retreated to the cave and said, \"Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.\""}, {"ref": "20:25", "ar": "قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى", "en": "[Moses] said, \"My Lord, expand for me my breast [with assurance]"}, {"ref": "21:87", "ar": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبًۭا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِى ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ", "en": "And [mention] the man of the fish, when he went off in anger and thought that We would not decree [anything] upon him. And he called out within the darknesses, \"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.\""}, {"ref": "25:74", "ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", "en": "And those who say, \"Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous.\""}, {"ref": "33:41", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًۭا كَثِيرًۭا", "en": "O you who have believed, remember Allah with much remembrance"}, {"ref": "39:10", "ar": "قُلْ يَٰعِبَادِ ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ رَبَّكُمْ ۚ لِلَّذِينَ أَحْسَنُوا۟ فِى هَٰذِهِ ٱلدُّنْيَا حَسَنَةٌۭ ۗ وَأَرْضُ ٱللَّهِ وَٰسِعَةٌ ۗ إِنَّمَا يُوَفَّى ٱلصَّٰبِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍۢ", "en": "Say, \"O My servants who have believed, fear your Lord. For those who do good in this world is good, and the earth of Allah is spacious. Indeed, the patient will be given their reward without account.\""}, {"ref": "51:55", "ar": "وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ", "en": "And remind, for indeed, the reminder benefits the believers."}, {"ref": "94:5", "ar": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", "en": "For indeed, with hardship [will be] ease."}, {"ref": "112:1", "ar": "قُلْ هُوَ اللَّهُ أَحَدٌ", "en": "Say, \"He is Allah, [who is] One.\""}, {"ref": "1:5", "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "en": "It is You we worship and You we ask for help."}, {"ref": "23:97", "ar": "وَقُل رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ", "en": "And say, \"My Lord, I seek refuge in You from the incitements of the devils.\""}, {"ref": "2:286", "ar": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", "en": "Allah does not charge a soul except [with that within] its capacity."}, {"ref": "3:8", "ar": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا", "en": "Our Lord, let not our hearts deviate after You have guided us."}, {"ref": "7:180", "ar": "وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا", "en": "And to Allah belong the best names, so invoke Him by them."}, {"ref": "9:129", "ar": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ", "en": "Sufficient for me is Allah; there is no deity except Him. On Him I have relied."}, {"ref": "18:24", "ar": "وَاذْكُر رَّبَّكَ إِذَا نَسِيتَ", "en": "And remember your Lord when you forget."}, {"ref": "24:35", "ar": "اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ", "en": "Allah is the Light of the heavens and the earth."}, {"ref": "55:1", "ar": "الرَّحْمَٰنُ", "en": "The Most Merciful"}, {"ref": "59:22", "ar": "هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ", "en": "He is Allah, other than whom there is no deity, Knower of the unseen and the witnessed."}]; but if you deny, indeed, My punishment is severe.' \""}, {"ref": "16:98", "ar": "فَإِذَا قَرَأْتَ ٱلْقُرْءَانَ فَٱسْتَعِذْ بِٱللَّهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ", "en": "So when you recite the Qur'an, [first] seek refuge in Allah from Satan, the expelled [from His mercy]."}, {"ref": "17:80", "ar": "وَقُل رَّبِّ أَدْخِلْنِى مُدْخَلَ صِدْقٍۢ وَأَخْرِجْنِى مُخْرَجَ صِدْقٍۢ وَٱجْعَل لِّى مِن لَّدُنكَ سُلْطَٰنًۭا نَّصِيرًۭا", "en": "And say, \"My Lord, cause me to enter a sound entrance and to exit a sound exit and grant me from Yourself a supporting authority.\""}, {"ref": "18:10", "ar": "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا", "en": "[Mention] when the youths retreated to the cave and said, \"Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.\""}, {"ref": "20:25", "ar": "قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى", "en": "[Moses] said, \"My Lord, expand for me my breast [with assurance]"}, {"ref": "21:87", "ar": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبًۭا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِى ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ", "en": "And [mention] the man of the fish, when he went off in anger and thought that We would not decree [anything] upon him. And he called out within the darknesses, \"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.\""}, {"ref": "25:74", "ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", "en": "And those who say, \"Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous.\""}, {"ref": "33:41", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًۭا كَثِيرًۭا", "en": "O you who have believed, remember Allah with much remembrance"}, {"ref": "39:10", "ar": "قُلْ يَٰعِبَادِ ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ رَبَّكُمْ ۚ لِلَّذِينَ أَحْسَنُوا۟ فِى هَٰذِهِ ٱلدُّنْيَا حَسَنَةٌۭ ۗ وَأَرْضُ ٱللَّهِ وَٰسِعَةٌ ۗ إِنَّمَا يُوَفَّى ٱلصَّٰبِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍۢ", "en": "Say, \"O My servants who have believed, fear your Lord. For those who do good in this world is good, and the earth of Allah is spacious. Indeed, the patient will be given their reward without account.\""}];
+  var vi = 0;
+  function paintV(n){
+    if(!VERSES.length) return;
+    vi = ((n % VERSES.length) + VERSES.length) % VERSES.length;
+    var x = VERSES[vi];
+    var ar=document.getElementById("rp-verse-ar"), en=document.getElementById("rp-verse-en");
+    var ref=document.getElementById("rp-verse-ref"), st=document.getElementById("rp-verse-status");
+    if(ar) ar.textContent = x.ar || "";
+    if(en) en.textContent = x.en || "";
+    if(ref) ref.textContent = "Qurʾān " + x.ref + " · on-device library · educational only";
+    if(st) st.textContent = "On-device library · " + (vi+1) + "/" + VERSES.length;
+  }
+  document.addEventListener("click", function(ev){
+    if(window.ClarityReminderPeakR3 && ClarityReminderPeakR3.handleAction) return;
+    var b = ev.target && ev.target.closest && ev.target.closest("[data-rp]");
+    if(!b) return;
+    var a=b.getAttribute("data-rp");
+    if(a==="verse-next"){ paintV(vi+1); }
+    if(a==="verse-fetch"){ paintV(vi); }
+  }, true);
+  setTimeout(function(){
+    var ar=document.getElementById("rp-verse-ar");
+    if(ar && (!ar.textContent || ar.textContent.trim()==="…" || ar.textContent.length<8)) paintV(0);
+  }, 150);
+})();
+</script>
+
 </body>
 </html>
