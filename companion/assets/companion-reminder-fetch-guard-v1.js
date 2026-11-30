@@ -3,17 +3,17 @@
  */
 (function (w, d) {
   "use strict";
-  if (w.__REMINDER_FETCH_GUARD_V1__) return;
-  w.__REMINDER_FETCH_GUARD_V1__ = true;
+  if (w.__REMINDER_FETCH_GUARD_V1H__) return;
+  w.__REMINDER_FETCH_GUARD_V1H__ = true;
 
   function inReminder() {
-    var r = d.getElementById("rp-root");
+    var r = d.getElementById("rp-root") || document.querySelector('[data-cs-mounted="reminder"]');
     return !!r;
   }
 
   function strip() {
     if (!inReminder()) return;
-    var r = d.getElementById("rp-root");
+    var r = d.getElementById("rp-root") || document.querySelector('[data-cs-mounted="reminder"]');
     r.querySelectorAll(".cs-engine-empty, .cs-loading-soft").forEach(function (el) {
       try { el.remove(); } catch (e) {}
     });
