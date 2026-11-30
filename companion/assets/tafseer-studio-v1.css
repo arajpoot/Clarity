@@ -1,0 +1,278 @@
+/*! tafseer-studio-v1.css · section card + tabs · 20261129TS3
+ * Educational only — not a fatwa
+ */
+
+/* —— Host card (visible on Reminder scroll) —— */
+#cs-mount #tafseer-studio-card.ts-studio,
+#cs-mount #tafseer-studio-card,
+[data-cs-tab-body="reminder"] #tafseer-studio-card {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  position: relative !important;
+  left: auto !important;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1rem 1.1rem 1.15rem;
+  border-radius: 16px;
+  border: 1px solid rgba(201, 162, 39, 0.42);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(30, 125, 94, 0.28), transparent 55%),
+    linear-gradient(165deg, #12261f, #0a1410 72%);
+  color: #e7efe9;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 12px 36px rgba(0, 0, 0, 0.28);
+  pointer-events: auto !important;
+}
+
+#tafseer-studio-card .ts-head {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.55rem;
+}
+#tafseer-studio-card .ts-head-ico {
+  font-size: 1.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(30, 125, 94, 0.45));
+}
+#tafseer-studio-card .ts-head h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.28rem;
+  color: #f7f0dd;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+#tafseer-studio-card .ts-head .lead {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  opacity: 0.94;
+}
+#tafseer-studio-card .cs-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.25rem 0 0;
+}
+#tafseer-studio-card .cs-chip {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  background: rgba(0, 0, 0, 0.3);
+  color: #d8efe4;
+  text-decoration: none;
+}
+
+/* —— Tabs —— */
+#tafseer-studio-card .ts-tabs {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.65rem 0 0.85rem;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#tafseer-studio-card .ts-tab {
+  appearance: none;
+  display: inline-flex !important;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.38);
+  background: rgba(0, 0, 0, 0.4);
+  color: #e7efe9;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.38rem 0.82rem;
+  cursor: pointer;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#tafseer-studio-card .ts-tab.is-on,
+#tafseer-studio-card .ts-tab.is-active {
+  background: #1e7d5e;
+  color: #fff;
+  border-color: rgba(201, 162, 39, 0.55);
+  box-shadow: 0 0 0 1px rgba(30, 125, 94, 0.4);
+}
+
+/* —— Panels: only active visible —— */
+#tafseer-studio-card .ts-panel[hidden] {
+  display: none !important;
+}
+#tafseer-studio-card .ts-panel.is-on,
+#tafseer-studio-card .ts-panel.is-active {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#tafseer-studio-card .ts-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e8d5a3;
+  margin: 0 0 0.4rem;
+}
+#tafseer-studio-card .ts-status {
+  font-size: 0.75rem;
+  opacity: 0.88;
+  margin: 0 0 0.4rem;
+}
+#tafseer-studio-card .ts-ayah,
+#tafseer-studio-card .arabic {
+  font-family: Amiri, "Noto Naskh Arabic", serif;
+  font-size: 1.5rem;
+  line-height: 1.75;
+  color: #e8d5a3;
+  margin: 0.4rem 0;
+}
+#tafseer-studio-card .ts-en,
+#tafseer-studio-card .lead {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin: 0.35rem 0;
+}
+#tafseer-studio-card .ts-subh {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 1rem;
+  color: #f3e2a8;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+#tafseer-studio-card .ts-callout,
+#tafseer-studio-card .ts-frame {
+  margin: 0.65rem 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  background: rgba(0, 0, 0, 0.32);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+#tafseer-studio-card .ts-callout ol {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+#tafseer-studio-card .ts-list {
+  margin: 0.4rem 0;
+  padding-left: 1.15rem;
+  line-height: 1.55;
+  font-size: 0.9rem;
+}
+#tafseer-studio-card .ts-tools {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+  margin: 0.5rem 0;
+}
+@media (min-width: 480px) {
+  #tafseer-studio-card .ts-tools {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+#tafseer-studio-card .ts-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 162, 39, 0.32);
+  background: rgba(0, 0, 0, 0.32);
+  color: #e7efe9;
+  text-decoration: none;
+}
+#tafseer-studio-card .ts-tool strong { color: #e8d5a3; font-size: 0.9rem; }
+#tafseer-studio-card .ts-tool span { font-size: 0.78rem; opacity: 0.88; }
+#tafseer-studio-card .ts-tool:hover {
+  border-color: rgba(30, 125, 94, 0.55);
+  background: rgba(30, 125, 94, 0.18);
+}
+
+#tafseer-studio-card .btn-row,
+#tafseer-studio-card .ts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+#tafseer-studio-card button,
+#tafseer-studio-card .cs-btn,
+#tafseer-studio-card a.ts-btn {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: #1e7d5e;
+  color: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.36rem 0.88rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+#tafseer-studio-card button.soft,
+#tafseer-studio-card a.soft {
+  background: rgba(0, 0, 0, 0.38);
+  color: #e7efe9;
+}
+#tafseer-studio-card .td-src,
+#tafseer-studio-card .disc {
+  font-size: 0.75rem;
+  opacity: 0.88;
+  margin: 0.45rem 0 0;
+}
+#tafseer-studio-card .ts-prompts label {
+  display: block;
+  margin: 0.55rem 0;
+  font-size: 0.88rem;
+}
+#tafseer-studio-card textarea {
+  width: 100%;
+  min-height: 4.2rem;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  background: rgba(0, 0, 0, 0.38);
+  color: #e7efe9;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  margin-top: 0.3rem;
+}
+
+/* Nuke legacy door-only rules / calm leftovers */
+#door-tafseer { display: none !important; }
+
+
+/* R3N Najiha embeds */
+#tafseer-studio-card .ts-yt-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0.75rem;
+  margin:0.65rem 0;
+}
+@media(min-width:720px){
+  #tafseer-studio-card .ts-yt-grid{grid-template-columns:1fr 1fr;}
+  #tafseer-studio-card .ts-yt-grid .ts-yt:last-child{grid-column:1/-1;max-width:36rem;margin-inline:auto;width:100%;}
+}
+#tafseer-studio-card .ts-yt{margin:0}
+#tafseer-studio-card .ts-yt figcaption{
+  font-size:0.82rem;font-weight:700;color:#e8d5a3;margin:0 0 0.35rem;
+}
+#tafseer-studio-card .ts-yt-frame{
+  position:relative;width:100%;padding-bottom:56.25%;
+  border-radius:12px;overflow:hidden;
+  border:1px solid rgba(201,162,39,.4);
+  background:#000;
+}
+#tafseer-studio-card .ts-yt-frame iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:0;
+}
