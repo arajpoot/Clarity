@@ -3,170 +3,308 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM30-REMINDER-PEAK-R3D"/>
+<meta name="clarity-build" content="CM30-REMINDER-PEAK-R3E"/>
 <title>Reminder · Companion · Clarity</title>
-<link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK9"/>
-<link rel="stylesheet" href="/companion/assets/companion-rich-restore-v1.css?v=20261128HK9"/>
-<link rel="stylesheet" href="/companion/assets/companion-ux-polish-hk2.css?v=20261128HK9"/>
-<link rel="stylesheet" href="/companion/assets/css/cs-tab-theme-v1.css?v=20261128HK9"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
-<style id="reminder-r3c-css">
-/* Reality-aligned Reminder depth */
-[data-cs-tab-body]#rp-root, #rp-root {
-  max-width: 820px; margin: 0 auto; padding: 0.6rem 0.9rem 5.75rem;
-  font-family: "Source Sans 3", system-ui, sans-serif;
-  color: #e8eee9;
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style id="reminder-r3e-gloss">
+:root {
+  --gold: #c9a227;
+  --gold-bright: #e8d5a3;
+  --emerald: #1a6b4a;
+  --ink: #e8eee9;
+  --muted: #a8b5ad;
 }
+#rp-root, [data-cs-tab-body]#rp-root {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 0.65rem 0.95rem 5.9rem;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  color: var(--ink);
+}
+/* Hero — Reality-aligned, no duplicate Bismillah */
 #rp-root .cs-tab-hero {
-  border-radius: 14px !important;
-  padding: 1.15rem 1.2rem 1.25rem !important;
-  margin-bottom: 1rem !important;
-  border: 1px solid rgba(201,162,39,.42);
+  border-radius: 16px !important;
+  padding: 1.25rem 1.25rem 1.35rem !important;
+  margin-bottom: 1.05rem !important;
+  border: 1.5px solid rgba(201,162,39,.55) !important;
   background:
-    radial-gradient(90% 80% at 50% 0%, rgba(232,197,71,.18), transparent 55%),
-    linear-gradient(165deg, rgba(22,48,36,.97), rgba(6,14,10,.95));
+    radial-gradient(100% 90% at 50% -10%, rgba(232,197,71,.28), transparent 55%),
+    linear-gradient(165deg, rgba(24,52,40,.98), rgba(6,14,10,.97)) !important;
+  box-shadow:
+    0 0 0 1px rgba(232,213,163,.12) inset,
+    0 18px 48px rgba(0,0,0,.4),
+    0 0 40px rgba(201,162,39,.08) !important;
   text-align: center;
 }
-#rp-root .cs-tab-hero .bismillah {
-  font-family: Amiri, serif; font-size: 1.45rem; color: #f5edd8;
-  margin: 0 0 0.35rem; line-height: 1.8;
-}
 #rp-root .cs-tab-title {
-  font-size: 1.55rem !important; font-weight: 750; color: #f3ead0 !important;
-  margin: 0.15rem 0 0.35rem !important; letter-spacing: 0.01em;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 1.75rem !important;
+  font-weight: 700 !important;
+  color: #f7efd8 !important;
+  margin: 0.1rem 0 0.4rem !important;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 28px rgba(201,162,39,.3);
 }
 #rp-root .cs-tab-sub {
-  margin: 0; font-size: 0.98rem; color: rgba(200,218,208,.92); line-height: 1.5;
+  margin: 0 auto;
+  max-width: 36rem;
+  font-size: 1rem !important;
+  color: rgba(210,222,214,.95) !important;
+  line-height: 1.55;
 }
 #rp-root .edu-chip {
-  display: inline-block; margin-top: 0.55rem; font-size: 0.78rem; font-weight: 700;
-  color: #c9a227; border: 1px solid rgba(201,162,39,.4); border-radius: 999px;
-  padding: 0.2rem 0.7rem; background: rgba(0,0,0,.2);
+  display: inline-block;
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: var(--gold-bright);
+  border: 1px solid rgba(201,162,39,.5);
+  border-radius: 999px;
+  padding: 0.22rem 0.8rem;
+  background: rgba(0,0,0,.28);
 }
-#rp-root .cs-plaque {
-  margin: 0.85rem 0; padding: 1.15rem 1.15rem; border-radius: 14px;
-  border: 1px solid rgba(201,162,39,.38);
+/* Glossy plaques */
+#rp-root .cs-plaque, #rp-root section.rp-plaque {
+  margin: 1rem 0 !important;
+  padding: 1.25rem 1.25rem 1.3rem !important;
+  border-radius: 16px !important;
+  border: 1.5px solid rgba(201,162,39,.5) !important;
   background:
-    radial-gradient(120% 90% at 6% -10%, rgba(232,197,71,.12), transparent 50%),
-    linear-gradient(165deg, rgba(18,40,30,.96), rgba(8,16,12,.94));
-  box-shadow: 0 12px 36px rgba(0,0,0,.28);
+    radial-gradient(120% 80% at 8% -15%, rgba(232,197,71,.22), transparent 48%),
+    radial-gradient(90% 60% at 100% 100%, rgba(26,107,74,.18), transparent 45%),
+    linear-gradient(165deg, rgba(16,42,32,.98), rgba(6,14,10,.96)) !important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.04) inset,
+    0 1px 0 rgba(232,213,163,.15) inset,
+    0 16px 44px rgba(0,0,0,.38),
+    0 0 32px rgba(201,162,39,.06) !important;
+  position: relative;
 }
 #rp-root .cs-plaque-head {
-  display: flex; gap: 0.65rem; align-items: flex-start; margin-bottom: 0.55rem;
+  display: flex !important;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin-bottom: 0.65rem;
 }
-#rp-root .cs-ico { font-size: 1.25rem; line-height: 1.2; flex-shrink: 0; }
-#rp-root .cs-plaque-head h2 {
-  margin: 0 0 0.25rem; font-size: 1.28rem !important; color: #f3ead0 !important;
-  font-weight: 750; text-shadow: 0 0 24px rgba(201,162,39,.25);
+#rp-root .cs-ico {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(201,162,39,.35));
 }
-#rp-root .cs-plaque-head .lead, #rp-root .lead {
-  margin: 0; font-size: 0.95rem !important; color: rgba(200,218,208,.9); line-height: 1.5;
+#rp-root .cs-plaque-head h2, #rp-root .cs-plaque h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  margin: 0 0 0.3rem !important;
+  font-size: 1.4rem !important;
+  color: #f7efd8 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 22px rgba(201,162,39,.28);
+  line-height: 1.25;
+}
+#rp-root .lead {
+  margin: 0 !important;
+  font-size: 0.96rem !important;
+  color: rgba(200,218,208,.92) !important;
+  line-height: 1.5;
 }
 #rp-root .rp-chip {
-  display: inline-flex; align-items: center; border-radius: 999px;
-  padding: 0.18rem 0.6rem; font-size: 0.72rem; font-weight: 780;
-  border: 1px solid rgba(201,162,39,.45); background: rgba(30,125,94,.22);
-  color: #f0e6c8; margin: 0 0 0.45rem 0; letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(201,162,39,.5);
+  background: linear-gradient(165deg, rgba(42,157,110,.35), rgba(20,60,45,.5));
+  color: #f0e6c8;
+  margin: 0 0 0.5rem 0;
 }
+/* Islamic typography */
 #rp-root .arabic, #rp-root .rp-ar {
-  font-family: Amiri, serif !important;
-  font-size: 1.55rem !important;
-  line-height: 2 !important;
-  direction: rtl; text-align: right;
-  color: #f7f0dc !important;
-  margin: 0.5rem 0 !important;
+  font-family: Amiri, "Times New Roman", serif !important;
+  font-size: 1.7rem !important;
+  line-height: 2.05 !important;
+  direction: rtl !important;
+  text-align: right !important;
+  color: #faf4e6 !important;
+  margin: 0.65rem 0 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
 }
 #rp-root .rp-en {
-  font-size: 1.05rem !important; color: #dce8e0 !important;
-  margin: 0.35rem 0; line-height: 1.55;
+  font-size: 1.08rem !important;
+  color: #e2ebe4 !important;
+  margin: 0.4rem 0 !important;
+  line-height: 1.6 !important;
 }
 #rp-root .rp-meta, #rp-root .disc {
-  font-size: 0.9rem; color: rgba(200,218,208,.88); margin: 0.35rem 0;
+  font-size: 0.92rem !important;
+  color: rgba(200,218,208,.9) !important;
+  margin: 0.4rem 0;
 }
-#rp-root .rp-meta a, #rp-root .disc a, #rp-root a:not(.rp-btn):not(.rp-bridge) { color: #d4b84a; }
+#rp-root a:not(.rp-btn):not(.rp-bridge) { color: #e0c56a !important; }
 #rp-root .rp-deed {
-  margin: 0.55rem 0 0; padding: 0.7rem 0.85rem; border-radius: 12px;
-  border: 1px dashed rgba(201,162,39,.45); background: rgba(0,0,0,.24);
-  font-size: 0.95rem; color: #dce8e0; line-height: 1.5;
+  display: block !important;
+  margin: 0.65rem 0 0 !important;
+  padding: 0.8rem 0.95rem !important;
+  border-radius: 12px !important;
+  border: 1px dashed rgba(201,162,39,.5) !important;
+  background: rgba(0,0,0,.32) !important;
+  font-size: 0.98rem !important;
+  color: #dce8e0 !important;
+  line-height: 1.55 !important;
 }
+/* Path cards — force block layout (shell was collapsing strong/span) */
 #rp-root .rp-path {
-  display: grid; grid-template-columns: 1fr; gap: 0.5rem; margin-top: 0.65rem;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 0.55rem !important;
+  margin-top: 0.75rem !important;
 }
 @media (min-width: 560px) {
-  #rp-root .rp-path { grid-template-columns: 1fr 1fr; }
+  #rp-root .rp-path { grid-template-columns: 1fr 1fr !important; }
 }
 #rp-root .rp-path-card {
-  padding: 0.7rem 0.8rem; border-radius: 12px;
-  border: 1px solid rgba(201,162,39,.3); background: rgba(0,0,0,.24);
+  display: block !important;
+  padding: 0.75rem 0.9rem !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(201,162,39,.38) !important;
+  background: rgba(0,0,0,.3) !important;
 }
-#rp-root .rp-path-card strong {
-  display: block !important; color: #f0e6c8; font-size: 0.92rem;
-  margin-bottom: 0.3rem; font-weight: 750;
+#rp-root .rp-path-title {
+  display: block !important;
+  margin: 0 0 0.35rem 0 !important;
+  color: #f0e6c8 !important;
+  font-size: 0.95rem !important;
+  font-weight: 750 !important;
+  line-height: 1.3 !important;
 }
-#rp-root .rp-path-card span {
-  display: block !important; font-size: 0.86rem; color: rgba(200,218,208,.9); line-height: 1.45;
+#rp-root .rp-path-body {
+  display: block !important;
+  margin: 0 !important;
+  font-size: 0.88rem !important;
+  color: rgba(200,218,208,.92) !important;
+  line-height: 1.45 !important;
 }
-#rp-root .rp-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; align-items: center; }
+#rp-root .rp-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  margin-top: 0.75rem !important;
+  align-items: center !important;
+}
 #rp-root .rp-btn {
-  appearance: none; border: 1px solid rgba(201,162,39,.5);
-  background: linear-gradient(165deg, #2a9d6e, #145a40);
-  color: #fff9e8; border-radius: 999px; padding: 0.48rem 1rem;
-  font-size: 0.88rem; font-weight: 750; cursor: pointer; text-decoration: none;
-  display: inline-flex; align-items: center;
+  appearance: none !important;
+  border: 1px solid rgba(201,162,39,.55) !important;
+  background: linear-gradient(165deg, #2fad78, #145a40) !important;
+  color: #fff9e8 !important;
+  border-radius: 999px !important;
+  padding: 0.52rem 1.1rem !important;
+  font-size: 0.9rem !important;
+  font-weight: 750 !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25) !important;
 }
-#rp-root .rp-btn.soft { background: rgba(14,32,24,.92); color: #e8f0ea; }
-#rp-root .rp-status { min-height: 1.2em; font-size: 0.85rem; color: #7dcea0; margin-top: 0.35rem; }
+#rp-root .rp-btn.soft {
+  background: rgba(12,28,22,.95) !important;
+  color: #e8f0ea !important;
+}
+#rp-root .rp-status {
+  min-height: 1.25em;
+  font-size: 0.88rem !important;
+  color: #8fd4a8 !important;
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
 #rp-root .rp-lib {
-  display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem;
-  max-height: 7.5rem; overflow: auto; padding: 0.4rem; border-radius: 10px;
-  background: rgba(0,0,0,.2); border: 1px solid rgba(201,162,39,.25);
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.35rem !important;
+  margin-top: 0.55rem !important;
+  max-height: 7.5rem;
+  overflow: auto;
+  padding: 0.45rem;
+  border-radius: 10px;
+  background: rgba(0,0,0,.25);
+  border: 1px solid rgba(201,162,39,.28);
 }
 #rp-root .rp-lib button {
-  appearance: none; border: 1px solid rgba(201,162,39,.3);
-  background: rgba(16,36,28,.88); color: #e4efe8; border-radius: 8px;
-  padding: 0.3rem 0.55rem; font-size: 0.8rem; cursor: pointer; font-weight: 650;
+  appearance: none;
+  border: 1px solid rgba(201,162,39,.35);
+  background: rgba(16,36,28,.92);
+  color: #e4efe8;
+  border-radius: 8px;
+  padding: 0.32rem 0.58rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-weight: 650;
 }
 #rp-root .rp-lib button.is-on {
-  border-color: rgba(212,184,74,.7); background: rgba(42,157,110,.4);
+  border-color: rgba(212,184,74,.75);
+  background: rgba(42,157,110,.45);
 }
-#rp-root .rp-map { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; }
+#rp-root .rp-map {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.4rem !important;
+  margin: 0.55rem 0 0 !important;
+}
 #rp-root .rp-map a {
-  text-decoration: none; color: #e8f0ea; font-size: 0.82rem; font-weight: 750;
-  padding: 0.38rem 0.75rem; border-radius: 999px;
-  border: 1px solid rgba(201,162,39,.35); background: rgba(0,0,0,.28);
+  text-decoration: none !important;
+  color: #e8f0ea !important;
+  font-size: 0.82rem !important;
+  font-weight: 750 !important;
+  padding: 0.4rem 0.8rem !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,.4) !important;
+  background: rgba(0,0,0,.32) !important;
 }
 #rp-root .rp-bridge-grid {
-  display: grid; grid-template-columns: 1fr; gap: 0.55rem; margin-top: 0.55rem;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 0.55rem !important;
+  margin-top: 0.6rem !important;
 }
 @media (min-width: 560px) {
-  #rp-root .rp-bridge-grid { grid-template-columns: 1fr 1fr 1fr; }
+  #rp-root .rp-bridge-grid { grid-template-columns: 1fr 1fr 1fr !important; }
 }
 #rp-root .rp-bridge {
-  display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem;
-  border-radius: 14px; border: 1px solid rgba(201,162,39,.36);
-  background: linear-gradient(165deg, rgba(30,70,55,.5), rgba(10,22,18,.9));
-  text-decoration: none; color: inherit;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.3rem !important;
+  padding: 0.95rem !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(201,162,39,.42) !important;
+  background: linear-gradient(165deg, rgba(30,70,55,.55), rgba(10,22,18,.92)) !important;
+  text-decoration: none !important;
+  color: inherit !important;
 }
-#rp-root .rp-bridge strong { color: #f5edd8; font-size: 1rem; }
-#rp-root .rp-bridge span { font-size: 0.82rem; color: rgba(200,218,208,.88); line-height: 1.4; }
-#rp-root .rp-bridge em { font-style: normal; font-size: 0.78rem; font-weight: 750; color: #7dcea0; margin-top: auto; }
-#rp-root .rp-steps { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.55rem; }
-#rp-root .rp-step { display: grid; grid-template-columns: 2rem 1fr; gap: 0.6rem; align-items: start; }
+#rp-root .rp-bridge strong { color: #f5edd8 !important; font-size: 1rem !important; }
+#rp-root .rp-bridge span { font-size: 0.84rem !important; color: rgba(200,218,208,.9) !important; }
+#rp-root .rp-bridge em { font-style: normal !important; font-size: 0.78rem !important; font-weight: 750 !important; color: #7dcea0 !important; margin-top: auto !important; }
+#rp-root .rp-steps { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.6rem; }
+#rp-root .rp-step { display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.65rem; align-items: start; }
 #rp-root .rp-num {
-  width: 2rem; height: 2rem; border-radius: 999px; display: grid; place-items: center;
-  font-weight: 850; font-size: 0.9rem;
-  background: linear-gradient(165deg, #2a9d6e, #145a40);
-  border: 1px solid rgba(212,184,74,.5); color: #fff9e8;
+  width: 2.1rem; height: 2.1rem; border-radius: 999px; display: grid; place-items: center;
+  font-weight: 850; font-size: 0.92rem;
+  background: linear-gradient(165deg, #2fad78, #145a40);
+  border: 1px solid rgba(212,184,74,.55); color: #fff9e8;
 }
 #rp-root textarea.rp-ta {
-  width: 100%; min-height: 3.6rem; border-radius: 12px;
-  border: 1px solid rgba(201,162,39,.4); background: rgba(0,0,0,.28);
-  color: #e8f0ec; padding: 0.6rem 0.75rem; font: inherit; font-size: 1rem; resize: vertical;
+  width: 100%; min-height: 3.8rem; border-radius: 12px;
+  border: 1px solid rgba(201,162,39,.45); background: rgba(0,0,0,.32);
+  color: #e8f0ec; padding: 0.65rem 0.8rem; font: inherit; font-size: 1rem; resize: vertical;
 }
-#rp-root .rp-disc { text-align: center; font-size: 0.85rem; color: rgba(168,181,173,.95); margin: 1.2rem 0; }
-#rp-root .rp-disc a { color: #d4b84a; }
+#rp-root .rp-disc {
+  text-align: center; font-size: 0.88rem; color: var(--muted); margin: 1.35rem 0;
+}
+#rp-root .rp-disc a { color: #e0c56a; }
 </style>
 </head>
 <body class="cs-rich-tab" data-cs-tab="reminder">
@@ -174,16 +312,16 @@
 
 <header class="cs-tab-hero" data-cs-primary="1" data-visual-hero="1" id="reminder-tab-banner">
   <h1 class="cs-tab-title">Reminder</h1>
-  <p class="cs-tab-sub">What Allah and His Messenger taught — Names · Commands · Samiʿnā · Prophetic spark · Character · Āyah library · Tafsīr doors</p>
+  <p class="cs-tab-sub">What Allah and His Messenger taught — Names · Commands · Samiʿnā · Prophetic spark · Character · Āyah library · Tafsīr</p>
   <p class="edu-chip">Educational only — not a fatwa</p>
 </header>
 
-<section class="cs-plaque" id="rp-map" data-arch-skip="1">
+<section class="cs-plaque" id="rp-map">
   <div class="cs-plaque-head">
     <span class="cs-ico" aria-hidden="true">🗺</span>
     <div>
       <h2>Path on this shelf</h2>
-      <p class="lead">Study tip: Arabic → Quran.com → Sunnah.com → one act. Prefer a local teacher for rulings.</p>
+      <p class="lead">Arabic → Quran.com → Sunnah.com → one act. Prefer a local teacher for rulings.</p>
     </div>
   </div>
   <div class="rp-map">
@@ -199,7 +337,7 @@
     <span class="cs-ico" aria-hidden="true">✦</span>
     <div>
       <h2>Living with the Beautiful Names</h2>
-      <p class="lead">Allah’s Names shape hope, fear, and action. <a href="https://quran.com/7/180" target="_blank" rel="noopener">Qurʾān 7:180</a> · educational only</p>
+      <p class="lead">Allah’s Names shape hope, fear, and action. <a href="https://quran.com/7/180" target="_blank" rel="noopener">Qurʾān 7:180</a></p>
     </div>
   </div>
   <p class="arabic rp-ar" id="rp-name-ar" lang="ar" dir="rtl">الْغَفُورُ</p>
@@ -207,15 +345,16 @@
   <p class="rp-meta" id="rp-name-mean">The Oft-Forgiving.</p>
   <div class="rp-deed" id="rp-name-deed">Today’s deed: Seek forgiveness once with presence, then forgive one small slight.</div>
   <div class="rp-path">
-    <div class="rp-path-card"><strong>Seeker</strong><span>Start with mercy and forgiveness — hope before volume.</span></div>
-    <div class="rp-path-card"><strong>New Muslim</strong><span>Match one Name to one deed at your pace of learning.</span></div>
-    <div class="rp-path-card"><strong>Daily</strong><span>Close the gap between knowing a Name and living it.</span></div>
-    <div class="rp-path-card"><strong>Daʿi</strong><span>Teach Names with humility — transmission with adab.</span></div>
+    <div class="rp-path-card"><p class="rp-path-title">Seeker</p><p class="rp-path-body">Start with mercy and forgiveness — hope before volume.</p></div>
+    <div class="rp-path-card"><p class="rp-path-title">New Muslim</p><p class="rp-path-body">Match one Name to one deed at your pace of learning.</p></div>
+    <div class="rp-path-card"><p class="rp-path-title">Daily</p><p class="rp-path-body">Close the gap between knowing a Name and living it.</p></div>
+    <div class="rp-path-card"><p class="rp-path-title">Daʿi</p><p class="rp-path-body">Teach Names with humility — transmission with adab.</p></div>
   </div>
   <div class="rp-row">
-    <button type="button" class="rp-btn" data-rp="name-next" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('name-next')}catch(e){}">Another Name →</button>
+    <button type="button" class="rp-btn" data-rp="name-next" id="rp-btn-name-next">Another Name →</button>
     <a class="rp-btn soft" href="https://quran.com/7/180" target="_blank" rel="noopener">Qurʾān 7:180</a>
   </div>
+  <p class="rp-status" id="rp-name-status" aria-live="polite"></p>
 </section>
 
 <section class="cs-plaque" id="rp-commands" data-arch-level="1">
@@ -224,8 +363,7 @@
     <span class="cs-ico" aria-hidden="true">📜</span>
     <div>
       <h2>Allah’s Commands to the Believers</h2>
-      <p class="lead">Address verses — hardened live fetch (timeout · retry · local seed). Verify on Quran.com.</p>
-      <p class="lead" style="margin-top:.35rem">Deep learning: read Arabic · meaning · one act. Not a fatwa.</p>
+      <p class="lead">Address verses — live educational fetch. Verify on Quran.com. Not a fatwa.</p>
     </div>
   </div>
   <p class="rp-meta" id="rp-cmd-ref">Qurʾān 2:153 · educational only</p>
@@ -233,9 +371,9 @@
   <p class="rp-en" id="rp-cmd-en">O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.</p>
   <div class="rp-lib" id="rp-cmd-lib" aria-label="Command library"></div>
   <div class="rp-row">
-    <button type="button" class="rp-btn soft" data-rp="cmd-prev" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('cmd-prev')}catch(e){}">← Previous</button>
-    <button type="button" class="rp-btn" data-rp="cmd-next" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('cmd-next')}catch(e){}">Next →</button>
-    <button type="button" class="rp-btn soft" data-rp="cmd-fetch" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('cmd-fetch')}catch(e){}">Fetch / refresh online</button>
+    <button type="button" class="rp-btn soft" data-rp="cmd-prev">← Previous</button>
+    <button type="button" class="rp-btn" data-rp="cmd-next">Next →</button>
+    <button type="button" class="rp-btn soft" data-rp="cmd-fetch">Fetch / refresh online</button>
     <a class="rp-btn soft" id="rp-cmd-link" href="https://quran.com/2/153" target="_blank" rel="noopener">Quran.com</a>
   </div>
   <p class="rp-status" id="rp-cmd-status" aria-live="polite"></p>
@@ -255,8 +393,8 @@
   <p class="rp-en" id="rp-sam-en">The only statement of the [true] believers when called to Allah and His Messenger to judge between them is that they say, "We hear and we obey."</p>
   <div class="rp-lib" id="rp-sam-lib" aria-label="Samiʿnā library"></div>
   <div class="rp-row">
-    <button type="button" class="rp-btn" data-rp="sam-next" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('sam-next')}catch(e){}">Another verse →</button>
-    <button type="button" class="rp-btn soft" data-rp="sam-fetch" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('sam-fetch')}catch(e){}">Fetch online</button>
+    <button type="button" class="rp-btn" data-rp="sam-next">Another verse →</button>
+    <button type="button" class="rp-btn soft" data-rp="sam-fetch">Fetch online</button>
     <a class="rp-btn soft" id="rp-sam-link" href="https://quran.com/24/51" target="_blank" rel="noopener">Quran.com</a>
   </div>
   <p class="rp-status" id="rp-sam-status" aria-live="polite"></p>
@@ -275,7 +413,7 @@
   <p class="rp-meta" id="rp-spark-src">Ṣaḥīḥ · Bukhārī 6114 · Muslim 2609 · educational only</p>
   <div class="rp-deed" id="rp-spark-seerah">He ﷺ defined strength as holding the self in anger.</div>
   <div class="rp-row">
-    <button type="button" class="rp-btn" data-rp="spark-next" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('spark-next')}catch(e){}">Another spark →</button>
+    <button type="button" class="rp-btn" data-rp="spark-next">Another spark →</button>
     <a class="rp-btn soft" id="rp-spark-link" href="https://sunnah.com/bukhari:6114" target="_blank" rel="noopener">Sunnah.com</a>
   </div>
 </section>
@@ -286,15 +424,15 @@
     <span class="cs-ico" aria-hidden="true">♥</span>
     <div>
       <h2>Prophetic character card</h2>
-      <p class="lead">One graded trait — rotate the bank. Educational only.</p>
+      <p class="lead">One graded trait — rotate the bank.</p>
     </div>
   </div>
-  <p class="rp-en" id="rp-char-title" style="font-weight:750;color:#f0e6c8;font-size:1.1rem">Truthfulness</p>
+  <p class="rp-en" id="rp-char-title" style="font-weight:750;color:#f0e6c8;font-size:1.12rem">Truthfulness</p>
   <p class="rp-en" id="rp-char-text">The Prophet ﷺ said: “Upon you is truthfulness. Truthfulness leads to righteousness, and righteousness leads to Paradise…”</p>
   <p class="rp-meta" id="rp-char-ref">Ṣaḥīḥ · Bukhari 6094 · Muslim 2607</p>
   <div class="rp-deed" id="rp-char-ponder">Ponder: One honest sentence today is heavier than ten polished excuses.</div>
   <div class="rp-row">
-    <button type="button" class="rp-btn" data-rp="char-next" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('char-next')}catch(e){}">Another trait →</button>
+    <button type="button" class="rp-btn" data-rp="char-next">Another trait →</button>
     <a class="rp-btn soft" id="rp-char-link" href="https://sunnah.com/bukhari:6094" target="_blank" rel="noopener">Open report</a>
   </div>
 </section>
@@ -311,7 +449,7 @@
   <p class="arabic rp-ar" id="rp-pname-ar" lang="ar" dir="rtl">مُحَمَّدٌ</p>
   <p class="rp-en" id="rp-pname-en">Muḥammad</p>
   <p class="rp-meta" id="rp-pname-note">The Praised one — his character was the Qurʾān.</p>
-  <div class="rp-row"><button type="button" class="rp-btn" data-rp="pname-next" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('pname-next')}catch(e){}">Another name →</button></div>
+  <div class="rp-row"><button type="button" class="rp-btn" data-rp="pname-next">Another name →</button></div>
 </section>
 
 <section class="cs-plaque" id="rp-verse" data-arch-level="1">
@@ -320,17 +458,17 @@
     <span class="cs-ico" aria-hidden="true">📖</span>
     <div>
       <h2>One āyah path · online library</h2>
-      <p class="lead">Hardened live fetch (Uthmani + Saheeh International) · session cache · local pool fallback.</p>
+      <p class="lead">Live fetch (Uthmani + Saheeh International) · session cache · local fallback.</p>
     </div>
   </div>
   <p class="rp-meta" id="rp-verse-ref">Qurʾān 13:28 · open Quran.com or wait for fetch</p>
   <p class="arabic rp-ar" id="rp-verse-ar" lang="ar" dir="rtl">…</p>
-  <p class="rp-en" id="rp-verse-en">Tap Fetch online for Uthmani + Saheeh International educational rendering.</p>
+  <p class="rp-en" id="rp-verse-en">Tap Fetch online for educational rendering.</p>
   <p class="rp-meta" id="rp-verse-note">Educational rendering — verify in a muṣḥaf.</p>
   <div class="rp-lib" id="rp-verse-lib" aria-label="Āyah library"></div>
   <div class="rp-row">
-    <button type="button" class="rp-btn" data-rp="verse-next" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('verse-next')}catch(e){}">Another āyah →</button>
-    <button type="button" class="rp-btn soft" data-rp="verse-fetch" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('verse-fetch')}catch(e){}">Fetch online</button>
+    <button type="button" class="rp-btn" data-rp="verse-next">Another āyah →</button>
+    <button type="button" class="rp-btn soft" data-rp="verse-fetch">Fetch online</button>
     <a class="rp-btn soft" id="rp-verse-quran" href="https://quran.com/13/28" target="_blank" rel="noopener">Quran.com</a>
   </div>
   <p class="rp-status" id="rp-verse-status" aria-live="polite"></p>
@@ -345,15 +483,14 @@
       <p class="lead">Open trusted libraries — then return to one act.</p>
     </div>
   </div>
-  <p class="rp-meta" id="rp-tf-ref">Focus · Qurʾān 1:5 · educational only</p>
+  <p class="rp-meta" id="rp-tf-ref">Focus · Qurʾān 1:5</p>
   <p class="arabic rp-ar" id="rp-tf-ar" lang="ar" dir="rtl">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</p>
   <p class="rp-en" id="rp-tf-en">It is You we worship and You we ask for help.</p>
   <div class="rp-deed" id="rp-tf-note">Worship and reliance — both directed only to Allah. · Begin the next task with Bismillāh.</div>
   <div class="rp-row">
-    <button type="button" class="rp-btn" data-rp="tf-next" onclick="try{window.ClarityReminderPeakR3&&ClarityReminderPeakR3.handleAction('tf-next')}catch(e){}">Another focus →</button>
+    <button type="button" class="rp-btn" data-rp="tf-next">Another focus →</button>
     <a class="rp-btn soft" id="rp-tf-quran" href="https://quran.com/1/5" target="_blank" rel="noopener">Open āyah</a>
     <a class="rp-btn soft" href="https://quran.com/tafsirs" target="_blank" rel="noopener">Quran.com tafsīrs</a>
-    <a class="rp-btn soft" href="https://quran.com" target="_blank" rel="noopener">Muṣḥaf</a>
   </div>
 </section>
 
@@ -363,7 +500,7 @@
     <span class="cs-ico" aria-hidden="true">🕊</span>
     <div>
       <h2>One-minute deepen</h2>
-      <p class="lead">Read · name one obedience · optional craft. Private, on this device.</p>
+      <p class="lead">Read · name one obedience · optional craft. Private on this device.</p>
     </div>
   </div>
   <div class="rp-steps">
@@ -394,7 +531,7 @@
     <span class="cs-ico" aria-hidden="true">🎨</span>
     <div>
       <h2>Study doors · Craft room</h2>
-      <p class="lead">Full studios in Craft. Quiz / Sharia IQ under Notes and Craft — not duplicated here.</p>
+      <p class="lead">Full studios in Craft. Quiz under Notes and Craft — not duplicated here.</p>
     </div>
   </div>
   <div class="rp-bridge-grid">
@@ -402,20 +539,38 @@
     <a class="rp-bridge" href="/craft/calligraphy/"><strong>✒️ Calligraphy</strong><span>One letter or basmala</span><em>Open →</em></a>
     <a class="rp-bridge" href="/craft/tajweed/"><strong>🔤 Tajweed</strong><span>Deep studio · path</span><em>Open →</em></a>
   </div>
-  <div class="rp-row" style="margin-top:.65rem">
-    <a class="rp-btn soft" href="/craft/quiz/">Sharia IQ · Craft</a>
-    <a class="rp-btn soft" href="/companion/" data-rail-go="notes">Notes atelier</a>
-  </div>
 </section>
 
-<p class="rp-disc">Educational only — not a fatwa. Verify on <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a> / <a href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>. Prefer a qualified local teacher for rulings.</p>
+<p class="rp-disc">Educational only — not a fatwa. Verify on <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a> / <a href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>.</p>
 </div>
-<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261130R3D"></script>
+<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261130R3E"></script>
 <script>
+/* Inline safety net: Names rotate even if external script is late */
 (function(){
-  function nudge(){ try{ if(window.ClarityReminderPeakR3) window.ClarityReminderPeakR3.boot(); }catch(e){} }
-  setTimeout(nudge, 80); setTimeout(nudge, 400); setTimeout(nudge, 1200);
-  document.addEventListener("clarity:tab-mounted", function(){ setTimeout(nudge, 60); });
+  var NAMES = [{"ar": "الْغَفُورُ", "en": "al-Ghafūr", "meaning": "The Oft-Forgiving.", "deed": "Seek forgiveness once with presence, then forgive one small slight."}, {"ar": "الْحَكِيمُ", "en": "al-Ḥakīm", "meaning": "The Wise.", "deed": "Pause before one decision and ask Allah for ḥikmah."}, {"ar": "الْوَدُودُ", "en": "al-Wadūd", "meaning": "The Loving.", "deed": "Do one quiet act of love for family for Allah’s sake."}, {"ar": "الْعَلِيمُ", "en": "al-ʿAlīm", "meaning": "The All-Knowing.", "deed": "Ask Allah for beneficial knowledge, then open one page of Qurʾān."}, {"ar": "الصَّبُورُ", "en": "aṣ-Ṣabūr", "meaning": "The Patient.", "deed": "Meet one frustration with ṣabr instead of complaint."}, {"ar": "الْحَفِيظُ", "en": "al-Ḥafīẓ", "meaning": "The Preserver.", "deed": "Guard one trust more carefully today."}, {"ar": "التَّوَّابُ", "en": "at-Tawwāb", "meaning": "The Accepter of Repentance.", "deed": "Make one sincere tawbah and change one small habit."}, {"ar": "السَّلَامُ", "en": "as-Salām", "meaning": "The Source of Peace.", "deed": "Bring calm into one tense moment."}, {"ar": "الْعَزِيزُ", "en": "al-ʿAzīz", "meaning": "The Almighty.", "deed": "Stand for a known right gently."}, {"ar": "الْبَصِيرُ", "en": "al-Baṣīr", "meaning": "The All-Seeing.", "deed": "Refine one private deed — you are seen."}, {"ar": "الْمَلِكُ", "en": "al-Malik", "meaning": "The King.", "deed": "Submit one preference to Allah’s command."}, {"ar": "الْقُدُّوسُ", "en": "al-Quddūs", "meaning": "The Most Pure.", "deed": "Clean one place of worship or one habit."}, {"ar": "الرَّحْمَٰنُ", "en": "ar-Raḥmān", "meaning": "The Most Merciful — mercy that embraces creation.", "deed": "Make one duʿāʾ for someone else by this Name."}, {"ar": "الرَّحِيمُ", "en": "ar-Raḥīm", "meaning": "The Especially Merciful.", "deed": "Show one gentle mercy unexpected."}];
+  var i = 0;
+  function paint(n){
+    var x = NAMES[((n % NAMES.length) + NAMES.length) % NAMES.length];
+    if(!x) return;
+    var ar=document.getElementById("rp-name-ar"), en=document.getElementById("rp-name-en");
+    var mean=document.getElementById("rp-name-mean"), deed=document.getElementById("rp-name-deed");
+    var st=document.getElementById("rp-name-status");
+    if(ar) ar.textContent = x.ar;
+    if(en) en.textContent = x.en;
+    if(mean) mean.textContent = x.meaning;
+    if(deed) deed.textContent = "Today’s deed: " + x.deed;
+    if(st) st.textContent = "Name " + ((((n % NAMES.length)+NAMES.length)%NAMES.length)+1) + " / " + NAMES.length;
+    i = ((n % NAMES.length)+NAMES.length)%NAMES.length;
+  }
+  document.addEventListener("click", function(ev){
+    var b = ev.target && ev.target.closest && ev.target.closest('[data-rp="name-next"]');
+    if(!b) return;
+    if(window.ClarityReminderPeakR3 && ClarityReminderPeakR3.handleAction) return; /* module owns it */
+    i += 1; paint(i);
+  }, true);
+  function nudge(){ try{ if(window.ClarityReminderPeakR3) ClarityReminderPeakR3.boot(); }catch(e){} }
+  setTimeout(nudge, 100); setTimeout(nudge, 500); setTimeout(nudge, 1200);
+  document.addEventListener("clarity:tab-mounted", function(){ setTimeout(nudge, 80); });
 })();
 </script>
 </body>
