@@ -1,24 +1,20 @@
-/*! notes-path-progress-graph-v1.js · NPP2 robust paint
- * Always paints when #notes-path-progress exists (shell mount safe)
- * Educational path only — not a fatwa · not a grade of īmān
- */
+/*! notes-path-progress-graph-v1.js · VISUAL graph + live stats */
 (function (w, d) {
   "use strict";
-  if (w.__NOTES_PATH_PROGRESS_GRAPH_V1__ === "20261130NPP2") return;
-  w.__NOTES_PATH_PROGRESS_GRAPH_V1__ = "20261130NPP2";
+  w.__NOTES_PATH_PROGRESS_GRAPH_V1__ = "20261130VIS";
 
   var KEY = "clarity_path_v1";
   var LEGACY = "cu_companion_path_v1";
   var STAGES = [
-    { id: "seeker", name: "Seeker", sub: "Wake the heart" },
-    { id: "new_muslim", name: "New Muslim", sub: "Establish pillars" },
-    { id: "practicing", name: "Daily", sub: "Craft & consistency" },
-    { id: "dai", name: "Daʿī", sub: "Transmit light" }
+    { id: "seeker", name: "Seeker", sub: "Wake the heart", icon: "📖", bullets: ["Commands", "Names", "Mercy", "Tawbah", "Steady deeds"] },
+    { id: "new_muslim", name: "New Muslim", sub: "Establish pillars", icon: "🕌", bullets: ["Adab", "Ilm pathway", "Soul compass", "Pillars"] },
+    { id: "practicing", name: "Daily", sub: "Craft & consistency", icon: "📿", bullets: ["Tajweed", "Tafsīr studio", "Hifẓ", "Character"] },
+    { id: "dai", name: "Daʿī", sub: "Transmit light", icon: "🏮", bullets: ["Full shelf", "Hajj tools", "Careful study"] }
   ];
-  var RITE_META = [
-    { id: "quiz_seeker", label: "Quiz rite · Seeker → New Muslim", href: "/craft/quiz/?from=path&rite=seeker" },
-    { id: "tajweed_basic", label: "Tajweed rite · → Daily", href: "/craft/tajweed/?from=path&rite=basic" },
-    { id: "meme_dai", label: "Meme export · → Daʿī", href: "/craft/meme/?from=path&rite=dai" }
+  var BRIDGES = [
+    { rite: "quiz_seeker", label: "Craft Quiz rite", href: "/craft/quiz/?from=path&rite=seeker" },
+    { rite: "tajweed_basic", label: "Tajweed basic rite", href: "/craft/tajweed/?from=path&rite=basic" },
+    { rite: "meme_dai", label: "Meme export rite", href: "/craft/meme/?from=path&rite=dai" }
   ];
 
   function norm(g) {
@@ -33,7 +29,7 @@
     return 0;
   }
   function load() {
-    if (w.ClarityPathProgress && typeof ClarityPathProgress.load === "function") {
+    if (w.ClarityPathProgress && ClarityPathProgress.load) {
       try {
         var s = ClarityPathProgress.load();
         if (s && s.stage) return s;
@@ -57,91 +53,97 @@
 
   function paint() {
     var root = d.getElementById("notes-path-progress");
-    if (!root) return false;
+    if (!root) return;
     var st = load();
     var cur = idx(st.stage);
     var all = !!st.unlockedAll;
-    var track = d.getElementById("npp-track");
-    if (!track) {
-      track = d.createElement("div");
-      track.id = "npp-track";
-      track.className = "npp-track";
-      track.setAttribute("role", "list");
-      var plaque = root.querySelector(".npp-plaque") || root;
-      var lead = plaque.querySelector(".npp-lead");
-      if (lead && lead.nextSibling) plaque.insertBefore(track, lead.nextSibling);
-      else plaque.appendChild(track);
-    }
-    track.innerHTML = "";
+    var ritesDone = 0;
+    BRIDGES.forEach(function (b) {
+      if (st.rites && st.rites[b.rite]) ritesDone++;
+    });
+    var stagesOpen = all ? 4 : cur + 1;
+
+    var graph = d.getElementById("npp-graph");
+    if (!graph) return;
+    graph.innerHTML = "";
+
     STAGES.forEach(function (s, i) {
-      var node = d.createElement("div");
-      node.className = "npp-node";
-      node.setAttribute("role", "listitem");
+      var stage = d.createElement("div");
+      stage.className = "npp-stage";
+      stage.setAttribute("data-stage", s.id);
       var status = "Ahead";
       if (all) {
-        node.classList.add("is-done");
+        stage.classList.add("is-done");
         status = "Open";
-        if (i === STAGES.length - 1) {
-          node.classList.add("is-current");
+        if (i === 3) {
+          stage.classList.add("is-current");
           status = "Full open";
         }
-      } else {
-        if (i < cur) {
-          node.classList.add("is-done");
-          status = "Completed";
-        } else if (i === cur) {
-          node.classList.add("is-current");
-          status = "Current";
-        } else if (i === cur + 1) {
-          node.classList.add("is-next");
-          status = "Next";
-        }
+      } else if (i < cur) {
+        stage.classList.add("is-done");
+        status = "Completed";
+      } else if (i === cur) {
+        stage.classList.add("is-current");
+        status = "Current";
+      } else if (i === cur + 1) {
+        stage.classList.add("is-next");
+        status = "Next";
       }
-      node.innerHTML =
-        '<div class="npp-dot" aria-hidden="true"></div>' +
-        '<p class="npp-name">' + s.name + "</p>" +
-        '<p class="npp-sub">' + s.sub + "</p>" +
-        '<p class="npp-status">' + status + "</p>";
-      track.appendChild(node);
+      var bullets = s.bullets
+        .map(function (x) {
+          return "<li>" + x + "</li>";
+        })
+        .join("");
+      stage.innerHTML =
+        '<div class="npp-num">' +
+        (i + 1) +
+        "</div>" +
+        '<div class="npp-icon" aria-hidden="true">' +
+        s.icon +
+        "</div>" +
+        '<p class="npp-name">' +
+        s.name +
+        "</p>" +
+        '<p class="npp-sub">' +
+        s.sub +
+        "</p>" +
+        '<ul class="npp-bullets">' +
+        bullets +
+        "</ul>" +
+        '<div class="npp-status-pill">' +
+        status +
+        "</div>";
+      graph.appendChild(stage);
+
+      if (i < BRIDGES.length) {
+        var br = BRIDGES[i];
+        var col = d.createElement("div");
+        col.className = "npp-bridge-col";
+        var done = all || i < cur || (st.rites && st.rites[br.rite]);
+        if (done) col.classList.add("is-done");
+        col.innerHTML =
+          '<div class="npp-arrow" aria-hidden="true">→</div>' +
+          '<a class="npp-rite-chip" href="' +
+          br.href +
+          '">' +
+          br.label +
+          "</a>";
+        graph.appendChild(col);
+      }
     });
 
-    var bridge = d.getElementById("npp-bridge");
-    if (bridge) {
-      if (all) {
-        bridge.textContent =
-          "Path lock is off — full Companion shelf is open. Rites below still record practice if you use them.";
-      } else if (cur >= STAGES.length - 1) {
-        bridge.textContent =
-          "You are on Daʿī — full content shelf. Craft can still deepen transmission skills.";
-      } else {
-        var next = STAGES[cur + 1];
-        bridge.textContent =
-          "Current: " +
-          STAGES[cur].name +
-          ". Next shelf: " +
-          next.name +
-          " · " +
-          next.sub +
-          ". Complete the Craft rite, then return — this graph updates from this device.";
-      }
-    }
+    var elStage = d.getElementById("npp-stat-stage");
+    var elRites = d.getElementById("npp-stat-rites");
+    var elOpen = d.getElementById("npp-stat-open");
+    if (elStage) elStage.textContent = all ? "All paths" : STAGES[cur].name;
+    if (elRites) elRites.textContent = ritesDone + " / 3";
+    if (elOpen) elOpen.textContent = stagesOpen + " / 4";
 
-    var rites = d.getElementById("npp-rites");
-    if (rites) {
-      rites.innerHTML = "";
-      RITE_META.forEach(function (r) {
-        var li = d.createElement("li");
-        var done = st.rites && st.rites[r.id];
-        if (done) li.classList.add("is-done");
-        li.innerHTML =
-          "<span>" +
-          r.label +
-          (done ? " · recorded" : " · pending") +
-          '</span> <a class="npp-btn soft" style="padding:.2rem .55rem;font-size:.72rem" href="' +
-          r.href +
-          '">Open</a>';
-        rites.appendChild(li);
-      });
+    var foot = d.getElementById("npp-footer-msg");
+    if (foot) {
+      foot.textContent = all
+        ? "Notes · About — always open · path lock is off"
+        : "Notes · About — always open (not path-gated)";
     }
 
     var actions = d.getElementById("npp-actions");
@@ -150,92 +152,60 @@
       var a = d.createElement("a");
       a.className = "npp-btn";
       a.href = "/companion/";
-      a.textContent = "Path tiles on Companion home";
+      a.textContent = "Path tiles";
       actions.appendChild(a);
+      var b = d.createElement("button");
+      b.type = "button";
+      b.className = "npp-btn soft";
       if (!all) {
-        var b = d.createElement("button");
-        b.type = "button";
-        b.className = "npp-btn soft";
         b.textContent = "Study without path lock";
-        b.addEventListener("click", function () {
+        b.onclick = function () {
+          try {
+            var o = load();
+            o.unlockedAll = true;
+            o.updatedAt = new Date().toISOString();
+            localStorage.setItem(KEY, JSON.stringify(o));
+          } catch (e) {}
           if (w.ClarityPathProgress && ClarityPathProgress.unlockAll) {
-            ClarityPathProgress.unlockAll();
-          } else {
             try {
-              var o = load();
-              o.unlockedAll = true;
-              o.updatedAt = new Date().toISOString();
-              localStorage.setItem(KEY, JSON.stringify(o));
-            } catch (e) {}
+              ClarityPathProgress.unlockAll();
+            } catch (e2) {}
           }
           paint();
-        });
-        actions.appendChild(b);
+        };
       } else {
-        var r = d.createElement("button");
-        r.type = "button";
-        r.className = "npp-btn soft";
-        r.textContent = "Return to Seeker path (soft)";
-        r.addEventListener("click", function () {
+        b.textContent = "Return to Seeker (soft)";
+        b.onclick = function () {
           try {
-            if (w.ClarityPathProgress && ClarityPathProgress.setStage) {
-              var st2 = load();
-              st2.unlockedAll = false;
-              st2.stage = "seeker";
-              localStorage.setItem(KEY, JSON.stringify(st2));
-              localStorage.setItem(LEGACY, "seeker");
-            } else {
-              localStorage.setItem(
-                KEY,
-                JSON.stringify({ stage: "seeker", rites: load().rites || {}, unlockedAll: false })
-              );
-              localStorage.setItem(LEGACY, "seeker");
-            }
+            var o = load();
+            o.unlockedAll = false;
+            o.stage = "seeker";
+            localStorage.setItem(KEY, JSON.stringify(o));
+            localStorage.setItem(LEGACY, "seeker");
           } catch (e) {}
           paint();
-        });
-        actions.appendChild(r);
+        };
       }
+      actions.appendChild(b);
     }
     root.setAttribute("data-npp-painted", "1");
-    return true;
   }
 
   function boot() {
     paint();
-    setTimeout(paint, 50);
-    setTimeout(paint, 300);
-    setTimeout(paint, 1000);
+    [40, 200, 600, 1500].forEach(function (t) {
+      setTimeout(paint, t);
+    });
   }
-
   d.addEventListener("clarity:tab-mounted", function () {
-    setTimeout(paint, 30);
-    setTimeout(paint, 200);
+    setTimeout(paint, 40);
+    setTimeout(paint, 250);
   });
-  d.addEventListener("clarity:path-stage", function () {
-    setTimeout(paint, 20);
-  });
-  d.addEventListener("clarity:path-rite", function () {
-    setTimeout(paint, 20);
-  });
+  d.addEventListener("clarity:path-stage", paint);
+  d.addEventListener("clarity:path-rite", paint);
   w.addEventListener("storage", function (e) {
     if (!e.key || e.key === KEY || e.key === LEGACY) paint();
   });
-
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  /* shell may inject body after script */
-  if (w.MutationObserver) {
-    var mo = new MutationObserver(function () {
-      if (d.getElementById("notes-path-progress") && !d.getElementById("notes-path-progress").getAttribute("data-npp-painted")) {
-        paint();
-      }
-    });
-    mo.observe(d.documentElement, { childList: true, subtree: true });
-    setTimeout(function () {
-      try {
-        mo.disconnect();
-      } catch (e) {}
-    }, 8000);
-  }
 })(window, document);
