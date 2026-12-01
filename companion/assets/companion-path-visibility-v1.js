@@ -5,10 +5,8 @@
  */
 (function (w, d) {
   "use strict";
-  if (w.__CLARITY_PATH_VIS_UF__) return;
-  w.__CLARITY_PATH_VIS_UF__ = "20261201UF";
   if (w.__COMPANION_PATH_VIS_V1__) return;
-  w.__COMPANION_PATH_VIS_V1__ = "20261201UF";
+  w.__COMPANION_PATH_VIS_V1__ = "20261201SAFE";
 
   var STAGES = ["seeker", "new_muslim", "practicing", "dai"];
   var KEY = "clarity_path_v1";
@@ -187,19 +185,9 @@
     var m = d.getElementById("cs-mount");
     if (m && w.MutationObserver) {
       var t = null;
-      var applying = false;
       new MutationObserver(function () {
-        try {
-          var tab = (d.body && d.body.getAttribute("data-active-tab")) || "";
-          /* Notes/About: path gov must not thrash on every list/quiz DOM write */
-          if (tab === "notes" || tab === "about") return;
-        } catch (e0) {}
-        if (applying) return;
         if (t) clearTimeout(t);
-        t = setTimeout(function () {
-          applying = true;
-          try { apply(); } finally { applying = false; }
-        }, 200);
+        t = setTimeout(apply, 50);
       }).observe(m, { childList: true, subtree: true });
     }
   }
