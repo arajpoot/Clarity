@@ -1,2 +1,3 @@
-NOTES LEAN SOS — progression scrapped
-Deploy notes/index.html + companion/index.html + mount-fortify + notes-lean js
+NOTES UNFREEZE
+Deploy all files in companion/
+Purge CDN · hard-refresh · Notes 60s scroll/click test
