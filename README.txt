@@ -1,7 +1,9 @@
-NOTES SOS — fixes site break on Notes tab click
+NOTES ISLAND SOS
 Deploy:
   companion/tabs/notes/index.html
+  companion/index.html  (mount-fortify cache bust)
+  companion/assets/companion-mount-fortify-v1.js
+  companion/assets/companion-notes-island-v1.js
   companion/assets/notes-path-progress-graph-v1.js
   companion/assets/notes-path-progress-graph-v1.css
-  companion/assets/notes-meme-host-guard-v1.js
-Purge CDN · hard-refresh · open Notes
+Purge CDN · hard-refresh · click Notes
