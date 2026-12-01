@@ -1,7 +1,7 @@
 /*! notes-path-progress-graph-v1.js · VISUAL graph + live stats */
 (function (w, d) {
   "use strict";
-  w.__NOTES_PATH_PROGRESS_GRAPH_V1__ = "20261201SOS";
+  w.__NOTES_PATH_PROGRESS_GRAPH_V1__ = "20261201ISLAND";
 
   var KEY = "clarity_path_v1";
   var LEGACY = "cu_companion_path_v1";
