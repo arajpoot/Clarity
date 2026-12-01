@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/companion/assets/companion-ux-restore-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-rail-glory-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-rail-icons-v2.css?v=20261125ROLLBACK"/>
-<meta name="clarity-build" content="CM01-COMPANION-SAFE-AD"/>
+<meta name="clarity-build" content="CM01-COMPANION-SOS-REPAIR"/>
 <link rel="stylesheet" href="/companion/assets/companion-meme-host-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-nav-polish-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-yt-collapse-v1.css?v=20261125ROLLBACK"/>
@@ -217,12 +217,40 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 
 <!-- Companion A–D SAFE · path curriculum preserved -->
 <script src="/companion/assets/companion-boot-v2.js?v=20261201SAFE"></script>
-<script src="/companion/assets/companion-phase05-orchestrator-v1.js?v=20261201SAFE"></script>
+<script src="/companion/assets/companion-phase05-orchestrator-v1.js?v=20261201SOS"></script>
 <script src="/companion/assets/companion-spine-dedupe-v1.js?v=20261201SAFE"></script>
 <script src="/companion/assets/companion-core-path-fix-v1.js?v=20261201SAFE"></script>
-<script src="/companion/assets/companion-phase-d-craft-isolation-v1.js?v=20261201SAFE"></script>
+<script src="/companion/assets/companion-phase-d-craft-isolation-v1.js?v=20261201SOS"></script>
+
+<script src="/companion/assets/companion-shell-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-mount-fortify-v1.js?v=20261125G24"></script>
+
 
 </head>
+
+<script>
+/* SOS recovery: if mount empty after 3s, force reminder fetch once */
+(function(w,d){
+  function recover(){
+    try{
+      var m=d.getElementById("cs-mount");
+      if(!m) return;
+      var empty=!m.textContent||m.textContent.replace(/\s+/g,"").length<40;
+      if(!empty) return;
+      if(m.getAttribute("data-sos-recover")) return;
+      m.setAttribute("data-sos-recover","1");
+      m.innerHTML='<p class="cs-mount-status">Restoring Companion…</p>';
+      fetch("/companion/tabs/reminder/",{credentials:"same-origin"}).then(function(r){return r.text()}).then(function(html){
+        var doc=new DOMParser().parseFromString(html,"text/html");
+        var body=doc.querySelector("[data-cs-tab-body], article, main, body");
+        if(body){ m.innerHTML=body.innerHTML; try{ d.dispatchEvent(new CustomEvent("clarity:tab-mounted",{detail:{tab:"reminder"}})); }catch(e){} }
+      }).catch(function(){ m.innerHTML='<p>Open <a href="/companion/tabs/reminder/">Reminder</a> directly.</p>'; });
+    }catch(e){}
+  }
+  w.addEventListener("load", function(){ setTimeout(recover, 2800); });
+})(window,document);
+</script>
+
 <body class="cs-shariah-quiet" data-shariah-ui="1" data-cs-tab="reminder">
 <!-- R3I unified top chrome: logo · rooms · Day/Night/Auto -->
 <header class="cs-top-chrome" id="cs-top-chrome" role="banner">
@@ -425,17 +453,10 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 
 
 <!-- G24 critical path then deferred enrichment -->
-<script src="/companion/assets/companion-shell-v1.js?v=20261125G24"></script>
-<script src="/companion/assets/companion-mount-fortify-v1.js?v=20261125G24"></script>
-
-
-<script src="/companion/assets/companion-shell-v1.js?v=20261201SAFE"></script>
-<script src="/companion/assets/companion-mount-fortify-v1.js?v=20261201SAFE"></script>
 <script src="/companion/assets/companion-tab-integrity-v1.js?v=20261201SAFE"></script>
-<script src="/companion/assets/companion-banner-owner-v3.js?v=20261201SAFE"></script>
 <script src="/companion/assets/companion-path-phase4-v1.js?v=20261201SAFE"></script>
 <script src="/companion/assets/companion-phase-b-noise-diet-v1.js?v=20261201SAFE"></script>
-<script src="/companion/assets/companion-phase-c-path-visibility-v1.js?v=20261201SAFE"></script>
+<script src="/companion/assets/companion-phase-c-path-visibility-v1.js?v=20261201SOS"></script>
 <script src="/companion/assets/companion-smoke-phase5-v1.js?v=20261201SAFE"></script>
 
 <script src="/companion/assets/companion-path-governance-seeker-default-v1.js?v=20261130P0P3RRRA"></script>
@@ -533,5 +554,6 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 
 
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
