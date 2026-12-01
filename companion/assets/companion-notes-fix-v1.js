@@ -6,7 +6,7 @@
 (function (w, d) {
   "use strict";
   if (w.__COMPANION_NOTES_FIX_V1__) return;
-  w.__COMPANION_NOTES_FIX_V1__ = "20261201N2";
+  w.__COMPANION_NOTES_FIX_V1__ = "20261201UF";
 
   var KEY = "clarity_companion_notes_v1";
   var state = {
@@ -396,6 +396,23 @@
   }
 
   function quietDualQuiz() {
+    try {
+      var cards = d.querySelectorAll("#fiqh-quiz-card");
+      if (cards.length > 1) {
+        for (var i = 1; i < cards.length; i++) {
+          /* keep first seal-looking card */
+          if (cards[0].getAttribute("data-quiz-root") === "true") {
+            cards[i].parentNode && cards[i].parentNode.removeChild(cards[i]);
+          } else if (cards[i].getAttribute("data-quiz-root") === "true") {
+            cards[0].parentNode && cards[0].parentNode.removeChild(cards[0]);
+            break;
+          } else {
+            cards[i].parentNode && cards[i].parentNode.removeChild(cards[i]);
+          }
+        }
+      }
+    } catch (e) {}
+
     if (!$("quiz-seal-question") && !$("quiz-seal-options")) return;
     if (d.getElementById("notes-fix-dual-quiz-css")) return;
     var style = d.createElement("style");
