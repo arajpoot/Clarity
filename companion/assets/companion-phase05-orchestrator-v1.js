@@ -5,7 +5,7 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_PHASE05_ORCH__) return;
-  w.__CLARITY_PHASE05_ORCH__ = true;
+  w.__CLARITY_PHASE05_ORCH__ = "sos-soft";
 
   function roomOk() {
     try {
@@ -67,13 +67,13 @@
     stub("claritySetReciter", function () {});
     stub("toggleHaramainLive", function () {});
     stub("toggleQuranStream", function () {});
-    stub("resetToGateView", function () { try { w.location.href = "/"; } catch (e) {} });
+    stub("resetToGateView", function () { /* SOS: no redirect */ });
     stub("clarityPickPrimaryDoor", function (door) {
       try {
-        if (door === "today") w.location.href = "/daily/";
-        else if (door === "learn") w.location.href = "/campus/";
-        else if (door === "prepare") w.location.href = "/amana/";
-        else w.location.href = "/";
+        if (door === "today") { /* SOS no auto-redirect */ }
+        else if (door === "learn") { }
+        else if (door === "prepare") { }
+        else { /* stay */ }
       } catch (e) {}
     });
     log("phase0:stubs");
