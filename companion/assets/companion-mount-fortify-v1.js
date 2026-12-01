@@ -42,7 +42,7 @@
             /cloudflareinsights/i.test(src) ||
             /\/companion\/meme\/?\?/i.test(src) ||
             /\/companion\/meme\/?$/i.test(src) ||
-            /meme\/\?embed/i.test(src)
+            /meme\/\?embed/i.test(src) || /notes-path-progress-graph/i.test(src) || /companion-meme-host/i.test(src) || /companion-notes-island/i.test(src)
           )) {
             resolve();
             return;
