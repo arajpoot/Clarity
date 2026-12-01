@@ -6,7 +6,7 @@
 (function (w, d) {
   "use strict";
   if (w.__COMPANION_PATH_VIS_V1__) return;
-  w.__COMPANION_PATH_VIS_V1__ = "20261130RRRA";
+  w.__COMPANION_PATH_VIS_V1__ = "20261201SAFE";
 
   var STAGES = ["seeker", "new_muslim", "practicing", "dai"];
   var KEY = "clarity_path_v1";
@@ -87,6 +87,7 @@
     el.style.removeProperty("display");
     el.removeAttribute("hidden");
     el.setAttribute("data-path-visible", "1");
+    el.removeAttribute("data-force-hide");
   }
   function softHide(el) {
     if (!el) return;
@@ -95,6 +96,7 @@
     el.style.setProperty("display", "none", "important");
     el.setAttribute("hidden", "");
     el.setAttribute("data-path-visible", "0");
+    el.setAttribute("data-force-hide", "1");
   }
   function minFor(el) {
     var m =
