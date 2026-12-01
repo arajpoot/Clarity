@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion">
-<head><meta name="clarity-build" content="CM30-NOTES-PATH-GRAPH"/>
+<head><meta name="clarity-build" content="CM30-NOTES-PATH-GRAPH-NPP2"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Companion</title>
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/companion/assets/css/cs-tab-theme-v1.css?v=20261128HK4" data-cs-tab-theme="1"/>
 <script src="/companion/assets/js/cs-tab-theme-v1.js?v=20261128HK4" defer data-cs-tab-theme="1"></script>
 
-<meta name="clarity-cache-bust" content="20261128HK4"/><link rel="stylesheet" href="/companion/assets/notes-path-progress-graph-v1.css?v=20261130NPP"/>
+<meta name="clarity-cache-bust" content="20261128HK4"/><link rel="stylesheet" href="/companion/assets/notes-path-progress-graph-v1.css?v=20261130NPP2"/>
 </head>
 <body class="cs-rich-tab" data-cs-tab="notes">
 <article data-cs-tab-body data-tab="notes">
@@ -22,11 +22,11 @@
   <p class="edu-chip">Educational only — not a fatwa</p>
 </header>
 
-<nav class="notes-subnav" aria-label="Notes sections" style="display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0 1rem">
+<nav class="notes-subnav" aria-label="Notes sections">
   <a class="cs-chip" href="#notes-path-progress">Path progress</a>
   <a class="cs-chip" href="#notes-overview">Overview</a>
   <a class="cs-chip" href="#ledger-return-card">Ledger</a>
-  <a class="cs-chip" href="#notes-shell">Notes app</a>
+  <a class="cs-chip" href="#notes-app-card">Notes app</a>
   <a class="cs-chip" href="#callig-lab-card">Calligraphy</a>
   <a class="cs-chip" href="#meme-section">Meme</a>
 </nav>
@@ -36,8 +36,15 @@
     <p class="npp-kicker">On this device · path tracker</p>
     <h2 class="npp-title">Learning path progression</h2>
     <p class="npp-lead">Solid nodes are open or completed. Grey nodes are ahead — Craft rites advance the path, or study without lock.</p>
-    <div class="npp-track" id="npp-track" role="list"></div>
-    <p class="npp-bridge" id="npp-bridge">Loading path state…</p>
+    
+    <div class="npp-track" id="npp-track" role="list">
+      <div class="npp-node is-current" role="listitem"><div class="npp-dot" aria-hidden="true"></div><p class="npp-name">Seeker</p><p class="npp-sub">Wake the heart</p><p class="npp-status">Current</p></div>
+      <div class="npp-node is-next" role="listitem"><div class="npp-dot" aria-hidden="true"></div><p class="npp-name">New Muslim</p><p class="npp-sub">Establish pillars</p><p class="npp-status">Next</p></div>
+      <div class="npp-node" role="listitem"><div class="npp-dot" aria-hidden="true"></div><p class="npp-name">Daily</p><p class="npp-sub">Craft &amp; consistency</p><p class="npp-status">Ahead</p></div>
+      <div class="npp-node" role="listitem"><div class="npp-dot" aria-hidden="true"></div><p class="npp-name">Daʿī</p><p class="npp-sub">Transmit light</p><p class="npp-status">Ahead</p></div>
+    </div>
+
+    <p class="npp-bridge" id="npp-bridge">Current: Seeker. Next shelf: New Muslim · Establish pillars.</p>
     <ul class="npp-rites" id="npp-rites"></ul>
     <div class="npp-actions" id="npp-actions"></div>
     <p class="npp-disc">Educational path only — not a fatwa · not a grade of īmān. Notes &amp; About stay open on every stage.</p>
@@ -604,6 +611,31 @@
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="/companion/modules/notes/notes-quiz-seal-v3.js?v=20261129PORT"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script src="/companion/assets/notes-path-progress-graph-v1.js?v=20261130NPP"></script>
+<script src="/companion/assets/notes-path-progress-graph-v1.js?v=20261130NPP2" data-npp="1"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script>
+(function(){
+  function go(){
+    var s=document.createElement("script");
+    s.src="/companion/assets/notes-path-progress-graph-v1.js?v=20261130NPP2";
+    s.async=false;
+    document.head.appendChild(s);
+  }
+  if(!window.__NOTES_PATH_PROGRESS_GRAPH_V1__){
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", go);
+    else go();
+  }
+  document.addEventListener("clarity:tab-mounted", function(){
+    setTimeout(function(){
+      if(window.__NOTES_PATH_PROGRESS_GRAPH_V1__ && document.getElementById("npp-track")){
+        /* paint via storage tick */
+        try{ window.dispatchEvent(new Event("storage")); }catch(e){}
+      } else go();
+    }, 60);
+  });
+})();
+</script>
+
 </body>
 </html>
