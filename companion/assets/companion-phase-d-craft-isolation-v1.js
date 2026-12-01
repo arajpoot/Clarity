@@ -1,12 +1,11 @@
-/*! companion-phase-d-craft-isolation-v1 · Phase D
- * Block hard-boot of /craft/ assets from Companion Action tab.
- * Lazy note only — does not delete Action tab HTML.
- * Companion room only. Campus/Yawm/Amānah/Craft rooms untouched.
+/*! companion-phase-d-craft-isolation-v1 · SOS soft
+ * Block /craft/ script tags via MutationObserver only — no prototype patch
+ * Companion only · does not break appendChild · Craft room untouched
  */
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_PHASE_D_CRAFT__) return;
-  w.__CLARITY_PHASE_D_CRAFT__ = true;
+  w.__CLARITY_PHASE_D_CRAFT__ = "soft-20261201";
   function roomOk() {
     try {
       var p = (w.location && w.location.pathname) || "";
@@ -16,41 +15,42 @@
     } catch (e) { return false; }
   }
   if (!roomOk()) return;
+  w.__CLARITY_CRAFT_ON_COMPANION__ = "isolated-soft";
 
-  w.__CLARITY_CRAFT_ON_COMPANION__ = "isolated";
-
-  /** Intercept dynamic script injects to /craft/assets from Companion */
-  var append = Node.prototype.appendChild;
-  Node.prototype.appendChild = function (child) {
+  function neutralize(script) {
     try {
-      if (child && child.tagName === "SCRIPT") {
-        var src = child.src || child.getAttribute && child.getAttribute("src") || "";
-        if (src && src.indexOf("/craft/") >= 0 && roomOk()) {
-          child.setAttribute("data-craft-blocked", "1");
-          child.type = "text/plain";
-          child.removeAttribute("src");
-          try { console.debug("[phase-d] blocked craft script on companion:", src); } catch (e) {}
-          return child;
-        }
-      }
-    } catch (e2) {}
-    return append.apply(this, arguments);
-  };
-
-  /** Soft stub craft globals if Action expected them */
-  function stub(name) {
-    if (typeof w[name] !== "function") {
-      w[name] = function () {
-        try { console.debug("[phase-d] craft API stub:", name); } catch (e) {}
-        return null;
-      };
-    }
+      var src = script.src || script.getAttribute("src") || "";
+      if (!src || src.indexOf("/craft/") < 0) return;
+      script.setAttribute("data-craft-blocked", "1");
+      script.type = "text/plain";
+      script.removeAttribute("src");
+    } catch (e) {}
   }
-  ["craftTajweedBoot", "craftCalligBoot", "craftOpenStudio"].forEach(stub);
 
-  w.ClarityPhaseD = {
-    version: "1.0.0",
-    mode: "isolated",
-    note: "Action tab HTML kept; /craft/ hard-boot blocked on Companion"
-  };
+  function scan(root) {
+    try {
+      (root || d).querySelectorAll("script[src*='/craft/']").forEach(neutralize);
+    } catch (e) {}
+  }
+
+  if (w.MutationObserver) {
+    var mo = new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        m.addedNodes && m.addedNodes.forEach(function (n) {
+          if (n && n.tagName === "SCRIPT") neutralize(n);
+          else if (n && n.querySelectorAll) scan(n);
+        });
+      });
+    });
+    mo.observe(d.documentElement, { childList: true, subtree: true });
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { scan(d); });
+  else scan(d);
+
+  ["craftTajweedBoot", "craftCalligBoot", "craftOpenStudio"].forEach(function (name) {
+    if (typeof w[name] !== "function") {
+      w[name] = function () { return null; };
+    }
+  });
+  w.ClarityPhaseD = { version: "1.0.1-soft", mode: "isolated-soft" };
 })(window, document);
