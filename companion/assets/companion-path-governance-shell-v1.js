@@ -50,8 +50,12 @@
   if(m){
     var t=null;
     new MutationObserver(function(){
+      try{
+        var tab=(d.body&&d.body.getAttribute("data-active-tab"))||"";
+        if(tab==="notes"||tab==="about") return;
+      }catch(e0){}
       if(t) clearTimeout(t);
-      t=setTimeout(function(){ apply(gate()); }, 30);
+      t=setTimeout(function(){ apply(gate()); }, 200);
     }).observe(m,{childList:true,subtree:true});
   }
   d.addEventListener("click",function(ev){
