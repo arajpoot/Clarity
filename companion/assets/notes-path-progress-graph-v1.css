@@ -1,234 +1,290 @@
-/* notes-path-visual-v1 · designed progression graph */
+/* notes-path-progress-graph-v1 · glossy stage plaques · shell-resistant */
 #notes-path-progress{
-  margin: 0.85rem 0 1.35rem;
+  margin: 0.9rem 0 1.4rem !important;
   scroll-margin-top: 5rem;
+  isolation: isolate;
 }
+#notes-path-progress *{ box-sizing: border-box; }
 #notes-path-progress .npp-plaque{
-  border-radius: 18px;
-  border: 1px solid rgba(201,162,39,.55);
+  border-radius: 18px !important;
+  border: 1px solid rgba(201,162,39,.55) !important;
   background:
-    radial-gradient(ellipse at 50% -10%, rgba(201,162,39,.16), transparent 42%),
-    radial-gradient(ellipse at 10% 80%, rgba(47,173,120,.12), transparent 45%),
-    linear-gradient(165deg, #0f1f18, #070f0c 78%);
-  box-shadow: 0 0 0 1px rgba(255,255,255,.03) inset, 0 16px 40px rgba(0,0,0,.32);
-  padding: 1.15rem 1rem 1.25rem;
-  color: #e8eee9;
+    radial-gradient(ellipse at 50% 0%, rgba(201,162,39,.2), transparent 48%),
+    linear-gradient(165deg, #101c16 0%, #070d0a 100%) !important;
+  padding: 1.2rem 0.85rem 1.3rem !important;
+  color: #e8eee9 !important;
   overflow: hidden;
 }
 #notes-path-progress .npp-ornament{
   text-align: center;
-  font-size: 0.72rem;
-  letter-spacing: 0.35em;
-  color: rgba(201,162,39,.55);
-  margin: 0 0 0.35rem;
+  color: rgba(201,162,39,.5);
+  letter-spacing: 0.4em;
+  font-size: 0.7rem;
+  margin: 0 0 0.25rem;
 }
 #notes-path-progress .npp-title{
-  margin: 0 0 0.2rem;
+  margin: 0 0 0.25rem !important;
   text-align: center;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.35rem, 4vw, 1.75rem);
-  font-weight: 700;
-  color: #f3e6c4;
-  text-shadow: 0 0 20px rgba(201,162,39,.25);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif !important;
+  font-size: clamp(1.4rem, 4.2vw, 1.85rem) !important;
+  font-weight: 700 !important;
+  color: #f3e6c4 !important;
+  line-height: 1.25 !important;
 }
 #notes-path-progress .npp-lead{
   text-align: center;
-  margin: 0 0 1rem;
-  font-size: 0.84rem;
-  line-height: 1.45;
-  color: rgba(195,210,202,.9);
+  margin: 0 0 0.85rem !important;
+  font-size: 0.84rem !important;
+  line-height: 1.45 !important;
+  color: rgba(195,210,202,.92) !important;
 }
+#notes-path-progress .npp-stats{
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0.5rem !important;
+  margin: 0 0 1rem !important;
+}
+@media (max-width: 520px){
+  #notes-path-progress .npp-stats{ grid-template-columns: 1fr !important; }
+}
+#notes-path-progress .npp-stat{
+  border-radius: 14px !important;
+  border: 1px solid rgba(201,162,39,.35) !important;
+  background: linear-gradient(160deg, rgba(30,50,40,.9), rgba(8,14,11,.95)) !important;
+  padding: 0.65rem 0.55rem !important;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+}
+#notes-path-progress .npp-stat b{
+  display: block !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 1.2rem !important;
+  color: #f3e6c4 !important;
+  margin-bottom: 0.15rem;
+}
+#notes-path-progress .npp-stat span{
+  display: block;
+  font-size: 0.68rem !important;
+  color: rgba(175,190,182,.95) !important;
+}
+
+/* Horizontal plaque runway */
 #notes-path-progress .npp-graph{
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.25rem;
-  overflow-x: auto;
-  padding: 0.35rem 0.15rem 0.75rem;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 0.55rem !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 0.35rem 0.2rem 0.85rem !important;
   -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
 }
 #notes-path-progress .npp-stage{
-  flex: 1 1 0;
-  min-width: 5.6rem;
-  max-width: 7.5rem;
-  text-align: center;
-  opacity: 0.42;
-  filter: grayscale(0.6);
-  transition: opacity .25s, filter .25s, transform .25s;
+  flex: 0 0 auto !important;
+  width: 11.2rem !important;
+  min-width: 11.2rem !important;
+  max-width: 12rem !important;
+  scroll-snap-align: start;
+  border-radius: 16px !important;
+  border: 1px solid rgba(120,140,130,.4) !important;
+  background:
+    linear-gradient(165deg, rgba(22,36,30,.95), rgba(8,12,10,.98)) !important;
+  padding: 0.9rem 0.75rem 1rem !important;
+  text-align: center !important;
+  opacity: 0.5 !important;
+  filter: grayscale(0.55) !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.28);
 }
-#notes-path-progress .npp-stage.is-done,
+#notes-path-progress .npp-stage.is-done{
+  opacity: 1 !important;
+  filter: none !important;
+  border-color: rgba(47,173,120,.55) !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(47,173,120,.22), transparent 55%),
+    linear-gradient(165deg, rgba(24,55,42,.95), rgba(8,16,12,.98)) !important;
+}
 #notes-path-progress .npp-stage.is-current{
-  opacity: 1;
-  filter: none;
+  opacity: 1 !important;
+  filter: none !important;
+  border-color: rgba(201,162,39,.75) !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(232,197,71,.28), transparent 55%),
+    linear-gradient(165deg, rgba(50,42,18,.95), rgba(12,14,10,.98)) !important;
+  box-shadow: 0 0 0 1px rgba(201,162,39,.25), 0 10px 28px rgba(0,0,0,.35);
 }
-#notes-path-progress .npp-stage.is-current{ transform: translateY(-2px); }
+#notes-path-progress .npp-stage.is-next{
+  opacity: 0.72 !important;
+  filter: grayscale(0.25) !important;
+  border-style: dashed !important;
+}
 #notes-path-progress .npp-num{
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: rgba(201,162,39,.75);
-  margin-bottom: 0.25rem;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  color: rgba(201,162,39,.8) !important;
+  margin: 0 0 0.45rem !important;
 }
 #notes-path-progress .npp-icon{
-  width: 3.1rem;
-  height: 3.1rem;
-  margin: 0 auto 0.4rem;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 1.35rem;
-  border: 2px solid rgba(140,150,145,.4);
-  background: rgba(0,0,0,.35);
-  color: #c5cfc8;
+  width: 3.4rem !important;
+  height: 3.4rem !important;
+  margin: 0 auto 0.55rem !important;
+  border-radius: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 1.45rem !important;
+  border: 2px solid rgba(201,162,39,.45) !important;
+  background: radial-gradient(circle at 35% 30%, rgba(255,233,168,.25), rgba(0,0,0,.4) 70%) !important;
 }
 #notes-path-progress .npp-stage.is-done .npp-icon{
-  border-color: #2fad78;
-  background: radial-gradient(circle at 35% 30%, rgba(125,255,184,.35), #145a40 72%);
-  color: #eafff3;
-  box-shadow: 0 0 16px rgba(47,173,120,.35);
+  border-color: #2fad78 !important;
+  background: radial-gradient(circle at 35% 30%, #7dffb8, #1a7a52 70%) !important;
+  box-shadow: 0 0 14px rgba(47,173,120,.4);
 }
 #notes-path-progress .npp-stage.is-current .npp-icon{
-  border-color: #e8d5a3;
-  background: radial-gradient(circle at 35% 30%, rgba(255,233,168,.5), #8a7020 72%);
+  border-color: #f0d78c !important;
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #c9a227 70%) !important;
+  box-shadow: 0 0 16px rgba(201,162,39,.5);
   color: #1a1408;
-  box-shadow: 0 0 18px rgba(201,162,39,.45);
-}
-#notes-path-progress .npp-stage.is-next .npp-icon{
-  border-style: dashed;
-  border-color: rgba(180,190,185,.55);
 }
 #notes-path-progress .npp-name{
-  margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #f0ebe0;
+  margin: 0 !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  color: #f5efe0 !important;
 }
 #notes-path-progress .npp-sub{
-  margin: 0.1rem 0 0.25rem;
-  font-size: 0.68rem;
-  line-height: 1.3;
-  color: rgba(175,190,182,.92);
+  margin: 0.2rem 0 0.45rem !important;
+  font-size: 0.72rem !important;
+  font-style: italic;
+  color: rgba(185,200,192,.95) !important;
+  line-height: 1.3 !important;
 }
 #notes-path-progress .npp-bullets{
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.62rem;
-  line-height: 1.35;
-  color: rgba(160,175,168,.9);
-  text-align: left;
-  display: inline-block;
+  margin: 0 auto 0.5rem !important;
+  padding: 0 !important;
+  list-style: none !important;
+  text-align: left !important;
+  display: inline-block !important;
+  font-size: 0.7rem !important;
+  line-height: 1.45 !important;
+  color: rgba(175,190,182,.95) !important;
 }
 #notes-path-progress .npp-stage.is-done .npp-bullets,
 #notes-path-progress .npp-stage.is-current .npp-bullets{
-  color: rgba(210,225,215,.95);
+  color: rgba(220,232,224,.96) !important;
 }
-#notes-path-progress .npp-bullets li::before{ content: "• "; color: rgba(201,162,39,.7); }
+#notes-path-progress .npp-bullets li{
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#notes-path-progress .npp-bullets li::before{
+  content: "✦ ";
+  color: rgba(201,162,39,.75);
+  font-size: 0.55rem;
+}
 #notes-path-progress .npp-status-pill{
-  display: inline-block;
-  margin-top: 0.35rem;
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  padding: 0.12rem 0.45rem;
-  border-radius: 999px;
-  border: 1px solid rgba(140,150,145,.35);
-  color: rgba(160,170,165,.9);
+  display: inline-block !important;
+  margin-top: 0.25rem !important;
+  font-size: 0.6rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  padding: 0.18rem 0.55rem !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(140,150,145,.4) !important;
+  color: rgba(160,170,165,.95) !important;
 }
 #notes-path-progress .npp-stage.is-done .npp-status-pill{
-  border-color: rgba(47,173,120,.55); color: #7dffb8; background: rgba(20,90,64,.25);
+  border-color: rgba(47,173,120,.55) !important;
+  color: #7dffb8 !important;
+  background: rgba(20,90,64,.3) !important;
 }
 #notes-path-progress .npp-stage.is-current .npp-status-pill{
-  border-color: rgba(201,162,39,.65); color: #e8d5a3; background: rgba(80,60,15,.35);
+  border-color: rgba(201,162,39,.65) !important;
+  color: #e8d5a3 !important;
+  background: rgba(80,60,15,.4) !important;
 }
+
+/* Rite bridges as small glossy hex-like pills between cards */
 #notes-path-progress .npp-bridge-col{
-  flex: 0 0 auto;
-  width: 2.6rem;
-  min-width: 2.4rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding-top: 1.7rem;
-  opacity: 0.45;
+  flex: 0 0 auto !important;
+  width: 4.6rem !important;
+  min-width: 4.6rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  opacity: 0.55 !important;
 }
-#notes-path-progress .npp-bridge-col.is-done{ opacity: 1; }
-#notes-path-progress .npp-bridge-col .npp-arrow{
-  font-size: 0.85rem;
-  color: rgba(201,162,39,.55);
-  margin-bottom: 0.25rem;
+#notes-path-progress .npp-bridge-col.is-done{ opacity: 1 !important; }
+#notes-path-progress .npp-arrow{
+  color: rgba(201,162,39,.65) !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.3rem !important;
 }
-#notes-path-progress .npp-bridge-col.is-done .npp-arrow{ color: #2fad78; }
+#notes-path-progress .npp-bridge-col.is-done .npp-arrow{ color: #2fad78 !important; }
 #notes-path-progress .npp-rite-chip{
-  font-size: 0.52rem;
-  font-weight: 800;
-  line-height: 1.2;
-  text-align: center;
-  letter-spacing: 0.02em;
-  color: #e8d5a3;
-  border: 1px solid rgba(201,162,39,.4);
-  border-radius: 8px;
-  padding: 0.25rem 0.2rem;
-  background: rgba(0,0,0,.35);
-  max-width: 2.6rem;
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  font-size: 0.58rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  color: #e8d5a3 !important;
+  border: 1px solid rgba(201,162,39,.5) !important;
+  border-radius: 12px !important;
+  padding: 0.45rem 0.3rem !important;
+  background: linear-gradient(165deg, rgba(40,35,15,.95), rgba(10,12,8,.98)) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
 }
 #notes-path-progress .npp-bridge-col.is-done .npp-rite-chip{
-  border-color: rgba(47,173,120,.55);
-  color: #b8f5d4;
+  border-color: rgba(47,173,120,.55) !important;
+  color: #b8f5d4 !important;
+  background: linear-gradient(165deg, rgba(20,60,45,.95), rgba(8,16,12,.98)) !important;
 }
-#notes-path-progress .npp-stats{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.45rem;
-  margin: 0.35rem 0 0.75rem;
-}
-@media (max-width: 480px){
-  #notes-path-progress .npp-stats{ grid-template-columns: 1fr; }
-}
-#notes-path-progress .npp-stat{
-  border-radius: 12px;
-  border: 1px solid rgba(201,162,39,.28);
-  background: rgba(0,0,0,.28);
-  padding: 0.55rem 0.65rem;
-  text-align: center;
-}
-#notes-path-progress .npp-stat b{
-  display: block;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.15rem;
-  color: #f3e6c4;
-}
-#notes-path-progress .npp-stat span{
-  font-size: 0.68rem;
-  color: rgba(175,190,182,.9);
-}
+
 #notes-path-progress .npp-footer-bar{
-  text-align: center;
-  margin: 0.65rem 0 0.5rem;
-  padding: 0.5rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid rgba(201,162,39,.35);
-  font-size: 0.78rem;
-  color: #e8d5a3;
-  background: rgba(0,0,0,.28);
+  text-align: center !important;
+  margin: 0.75rem 0 0.55rem !important;
+  padding: 0.55rem 0.75rem !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,.4) !important;
+  font-size: 0.8rem !important;
+  color: #e8d5a3 !important;
+  background: rgba(0,0,0,.35) !important;
 }
 #notes-path-progress .npp-actions{
-  display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 0.55rem 0 0.35rem;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.45rem !important;
+  justify-content: center !important;
 }
 #notes-path-progress .npp-btn{
-  appearance: none; border-radius: 999px;
-  border: 1px solid rgba(201,162,39,.5);
-  background: linear-gradient(165deg, #2fad78, #145a40);
-  color: #fff9e8; font-size: 0.8rem; font-weight: 750;
-  padding: 0.4rem 0.9rem; text-decoration: none; cursor: pointer;
+  appearance: none !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,.5) !important;
+  background: linear-gradient(165deg, #2fad78, #145a40) !important;
+  color: #fff9e8 !important;
+  font-size: 0.8rem !important;
+  font-weight: 750 !important;
+  padding: 0.42rem 0.95rem !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
 }
 #notes-path-progress .npp-btn.soft{
-  background: rgba(12,28,22,.95); color: #e8f0ea;
+  background: rgba(12,28,22,.95) !important;
+  color: #e8f0ea !important;
 }
 #notes-path-progress .npp-disc{
-  margin: 0.35rem 0 0; text-align: center; font-size: 0.72rem; color: #a8b5ad;
+  margin: 0.5rem 0 0 !important;
+  text-align: center !important;
+  font-size: 0.72rem !important;
+  color: #a8b5ad !important;
 }
 .notes-subnav{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0 1rem}
 .notes-subnav a{
