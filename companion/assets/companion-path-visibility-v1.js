@@ -6,7 +6,7 @@
 (function (w, d) {
   "use strict";
   if (w.__COMPANION_PATH_VIS_V1__) return;
-  w.__COMPANION_PATH_VIS_V1__ = "20261130VIS";
+  w.__COMPANION_PATH_VIS_V1__ = "20261130RRRA";
 
   var STAGES = ["seeker", "new_muslim", "practicing", "dai"];
   var KEY = "clarity_path_v1";
@@ -16,6 +16,7 @@
   var ALWAYS_TABS = { notes: 1, about: 1 };
 
   /* Default min-stage for Reminder plaques if not stamped */
+  var TAB_DEFAULTS = {"reality": {"reality-verse-top": "seeker", "reality-study-path": "seeker", "seerah-live-card": "seeker", "samina-card": "seeker", "mercy-path-card": "seeker", "calling-adab-card": "new_muslim", "deepen-study-card": "seeker", "weekly-review-card": "practicing", "israeliyat-card": "dai", "tibbe-nabwi-card": "practicing", "asma-names-lecture-card": "new_muslim", "sealed-nectar-card": "practicing", "tajalliyat-lecture-card": "dai", "p5-deep-reality": "dai"}, "reflection": {"heart-work-tazkiyah": "seeker", "reflection-deep-learning": "new_muslim", "tajweed-live-card": "practicing", "furnish-grave-card": "seeker", "tawbah-nasuhah-card": "seeker", "night-breath-card": "seeker", "soul-compass-card": "new_muslim", "reflection-media-restored": "practicing"}, "action": {"cs-tab-hero": "seeker", "guard-tongue-card": "seeker", "steady-deeds-card": "seeker", "building-pillars-card": "new_muslim", "hell-sins-card": "practicing", "hifz-coach-card": "practicing", "seerah-mirror-card": "practicing", "tajweed-live-card": "practicing", "tajweed-path-card": "practicing", "tj-lmr-score-card": "practicing", "hajj-guide-card": "dai", "hajj-checklist-card": "dai", "ilm-pathway-card": "new_muslim", "r7-r8-inner": "seeker", "r7-r8-enrichment": "practicing"}};
   var REMINDER_DEFAULTS = {
     "rp-map": "seeker",
     "rp-commands": "seeker",
@@ -106,6 +107,8 @@
       return norm(m === "daily" ? "practicing" : m);
     }
     var id = el.id || "";
+    var tab = activeTab();
+    if (TAB_DEFAULTS[tab] && TAB_DEFAULTS[tab][id]) return TAB_DEFAULTS[tab][id];
     if (REMINDER_DEFAULTS[id]) return REMINDER_DEFAULTS[id];
     var arch = el.getAttribute("data-arch-level");
     if (arch === "1") return "seeker";
