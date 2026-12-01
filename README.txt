@@ -1,2 +1,3 @@
-R3Q ladder realign + R3P housekeeping
-Deploy companion/tabs/reminder/index.html
+Path P0–P3 + visibility curriculum wiring
+Deploy companion/ + craft/ paths listed in zip
+Notes & About never path-gated. Daʿī / unlock-all shows all.
