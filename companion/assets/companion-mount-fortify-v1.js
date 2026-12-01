@@ -36,6 +36,18 @@
           var s = d.createElement("script");
           var src = old.getAttribute("src");
           if (src) {
+
+          // NOTES/SOS isolation: never execute these on mount
+          if (src && (
+            /cloudflareinsights/i.test(src) ||
+            /\/companion\/meme\/?\?/i.test(src) ||
+            /\/companion\/meme\/?$/i.test(src) ||
+            /meme\/\?embed/i.test(src)
+          )) {
+            resolve();
+            return;
+          }
+
             // absolutize relative src against companion tab origin
             try {
               src = new URL(src, w.location.origin + "/companion/").href;
@@ -55,7 +67,8 @@
             };
             (host || d.body).appendChild(s);
           } else if (RUN_INLINE) {
-            s.textContent = old.textContent || old.innerHTML || "";
+            var code = old.textContent || old.innerHTML || "";
+            s.textContent = "try{\n" + code + "\n}catch(e){try{console.warn('[mount-inline]',e)}catch(x){}}";
             try {
               (host || d.body).appendChild(s);
             } catch (e2) {}
