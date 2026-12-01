@@ -1,8 +1,8 @@
 /*! notes-quiz-seal-v3 · ported from Reminder · isolated · no ayah API · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__NOTES_QUIZ_SEAL_V3__) return;
-  w.__NOTES_QUIZ_SEAL_V3__ = true;
+  if (w.__NOTES_QUIZ_SEAL_V3__ === "20261201UF") return;
+  w.__NOTES_QUIZ_SEAL_V3__ = "20261201UF";
 
   var BANK = [
     { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh", level: "beginner" },
@@ -178,7 +178,7 @@
     var r = root();
     if (!r || r._quizSealV3) return;
     r._quizSealV3 = true;
-    r.addEventListener("click", function (ev) { ev.stopPropagation(); }, true);
+    /* UF: no capture stopPropagation on root — was freezing shell clicks */
     r.addEventListener("click", function (ev) {
       var t = ev.target;
       if (!t || !t.closest) return;
