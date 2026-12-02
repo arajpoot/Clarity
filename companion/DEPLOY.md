@@ -1,38 +1,40 @@
-# Companion integral repair R1 · GREEN
+# Companion night solid N1 · GREEN
 
-**Bismillāh.** Addresses live “Could not load tab / Failed to fetch”, tab-switch races, integrity script war, Notes empty surface.
+**Bismillāh.** End-of-day solid foundation pack.
 
-## Live diagnosis
-| Symptom | Cause |
-|---------|--------|
-| Failed to fetch plaque | Rapid tab switch aborts in-flight fetch; shell had no retry |
-| Bounce / cross-wiring | `tab-integrity` `showDefault` → Reminder + split tab keys |
-| Reflection “script war” | Shell + integrity both owning switch; path-gov + SIQ on shared boot |
-| Notes empty cards | Mount race before notes-fix hydrate |
+## Honest live findings
+| Tab | Issue | Fix in N1 |
+|-----|--------|-----------|
+| **Action** | Stuck — heavy Craft/Tajweed studio scripts trap session | Strip `/craft/` + studio scripts on mount; Craft **links** kept; rail capture-phase always works |
+| **Reflection** | Extreme media noise | Defer extra iframes behind “Load media” |
+| **Reminder** | Many shallow plaques | Tighter spacing / path-focus CSS (content kept) |
+| Notes seed popup | Auto-restore | R2 surface never auto-seed |
 
-Tabs themselves return **HTTP 200** + `data-cs-tab-body` (bodies OK).
+## Must-upload (new tonight)
+- `companion/assets/companion-night-solid-v1.js`
+- `companion/index.html` (from pack)
 
-## Phases implemented
-| Phase | Asset |
-|-------|--------|
-| **P0** | `companion-mount-resilient-v1.js` — serialize mounts, AbortController, 2 retries, Retry button, ignore stale |
-| **P1** | `companion-tab-integrity-soft-v1.js` — switchTab → shell only; no force-Reminder |
-| **P2** | `companion-notes-surface-v1.js` — rehydrate vault after notes mount |
+## Also include if missing on server
+- `companion-mount-resilient-v1.js`
+- `companion-tab-integrity-soft-v1.js`
+- `companion-notes-surface-v1.js` (R2)
+- `companion-tab-persist-v2.js`
+- `companion-tab-calm-v1.js`
+- fortify / sandbox if not already live
 
 ## Deploy
-1. Upload all three JS files → **`companion/assets/`**
-2. Replace **`companion/index.html`** with pack copy (already wired)
-3. Purge CDN · hard-refresh
+1. Upload assets → **`companion/assets/`**
+2. Replace **`companion/index.html`**
+3. Purge CDN · hard-refresh  
 
 ## Verify
 ```js
-__COMPANION_MOUNT_RESILIENT_V1__     // "20261201R1"
-__COMPANION_TAB_INTEGRITY_SOFT_V1__  // "20261201R1"
-// Rapid-switch Reality → Reflection → Action — no stuck Failed to fetch
-// Refresh on Action stays Action (persist C1)
+__COMPANION_NIGHT_SOLID_V1__  // "20261201N1"
+// Action → Reality / Reflection / Notes should switch
+// Reflection media not all auto-loading
 ```
 
 ## Sim
-`reports/INTEGRAL_SIM.json` · **5/5 GREEN**
+5/5 GREEN · craft scripts stripped · rail bound · campus isolated at load
 
-Other rooms untouched · Craft links held · tab HTML not stripped
+Other rooms untouched · tab body educational content held
