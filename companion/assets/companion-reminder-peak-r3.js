@@ -119,10 +119,10 @@
   function nukeBlockers() { stripEmptyBoxes(); }
 
   function paintName(i) {
-    /* ASMA enrich owns #rp-names */
     try {
       var root = document.getElementById("rp-names");
-      if (root && root.getAttribute("data-asma-enrich") === "1") return;
+      if (root && (root.getAttribute("data-asma-enrich") === "1" || root.getAttribute("data-asma-owner") === "enrich")) return;
+      if (window.ClarityAsmaEnrich) return;
     } catch (e0) {}
     if (!NAMES.length) return;
     st.name = ((i % NAMES.length) + NAMES.length) % NAMES.length;
@@ -130,7 +130,7 @@
     text("rp-name-ar", n.ar);
     text("rp-name-en", n.en);
     text("rp-name-mean", n.meaning);
-    text("rp-name-deed", "Today’s deed: " + n.deed);
+    text("rp-name-deed", "Today's deed: " + n.deed);
     var stEl = el("rp-name-status");
     if (stEl) stEl.textContent = "Name " + (st.name + 1) + " / " + NAMES.length;
   }
@@ -361,12 +361,7 @@
 
   function handleAction(a) {
     a = String(a || "");
-    if (a === "name-next") {
-      try {
-        if (document.getElementById("rp-names") && document.getElementById("rp-names").getAttribute("data-asma-enrich")==="1") return;
-      } catch (e1) {}
-      paintName(st.name + 1);
-    }
+    if (a === "name-next") { if (window.ClarityAsmaEnrich) return; paintName(st.name + 1); }
     else if (a === "cmd-next") paintCmd(st.cmd + 1, true);
     else if (a === "cmd-prev") paintCmd(st.cmd - 1, true);
     else if (a === "cmd-fetch") paintCmd(st.cmd, true);
