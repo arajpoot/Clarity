@@ -1,31 +1,25 @@
-# Asmāʾ SHELL owner ASMA5 — one-try fix
+# Asmāʾ FAQ expand + link harden · ASMA6
 
-## Root cause (honest)
-Reminder **tab** HTML includes asma scripts, but Companion `mountTab` injects tab HTML via **innerHTML**. Browsers **do not execute** those `<script src>` tags. The card stayed on **static defaults** (“Loading reflection…”, meta “—”).
+## Fixes
+1. **Questions expand** — native `<details>` was unreliable under mobile/shell CSS; replaced with **button accordion** (`aria-expanded`, one open at a time).
+2. **External links** — Qurʾān / Sunnah / Falah:
+   - `https://` only
+   - `target="_blank"` + `rel="noopener noreferrer nofollow"`
+   - click opens via `window.open(..., "noopener,noreferrer")` so shell capture cannot swallow the navigation
+3. **pointer-events** forced auto on FAQ + source links
 
-## Fix
-Load **`companion-asma-shell-v1.js` from the shell** (`companion/index.html`), not only from the tab:
-- Listens `clarity:tab-mounted`
-- **MutationObserver** on `#cs-mount`
-- Retries paint 0–3500ms
-- Same Falah-depth sections (ayat · faq · nearby)
-
-## Deploy (required)
-1. Upload:
+## Deploy
+1. Upload overwrite:
    - `companion/assets/companion-asma-shell-v1.js`
-   - `companion/assets/companion-asma-deep-v1.css` (same CSS)
-2. Replace **`companion/index.html`** with pack index **or** add before `</body>`:
-   ```html
-   <link rel="stylesheet" href="/companion/assets/companion-asma-deep-v1.css?v=20261202ASMA5"/>
-   <script src="/companion/assets/companion-asma-shell-v1.js?v=20261202ASMA5"></script>
-   ```
-3. Purge CDN · hard-close tab · reopen Companion → Reminder
+   - `companion/assets/companion-asma-deep-v1.css`
+2. Optional: replace `companion/index.html` (cache-bust `?v=20261202ASMA6`)
+3. Purge CDN · hard-close tab · reopen Reminder
 
 ## Verify
-```js
-__COMPANION_ASMA_SHELL_V1__  // "20261202ASMA5"
-document.getElementById('rp-name-deep').textContent  // not "Loading…"
-document.getElementById('rp-name-ayat')  // verse cards
-```
+- Tap a question → answer panel opens  
+- Tap again (or another) → toggles  
+- Falah / Quran.com open in a new tab  
 
-Path / adhkār baseline untouched.
+```js
+__COMPANION_ASMA_SHELL_V1__  // "20261202ASMA6"
+```
