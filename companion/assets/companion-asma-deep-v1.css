@@ -1,4 +1,4 @@
-/* companion-asma-deep-v1 · Falah-depth layout · educational only */
+/* companion-asma-deep-v1 · Falah-depth + FAQ accordion + hardened links */
 .asma-rich .asma-plaque {
   text-align: center;
   padding: 1rem 0.75rem;
@@ -79,28 +79,79 @@
   font-size: 0.75rem;
   flex-wrap: wrap;
 }
-.asma-rich .asma-ayat-card a {
-  color: #e8d5a3;
-  text-decoration: none;
-}
-.asma-rich .asma-faq details {
-  margin: 0.35rem 0;
-  padding: 0.45rem 0.55rem;
-  border-radius: 10px;
-  border: 1px solid rgba(197,164,110,.15);
-  background: rgba(0,0,0,.2);
-}
-.asma-rich .asma-faq summary {
+.asma-rich .asma-ayat-card a,
+.asma-rich a.asma-ext {
+  color: #e8d5a3 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  pointer-events: auto !important;
   cursor: pointer;
-  font-weight: 600;
-  color: #e8d5a3;
-  font-size: 0.88rem;
+  position: relative;
+  z-index: 2;
 }
-.asma-rich .asma-faq p {
-  margin: 0.4rem 0 0;
+.asma-rich .asma-sources,
+.asma-rich #rp-name-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  margin: 0.5rem 0;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 2;
+}
+.asma-rich .asma-sources a,
+.asma-rich #rp-name-links a {
+  pointer-events: auto !important;
+  padding: 0.25rem 0;
+}
+
+/* FAQ accordion — button-based (mobile-safe) */
+.asma-rich .asma-faq,
+.asma-rich #rp-name-faq {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 3;
+}
+.asma-rich .asma-faq-item {
+  margin: 0.35rem 0;
+  border-radius: 10px;
+  border: 1px solid rgba(197,164,110,.2);
+  background: rgba(0,0,0,.22);
+  overflow: hidden;
+}
+.asma-rich .asma-faq-q {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #e8d5a3;
+  background: transparent;
+  border: 0;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  pointer-events: auto !important;
+  -webkit-tap-highlight-color: rgba(197,164,110,.2);
+}
+.asma-rich .asma-faq-q::before {
+  content: "▸ ";
+  opacity: 0.7;
+}
+.asma-rich .asma-faq-item.is-open .asma-faq-q::before {
+  content: "▾ ";
+}
+.asma-rich .asma-faq-a {
+  padding: 0 0.75rem 0.7rem;
   font-size: 0.86rem;
   opacity: 0.92;
+  line-height: 1.45;
+  color: #f3ecd8;
 }
+.asma-rich .asma-faq-a[hidden] {
+  display: none !important;
+}
+
 .asma-rich .asma-nearby {
   display: flex;
   flex-wrap: wrap;
@@ -115,6 +166,7 @@
   border: 1px solid rgba(197,164,110,.35);
   background: rgba(8,18,14,.6);
   color: #e8d5a3;
+  pointer-events: auto !important;
 }
 .asma-rich .asma-note-list {
   font-size: 0.8rem;
