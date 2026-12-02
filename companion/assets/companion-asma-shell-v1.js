@@ -4,8 +4,8 @@
  */
 (function (w, d) {
   "use strict";
-  w.__COMPANION_ASMA_DEEP_V1__ = "20261202ASMA6";
-  w.__COMPANION_ASMA_SHELL_V1__ = "20261202ASMA6";
+  w.__COMPANION_ASMA_DEEP_V1__ = "20261202ASMA7";
+  w.__COMPANION_ASMA_SHELL_V1__ = "20261202ASMA7";
 
   var KEY = "clarity_asma_idx_v1";
 var BANK = [
@@ -199,6 +199,35 @@ var BANK = [
       if (links && links.parentNode) links.parentNode.insertBefore(faq, links);
       else root.appendChild(faq);
     }
+    if (!d.getElementById("rp-name-media")) {
+      var media = d.createElement("div");
+      media.className = "asma-media";
+      media.id = "rp-name-media";
+      media.innerHTML =
+        '<span class="asma-section-label">Study · lecture embeds</span>' +
+        '<label for="asma-media-select">Choose a series (plays in-card · educational only)</label>' +
+        '<select id="asma-media-select">' +
+        '<option value="">— Select to load —</option>' +
+        '<option value="list:PLQ02IYL5pmhH0KWBrGxxR-lCCwlTFIVbm">Yaqeen · Allah’s Names (Dr. Omar Suleiman)</option>' +
+        '<option value="video:DKMW5YcjsDs">Yaqeen · Ep. 1 — How Merciful is Allah to Me?</option>' +
+        '<option value="video:Lcv5vA_5Cn4">Mufti Menk · Learn the 99 Names of Allah</option>' +
+        '<option value="list:PLzd7j-uV0vwF4pHh3-o8t7LYrSRAnJ9N3">99 Names of Allah (playlist)</option>' +
+        '</select>' +
+        '<div class="asma-media-frame" id="asma-media-frame" hidden></div>' +
+        '<p class="asma-media-note">Same streams as Companion Reality lectures · verify with Qurʾān &amp; Sunnah · <a class="asma-ext" href="https://yaqeeninstitute.org" target="_blank" rel="noopener noreferrer">Yaqeen</a> · educational only — not a fatwa.</p>';
+      var near = d.getElementById("rp-name-nearby");
+      var row = root.querySelector(".rp-row");
+      if (near && near.parentNode) near.parentNode.insertBefore(media, near);
+      else if (row && row.parentNode) row.parentNode.insertBefore(media, row);
+      else root.appendChild(media);
+      var sel = d.getElementById("asma-media-select");
+      if (sel && !sel.__asmaMediaBound) {
+        sel.__asmaMediaBound = true;
+        sel.addEventListener("change", function () {
+          try { w.ClarityAsmaDeep && w.ClarityAsmaDeep.loadMedia(sel.value); } catch (em) {}
+        });
+      }
+    }
     if (!d.getElementById("rp-name-nearby")) {
       var nb = d.createElement("div");
       nb.className = "asma-section";
@@ -300,28 +329,41 @@ var BANK = [
         })
         .join("");
       faqBox.querySelectorAll(".asma-faq-q").forEach(function (btn) {
-        btn.addEventListener("click", function (ev) {
+        if (btn.__asmaFaqBound) return;
+        btn.__asmaFaqBound = true;
+        var toggle = function (ev) {
           try {
-            ev.preventDefault();
-            ev.stopPropagation();
+            if (ev) {
+              ev.preventDefault();
+              ev.stopPropagation();
+              if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+            }
           } catch (e0) {}
           var item = btn.parentNode;
           var ans = item && item.querySelector(".asma-faq-a");
           var open = btn.getAttribute("aria-expanded") === "true";
-          /* close siblings */
           faqBox.querySelectorAll(".asma-faq-item").forEach(function (it) {
             var b = it.querySelector(".asma-faq-q");
             var a = it.querySelector(".asma-faq-a");
             if (b) b.setAttribute("aria-expanded", "false");
-            if (a) a.hidden = true;
-            it.classList.remove("is-open");
+            if (a) {
+              a.hidden = true;
+              a.style.display = "none";
+            }
+            try { it.classList.remove("is-open"); } catch (e1) {}
           });
           if (!open && ans) {
             btn.setAttribute("aria-expanded", "true");
             ans.hidden = false;
-            item.classList.add("is-open");
+            ans.style.display = "block";
+            try { item.classList.add("is-open"); } catch (e2) {}
           }
-        });
+        };
+        btn.addEventListener("click", toggle, true);
+        btn.addEventListener("touchend", function (ev) {
+          try { ev.preventDefault(); } catch (e3) {}
+          toggle(ev);
+        }, { passive: false, capture: true });
       });
     }
 
@@ -351,12 +393,13 @@ var BANK = [
 
     var links = d.getElementById("rp-name-links");
     if (links) {
-      links.className = (links.className || "") + " asma-sources asma-sources-hard";
+      links.className = "asma-sources asma-sources-hard";
       links.innerHTML =
-        '<a class="asma-ext" href="https://quran.com/7/180" target="_blank" rel="noopener noreferrer nofollow">Qurʾān 7:180</a>' +
-        '<a class="asma-ext" href="https://quran.com/59/22-24" target="_blank" rel="noopener noreferrer nofollow">Qurʾān 59:22–24</a>' +
-        '<a class="asma-ext" href="https://sunnah.com/search?q=names%20of%20Allah" target="_blank" rel="noopener noreferrer nofollow">Sunnah.com</a>' +
-        '<a class="asma-ext" href="https://falah.io/en/names-of-allah/" target="_blank" rel="noopener noreferrer nofollow">Falah · study</a>';
+        '<a class="asma-ext asma-pill" href="https://quran.com/7/180" target="_blank" rel="noopener noreferrer nofollow" title="Qurʾān 7:180 — call upon Allah by His Names">📖 Qurʾān 7:180</a>' +
+        '<a class="asma-ext asma-pill" href="https://quran.com/59/22-24" target="_blank" rel="noopener noreferrer nofollow" title="Qurʾān 59:22–24 — Names in Al-Ḥashr">📖 Ḥashr 59:22–24</a>' +
+        '<a class="asma-ext asma-pill" href="https://sunnah.com/search?q=names%20of%20Allah" target="_blank" rel="noopener noreferrer nofollow" title="Search ḥadīth on the Beautiful Names">✦ Sunnah · Names</a>' +
+        '<a class="asma-ext asma-pill" href="https://falah.io/en/names-of-allah/" target="_blank" rel="noopener noreferrer nofollow" title="Falah.io — open study of the Names">✦ Falah · 99 Names</a>' +
+        '<a class="asma-ext asma-pill" href="https://falah.io/en/names-of-allah/ar-rahman/" target="_blank" rel="noopener noreferrer nofollow" title="Falah deep page · Ar-Raḥmān">✦ Falah · Ar-Raḥmān</a>';
       links.querySelectorAll("a.asma-ext").forEach(function (a) {
         a.addEventListener("click", function (ev) {
           var href = a.getAttribute("href") || "";
@@ -478,12 +521,35 @@ var BANK = [
   }
   w.addEventListener("load", schedule);
 
-  w.ClarityAsmaDeep = { version: "20261202ASMA6", paint: paint, bank: BANK };
+
+  function loadMedia(val) {
+    var frame = d.getElementById("asma-media-frame");
+    if (!frame) return;
+    val = String(val || "");
+    if (!val) {
+      frame.hidden = true;
+      frame.innerHTML = "";
+      return;
+    }
+    var srcUrl = "";
+    if (val.indexOf("video:") === 0) {
+      srcUrl = "https://www.youtube-nocookie.com/embed/" + val.slice(6) + "?rel=0";
+    } else if (val.indexOf("list:") === 0) {
+      srcUrl = "https://www.youtube-nocookie.com/embed/videoseries?list=" + val.slice(5) + "&rel=0";
+    } else return;
+    frame.hidden = false;
+    frame.innerHTML =
+      '<iframe title="Asmāʾ lecture · educational only" src="' +
+      srcUrl +
+      '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  }
+
+  w.ClarityAsmaDeep = { version: "20261202ASMA7", paint: paint, bank: BANK, loadMedia: loadMedia };
   w.ClarityAsmaShell = w.ClarityAsmaDeep;
   if (w.ClarityAsmaEnrich) {
     try {
       w.ClarityAsmaEnrich.paint = paint;
-      w.ClarityAsmaEnrich.version = "20261202ASMA6-shell";
+      w.ClarityAsmaEnrich.version = "20261202ASMA7-shell";
     } catch (e) {}
   }
 })(window, document);
