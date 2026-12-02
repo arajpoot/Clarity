@@ -1,1 +1,1 @@
-Tab persist + calm media · Companion only · GREEN
+Integral foundation repair R1 — resilient mount · soft integrity · notes surface · GREEN
