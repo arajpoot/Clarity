@@ -1,1 +1,1 @@
-Final rail F1 — forced adhkār + reflection quiet · load last
+Companion foundation fortify F2 — full index + assets, no manual edit. Sim GREEN. Other rooms untouched.
