@@ -1,12 +1,10 @@
-# GREEN · Companion fortify F2
+# GREEN · Calm integrity
 
 | Check | Result |
 |-------|--------|
-| Live shell + sandbox integration | PASS |
-| 5-cycle sim | GREEN |
+| Tab persist on refresh | PASS |
+| switchTab → shell mount | PASS |
+| Key sync (incl. legacy) | PASS |
+| Calm media defer | PASS |
 | Campus isolation | PASS |
-| Shell survives tab fault | PASS |
-| Boom fail recorded | PASS |
-| index auto-wired | YES |
-| Body tabs modified | NO |
-| Other rooms | UNTOUCHED |
+| Body enrichment held | YES |
