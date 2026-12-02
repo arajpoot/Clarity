@@ -1,1 +1,1 @@
-Adhkār bar restored per tab + Reflection quiet v2 · GREEN
+Final rail F1 — forced adhkār + reflection quiet · load last
