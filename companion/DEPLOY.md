@@ -1,43 +1,25 @@
-# Companion fortify F2 · full deploy (no manual editing)
+# Companion calm + tab integrity · GREEN
 
-**Bismillāh.** Drop-in package. Other rooms untouched. Tab **bodies** not modified (`enrichment: held`).
+**Bismillāh.** Refresh keeps the active tab. Reality / Reflection / Action media noise softened (not deleted).
 
-## Package contents
+## Fixes
+1. **Refresh → Reminder** — `companion-tab-persist-v2.js` syncs hash · session · local · legacy `clarity_active_tab`; bridges `switchTab` → shell `mountTab`; full-path `history.replaceState`
+2. **Tab noise** — `companion-tab-calm-v1.js` lazy iframes; 3rd+ embeds wait for “Load media” (enrichment held)
 
-| Path | Action |
-|------|--------|
-| `index.html` | **Replace** live `companion/index.html` (fortify already wired after mount-fortify) |
-| `assets/companion-foundation-fortify-v1.js` | Upload to `companion/assets/` |
-| `assets/companion-tab-sandbox-v1.js` | Upload to `companion/assets/` |
-
-Optional same-folder copies of shell/boot scripts are for offline completeness; live already has them.
-
-## Deploy steps
-
-1. Upload the two fortify JS files → `companion/assets/`
-2. Upload `index.html` → `companion/index.html` (overwrite)
-3. Purge CDN / hard-refresh `https://clarity-dawah.fyi/companion/`
-
-**No snippet pasting. No hand-editing.**
+## Deploy (no hand-edit required)
+1. Upload `assets/companion-tab-persist-v2.js` → `companion/assets/`
+2. Upload `assets/companion-tab-calm-v1.js` → `companion/assets/`
+3. Replace `companion/index.html` with pack `index.html`
+4. Purge CDN · hard-refresh
 
 ## Verify
-
 ```js
-__COMPANION_TAB_SANDBOX_V1__           // "20261201F2"
-__COMPANION_FOUNDATION_FORTIFY_V1__    // "20261201F2"
-ClarityTabSandbox.fails()
+__COMPANION_TAB_PERSIST_V2__  // "20261201C1"
+__COMPANION_TAB_CALM_V1__     // "20261201C1"
+// Open #action · refresh · stay on Action
 ```
 
-- Tab rail still switches  
-- Craft links still open `/craft/`  
-- Campus / Yawm / Amānah unchanged  
+## Sim
+`reports/CALM_SIM.json` · **5/5 GREEN** · campus isolation PASS
 
-## Sandbox audit
-
-`reports/LIVE_SIM.json` — **5/5 GREEN** · campus isolation **PASS** · boom faults recorded · shell survives
-
-## Governance
-
-- Companion isolation held  
-- Craft **links** intact  
-- Body richness held (tabs not rewritten in this pack)
+Other rooms untouched · Craft links held · body HTML not stripped
