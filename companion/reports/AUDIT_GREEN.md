@@ -1,10 +1,10 @@
-# GREEN · Calm integrity
+# GREEN · Integral repair R1
 
 | Check | Result |
 |-------|--------|
-| Tab persist on refresh | PASS |
-| switchTab → shell mount | PASS |
-| Key sync (incl. legacy) | PASS |
-| Calm media defer | PASS |
-| Campus isolation | PASS |
-| Body enrichment held | YES |
+| Tab HTTP bodies | 200 all six |
+| Resilient mount wrap | PASS |
+| Error plaque + Retry | PASS |
+| switchTab soft bridge | PASS |
+| Sim 5/5 | GREEN |
+| Other rooms | UNTOUCHED |
