@@ -4,8 +4,8 @@
  */
 (function (w, d) {
   "use strict";
-  w.__COMPANION_ASMA_DEEP_V1__ = "20261202ASMA5";
-  w.__COMPANION_ASMA_SHELL_V1__ = "20261202ASMA5";
+  w.__COMPANION_ASMA_DEEP_V1__ = "20261202ASMA6";
+  w.__COMPANION_ASMA_SHELL_V1__ = "20261202ASMA6";
 
   var KEY = "clarity_asma_idx_v1";
 var BANK = [
@@ -285,16 +285,44 @@ var BANK = [
         }
       ];
       faqBox.innerHTML = faq
-        .map(function (f) {
+        .map(function (f, fi) {
           return (
-            "<details><summary>" +
+            '<div class="asma-faq-item" data-faq-i="' +
+            fi +
+            '">' +
+            '<button type="button" class="asma-faq-q" aria-expanded="false">' +
             f.q +
-            "</summary><p>" +
+            "</button>" +
+            '<div class="asma-faq-a" hidden>' +
             f.a +
-            "</p></details>"
+            "</div></div>"
           );
         })
         .join("");
+      faqBox.querySelectorAll(".asma-faq-q").forEach(function (btn) {
+        btn.addEventListener("click", function (ev) {
+          try {
+            ev.preventDefault();
+            ev.stopPropagation();
+          } catch (e0) {}
+          var item = btn.parentNode;
+          var ans = item && item.querySelector(".asma-faq-a");
+          var open = btn.getAttribute("aria-expanded") === "true";
+          /* close siblings */
+          faqBox.querySelectorAll(".asma-faq-item").forEach(function (it) {
+            var b = it.querySelector(".asma-faq-q");
+            var a = it.querySelector(".asma-faq-a");
+            if (b) b.setAttribute("aria-expanded", "false");
+            if (a) a.hidden = true;
+            it.classList.remove("is-open");
+          });
+          if (!open && ans) {
+            btn.setAttribute("aria-expanded", "true");
+            ans.hidden = false;
+            item.classList.add("is-open");
+          }
+        });
+      });
     }
 
     var nb = d.getElementById("rp-name-nearby");
@@ -323,11 +351,48 @@ var BANK = [
 
     var links = d.getElementById("rp-name-links");
     if (links) {
+      links.className = (links.className || "") + " asma-sources asma-sources-hard";
       links.innerHTML =
-        '<a href="https://quran.com/7/180" target="_blank" rel="noopener noreferrer">Qurʾān 7:180</a>' +
-        '<a href="https://quran.com/59/22-24" target="_blank" rel="noopener noreferrer">Qurʾān 59:22–24</a>' +
-        '<a href="https://sunnah.com/search?q=names%20of%20Allah" target="_blank" rel="noopener noreferrer">Sunnah.com</a>' +
-        '<a href="https://falah.io/en/names-of-allah/" target="_blank" rel="noopener noreferrer">Falah · study</a>';
+        '<a class="asma-ext" href="https://quran.com/7/180" target="_blank" rel="noopener noreferrer nofollow">Qurʾān 7:180</a>' +
+        '<a class="asma-ext" href="https://quran.com/59/22-24" target="_blank" rel="noopener noreferrer nofollow">Qurʾān 59:22–24</a>' +
+        '<a class="asma-ext" href="https://sunnah.com/search?q=names%20of%20Allah" target="_blank" rel="noopener noreferrer nofollow">Sunnah.com</a>' +
+        '<a class="asma-ext" href="https://falah.io/en/names-of-allah/" target="_blank" rel="noopener noreferrer nofollow">Falah · study</a>';
+      links.querySelectorAll("a.asma-ext").forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+          var href = a.getAttribute("href") || "";
+          if (href.indexOf("https://") !== 0) {
+            try { ev.preventDefault(); } catch (e1) {}
+            return;
+          }
+          /* ensure new tab even if shell intercepts */
+          try {
+            ev.preventDefault();
+            w.open(href, "_blank", "noopener,noreferrer");
+          } catch (e2) {
+            /* fall through to default */
+          }
+        });
+      });
+    }
+    /* harden ayat Read links too */
+    var ayatRoot = d.getElementById("rp-name-ayat");
+    if (ayatRoot) {
+      ayatRoot.querySelectorAll("a").forEach(function (a) {
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer nofollow");
+        a.classList.add("asma-ext");
+        a.addEventListener("click", function (ev) {
+          var href = a.getAttribute("href") || "";
+          if (href.indexOf("https://") !== 0) {
+            try { ev.preventDefault(); } catch (e3) {}
+            return;
+          }
+          try {
+            ev.preventDefault();
+            w.open(href, "_blank", "noopener,noreferrer");
+          } catch (e4) {}
+        });
+      });
     }
     var st = d.getElementById("rp-name-status");
     if (st) st.textContent = "Studying " + item.tr + " · educational only";
@@ -413,12 +478,12 @@ var BANK = [
   }
   w.addEventListener("load", schedule);
 
-  w.ClarityAsmaDeep = { version: "20261202ASMA5", paint: paint, bank: BANK };
+  w.ClarityAsmaDeep = { version: "20261202ASMA6", paint: paint, bank: BANK };
   w.ClarityAsmaShell = w.ClarityAsmaDeep;
   if (w.ClarityAsmaEnrich) {
     try {
       w.ClarityAsmaEnrich.paint = paint;
-      w.ClarityAsmaEnrich.version = "20261202ASMA5-shell";
+      w.ClarityAsmaEnrich.version = "20261202ASMA6-shell";
     } catch (e) {}
   }
 })(window, document);
