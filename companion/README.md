@@ -1,1 +1,1 @@
-Final rail F1 — forced adhkār + reflection quiet · load last
+Baseline fortify — path + adhkār held · status banner isolated · GREEN
