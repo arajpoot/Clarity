@@ -1,3 +1,2 @@
-NOTES UNFREEZE
-Deploy all files in companion/
-Purge CDN · hard-refresh · Notes 60s scroll/click test
+Asma enrich Reminder
+Deploy tabs/reminder/index.html + assets companion-asma-enrich-v1.js/css
