@@ -1,40 +1,31 @@
-# Companion night solid N1 · GREEN
+# Companion FINAL rail F1 — adhkār + quiet
 
-**Bismillāh.** End-of-day solid foundation pack.
+**Bismillāh — one final try.**
 
-## Honest live findings
-| Tab | Issue | Fix in N1 |
-|-----|--------|-----------|
-| **Action** | Stuck — heavy Craft/Tajweed studio scripts trap session | Strip `/craft/` + studio scripts on mount; Craft **links** kept; rail capture-phase always works |
-| **Reflection** | Extreme media noise | Defer extra iframes behind “Load media” |
-| **Reminder** | Many shallow plaques | Tighter spacing / path-focus CSS (content kept) |
-| Notes seed popup | Auto-restore | R2 surface never auto-seed |
+## Why earlier packs failed in browser
+- Adhkār markup existed but could stay **covered / not re-applied** after resilient mount
+- Reflection quiet depended on events that sometimes never fired
+- Script order lost to later chrome hydrate
 
-## Must-upload (new tonight)
-- `companion/assets/companion-night-solid-v1.js`
-- `companion/index.html` (from pack)
+## This pack (aggressive)
+`companion-final-rail-v1.js` loaded **last** before `</body>`:
+1. **Force-visible** `#cs-tab-adhkar` (inline !important + sticky above door)
+2. **Wraps `mountTab`** so every tab switch updates adhkār
+3. Rail click + `clarity:tab-mounted` + hashchange + interval re-assert
+4. Reflection: defers iframe 2+ behind “Load media”
 
-## Also include if missing on server
-- `companion-mount-resilient-v1.js`
-- `companion-tab-integrity-soft-v1.js`
-- `companion-notes-surface-v1.js` (R2)
-- `companion-tab-persist-v2.js`
-- `companion-tab-calm-v1.js`
-- fortify / sandbox if not already live
+## Deploy (must do all three)
+1. Upload `assets/companion-final-rail-v1.js` → **`companion/assets/`**
+2. Replace **`companion/index.html`** with pack index (script is **last**)
+3. **Purge Cloudflare cache** for `/companion/` and `/companion/assets/*`
+4. Phone: close tab fully → reopen (or clear site data once)
 
-## Deploy
-1. Upload assets → **`companion/assets/`**
-2. Replace **`companion/index.html`**
-3. Purge CDN · hard-refresh  
-
-## Verify
+## Verify on device
 ```js
-__COMPANION_NIGHT_SOLID_V1__  // "20261201N1"
-// Action → Reality / Reflection / Notes should switch
-// Reflection media not all auto-loading
+__COMPANION_FINAL_RAIL_V1__  // "20261202F1"
+document.getElementById('cs-tab-adhkar').getBoundingClientRect()
+// height > 0 and visible above bottom rail
+ClarityFinalRail.apply('action')  // Arabic should change
 ```
 
-## Sim
-5/5 GREEN · craft scripts stripped · rail bound · campus isolated at load
-
-Other rooms untouched · tab body educational content held
+Educational wording only — not a fatwa.
