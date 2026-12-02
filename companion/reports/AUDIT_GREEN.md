@@ -1,10 +1,10 @@
-# GREEN · Integral repair R1
+# GREEN · Night solid N1
 
 | Check | Result |
 |-------|--------|
-| Tab HTTP bodies | 200 all six |
-| Resilient mount wrap | PASS |
-| Error plaque + Retry | PASS |
-| switchTab soft bridge | PASS |
+| Action cannot trap rail | PASS (capture-phase) |
+| Craft studio scripts stripped | PASS |
+| Craft href links held | PASS |
+| Reflection media defer | PASS |
 | Sim 5/5 | GREEN |
 | Other rooms | UNTOUCHED |
