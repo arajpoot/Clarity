@@ -1,25 +1,23 @@
-# Asmāʾ FAQ expand + link harden · ASMA6
+# Prophet ﷺ name card PN1 · GREEN
 
-## Fixes
-1. **Questions expand** — native `<details>` was unreliable under mobile/shell CSS; replaced with **button accordion** (`aria-expanded`, one open at a time).
-2. **External links** — Qurʾān / Sunnah / Falah:
-   - `https://` only
-   - `target="_blank"` + `rel="noopener noreferrer nofollow"`
-   - click opens via `window.open(..., "noopener,noreferrer")` so shell capture cannot swallow the navigation
-3. **pointer-events** forced auto on FAQ + source links
+Shell-level enrichment for **Daily Name of the Prophet ﷺ** (same pattern as Asmāʾ).
+
+## Features
+- Gold name plaque (large Arabic · proportional English)
+- Meaning · deepen · living · one deed (not a ruling)
+- Qurʾān verse cards when available
+- FAQ accordion (mobile-safe)
+- Source pills (33:40 · 21:107 · ṣalawāt · Sunnah.com)
+- **Study · sīrah lectures** in-card (Sealed Nectar playlist + related streams)
 
 ## Deploy
-1. Upload overwrite:
-   - `companion/assets/companion-asma-shell-v1.js`
-   - `companion/assets/companion-asma-deep-v1.css`
-2. Optional: replace `companion/index.html` (cache-bust `?v=20261202ASMA6`)
-3. Purge CDN · hard-close tab · reopen Reminder
-
-## Verify
-- Tap a question → answer panel opens  
-- Tap again (or another) → toggles  
-- Falah / Quran.com open in a new tab  
+1. Upload `companion-prophet-name-v1.js` + `.css` → `companion/assets/`
+2. Wire in `companion/index.html` before `</body>` (pack index already does)
+3. Purge CDN · reopen Reminder · scroll to Prophet ﷺ card
 
 ```js
-__COMPANION_ASMA_SHELL_V1__  // "20261202ASMA6"
+__COMPANION_PROPHET_NAME_V1__  // "20261202PN1"
+ClarityProphetName.paint(0)
 ```
+
+Educational only — not a fatwa. Send ṣalawāt upon him ﷺ.
