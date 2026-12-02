@@ -1,21 +1,23 @@
-# Asmāʾ beauty ASMA7 · FAQ · media · pills
+# Prophet ﷺ name card PN1 · GREEN
 
-## Includes
-1. **Falah-gold name plaque** — large Arabic gold, proportional English meaning
-2. **Source pills** — titled chips (Qurʾān 7:180, Ḥashr, Sunnah, Falah)
-3. **FAQ** — capture-phase click + touchend; forces display (nukes blockers)
-4. **Study · lecture embeds** — same series as Reality 99 Names lectures (Yaqeen, Mufti Menk, playlists) via youtube-nocookie in-card
+Shell-level enrichment for **Daily Name of the Prophet ﷺ** (same pattern as Asmāʾ).
+
+## Features
+- Gold name plaque (large Arabic · proportional English)
+- Meaning · deepen · living · one deed (not a ruling)
+- Qurʾān verse cards when available
+- FAQ accordion (mobile-safe)
+- Source pills (33:40 · 21:107 · ṣalawāt · Sunnah.com)
+- **Study · sīrah lectures** in-card (Sealed Nectar playlist + related streams)
 
 ## Deploy
-Overwrite:
-- `companion/assets/companion-asma-shell-v1.js`
-- `companion/assets/companion-asma-deep-v1.css`
-Optional: `companion/index.html` (v=ASMA7)
-
-Purge CDN · reopen Reminder.
+1. Upload `companion-prophet-name-v1.js` + `.css` → `companion/assets/`
+2. Wire in `companion/index.html` before `</body>` (pack index already does)
+3. Purge CDN · reopen Reminder · scroll to Prophet ﷺ card
 
 ```js
-__COMPANION_ASMA_SHELL_V1__ // "20261202ASMA7"
-ClarityAsmaDeep.loadMedia("video:Lcv5vA_5Cn4")
+__COMPANION_PROPHET_NAME_V1__  // "20261202PN1"
+ClarityProphetName.paint(0)
 ```
-Educational only — not a fatwa.
+
+Educational only — not a fatwa. Send ṣalawāt upon him ﷺ.
