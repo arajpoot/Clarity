@@ -275,6 +275,9 @@
   };
 
   w.notesRestoreSeed = function () {
+    try {
+      if (!w.confirm("Restore the starter library? Your current notes will be replaced.")) return;
+    } catch (e) {}
     seed();
     renderList();
     status("Sample restored");
