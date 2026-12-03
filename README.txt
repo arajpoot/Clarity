@@ -1,9 +1,8 @@
-Path P0+P1+P2+P3
+Notes: calligraphy removed, meme studio full, quiz restored
 Deploy:
-  companion/index.html
-  companion/assets/companion-path-progress-v1.js
-  companion/assets/companion-path-progress-v1.css
-  craft/assets/craft-path-rites-v1.js
-  craft/quiz/index.html
-  craft/tajweed/index.html
-  craft/meme/index.html
+  companion/tabs/notes/index.html
+  companion/assets/companion-notes-fix-v1.js
+  companion/assets/companion-notes-meme-callig-v1.js
+  companion/assets/companion-notes-meme-callig-v1.css
+  companion/modules/notes/notes-quiz-seal-v3.js
+Purge CDN · hard-refresh Notes
