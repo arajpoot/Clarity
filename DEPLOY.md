@@ -1,27 +1,24 @@
-# Notes quiz clean · FULL package
+# Notes Meme Studio + Calligraphy · MC1
 
-## Folder tree (upload under site `companion/`)
+Ported from the enriched Clarity one-pager (`index (5).html`) into Companion **Notes**.
 
-```
-companion/
-  modules/notes/notes-quiz-seal-v4.js    ← REQUIRED quiz engine
-  assets/notes-quiz-seal-v4.js           ← mirror copy
-  tabs/notes/index.html                  ← Notes tab (calligraphy removed)
-  index.html                             ← optional shell (loads quiz from modules)
-```
+## What lands
+- **Meme Studio** workbench (Surprise, Urdu greetings, scenes, download/share/copy, canvas)
+- **Calligraphy** glyph guide (scripts, guide, undo/clear, stylus-friendly canvas)
+- CSS workbench layout from the rich build
+- Shell-level script load so tab `innerHTML` mount still boots the studio
 
-## Deploy steps
-1. Upload **`companion/modules/notes/notes-quiz-seal-v4.js`**  
-   (create `modules/notes/` on the server if missing)
-2. Upload **`companion/tabs/notes/index.html`**
-3. Optional: upload **`companion/index.html`**
-4. Soft-purge CDN · hard-close browser tab · reopen Notes
+## Deploy
+1. Upload to `companion/assets/`:
+   - `companion-notes-meme-callig-v1.js`
+   - `companion-notes-meme-callig-v1.css`
+2. Replace `companion/tabs/notes/index.html` with pack `tabs-notes-index.html`
+3. Replace or patch `companion/index.html` (pack wires assets before `</body>`)
+4. Purge CDN · open **Notes**
 
-## Verify
 ```js
-__NOTES_QUIZ_SEAL_V4__  // "20261202Q4"
-document.getElementById('callig-lab-card')  // null
-document.getElementById('quiz-seal-question').textContent  // not "Loading…"
+__COMPANION_NOTES_MEME_CALLIG_V1__  // "20261202MC1"
+ClarityNotesMemeCallig.boot()
 ```
 
-Educational only — not a fatwa.
+Educational only — not a fatwa. Local-first canvas tools.
