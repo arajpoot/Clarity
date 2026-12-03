@@ -1,95 +1,404 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion">
-<head><meta name="clarity-build" content="CM01-NOTES-MEME-QUIZ"/>
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes">
+<head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Notes · Companion</title>
+<title>Notes · Clarity Companion</title>
+<meta name="description" content="Notes · Meme Studio — on-device. Educational only — not a fatwa."/>
+<meta name="clarity-build" content="CM01-NOTES-MEME-SOLO"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
-<link rel="stylesheet" href="/companion/assets/companion-rich-restore-v1.css?v=20261128HK4"/>
-<link rel="stylesheet" href="/companion/assets/companion-ux-polish-hk2.css?v=20261128HK4"/>
+<style id="notes-meme-inline-css">
 
-
-
-<meta name="clarity-cache-bust" content="20261128HK4"/>
-
-
-
-<style id="notes-quiet-dual-quiz">
-/* Keep quiz-seal visible and interactive; only hide legacy SIQ chrome if any */
-#fiqh-quiz-card .siq-hero { display:none !important; }
-#fiqh-quiz-card #quiz-seal-panel-daily.is-on,
-#fiqh-quiz-card .quiz-seal-panel.is-on { display:block !important; }
-#fiqh-quiz-card .quiz-seal-opts { display:flex; flex-direction:column; gap:.4rem; margin:.5rem 0; }
-#fiqh-quiz-card .quiz-seal-opts button,
-#fiqh-quiz-card .quiz-seal-opts .quiz-opt {
-  text-align:start; padding:.55rem .75rem; border-radius:10px;
-  border:1px solid rgba(201,162,39,.35); background:rgba(0,0,0,.28); color:inherit; cursor:pointer;
+/* Companion Notes — meme + calligraphy live studio */
+#notes-meme-root, #callig-lab-card.callig-live { pointer-events: auto; }
+#notes-meme-root canvas, #callig-lab-card canvas { max-width: 100%; height: auto; touch-action: none; }
+html[data-theme="dark"] #notes-meme-root .meme-field textarea,
+html[data-theme="dark"] #notes-meme-root select {
+  background: rgba(0,0,0,.35); color: #f3ecd8; border-color: rgba(201,162,39,.3);
 }
-#fiqh-quiz-card .quiz-seal-q { font-size:1rem; line-height:1.45; margin:.5rem 0; color:#f0e6d0; }
-#fiqh-quiz-card .quiz-seal-tabs { display:flex; flex-wrap:wrap; gap:.35rem; margin:.5rem 0; }
-#fiqh-quiz-card .quiz-seal-tab, #fiqh-quiz-card .quiz-chip {
-  border-radius:999px; border:1px solid rgba(201,162,39,.35); padding:.3rem .65rem;
-  background:rgba(0,0,0,.25); color:#e8d5a3; cursor:pointer; font-size:.8rem;
+
+content:'';position:fixed;inset:0;background:rgba(248,245,238,0.52);z-index:-1;pointer-events:none}.arabic,.arabic-calligraphy,.rabbana-arabic{font-family:'Scheherazade New','Amiri','Noto Naskh Arabic','Lateef','Traditional Arabic',serif !important;direction:rtl;font-weight:600;letter-spacing:0.02em;line-height:2.15;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;text-shadow:0 1px 0 rgba(255,255,255,0.6),0 1.5px 2px rgba(0,0,0,0.12)}
+.arabic-calligraphy{font-size:1.75rem;font-weight:600;color:#1a2a1a}
+font-size:0.5rem;opacity:0.8;margin:0;font-weight:500;display:block;width:100%;text-align:center;font-family:'Inter',sans-serif;letter-spacing:0.01em;line-height:1}.meme-use-count{display:inline-block;min-width:1.1rem;padding:0.05rem 0.35rem;margin-left:0.2rem;font-size:0.72rem;font-weight:700;border-radius:999px;background:rgba(15,76,58,0.12);color:var(--accent);vertical-align:middle}
+background:#3d6b54}.arabic-calligraphy{font-size:1.75rem;font-weight:600;direction:rtl;text-align:center;margin:0.85rem 0;line-height:2.2;color:#1a2a1a;padding:0.95rem 0.85rem;background:linear-gradient(145deg,rgba(255,255,255,0.92),rgba(248,245,238,0.88));border-radius:12px;border:1px solid rgba(15,76,58,0.12);box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),0 2px 6px rgba(15,76,58,0.06);text-shadow:0 1px 0 rgba(255,255,255,0.7),0 1.5px 2px rgba(0,0,0,0.1)}
+background:rgba(12,20,16,0.62)}html[data-theme="dark"] .arabic-calligraphy{color:#e8efe8;background:linear-gradient(145deg,rgba(30,40,34,0.95),rgba(22,32,26,0.9));border-color:rgba(61,155,114,0.25);text-shadow:none}
+font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem;line-height:1.45}
+.meme-atelier-skin{border-radius:18px;overflow:hidden;background:linear-gradient(165deg,#0c1814 0%,#13241c 55%,#0a1410 100%);color:#eef6f1;border:1px solid rgba(212,180,90,.28);box-shadow:0 18px 40px rgba(8,24,16,.22);padding:0.85rem}
+
+.meme-atelier-skin .meme-toolbar{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.55rem}
+
+.meme-atelier-kicker{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#d4b45a;font-weight:700;margin-bottom:.2rem}
+
+.meme-atelier-skin select,.meme-atelier-skin textarea,.meme-atelier-skin input[type=url],.meme-atelier-skin input[type=text]{background:#0e1a16;color:#eef6f1;border:1px solid rgba(255,255,255,.16)}
+
+.meme-atelier-skin .notes-hint,.meme-atelier-skin .meme-urdu-desc,.meme-atelier-skin .meme-wm-note{color:#c9d6ce}
+
+.meme-atelier-skin .meme-urdu-title{color:#d4b45a}
+
+.meme-studio{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:0.85rem;box-shadow:var(--shadow)}
+.meme-toolbar{display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.75rem;align-items:center}
+.meme-toolbar::-webkit-scrollbar{height:4px}
+.meme-toolbar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.meme-upload-btn{display:inline-flex;align-items:center;gap:0.3rem;background:var(--accent);color:var(--accent-fg);padding:0.5rem 0.9rem;border-radius:10px;font-size:0.88rem;font-weight:600;cursor:pointer;margin:0}
+.meme-upload-btn:hover{background:var(--accent-light)}
+.meme-toolbar select{width:auto;min-width:140px;max-width:100%;margin:0;padding:0.45rem 0.65rem;font-size:0.86rem}
+.meme-stage-wrap{width:100%;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px;background:#111;border:1px solid var(--border)}
+.meme-stage{position:relative;width:100%;max-width:800px;margin:0 auto;aspect-ratio:4 / 3;background:#1a1a1a;touch-action:none;user-select:none}
+.meme-stage canvas{display:block;width:100%;height:100%;vertical-align:top}
+.meme-text-box{position:absolute;left:50%;transform:translateX(-50%);width:auto;min-width:5.5rem;max-width:90%;z-index:3;pointer-events:none}
+.meme-text-box .meme-drag-handle{pointer-events:auto}
+.meme-text-box.top{top:4%}
+.meme-text-box.middle{top:50%}
+.meme-text-box.bottom{bottom:4%;top:auto}
+margin-top:0.45rem;display:flex;flex-wrap:wrap;gap:0.35rem}.meme-text-box .meme-drag-handle{display:flex;justify-content:center;align-items:center;height:1.5rem;padding:0 0.75rem;background:rgba(15,76,58,0.88);color:#fff;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;border-radius:999px;cursor:grab;touch-action:none;box-shadow:0 2px 8px rgba(0,0,0,0.35);white-space:nowrap;user-select:none}
+.meme-text-box.dragging .meme-drag-handle{cursor:grabbing;background:rgba(15,76,58,1);transform:scale(1.05)}
+.meme-controls{margin-top:0.75rem;display:flex;flex-direction:column;gap:0.55rem}
+.meme-ctrl-row{display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;font-size:0.88rem}
+.meme-ctrl-row label{min-width:7.5rem;color:var(--text-muted);font-weight:600}
+.meme-ctrl-row input[type="range"]{flex:1;min-width:120px;accent-color:var(--accent)}
+.meme-actions{justify-content:flex-end;gap:0.45rem}
+.meme-actions button{margin:0}
+.meme-urdu-section{margin-top:1.1rem;padding-top:0.95rem;border-top:1px dashed var(--border)}
+.meme-urdu-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--accent);margin-bottom:0.35rem;font-weight:600}
+.meme-urdu-desc{font-size:0.88rem;color:var(--text-muted);margin-bottom:0.65rem;line-height:1.45}
+.meme-urdu-toolbar{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.65rem}
+.meme-urdu-toolbar button{margin:0;padding:0.45rem 0.85rem;font-size:0.86rem}
+.meme-urdu-preview{background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:0.85rem 1rem;margin-bottom:0.65rem;min-height:4.5rem}
+.meme-urdu-empty{color:var(--text-muted);font-size:0.9rem;font-style:italic}
+.meme-urdu-preview .mu-arabic{font-family:'Scheherazade New',Amiri,'Noto Naskh Arabic',serif;direction:rtl;font-size:1.35rem;line-height:1.85;color:var(--text);margin-bottom:0.35rem;text-align:center}
+.meme-urdu-preview .mu-urdu{font-family:'Noto Naskh Arabic','Scheherazade New',serif;direction:rtl;font-size:1.05rem;line-height:1.7;color:var(--accent);text-align:center;margin-bottom:0.25rem}
+.meme-urdu-preview .mu-en{font-size:0.88rem;color:var(--text-muted);text-align:center;margin-top:0.25rem}
+.meme-urdu-preview .mu-ref{font-size:0.78rem;color:var(--text-muted);font-style:italic;text-align:center;margin-top:0.35rem}
+.meme-urdu-url-row{display:flex;gap:0.4rem;flex-wrap:wrap}
+.meme-urdu-url-row input{flex:1;min-width:160px;margin:0;font-size:0.88rem}
+.meme-urdu-url-row button{margin:0;padding:0.5rem 0.9rem;font-size:0.86rem;white-space:nowrap}
+.meme-size-grid{display:grid;grid-template-columns:1fr;gap:0.45rem;width:100%}
+
+.meme-size-row{display:grid;grid-template-columns:4.5rem 1fr 2.6rem;align-items:center;gap:0.45rem;font-size:0.84rem}
+
+.meme-size-row label{margin:0;font-weight:600;color:var(--accent);white-space:nowrap}
+
+.meme-size-row input[type=range]{width:100%;margin:0;accent-color:var(--accent)}
+
+.meme-size-row .sz-val{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;color:var(--text-muted)}
+
+.meme-line-tools{display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;margin-top:0.25rem}
+
+.meme-line-tools button{margin:0;padding:0.35rem 0.65rem;font-size:0.78rem;border-radius:8px}
+
+.meme-sticky-export{display:none}
+
+  .meme-stage{max-width:100%}
+
+  .meme-stage-wrap{margin-left:-0.25rem;margin-right:-0.25rem;border-radius:10px}
+
+  .meme-text-box .meme-drag-handle{height:1.75rem;padding:0 0.9rem;font-size:0.78rem}
+
+  .meme-sticky-export{
+    display:flex;position:sticky;bottom:calc(3.6rem + env(safe-area-inset-bottom,0px));z-index:50;
+    gap:0.4rem;padding:0.45rem;background:color-mix(in srgb,var(--card-bg) 92%,transparent);
+    backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:12px;margin-top:0.5rem;
+  }
+
+  .meme-sticky-export button{flex:1;margin:0;padding:0.65rem 0.5rem;font-size:0.88rem}
+
+  .meme-toolbar{
+    flex-direction:row;flex-wrap:nowrap;align-items:center;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
+    gap:0.35rem;padding-bottom:0.25rem;
+    scrollbar-width:thin;
+  }
+
+  .meme-toolbar select,
+  .meme-toolbar button,
+  .meme-upload-btn{
+    width:auto;min-width:max-content;max-width:none;
+    flex:0 0 auto;justify-content:center;
+    font-size:0.8rem;padding:0.42rem 0.65rem;
+  }
+
+  .meme-toolbar select{min-width:7.5rem}
+
+  .meme-text-box textarea{font-size:0.95rem}
+
+  .meme-actions{justify-content:stretch;flex-wrap:wrap}
+
+  .meme-actions button{flex:1 1 auto;min-width:42%}
+
+  .meme-urdu-toolbar{flex-direction:row;flex-wrap:wrap;gap:0.35rem}
+
+  .meme-urdu-toolbar button{width:auto;flex:1 1 auto;min-width:40%}
+
+  .meme-ctrl-row{flex-direction:column;align-items:stretch}
+
+  .meme-ctrl-row label{min-width:0}
+
+  .meme-size-row{grid-template-columns:3.8rem 1fr 2.4rem}
+
+  .meme-wm-note{font-size:0.72rem}
+display:inline-block}html.lang-ur .verse-urdu,html.lang-ur .arabic-calligraphy,.verse-urdu{direction:rtl;text-align:right;unicode-bidi:isolate}
+margin-bottom:0}.meme-palette{display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;margin:0.35rem 0 0.55rem;padding:0.45rem 0.55rem;background:var(--bg-elevated,#faf8f4);border:1px solid var(--border);border-radius:10px}
+.meme-swatch{width:1.55rem;height:1.55rem;border-radius:50%;border:2px solid rgba(255,255,255,0.8);box-shadow:0 0 0 1px rgba(0,0,0,0.2);padding:0;margin:0;cursor:pointer;flex:0 0 auto}
+.meme-swatch:hover{transform:scale(1.12)}
+
+  display:block!important;visibility:visible!important;height:auto!important;overflow:visible!important;
 }
-#fiqh-quiz-card .quiz-seal-tab.is-on, #fiqh-quiz-card .quiz-chip.is-on {
-  border-color:#c9a227; background:rgba(201,162,39,.2);
+
+
+/* Clarity Meme Atelier — compact */
+#meme-card{border-top:3px solid var(--gold,#b8922a)}
+
+#meme-card .meme-studio{display:grid;gap:0.55rem}
+
+  #meme-card .meme-studio{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+
 }
-#fiqh-quiz-card .quiz-seal-actions { display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0; }
-#fiqh-quiz-card .quiz-seal-btn {
-  border-radius:999px; border:1px solid rgba(47,173,120,.45); padding:.4rem .85rem;
-  background:rgba(20,60,45,.4); color:#e8f0ea; cursor:pointer; font-weight:650;
+#meme-card .meme-toolbar{
+  display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;
+  padding:0.45rem;border-radius:12px;border:1px solid var(--border);
+  background:var(--bg-elevated,rgba(15,76,58,0.06));
 }
-#fiqh-quiz-card .quiz-seal-btn.ghost { border-color:rgba(201,162,39,.35); background:transparent; color:#e8d5a3; }
-#fiqh-quiz-card .quiz-pill { display:inline-block; margin:.15rem; padding:.2rem .5rem; border-radius:999px;
-  border:1px solid rgba(120,140,130,.4); font-size:.75rem; }
-/* Calligraphy residual hide if any DOM remains */
-#callig-lab-card, .callig-lab, #callig-canvas, [id^="callig-"] { display:none !important; height:0!important; overflow:hidden!important; }
+
+#meme-card .meme-toolbar select,
+#meme-card .meme-toolbar button,
+#meme-card .meme-upload-btn{
+  font-size:0.78rem;padding:0.32rem 0.5rem;border-radius:9px;border:1px solid var(--border);
+  background:var(--card-bg);color:var(--text);line-height:1.2
+}
+
+#meme-card .meme-upload-btn{cursor:pointer;font-weight:600;background:var(--accent-soft,rgba(15,76,58,.12));color:var(--accent);border:1px solid var(--border)}
+
+#meme-btn-surprise{
+  order:-1;flex:1 1 100%;
+  padding:0.7rem 1rem!important;font-size:1rem!important;font-weight:800!important;
+  border:none!important;border-radius:12px!important;cursor:pointer;
+  background:linear-gradient(135deg,#0d4f3c,#1a6b52 55%,#b8922a)!important;
+  color:#fff!important;letter-spacing:.02em;
+  box-shadow:0 4px 14px rgba(13,79,60,.35);
+}
+
+#meme-btn-surprise:active{transform:scale(0.98)}
+
+#meme-stage-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);
+  box-shadow:0 6px 20px rgba(0,0,0,0.16);background:#0a1210;max-width:100%}
+
+#meme-stage canvas,#meme-canvas{width:100%;height:auto;display:block}
+
+/* Invisible hit-target over baked watermark — preview matches download PNG */
+
+/* Clickable strip over canvas watermark — must stay tappable (iOS ignores opacity:0) */
+#meme-stage-wrap,.meme-stage-wrap{position:relative;}
+
+#meme-canvas{pointer-events:none;}
+
+#meme-wm-link{
+  position:absolute;left:0;right:0;bottom:0;z-index:200 !important;
+  height:12%;min-height:36px;max-height:56px;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;border:0;padding:0;margin:0;
+  cursor:pointer;pointer-events:auto !important;
+  background:transparent;
+  -webkit-tap-highlight-color:rgba(232,212,139,0.4);
+}
+
+#meme-wm-link .wm-hit-label{
+  font-size:0.68rem;font-weight:700;color:rgba(232,212,139,0.85);
+  pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,0.6);
+  letter-spacing:0.02em;
+}
+
+#meme-stage .meme-text-box.bottom{z-index:40 !important;max-height:45%;}
+
+#meme-stage .meme-text-box{z-index:30;}
+
+#meme-stage canvas{position:relative;z-index:1;display:block;width:100%;height:auto;}
+
+
+#meme-wm-link:hover,
+#meme-wm-link:focus{
+  background:rgba(232,212,139,0.15);
+  outline:2px solid rgba(232,212,139,0.4);
+  outline-offset:-2px;
+}
+
+#meme-wm-link .wm-hit-label{
+  /* Canvas already draws the mark — hide DOM text to prevent double watermark */
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  pointer-events:none;
+  color:transparent;
+  font-size:0;
+}
+
+.meme-text-box{z-index:5;}
+
+.meme-text-box.bottom{z-index:5; bottom:14%;}
+
+.meme-wm-note{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.35rem;
+  margin:0.4rem 0 0;font-size:0.78rem;color:var(--text-muted);
+}
+
+.meme-wm-note a{color:var(--accent);font-weight:600;text-decoration:none}
+
+.meme-wm-note a:hover{text-decoration:underline}
+
+#meme-card .meme-dock{display:grid;gap:0.4rem}
+
+#meme-card textarea{min-height:2.6rem;font-size:0.88rem}
+
+#meme-card .meme-actions-row{display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:flex-end}
+
+
+/* Meme Studio compact workbench */
+.meme-studio-compact .meme-toolbar-primary{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.55rem}
+
+.meme-studio-compact #meme-btn-surprise{
+  flex:1 1 100%;padding:.75rem 1rem!important;font-size:1.05rem!important;font-weight:800!important;
+  border:none!important;border-radius:12px!important;cursor:pointer;
+  background:linear-gradient(135deg,#0d4f3c,#1a6b52 50%,#b8922a)!important;color:#fff!important;
+}
+
+.meme-workbench{display:grid;gap:.55rem}
+
+  .meme-workbench{grid-template-columns:7.5rem minmax(0,1.1fr) minmax(14rem,0.95fr);align-items:start}
+
+  .meme-scene-rail{flex-direction:column}
+
+}
+.meme-scene-rail{display:flex;flex-wrap:wrap;gap:.3rem;align-content:start}
+
+.meme-rail-label{width:100%;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+
+.meme-scene-chip,.meme-upload-chip{
+  font-size:.72rem;padding:.32rem .45rem;border-radius:9px;border:1px solid var(--border);
+  background:var(--bg-elevated,var(--card-bg));color:var(--text);cursor:pointer;font-weight:600;
+  display:inline-flex;align-items:center;gap:.2rem;
+}
+
+.meme-upload-chip{margin:0}
+
+.meme-scene-chip .meme-use-count{opacity:.7;font-weight:500}
+
+.meme-dock{display:flex;flex-direction:column;gap:.4rem}
+
+.meme-dock-row{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+
+.meme-dock select{font-size:.78rem;padding:.32rem .4rem;border-radius:8px;border:1px solid var(--border);background:var(--card-bg);color:var(--text);max-width:100%}
+
+.meme-field{display:flex;flex-direction:column;gap:.15rem;font-size:.75rem;font-weight:600;color:var(--text-muted)}
+
+.meme-field textarea{font-weight:400;font-size:.88rem;border-radius:10px;border:1px solid var(--border);padding:.4rem .5rem;background:var(--card-bg);color:var(--text);resize:vertical;min-height:2.4rem}
+
+.meme-studio-compact .meme-stage-wrap{border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#0a1210}
+
+
+
+/* Meme preview — force visible canvas */
+#meme-card .meme-studio.meme-studio-compact{
+  display:block !important;
+  grid-template-columns:none !important;
+}
+
+#meme-card .meme-workbench{
+  display:grid !important;
+  gap:0.55rem;
+  grid-template-columns:1fr;
+}
+
+  #meme-card .meme-workbench{
+    grid-template-columns:7.2rem minmax(0,1.15fr) minmax(13rem,0.9fr);
+    align-items:start;
+  }
+
+}
+#meme-card .meme-stage-wrap,
+#meme-stage-wrap{
+  display:block !important;
+  visibility:visible !important;
+  width:100% !important;
+  min-height:220px !important;
+  max-width:100% !important;
+  overflow:hidden !important;
+  border-radius:12px !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  background:#0a1210 !important;
+  position:relative !important;
+}
+
+#meme-card .meme-stage,
+#meme-stage{
+  display:block !important;
+  position:relative !important;
+  width:100% !important;
+  max-width:800px !important;
+  margin:0 auto !important;
+  aspect-ratio:4 / 3 !important;
+  min-height:200px !important;
+  background:#1a1a1a !important;
+  height:auto !important;
+}
+
+#meme-card #meme-canvas,
+#meme-canvas{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  object-fit:contain;
+  background:#1a1a1a;
+  pointer-events:none;
+}
+
+#meme-card .meme-text-box{
+  position:absolute;left:50%;transform:translateX(-50%);
+  z-index:30;pointer-events:auto;
+}
+top:1rem}
+
+/* Beginner mode — hide advanced density */
+html.beginner-mode .tj-level-actions,
+html.beginner-mode .uft-reg-section,
+html.beginner-mode .uft-file-ops-standalone,
+html.beginner-mode .meme-urdu-section,
+html.beginner-mode .traffic-stats-details,
+html.beginner-mode #asma-all-list,
+html.beginner-mode .deep-learn { display: none !important; }
+/* hide any residual calligraphy chrome */
+#callig-lab-card, .callig-lab, #callig-canvas, [id^="callig-"], .callig-toolbar { display:none!important; height:0!important; overflow:hidden!important; margin:0!important; padding:0!important; border:0!important; }
+.notes-solo .nl-doors { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.5rem; }
+.notes-solo .nl-doors a {
+  display:inline-block; padding:.35rem .75rem; border-radius:999px;
+  border:1px solid rgba(201,162,39,.4); color:#e8d5a3; text-decoration:none;
+  font-size:.85rem; font-weight:650; background:rgba(0,0,0,.25);
+}
 </style>
-
-
 </head>
-<body class="cs-rich-tab" data-cs-tab="notes" data-notes-island="1" data-notes-lean="1">
+<body class="cs-rich-tab notes-solo" data-cs-tab="notes" data-notes-solo="1">
 <article data-cs-tab-body data-tab="notes">
 <header class="cs-tab-hero" data-cs-primary="1" data-visual-hero="1">
   <h1 class="cs-tab-title">Notes</h1>
-  <p class="cs-tab-sub">On-device notes — private vault lives in Amānah</p>
+  <p class="cs-tab-sub">Meme Studio · on this device</p>
   <p class="edu-chip">Educational only — not a fatwa</p>
 </header>
 
 <nav class="notes-subnav" aria-label="Notes sections">
-  
   <a class="cs-chip" href="#notes-overview">Overview</a>
-  <a class="cs-chip" href="#ledger-return-card">Ledger</a>
-  <a class="cs-chip" href="#notes-app-card">Notes app</a>
   <a class="cs-chip" href="#meme-section">Meme</a>
+  <a class="cs-chip" href="#notes-doors">Doors</a>
 </nav>
 
-<section id="notes-overview-path-note" class="cs-plaque" data-path-min="seeker">
-  <h2 class="cs-plaque-title">Notes · calm vault</h2>
-  <p class="lead">Path progression graph was removed from Notes so this tab stays stable. Track path on Companion home tiles. Ledger · meme studio · short quiz remain here.</p>
+<section class="cs-plaque" id="notes-overview" data-path-min="seeker">
+  <h2 class="cs-plaque-title">Notes · light shelf</h2>
+  <p class="lead">This tab keeps <strong>Meme Studio</strong> fully on-device. Quiz moved to <strong>Reminder · L4</strong>. Calligraphy and thin path cards were removed so Notes stays quiet.</p>
+  <ul style="margin:.5rem 0;padding-inline-start:1.1rem;line-height:1.5;font-size:.9rem">
+    <li><strong>Quiz · Sharia IQ</strong> → Reminder (knowledge check after the ladder)</li>
+    <li><strong>Vault / ledger / heir notes</strong> → Amānah room</li>
+    <li><strong>Calligraphy · Tajweed</strong> → Craft room</li>
+  </ul>
   <p class="edu-chip">Educational only — not a fatwa · not a grade of īmān</p>
 </section>
-
-
-
-
-
-
-
-
-
-
-
-<section class="cs-plaque" id="notes-overview" data-cs-primary="0">
-  <h2 style="margin:0 0 .25rem;color:#e8d5a3">Notes · calm vault</h2>
-  <p class="lead" style="margin:0">Ledger · Clarity Notes · Meme studio · Quiz. On this device only. Educational only — not a fatwa.</p>
-</section>
-
-
-
-
-
 <section class="cs-plaque meme-atelier-live" id="meme-section" data-rrra="notes" data-path-min="seeker">
 <h2 data-i18n="meme_title">🎨 Meme Studio</h2>
 
@@ -163,14 +472,7 @@
           <option value="center">Centered</option>
           <option value="poster">Poster</option>
         </select>
-        <div class="meme-callig-chips" id="meme-callig-chips" style="display:flex;flex-wrap:wrap;gap:.25rem;width:100%">
-        <button type="button" class="meme-scene-chip" onclick="memeSetCalligraphy('naskh')">نسخ</button>
-        <button type="button" class="meme-scene-chip" onclick="memeSetCalligraphy('kufi')">كوفي</button>
-        <button type="button" class="meme-scene-chip" onclick="memeSetCalligraphy('ruqaa')">رقعة</button>
-        <button type="button" class="meme-scene-chip" onclick="memeSetCalligraphy('thuluth')">ثلث</button>
-        <button type="button" class="meme-scene-chip" onclick="memeSetCalligraphy('diwani')">ديواني</button>
-      </div>
-      <select id="meme-font" onchange="memeSetFont(this.value)" title="Font">
+        <select id="meme-font" onchange="memeSetFont(this.value)" title="Font">
           <option value="impact">Impact</option>
           <option value="serif">Serif</option>
           <option value="arabic">Naskh (Scheherazade)</option>
@@ -225,19 +527,12 @@
 </div>
 </div>
 
-<div class="card card-tools" id="" class="cs-plaque cs-plaque-deep callig-live" style="border-top:3px solid var(--plum,#5a4a7a)">
-<h2>✒️ Calligraphy lab</h2>
 <p style="font-size:.86rem;color:var(--text-muted);margin:0 0 .5rem">Practice Islamic scripts with finger or stylus. Guides are educational — learn from a teacher for formal ijāzah.</p>
-<div class="callig-lab-toolbar" style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.45rem">
-  <select id="callig-script" onchange="calligSetScript(this.value)">
-    <option value="naskh">Naskh — نسخ</option>
-    <option value="kufi">Kufi — كوفي</option>
+<option value="kufi">Kufi — كوفي</option>
     <option value="ruqaa">Ruqʿah — رقعة</option>
     <option value="thuluth">Thuluth-style — ثلث</option>
   </select>
-  <select id="callig-glyph" onchange="calligSetGlyph(this.value)">
-    <option value="ا">ا</option>
-    <option value="ب">ب</option>
+  <option value="ب">ب</option>
     <option value="ت">ت</option>
     <option value="ح">ح</option>
     <option value="س">س</option>
@@ -251,306 +546,658 @@
     <option value="بسم">بسم</option>
     <option value="محمد">محمد</option>
   </select>
-  <label style="font-size:.8rem">Ink <input type="color" id="callig-ink" value="#0d4f3c" onchange="calligState.ink=this.value"></label>
-  <label style="font-size:.8rem">Size <input type="range" id="callig-size" min="4" max="36" value="14" oninput="calligState.size=+this.value"></label>
-  <button type="button" class="btn-secondary" onclick="calligClear()">Clear</button>
-  <button type="button" class="btn-secondary" onclick="calligUndo()">Undo</button>
-  <button type="button" class="btn-soft" onclick="calligToggleGuide()">Guide</button>
-  <button type="button" class="btn-soft" onclick="calligSurprise()">✨ Surprise drill</button>
+  <label style="font-size:.8rem">Ink <label style="font-size:.8rem">Size </section>
+
+<section class="cs-plaque" id="notes-doors" data-path-min="seeker">
+  <h2 class="cs-plaque-title">Open elsewhere</h2>
+  <p class="lead">Same tools, quieter Notes.</p>
+  <div class="nl-doors">
+    <a href="/companion/#reminder">Reminder · Quiz L4</a>
+    <a href="/amana/">Amānah vault</a>
+    <a href="/craft/">Craft room</a>
+    <a href="/craft/meme/">Craft · Meme (alt)</a>
+    <a href="/craft/tajweed/">Tajweed</a>
+  </div>
+  <p class="edu-chip">Educational only — not a fatwa</p>
 </section>
 
-<section class="cs-plaque cs-ladder-g2" data-g2-ladder="notes" data-cs-primary="0">
-  <p class="lead" style="margin:0;font-size:.9rem"><strong>Notes ladder</strong> · On-device notes · private vault lives in Amānah · Educational only — not a fatwa.</p>
-</section>
+<p class="edu-chip" style="text-align:center;margin:1.25rem 0">Educational only — not a fatwa. Verify with Qur’an · Sunnah · a local teacher.</p>
+<script id="notes-meme-inline-engine">
+/* Notes Meme Studio — fully inlined · educational only — not a fatwa */
 
-  <!-- Ledger of return · educational only — not a fatwa -->
-<section class="cs-plaque cs-plaque-glass" id="fiqh-quiz-card" data-port="notes" data-quiz-root="true" data-fetch-scope="quiz-only" data-isolate="true" data-rrra="notes" data-quiz-restored="1">
-  <div class="quiz-seal-head">
-    <h2 style="margin:0;color:var(--gold,#d4b45a)">🧠 Sharia IQ &amp; Daily Fiqh</h2>
-    <p class="td-src" style="font-size:.8rem;margin:.25rem 0 0">
-      <strong>Educational only — not a fatwa.</strong> Self-check quizzes; verify every answer with authentic sources.
-    </p>
-    <p class="siq-sub" style="margin:.2rem 0 0;font-size:.85rem;opacity:.9">Train the heart and mind · on-device bank · new draw every day</p>
-  </div>
-  <div class="quiz-seal-tabs" role="tablist">
-    <button type="button" class="quiz-seal-tab is-on" data-quiz-tab="daily">📚 Daily Fiqh</button>
-    <button type="button" class="quiz-seal-tab" data-quiz-tab="iq">🎯 Sharia IQ Test</button>
-  </div>
-  <div class="quiz-seal-panel is-on" data-quiz-panel="daily" id="quiz-seal-panel-daily">
-    <div class="quiz-seal-stats" aria-label="Progress">
-      <span class="quiz-pill gold" id="quiz-seal-streak">🔥 Streak 0</span>
-      <span class="quiz-pill" id="quiz-seal-today">Today 0/10</span>
-      <span class="quiz-pill green" id="quiz-seal-best">Best 0</span>
-      <span class="quiz-pill" id="quiz-seal-total">All-time 0</span>
-    </div>
-    <div class="quiz-seal-row" role="group" aria-label="Level">
-      <button type="button" class="quiz-chip is-on" data-quiz-level="beginner">Beginner</button>
-      <button type="button" class="quiz-chip" data-quiz-level="intermediate">Intermediate</button>
-      <button type="button" class="quiz-chip" data-quiz-level="advanced">Advanced</button>
-      <button type="button" class="quiz-chip" data-quiz-act="new-deck">↻ New unused deck</button>
-      <button type="button" class="quiz-chip" data-quiz-act="reset-seen">↺ Reset seen</button>
-    </div>
-    <div class="quiz-seal-row" role="group" aria-label="Topic">
-      <button type="button" class="quiz-chip is-on" data-quiz-topic="all">All</button>
-      <button type="button" class="quiz-chip" data-quiz-topic="Fiqh">Fiqh</button>
-      <button type="button" class="quiz-chip" data-quiz-topic="Tafseer">📖 Tafseer</button>
-      <button type="button" class="quiz-chip" data-quiz-topic="Seerah">🕊 Seerah</button>
-      <button type="button" class="quiz-chip" data-quiz-topic="Daily">Daily</button>
-    </div>
-    <div id="quiz-seal-question" class="quiz-seal-q">Loading question…</div>
-    <div id="quiz-seal-options" class="quiz-seal-opts"></div>
-    <div id="quiz-seal-feedback" class="quiz-seal-fb disc" aria-live="polite"></div>
-    <div class="quiz-seal-actions">
-      <button type="button" class="quiz-seal-btn" data-quiz-act="next">Next question</button>
-      <button type="button" class="quiz-seal-btn ghost" data-quiz-act="reset-today">Reset today</button>
-    </div>
-    <p class="disc">On-device bank only · educational only — not a fatwa.</p>
-  </div>
-  <div class="quiz-seal-panel" data-quiz-panel="iq" id="quiz-seal-panel-iq" hidden>
-    <p class="lead" style="margin:.3rem 0">Short self-check. Not a grade of īmān. Not a certificate.</p>
-    <div class="quiz-seal-stats">
-      <span class="quiz-pill" id="quiz-iq-score">Score 0</span>
-      <span class="quiz-pill" id="quiz-iq-qnum">Question 0</span>
-    </div>
-    <div id="quiz-seal-iq-box" class="quiz-seal-q">Tap Start for one question.</div>
-    <div id="quiz-seal-iq-opts" class="quiz-seal-opts"></div>
-    <div id="quiz-seal-iq-feedback" class="disc" aria-live="polite"></div>
-    <div class="quiz-seal-actions">
-      <button type="button" class="quiz-seal-btn" data-quiz-act="iq-start">Start</button>
-      <button type="button" class="quiz-seal-btn ghost" data-quiz-act="iq-next">Next</button>
-    </div>
-    <p class="disc">Educational only — not a fatwa.</p>
-  </div>
-</section>
+(function(w){
+  w.__NOTES_MEME_SOLO__="20261202SOLO";
+  ["calligClear","calligUndo","calligToggleGuide","calligSurprise","calligInit","calligDrawGuide","calligStart","calligMove","calligEnd"].forEach(function(n){
+    if(typeof w[n]!=="function") w[n]=function(){};
+  });
+})(window);
 
-<style id="quiz-seal-css">
-#fiqh-quiz-card[data-quiz-root="true"]{
-  display:block !important; isolation:isolate; position:relative; z-index:1;
-  min-height:14rem; margin:.75rem 0; padding:1.05rem 1.05rem 1rem;
-  border-radius:20px; border:1px solid rgba(232,197,71,.38);
-  background:
-    radial-gradient(120% 80% at 10% -10%, rgba(232,197,71,.14), transparent 50%),
-    linear-gradient(165deg,rgba(14,30,24,.97),rgba(8,16,12,.95));
-  box-shadow:0 14px 40px rgba(0,0,0,.28);
+/*! companion-notes-meme-callig-v1 */
+(function
+(w,d){
+  /* Calligraphy DOM removed from Notes — skip callig paths */
+  var __NOTES_NO_CALLIG__ = true;
+
+"use strict";
+if(w.__COMPANION_NOTES_MEME_CALLIG_V1__)return;
+w.__COMPANION_NOTES_MEME_CALLIG_V1__="20261202MC1";
+;
+w.memeState=memeState;
+var memeGreetIdx=0;
+var MEME_URDU_GREETINGS=w.MEME_URDU_GREETINGS||[];
+try{MEME_URDU_GREETINGS=[
+{kind:'morning',top:'اسلام علیکم',mid:'صبح بخیر',bottom:'سدا آباد رہیں سلامت رہیں مسکراتے رہیں',ameen:'آمین یا رب العالمین',en:'Assalamu alaikum · Good morning · May you stay prosperous, safe, and smiling'},
+{kind:'morning',top:'السلام علیکم ورحمۃ اللہ',mid:'صبح بخیر',bottom:'اللہ آپ کے دن کو خیروبرکت سے بھر دے',ameen:'آمین',en:'May Allah fill your day with goodness and barakah'},
+{kind:'morning',top:'اسلام علیکم',mid:'صبح بخیر',bottom:'اللہ آپ کی حفاظت کرے اور روزی میں برکت دے',ameen:'آمین یا اللہ',en:'May Allah protect you and bless your provision'},
+{kind:'morning',top:'السلام علیکم',mid:'نیک صبح',bottom:'اللہ دل کو سکون اور راستے کو روشن رکھے',ameen:'آمین',en:'May Allah grant the heart peace and light the path'},
+{kind:'morning',top:'اسلام علیکم',mid:'صبح بخیر',bottom:'شکر کے ساتھ نیا دن — اللہ مدد فرمائے',ameen:'آمین',en:'A new day with gratitude — may Allah help you'},
+{kind:'morning',top:'السلام علیکم',mid:'صبح بخیر و دعا',bottom:'اَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ',ameen:'رب العالمین',en:'We have entered morning and the dominion belongs to Allah'},
+{kind:'evening',top:'اسلام علیکم',mid:'شب بخیر',bottom:'اللہ آپ کو سکون والی رات دے',ameen:'آمین',en:'May Allah grant you a peaceful night'},
+{kind:'evening',top:'السلام علیکم',mid:'شب بخیر',bottom:'ہمارے اور آپ کے گناہ معاف فرما',ameen:'آمین یا رب',en:'May He forgive us and you'},
+{kind:'salam',top:'السلام علیکم ورحمۃ اللہ وبرکاتہ',mid:'دعا گو',bottom:'اللہ آپ کو خوش رکھے',ameen:'آمین',en:'Peace and mercy — may Allah keep you happy'},
+{kind:'salam',top:'اسلام علیکم',mid:'اللہ حافظ',bottom:'اللہ کی امان میں',ameen:'آمین',en:'Fi amanillah'}
+];
+var memeGreetIdx=0;; if(typeof MEME_URDU_GREETINGS!=="undefined")w.MEME_URDU_GREETINGS=MEME_URDU_GREETINGS;}catch(e){}
+function calligFont(){
+  var s=calligState.script||'naskh';
+  if(s==='kufi') return "700 120px 'Reem Kufi', sans-serif";
+  if(s==='ruqaa') return "700 120px 'Aref Ruqaa', serif";
+  if(s==='thuluth') return "700 130px 'Lateef', serif";
+  return "700 120px 'Amiri', 'Scheherazade New', serif";
 }
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-tab{
-  border-radius:999px;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.28);
-  color:#e8d5a3;padding:.38rem .85rem;font-weight:700;font-size:.8rem;cursor:pointer;
+w.calligFont=calligFont;
+function calligGetCtx(){
+  var c=document.getElementById('callig-canvas'); if(!c) return null;
+  return c.getContext('2d');
 }
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-tab.is-on{
-  background:linear-gradient(135deg,#1e7d5e,#0f5c45);color:#fff;border-color:rgba(232,197,71,.5);
+w.calligGetCtx=calligGetCtx;
+function calligDrawGuide(){
+  var c=document.getElementById('callig-canvas'); if(!c) return;
+  var ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.fillStyle='#f7f3eb';
+  ctx.fillRect(0,0,c.width,c.height);
+  /* baseline grid */
+  ctx.strokeStyle='rgba(13,79,60,0.12)';
+  ctx.lineWidth=1;
+  for(var y=40;y<c.height;y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(c.width,y); ctx.stroke(); }
+  if(calligState.guide){
+    ctx.save();
+    ctx.fillStyle='rgba(13,79,60,0.14)';
+    ctx.font=calligFont();
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.direction='rtl';
+    ctx.fillText(calligState.glyph||'ا', c.width/2, c.height/2);
+    ctx.restore();
+  }
+  /* redraw strokes */
+  (calligState.strokes||[]).forEach(function(st){
+    if(!st||st.length<2) return;
+    ctx.strokeStyle=st.ink||calligState.ink;
+    ctx.lineWidth=st.size||calligState.size;
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.beginPath();
+    ctx.moveTo(st[0].x, st[0].y);
+    for(var i=1;i<st.length;i++) ctx.lineTo(st[i].x, st[i].y);
+    ctx.stroke();
+  });
 }
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-panel[hidden]{display:none!important}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-stats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0;font-size:.8rem}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-pill{
-  display:inline-flex;align-items:center;padding:.25rem .55rem;border-radius:999px;
-  border:1px solid rgba(201,162,39,.3);background:rgba(0,0,0,.25);color:#e8d5a3;
+w.calligDrawGuide=calligDrawGuide;
+function calligPos(ev,c){
+  var r=c.getBoundingClientRect();
+  var t=(ev.touches&&ev.touches[0])||(ev.changedTouches&&ev.changedTouches[0])||ev;
+  var x=(t.clientX-r.left)*(c.width/r.width);
+  var y=(t.clientY-r.top)*(c.height/r.height);
+  return {x:x,y:y};
 }
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-pill.gold{border-color:rgba(232,197,71,.55);color:#f3e2a8}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-pill.green{border-color:rgba(64,140,110,.5);color:#b8e0c8}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-row{display:flex;flex-wrap:wrap;gap:.35rem;margin:.35rem 0}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-chip{
-  border-radius:999px;border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.22);
-  color:#e8d5a3;padding:.28rem .65rem;font-size:.75rem;font-weight:650;cursor:pointer;
+w.calligPos=calligPos;
+function calligStart(ev){
+  var c=document.getElementById('callig-canvas'); if(!c) return;
+  ev.preventDefault();
+  calligState.drawing=true;
+  var p=calligPos(ev,c);
+  calligState.cur=[{x:p.x,y:p.y}];
+  calligState.cur.ink=calligState.ink;
+  calligState.cur.size=calligState.size;
 }
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-chip.is-on{
-  background:rgba(30,125,94,.35);border-color:rgba(232,197,71,.45);color:#fff;
+w.calligStart=calligStart;
+function calligMove(ev){
+  if(!calligState.drawing) return;
+  var c=document.getElementById('callig-canvas'); if(!c) return;
+  ev.preventDefault();
+  var p=calligPos(ev,c);
+  var cur=calligState.cur; if(!cur) return;
+  cur.push(p);
+  var ctx=c.getContext('2d');
+  ctx.strokeStyle=calligState.ink;
+  ctx.lineWidth=calligState.size;
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  var n=cur.length;
+  if(n>=2){
+    ctx.beginPath();
+    ctx.moveTo(cur[n-2].x, cur[n-2].y);
+    ctx.lineTo(cur[n-1].x, cur[n-1].y);
+    ctx.stroke();
+  }
 }
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-q{font-weight:700;color:#f3e2a8;margin:.55rem 0 .4rem;line-height:1.45;font-size:1.02rem}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-opts{display:grid;gap:.35rem;margin:.4rem 0}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-opts button{
-  text-align:left;border-radius:12px;border:1px solid rgba(201,162,39,.35);
-  background:rgba(0,0,0,.28);color:#f0ebe3;padding:.55rem .7rem;cursor:pointer;font:inherit;
+w.calligMove=calligMove;
+function calligEnd(ev){
+  if(!calligState.drawing) return;
+  calligState.drawing=false;
+  if(calligState.cur && calligState.cur.length>1){
+    calligState.strokes.push(calligState.cur);
+  }
+  calligState.cur=null;
 }
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0}
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-btn{
-  border-radius:999px;border:1px solid rgba(201,162,39,.4);background:linear-gradient(135deg,#1e7d5e,#0f5c45);
-  color:#fff;padding:.4rem .85rem;font-weight:700;font-size:.82rem;cursor:pointer;
+w.calligEnd=calligEnd;
+function calligClear(){ calligState.strokes=[]; calligDrawGuide(); }
+w.calligClear=calligClear;
+function calligUndo(){ calligState.strokes.pop(); calligDrawGuide(); }
+w.calligUndo=calligUndo;
+function calligToggleGuide(){ calligState.guide=!calligState.guide; calligDrawGuide(); }
+w.calligToggleGuide=calligToggleGuide;
+function calligSetScript(v){ calligState.script=v||'naskh'; calligDrawGuide(); }
+w.calligSetScript=calligSetScript;
+function calligSetGlyph(v){ calligState.glyph=v||'ا'; calligDrawGuide(); }
+w.calligSetGlyph=calligSetGlyph;
+function calligSurprise(){
+  var glyphs=['ا','ب','ت','ك','ل','م','ن','ه','و','ي','الله','رحمن','رحيم','محمد','صبر','شكر'];
+  var scripts=['naskh','kufi','ruqaa','thuluth'];
+  calligState.glyph=glyphs[Math.floor(Math.random()*glyphs.length)];
+  calligState.script=scripts[Math.floor(Math.random()*scripts.length)];
+  var ge=document.getElementById('callig-glyph'); if(ge) ge.value=calligState.glyph.length<=2?calligState.glyph:'ا';
+  var se=document.getElementById('callig-script'); if(se) se.value=calligState.script;
+  calligState.strokes=[];
+  calligDrawGuide();
 }
-#fiqh-quiz-card[data-quiz-root="true"] .quiz-seal-btn.ghost{background:transparent;color:#e8d5a3}
-#fiqh-quiz-card[data-quiz-root="true"] .disc{font-size:.78rem;opacity:.85}
-</style>
-<section class="cs-plaque" id="ledger-return-card" data-cs-primary="0">
-  <div class="cs-plaque-head">
-    <span class="cs-ico" aria-hidden="true">☰</span>
-    <div>
-      
-<!-- P4e-f Bismillah · enrichment: added · visibility: seen -->
-<section class="p4-glory-rail" data-p4-tab="notes" data-enrichment="added">
-  <h2>Notes · content glory</h2>
-  <p class="lead">Ledger, study list, transmission draft — private study aids. Amānah stays its own room. Educational only — not a fatwa.</p>
-  <div class="p4-glory-chips">
-  <a href="#ledger-return-card">Ledger</a>
-  <a href="#notes-atelier-desk">Atelier</a>
-  <a href="#meme-section">Meme</a>
-  <a href="/amana/">Amānah room</a>
-</div>
-</section>
+w.calligSurprise=calligSurprise;
+function calligInit(){
+  var c=document.getElementById('callig-canvas'); if(!c) return;
+  calligDrawGuide();
+  c.onmousedown=calligStart; c.onmousemove=calligMove; c.onmouseup=calligEnd; c.onmouseleave=calligEnd;
+  c.ontouchstart=calligStart; c.ontouchmove=calligMove; c.ontouchend=calligEnd;
+}
+w.calligInit=calligInit;
+function memeDraw(){const canvas=memeGetCanvas();if(!canvas)return;const ctx=canvas.getContext('2d');const w=canvas.width;const h=canvas.height;ctx.clearRect(0,0,w,h);if(memeState.img){const iw=memeState.img.width;const ih=memeState.img.height;const scale=Math.max(w/iw,h/ih);const dw=iw*scale;const dh=ih*scale;const dx=(w-dw)/2;const dy=(h-dh)/2;ctx.drawImage(memeState.img,dx,dy,dw,dh);}else{const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,memeState.blankColor1||'#0f4c3a');g.addColorStop(1,memeState.blankColor2||'#1a2a22');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);if(!(memeState.top||memeState.mid||memeState.bottom||(document.getElementById('meme-top-input')||{}).value)){const light=/^#([fFeE]|[a-fA-F0-9][fFeE])/.test(memeState.blankColor1||'');ctx.fillStyle=light?'rgba(0,0,0,0.25)':'rgba(255,255,255,0.18)';ctx.font='600 20px Inter, system-ui, sans-serif';ctx.textAlign='center';ctx.fillText('Blank background — pick a color or add text',w/2,h/2);}}function drawCaption(text,yRatio,lineSize){const raw=(text||'').trim();if(!raw)return;const style=memeState.style||'outline';const outline=style==='none'?0:(style==='soft'?Math.max(1,memeState.outline*0.5):memeState.outline);const maxWidth=w*0.92;const baseSize=(lineSize!=null?lineSize:memeState.fontSize)||42;const paragraphs=raw.split(/\n+/).map(p=>p.trim()).filter(Boolean);const lines=[];paragraphs.forEach(para=>{const isArabic=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(para);const isRef=/^Qur[’']an\s+\d+/i.test(para)||/^\d+:\d+/.test(para)||/Bukhari|Muslim|Tirmidhi|Abu Dawud|Qur’an/i.test(para);const upper=!(isArabic||isRef||memeState.font==='serif'||memeState.font==='sans');const t=upper?para.toUpperCase():para;const fontSize=isRef?Math.max(14,Math.round(baseSize*0.55)):(isArabic?Math.max(baseSize,Math.round(baseSize*1.05)):baseSize);const stack=memeFontStack(memeState.font,isArabic);ctx.font=(isRef?'600 ':'700 ')+fontSize+'px '+stack;const words=t.split(/\s+/);let line='';words.forEach(word=>{const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push({text:line,fontSize:fontSize,arabic:isArabic,ref:isRef,stack:stack});line=word;}else{line=test;}});if(line)lines.push({text:line,fontSize:fontSize,arabic:isArabic,ref:isRef,stack:stack});});let blockH=0;lines.forEach(ln=>{blockH+=ln.fontSize*1.18;});let y=yRatio*h-blockH/2;lines.forEach(ln=>{const lh=ln.fontSize*1.18;y+=lh/2;ctx.font=(ln.ref?'600 ':'700 ')+ln.fontSize+'px '+ln.stack;ctx.direction=ln.arabic?'rtl':'ltr';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';let fill='#fff';let stroke='#000';if(style==='gold'){fill='#f5e6a8';stroke='#3d2a0a';}else if(style==='ink'){fill='#1a1a1a';stroke='rgba(255,255,255,0.35)';}else if(style==='soft'){fill='#fff';stroke='rgba(0,0,0,0.45)';}else if(style==='glass'){fill='rgba(255,255,255,0.92)';stroke='rgba(0,0,0,0.25)';}if(ln.ref&&style!=='ink')fill='rgba(255,255,220,0.95)';if(outline>0||style==='soft'){ctx.strokeStyle=stroke;ctx.lineWidth=Math.max(1.5,outline*(ln.ref?1.1:2));if(style==='soft'){ctx.shadowColor='rgba(0,0,0,0.55)';ctx.shadowBlur=8;ctx.shadowOffsetY=3;}ctx.strokeText(ln.text,w/2,y);}ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.fillStyle=fill;ctx.fillText(ln.text,w/2,y);y+=lh/2;});}if(typeof memeApplyGrade==='function')memeApplyGrade(ctx,w,h);
+drawCaption(memeState.top,memeState.topY,memeState.topSize||memeState.fontSize);drawCaption(memeState.mid,memeState.midY,memeState.midSize||memeState.fontSize);drawCaption(memeState.bottom,memeState.bottomY,memeState.bottomSize||memeState.fontSize);
+if(Number(memeState.vignette)>0){var vig=Number(memeState.vignette);var vg=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*0.2,w/2,h/2,Math.max(w,h)*0.72);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,'+(0.12+vig*0.65)+')');ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);}
 
-</div>
-  </div>
-  <p class="meme-host-note edu">Studio runs in its own Companion module (same isolation pattern as the banner). Expand for a taller canvas; open full page when you need desks roomy.</p>
-  <div class="meme-host-actions">
-    <button type="button" class="cs-btn" id="cs-meme-expand" data-meme-host-act="expand">Expand studio</button>
-    <a class="cs-btn" id="cs-meme-open-full" href="/companion/meme/" style="display:inline-block;margin-inline-start:.35rem;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(212,180,90,.4);text-decoration:none;color:inherit">Open full page</a>
-  </div>
-  </div>
-  <p id="cs-meme-host-status" class="meme-host-status edu" role="status"></p>
-  <p class="disc">Educational only — not a fatwa. Scenery preferred · no figurative people or animals in fetched backgrounds.</p>
-</section>
-</div>
+try{memePaintWatermark(ctx,w,h);}catch(e){}
+try{memeUpdateWmLink()}catch(e){}
+}
+w.memeDraw=memeDraw;
+function memeDownload(){
+  /* Pure file download only */
+  var canvas = memeGetCanvas();
+  if(!canvas){ alert('Canvas not ready'); return; }
+  try{ memeDraw(); }catch(e){}
+  var filename = 'clarity-meme-' + Date.now() + '.png';
 
-<h2>Ledger of return</h2>
-      <p class="lead">A private, on-device place to name slips and repairs — not a public score, not a fatwa file.</p>
-      <div class="cs-chip-row">
-        <span class="cs-chip">On-device</span>
-        <span class="cs-chip">Educational only</span>
-      </div>
-    </div>
-  </div>
-  <p class="disc">Pair with <strong>Tawbah Nasūḥah</strong> (Reflection) and <strong>Small deeds, steady days</strong> (Action). Write what you will stop, what you regret, what you will do next. If rights of people are involved, plan restoration.</p>
-  <label class="caf-label" for="cs-ledger-note">Today’s return note</label>
-  <textarea id="cs-ledger-note" class="caf-message" rows="4" maxlength="4000" placeholder="What I stop · what I regret · what I repair · one good that follows"></textarea>
-  <div class="caf-actions">
-    <button type="button" class="caf-btn caf-primary" id="cs-ledger-save">Save on device</button>
-  </div>
-  <p class="caf-status" id="cs-ledger-status" aria-live="polite"></p>
-  <p class="disc">Stored only in this browser’s local storage. Educational only — not a fatwa.</p>
-</section>
-<section class="cs-plaque" data-cs-path-only="seeker">
-  <div class="cs-plaque-head"><span class="cs-ico">◎</span><div>
-    <h2>One line is enough</h2>
-    <p class="lead">Write a single honest line. Allah is not impressed by long documents — He loves sincere return.</p>
-  </div></div>
-</section>
-<section class="cs-plaque" data-cs-path-only="new_muslim">
-  <div class="cs-plaque-head"><span class="cs-ico">◎</span><div>
-    <h2>Questions for a teacher</h2>
-    <p class="lead">Use this space also for questions to ask a local teacher — not the open internet alone.</p>
-  </div></div>
-</section>
-<section class="cs-plaque" data-cs-path-only="practicing">
-  <div class="cs-plaque-head"><span class="cs-ico">◎</span><div>
-    <h2>Weekly seal</h2>
-    <p class="lead">Once a week, reread your notes. Thank Allah for repairs; renew what still slips.</p>
-  </div></div>
-</section>
-<section class="cs-plaque" data-cs-path-only="dai">
-  <div class="cs-plaque-head"><span class="cs-ico">◎</span><div>
-    <h2>Transmission draft (private)</h2>
-    <p class="lead">Source · audience · adab limit. Keep drafts here before any public share.</p>
-  </div></div>
-</section>
+  function forceAnchorDownload(href, name){
+    var a = document.createElement('a');
+    a.href = href;
+    a.download = name;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ try{ document.body.removeChild(a); }catch(e){} }, 1500);
+  }
 
+  function fromDataUrl(){
+    try{
+      var data = canvas.toDataURL('image/png');
+      forceAnchorDownload(data, filename);
+    }catch(e){
+      alert('Download failed. Use 📤 Share, or open this page in Chrome/Safari (not an in-app browser).');
+    }
+  }
 
+  try{
+    if(canvas.toBlob){
+      canvas.toBlob(function(blob){
+        if(!blob){ fromDataUrl(); return; }
+        try{
+          var url = URL.createObjectURL(blob);
+          forceAnchorDownload(url, filename);
+          setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 4000);
+        }catch(e){ fromDataUrl(); }
+      }, 'image/png');
+      return;
+    }
+  }catch(e){}
+  fromDataUrl();
+}
+w.memeDownload=memeDownload;
+function memeSurpriseMe(){
+  try{
+    var ratios=['4:5','1:1','9:16','4:3','16:9'];
+    var grades=['night','warm','mist','parchment','none'];
+    var styles=['gold','outline','glass','soft','ink'];
+    var fonts=['serif','impact','arabic','sans'];
+    var r=ratios[Math.floor(Math.random()*ratios.length)];
+    var g=grades[Math.floor(Math.random()*grades.length)];
+    var s=styles[Math.floor(Math.random()*styles.length)];
+    var f=fonts[Math.floor(Math.random()*fonts.length)];
+    memeState.ratio=r;memeState.grade=g;memeState.style=s;memeState.font=f;
+    var base=Math.max(30, Math.min(44, (memeState.fontSize||36)));
+    memeState.fontSize=base;
+    memeState.topSize=base;
+    memeState.midSize=base;
+    memeState.bottomSize=Math.max(20, Math.round(base*0.82));
+    memeState.outline=Math.max(3, memeState.outline||4);
+    memeState.topY=0.16;memeState.midY=0.48;memeState.bottomY=0.80;
+    try{
+      ['top','mid','bottom'].forEach(function(k){
+        var el=document.getElementById('meme-size-'+k);
+        var lab=document.getElementById('meme-size-'+k+'-val');
+        var n=memeState[k+'Size'];
+        if(el)el.value=n; if(lab)lab.textContent=String(n);
+      });
+      var sizeEl=document.getElementById('meme-size'); if(sizeEl)sizeEl.value=base;
+      var lab=document.getElementById('meme-size-val'); if(lab)lab.textContent=String(base);
+      var outEl=document.getElementById('meme-outline'); if(outEl)outEl.value=memeState.outline;
+      var ol=document.getElementById('meme-outline-val'); if(ol)ol.textContent=String(memeState.outline);
+    }catch(e){}
+    var re=document.getElementById('meme-ratio'); if(re)re.value=r;
+    var ge=document.getElementById('meme-grade'); if(ge)ge.value=g;
+    var se=document.getElementById('meme-style'); if(se)se.value=s;
+    var fe=document.getElementById('meme-font'); if(fe){try{fe.value=f;}catch(e){}}
+    try{ if(typeof memeSetRatio==='function') memeSetRatio(r); }catch(e){}
+    try{ if(typeof memeSetGrade==='function') memeSetGrade(g); }catch(e){}
+    try{ if(typeof memeSetFont==='function') memeSetFont(f); }catch(e){ memeState.font=f; }
+    try{ if(typeof memeSetStyle==='function') memeSetStyle(s); }catch(e){ memeState.style=s; }
+    var packs=[
+      {top:'If I die tonight…',mid:'What light have I sent ahead?',bottom:'— Clarity'},
+      {top:'The grave is a long stay',mid:'Send light before you arrive',bottom:'Qur’an · Sunnah'},
+      {top:'Speak good — or remain silent',mid:'Whoever believes in Allah and the Last Day',bottom:'Bukhari · Muslim'},
+      {top:'Hasbiyallāhu wa niʿmal-wakīl',mid:'Allah is sufficient for us',bottom:'Qur’an 3:173'},
+      {top:'A small deed, done always',mid:'Is more beloved than a burst that dies',bottom:'Bukhari · Muslim'},
+      {top:'Lower the wing of mercy',mid:'To your parents — even if it is hard',bottom:'Qur’an 17:24'},
+      {top:'Remember the destroyer of pleasures',mid:'Then do one sincere deed now',bottom:'— Hadith'},
+      {top:'Rabbana atina fid-dunya hasanah',mid:'Wa fil-akhirati hasanah wa qina adhaban-nar',bottom:'Qur’an 2:201'}
+    ];
+    var pick=packs[Math.floor(Math.random()*packs.length)];
+    memeState.top=pick.top; memeState.mid=pick.mid; memeState.bottom=pick.bottom;
+    var t=document.getElementById('meme-top-input'); if(t)t.value=pick.top;
+    var m=document.getElementById('meme-mid-input'); if(m)m.value=pick.mid;
+    var b=document.getElementById('meme-bottom-input'); if(b)b.value=pick.bottom;
 
+    function finish(){
+      try{ if(typeof memePositionBoxes==='function') memePositionBoxes(); }catch(e){}
+      try{ if(typeof memeAutoFitSizes==='function') memeAutoFitSizes(); }catch(e){}
+      try{ memeDraw(); }catch(e){}
+      try{ memeUpdateWmLink(); }catch(e){}
+      try{
+        /* Only keys that exist in MEME_BG_POOLS */
+        if(typeof memeFetchBg==='function' && Math.random()>0.30){
+          var cats=['nature','flowers','holy','spirit'];
+          memeFetchBg(cats[Math.floor(Math.random()*cats.length)]);
+        } else if(typeof memeSetBlankColor==='function'){
+          var pairs=[['#0f4c3a','#1a2a22'],['#1a2830','#0c1410'],['#3d2a0a','#1a1208'],['#0d2137','#1a3a4a']];
+          var p=pairs[Math.floor(Math.random()*pairs.length)];
+          memeState.blankColor1=p[0]; memeState.blankColor2=p[1];
+          memeState.img=null; memeDraw();
+        }
+      }catch(e){}
+    }
 
-  
+    /* Optional live verse — silent if Journey not loaded (no alert during Surprise) */
+    try{
+      var hasVerse = (typeof currentJourneyVerse!=='undefined' && currentJourneyVerse && currentJourneyVerse.en);
+      if(hasVerse && typeof memeFillFromJourneyVerse==='function' && Math.random()>0.50){
+        var p1=memeFillFromJourneyVerse(true);
+        if(p1 && typeof p1.then==='function'){ p1.then(finish).catch(finish); }
+        else { setTimeout(finish, 400); }
+      } else {
+        finish();
+      }
+    }catch(e){ finish(); }
+  }catch(err){
+    console.warn('memeSurpriseMe', err);
+    try{ memeDraw(); }catch(e2){}
+  }
+}
+w.memeSurpriseMe=memeSurpriseMe;
+function memeFetchBg(kind){if(kind==='blank'){memeShowBlankPalette();return;}const pal=document.getElementById('meme-palette');if(pal)pal.style.display='none';const pool=MEME_BG_POOLS[kind];if(!pool||!pool.length)return;const btnIds={nature:'meme-nature-btn',flowers:'meme-flowers-btn',holy:'meme-holy-btn',spirit:'meme-spirit-btn',dynamic:'meme-dynamicbg-btn',night:'meme-night-btn',water:'meme-water-btn'};const btn=document.getElementById(btnIds[kind]||'');const labels={nature:'🌿 Nature',flowers:'🌸 Flowers',holy:'🕌 Holy places',spirit:'✨ Spiritual',dynamic:'🎬 Dynamic',night:'🌙 Night',water:'🌊 Water'};memeLastBgKind=kind;if(btn){btn.disabled=true;btn.textContent='Fetching…';}memeBgIdx[kind]=(memeBgIdx[kind]+1)%pool.length;const base=pool[memeBgIdx[kind]];const url=base+(base.indexOf('?')>=0?'&':'?')+'cb='+Date.now();const img=new Image();img.crossOrigin='anonymous';img.onload=function(){memeState.img=img;memeDraw();memeBumpUse(kind);if(btn){btn.disabled=false;btn.innerHTML=labels[kind]+' <span class="meme-use-count" id="meme-cnt-'+kind+'">'+(memeGetUses()[kind]||0)+'</span>';}};img.onerror=function(){memeLoadImageFromUrl(base,'Could not fetch image. Try again or pick another category.');memeBumpUse(kind);if(btn){btn.disabled=false;btn.innerHTML=labels[kind]+' <span class="meme-use-count" id="meme-cnt-'+kind+'">'+(memeGetUses()[kind]||0)+'</span>';}};img.src=url;}
+w.memeFetchBg=memeFetchBg;
+function memeGetCanvas(){return document.getElementById('meme-canvas');}
+w.memeGetCanvas=memeGetCanvas;
+function memeFitCanvasToStage(){const canvas=memeGetCanvas();const stage=document.getElementById('meme-stage');if(!canvas||!stage)return;const targetW=800;const targetH=600;if(canvas.width!==targetW||canvas.height!==targetH){canvas.width=targetW;canvas.height=targetH;}memePositionBoxes();memeDraw();}
+w.memeFitCanvasToStage=memeFitCanvasToStage;
+function memeFontStack(font, isArabic){
+  var f = font || 'arabic';
+  if(f==='impact') return 'Impact, Haettenschweiler, Arial Black, sans-serif';
+  if(f==='sans') return 'Inter, system-ui, sans-serif';
+  if(f==='serif') return "'Cormorant Garamond', Georgia, serif";
+  if(f==='kufi') return "'Reem Kufi', 'Scheherazade New', sans-serif";
+  if(f==='ruqaa') return "'Aref Ruqaa', 'Amiri', serif";
+  if(f==='thuluth') return "'Lateef', 'Scheherazade New', serif";
+  if(f==='diwani') return "'Cairo', 'Amiri', sans-serif";
+  if(f==='naskh') return "'Amiri', 'Noto Naskh Arabic', serif";
+  /* default arabic / naskh */
+  return "'Scheherazade New', 'Amiri', 'Noto Naskh Arabic', serif";
+}
+w.memeFontStack=memeFontStack;
+function memeNightQuote(){
+  memeState.grade='night';
+  memeState.style='gold';
+  memeState.ratio='4:5';
+  memeState.topY=0.22;memeState.midY=0.5;memeState.bottomY=0.82;memeState.topSize=36;memeState.midSize=32;memeState.bottomSize=22;memeState.fontSize=32;try{['top','mid','bottom'].forEach(function(k){var el=document.getElementById('meme-size-'+k);var lab=document.getElementById('meme-size-'+k+'-val');var n=memeState[k+'Size'];if(el)el.value=n;if(lab)lab.textContent=String(n);});}catch(e){}
+  var ge=document.getElementById('meme-grade');if(ge)ge.value='night';
+  var se=document.getElementById('meme-style');if(se)se.value='gold';
+  var re=document.getElementById('meme-ratio');if(re)re.value='4:5';
+  if(typeof memeSetRatio==='function')memeSetRatio('4:5');
+  var nightLines=[
+    ['If I die tonight…','What light did I send ahead?','— Clarity'],
+    ['The grave is a long stay.','Send light before you arrive.','Qur’an · Sunnah'],
+    ['Remember the destroyer of pleasures.','Then do one deed now.','— Hadith'],
+    ['Hasbiyallāhu wa niʿmal-wakīl','Allah is sufficient for us.','Qur’an 3:173']
+  ];
+  var pick=nightLines[Math.floor(Math.random()*nightLines.length)];
+  memeState.top=pick[0];memeState.mid=pick[1];memeState.bottom=pick[2];
+  var t=document.getElementById('meme-top-input');if(t)t.value=pick[0];
+  var m=document.getElementById('meme-mid-input');if(m)m.value=pick[1];
+  var b=document.getElementById('meme-bottom-input');if(b)b.value=pick[2];
+  memePositionBoxes&&memePositionBoxes();
+  memeDraw();
+}
+w.memeNightQuote=memeNightQuote;
+async function memeSharePng(){
+  /* Explicit share button path */
+  var canvas=memeGetCanvas(); if(!canvas) return;
+  try{ memeDraw(); }catch(e){}
+  try{
+    var blob=await memeCanvasToBlob(canvas);
+    var filename='clarity-meme-'+Date.now()+'.png';
+    var file=null;
+    try{ file=new File([blob], filename, {type:'image/png'}); }catch(e){}
+    if(navigator.share){
+      if(file && navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({ files:[file], title:'Clarity meme', text:'See more: clarity-dawah.fyi' });
+        return;
+      }
+      await navigator.share({ title:'Clarity meme', text:'clarity-dawah.fyi', url:(location.origin||'https://clarity-dawah.fyi')+'/#meme' });
+      return;
+    }
+  }catch(e){ if(e && e.name==='AbortError') return; }
+  return memeDownload();
+}
+w.memeSharePng=memeSharePng;
+async function memeCopyPng(){
+  var canvas=memeGetCanvas(); if(!canvas) return;
+  try{ memeDraw(); }catch(e){}
+  try{
+    var blob=await memeCanvasToBlob(canvas);
+    if(navigator.clipboard&&window.ClipboardItem){
+      await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+      alert('PNG copied — paste into WhatsApp, Telegram, or a post.');
+      return;
+    }
+  }catch(e){}
+  try{
+    await memeDownload();
+  }catch(e2){
+    alert('Could not copy or download in this browser. Use Share, or open in Safari/Chrome.');
+  }
+}
+w.memeCopyPng=memeCopyPng;
+function memeSetRatio(r){
+  try{
+    var st=document.getElementById('meme-stage');
+    if(st){
+      var ar={'4:3':'4/3','1:1':'1/1','4:5':'4/5','9:16':'9/16','16:9':'16/9'};
+      st.style.aspectRatio=(ar[r]||ar['4:3']);
+    }
+  }catch(e){}
 
-  <section class="cs-plaque" data-cs-primary="0">
-    <div class="cs-plaque-head">
-      <span class="cs-ico" aria-hidden="true">🔐</span>
-      <div>
-        <h2>Amānah is its own room</h2>
-        <p class="lead">Passphrase-protected notes, dayn tracking, and heir guidance open at Amānah. Clarity does not store your passphrase.</p>
-        <div class="cs-actions">
-          <a class="cs-btn" href="/amana/">Open Amānah room →</a>
-        </div>
-        <p class="disc">Educational only — not a fatwa.</p>
-      </div>
-    </div>
-  </section>
+  memeState.ratio=r||'4:3';
+  var canvas=memeGetCanvas();if(!canvas)return;
+  var base=720;
+  var map={'4:3':[720,540],'1:1':[720,720],'4:5':[720,900],'9:16':[720,1280],'16:9':[960,540]};
+  var dim=map[memeState.ratio]||map['4:3'];
+  canvas.width=dim[0];canvas.height=dim[1];
+  memePositionBoxes&&memePositionBoxes();
+  memeDraw();
+}
+w.memeSetRatio=memeSetRatio;
+function memeSetFont(v){memeState.font=v||'impact';memeDraw();}
+w.memeSetFont=memeSetFont;
+function memeSetStyle(v){memeState.style=v||'outline';if(v==='none')memeState.outline=0;else if(v==='outline'&&memeState.outline<2)memeState.outline=4;const outEl=document.getElementById('meme-outline');if(outEl)outEl.value=memeState.outline;const lab=document.getElementById('meme-outline-val');if(lab)lab.textContent=String(memeState.outline);memeDraw();}
+w.memeSetStyle=memeSetStyle;
+function memePositionBoxes(){const map=[['meme-box-top',memeState.topY],['meme-box-mid',memeState.midY],['meme-box-bottom',memeState.bottomY]];map.forEach(function(pair){const box=document.getElementById(pair[0]);if(!box)return;box.style.top=(pair[1]*100)+'%';box.style.bottom='auto';box.style.transform='translate(-50%, -50%)';});}
+w.memePositionBoxes=memePositionBoxes;
+function memeUpdateWmLink(){
+  var site = 'https://clarity-dawah.fyi/';
+  try{
+    if(location.protocol.indexOf('http')===0 && location.host){
+      site = location.origin + '/';
+    }
+  }catch(e){}
+  var el = document.getElementById('meme-wm-link');
+  if(!el) return;
+  el.href = site;
+  el.target = '_blank';
+  el.rel = 'noopener noreferrer';
+  el.title = 'Open ' + site;
+  el.setAttribute('aria-label', 'Open Clarity website');
+  el.style.zIndex = '200';
+  el.style.pointerEvents = 'auto';
+  el.onclick = null;
+  el.ontouchend = null;
+  var lab = el.querySelector('.wm-hit-label');
+  if(lab) lab.textContent = (location.host || 'clarity-dawah.fyi');
+  var noteA = document.querySelector('.meme-wm-note a');
+  if(noteA){
+    noteA.href = site;
+    noteA.target = '_blank';
+    noteA.rel = 'noopener noreferrer';
+    noteA.textContent = 'Open site ↗';
+    noteA.onclick = null;
+  }
+}
+w.memeUpdateWmLink=memeUpdateWmLink;
+function memeInitDrag(){const stage=document.getElementById('meme-stage');if(!stage)return;const idMap={top:'meme-box-top',mid:'meme-box-mid',bottom:'meme-box-bottom'};function startDrag(which,clientY){memeState.dragging=which;const box=document.getElementById(idMap[which]);if(box)box.classList.add('dragging');moveDrag(clientY);}function moveDrag(clientY){if(!memeState.dragging)return;const rect=stage.getBoundingClientRect();let y=(clientY-rect.top)/rect.height;y=Math.max(0.06,Math.min(0.86,y));if(memeState.dragging==='top')memeState.topY=y;else if(memeState.dragging==='mid')memeState.midY=y;else memeState.bottomY=y;memePositionBoxes();memeDraw();}function endDrag(){if(!memeState.dragging)return;const box=document.getElementById(idMap[memeState.dragging]);if(box)box.classList.remove('dragging');memeState.dragging=null;}['top','mid','bottom'].forEach(which=>{const box=document.getElementById(idMap[which]);if(!box)return;const handle=box.querySelector('.meme-drag-handle');if(!handle)return;handle.addEventListener('pointerdown',(e)=>{e.preventDefault();handle.setPointerCapture(e.pointerId);startDrag(which,e.clientY);});handle.addEventListener('pointermove',(e)=>{if(memeState.dragging===which)moveDrag(e.clientY);});handle.addEventListener('pointerup',endDrag);handle.addEventListener('pointercancel',endDrag);});}
+w.memeInitDrag=memeInitDrag;
+function memeApplyGreetingToCanvas(d,withFlowers){
+  if(!d)return;
+  memeState.font='arabic';
+  memeState.style='gold';
+  memeState.grade=withFlowers?'none':'night';
+  memeState.ratio='4:5';
+  memeState.fontSize=36;
+  memeState.topSize=40;memeState.midSize=44;memeState.bottomSize=28;
+  memeState.outline=3;
+  memeState.topY=0.14;memeState.midY=0.28;memeState.bottomY=0.78;
+  var top=d.top||'اسلام علیکم';
+  var mid=d.mid||'صبح بخیر';
+  var bot=(d.bottom||'')+(d.ameen?'\n'+d.ameen:'');
+  memeState.top=top;memeState.mid=mid;memeState.bottom=bot;
+  var t=document.getElementById('meme-top-input');if(t)t.value=top;
+  var m=document.getElementById('meme-mid-input');if(m)m.value=mid;
+  var b=document.getElementById('meme-bottom-input');if(b)b.value=bot;
+  var re=document.getElementById('meme-ratio');if(re)re.value='4:5';
+  var fe=document.getElementById('meme-font');if(fe){try{fe.value='arabic';}catch(e){}}
+  var se=document.getElementById('meme-style');if(se){try{se.value='gold';}catch(e){}}
+  try{if(typeof memeSetRatio==='function')memeSetRatio('4:5');}catch(e){}
+  try{if(typeof memeSetFont==='function')memeSetFont('arabic');}catch(e){}
+  try{if(typeof memeSetStyle==='function')memeSetStyle('gold');}catch(e){}
+  try{if(typeof memePositionBoxes==='function')memePositionBoxes();}catch(e){}
+  function drawNow(){try{memeDraw();}catch(e){}try{memeUpdateWmLink();}catch(e){}}
+  if(withFlowers){
+    try{
+      if(typeof memeFetchBg==='function'){
+        memeFetchBg('flowers');
+        setTimeout(drawNow,700);
+      } else {
+        memeState.img=null;
+        memeState.blankColor1='#0a0a0a';memeState.blankColor2='#1a1210';
+        drawNow();
+      }
+    }catch(e){memeState.blankColor1='#0a0a0a';memeState.blankColor2='#1a1210';memeState.img=null;drawNow();}
+  } else {
+    memeState.img=null;
+    memeState.blankColor1='#050505';memeState.blankColor2='#121212';
+    memeState.grade='none';
+    drawNow();
+  }
+  try{
+    var prev=document.getElementById('meme-urdu-preview');
+    if(prev)prev.innerHTML='<div style="direction:rtl;text-align:right;font-family:Scheherazade New,Amiri,serif;line-height:1.7"><div style="font-size:1.15rem">'+top+'</div><div style="font-size:1.35rem;color:var(--accent);font-weight:700">'+mid+'</div><div style="font-size:.95rem">'+bot.replace(/\n/g,'<br>')+'</div><div style="font-size:.8rem;opacity:.8;margin-top:.35rem;direction:ltr;text-align:left">'+(d.en||'')+'</div></div>';
+  }catch(e){}
+}
+w.memeApplyGreetingToCanvas=memeApplyGreetingToCanvas;
+function memeUrduMorningGreeting(){
+  var d=memePickGreeting('morning');
+  if(!d){alert('Greeting pack missing');return;}
+  memeApplyGreetingToCanvas(d,true);
+}
+w.memeUrduMorningGreeting=memeUrduMorningGreeting;
+function memeUrduEveningGreeting(){
+  var d=memePickGreeting('evening');
+  if(!d)d=memePickGreeting('salam');
+  memeApplyGreetingToCanvas(d,false);
+}
+w.memeUrduEveningGreeting=memeUrduEveningGreeting;
+function memeUrduSalamGreeting(){
+  var d=memePickGreeting('salam');
+  if(!d)d=memePickGreeting('morning');
+  memeApplyGreetingToCanvas(d,true);
+}
+w.memeUrduSalamGreeting=memeUrduSalamGreeting;
+function memePickGreeting(kind){
+  var pool=(typeof MEME_URDU_GREETINGS!=='undefined'?MEME_URDU_GREETINGS:[]).filter(function(x){return !kind||x.kind===kind||(kind==='morning'&&x.kind==='morning');});
+  if(!pool.length&&typeof MEME_URDU_GREETINGS!=='undefined')pool=MEME_URDU_GREETINGS.slice();
+  if(!pool.length)return null;
+  var d=pool[memeGreetIdx%pool.length];
+  memeGreetIdx++;
+  return d;
+}
+w.memePickGreeting=memePickGreeting;
+function memeCanvasToBlob(canvas){
+  return new Promise(function(resolve, reject){
+    try{
+      if(canvas.toBlob){
+        canvas.toBlob(function(b){ if(b) resolve(b); else reject(new Error('toBlob empty')); }, 'image/png');
+      } else {
+        var data=canvas.toDataURL('image/png');
+        var arr=data.split(','); var mime=(arr[0].match(/:(.*?);/)||[])[1]||'image/png';
+        var bin=atob(arr[1]); var u=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+        resolve(new Blob([u],{type:mime}));
+      }
+    }catch(e){ reject(e); }
+  });
+}
+w.memeCanvasToBlob=memeCanvasToBlob;
+function memeIsInAppBrowser(){
+  var ua=(navigator.userAgent||'').toLowerCase();
+  return /twitter|x\.com|fbav|fban|instagram|line\//i.test(ua) ||
+    (/iphone|ipad|ipod|android/i.test(ua) && !/safari/i.test(ua) && /applewebkit/i.test(ua) && /crios|fxios|edgios|opios|linkedin|tiktok/i.test(ua));
+}
+w.memeIsInAppBrowser=memeIsInAppBrowser;
+function memeLoadImageFromUrl(url,onFailMsg){if(!url){memeState.img=null;memeDraw();return;}const img=new Image();img.crossOrigin='anonymous';img.onload=function(){memeState.img=img;memeDraw();};img.onerror=function(){if(onFailMsg)alert(onFailMsg);else alert('Could not load image. Try another background option.');};img.src=url;}
+w.memeLoadImageFromUrl=memeLoadImageFromUrl;
+function memeApplyGrade(ctx,w,h){
+  var g=memeState.grade||'none';
+  if(g==='none')return;
+  ctx.save();
+  if(g==='warm'){
+    ctx.fillStyle='rgba(180,100,40,0.18)';ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation='soft-light';
+    ctx.fillStyle='rgba(255,200,120,0.12)';ctx.fillRect(0,0,w,h);
+  } else if(g==='night'){
+    ctx.fillStyle='rgba(10,40,30,0.35)';ctx.fillRect(0,0,w,h);
+    var grd=ctx.createRadialGradient(w*0.5,h*0.35,20,w*0.5,h*0.5,w*0.7);
+    grd.addColorStop(0,'rgba(60,120,90,0.12)');grd.addColorStop(1,'rgba(0,0,0,0.45)');
+    ctx.fillStyle=grd;ctx.fillRect(0,0,w,h);
+  } else if(g==='parchment'){
+    ctx.fillStyle='rgba(240,220,180,0.22)';ctx.fillRect(0,0,w,h);
+  } else if(g==='mist'){
+    var v=ctx.createRadialGradient(w/2,h/2,h*0.2,w/2,h/2,h*0.75);
+    v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,0.42)');
+    ctx.fillStyle=v;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='rgba(200,220,210,0.08)';ctx.fillRect(0,0,w,h);
+  }
+  ctx.restore();
+}
+w.memeApplyGrade=memeApplyGrade;
+function memeAutoFitSizes(){
+  /* Scale top/mid/bottom font sizes from text length so full translations fit */
+  function fit(text, base, min){
+    var t=String(text||'').trim(); if(!t) return base;
+    var len=t.length;
+    var lines=Math.max(1, (t.match(/\n/g)||[]).length+1);
+    var n=base;
+    if(len>40) n=Math.min(n, base-2);
+    if(len>70) n=Math.min(n, base-6);
+    if(len>110) n=Math.min(n, base-10);
+    if(len>160) n=Math.min(n, base-14);
+    if(len>220) n=Math.min(n, base-18);
+    if(lines>=3) n=Math.min(n, n-2);
+    if(lines>=5) n=Math.min(n, n-4);
+    return Math.max(min||16, Math.round(n));
+  }
+  var top=memeState.top||''; var mid=memeState.mid||''; var bot=memeState.bottom||'';
+  var ts=fit(top, /[\u0600-\u06FF]/.test(top)?36:32, 18);
+  var ms=fit(mid, 28, 16);
+  var bs=fit(bot, 24, 15);
+  memeState.topSize=ts; memeState.midSize=ms; memeState.bottomSize=bs; memeState.fontSize=ms;
+  try{
+    [['top',ts],['mid',ms],['bottom',bs]].forEach(function(p){
+      var el=document.getElementById('meme-size-'+p[0]);
+      var lab=document.getElementById('meme-size-'+p[0]+'-val');
+      if(el)el.value=p[1]; if(lab)lab.textContent=String(p[1]);
+    });
+    var sizeEl=document.getElementById('meme-size'); if(sizeEl)sizeEl.value=ms;
+  }catch(e){}
+}
+w.memeAutoFitSizes=memeAutoFitSizes;
+function memeFetchNature(){memeFetchBg('nature');}
+w.memeFetchNature=memeFetchNature;
 
-  <section class="cs-plaque" data-cs-primary="0">
-    <div class="cs-plaque-head">
-      <span class="cs-ico" aria-hidden="true">📝</span>
-      <div>
-        <h2>Quick note</h2>
-        <p class="lead">One line for your own record on this device.</p>
-      </div>
-    </div>
-    <label class="caf-label" for="cs-quick-note">Your note</label>
-    <textarea id="cs-quick-note" class="caf-message" rows="4" maxlength="4000" placeholder="What do you want waiting in the next ṣalāh — or the grave?"></textarea>
-    <div class="caf-actions">
-      <button type="button" class="caf-btn caf-primary" id="cs-note-save">Save on device</button>
-    </div>
-    <p class="caf-status" id="cs-note-status" aria-live="polite"></p>
-  </section>
+function notesMemeCalligBoot(){
+  try{ if(typeof calligInit==="function") calligInit(); }catch(e){}
+  try{
+    if(typeof memeFitCanvasToStage==="function") memeFitCanvasToStage();
+    if(typeof memeDraw==="function") memeDraw();
+    if(typeof memeInitDrag==="function") memeInitDrag();
+  }catch(e2){}
+}
+d.addEventListener("clarity:tab-mounted", function(ev){
+  var t=(ev.detail&&ev.detail.tab)||"";
+  if(!t||t==="notes") setTimeout(notesMemeCalligBoot, 100);
+});
+if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(notesMemeCalligBoot, 250); });
+else setTimeout(notesMemeCalligBoot, 250);
+w.ClarityNotesMemeCallig={version:"20261202MC1", boot:notesMemeCalligBoot};
+})(window, document);
 
-  <section class="cs-plaque" data-cs-primary="0">
-    <div class="cs-plaque-head">
-      <span class="cs-ico" aria-hidden="true">📚</span>
-      <div>
-        <h2>Study list (not a fatwa)</h2>
-        <ul class="cs-list">
-          <li>List debts and trusts before any gift or wasiyyah share.</li>
-          <li>Learn the one-third wasiyyah ceiling and farāʾiḍ heirs.</li>
-          <li>Write clear notes for those you leave behind — confirm with a local scholar and, where needed, a solicitor.</li>
-          <li>Janazah wishes guide the living; burial follows local Muslim practice and law.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+(function(){
+  function go(){
+    try {
+      if(typeof window.memeDraw==="function"){ try{ window.memeDraw(); }catch(e){} }
+      if(typeof window.memeInit==="function"){ try{ window.memeInit(); }catch(e){} }
+      /* many builds auto-init on DOMContentLoaded */
+      var c=document.getElementById("meme-canvas");
+      if(c && !c.__notesMemeNudge){
+        c.__notesMemeNudge=1;
+        try { if(typeof memePositionBoxes==="function") memePositionBoxes(); }catch(e){}
+        try { if(typeof memeDraw==="function") memeDraw(); }catch(e){}
+      }
+    }catch(e){}
+  }
+  go();
+  [100,400,1200,2500].forEach(function(ms){ setTimeout(go,ms); });
+  document.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="notes"){ go(); setTimeout(go,300); };
+  });
+})();
+</script>
 
-  <div class="cs-plaque" data-cs-path-only="seeker">
-    <div class="cs-plaque-head"><span class="cs-ico">◎</span><div>
-      <h2>Seeker emphasis</h2>
-      <p class="lead">Write one line you want waiting in the grave.</p>
-    </div></div>
-  </div>
-  <div class="cs-plaque" data-cs-path-only="new_muslim">
-    <div class="cs-plaque-head"><span class="cs-ico">◎</span><div>
-      <h2>New Muslim emphasis</h2>
-      <p class="lead">Note a question for a local teacher — not the internet alone.</p>
-    </div></div>
-  </div>
-  <div class="cs-plaque" data-cs-path-only="practicing">
-    <div class="cs-plaque-head"><span class="cs-ico">◎</span><div>
-      <h2>Daily emphasis</h2>
-      <p class="lead">Log a debt of thanks or a trust to settle.</p>
-    </div></div>
-  </div>
-  <div class="cs-plaque" data-cs-path-only="dai">
-    <div class="cs-plaque-head"><span class="cs-ico">◎</span><div>
-      <h2>Daʿi emphasis</h2>
-      <p class="lead">Draft a transmission note: source · audience · adab limit.</p>
-    </div></div>
-  </div>
-
-  <details class="cs-more">
-    <summary>Room charter pointer</summary>
-    <p class="lead">Full companion charter lives under <strong>About</strong>. Vault crypto and heirs tooling stay in Amānah — never merged into University grades.</p>
-  </details>
-
-
-<div data-rrra="notes" class="card card-notes"><h2 data-i18n="notes_title">📝 Clarity Notes</h2><p style="font-size:0.94rem; margin-bottom:0.75rem;" data-i18n="notes_desc">A quiet place to write, remember, and send light ahead. Notes stay on this device — nothing is uploaded. Tag by section, write in Markdown, and optionally mark a reflection for the grave.</p><div class="notes-shell" id="notes-shell"><div class="notes-list-pane" id="notes-list-pane"><div class="notes-list-toolbar"><input type="text" class="notes-search" id="notes-search" placeholder="Search notes… (/ )" autocomplete="off" oninput="notesSetQuery(this.value)"><div class="notes-toolbar-row"><button type="button" onclick="notesCreate()">＋ New</button><button type="button" class="btn-secondary" onclick="notesExport()" title="Download notes JSON">⬇ Export</button><button type="button" class="btn-secondary" onclick="document.getElementById('notes-import-file').click()" title="Import notes JSON">⬆ Import</button><input type="file" id="notes-import-file" accept="application/json,.json" hidden onchange="notesImport(event)"><button type="button" class="btn-secondary" onclick="notesRestoreSeed()" title="Restore starter library">↺ Seed</button></div></div><div class="notes-tag-filter" id="notes-tag-filter"></div><div class="notes-list" id="notes-list" role="listbox" aria-label="Notes"></div></div><div class="notes-editor-pane" id="notes-editor-pane"><div id="notes-editor-empty" class="notes-empty" style="display:none"><div style="font-size:2rem">✒️</div><p><strong>No note selected</strong></p><p>Create a new note or pick one from the list.<br>Tip: press <kbd>Ctrl</kbd>+<kbd>N</kbd> for a blank page.</p><button type="button" onclick="notesCreate()">New note</button></div><div id="notes-editor-active" style="display:none; flex-direction:column; flex:1; min-height:0;"><div class="notes-editor-toolbar"><div class="notes-view-toggle" role="group" aria-label="View mode"><button type="button" id="nv-edit" onclick="notesSetView('edit')">Edit</button><button type="button" id="nv-split" onclick="notesSetView('split')">Split</button><button type="button" id="nv-preview" onclick="notesSetView('preview')">Preview</button></div><select id="notes-tag-select" onchange="notesUpdateField('tag', this.value)" title="Section tag"><option value="">Tag…</option><option value="Guide">Guide</option><option value="Journey">Journey</option><option value="Commands">Commands</option><option value="Quran">Quran</option><option value="Tafseer">Tafseer</option><option value="Tajweed">Tajweed</option><option value="Seerah">Seerah</option><option value="Lectures">Lectures</option><option value="Grave">Grave</option><option value="Practice">Practice</option><option value="Guidance">Guidance</option><option value="Reflection">Reflection</option></select><button type="button" class="btn-soft" onclick="notesToggleGrave()" id="notes-grave-btn" title="Mark as light for the grave">🌙 Grave</button><button type="button" class="btn-secondary" onclick="notesRequestDelete()" title="Delete note">🗑</button></div><input type="text" class="notes-title-input" id="notes-title" placeholder="Title" oninput="notesUpdateField('title', this.value)"><div class="notes-body-area edit-only" id="notes-body-area"><textarea class="notes-body-input" id="notes-body" placeholder="Write in Markdown… reflections, ayat, goals for the day." oninput="notesUpdateField('body', this.value)"></textarea><div class="notes-md-preview" id="notes-preview" aria-live="polite"></div></div><div class="notes-status"><span id="notes-save-status">Ready · stays on this device</span><span id="notes-char-count"></span><button type="button" class="notes-save-now" id="notes-save-now" onclick="notesSaveNow()">Save note</button><span id="notes-grave-status"></span></div></div></div></div><p class="notes-hint">Shortcuts: <kbd>Ctrl/⌘ N</kbd> new · <kbd>Ctrl/⌘ S</kbd> save · <kbd>/</kbd> search · <kbd>Ctrl/⌘ E</kbd> cycle view · <kbd>Esc</kbd> clear search. Everything stays on this device. Tasks on Today can open a dated deed note here.</p></div>
 </article>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<link rel="stylesheet" href="/companion/assets/companion-notes-meme-callig-v1.css?v=20261202MQ"/>
-
-<script src="/companion/assets/companion-notes-fix-v1.js?v=20261202MQ"></script>
-<script src="/companion/modules/notes/notes-quiz-seal-v3.js?v=20261201UF"></script>
-<script src="/companion/assets/companion-notes-meme-callig-v1.js?v=20261202MQ"></script>
-
 </body>
 </html>
