@@ -6,7 +6,7 @@
 (function (w, d) {
   "use strict";
   if (w.__COMPANION_NOTES_FIX_V1__) return;
-  w.__COMPANION_NOTES_FIX_V1__ = "20261201UF";
+  w.__COMPANION_NOTES_FIX_V1__ = "20261202MQ";
 
   var KEY = "clarity_companion_notes_v1";
   var state = {
@@ -399,6 +399,14 @@
   }
 
   function quietDualQuiz() {
+    /* NOTES-MQ: never hide quiz-seal question/options */
+    try {
+      var q = d.getElementById("quiz-seal-question");
+      var o = d.getElementById("quiz-seal-options");
+      if (q) { q.style.removeProperty("display"); q.removeAttribute("hidden"); }
+      if (o) { o.style.removeProperty("display"); o.removeAttribute("hidden"); }
+    } catch (e0) {}
+
     try {
       var cards = d.querySelectorAll("#fiqh-quiz-card");
       if (cards.length > 1) {
