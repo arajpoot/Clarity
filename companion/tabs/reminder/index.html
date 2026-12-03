@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM01-REMINDER-LADDER"/>
+<meta name="clarity-build" content="CM01-REMINDER-QUIZ-L4"/>
 <title>Reminder · Companion · Clarity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -514,7 +514,7 @@
     <li><strong>L1 · Foundations</strong> — Commands · Asmāʾ · Āyah · Hear &amp; obey · Ḥadīth spark · Name of the Prophet ﷺ</li>
     <li><strong>L2 · Revelation &amp; Sīrah</strong> — Tafsīr studio · Seerah moments · Timeline · Nasab · Prophets’ stories · Path &amp; Ilm</li>
     <li><strong>L3 · Character</strong> — Prophetic character card</li>
-    <li><strong>L4 · Iḥsān</strong> — One-minute deepen</li>
+    <li><strong>L4 · Check &amp; Iḥsān</strong> — Sharia IQ · Daily Fiqh · one-minute deepen</li>
     <li><strong>L5 · Tools</strong> — Craft room doors (not duplicated workshops)</li>
   </ol>
   <p class="edu-chip" style="margin-top:.55rem">Shariah-compliant shelf order · seek knowledge with sincerity · verify with Qur’an, Sunnah, and a local teacher</p>
@@ -997,10 +997,103 @@
   </div>
 </section>
 
+<section class="cs-plaque rp-ladder-banner" data-path-min="seeker" style="padding:.55rem .85rem;border-style:dashed">
+  <p style="margin:0;font-weight:700;color:#e8d5a3;font-size:.92rem">L4 · Knowledge check</p>
+  <p style="margin:.2rem 0 0;font-size:.8rem;opacity:.9">Self-check what this shelf taught — not a grade of īmān · educational only — not a fatwa.</p>
+</section>
+
+<style id="rp-quiz-inline-css">
+#fiqh-quiz-card .quiz-seal-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+#fiqh-quiz-card .quiz-seal-tab,#fiqh-quiz-card .quiz-chip{
+  border-radius:999px;border:1px solid rgba(201,162,39,.35);padding:.3rem .65rem;
+  background:rgba(0,0,0,.25);color:#e8d5a3;cursor:pointer;font-size:.8rem
+}
+#fiqh-quiz-card .quiz-seal-tab.is-on,#fiqh-quiz-card .quiz-chip.is-on{
+  border-color:#c9a227;background:rgba(201,162,39,.2)
+}
+#fiqh-quiz-card .quiz-seal-opts{display:flex;flex-direction:column;gap:.4rem;margin:.5rem 0}
+#fiqh-quiz-card .quiz-seal-opts button,#fiqh-quiz-card .quiz-opt{
+  text-align:start;padding:.55rem .75rem;border-radius:10px;
+  border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.28);color:inherit;cursor:pointer
+}
+#fiqh-quiz-card .quiz-seal-q{font-size:1rem;line-height:1.45;margin:.5rem 0;color:#f0e6d0}
+#fiqh-quiz-card .quiz-seal-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+#fiqh-quiz-card .quiz-seal-btn{
+  border-radius:999px;border:1px solid rgba(47,173,120,.45);padding:.4rem .85rem;
+  background:rgba(20,60,45,.4);color:#e8f0ea;cursor:pointer;font-weight:650
+}
+#fiqh-quiz-card .quiz-seal-btn.ghost{border-color:rgba(201,162,39,.35);background:transparent;color:#e8d5a3}
+#fiqh-quiz-card .quiz-pill{display:inline-block;margin:.15rem;padding:.2rem .5rem;border-radius:999px;
+  border:1px solid rgba(120,140,130,.4);font-size:.75rem}
+#fiqh-quiz-card .quiz-seal-panel[hidden]{display:none!important}
+#fiqh-quiz-card .quiz-seal-panel.is-on{display:block!important}
+</style>
+
+<section data-path-min="seeker" class="cs-plaque cs-plaque-glass" id="fiqh-quiz-card" data-port="reminder" data-quiz-root="true" data-fetch-scope="quiz-only" data-isolate="true" data-rrra="reminder" data-quiz-restored="1">
+  <span class="rp-chip">L4 · Check</span>
+  <div class="quiz-seal-head">
+    <h2 style="margin:0;color:var(--gold,#d4b45a)">🧠 Sharia IQ &amp; Daily Fiqh</h2>
+    <p class="td-src" style="font-size:.8rem;margin:.25rem 0 0">
+      <strong>Educational only — not a fatwa.</strong> Self-check quizzes; verify every answer with authentic sources.
+    </p>
+    <p class="siq-sub" style="margin:.2rem 0 0;font-size:.85rem;opacity:.9">Train the heart and mind · on-device bank · new draw every day</p>
+  </div>
+  <div class="quiz-seal-tabs" role="tablist">
+    <button type="button" class="quiz-seal-tab is-on" data-quiz-tab="daily">📚 Daily Fiqh</button>
+    <button type="button" class="quiz-seal-tab" data-quiz-tab="iq">🎯 Sharia IQ Test</button>
+  </div>
+  <div class="quiz-seal-panel is-on" data-quiz-panel="daily" id="quiz-seal-panel-daily">
+    <div class="quiz-seal-stats" aria-label="Progress">
+      <span class="quiz-pill gold" id="quiz-seal-streak">🔥 Streak 0</span>
+      <span class="quiz-pill" id="quiz-seal-today">Today 0/10</span>
+      <span class="quiz-pill green" id="quiz-seal-best">Best 0</span>
+      <span class="quiz-pill" id="quiz-seal-total">All-time 0</span>
+    </div>
+    <div class="quiz-seal-row" role="group" aria-label="Level">
+      <button type="button" class="quiz-chip is-on" data-quiz-level="beginner">Beginner</button>
+      <button type="button" class="quiz-chip" data-quiz-level="intermediate">Intermediate</button>
+      <button type="button" class="quiz-chip" data-quiz-level="advanced">Advanced</button>
+      <button type="button" class="quiz-chip" data-quiz-act="new-deck">↻ New unused deck</button>
+      <button type="button" class="quiz-chip" data-quiz-act="reset-seen">↺ Reset seen</button>
+    </div>
+    <div class="quiz-seal-row" role="group" aria-label="Topic">
+      <button type="button" class="quiz-chip is-on" data-quiz-topic="all">All</button>
+      <button type="button" class="quiz-chip" data-quiz-topic="Fiqh">Fiqh</button>
+      <button type="button" class="quiz-chip" data-quiz-topic="Tafseer">📖 Tafseer</button>
+      <button type="button" class="quiz-chip" data-quiz-topic="Seerah">🕊 Seerah</button>
+      <button type="button" class="quiz-chip" data-quiz-topic="Daily">Daily</button>
+    </div>
+    <div id="quiz-seal-question" class="quiz-seal-q">Loading question…</div>
+    <div id="quiz-seal-options" class="quiz-seal-opts"></div>
+    <div id="quiz-seal-feedback" class="quiz-seal-fb disc" aria-live="polite"></div>
+    <div class="quiz-seal-actions">
+      <button type="button" class="quiz-seal-btn" data-quiz-act="next">Next question</button>
+      <button type="button" class="quiz-seal-btn ghost" data-quiz-act="reset-today">Reset today</button>
+    </div>
+    <p class="disc">On-device bank only · educational only — not a fatwa.</p>
+  </div>
+  <div class="quiz-seal-panel" data-quiz-panel="iq" id="quiz-seal-panel-iq" hidden>
+    <p class="lead" style="margin:.3rem 0">Short self-check. Not a grade of īmān. Not a certificate.</p>
+    <div class="quiz-seal-stats">
+      <span class="quiz-pill" id="quiz-iq-score">Score 0</span>
+      <span class="quiz-pill" id="quiz-iq-qnum">Question 0</span>
+    </div>
+    <div id="quiz-seal-iq-box" class="quiz-seal-q">Tap Start for one question.</div>
+    <div id="quiz-seal-iq-opts" class="quiz-seal-opts"></div>
+    <div id="quiz-seal-iq-feedback" class="disc" aria-live="polite"></div>
+    <div class="quiz-seal-actions">
+      <button type="button" class="quiz-seal-btn" data-quiz-act="iq-start">Start</button>
+      <button type="button" class="quiz-seal-btn ghost" data-quiz-act="iq-next">Next</button>
+    </div>
+    <p class="disc">Educational only — not a fatwa.</p>
+  </div>
+</section>
+
+
 
 <!-- ladder:L4 · Iḥsān -->
 <section class="cs-plaque rp-ladder-banner" data-path-min="seeker" style="padding:.55rem .85rem;border-style:dashed">
-  <p style="margin:0;font-weight:700;color:#e8d5a3;font-size:.92rem">L4 · Iḥsān</p>
+  <p style="margin:0;font-weight:700;color:#e8d5a3;font-size:.92rem">L4 · Check · then Iḥsān</p>
   <p style="margin:.2rem 0 0;font-size:.8rem;opacity:.9">A short act of excellence — not a score of īmān.</p>
 </section>
 
@@ -1135,6 +1228,260 @@
   }, true);
 })();
 </script>
+<script id="rp-quiz-inline-engine">
+/* Reminder L4 · full quiz seal inlined — educational only — not a fatwa */
+/*! notes-quiz-seal-v3 · ported from Reminder · isolated · no ayah API · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  w.__NOTES_QUIZ_SEAL_V3__ = "20261202REM-INLINE";
+
+  var BANK = [
+    { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh", level: "beginner" },
+    { q: "What is the first pillar of Islam?", opts: ["Shahāda", "Zakāh", "Hajj", "Ṣawm"], a: 0, topic: "Fiqh", level: "beginner" },
+    { q: "Zakāh is primarily…", opts: ["Optional tip only", "Worship and purification of wealth", "A secular tax", "Only in Ramadan"], a: 1, topic: "Fiqh", level: "beginner" },
+    { q: "Al-Fātiḥah is recited in…", opts: ["Only Jumuʿah", "Every unit of the prayer", "Once a year", "Only in Ramadan"], a: 1, topic: "Fiqh", level: "beginner" },
+    { q: "Wudu includes washing the…", opts: ["Hands, face, arms, head-wipe, feet", "Only hands", "Only face", "Only feet"], a: 0, topic: "Fiqh", level: "beginner" },
+    { q: "A ṣaḥīḥ report is…", opts: ["Always a personal fatwa", "A graded authentic report — still not your fatwa", "Always weak", "Unrelated to Sunnah"], a: 1, topic: "Seerah", level: "intermediate" },
+    { q: "The Prophet ﷺ is described as a mercy to…", opts: ["One tribe only", "The worlds", "Traders only", "Scholars only"], a: 1, topic: "Seerah", level: "beginner" },
+    { q: "Niyyah (intention) for worship is…", opts: ["Irrelevant", "In the heart; essential to sincerity", "Must always be shouted", "Only for Hajj"], a: 1, topic: "Daily", level: "beginner" },
+    { q: "The Qur’an was revealed in…", opts: ["Persian", "Arabic", "Greek", "Latin"], a: 1, topic: "Tafseer", level: "beginner" },
+    { q: "Translation of the Qur’an is…", opts: ["Equal to full tafsīr", "A door to meaning — not the whole house", "A fatwa", "Unnecessary"], a: 1, topic: "Tafseer", level: "intermediate" },
+    { q: "When the text does not settle a point, one should…", opts: ["Invent a ruling online", "Ask a trusted teacher; this page does not issue a verdict", "Ignore the issue forever", "Treat a quiz answer as law"], a: 1, topic: "Tafseer", level: "intermediate" },
+    { q: "Educational quizzes on this page are…", opts: ["A grade of īmān", "Self-check only — not a fatwa", "An ijāzah", "Legal advice"], a: 1, topic: "Daily", level: "beginner" },
+    { q: "Seeking help through patience and prayer is mentioned in connection with…", opts: ["Qur’an 2:153 (theme)", "Only sports", "Only business", "Never in the Qur’an"], a: 0, topic: "Tafseer", level: "intermediate" },
+    { q: "Ghibah (backbiting) is…", opts: ["Recommended", "Mentioning your brother with what he dislikes (as in the known ḥadīth theme)", "Always allowed online", "Only about non-Muslims"], a: 1, topic: "Daily", level: "advanced" },
+    { q: "Before deep tafsīr study, a careful path is…", opts: ["Skip Arabic entirely", "Text → word help → short tafsīr → one deed", "Only watch long playlists", "Argue first"], a: 1, topic: "Tafseer", level: "advanced" },
+    { q: "Jumuʿah prayer replaces…", opts: ["All five prayers that day", "The Dhuhr prayer for those obligated to attend (general rule — ask a teacher for details)", "Only Maghrib", "Only Fajr"], a: 1, topic: "Fiqh", level: "intermediate" }
+  ];
+
+  var state = {
+    i: 0, today: 0, best: 0, total: 0, streak: 0,
+    level: "beginner", topic: "all", answered: false,
+    iqScore: 0, iqN: 0, seen: {}
+  };
+
+  function root() { return d.getElementById("fiqh-quiz-card"); }
+  function q$(sel) { var r = root(); return r ? r.querySelector(sel) : null; }
+  function q$$(sel) { var r = root(); return r ? Array.prototype.slice.call(r.querySelectorAll(sel)) : []; }
+
+  function filtered() {
+    return BANK.filter(function (x) {
+      var lvlOk = !state.level || state.level === "all" || x.level === state.level ||
+        (state.level === "intermediate" && x.level !== "advanced") ||
+        (state.level === "beginner" && x.level === "beginner");
+      var topOk = state.topic === "all" || x.topic === state.topic;
+      return lvlOk && topOk;
+    });
+  }
+
+  function pick() {
+    var list = filtered();
+    if (!list.length) list = BANK;
+    var tries = 0;
+    while (tries < list.length) {
+      var item = list[state.i % list.length];
+      var key = item.q;
+      if (!state.seen[key] || tries === list.length - 1) {
+        state.seen[key] = true;
+        return item;
+      }
+      state.i++;
+      tries++;
+    }
+    return list[0];
+  }
+
+  function showTab(name) {
+    q$$("[data-quiz-tab]").forEach(function (b) {
+      b.classList.toggle("is-on", b.getAttribute("data-quiz-tab") === name);
+    });
+    q$$("[data-quiz-panel]").forEach(function (p) {
+      var on = p.getAttribute("data-quiz-panel") === name;
+      p.hidden = !on;
+      p.classList.toggle("is-on", on);
+    });
+  }
+
+  function stats() {
+    if (q$("#quiz-seal-streak")) q$("#quiz-seal-streak").textContent = "🔥 Streak " + state.streak;
+    if (q$("#quiz-seal-today")) q$("#quiz-seal-today").textContent = "Today " + state.today + "/10";
+    if (q$("#quiz-seal-best")) q$("#quiz-seal-best").textContent = "Best " + state.best;
+    if (q$("#quiz-seal-total")) q$("#quiz-seal-total").textContent = "All-time " + state.total;
+    if (q$("#quiz-iq-score")) q$("#quiz-iq-score").textContent = "Score " + state.iqScore;
+    if (q$("#quiz-iq-qnum")) q$("#quiz-iq-qnum").textContent = "Question " + state.iqN;
+  }
+
+  function renderDaily() {
+    var item = pick();
+    state.answered = false;
+    var q = q$("#quiz-seal-question");
+    var opts = q$("#quiz-seal-options");
+    var fb = q$("#quiz-seal-feedback");
+    if (!q || !opts) return;
+    q.textContent = item.q;
+    opts.innerHTML = "";
+    if (fb) fb.textContent = "";
+    item.opts.forEach(function (label, idx) {
+      var b = d.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (state.answered) return;
+        state.answered = true;
+        var okAns = idx === item.a;
+        b.style.borderColor = okAns ? "#3d9b6e" : "#a55";
+        if (okAns) {
+          state.today++;
+          state.total++;
+          state.streak++;
+          if (state.today > state.best) state.best = state.today;
+        } else {
+          state.streak = 0;
+        }
+        if (fb) {
+          fb.textContent = okAns
+            ? "Correct — educational only, not a fatwa."
+            : "Not quite — review with Qur’an, Sunnah, and a teacher. Educational only — not a fatwa.";
+        }
+        stats();
+      });
+      opts.appendChild(b);
+    });
+    stats();
+  }
+
+  function renderIq() {
+    state.iqN++;
+    var list = filtered();
+    if (!list.length) list = BANK;
+    var item = list[(state.i + state.iqN) % list.length];
+    var box = q$("#quiz-seal-iq-box");
+    var opts = q$("#quiz-seal-iq-opts");
+    var fb = q$("#quiz-seal-iq-feedback");
+    if (!box || !opts) return;
+    box.textContent = item.q;
+    opts.innerHTML = "";
+    if (fb) fb.textContent = "";
+    item.opts.forEach(function (label, idx) {
+      var b = d.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var okAns = idx === item.a;
+        b.style.borderColor = okAns ? "#3d9b6e" : "#a55";
+        if (okAns) state.iqScore++;
+        if (fb) {
+          fb.textContent = okAns
+            ? "Correct — educational only, not a fatwa."
+            : "Review with authentic sources. Educational only — not a fatwa.";
+        }
+        stats();
+      });
+      opts.appendChild(b);
+    });
+    stats();
+  }
+
+  function setLevel(lvl) {
+    state.level = lvl;
+    q$$("[data-quiz-level]").forEach(function (b) {
+      b.classList.toggle("is-on", b.getAttribute("data-quiz-level") === lvl);
+    });
+    state.i = 0;
+    state.seen = {};
+    renderDaily();
+  }
+  function setTopic(topic) {
+    state.topic = topic;
+    q$$("[data-quiz-topic]").forEach(function (b) {
+      b.classList.toggle("is-on", b.getAttribute("data-quiz-topic") === topic);
+    });
+    state.i = 0;
+    state.seen = {};
+    renderDaily();
+  }
+
+  function bind() {
+    var r = root();
+    if (!r || r._quizSealV3) return;
+    r._quizSealV3 = true;
+    /* UF: no capture stopPropagation on root — was freezing shell clicks */
+    r.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var tab = t.closest("[data-quiz-tab]");
+      if (tab) { showTab(tab.getAttribute("data-quiz-tab")); return; }
+      var lvl = t.closest("[data-quiz-level]");
+      if (lvl) { setLevel(lvl.getAttribute("data-quiz-level")); return; }
+      var topic = t.closest("[data-quiz-topic]");
+      if (topic) { setTopic(topic.getAttribute("data-quiz-topic")); return; }
+      var act = t.closest("[data-quiz-act]");
+      if (!act) return;
+      var a = act.getAttribute("data-quiz-act");
+      if (a === "next") { state.i++; renderDaily(); }
+      else if (a === "reset-today") { state.today = 0; state.streak = 0; stats(); }
+      else if (a === "new-deck") { state.i = Math.floor(Math.random() * BANK.length); state.seen = {}; renderDaily(); }
+      else if (a === "reset-seen") { state.seen = {}; state.i = 0; state.total = 0; state.today = 0; state.streak = 0; renderDaily(); }
+      else if (a === "iq-start") { state.iqScore = 0; state.iqN = 0; renderIq(); }
+      else if (a === "iq-next") { renderIq(); }
+    });
+  }
+
+  function neutralizeGlobals() {
+    ["siqShow","fqSetLevel","fqSetTopic","fqForceNewDeck","fqResetSeenDecks","fqNext",
+     "fqResetToday","fqLogDailyProgress","fqShowDailyLog","siqStart","siqShowDailyLog",
+     "fqFetchOnlineDeck","fqUseStoredOnly","siqFetchOnlineBank"].forEach(function (name) {
+      w[name] = function () { return false; };
+    });
+  }
+
+  function boot() {
+    if (!root()) return;
+    neutralizeGlobals();
+    bind();
+    showTab("daily");
+    renderDaily();
+  }
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = "";
+    try { tab = String((ev && ev.detail && ev.detail.tab) || "").toLowerCase(); } catch (e) {}
+    if (!tab || tab === "reminder" || tab === "notes") setTimeout(boot, 50);
+  });
+})(window, document);
+
+(function(){
+  function go(){
+    try {
+      var root=document.getElementById("fiqh-quiz-card");
+      if(!root) return;
+      /* seal self-boots on DOMContentLoaded; nudge if already past */
+      if(window.__NOTES_QUIZ_SEAL_V3__){
+        var q=document.getElementById("quiz-seal-question");
+        if(q && (!q.textContent || /Loading/i.test(q.textContent))){
+          try {
+            var ev=new Event("DOMContentLoaded");
+            document.dispatchEvent(ev);
+          } catch(e){}
+        }
+      }
+    } catch(e){}
+  }
+  go();
+  [80,250,700,1500,3000].forEach(function(ms){ setTimeout(go,ms); });
+  document.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="reminder"){ go(); setTimeout(go,200); setTimeout(go,900); }
+  });
+})();
+</script>
+
 <script id="rp-seerah-inline-engine">
 /* Reminder-only Seerah engine — inlined so mount-fortify RUN_INLINE executes it */
 /*! companion-reminder-seerah-v1.js
@@ -1425,6 +1772,7 @@
 
 <script src="/companion/assets/companion-asma-enrich-v1.js?v=20261201ASMA3"></script>
 <script src="/companion/assets/companion-asma-deep-v1.js?v=20261202ASMA4"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
