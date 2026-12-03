@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
-<meta name="clarity-build" content="CM01-NOTES-MEME-WIRE"/>
+<meta name="clarity-build" content="CM01-NOTES-MEME-WIRE2"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
 <style id="notes-meme-inline-css">
@@ -1881,14 +1881,14 @@ window.memeGetCanvas=memeGetCanvas;
 })();
 </script>
 
+
 <script id="notes-meme-wire-v1">
-/* Wire Meme Studio to on-tab banks + public Quran API — no Journey/Commands tab required */
+/* Meme wire v2 — single pill row · hardened PNG · no Journey tab */
 (function(w,d){
   "use strict";
-  if(w.__NOTES_MEME_WIRE_V1__) return;
-  w.__NOTES_MEME_WIRE_V1__="20261203W1";
+  /* allow re-bind after mount but never duplicate pills */
+  w.__NOTES_MEME_WIRE_V1__="20261203W2";
 
-  /* Educational sample banks — not a fatwa */
   var VERSE_BANK=[
     {ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",en:"In the name of Allah, the Entirely Merciful, the Especially Merciful.",ref:"Qur’an 1:1"},
     {ar:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",en:"Indeed, with hardship comes ease.",ref:"Qur’an 94:6"},
@@ -1896,8 +1896,8 @@ window.memeGetCanvas=memeGetCanvas;
     {ar:"وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ",en:"And We have not sent you, [O Muhammad], except as a mercy to the worlds.",ref:"Qur’an 21:107"},
     {ar:"فَاذْكُرُونِي أَذْكُرْكُمْ",en:"So remember Me; I will remember you.",ref:"Qur’an 2:152"},
     {ar:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",en:"Allah does not charge a soul except [with that within] its capacity.",ref:"Qur’an 2:286"},
-    {ar:"وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ",en:"And cooperate in righteousness and piety.",ref:"Qur’an 5:2"},
-    {ar:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",en:"Indeed, Allah is with the patient.",ref:"Qur’an 2:153"}
+    {ar:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",en:"Indeed, Allah is with the patient.",ref:"Qur’an 2:153"},
+    {ar:"وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ",en:"And cooperate in righteousness and piety.",ref:"Qur’an 5:2"}
   ];
   var HADITH_BANK=[
     {ar:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",en:"Actions are but by intention.",ref:"Bukhārī 1 · Muslim 1907 · ṣaḥīḥ"},
@@ -1913,18 +1913,16 @@ window.memeGetCanvas=memeGetCanvas;
     {ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا ارْكَعُوا وَاسْجُدُوا",en:"O you who have believed, bow and prostrate.",ref:"Qur’an 22:77"}
   ];
   var NAME_BANK=[
-    {ar:"الرَّحْمَٰنُ",en:"Ar-Raḥmān — The Entirely Merciful",ref:"Asmāʾ · 1"},
-    {ar:"الرَّحِيمُ",en:"Ar-Raḥīm — The Especially Merciful",ref:"Asmāʾ · 2"},
+    {ar:"الرَّحْمَٰنُ",en:"Ar-Raḥmān — The Entirely Merciful",ref:"Asmāʾ"},
+    {ar:"الرَّحِيمُ",en:"Ar-Raḥīm — The Especially Merciful",ref:"Asmāʾ"},
     {ar:"الْغَفُورُ",en:"Al-Ghafūr — The Continually Forgiving",ref:"Asmāʾ"},
     {ar:"الْوَدُودُ",en:"Al-Wadūd — The Loving",ref:"Asmāʾ"}
   ];
-
   var vi=0,hi=0,ci=0,ni=0;
 
+  function $(id){ return d.getElementById(id); }
   function setLayers(top, mid, bot){
-    var t=d.getElementById("meme-top-input");
-    var m=d.getElementById("meme-mid-input");
-    var b=d.getElementById("meme-bottom-input");
+    var t=$("meme-top-input"), m=$("meme-mid-input"), b=$("meme-bottom-input");
     if(t) t.value=top||"";
     if(m) m.value=mid||"";
     if(b) b.value=bot||"";
@@ -1938,122 +1936,199 @@ window.memeGetCanvas=memeGetCanvas;
       if(typeof w.memeDraw==="function") w.memeDraw();
     }catch(e){}
   }
+  function applyVerse(v){ if(v) setLayers(v.ar||"", v.en||"", v.ref||""); }
 
-  function applyVerse(v){
-    if(!v) return;
-    setLayers(v.ar||"", v.en||"", v.ref||"");
-  }
-
-  /* Fetch random āyah from api.alquran.cloud (CORS-friendly) */
   async function fetchRandomAyah(){
     try{
       var n=Math.floor(Math.random()*6236)+1;
       var res=await fetch("https://api.alquran.cloud/v1/ayah/"+n+"/editions/quran-uthmani,en.sahih");
       if(!res.ok) throw new Error("net");
       var data=await res.json();
-      var ed=(data.data&&data.data.editions)||data.data||[];
+      var ed=(data.data&&data.data.editions)||[];
       var ar="", en="", ref="";
       if(Array.isArray(ed)){
         ed.forEach(function(x){
           if(x.edition&&/uthmani/i.test(x.edition.identifier||"")) ar=x.text||ar;
-          if(x.edition&&/en\.sahih|sahih/i.test(x.edition.identifier||"")) en=x.text||en;
-          if(x.surah&&x.numberInSurah) ref="Qur’an "+(x.surah.number||"")+":"+x.numberInSurah;
+          if(x.edition&&/sahih/i.test(x.edition.identifier||"")) en=x.text||en;
+          if(x.surah&&x.numberInSurah) ref="Qur’an "+x.surah.number+":"+x.numberInSurah;
         });
-        if(!ar && ed[0]) ar=ed[0].text||"";
-        if(!en && ed[1]) en=ed[1].text||"";
-      } else if(data.data&&data.data.text){
-        ar=data.data.text; ref="Ayah "+n;
       }
-      if(!ar && !en) throw new Error("empty");
+      if(!ar&&!en) throw new Error("empty");
       return {ar:ar,en:en,ref:ref||("Ayah "+n)};
     }catch(e){
       return VERSE_BANK[(vi++)%VERSE_BANK.length];
     }
   }
 
-  async function fillVerse(quiet){
-    var btn=d.getElementById("meme-fill-verse-btn")||d.querySelector('[onclick*="Journey"]');
-    if(btn){ btn.disabled=true; try{btn.dataset.prev=btn.textContent; btn.textContent="Loading…";}catch(e){} }
+  async function fillVerse(){
+    var btn=$("meme-wire-verse-online");
+    if(btn){ btn.disabled=true; btn.textContent="…"; }
+    try{ applyVerse(await fetchRandomAyah()); }
+    finally{ if(btn){ btn.disabled=false; btn.textContent="📖 Verse online"; } }
+  }
+  function fillBank(){ applyVerse(VERSE_BANK[(vi++)%VERSE_BANK.length]); }
+  function fillHadith(){
+    var h=HADITH_BANK[(hi++)%HADITH_BANK.length];
+    setLayers(h.ar,h.en,h.ref+" · educational only");
+  }
+  function fillCmd(){ var c=CMD_BANK[(ci++)%CMD_BANK.length]; setLayers(c.ar,c.en,c.ref); }
+  function fillAsma(){ var n=NAME_BANK[(ni++)%NAME_BANK.length]; setLayers(n.ar,n.en,n.ref); }
+
+  w.memeFillFromJourneyVerse=function(){ return fillVerse(); };
+  w.memeFillFromCommand=function(){ fillCmd(); };
+  w.memeFillVerseOnline=fillVerse;
+  w.memeFillHadith=fillHadith;
+  w.memeFillAsma=fillAsma;
+  w.memeFillBankVerse=fillBank;
+
+  /* ===== HARD PNG DOWNLOAD ===== */
+  function canvasEl(){
+    return $("meme-canvas") || d.querySelector("#meme-section canvas") || d.querySelector("canvas#meme-canvas");
+  }
+  function forceDownload(href, name){
+    var a=d.createElement("a");
+    a.setAttribute("href", href);
+    a.setAttribute("download", name||("clarity-meme-"+Date.now()+".png"));
+    a.style.position="fixed"; a.style.left="-9999px";
+    d.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ try{ d.body.removeChild(a); }catch(e){} }, 2000);
+  }
+  function hardDownload(){
+    var canvas=canvasEl();
+    if(!canvas){ try{ alert("Canvas not ready"); }catch(e){} return; }
+    try{ if(typeof w.memeDraw==="function") w.memeDraw(); }catch(e){}
+    var filename="clarity-meme-"+Date.now()+".png";
+    /* 1) toBlob + object URL */
     try{
-      var v=await fetchRandomAyah();
-      applyVerse(v);
-    } finally {
-      if(btn){ btn.disabled=false; try{btn.textContent=btn.dataset.prev||"📖 Verse";}catch(e){} }
+      if(typeof canvas.toBlob==="function"){
+        canvas.toBlob(function(blob){
+          if(!blob){
+            try{ forceDownload(canvas.toDataURL("image/png"), filename); }catch(e){}
+            return;
+          }
+          try{
+            var url=URL.createObjectURL(blob);
+            forceDownload(url, filename);
+            setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 8000);
+          }catch(e){
+            try{ forceDownload(canvas.toDataURL("image/png"), filename); }catch(e2){}
+          }
+        }, "image/png");
+        return;
+      }
+    }catch(e){}
+    /* 2) dataURL */
+    try{ forceDownload(canvas.toDataURL("image/png"), filename); return; }catch(e){}
+    try{ alert("Download blocked in this browser. Try Share or another browser."); }catch(e){}
+  }
+  async function hardShare(){
+    var canvas=canvasEl(); if(!canvas) return;
+    try{ if(typeof w.memeDraw==="function") w.memeDraw(); }catch(e){}
+    var filename="clarity-meme-"+Date.now()+".png";
+    try{
+      var blob=await new Promise(function(res,rej){
+        if(!canvas.toBlob) return rej();
+        canvas.toBlob(function(b){ b?res(b):rej(); }, "image/png");
+      });
+      var file=null;
+      try{ file=new File([blob], filename, {type:"image/png"}); }catch(e){}
+      if(navigator.share && file && navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], title:"Clarity meme", text:"clarity-dawah.fyi"});
+        return;
+      }
+      var url=URL.createObjectURL(blob);
+      forceDownload(url, filename);
+      setTimeout(function(){ try{ URL.revokeObjectURL(url);}catch(e){} }, 8000);
+    }catch(e){ hardDownload(); }
+  }
+  w.memeDownload=hardDownload;
+  w.memeSharePng=hardShare;
+  w.memeCopyPng=function(){
+    var canvas=canvasEl(); if(!canvas) return;
+    try{ if(typeof w.memeDraw==="function") w.memeDraw(); }catch(e){}
+    if(canvas.toBlob && navigator.clipboard && w.ClipboardItem){
+      canvas.toBlob(async function(blob){
+        try{
+          await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
+        }catch(e){ hardDownload(); }
+      }, "image/png");
+    } else hardDownload();
+  };
+
+  function purgeDupPills(){
+    var all=d.querySelectorAll("[data-meme-wire-pills]");
+    if(all.length<=1) return;
+    for(var i=1;i<all.length;i++){
+      try{ all[i].parentNode.removeChild(all[i]); }catch(e){}
     }
   }
 
-  function fillCommand(){
-    var c=CMD_BANK[(ci++)%CMD_BANK.length];
-    setLayers(c.ar, c.en, c.ref);
-  }
-  function fillHadith(){
-    var h=HADITH_BANK[(hi++)%HADITH_BANK.length];
-    setLayers(h.ar, h.en, h.ref+" · educational only — not a fatwa");
-  }
-  function fillName(){
-    var n=NAME_BANK[(ni++)%NAME_BANK.length];
-    setLayers(n.ar, n.en, n.ref);
-  }
-  function fillBankVerse(){
-    applyVerse(VERSE_BANK[(vi++)%VERSE_BANK.length]);
-  }
-
-  /* Override monolith wirings that expect Journey / Commands tabs */
-  w.memeFillFromJourneyVerse=function(quiet){ return fillVerse(quiet); };
-  w.memeFillFromCommand=function(){ fillCommand(); };
-  w.memeFillVerseOnline=fillVerse;
-  w.memeFillHadith=fillHadith;
-  w.memeFillAsma=fillName;
-  w.memeFillBankVerse=fillBankVerse;
-
-  function injectPills(){
-    var row=d.querySelector("#meme-section .meme-toolbar, #meme-section .meme-actions, #meme-section [class*='toolbar']");
-    /* place near Journey verse button */
-    var jbtn=null;
+  function injectPillsOnce(){
+    purgeDupPills();
+    if(d.querySelector("[data-meme-wire-pills]")) return;
+    var host=null;
+    /* prefer parent of Journey/Command/Reset row */
     d.querySelectorAll("#meme-section button").forEach(function(b){
-      if(/Journey verse|Command|verse/i.test(b.textContent||"")) jbtn=b;
+      var t=(b.textContent||"").replace(/\s+/g," ").trim();
+      if(/Journey verse|^📖 Verse$|Command|Reset/i.test(t) && b.parentNode){
+        host=b.parentNode;
+      }
     });
-    var host=(jbtn&&jbtn.parentNode)||row;
-    if(!host || host.querySelector("[data-meme-wire-pills]")) return;
+    if(!host) host=d.querySelector("#meme-section");
+    if(!host) return;
     var wrap=d.createElement("div");
     wrap.setAttribute("data-meme-wire-pills","1");
-    wrap.style.cssText="display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0;";
+    wrap.style.cssText="display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 .2rem;";
     wrap.innerHTML=
-      '<button type="button" class="btn-secondary" id="meme-fill-verse-btn">📖 Verse online</button>'+
-      '<button type="button" class="btn-secondary" data-wire="bank">📖 Verse bank</button>'+
-      '<button type="button" class="btn-secondary" data-wire="hadith">📜 Ḥadīth</button>'+
-      '<button type="button" class="btn-secondary" data-wire="asma">✨ Asmāʾ</button>'+
-      '<button type="button" class="btn-secondary" data-wire="cmd">📜 Command</button>';
+      '<button type="button" class="btn-secondary" id="meme-wire-verse-online">📖 Verse online</button>'+
+      '<button type="button" class="btn-secondary" id="meme-wire-verse-bank">📖 Verse bank</button>'+
+      '<button type="button" class="btn-secondary" id="meme-wire-hadith">📜 Ḥadīth</button>'+
+      '<button type="button" class="btn-secondary" id="meme-wire-asma">✨ Asmāʾ</button>'+
+      '<button type="button" class="btn-secondary" id="meme-wire-cmd">📜 Command</button>';
     host.appendChild(wrap);
-    /* relabel old journey button */
-    d.querySelectorAll("#meme-section button").forEach(function(b){
-      var t=(b.textContent||"").trim();
-      if(/^📖\\s*Journey verse/i.test(t)) b.textContent="📖 Verse";
-    });
     wrap.addEventListener("click", function(ev){
       var b=ev.target&&ev.target.closest("button");
       if(!b) return;
-      if(b.id==="meme-fill-verse-btn") fillVerse();
-      else if(b.getAttribute("data-wire")==="bank") fillBankVerse();
-      else if(b.getAttribute("data-wire")==="hadith") fillHadith();
-      else if(b.getAttribute("data-wire")==="asma") fillName();
-      else if(b.getAttribute("data-wire")==="cmd") fillCommand();
+      if(b.id==="meme-wire-verse-online") fillVerse();
+      else if(b.id==="meme-wire-verse-bank") fillBank();
+      else if(b.id==="meme-wire-hadith") fillHadith();
+      else if(b.id==="meme-wire-asma") fillAsma();
+      else if(b.id==="meme-wire-cmd") fillCmd();
+    });
+    /* relabel Journey → Verse (uses online fill) */
+    d.querySelectorAll("#meme-section button").forEach(function(b){
+      var t=(b.textContent||"").trim();
+      if(/Journey verse/i.test(t)){
+        b.textContent="📖 Verse";
+        b.onclick=function(ev){ ev.preventDefault(); fillVerse(); };
+      }
+    });
+    /* hard-bind Download / Share / Copy toolbars */
+    d.querySelectorAll("#meme-section button").forEach(function(b){
+      var t=(b.textContent||"").replace(/\s+/g," ").trim();
+      if(/Download PNG/i.test(t)) b.onclick=function(ev){ ev.preventDefault(); hardDownload(); };
+      if(/^Share$/i.test(t) || /📤\\s*Share/i.test(t)) b.onclick=function(ev){ ev.preventDefault(); hardShare(); };
+      if(/^Copy$/i.test(t)) b.onclick=function(ev){ ev.preventDefault(); w.memeCopyPng(); };
     });
   }
 
   function boot(){
-    injectPills();
+    injectPillsOnce();
+    purgeDupPills();
   }
   boot();
-  [100,400,1200].forEach(function(ms){ setTimeout(boot, ms); });
+  setTimeout(boot, 200);
+  setTimeout(boot, 800);
   d.addEventListener("clarity:tab-mounted", function(ev){
     var t=(ev.detail&&ev.detail.tab)||"";
-    if(!t||t==="notes"){ boot(); setTimeout(boot,300); }
+    if(!t||t==="notes") setTimeout(boot, 100);
   });
 })(window, document);
 </script>
 
 </article>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
