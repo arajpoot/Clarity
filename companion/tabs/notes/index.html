@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion">
-<head><meta name="clarity-build" content="CM01-NOTES-UNFREEZE"/>
+<head><meta name="clarity-build" content="CM01-NOTES-MEME-QUIZ"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Companion</title>
@@ -16,11 +16,37 @@
 
 
 <style id="notes-quiet-dual-quiz">
-/* quiz-seal owns quiz — hide legacy dual chrome */
-#fiqh-quiz-card #siq-panel-daily,
-#fiqh-quiz-card #siq-panel-iq,
-#clarity-daily-deep #fq-online-bar { display:none !important; }
+/* Keep quiz-seal visible and interactive; only hide legacy SIQ chrome if any */
+#fiqh-quiz-card .siq-hero { display:none !important; }
+#fiqh-quiz-card #quiz-seal-panel-daily.is-on,
+#fiqh-quiz-card .quiz-seal-panel.is-on { display:block !important; }
+#fiqh-quiz-card .quiz-seal-opts { display:flex; flex-direction:column; gap:.4rem; margin:.5rem 0; }
+#fiqh-quiz-card .quiz-seal-opts button,
+#fiqh-quiz-card .quiz-seal-opts .quiz-opt {
+  text-align:start; padding:.55rem .75rem; border-radius:10px;
+  border:1px solid rgba(201,162,39,.35); background:rgba(0,0,0,.28); color:inherit; cursor:pointer;
+}
+#fiqh-quiz-card .quiz-seal-q { font-size:1rem; line-height:1.45; margin:.5rem 0; color:#f0e6d0; }
+#fiqh-quiz-card .quiz-seal-tabs { display:flex; flex-wrap:wrap; gap:.35rem; margin:.5rem 0; }
+#fiqh-quiz-card .quiz-seal-tab, #fiqh-quiz-card .quiz-chip {
+  border-radius:999px; border:1px solid rgba(201,162,39,.35); padding:.3rem .65rem;
+  background:rgba(0,0,0,.25); color:#e8d5a3; cursor:pointer; font-size:.8rem;
+}
+#fiqh-quiz-card .quiz-seal-tab.is-on, #fiqh-quiz-card .quiz-chip.is-on {
+  border-color:#c9a227; background:rgba(201,162,39,.2);
+}
+#fiqh-quiz-card .quiz-seal-actions { display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0; }
+#fiqh-quiz-card .quiz-seal-btn {
+  border-radius:999px; border:1px solid rgba(47,173,120,.45); padding:.4rem .85rem;
+  background:rgba(20,60,45,.4); color:#e8f0ea; cursor:pointer; font-weight:650;
+}
+#fiqh-quiz-card .quiz-seal-btn.ghost { border-color:rgba(201,162,39,.35); background:transparent; color:#e8d5a3; }
+#fiqh-quiz-card .quiz-pill { display:inline-block; margin:.15rem; padding:.2rem .5rem; border-radius:999px;
+  border:1px solid rgba(120,140,130,.4); font-size:.75rem; }
+/* Calligraphy residual hide if any DOM remains */
+#callig-lab-card, .callig-lab, #callig-canvas, [id^="callig-"] { display:none !important; height:0!important; overflow:hidden!important; }
 </style>
+
 
 </head>
 <body class="cs-rich-tab" data-cs-tab="notes" data-notes-island="1" data-notes-lean="1">
@@ -36,13 +62,12 @@
   <a class="cs-chip" href="#notes-overview">Overview</a>
   <a class="cs-chip" href="#ledger-return-card">Ledger</a>
   <a class="cs-chip" href="#notes-app-card">Notes app</a>
-  <a class="cs-chip" href="#callig-lab-card">Calligraphy</a>
   <a class="cs-chip" href="#meme-section">Meme</a>
 </nav>
 
 <section id="notes-overview-path-note" class="cs-plaque" data-path-min="seeker">
   <h2 class="cs-plaque-title">Notes · calm vault</h2>
-  <p class="lead">Path progression graph was removed from Notes so this tab stays stable. Track path on Companion home tiles. Ledger · calligraphy · short quiz remain here.</p>
+  <p class="lead">Path progression graph was removed from Notes so this tab stays stable. Track path on Companion home tiles. Ledger · meme studio · short quiz remain here.</p>
   <p class="edu-chip">Educational only — not a fatwa · not a grade of īmān</p>
 </section>
 
@@ -58,7 +83,7 @@
 
 <section class="cs-plaque" id="notes-overview" data-cs-primary="0">
   <h2 style="margin:0 0 .25rem;color:#e8d5a3">Notes · calm vault</h2>
-  <p class="lead" style="margin:0">Ledger · Clarity Notes · Calligraphy · Meme door. On this device only. Educational only — not a fatwa.</p>
+  <p class="lead" style="margin:0">Ledger · Clarity Notes · Meme studio · Quiz. On this device only. Educational only — not a fatwa.</p>
 </section>
 
 
@@ -67,6 +92,12 @@
 
 <section class="cs-plaque meme-atelier-live" id="meme-section" data-rrra="notes" data-path-min="seeker">
 <h2 data-i18n="meme_title">🎨 Meme Studio</h2>
+
+<div class="meme-enrich-banner" style="border-radius:12px;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.28);padding:.65rem .8rem;margin:0 0 .65rem">
+  <strong style="color:#e8d5a3">Meme Studio · full atelier</strong>
+  <p style="margin:.25rem 0 0;font-size:.86rem;line-height:1.45;opacity:.95">Surprise scenes · upload · text layers · watermark · export PNG. Local-first. Educational graphics only — not a fatwa.</p>
+</div>
+
 <p class="meme-atelier-kicker" style="font-size:.86rem;color:var(--text-muted);margin:0 0 .55rem">One-tap scenes, upload, or fetch a background — then export PNG with site watermark. Local-first.</p>
 
 <div class="meme-studio meme-atelier-skin meme-studio-compact">
@@ -194,7 +225,7 @@
 </div>
 </div>
 
-<div class="card card-tools" id="callig-lab-card" class="cs-plaque cs-plaque-deep callig-live" style="border-top:3px solid var(--plum,#5a4a7a)">
+<div class="card card-tools" id="" class="cs-plaque cs-plaque-deep callig-live" style="border-top:3px solid var(--plum,#5a4a7a)">
 <h2>✒️ Calligraphy lab</h2>
 <p style="font-size:.86rem;color:var(--text-muted);margin:0 0 .5rem">Practice Islamic scripts with finger or stylus. Guides are educational — learn from a teacher for formal ijāzah.</p>
 <div class="callig-lab-toolbar" style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.45rem">
@@ -228,55 +259,12 @@
   <button type="button" class="btn-soft" onclick="calligSurprise()">✨ Surprise drill</button>
 </section>
 
-<section class="cs-plaque cs-plaque-deep" id="callig-lab-card" data-rrra="notes" data-notes-home="callig" data-cs-primary="1">
-  <div class="cs-plaque-head">
-    <span class="cs-ico" aria-hidden="true">✒️</span>
-    <div>
-      <h2>Calligraphy · glyph guide</h2>
-      <p class="lead">One letter · slow hand · educational practice only — not a fatwa.</p>
-    </div>
-    <span class="callig-mode-badge" id="callig-mode-badge">NASKH · GUIDE ON</span>
-  </div>
-  <p id="callig-tajweed-tip" class="edu" style="font-size:.84rem;margin:.35rem 0;color:#c4a574">Guide: ا · learn proportions with a teacher</p>
-  <div class="callig-toolbar" style="display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.4rem 0">
-    <label class="edu">Script <select id="callig-script"><option value="naskh">Naskh</option><option value="ruqaa">Ruqʿah</option></select></label>
-    <label class="edu">Ink <input id="callig-ink" type="color" value="#c4a574"/></label>
-    <label class="edu">Size <input id="callig-size" type="range" min="24" max="120" value="64"/></label>
-    <label class="edu"><input id="callig-guide" type="checkbox" checked/> Guide</label>
-    <button type="button" class="cs-btn" id="callig-clear">Clear</button>
-    <button type="button" class="cs-btn" id="callig-undo">Undo</button>
-  </div>
-  <div id="callig-lab-stage" class="callig-lab-stage" style="position:relative;border-radius:12px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.25);min-height:220px">
-    <canvas id="callig-canvas" width="640" height="280" style="width:100%;max-width:100%;display:block;touch-action:none"></canvas>
-  </div>
-  <div class="callig-glyph-row" style="display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0 0;font-family:Amiri,serif">
-    <button type="button" class="chip on" data-callig-glyph="ا">ا</button>
-    <button type="button" class="chip" data-callig-glyph="ب">ب</button>
-    <button type="button" class="chip" data-callig-glyph="ت">ت</button>
-    <button type="button" class="chip" data-callig-glyph="ث">ث</button>
-    <button type="button" class="chip" data-callig-glyph="ج">ج</button>
-    <button type="button" class="chip" data-callig-glyph="ح">ح</button>
-    <button type="button" class="chip" data-callig-glyph="س">س</button>
-    <button type="button" class="chip" data-callig-glyph="م">م</button>
-    <button type="button" class="chip" data-callig-glyph="ن">ن</button>
-    <button type="button" class="chip" data-callig-glyph="ه">ه</button>
-    <button type="button" class="chip" data-callig-glyph="و">و</button>
-    <button type="button" class="chip" data-callig-glyph="ي">ي</button>
-    <button type="button" class="chip" data-callig-glyph="لا">لا</button>
-    <button type="button" class="chip" data-callig-glyph="الله">الله</button>
-  </div>
-  <p class="disc">Educational practice only — not a fatwa. Guide is a memory aid.</p>
-</section>
-
-
-
-
 <section class="cs-plaque cs-ladder-g2" data-g2-ladder="notes" data-cs-primary="0">
   <p class="lead" style="margin:0;font-size:.9rem"><strong>Notes ladder</strong> · On-device notes · private vault lives in Amānah · Educational only — not a fatwa.</p>
 </section>
 
   <!-- Ledger of return · educational only — not a fatwa -->
-<section class="cs-plaque cs-plaque-glass" id="fiqh-quiz-card" data-port="notes" data-quiz-root="true" data-fetch-scope="quiz-only" data-isolate="true" data-rrra="notes">
+<section class="cs-plaque cs-plaque-glass" id="fiqh-quiz-card" data-port="notes" data-quiz-root="true" data-fetch-scope="quiz-only" data-isolate="true" data-rrra="notes" data-quiz-restored="1">
   <div class="quiz-seal-head">
     <h2 style="margin:0;color:var(--gold,#d4b45a)">🧠 Sharia IQ &amp; Daily Fiqh</h2>
     <p class="td-src" style="font-size:.8rem;margin:.25rem 0 0">
@@ -284,13 +272,10 @@
     </p>
     <p class="siq-sub" style="margin:.2rem 0 0;font-size:.85rem;opacity:.9">Train the heart and mind · on-device bank · new draw every day</p>
   </div>
-
   <div class="quiz-seal-tabs" role="tablist">
     <button type="button" class="quiz-seal-tab is-on" data-quiz-tab="daily">📚 Daily Fiqh</button>
     <button type="button" class="quiz-seal-tab" data-quiz-tab="iq">🎯 Sharia IQ Test</button>
   </div>
-
-  <!-- DAILY FIQH -->
   <div class="quiz-seal-panel is-on" data-quiz-panel="daily" id="quiz-seal-panel-daily">
     <div class="quiz-seal-stats" aria-label="Progress">
       <span class="quiz-pill gold" id="quiz-seal-streak">🔥 Streak 0</span>
@@ -298,15 +283,13 @@
       <span class="quiz-pill green" id="quiz-seal-best">Best 0</span>
       <span class="quiz-pill" id="quiz-seal-total">All-time 0</span>
     </div>
-
     <div class="quiz-seal-row" role="group" aria-label="Level">
       <button type="button" class="quiz-chip is-on" data-quiz-level="beginner">Beginner</button>
       <button type="button" class="quiz-chip" data-quiz-level="intermediate">Intermediate</button>
       <button type="button" class="quiz-chip" data-quiz-level="advanced">Advanced</button>
-      <button type="button" class="quiz-chip" data-quiz-act="new-deck" title="New unused cards">↻ New unused deck</button>
-      <button type="button" class="quiz-chip" data-quiz-act="reset-seen" title="Clear memory and shuffle">↺ Reset seen</button>
+      <button type="button" class="quiz-chip" data-quiz-act="new-deck">↻ New unused deck</button>
+      <button type="button" class="quiz-chip" data-quiz-act="reset-seen">↺ Reset seen</button>
     </div>
-
     <div class="quiz-seal-row" role="group" aria-label="Topic">
       <button type="button" class="quiz-chip is-on" data-quiz-topic="all">All</button>
       <button type="button" class="quiz-chip" data-quiz-topic="Fiqh">Fiqh</button>
@@ -314,7 +297,6 @@
       <button type="button" class="quiz-chip" data-quiz-topic="Seerah">🕊 Seerah</button>
       <button type="button" class="quiz-chip" data-quiz-topic="Daily">Daily</button>
     </div>
-
     <div id="quiz-seal-question" class="quiz-seal-q">Loading question…</div>
     <div id="quiz-seal-options" class="quiz-seal-opts"></div>
     <div id="quiz-seal-feedback" class="quiz-seal-fb disc" aria-live="polite"></div>
@@ -322,10 +304,8 @@
       <button type="button" class="quiz-seal-btn" data-quiz-act="next">Next question</button>
       <button type="button" class="quiz-seal-btn ghost" data-quiz-act="reset-today">Reset today</button>
     </div>
-    <p class="disc">On-device bank only · does not call āyah fetch engines · educational only — not a fatwa.</p>
+    <p class="disc">On-device bank only · educational only — not a fatwa.</p>
   </div>
-
-  <!-- SHARIA IQ -->
   <div class="quiz-seal-panel" data-quiz-panel="iq" id="quiz-seal-panel-iq" hidden>
     <p class="lead" style="margin:.3rem 0">Short self-check. Not a grade of īmān. Not a certificate.</p>
     <div class="quiz-seal-stats">
@@ -339,9 +319,10 @@
       <button type="button" class="quiz-seal-btn" data-quiz-act="iq-start">Start</button>
       <button type="button" class="quiz-seal-btn ghost" data-quiz-act="iq-next">Next</button>
     </div>
-    <p class="disc">Educational only — not a fatwa. Prefer Qur’an + ṣaḥīḥ sources when you review.</p>
+    <p class="disc">Educational only — not a fatwa.</p>
   </div>
 </section>
+
 <style id="quiz-seal-css">
 #fiqh-quiz-card[data-quiz-root="true"]{
   display:block !important; isolation:isolate; position:relative; z-index:1;
@@ -403,7 +384,6 @@
   <a href="#ledger-return-card">Ledger</a>
   <a href="#notes-atelier-desk">Atelier</a>
   <a href="#meme-section">Meme</a>
-  <a href="#callig-lab-card">Calligraphy</a>
   <a href="/amana/">Amānah room</a>
 </div>
 </section>
@@ -566,13 +546,11 @@
 
 
 
-<script src="/companion/assets/companion-notes-fix-v1.js?v=20261201UF"></script>
+<link rel="stylesheet" href="/companion/assets/companion-notes-meme-callig-v1.css?v=20261202MQ"/>
+
+<script src="/companion/assets/companion-notes-fix-v1.js?v=20261202MQ"></script>
 <script src="/companion/modules/notes/notes-quiz-seal-v3.js?v=20261201UF"></script>
-
-
-
-<link rel="stylesheet" href="/companion/assets/companion-notes-meme-callig-v1.css?v=20261202MC1"/>
-<script src="/companion/assets/companion-notes-meme-callig-v1.js?v=20261202MC1"></script>
+<script src="/companion/assets/companion-notes-meme-callig-v1.js?v=20261202MQ"></script>
 
 </body>
 </html>
