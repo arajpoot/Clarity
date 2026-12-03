@@ -1,1 +1,1 @@
-Deploy ONLY companion/tabs/notes/index.html
+Deploy ONLY companion/tabs/reminder/index.html
