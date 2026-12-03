@@ -1,1 +1,3 @@
-Asma deep ASMA4 — Falah-depth Reminder card · 99 names held · GREEN
+Companion Notes housekeeping package
+- Calligraphy sections deleted from Notes
+- Full quiz module v4 in companion/modules/notes/
