@@ -1,23 +1,20 @@
-# Prophet ﷺ name card PN1 · GREEN
+# Companion housekeep HK1
 
-Shell-level enrichment for **Daily Name of the Prophet ﷺ** (same pattern as Asmāʾ).
-
-## Features
-- Gold name plaque (large Arabic · proportional English)
-- Meaning · deepen · living · one deed (not a ruling)
-- Qurʾān verse cards when available
-- FAQ accordion (mobile-safe)
-- Source pills (33:40 · 21:107 · ṣalawāt · Sunnah.com)
-- **Study · sīrah lectures** in-card (Sealed Nectar playlist + related streams)
+## Fixes
+1. **Furnish Your Grave · the real path** — hidden on every tab except **Reminder** (CSS + DOM scrub)
+2. **Tab refresh** — writes `#hash` + session/local keys; restores tab after load (not forced Reminder)
+3. **99 Names lectures** — Reality tab file strips `#asma-names-lecture-card` (now on Reminder Asmāʾ); Reflection asma-lecture details commented; live CSS hides leftovers
 
 ## Deploy
-1. Upload `companion-prophet-name-v1.js` + `.css` → `companion/assets/`
-2. Wire in `companion/index.html` before `</body>` (pack index already does)
-3. Purge CDN · reopen Reminder · scroll to Prophet ﷺ card
+1. Upload `companion/assets/companion-housekeep-v1.js`
+2. Replace `companion/index.html` **or** add script after baseline-fortify
+3. Replace optional:
+   - `companion/tabs/reality/index.html` ← pack `tabs-reality-index.html`
+   - `companion/tabs/reflection/index.html` ← pack `tabs-reflection-index.html`
+4. Purge CDN · hard-close · reopen
 
 ```js
-__COMPANION_PROPHET_NAME_V1__  // "20261202PN1"
-ClarityProphetName.paint(0)
+__COMPANION_HOUSEKEEP_V1__  // "20261202HK1"
 ```
 
-Educational only — not a fatwa. Send ṣalawāt upon him ﷺ.
+Open Notes — Furnish plaque should not appear. Refresh on Reality — stay on Reality.
