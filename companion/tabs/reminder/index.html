@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM01-REMINDER-LADDER2"/>
+<meta name="clarity-build" content="CM01-REMINDER-GREEN"/>
 <title>Reminder · Companion · Clarity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -658,19 +658,34 @@ section.cs-plaque{margin-bottom:.65rem}
       <figure class="ts-yt">
         <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3</figcaption>
         <div class="ts-yt-frame">
-          <iframe title="Tafsir Fatiha 1-3 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <details class="clarity-embed-fold" data-embed-lazy="1">
+  <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
+  <div class="clarity-embed-body">
+  <iframe title="Tafsir Fatiha 1-3 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</details>
         </div>
       </figure>
       <figure class="ts-yt">
         <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7</figcaption>
         <div class="ts-yt-frame">
-          <iframe title="Tafsir Fatiha 4-7 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <details class="clarity-embed-fold" data-embed-lazy="1">
+  <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
+  <div class="clarity-embed-body">
+  <iframe title="Tafsir Fatiha 4-7 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</details>
         </div>
       </figure>
       <figure class="ts-yt">
         <figcaption>Class orientation · Tafseer Courses 2025</figcaption>
         <div class="ts-yt-frame">
-          <iframe title="ArRahmah Tafseer orientation Ustazah Najiha" src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <details class="clarity-embed-fold" data-embed-lazy="1">
+  <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
+  <div class="clarity-embed-body">
+  <iframe title="ArRahmah Tafseer orientation Ustazah Najiha" src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</details>
         </div>
       </figure>
     </div>
@@ -794,7 +809,12 @@ section.cs-plaque{margin-bottom:.65rem}
     </div>
   </div>
   <div class="lecture-frame">
-    <iframe src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0" title="Tajalliyat-e-Nabuwat introduction" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <details class="clarity-embed-fold" data-embed-lazy="1">
+  <summary>Tajalliyāt-e-Nubuwwat · open embed · educational only — not a fatwa</summary>
+  <div class="clarity-embed-body">
+  <iframe src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0" title="Tajalliyat-e-Nabuwat introduction" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</details>
   </div>
   <p class="edu-chip"><a href="https://www.youtube.com/watch?v=s17YH8xrCS8" target="_blank" rel="noopener noreferrer">Open on YouTube</a> · educational · not a fatwa</p>
 </section>
@@ -1601,6 +1621,21 @@ section.cs-plaque{margin-bottom:.65rem}
 </script>
 <script src="/companion/assets/companion-asma-enrich-v1.js?v=20261201ASMA3"></script>
 <script src="/companion/assets/companion-asma-deep-v1.js?v=20261202ASMA4"></script>
+
+<script id="reminder-embed-fold">
+(function(d){
+  d.querySelectorAll("details.clarity-embed-fold").forEach(function(det){
+    det.addEventListener("toggle", function(){
+      if(!det.open) return;
+      var body=det.querySelector(".clarity-embed-body");
+      if(!body) return;
+      body.querySelectorAll("iframe[data-src]").forEach(function(ifr){
+        if(!ifr.getAttribute("src")) ifr.setAttribute("src", ifr.getAttribute("data-src"));
+      });
+    });
+  });
+})(document);
+</script>
 </article>
 </body>
 </html>
