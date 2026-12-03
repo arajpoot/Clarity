@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
-<meta name="clarity-build" content="CM01-NOTES-MEME-FULL"/>
+<meta name="clarity-build" content="CM01-NOTES-MEME-WIRE"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
 <style id="notes-meme-inline-css">
@@ -394,7 +394,7 @@ html.beginner-mode .deep-learn { display: none !important; }
 </nav>
 <section class="cs-plaque" id="notes-overview" data-path-min="seeker">
   <h2 class="cs-plaque-title">Notes · light shelf</h2>
-  <p class="lead">This tab keeps <strong>Meme Studio</strong> fully on-device. Quiz moved to <strong>Reminder · L4</strong>. Calligraphy and thin path cards were removed so Notes stays quiet.</p>
+  <p class="lead">This tab keeps <strong>Meme Studio</strong> fully on-device. Quiz moved to <strong>Reminder · L4</strong>. Verse · ḥadīth · command · Asmāʾ pills load on this tab (no Journey tab needed).</p>
   <ul style="margin:.5rem 0;padding-inline-start:1.1rem;line-height:1.5;font-size:.9rem">
     <li><strong>Quiz · Sharia IQ</strong> → Reminder (knowledge check after the ladder)</li>
     <li><strong>Vault / ledger / heir notes</strong> → Amānah room</li>
@@ -1880,6 +1880,180 @@ window.memeGetCanvas=memeGetCanvas;
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", go);
 })();
 </script>
+
+<script id="notes-meme-wire-v1">
+/* Wire Meme Studio to on-tab banks + public Quran API — no Journey/Commands tab required */
+(function(w,d){
+  "use strict";
+  if(w.__NOTES_MEME_WIRE_V1__) return;
+  w.__NOTES_MEME_WIRE_V1__="20261203W1";
+
+  /* Educational sample banks — not a fatwa */
+  var VERSE_BANK=[
+    {ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",en:"In the name of Allah, the Entirely Merciful, the Especially Merciful.",ref:"Qur’an 1:1"},
+    {ar:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",en:"Indeed, with hardship comes ease.",ref:"Qur’an 94:6"},
+    {ar:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",en:"Unquestionably, by the remembrance of Allah hearts are assured.",ref:"Qur’an 13:28"},
+    {ar:"وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ",en:"And We have not sent you, [O Muhammad], except as a mercy to the worlds.",ref:"Qur’an 21:107"},
+    {ar:"فَاذْكُرُونِي أَذْكُرْكُمْ",en:"So remember Me; I will remember you.",ref:"Qur’an 2:152"},
+    {ar:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",en:"Allah does not charge a soul except [with that within] its capacity.",ref:"Qur’an 2:286"},
+    {ar:"وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ",en:"And cooperate in righteousness and piety.",ref:"Qur’an 5:2"},
+    {ar:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",en:"Indeed, Allah is with the patient.",ref:"Qur’an 2:153"}
+  ];
+  var HADITH_BANK=[
+    {ar:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",en:"Actions are but by intention.",ref:"Bukhārī 1 · Muslim 1907 · ṣaḥīḥ"},
+    {ar:"مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",en:"Whoever believes in Allah and the Last Day should speak good or remain silent.",ref:"Bukhārī 6018 · Muslim 47 · ṣaḥīḥ"},
+    {ar:"لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",en:"None of you truly believes until he loves for his brother what he loves for himself.",ref:"Bukhārī 13 · Muslim 45 · ṣaḥīḥ"},
+    {ar:"الطُّهُورُ شَطْرُ الْإِيمَانِ",en:"Purity is half of faith.",ref:"Muslim 223 · ṣaḥīḥ"},
+    {ar:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",en:"The best of you are those who learn the Qur’an and teach it.",ref:"Bukhārī 5027 · ṣaḥīḥ"}
+  ];
+  var CMD_BANK=[
+    {ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ",en:"O you who have believed, fear Allah.",ref:"Qur’an 59:18"},
+    {ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ",en:"O you who have believed, seek help through patience and prayer.",ref:"Qur’an 2:153"},
+    {ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا آمِنُوا بِاللَّهِ وَرَسُولِهِ",en:"O you who have believed, believe in Allah and His Messenger.",ref:"Qur’an 4:136"},
+    {ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا ارْكَعُوا وَاسْجُدُوا",en:"O you who have believed, bow and prostrate.",ref:"Qur’an 22:77"}
+  ];
+  var NAME_BANK=[
+    {ar:"الرَّحْمَٰنُ",en:"Ar-Raḥmān — The Entirely Merciful",ref:"Asmāʾ · 1"},
+    {ar:"الرَّحِيمُ",en:"Ar-Raḥīm — The Especially Merciful",ref:"Asmāʾ · 2"},
+    {ar:"الْغَفُورُ",en:"Al-Ghafūr — The Continually Forgiving",ref:"Asmāʾ"},
+    {ar:"الْوَدُودُ",en:"Al-Wadūd — The Loving",ref:"Asmāʾ"}
+  ];
+
+  var vi=0,hi=0,ci=0,ni=0;
+
+  function setLayers(top, mid, bot){
+    var t=d.getElementById("meme-top-input");
+    var m=d.getElementById("meme-mid-input");
+    var b=d.getElementById("meme-bottom-input");
+    if(t) t.value=top||"";
+    if(m) m.value=mid||"";
+    if(b) b.value=bot||"";
+    try{
+      if(w.memeState){
+        w.memeState.top=top||""; w.memeState.mid=mid||""; w.memeState.bottom=bot||"";
+        w.memeState.topY=0.11; w.memeState.midY=0.46; w.memeState.bottomY=0.82;
+      }
+      if(typeof w.memeSyncFromInputs==="function") w.memeSyncFromInputs();
+      if(typeof w.memePositionBoxes==="function") w.memePositionBoxes();
+      if(typeof w.memeDraw==="function") w.memeDraw();
+    }catch(e){}
+  }
+
+  function applyVerse(v){
+    if(!v) return;
+    setLayers(v.ar||"", v.en||"", v.ref||"");
+  }
+
+  /* Fetch random āyah from api.alquran.cloud (CORS-friendly) */
+  async function fetchRandomAyah(){
+    try{
+      var n=Math.floor(Math.random()*6236)+1;
+      var res=await fetch("https://api.alquran.cloud/v1/ayah/"+n+"/editions/quran-uthmani,en.sahih");
+      if(!res.ok) throw new Error("net");
+      var data=await res.json();
+      var ed=(data.data&&data.data.editions)||data.data||[];
+      var ar="", en="", ref="";
+      if(Array.isArray(ed)){
+        ed.forEach(function(x){
+          if(x.edition&&/uthmani/i.test(x.edition.identifier||"")) ar=x.text||ar;
+          if(x.edition&&/en\.sahih|sahih/i.test(x.edition.identifier||"")) en=x.text||en;
+          if(x.surah&&x.numberInSurah) ref="Qur’an "+(x.surah.number||"")+":"+x.numberInSurah;
+        });
+        if(!ar && ed[0]) ar=ed[0].text||"";
+        if(!en && ed[1]) en=ed[1].text||"";
+      } else if(data.data&&data.data.text){
+        ar=data.data.text; ref="Ayah "+n;
+      }
+      if(!ar && !en) throw new Error("empty");
+      return {ar:ar,en:en,ref:ref||("Ayah "+n)};
+    }catch(e){
+      return VERSE_BANK[(vi++)%VERSE_BANK.length];
+    }
+  }
+
+  async function fillVerse(quiet){
+    var btn=d.getElementById("meme-fill-verse-btn")||d.querySelector('[onclick*="Journey"]');
+    if(btn){ btn.disabled=true; try{btn.dataset.prev=btn.textContent; btn.textContent="Loading…";}catch(e){} }
+    try{
+      var v=await fetchRandomAyah();
+      applyVerse(v);
+    } finally {
+      if(btn){ btn.disabled=false; try{btn.textContent=btn.dataset.prev||"📖 Verse";}catch(e){} }
+    }
+  }
+
+  function fillCommand(){
+    var c=CMD_BANK[(ci++)%CMD_BANK.length];
+    setLayers(c.ar, c.en, c.ref);
+  }
+  function fillHadith(){
+    var h=HADITH_BANK[(hi++)%HADITH_BANK.length];
+    setLayers(h.ar, h.en, h.ref+" · educational only — not a fatwa");
+  }
+  function fillName(){
+    var n=NAME_BANK[(ni++)%NAME_BANK.length];
+    setLayers(n.ar, n.en, n.ref);
+  }
+  function fillBankVerse(){
+    applyVerse(VERSE_BANK[(vi++)%VERSE_BANK.length]);
+  }
+
+  /* Override monolith wirings that expect Journey / Commands tabs */
+  w.memeFillFromJourneyVerse=function(quiet){ return fillVerse(quiet); };
+  w.memeFillFromCommand=function(){ fillCommand(); };
+  w.memeFillVerseOnline=fillVerse;
+  w.memeFillHadith=fillHadith;
+  w.memeFillAsma=fillName;
+  w.memeFillBankVerse=fillBankVerse;
+
+  function injectPills(){
+    var row=d.querySelector("#meme-section .meme-toolbar, #meme-section .meme-actions, #meme-section [class*='toolbar']");
+    /* place near Journey verse button */
+    var jbtn=null;
+    d.querySelectorAll("#meme-section button").forEach(function(b){
+      if(/Journey verse|Command|verse/i.test(b.textContent||"")) jbtn=b;
+    });
+    var host=(jbtn&&jbtn.parentNode)||row;
+    if(!host || host.querySelector("[data-meme-wire-pills]")) return;
+    var wrap=d.createElement("div");
+    wrap.setAttribute("data-meme-wire-pills","1");
+    wrap.style.cssText="display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0;";
+    wrap.innerHTML=
+      '<button type="button" class="btn-secondary" id="meme-fill-verse-btn">📖 Verse online</button>'+
+      '<button type="button" class="btn-secondary" data-wire="bank">📖 Verse bank</button>'+
+      '<button type="button" class="btn-secondary" data-wire="hadith">📜 Ḥadīth</button>'+
+      '<button type="button" class="btn-secondary" data-wire="asma">✨ Asmāʾ</button>'+
+      '<button type="button" class="btn-secondary" data-wire="cmd">📜 Command</button>';
+    host.appendChild(wrap);
+    /* relabel old journey button */
+    d.querySelectorAll("#meme-section button").forEach(function(b){
+      var t=(b.textContent||"").trim();
+      if(/^📖\\s*Journey verse/i.test(t)) b.textContent="📖 Verse";
+    });
+    wrap.addEventListener("click", function(ev){
+      var b=ev.target&&ev.target.closest("button");
+      if(!b) return;
+      if(b.id==="meme-fill-verse-btn") fillVerse();
+      else if(b.getAttribute("data-wire")==="bank") fillBankVerse();
+      else if(b.getAttribute("data-wire")==="hadith") fillHadith();
+      else if(b.getAttribute("data-wire")==="asma") fillName();
+      else if(b.getAttribute("data-wire")==="cmd") fillCommand();
+    });
+  }
+
+  function boot(){
+    injectPills();
+  }
+  boot();
+  [100,400,1200].forEach(function(ms){ setTimeout(boot, ms); });
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="notes"){ boot(); setTimeout(boot,300); }
+  });
+})(window, document);
+</script>
+
 </article>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
