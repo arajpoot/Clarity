@@ -1,5 +1,9 @@
 /*! companion-notes-meme-callig-v1 */
-(function(w,d){
+(function
+(w,d){
+  /* Calligraphy DOM removed from Notes — skip callig paths */
+  var __NOTES_NO_CALLIG__ = true;
+
 "use strict";
 if(w.__COMPANION_NOTES_MEME_CALLIG_V1__)return;
 w.__COMPANION_NOTES_MEME_CALLIG_V1__="20261202MC1";
