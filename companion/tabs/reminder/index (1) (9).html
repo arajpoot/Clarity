@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="clarity-build" content="CM01-REMINDER-ASMA-UX"/>
+<title>Reminder · Companion · Clarity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style id="reminder-r3j">
+:root {
+  --gold: #c9a227;
+  --gold-soft: #e8d5a3;
+  --emerald: #1a6b4a;
+  --ink: #e8eee9;
+  --muted: #a8b5ad;
+  --glass: linear-gradient(165deg, rgba(18,44,34,.97), rgba(6,14,10,.96));
+}
+#rp-root {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0.55rem 0.75rem 6.2rem;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  color: var(--ink);
+}
+/* Hero */
+#rp-root .cs-tab-hero {
+  position: relative;
+  border-radius: 18px;
+  padding: 1.35rem 1.2rem 1.4rem;
+  margin-bottom: 1rem;
+  border: 1.5px solid rgba(201,162,39,.55);
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(232,197,71,.32), transparent 50%),
+    radial-gradient(80% 60% at 100% 100%, rgba(26,107,74,.2), transparent 45%),
+    var(--glass);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.04) inset, 0 20px 50px rgba(0,0,0,.4);
+  text-align: center;
+  overflow: hidden;
+}
+#rp-root .cs-tab-hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23c9a227' stroke-opacity='0.06'/%3E%3C/svg%3E");
+  opacity: .9; pointer-events: none;
+}
+#rp-root .cs-tab-title {
+  position: relative;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 5vw, 1.9rem);
+  font-weight: 700;
+  color: #f7efd8;
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 32px rgba(201,162,39,.35);
+}
+#rp-root .cs-tab-sub {
+  position: relative;
+  margin: 0 auto;
+  max-width: 34rem;
+  font-size: 0.95rem;
+  color: rgba(210,222,214,.95);
+  line-height: 1.55;
+}
+#rp-root .edu-chip {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 750;
+  color: var(--gold-soft);
+  border: 1px solid rgba(201,162,39,.5);
+  border-radius: 999px;
+  padding: 0.22rem 0.85rem;
+  background: rgba(0,0,0,.28);
+}
+/* Path map — sleek equal pills */
+#rp-root .rp-map {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 0.4rem !important;
+  margin-top: 0.65rem !important;
+}
+@media (max-width: 640px) {
+  #rp-root .rp-map { grid-template-columns: repeat(3, 1fr) !important; }
+}
+@media (max-width: 400px) {
+  #rp-root .rp-map { grid-template-columns: repeat(2, 1fr) !important; }
+}
+#rp-root .rp-map a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  color: #e8f0ea !important;
+  font-size: 0.72rem !important;
+  font-weight: 750 !important;
+  padding: 0.5rem 0.35rem !important;
+  min-height: 2.4rem !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(201,162,39,.4) !important;
+  background: linear-gradient(165deg, rgba(30,70,55,.45), rgba(8,20,14,.85)) !important;
+  line-height: 1.2 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  transition: border-color .15s, transform .15s;
+}
+#rp-root .rp-map a:active { transform: scale(0.97); }
+/* Plaques */
+#rp-root .cs-plaque {
+  margin: 0.95rem 0 !important;
+  padding: 1.2rem 1.15rem 1.25rem !important;
+  border-radius: 18px !important;
+  border: 1.5px solid rgba(201,162,39,.48) !important;
+  background:
+    radial-gradient(100% 70% at 0% -10%, rgba(232,197,71,.2), transparent 45%),
+    radial-gradient(80% 50% at 100% 110%, rgba(26,107,74,.15), transparent 40%),
+    var(--glass) !important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.04) inset,
+    0 1px 0 rgba(232,213,163,.12) inset,
+    0 14px 40px rgba(0,0,0,.36) !important;
+}
+#rp-root .cs-plaque-head {
+  display: flex !important;
+  gap: 0.65rem;
+  align-items: flex-start;
+  margin-bottom: 0.55rem;
+}
+#rp-root .cs-ico {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(201,162,39,.4));
+}
+#rp-root .cs-plaque-head h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  margin: 0 0 0.25rem !important;
+  font-size: clamp(1.2rem, 3.8vw, 1.45rem) !important;
+  color: #f7efd8 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 20px rgba(201,162,39,.25);
+  line-height: 1.25;
+}
+#rp-root .lead {
+  margin: 0 !important;
+  font-size: 0.9rem !important;
+  color: rgba(200,218,208,.92) !important;
+  line-height: 1.5;
+}
+#rp-root .rp-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.18rem 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border: 1px solid rgba(201,162,39,.5);
+  background: linear-gradient(165deg, rgba(42,157,110,.4), rgba(20,60,45,.55));
+  color: #f0e6c8;
+  margin: 0 0 0.45rem 0;
+}
+/* Arabic */
+#rp-root .arabic, #rp-root .rp-ar {
+  font-family: Amiri, "Noto Naskh Arabic", serif !important;
+  font-size: clamp(1.5rem, 4.6vw, 2.1rem) !important;
+  line-height: 2.05 !important;
+  direction: rtl !important;
+  text-align: right !important;
+  color: #faf6ea !important;
+  margin: 0.7rem 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+#rp-root .rp-en {
+  font-size: 1.05rem !important;
+  color: #e2ebe4 !important;
+  margin: 0.35rem 0 !important;
+  line-height: 1.55 !important;
+}
+#rp-root .rp-meta, #rp-root .disc {
+  font-size: 0.88rem !important;
+  color: rgba(200,218,208,.9) !important;
+  margin: 0.35rem 0;
+}
+#rp-root a:not(.rp-btn):not(.rp-bridge):not(.rp-map a) { color: #e0c56a !important; }
+#rp-root .rp-deed {
+  display: block !important;
+  margin: 0.65rem 0 0 !important;
+  padding: 0.75rem 0.9rem !important;
+  border-radius: 14px !important;
+  border: 1px dashed rgba(201,162,39,.48) !important;
+  background: rgba(0,0,0,.28) !important;
+  font-size: 0.95rem !important;
+  color: #dce8e0 !important;
+  line-height: 1.5 !important;
+}
+/* Path cards 2x2 */
+#rp-root .rp-path {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 0.5rem !important;
+  margin-top: 0.7rem !important;
+}
+@media (max-width: 480px) {
+  #rp-root .rp-path { grid-template-columns: 1fr !important; }
+}
+#rp-root .rp-path-card {
+  display: block !important;
+  padding: 0.7rem 0.85rem !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(201,162,39,.35) !important;
+  background: rgba(0,0,0,.28) !important;
+}
+#rp-root .rp-path-title {
+  display: block !important;
+  margin: 0 0 0.3rem !important;
+  color: #f0e6c8 !important;
+  font-size: 0.9rem !important;
+  font-weight: 750 !important;
+}
+#rp-root .rp-path-body {
+  display: block !important;
+  margin: 0 !important;
+  font-size: 0.84rem !important;
+  color: rgba(200,218,208,.92) !important;
+  line-height: 1.4 !important;
+}
+#rp-root .rp-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.45rem !important;
+  margin-top: 0.7rem !important;
+  align-items: center !important;
+}
+#rp-root .rp-btn {
+  appearance: none !important;
+  border: 1px solid rgba(201,162,39,.55) !important;
+  background: linear-gradient(165deg, #2fad78, #145a40) !important;
+  color: #fff9e8 !important;
+  border-radius: 999px !important;
+  padding: 0.48rem 1rem !important;
+  font-size: 0.85rem !important;
+  font-weight: 750 !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.22) !important;
+}
+#rp-root .rp-btn.soft {
+  background: rgba(12,28,22,.95) !important;
+  color: #e8f0ea !important;
+}
+#rp-root .rp-status {
+  min-height: 1.2em;
+  font-size: 0.84rem !important;
+  color: #8fd4a8 !important;
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+/* Verse / command library pills — symmetric grid */
+#rp-root .rp-lib {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr)) !important;
+  gap: 0.35rem !important;
+  margin-top: 0.55rem !important;
+  max-height: 8.5rem;
+  overflow: auto;
+  padding: 0.5rem;
+  border-radius: 14px;
+  background: rgba(0,0,0,.28);
+  border: 1px solid rgba(201,162,39,.28);
+}
+#rp-root .rp-lib button {
+  appearance: none;
+  border: 1px solid rgba(201,162,39,.35);
+  background: rgba(16,36,28,.92);
+  color: #e4efe8;
+  border-radius: 10px;
+  padding: 0.4rem 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  min-height: 2.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#rp-root .rp-lib button.is-on {
+  border-color: rgba(212,184,74,.8);
+  background: rgba(42,157,110,.48);
+  box-shadow: 0 0 12px rgba(201,162,39,.15);
+}
+#rp-root .rp-bridge-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 0.5rem !important;
+  margin-top: 0.55rem !important;
+}
+@media (min-width: 560px) {
+  #rp-root .rp-bridge-grid { grid-template-columns: 1fr 1fr 1fr !important; }
+}
+#rp-root .rp-bridge {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.25rem !important;
+  padding: 0.95rem !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(201,162,39,.4) !important;
+  background: linear-gradient(165deg, rgba(30,70,55,.5), rgba(10,22,18,.9)) !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  min-height: 5.2rem;
+}
+#rp-root .rp-bridge strong { color: #f5edd8 !important; font-size: 0.95rem !important; }
+#rp-root .rp-bridge span { font-size: 0.8rem !important; color: rgba(200,218,208,.9) !important; }
+#rp-root .rp-bridge em { font-style: normal !important; font-size: 0.75rem !important; font-weight: 750 !important; color: #7dcea0 !important; margin-top: auto !important; }
+#rp-root .rp-steps { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.55rem; }
+#rp-root .rp-step { display: grid; grid-template-columns: 2rem 1fr; gap: 0.6rem; align-items: start; }
+#rp-root .rp-num {
+  width: 2rem; height: 2rem; border-radius: 999px; display: grid; place-items: center;
+  font-weight: 850; font-size: 0.88rem;
+  background: linear-gradient(165deg, #2fad78, #145a40);
+  border: 1px solid rgba(212,184,74,.55); color: #fff9e8;
+}
+#rp-root textarea.rp-ta {
+  width: 100%; min-height: 3.6rem; border-radius: 12px;
+  border: 1px solid rgba(201,162,39,.45); background: rgba(0,0,0,.3);
+  color: #e8f0ec; padding: 0.6rem 0.75rem; font: inherit; font-size: 0.95rem; resize: vertical;
+}
+#rp-root .rp-disc {
+  text-align: center; font-size: 0.84rem; color: var(--muted); margin: 1.25rem 0;
+}
+#rp-root .rp-disc a { color: #e0c56a; }
+#rp-root .cs-engine-empty, #rp-root .cs-loading-soft {
+  display: none !important; height: 0 !important; overflow: hidden !important;
+}
+/* Quote ribbon */
+#rp-root .rp-quote {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.35);
+  background: rgba(0,0,0,.22);
+  text-align: center;
+}
+</style>
+<link rel="stylesheet" href="/companion/assets/companion-reminder-harmony-r3o.css?v=20261130R3R"/>
+<link rel="stylesheet" href="/companion/assets/companion-asma-enrich-v1.css?v=20261201ASMA3"/>
+<link rel="stylesheet" href="/companion/assets/companion-asma-deep-v1.css?v=20261202ASMA4"/>
+<style id="rp-ladder-hk">
+.rp-ladder-banner{background:rgba(0,0,0,.2)!important}
+.rp-ladder-list li{margin:.25rem 0}
+</style>
+
+<style id="reminder-ladder2-css">
+.rp-chip{display:inline-block;font-size:.72rem;font-weight:700;color:#e8d5a3;border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:.15rem .55rem;margin:0 0 .35rem}
+.rp-ladder-list li{margin:.25rem 0}
+section.cs-plaque{margin-bottom:.65rem}
+.rp-path-track .lead{font-size:.9rem}
+</style>
+
+</head>
+<body class="cs-rich-tab" data-cs-tab="reminder">
+<article data-cs-tab-body data-tab="reminder">
+
+<section class="cs-plaque" id="rp-map" data-path-min="seeker" data-rrra="reminder">
+  <h2>Reminder · path ladder</h2>
+  <p class="lead">Allah first, then Kitāb &amp; Sīrah, then character, check, tools. Four learning paths remain: Seeker · New Muslim · Daily · Daʿī.</p>
+  <ol class="rp-ladder-list" style="margin:.5rem 0 0;padding-inline-start:1.2rem;line-height:1.55;font-size:.9rem">
+    <li><strong>L1 · Foundations</strong> — Commands · Asmāʾ · Āyah · Samiʿnā · Ḥadīth · Name of the Prophet ﷺ</li>
+    <li><strong>L2 · Revelation &amp; Sīrah</strong> — Tafsīr · Seerah · Timeline · Nasab · Anbiyāʾ · Path · Ilm</li>
+    <li><strong>L3 · Character</strong> — Prophetic character</li>
+    <li><strong>L4 · Check &amp; Iḥsān</strong> — Sharia IQ · Daily Fiqh · one-minute deepen</li>
+    <li><strong>L5 · Paths &amp; tools</strong> — Four-path tracks · Craft doors</li>
+    <li><strong>Trust</strong> — Sources · educational only — not a fatwa</li>
+  </ol>
+  <p class="edu-chip">Educational only — not a fatwa · not a grade of īmān</p>
+</section>
+
+
+<section class="cs-plaque cs-ladder-g2" id="rp-commands" data-arch-level="1" data-path-min="seeker">
+  <span class="rp-chip">L1 · Commands</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">📜</span>
+    <div>
+      <h2>Allah’s Commands to the Believers</h2>
+      <p class="lead">Address verses — on-device library + optional live fetch. Verify on Quran.com.</p>
+<p class="rp-meta"><strong>Live the command:</strong> <a href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a> · <a href="https://seekersguidance.org" target="_blank" rel="noopener">SeekersGuidance</a> · educational only.</p>
+    </div>
+  </div>
+  <p class="rp-meta" id="rp-cmd-ref">Qurʾān 2:153 · educational only</p>
+  <p class="arabic rp-ar" id="rp-cmd-ar" lang="ar" dir="rtl">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ</p>
+  <p class="rp-en" id="rp-cmd-en">O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.</p>
+  <div class="rp-lib" id="rp-cmd-lib" aria-label="Command library"></div>
+  <div class="rp-row">
+    <button type="button" class="rp-btn soft" data-rp="cmd-prev">← Prev</button>
+    <button type="button" class="rp-btn" data-rp="cmd-next">Next →</button>
+    <button type="button" class="rp-btn soft" data-rp="cmd-fetch">Fetch online</button>
+    <a class="rp-btn soft" id="rp-cmd-link" href="https://quran.com/2/153" target="_blank" rel="noopener">Quran.com</a>
+  </div>
+  <p class="rp-status" id="rp-cmd-status" aria-live="polite"></p>
+</section>
+
+<section class="cs-plaque cs-ladder-g2 asma-rich" id="rp-names" data-arch-level="1" data-path-min="seeker" data-asma-enrich="1" data-asma-owner="enrich">
+  <span class="rp-chip">L1 · Asmāʾ</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">✦</span>
+    <div>
+      <h2>Living with the Beautiful Names</h2>
+      <p class="lead">Allah’s Names shape hope, fear, and action. Study with <a href="https://quran.com/7/180" target="_blank" rel="noopener noreferrer">Qurʾān 7:180</a> — educational only, not a fatwa.</p>
+    </div>
+  </div>
+  <p class="asma-num" id="rp-name-num">01 / 99</p>
+  <div class="asma-plaque">
+    <p class="arabic rp-ar" id="rp-name-ar" lang="ar" dir="rtl">الرَّحْمَٰنُ</p>
+    <p class="rp-en" id="rp-name-en">Ar-Raḥmān</p>
+    <p class="rp-meta" id="rp-name-mean">The Most Merciful</p>
+  </div>
+  <div class="asma-meta">
+    <div><strong>Arabic</strong><span id="rp-name-meta-ar" lang="ar" dir="rtl">—</span></div>
+    <div><strong>Transliteration</strong><span id="rp-name-meta-tr">—</span></div>
+    <div><strong>Position</strong><span id="rp-name-meta-pos">Name 1 of 99</span></div>
+  </div>
+  <div class="asma-deep">
+    <span class="asma-deep-label">Meaning · deepen</span>
+    <p id="rp-name-deep" style="margin:0">Loading reflection…</p>
+  </div>
+  <div class="asma-live">
+    <span class="asma-live-label">Living by this Name</span>
+    <p id="rp-name-live" style="margin:0">Respond with one sincere action today.</p>
+  </div>
+  <div class="rp-deed" id="rp-name-deed"><strong>One way to act — not a ruling:</strong> Begin with Bismillāh.</div>
+  <div class="asma-sources" id="rp-name-links">
+    <a href="https://quran.com/7/180" target="_blank" rel="noopener noreferrer">Qurʾān 7:180</a>
+    <a href="https://quran.com/59/22-24" target="_blank" rel="noopener noreferrer">Qurʾān 59:22–24</a>
+    <a href="https://falah.io/en/names-of-allah/" target="_blank" rel="noopener noreferrer">Falah · study</a>
+  </div>
+  <div class="rp-row">
+    <button type="button" class="rp-btn soft" data-rp="name-prev">← Previous</button>
+    <button type="button" class="rp-btn" data-rp="name-next">Next Name →</button>
+    <button type="button" class="rp-btn soft" data-rp="name-rand">Random</button>
+  </div>
+  <p class="rp-status" id="rp-name-status" aria-live="polite"></p>
+  <p class="edu-chip">Educational only — not a fatwa · lists and glosses differ among scholars · inspired by clear study layouts; wording is original to Clarity</p>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-verse" data-arch-level="1" data-path-min="seeker">
+  <span class="rp-chip">L1 · Āyah</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">📖</span>
+    <div>
+      <h2>One āyah path · library</h2>
+      <p class="lead">On-device bank · optional live refresh · verify in a muṣḥaf.</p>
+    </div>
+  </div>
+  <p class="rp-meta" id="rp-verse-ref">Qurʾān 13:28 · on-device library · educational only</p>
+  <p class="arabic rp-ar" id="rp-verse-ar" lang="ar" dir="rtl">ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
+  <p class="rp-en" id="rp-verse-en">Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured."</p>
+  <p class="rp-meta" id="rp-verse-note">Educational rendering — verify in a muṣḥaf · not a fatwa.</p>
+  <div class="rp-lib" id="rp-verse-lib" aria-label="Āyah library"></div>
+  <div class="rp-row">
+    <button type="button" class="rp-btn" data-rp="verse-next">Another āyah →</button>
+    <button type="button" class="rp-btn soft" data-rp="verse-fetch">Fetch online</button>
+    <a class="rp-btn soft" id="rp-verse-quran" href="https://quran.com/13/28" target="_blank" rel="noopener">Quran.com</a>
+  </div>
+  <p class="rp-status" id="rp-verse-status" aria-live="polite"></p>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-samina" data-arch-level="1" data-path-min="seeker">
+  <span class="rp-chip">L1 · Hear & obey</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">👂</span>
+    <div>
+      <h2>Samiʿnā wa aṭaʿnā</h2>
+      <p class="lead">We hear and we obey — bank enriched from companion-inline <code>samina-verse-v1</code> · educational only.</p>
+    </div>
+  </div>
+  <p class="rp-meta" id="rp-sam-ref">Qurʾān 24:51 · educational only</p>
+  <p class="arabic rp-ar" id="rp-sam-ar" lang="ar" dir="rtl">إِنَّمَا كَانَ قَوْلَ ٱلْمُؤْمِنِينَ إِذَا دُعُوٓا۟ إِلَى ٱللَّهِ وَرَسُولِهِۦ لِيَحْكُمَ بَيْنَهُمْ أَن يَقُولُوا۟ سَمِعْنَا وَأَطَعْنَا</p>
+  <p class="rp-en" id="rp-sam-en">The only statement of the [true] believers when called to Allah and His Messenger to judge between them is that they say, "We hear and we obey."</p>
+  <div class="rp-lib" id="rp-sam-lib" aria-label="Samiʿnā library"></div>
+  <div class="rp-row">
+    <button type="button" class="rp-btn" data-rp="sam-next">Another verse →</button>
+    <button type="button" class="rp-btn soft" data-rp="sam-fetch">Fetch online</button>
+    <a class="rp-btn soft" id="rp-sam-link" href="https://quran.com/24/51" target="_blank" rel="noopener">Quran.com</a>
+  </div>
+  <p class="rp-status" id="rp-sam-status" aria-live="polite"></p>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-spark" data-arch-level="1" data-path-min="seeker">
+  <span class="rp-chip">L1 · Ḥadīth</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">✧</span>
+    <div>
+      <h2>Prophetic spark · ḥadīth &amp; seerah</h2>
+      <p class="lead">Grade · collection · number when known. Verify on Sunnah.com.</p>
+    </div>
+  </div>
+  <p class="rp-en" id="rp-spark-text">The strong person is the one who controls himself when angry.</p>
+  <p class="rp-meta" id="rp-spark-src">Ṣaḥīḥ · Bukhārī 6114 · Muslim 2609 · educational only</p>
+  <div class="rp-deed" id="rp-spark-seerah">He ﷺ defined strength as holding the self in anger.</div>
+  <div class="rp-row">
+    <button type="button" class="rp-btn" data-rp="spark-next">Another spark →</button>
+    <a class="rp-btn soft" id="rp-spark-link" href="https://sunnah.com/bukhari:6114" target="_blank" rel="noopener">Sunnah.com</a>
+  </div>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-pname" data-arch-level="1" data-path-min="seeker">
+  <span class="rp-chip">L1 · Prophet ﷺ</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">☪</span>
+    <div>
+      <h2>Daily Name of the Prophet ﷺ</h2>
+      <p class="lead">Names and attributes from the Qurʾān and authentic reports.</p>
+    </div>
+  </div>
+  <p class="arabic rp-ar" id="rp-pname-ar" lang="ar" dir="rtl">مُحَمَّدٌ</p>
+  <p class="rp-en" id="rp-pname-en">Muḥammad</p>
+  <p class="rp-meta" id="rp-pname-note">The Praised one — his character was the Qurʾān.</p>
+  <div class="rp-row"><button type="button" class="rp-btn" data-rp="pname-next">Another name →</button></div>
+</section>
+
+
+<section class="cs-plaque cs-ladder-g2" id="rp-zikr-bank" data-path-min="seeker">
+  <span class="rp-chip">L1 · Dhikr</span>
+  <h2>Light on the tongue</h2>
+  <p class="lead">From the prophetic tradition — short adhkār. Educational only — not a fatwa.</p>
+  <div class="ponder-box">
+    <p class="arabic" style="font-size:1.25rem;direction:rtl;text-align:right">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+    <p>Glory be to Allah and praise be to Him.</p>
+    <p class="ref">Heavy on the scales · dear to the Merciful · Bukhārī 6682 · Muslim 2694</p>
+  </div>
+  <div class="ponder-box">
+    <p class="arabic" style="font-size:1.15rem;direction:rtl;text-align:right">سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ</p>
+    <p>Glory be to Allah, all praise is for Allah, there is no god but Allah, and Allah is the Greatest.</p>
+    <p class="ref">Educational reminder · verify wording with Sunnah.com</p>
+  </div>
+  <p class="edu-chip">Educational only — not a fatwa</p>
+</section>
+
+
+<section class="cs-plaque cs-plaque-glass cs-plaque-rich ts-studio" id="tafseer-studio-card"  data-rrra="reminder" data-visibility="required" data-enrichment="tafseer-studio-full-v1"  data-path-min="new_muslim">
+  <span class="rp-chip">L2 · Tafsīr</span>
+  <!-- paint targets for R12/R3 (never hide the studio) -->
+
+
+
+
+<header class="ts-head">
+    <div class="ts-head-ico" aria-hidden="true">📖</div>
+    <div>
+      <h2>Tafsīr studio · deep learning</h2>
+      <p class="lead">A full path for one āyah: read · understand · act · go deeper. Educational only — not a fatwa.</p>
+    </div>
+  </header>
+
+  <nav class="ts-tabs" role="tablist" aria-label="Tafsīr studio sections">
+    <button type="button" class="ts-tab is-on" data-ts-tab="live" role="tab" aria-selected="true"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">1 · Live āyah</button>
+    <button type="button" class="ts-tab" data-ts-tab="path" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">2 · Learning path</button>
+    <button type="button" class="ts-tab" data-ts-tab="reflect" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">3 · Reflect &amp; act</button>
+    <button type="button" class="ts-tab" data-ts-tab="shelf" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">4 · Teacher shelf</button>
+    <button type="button" class="ts-tab" data-ts-tab="tools" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">5 · Tools</button>
+  </nav>
+
+  <!-- ========== 1 LIVE ========== -->
+  <div class="ts-panel is-on" data-ts-panel="live" role="tabpanel">
+    <p class="ts-kicker">Read slowly · translation is a door</p>
+    <div class="ts-status" id="ts-live-status">Ready · educational only</div>
+    <p class="td-src" id="tafseer-live-ref">Qur’an 1:5 · educational only</p>
+    <div class="arabic ts-ayah" id="tafseer-live-ar" dir="rtl" lang="ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div>
+    <p id="tafseer-live-en" class="ts-en">It is You we worship and You we ask for help.</p>
+    <div class="ts-callout">
+      <strong>How to use this tab</strong>
+      <ol>
+        <li>Read the Arabic once, even slowly.</li>
+        <li>Read the English for orientation — not as full tafsīr.</li>
+        <li>Open word-by-word for one difficult word.</li>
+        <li>Open tafsir.app for a short classical note on this āyah.</li>
+      </ol>
+    </div>
+    <div class="ts-actions">
+      <button type="button" class="ts-btn primary" id="live-tafsir-new" onclick="(async function(btn){try{var pool=['1:5','2:152','2:153','2:186','13:28','14:7','16:98','17:80','18:10','20:25','21:87','25:74','33:41','39:53','94:5','112:1','2:255','4:59','3:173'];var key=pool[Math.floor(Math.random()*pool.length)];var res=await fetch('https://api.alquran.cloud/v1/ayah/'+encodeURIComponent(key)+'/editions/quran-uthmani,en.sahih',{credentials:'omit'});var data=await res.json();var eds=(data&&data.data)||[];var ar='',en='';eds.forEach(function(ed){if(!ed)return;var id=(ed.edition&&ed.edition.identifier)||'';if(id==='quran-uthmani')ar=ed.text||ar;if(/sahih|english/i.test(id))en=ed.text||en;});if(!ar&&eds[0])ar=eds[0].text||'';if(!en&&eds[1])en=eds[1].text||'';var a=document.getElementById('tafseer-live-ar');var e=document.getElementById('tafseer-live-en');var rf=document.getElementById('tafseer-live-ref');var st=document.getElementById('ts-live-status');if(a)a.textContent=ar;if(e)e.textContent=en;if(rf)rf.textContent='Qur\u2019an '+key+' \u00b7 educational only';if(st)st.textContent='Online \u00b7 Qur\u2019an '+key+' \u00b7 educational only \u2014 not a fatwa';var p=String(key).split(':');var ch=p[0]||'1',vs=p[1]||'1';var f=document.getElementById('tafseer-live-full');var t=document.getElementById('tafseer-live-tafsir');var c=document.getElementById('tafseer-live-corpus');if(f)f.href='https://quran.com/'+ch+'/'+vs;if(t)t.href='https://tafsir.app/'+ch+'/'+vs;if(c)c.href='https://corpus.quran.com/wordbyword.jsp?chapter='+ch+'&verse='+vs;}catch(err){var st2=document.getElementById('ts-live-status');if(st2)st2.textContent='Offline sample \u00b7 educational only \u2014 not a fatwa';}})(this);return false;">New ayah</button>
+      <button type="button" class="ts-btn" id="ts-live-today" onclick="(async function(btn){try{var pool=['1:5','2:152','2:153','2:186','13:28','14:7','16:98','17:80','18:10','20:25','21:87','25:74','33:41','39:53','94:5','112:1','2:255','4:59','3:173'];var key=pool[Math.floor(Math.random()*pool.length)];var res=await fetch('https://api.alquran.cloud/v1/ayah/'+encodeURIComponent(key)+'/editions/quran-uthmani,en.sahih',{credentials:'omit'});var data=await res.json();var eds=(data&&data.data)||[];var ar='',en='';eds.forEach(function(ed){if(!ed)return;var id=(ed.edition&&ed.edition.identifier)||'';if(id==='quran-uthmani')ar=ed.text||ar;if(/sahih|english/i.test(id))en=ed.text||en;});if(!ar&&eds[0])ar=eds[0].text||'';if(!en&&eds[1])en=eds[1].text||'';var a=document.getElementById('tafseer-live-ar');var e=document.getElementById('tafseer-live-en');var rf=document.getElementById('tafseer-live-ref');var st=document.getElementById('ts-live-status');if(a)a.textContent=ar;if(e)e.textContent=en;if(rf)rf.textContent='Qur\u2019an '+key+' \u00b7 educational only';if(st)st.textContent='Online \u00b7 Qur\u2019an '+key+' \u00b7 educational only \u2014 not a fatwa';var p=String(key).split(':');var ch=p[0]||'1',vs=p[1]||'1';var f=document.getElementById('tafseer-live-full');var t=document.getElementById('tafseer-live-tafsir');var c=document.getElementById('tafseer-live-corpus');if(f)f.href='https://quran.com/'+ch+'/'+vs;if(t)t.href='https://tafsir.app/'+ch+'/'+vs;if(c)c.href='https://corpus.quran.com/wordbyword.jsp?chapter='+ch+'&verse='+vs;}catch(err){var st2=document.getElementById('ts-live-status');if(st2)st2.textContent='Offline sample \u00b7 educational only \u2014 not a fatwa';}})(this);return false;">Today’s ayah</button>
+      <a class="ts-btn ghost" id="tafseer-live-full" href="https://quran.com/1/5" target="_blank" rel="noopener">Quran.com</a>
+      <a class="ts-btn ghost" id="tafseer-live-tafsir" href="https://tafsir.app/1/5" target="_blank" rel="noopener">tafsir.app</a>
+      <a class="ts-btn ghost" id="tafseer-live-corpus" href="https://corpus.quran.com/wordbyword.jsp?chapter=1&amp;verse=5" target="_blank" rel="noopener">Word-by-word</a>
+    </div>
+    <p class="disc">Translation is not full tafsīr. Educational only — not a fatwa.</p>
+  </div>
+
+  <!-- ========== 2 PATH ========== -->
+  <div class="ts-panel" data-ts-panel="path" role="tabpanel" hidden>
+    <p class="ts-kicker">Guided path · āyah → meaning → practice</p>
+    <p class="td-src" id="deep-path-ref">Path āyah · educational only</p>
+    <div class="arabic ts-ayah" id="deep-path-ar" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+    <p id="deep-path-en" class="ts-en">In the name of Allah, the Entirely Merciful, the Especially Merciful.</p>
+    <div class="ts-frame" id="deep-path-frame-box">
+      <p id="deep-path-frame" class="lead">Begin with His name. Translation is a door, not the whole house of meaning.</p>
+    </div>
+    <div class="ts-steps">
+      <div class="ts-step"><span>1</span><div><strong>Recite</strong><p>Read the Arabic of the path āyah once with presence.</p></div></div>
+      <div class="ts-step"><span>2</span><div><strong>Word help</strong><p>Open word-by-word; learn one root or hard word only.</p></div></div>
+      <div class="ts-step"><span>3</span><div><strong>Short tafsīr</strong><p>Read a brief note on tafsir.app for this āyah — not a binge playlist.</p></div></div>
+      <div class="ts-step"><span>4</span><div><strong>One deed</strong><p id="deep-path-deed"><strong>One way to act — not a ruling:</strong> Say the basmalah aloud before your next task.</p></div></div>
+    </div>
+    <div class="ts-actions">
+      <button type="button" class="ts-btn primary" id="deep-path-new" onclick="(async function(){try{var pool=['1:1','1:5','2:152','2:153','13:28','14:7','17:80','18:10','20:25','21:87','25:74','94:5','112:1','2:255'];var key=pool[Math.floor(Math.random()*pool.length)];var res=await fetch('https://api.alquran.cloud/v1/ayah/'+encodeURIComponent(key)+'/editions/quran-uthmani,en.sahih',{credentials:'omit'});var data=await res.json();var eds=(data&&data.data)||[];var ar='',en='';eds.forEach(function(ed){if(!ed)return;var id=(ed.edition&&ed.edition.identifier)||'';if(id==='quran-uthmani')ar=ed.text||ar;if(/sahih|english/i.test(id))en=ed.text||en;});if(!ar&&eds[0])ar=eds[0].text||'';if(!en&&eds[1])en=eds[1].text||'';var a=document.getElementById('deep-path-ar');var e=document.getElementById('deep-path-en');var rf=document.getElementById('deep-path-ref');if(a)a.textContent=ar;if(e)e.textContent=en;if(rf)rf.textContent='Path ayah · Qur\u2019an '+key+' · educational only';var p=String(key).split(':');var ch=p[0]||'1',vs=p[1]||'1';var f=document.getElementById('deep-path-quran');var t=document.getElementById('deep-path-tafsir');var c=document.getElementById('deep-path-corpus');if(f)f.href='https://quran.com/'+ch+'/'+vs;if(t)t.href='https://tafsir.app/'+ch+'/'+vs;if(c)c.href='https://corpus.quran.com/wordbyword.jsp?chapter='+ch+'&verse='+vs;}catch(err){}})();return false;">New path āyah</button>
+      <a class="ts-btn ghost" id="deep-path-quran" href="https://quran.com/1/1" target="_blank" rel="noopener">Quran.com</a>
+      <a class="ts-btn ghost" id="deep-path-tafsir" href="https://tafsir.app/1/1" target="_blank" rel="noopener">tafsir.app</a>
+      <a class="ts-btn ghost" id="deep-path-corpus" href="https://corpus.quran.com/wordbyword.jsp?chapter=1&amp;verse=1" target="_blank" rel="noopener">Word grammar</a>
+    </div>
+    <p class="ts-flow"><strong>Wider flow:</strong> Qur’an command → Sunnah practice → Beautiful Name matching the deed → one small act.</p>
+  </div>
+
+  <!-- ========== 3 REFLECT ========== -->
+  <div class="ts-panel" data-ts-panel="reflect" role="tabpanel" hidden>
+    <p class="ts-kicker">Reflect · write · act (on-device only)</p>
+    <p class="lead">Use the live āyah above. These prompts are educational — not a spiritual grade.</p>
+    <div class="ts-prompts">
+      <label class="ts-prompt">What is one word that stopped you?
+        <textarea id="ts-prompt-1" rows="2" placeholder="Optional private note…"></textarea>
+      </label>
+      <label class="ts-prompt">What does this āyah ask you to do or leave?
+        <textarea id="ts-prompt-2" rows="2" placeholder="Optional private note…"></textarea>
+      </label>
+      <label class="ts-prompt">One action before sleep (not a ruling)
+        <textarea id="ts-prompt-3" rows="2" placeholder="e.g. ask Allah alone for help once…"></textarea>
+      </label>
+    </div>
+    <div class="ts-actions">
+      <button type="button" class="ts-btn primary" id="ts-save-notes">Save notes on this device</button>
+      <button type="button" class="ts-btn" id="ts-clear-notes">Clear</button>
+    </div>
+    <p class="disc" id="ts-notes-status">Notes stay in localStorage on this device unless you export them.</p>
+  </div>
+
+  <!-- ========== 4 SHELF ========== -->
+  
+  <div class="ts-panel" data-ts-panel="shelf" role="tabpanel" hidden>
+    <p class="ts-kicker">Teacher shelf · verify independently · not affiliated</p>
+    <h3 class="ts-subh">Ustazah Najiha Hashmi · ArRahmah Islamic Institute</h3>
+    <ul class="ts-list">
+      <li><strong>How to use:</strong> one lesson → notes in Deepen → one deed. Not a binge queue.</li>
+      <li><strong>Language:</strong> many lessons in Urdu · follow on YouTube with the āyah open on Quran.com.</li>
+      <li><strong>Limit:</strong> educational links only — not an ijāzah, not a fatwa, not a grade of īmān.</li>
+    </ul>
+
+    <h3 class="ts-subh">Featured series embeds</h3>
+    <p class="ts-kicker">Start with Fātiḥah · then course orientation · then full channel playlists</p>
+    <div class="ts-yt-grid">
+      <figure class="ts-yt">
+        <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3</figcaption>
+        <div class="ts-yt-frame">
+          <details class="clarity-embed-fold" data-embed-lazy="1">
+  <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
+  <div class="clarity-embed-body">
+  <iframe title="Tafsir Fatiha 1-3 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</details>
+        </div>
+      </figure>
+      <figure class="ts-yt">
+        <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7</figcaption>
+        <div class="ts-yt-frame">
+          <details class="clarity-embed-fold" data-embed-lazy="1">
+  <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
+  <div class="clarity-embed-body">
+  <iframe title="Tafsir Fatiha 4-7 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</details>
+        </div>
+      </figure>
+      <figure class="ts-yt">
+        <figcaption>Class orientation · Tafseer Courses 2025</figcaption>
+        <div class="ts-yt-frame">
+          <details class="clarity-embed-fold" data-embed-lazy="1">
+  <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
+  <div class="clarity-embed-body">
+  <iframe title="ArRahmah Tafseer orientation Ustazah Najiha" src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</details>
+        </div>
+      </figure>
+    </div>
+
+    <div class="ts-actions" style="margin-top:0.75rem;flex-wrap:wrap;gap:0.4rem;display:flex">
+      <a class="ts-btn primary" href="https://www.youtube.com/playlist?list=PLnumDux17XhHLJ0t2PPQJpktABfdmI8Rb" target="_blank" rel="noopener">Playlist · Tafseer Course 2025</a>
+      <a class="ts-btn ghost" href="https://www.youtube.com/@ArRahmahIslamicInstitute" target="_blank" rel="noopener">ArRahmah channel</a>
+      <a class="ts-btn ghost" href="https://www.arrahmah.org/" target="_blank" rel="noopener">arrahmah.org</a>
+      <a class="ts-btn ghost" href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a>
+      <a class="ts-btn ghost" href="https://quran.com" target="_blank" rel="noopener">Quran.com</a>
+    </div>
+
+    <h3 class="ts-subh">Careful study pattern</h3>
+    <ul class="ts-list">
+      <li>Qur’an text first (Quran.com).</li>
+      <li>Word help second (corpus.quran.com).</li>
+      <li>Short written tafsīr third (tafsir.app) — then stop and act.</li>
+      <li>Optional: one Ustazah lesson on the same āyah/sūrah.</li>
+      <li>Ask a local teacher when the text does not settle a point.</li>
+    </ul>
+    <p class="disc">Not affiliated with ArRahmah or any seminary. Clarity only links public educational media. Educational only — not a fatwa.</p>
+  </div>
+
+<!-- ========== 5 TOOLS ========== -->
+  <div class="ts-panel" data-ts-panel="tools" role="tabpanel" hidden>
+    <p class="ts-kicker">Study tools · outward links</p>
+    <div class="ts-tools">
+      <a class="ts-tool" href="https://quran.com" target="_blank" rel="noopener"><strong>Quran.com</strong><span>Text · audio · translations</span></a>
+      <a class="ts-tool" href="https://tafsir.app" target="_blank" rel="noopener"><strong>tafsir.app</strong><span>Āyah-level tafsīr entries</span></a>
+      <a class="ts-tool" href="https://corpus.quran.com" target="_blank" rel="noopener"><strong>Quranic Arabic Corpus</strong><span>Word-by-word grammar</span></a>
+      <a class="ts-tool" href="https://sunnah.com" target="_blank" rel="noopener"><strong>Sunnah.com</strong><span>Graded reports</span></a>
+      <a class="ts-tool" href="https://seekersguidance.org" target="_blank" rel="noopener"><strong>SeekersGuidance</strong><span>Structured answers</span></a>
+      <a class="ts-tool" href="https://dorar.net/en" target="_blank" rel="noopener"><strong>Dorar</strong><span>Ḥadīth research aid</span></a>
+    </div>
+    <p class="disc">Path: āyah → word help → short tafsīr → one deed. Educational only — not a fatwa.</p>
+  </div>
+
+  <footer class="ts-foot">
+    Educational only — not a fatwa. Not a grade of īmān. Not affiliated with any seminary. Last reviewed Nov 2026 · Quran.com / Sunnah.com.
+  </footer>
+</section>
+
+<section class="cs-plaque cs-ladder-g2 asma-rich" id="rp-seerah-block" data-arch-level="2" data-path-min="seeker" data-rrra="reminder">
+  <span class="rp-chip">L2 · Sīrah</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">📖</span>
+    <div>
+      <h2>Seerah · deep learning</h2>
+      <p class="lead">Moments from the life of the Prophet ﷺ — lesson, action, and verified paths. Educational only — not a fatwa.</p>
+    </div>
+  </div>
+  <div class="seerah-study">
+    <a href="https://sunnah.com" target="_blank" rel="noopener noreferrer">Sunnah.com</a>
+    <a href="https://www.youtube.com/@YasirQadhi" target="_blank" rel="noopener noreferrer">Yasir Qadhi · Seerah</a>
+    <a href="https://www.kalamullah.com/books.html" target="_blank" rel="noopener noreferrer">Kalamullah books</a>
+    <a href="https://www.abuaminaelias.com/prophetic-biography/" target="_blank" rel="noopener noreferrer">Prophetic biography notes</a>
+  </div>
+  <h3 class="story-title" style="font-size:1.05rem;margin:.25rem 0">Daily Seerah moment</h3>
+  <div id="rp-seerah-content"><div class="loading-msg">Loading…</div></div>
+  <div class="rp-row" style="margin:.5rem 0">
+    <button type="button" class="rp-btn" data-rp="seerah-next">Another moment →</button>
+  </div>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-seerah-timeline-card" data-arch-level="2" data-path-min="seeker">
+  <span class="rp-chip">L2 · Timeline</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">📜</span>
+    <div>
+      <h2>Seerah timeline · key milestones</h2>
+      <p class="lead">Expand each phase. Optional online abstract when the network allows.</p>
+    </div>
+  </div>
+  <div class="seerah-timeline" id="rp-seerah-timeline"></div>
+  <div class="rp-row" style="margin:.5rem 0;display:flex;flex-wrap:wrap;gap:.4rem">
+    <button type="button" class="rp-btn soft" data-rp="seerah-expand">Expand all</button>
+    <button type="button" class="rp-btn soft" data-rp="seerah-online">↻ Online abstracts</button>
+  </div>
+  <p class="edu-chip">Local summaries first · online abstracts are encyclopedia extracts, not rulings</p>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-seerah-family" data-arch-level="2" data-path-min="seeker">
+  <span class="rp-chip">L2 · Nasab</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">🌳</span>
+    <div>
+      <h2>Lineage · orientation</h2>
+      <p class="lead">Simplified path from Ismāʿīl عليه السلام to the Prophet ﷺ — not every generation listed.</p>
+    </div>
+  </div>
+  <div class="ft-node">Ismāʿīl <span class="ft-as">عليه السلام</span><div class="ft-note">Son of Ibrāhīm عليه السلام</div></div>
+  <div class="ft-line"></div>
+  <div class="ft-node">ʿAdnān · … · Quraysh · Quṣayy · Hāshim · ʿAbd al-Muṭṭalib · ʿAbdullāh</div>
+  <div class="ft-line"></div>
+  <div class="ft-node">Muḥammad ﷺ <div class="ft-note">Final Messenger · mercy to the worlds</div></div>
+  <p class="edu-chip">Orientation only — study nasab with qualified teachers</p>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-prophet-block" data-arch-level="2" data-path-min="seeker">
+  <span class="rp-chip">L2 · Anbiyāʾ</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">🕊️</span>
+    <div>
+      <h2>Stories of the Prophets</h2>
+      <p class="lead">Short narrative · reflection · reference. Educational only — not a fatwa.</p>
+    </div>
+  </div>
+  <div id="rp-prophet-story"><div class="loading-msg">Loading…</div></div>
+  <div class="rp-row" style="margin:.5rem 0">
+    <button type="button" class="rp-btn" data-rp="prophet-next">Next story →</button>
+  </div>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-seerah-lecture" data-arch-level="2" data-path-min="practicing">
+  <span class="rp-chip">L2 · Listen</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">🎧</span>
+    <div>
+      <h2>Tajalliyāt-e-Nubuwwat · entry</h2>
+      <p class="lead">Dr. Farhat Hashmi — start with the introduction; full series on YouTube.</p>
+    </div>
+  </div>
+  <div class="lecture-frame">
+    <details class="clarity-embed-fold" data-embed-lazy="1">
+  <summary>Tajalliyāt-e-Nubuwwat · open embed · educational only — not a fatwa</summary>
+  <div class="clarity-embed-body">
+  <iframe src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0" title="Tajalliyat-e-Nabuwat introduction" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</details>
+  </div>
+  <p class="edu-chip"><a href="https://www.youtube.com/watch?v=s17YH8xrCS8" target="_blank" rel="noopener noreferrer">Open on YouTube</a> · educational · not a fatwa</p>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-path-curriculum" data-arch-level="2" data-enrichment="companion-inline" data-path-min="new_muslim">
+  <span class="rp-chip">L2 · Path</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">🛤</span>
+    <div>
+      <h2>Path curriculum · companion-inline</h2>
+      <p class="lead">From historic grave-path curriculum — educational orientation only, not a grade of īmān.</p>
+    </div>
+  </div>
+  <div class="rp-path">
+    <div class="rp-path-card"><p class="rp-path-title">Seeker · Wake the heart</p><p class="rp-path-body">Remember death. Send small light ahead. No overwhelm. Soul audit · short reminders · seerah spark</p></div>
+    <div class="rp-path-card"><p class="rp-path-title">New Muslim · Establish pillars</p><p class="rp-path-body">Wudu, salah, short surahs, clear belief — stability first. Prayer · purification · basic fiqh · gentle path</p></div>
+    <div class="rp-path-card"><p class="rp-path-title">Daily Muslim · Craft & consistency</p><p class="rp-path-body">Habits that outlive you: Qur'an craft, character, weekly review. Tajweed · calligraphy · deed ledger · seerah mirror</p></div>
+    <div class="rp-path-card"><p class="rp-path-title">Aspiring Da'i · Transmit light</p><p class="rp-path-body">Teach with adab. Guard sources. Leave beneficial knowledge. Dawah tools · critical study · family legacy</p></div>
+  </div>
+  <p class="rp-meta">Source: assets/companion-inline/inline-clarity-grave-path-curriculum-js.js · educational only — not a fatwa.</p>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-ilm" data-arch-level="2" data-enrichment="archive3" data-path-min="new_muslim">
+  <span class="rp-chip">L2 · Ilm</span>
+  <div class="cs-plaque-head"><span class="cs-ico">🗺</span><div>
+    <h2>Ilm pathway — 7-day starter</h2>
+    <p class="lead">Archive3 Reminder · one focus per day · on-device only · not a grade of īmān.</p>
+  </div></div>
+  <div class="rp-path" id="rp-ilm-list"><div class="rp-path-card" data-ilm-day="1"><p class="rp-path-title">Day 1 · Intention</p><p class="rp-path-body">Renew niyyah for learning · educational.</p></div>
+<div class="rp-path-card" data-ilm-day="2"><p class="rp-path-title">Day 2 · One command</p><p class="rp-path-body">Open Commands · Arabic + English · one act.</p></div>
+<div class="rp-path-card" data-ilm-day="3"><p class="rp-path-title">Day 3 · One Name</p><p class="rp-path-body">Beautiful Names · one Name to one deed.</p></div>
+<div class="rp-path-card" data-ilm-day="4"><p class="rp-path-title">Day 4 · Samiʿnā</p><p class="rp-path-body">Hear-and-obey verse · what obedience looks like today.</p></div>
+<div class="rp-path-card" data-ilm-day="5"><p class="rp-path-title">Day 5 · Prophetic spark</p><p class="rp-path-body">One graded ḥadīth · verify on Sunnah.com.</p></div>
+<div class="rp-path-card" data-ilm-day="6"><p class="rp-path-title">Day 6 · Character</p><p class="rp-path-body">One prophetic trait · ponder into action.</p></div>
+<div class="rp-path-card" data-ilm-day="7"><p class="rp-path-title">Day 7 · Review</p><p class="rp-path-body">Deepen · one obedience · optional Craft.</p></div></div>
+  <div class="rp-row">
+    <button type="button" class="rp-btn soft" id="rp-ilm-mark">Mark today done</button>
+    <button type="button" class="rp-btn soft" id="rp-ilm-reset">Reset week</button>
+  </div>
+  <p class="rp-status" id="rp-ilm-status"></p>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-char" data-arch-level="3" data-path-min="practicing">
+  <span class="rp-chip">L3 · Character</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">♥</span>
+    <div>
+      <h2>Prophetic character card</h2>
+      <p class="lead">One graded trait — rotate the bank.</p>
+    </div>
+  </div>
+  <p class="rp-en" id="rp-char-title" style="font-weight:750;color:#f0e6c8;font-size:1.1rem">Truthfulness</p>
+  <p class="rp-en" id="rp-char-text">The Prophet ﷺ said: “Upon you is truthfulness. Truthfulness leads to righteousness, and righteousness leads to Paradise…”</p>
+  <p class="rp-meta" id="rp-char-ref">Ṣaḥīḥ · Bukhari 6094 · Muslim 2607</p>
+  <div class="rp-deed" id="rp-char-ponder">Ponder: One honest sentence today is heavier than ten polished excuses.</div>
+  <div class="rp-row">
+    <button type="button" class="rp-btn" data-rp="char-next">Another trait →</button>
+    <a class="rp-btn soft" id="rp-char-link" href="https://sunnah.com/bukhari:6094" target="_blank" rel="noopener">Open report</a>
+  </div>
+</section>
+
+<section data-path-min="seeker" class="cs-plaque cs-plaque-glass" id="fiqh-quiz-card" data-port="reminder" data-quiz-root="true" data-fetch-scope="quiz-only" data-isolate="true" data-rrra="reminder" data-quiz-restored="1" data-path-min="seeker">
+  <span class="rp-chip">L4 · Check</span>
+  <div class="quiz-seal-head">
+    <h2 style="margin:0;color:var(--gold,#d4b45a)">🧠 Sharia IQ &amp; Daily Fiqh</h2>
+    <p class="td-src" style="font-size:.8rem;margin:.25rem 0 0">
+      <strong>Educational only — not a fatwa.</strong> Self-check quizzes; verify every answer with authentic sources.
+    </p>
+    <p class="siq-sub" style="margin:.2rem 0 0;font-size:.85rem;opacity:.9">Train the heart and mind · on-device bank · new draw every day</p>
+  </div>
+  <div class="quiz-seal-tabs" role="tablist">
+    <button type="button" class="quiz-seal-tab is-on" data-quiz-tab="daily">📚 Daily Fiqh</button>
+    <button type="button" class="quiz-seal-tab" data-quiz-tab="iq">🎯 Sharia IQ Test</button>
+  </div>
+  <div class="quiz-seal-panel is-on" data-quiz-panel="daily" id="quiz-seal-panel-daily">
+    <div class="quiz-seal-stats" aria-label="Progress">
+      <span class="quiz-pill gold" id="quiz-seal-streak">🔥 Streak 0</span>
+      <span class="quiz-pill" id="quiz-seal-today">Today 0/10</span>
+      <span class="quiz-pill green" id="quiz-seal-best">Best 0</span>
+      <span class="quiz-pill" id="quiz-seal-total">All-time 0</span>
+    </div>
+    <div class="quiz-seal-row" role="group" aria-label="Level">
+      <button type="button" class="quiz-chip is-on" data-quiz-level="beginner">Beginner</button>
+      <button type="button" class="quiz-chip" data-quiz-level="intermediate">Intermediate</button>
+      <button type="button" class="quiz-chip" data-quiz-level="advanced">Advanced</button>
+      <button type="button" class="quiz-chip" data-quiz-act="new-deck">↻ New unused deck</button>
+      <button type="button" class="quiz-chip" data-quiz-act="reset-seen">↺ Reset seen</button>
+    </div>
+    <div class="quiz-seal-row" role="group" aria-label="Topic">
+      <button type="button" class="quiz-chip is-on" data-quiz-topic="all">All</button>
+      <button type="button" class="quiz-chip" data-quiz-topic="Fiqh">Fiqh</button>
+      <button type="button" class="quiz-chip" data-quiz-topic="Tafseer">📖 Tafseer</button>
+      <button type="button" class="quiz-chip" data-quiz-topic="Seerah">🕊 Seerah</button>
+      <button type="button" class="quiz-chip" data-quiz-topic="Daily">Daily</button>
+    </div>
+    <div id="quiz-seal-question" class="quiz-seal-q">Loading question…</div>
+    <div id="quiz-seal-options" class="quiz-seal-opts"></div>
+    <div id="quiz-seal-feedback" class="quiz-seal-fb disc" aria-live="polite"></div>
+    <div class="quiz-seal-actions">
+      <button type="button" class="quiz-seal-btn" data-quiz-act="next">Next question</button>
+      <button type="button" class="quiz-seal-btn ghost" data-quiz-act="reset-today">Reset today</button>
+    </div>
+    <p class="disc">On-device bank only · educational only — not a fatwa.</p>
+  </div>
+  <div class="quiz-seal-panel" data-quiz-panel="iq" id="quiz-seal-panel-iq" hidden>
+    <p class="lead" style="margin:.3rem 0">Short self-check. Not a grade of īmān. Not a certificate.</p>
+    <div class="quiz-seal-stats">
+      <span class="quiz-pill" id="quiz-iq-score">Score 0</span>
+      <span class="quiz-pill" id="quiz-iq-qnum">Question 0</span>
+    </div>
+    <div id="quiz-seal-iq-box" class="quiz-seal-q">Tap Start for one question.</div>
+    <div id="quiz-seal-iq-opts" class="quiz-seal-opts"></div>
+    <div id="quiz-seal-iq-feedback" class="disc" aria-live="polite"></div>
+    <div class="quiz-seal-actions">
+      <button type="button" class="quiz-seal-btn" data-quiz-act="iq-start">Start</button>
+      <button type="button" class="quiz-seal-btn ghost" data-quiz-act="iq-next">Next</button>
+    </div>
+    <p class="disc">Educational only — not a fatwa.</p>
+  </div>
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-deepen" data-arch-level="4" data-path-min="seeker">
+  <span class="rp-chip">L4 · Iḥsān</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">🕊</span>
+    <div>
+      <h2>One-minute deepen</h2>
+      <p class="lead">Read · name one obedience · optional craft. Private on this device.</p>
+    </div>
+  </div>
+  <div class="rp-steps">
+    <div class="rp-step"><span class="rp-num">1</span><div><strong>Read one command or Name above</strong><p class="rp-meta">Arabic once, English once — with presence.</p></div></div>
+    <div class="rp-step"><span class="rp-num">2</span><div>
+      <strong>Name one obedience</strong>
+      <p class="rp-meta">What does this ask of the heart or limbs today?</p>
+      <textarea class="rp-ta" id="rp-deepen-ta" maxlength="280" placeholder="Example: Seek help through ṣabr and ṣalāh when anxiety rises…"></textarea>
+    </div></div>
+    <div class="rp-step"><span class="rp-num">3</span><div>
+      <strong>Send light ahead (optional)</strong>
+      <p class="rp-meta">Carry the intent into Craft — no need to post.</p>
+      <div class="rp-row">
+        <a class="rp-btn soft" href="/craft/meme/">Meme Studio →</a>
+        <a class="rp-btn soft" href="/craft/calligraphy/">One letter →</a>
+        <button type="button" class="rp-btn" id="rp-deepen-save">Save on device</button>
+      </div>
+      <p class="rp-status" id="rp-deepen-status" aria-live="polite"></p>
+    </div></div>
+  </div>
+  <div class="rp-quote">
+    <p class="arabic rp-ar" lang="ar" dir="rtl" style="text-align:center;margin:0.25rem 0">وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ</p>
+    <p class="rp-meta" style="text-align:center;margin:0">“And remind, for indeed the reminder benefits the believers.” — <a href="https://quran.com/51/55" target="_blank" rel="noopener">Qurʾān 51:55</a></p>
+  </div>
+</section>
+
+
+<section class="cs-plaque rp-path-track" id="rp-path-seeker" data-path-min="seeker" data-cs-path-only="seeker">
+  <span class="rp-chip">L5 · Seeker</span>
+  <h2>Seeker track</h2>
+  <p class="lead">Stay with L1 plaques: one command, one Name, one āyah, samiʿnā. Open Sīrah when the heart is ready. No rush — sincerity before volume.</p>
+  <p class="edu-chip">Educational only — not a grade of īmān</p>
+</section>
+<section class="cs-plaque rp-path-track" id="rp-path-new" data-path-min="new_muslim" data-cs-path-only="new_muslim">
+  <span class="rp-chip">L5 · New Muslim</span>
+  <h2>New Muslim track</h2>
+  <p class="lead">Tafsīr studio and path curriculum support belonging. Prefer clear ʿaqīdah and prayer basics; ask a local teacher for rulings.</p>
+  <p class="edu-chip">Educational only — not a fatwa</p>
+</section>
+<section class="cs-plaque rp-path-track" id="rp-path-daily" data-path-min="practicing" data-cs-path-only="practicing">
+  <span class="rp-chip">L5 · Daily</span>
+  <h2>Daily Muslim track</h2>
+  <p class="lead">Character card, lecture entry, and Craft doors for tajweed/meme practice. Consistency over intensity.</p>
+  <p class="edu-chip">Educational only — not a fatwa</p>
+</section>
+<section class="cs-plaque rp-path-track" id="rp-path-dai" data-path-min="dai" data-cs-path-only="dai">
+  <span class="rp-chip">L5 · Daʿī</span>
+  <h2>Daʿī track</h2>
+  <p class="lead">Carry adab into transmission: verify citations, avoid harshness, and use quiz as self-check — never as a verdict on others.</p>
+  <p class="edu-chip">Educational only — not a fatwa · not a certificate of scholarship</p>
+</section>
+
+
+<section class="cs-plaque cs-ladder-g2" id="rp-craft" data-arch-level="5" data-path-min="practicing">
+  <span class="rp-chip">L5 · Tools</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">🎨</span>
+    <div>
+      <h2>Study doors · Craft room</h2>
+      <p class="lead">Full studios in Craft. Quiz under Notes and Craft — not duplicated here.</p>
+    </div>
+  </div>
+  <div class="rp-bridge-grid">
+    <a class="rp-bridge" href="/craft/meme/"><strong>🎨 Meme Studio</strong><span>Scenery · verse cards</span><em>Open →</em></a>
+    <a class="rp-bridge" href="/craft/calligraphy/"><strong>✒️ Calligraphy</strong><span>One letter or basmala</span><em>Open →</em></a>
+    <a class="rp-bridge" href="/craft/tajweed/"><strong>🔤 Tajweed</strong><span>Deep studio · path</span><em>Open →</em></a>
+  </div>
+</section>
+
+<section class="cs-plaque cs-plaque-deep" id="rp-sources" data-enrichment="arch" data-path-min="seeker">
+  <span class="rp-chip">Trust · Sources</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">📚</span>
+    <div>
+      <h2>Deepen your study</h2>
+      <p class="lead">Trusted libraries for Qurʾān &amp; ḥadīth. Always verify with a local scholar. Links open in a new tab.</p>
+    </div>
+  </div>
+  <div class="rp-row">
+    <a class="rp-btn soft" href="https://quran.com" target="_blank" rel="noopener">Quran.com</a>
+    <a class="rp-btn soft" href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>
+    <a class="rp-btn soft" href="https://corpus.quran.com" target="_blank" rel="noopener">Corpus</a>
+    <a class="rp-btn soft" href="https://quran.com/tafsirs" target="_blank" rel="noopener">Tafsīrs</a>
+  </div>
+  <p class="rp-meta" style="margin-top:0.75rem">Last reviewed for this shelf · educational UI · not a fatwa · prefer a local teacher for rulings.</p>
+</section>
+<p class="edu-chip" style="text-align:center;margin:1.25rem 0">Educational only — not a fatwa. Verify with Qur’an, Sunnah, and a local teacher.</p>
+<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261201ASMA3"></script>
+<script src="/companion/assets/companion-reminder-fetch-guard-v1.js?v=20261130R3R"></script>
+<script>
+(function(){
+  var NAMES = [{"ar": "الْغَفُورُ", "en": "al-Ghafūr", "meaning": "The Oft-Forgiving.", "deed": "Seek forgiveness once with presence, then forgive one small slight."}, {"ar": "الْحَكِيمُ", "en": "al-Ḥakīm", "meaning": "The Wise.", "deed": "Pause before one decision and ask Allah for ḥikmah."}, {"ar": "الْوَدُودُ", "en": "al-Wadūd", "meaning": "The Loving.", "deed": "Do one quiet act of love for family for Allah’s sake."}, {"ar": "الْعَلِيمُ", "en": "al-ʿAlīm", "meaning": "The All-Knowing.", "deed": "Ask Allah for beneficial knowledge, then open one page of Qurʾān."}, {"ar": "الصَّبُورُ", "en": "aṣ-Ṣabūr", "meaning": "The Patient.", "deed": "Meet one frustration with ṣabr instead of complaint."}, {"ar": "الْحَفِيظُ", "en": "al-Ḥafīẓ", "meaning": "The Preserver.", "deed": "Guard one trust more carefully today."}, {"ar": "التَّوَّابُ", "en": "at-Tawwāb", "meaning": "The Accepter of Repentance.", "deed": "Make one sincere tawbah and change one small habit."}, {"ar": "السَّلَامُ", "en": "as-Salām", "meaning": "The Source of Peace.", "deed": "Bring calm into one tense moment."}, {"ar": "الْعَزِيزُ", "en": "al-ʿAzīz", "meaning": "The Almighty.", "deed": "Stand for a known right gently."}, {"ar": "الْبَصِيرُ", "en": "al-Baṣīr", "meaning": "The All-Seeing.", "deed": "Refine one private deed — you are seen."}, {"ar": "الْمَلِكُ", "en": "al-Malik", "meaning": "The King.", "deed": "Submit one preference to Allah’s command."}, {"ar": "الْقُدُّوسُ", "en": "al-Quddūs", "meaning": "The Most Pure.", "deed": "Clean one place of worship or one habit."}, {"ar": "الرَّحْمَٰنُ", "en": "ar-Raḥmān", "meaning": "The Most Merciful — mercy that embraces creation.", "deed": "Make one duʿāʾ for someone else by this Name."}, {"ar": "الرَّحِيمُ", "en": "ar-Raḥīm", "meaning": "The Especially Merciful.", "deed": "Show one gentle mercy unexpected."}];
+  var i = 0;
+  function paint(n){
+    var x = NAMES[((n % NAMES.length) + NAMES.length) % NAMES.length];
+    if(!x) return;
+    var ar=document.getElementById("rp-name-ar"), en=document.getElementById("rp-name-en");
+    var mean=document.getElementById("rp-name-mean"), deed=document.getElementById("rp-name-deed");
+    var st=document.getElementById("rp-name-status");
+    if(ar) ar.textContent = x.ar;
+    if(en) en.textContent = x.en;
+    if(mean) mean.textContent = x.meaning;
+    if(deed) deed.textContent = "Today’s deed: " + x.deed;
+    if(st) st.textContent = "Name " + ((((n % NAMES.length)+NAMES.length)%NAMES.length)+1) + " / " + NAMES.length;
+    i = ((n % NAMES.length)+NAMES.length)%NAMES.length;
+  }
+  document.addEventListener("click", function(ev){
+    if(window.ClarityReminderPeakR3 && ClarityReminderPeakR3.handleAction) return;
+    var b = ev.target && ev.target.closest && ev.target.closest('[data-rp="name-next"]');
+    if(!b) return;
+    i += 1; paint(i);
+  }, true);
+})();
+</script>
+<script>
+(function(){
+  var VERSES = [{"ref": "13:28", "ar": "ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ", "en": "Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured.\""}, {"ref": "2:152", "ar": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ", "en": "So remember Me; I will remember you. And be grateful to Me and do not deny Me."}, {"ref": "2:186", "ar": "وَإِذَا سَأَلَكَ عِبَادِى عَنِّى فَإِنِّى قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ ٱلدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا۟ لِى وَلْيُؤْمِنُوا۟ بِى لَعَلَّهُمْ يَرْشُدُونَ", "en": "And when My servants ask you, [O Muhammad], concerning Me - indeed I am near. I respond to the invocation of the supplicant when he calls upon Me. So let them respond to Me [by obedience] and believe in Me that they may be [rightly] guided."}, {"ref": "3:173", "ar": "ٱلَّذِينَ قَالَ لَهُمُ ٱلنَّاسُ إِنَّ ٱلنَّاسَ قَدْ جَمَعُوا۟ لَكُمْ فَٱخْشَوْهُمْ فَزَادَهُمْ إِيمَٰنًۭا وَقَالُوا۟ حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ", "en": "Those to whom hypocrites said, \"Indeed, the people have gathered against you, so fear them.\" But it [merely] increased them in faith, and they said, \"Sufficient for us is Allah, and [He is] the best Disposer of affairs.\""}, {"ref": "14:7", "ar": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِى لَشَدِيدٌۭ", "en": "And [remember] when your Lord proclaimed, 'If you are grateful, I will surely increase you [in favor]; but if you deny, indeed, My punishment is severe.' \""}, {"ref": "16:98", "ar": "فَإِذَا قَرَأْتَ ٱلْقُرْءَانَ فَٱسْتَعِذْ بِٱللَّهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ", "en": "So when you recite the Qur'an, [first] seek refuge in Allah from Satan, the expelled [from His mercy]."}, {"ref": "17:80", "ar": "وَقُل رَّبِّ أَدْخِلْنِى مُدْخَلَ صِدْقٍۢ وَأَخْرِجْنِى مُخْرَجَ صِدْقٍۢ وَٱجْعَل لِّى مِن لَّدُنكَ سُلْطَٰنًۭا نَّصِيرًۭا", "en": "And say, \"My Lord, cause me to enter a sound entrance and to exit a sound exit and grant me from Yourself a supporting authority.\""}, {"ref": "18:10", "ar": "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا", "en": "[Mention] when the youths retreated to the cave and said, \"Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.\""}, {"ref": "20:25", "ar": "قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى", "en": "[Moses] said, \"My Lord, expand for me my breast [with assurance]"}, {"ref": "21:87", "ar": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبًۭا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِى ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ", "en": "And [mention] the man of the fish, when he went off in anger and thought that We would not decree [anything] upon him. And he called out within the darknesses, \"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.\""}, {"ref": "25:74", "ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", "en": "And those who say, \"Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous.\""}, {"ref": "33:41", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًۭا كَثِيرًۭا", "en": "O you who have believed, remember Allah with much remembrance"}, {"ref": "39:10", "ar": "قُلْ يَٰعِبَادِ ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ رَبَّكُمْ ۚ لِلَّذِينَ أَحْسَنُوا۟ فِى هَٰذِهِ ٱلدُّنْيَا حَسَنَةٌۭ ۗ وَأَرْضُ ٱللَّهِ وَٰسِعَةٌ ۗ إِنَّمَا يُوَفَّى ٱلصَّٰبِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍۢ", "en": "Say, \"O My servants who have believed, fear your Lord. For those who do good in this world is good, and the earth of Allah is spacious. Indeed, the patient will be given their reward without account.\""}, {"ref": "51:55", "ar": "وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ", "en": "And remind, for indeed, the reminder benefits the believers."}, {"ref": "94:5", "ar": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", "en": "For indeed, with hardship [will be] ease."}, {"ref": "112:1", "ar": "قُلْ هُوَ اللَّهُ أَحَدٌ", "en": "Say, \"He is Allah, [who is] One.\""}, {"ref": "1:5", "ar": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "en": "It is You we worship and You we ask for help."}, {"ref": "23:97", "ar": "وَقُل رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ", "en": "And say, \"My Lord, I seek refuge in You from the incitements of the devils.\""}, {"ref": "2:286", "ar": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", "en": "Allah does not charge a soul except [with that within] its capacity."}, {"ref": "3:8", "ar": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا", "en": "Our Lord, let not our hearts deviate after You have guided us."}, {"ref": "7:180", "ar": "وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا", "en": "And to Allah belong the best names, so invoke Him by them."}, {"ref": "9:129", "ar": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ", "en": "Sufficient for me is Allah; there is no deity except Him. On Him I have relied."}, {"ref": "18:24", "ar": "وَاذْكُر رَّبَّكَ إِذَا نَسِيتَ", "en": "And remember your Lord when you forget."}, {"ref": "24:35", "ar": "اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ", "en": "Allah is the Light of the heavens and the earth."}, {"ref": "55:1", "ar": "الرَّحْمَٰنُ", "en": "The Most Merciful"}, {"ref": "59:22", "ar": "هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ", "en": "He is Allah, other than whom there is no deity, Knower of the unseen and the witnessed."}];
+  var vi = 0;
+  function paintV(n){
+    if(!VERSES.length) return;
+    vi = ((n % VERSES.length) + VERSES.length) % VERSES.length;
+    var x = VERSES[vi];
+    var ar=document.getElementById("rp-verse-ar"), en=document.getElementById("rp-verse-en");
+    var ref=document.getElementById("rp-verse-ref"), st=document.getElementById("rp-verse-status");
+    if(ar) ar.textContent = x.ar || "";
+    if(en) en.textContent = x.en || "";
+    if(ref) ref.textContent = "Qurʾān " + x.ref + " · on-device library · educational only";
+    if(st) st.textContent = "On-device library · " + (vi+1) + "/" + VERSES.length;
+  }
+  document.addEventListener("click", function(ev){
+    if(window.ClarityReminderPeakR3 && ClarityReminderPeakR3.handleAction) return;
+    var b = ev.target && ev.target.closest && ev.target.closest("[data-rp]");
+    if(!b) return;
+    var a=b.getAttribute("data-rp");
+    if(a==="verse-next") paintV(vi+1);
+    if(a==="verse-fetch") paintV(vi);
+  }, true);
+})();
+</script>
+<script id="rp-quiz-inline-engine">
+/* Reminder L4 · full quiz seal inlined — educational only — not a fatwa */
+/*! notes-quiz-seal-v3 · ported from Reminder · isolated · no ayah API · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  w.__NOTES_QUIZ_SEAL_V3__ = "20261202REM-INLINE";
+
+  var BANK = [
+    { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh", level: "beginner" },
+    { q: "What is the first pillar of Islam?", opts: ["Shahāda", "Zakāh", "Hajj", "Ṣawm"], a: 0, topic: "Fiqh", level: "beginner" },
+    { q: "Zakāh is primarily…", opts: ["Optional tip only", "Worship and purification of wealth", "A secular tax", "Only in Ramadan"], a: 1, topic: "Fiqh", level: "beginner" },
+    { q: "Al-Fātiḥah is recited in…", opts: ["Only Jumuʿah", "Every unit of the prayer", "Once a year", "Only in Ramadan"], a: 1, topic: "Fiqh", level: "beginner" },
+    { q: "Wudu includes washing the…", opts: ["Hands, face, arms, head-wipe, feet", "Only hands", "Only face", "Only feet"], a: 0, topic: "Fiqh", level: "beginner" },
+    { q: "A ṣaḥīḥ report is…", opts: ["Always a personal fatwa", "A graded authentic report — still not your fatwa", "Always weak", "Unrelated to Sunnah"], a: 1, topic: "Seerah", level: "intermediate" },
+    { q: "The Prophet ﷺ is described as a mercy to…", opts: ["One tribe only", "The worlds", "Traders only", "Scholars only"], a: 1, topic: "Seerah", level: "beginner" },
+    { q: "Niyyah (intention) for worship is…", opts: ["Irrelevant", "In the heart; essential to sincerity", "Must always be shouted", "Only for Hajj"], a: 1, topic: "Daily", level: "beginner" },
+    { q: "The Qur’an was revealed in…", opts: ["Persian", "Arabic", "Greek", "Latin"], a: 1, topic: "Tafseer", level: "beginner" },
+    { q: "Translation of the Qur’an is…", opts: ["Equal to full tafsīr", "A door to meaning — not the whole house", "A fatwa", "Unnecessary"], a: 1, topic: "Tafseer", level: "intermediate" },
+    { q: "When the text does not settle a point, one should…", opts: ["Invent a ruling online", "Ask a trusted teacher; this page does not issue a verdict", "Ignore the issue forever", "Treat a quiz answer as law"], a: 1, topic: "Tafseer", level: "intermediate" },
+    { q: "Educational quizzes on this page are…", opts: ["A grade of īmān", "Self-check only — not a fatwa", "An ijāzah", "Legal advice"], a: 1, topic: "Daily", level: "beginner" },
+    { q: "Seeking help through patience and prayer is mentioned in connection with…", opts: ["Qur’an 2:153 (theme)", "Only sports", "Only business", "Never in the Qur’an"], a: 0, topic: "Tafseer", level: "intermediate" },
+    { q: "Ghibah (backbiting) is…", opts: ["Recommended", "Mentioning your brother with what he dislikes (as in the known ḥadīth theme)", "Always allowed online", "Only about non-Muslims"], a: 1, topic: "Daily", level: "advanced" },
+    { q: "Before deep tafsīr study, a careful path is…", opts: ["Skip Arabic entirely", "Text → word help → short tafsīr → one deed", "Only watch long playlists", "Argue first"], a: 1, topic: "Tafseer", level: "advanced" },
+    { q: "Jumuʿah prayer replaces…", opts: ["All five prayers that day", "The Dhuhr prayer for those obligated to attend (general rule — ask a teacher for details)", "Only Maghrib", "Only Fajr"], a: 1, topic: "Fiqh", level: "intermediate" }
+  ];
+
+  var state = {
+    i: 0, today: 0, best: 0, total: 0, streak: 0,
+    level: "beginner", topic: "all", answered: false,
+    iqScore: 0, iqN: 0, seen: {}
+  };
+
+  function root() { return d.getElementById("fiqh-quiz-card"); }
+  function q$(sel) { var r = root(); return r ? r.querySelector(sel) : null; }
+  function q$$(sel) { var r = root(); return r ? Array.prototype.slice.call(r.querySelectorAll(sel)) : []; }
+
+  function filtered() {
+    return BANK.filter(function (x) {
+      var lvlOk = !state.level || state.level === "all" || x.level === state.level ||
+        (state.level === "intermediate" && x.level !== "advanced") ||
+        (state.level === "beginner" && x.level === "beginner");
+      var topOk = state.topic === "all" || x.topic === state.topic;
+      return lvlOk && topOk;
+    });
+  }
+
+  function pick() {
+    var list = filtered();
+    if (!list.length) list = BANK;
+    var tries = 0;
+    while (tries < list.length) {
+      var item = list[state.i % list.length];
+      var key = item.q;
+      if (!state.seen[key] || tries === list.length - 1) {
+        state.seen[key] = true;
+        return item;
+      }
+      state.i++;
+      tries++;
+    }
+    return list[0];
+  }
+
+  function showTab(name) {
+    q$$("[data-quiz-tab]").forEach(function (b) {
+      b.classList.toggle("is-on", b.getAttribute("data-quiz-tab") === name);
+    });
+    q$$("[data-quiz-panel]").forEach(function (p) {
+      var on = p.getAttribute("data-quiz-panel") === name;
+      p.hidden = !on;
+      p.classList.toggle("is-on", on);
+    });
+  }
+
+  function stats() {
+    if (q$("#quiz-seal-streak")) q$("#quiz-seal-streak").textContent = "🔥 Streak " + state.streak;
+    if (q$("#quiz-seal-today")) q$("#quiz-seal-today").textContent = "Today " + state.today + "/10";
+    if (q$("#quiz-seal-best")) q$("#quiz-seal-best").textContent = "Best " + state.best;
+    if (q$("#quiz-seal-total")) q$("#quiz-seal-total").textContent = "All-time " + state.total;
+    if (q$("#quiz-iq-score")) q$("#quiz-iq-score").textContent = "Score " + state.iqScore;
+    if (q$("#quiz-iq-qnum")) q$("#quiz-iq-qnum").textContent = "Question " + state.iqN;
+  }
+
+  function renderDaily() {
+    var item = pick();
+    state.answered = false;
+    var q = q$("#quiz-seal-question");
+    var opts = q$("#quiz-seal-options");
+    var fb = q$("#quiz-seal-feedback");
+    if (!q || !opts) return;
+    q.textContent = item.q;
+    opts.innerHTML = "";
+    if (fb) fb.textContent = "";
+    item.opts.forEach(function (label, idx) {
+      var b = d.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (state.answered) return;
+        state.answered = true;
+        var okAns = idx === item.a;
+        b.style.borderColor = okAns ? "#3d9b6e" : "#a55";
+        if (okAns) {
+          state.today++;
+          state.total++;
+          state.streak++;
+          if (state.today > state.best) state.best = state.today;
+        } else {
+          state.streak = 0;
+        }
+        if (fb) {
+          fb.textContent = okAns
+            ? "Correct — educational only, not a fatwa."
+            : "Not quite — review with Qur’an, Sunnah, and a teacher. Educational only — not a fatwa.";
+        }
+        stats();
+      });
+      opts.appendChild(b);
+    });
+    stats();
+  }
+
+  function renderIq() {
+    state.iqN++;
+    var list = filtered();
+    if (!list.length) list = BANK;
+    var item = list[(state.i + state.iqN) % list.length];
+    var box = q$("#quiz-seal-iq-box");
+    var opts = q$("#quiz-seal-iq-opts");
+    var fb = q$("#quiz-seal-iq-feedback");
+    if (!box || !opts) return;
+    box.textContent = item.q;
+    opts.innerHTML = "";
+    if (fb) fb.textContent = "";
+    item.opts.forEach(function (label, idx) {
+      var b = d.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var okAns = idx === item.a;
+        b.style.borderColor = okAns ? "#3d9b6e" : "#a55";
+        if (okAns) state.iqScore++;
+        if (fb) {
+          fb.textContent = okAns
+            ? "Correct — educational only, not a fatwa."
+            : "Review with authentic sources. Educational only — not a fatwa.";
+        }
+        stats();
+      });
+      opts.appendChild(b);
+    });
+    stats();
+  }
+
+  function setLevel(lvl) {
+    state.level = lvl;
+    q$$("[data-quiz-level]").forEach(function (b) {
+      b.classList.toggle("is-on", b.getAttribute("data-quiz-level") === lvl);
+    });
+    state.i = 0;
+    state.seen = {};
+    renderDaily();
+  }
+  function setTopic(topic) {
+    state.topic = topic;
+    q$$("[data-quiz-topic]").forEach(function (b) {
+      b.classList.toggle("is-on", b.getAttribute("data-quiz-topic") === topic);
+    });
+    state.i = 0;
+    state.seen = {};
+    renderDaily();
+  }
+
+  function bind() {
+    var r = root();
+    if (!r || r._quizSealV3) return;
+    r._quizSealV3 = true;
+    /* UF: no capture stopPropagation on root — was freezing shell clicks */
+    r.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var tab = t.closest("[data-quiz-tab]");
+      if (tab) { showTab(tab.getAttribute("data-quiz-tab")); return; }
+      var lvl = t.closest("[data-quiz-level]");
+      if (lvl) { setLevel(lvl.getAttribute("data-quiz-level")); return; }
+      var topic = t.closest("[data-quiz-topic]");
+      if (topic) { setTopic(topic.getAttribute("data-quiz-topic")); return; }
+      var act = t.closest("[data-quiz-act]");
+      if (!act) return;
+      var a = act.getAttribute("data-quiz-act");
+      if (a === "next") { state.i++; renderDaily(); }
+      else if (a === "reset-today") { state.today = 0; state.streak = 0; stats(); }
+      else if (a === "new-deck") { state.i = Math.floor(Math.random() * BANK.length); state.seen = {}; renderDaily(); }
+      else if (a === "reset-seen") { state.seen = {}; state.i = 0; state.total = 0; state.today = 0; state.streak = 0; renderDaily(); }
+      else if (a === "iq-start") { state.iqScore = 0; state.iqN = 0; renderIq(); }
+      else if (a === "iq-next") { renderIq(); }
+    });
+  }
+
+  function neutralizeGlobals() {
+    ["siqShow","fqSetLevel","fqSetTopic","fqForceNewDeck","fqResetSeenDecks","fqNext",
+     "fqResetToday","fqLogDailyProgress","fqShowDailyLog","siqStart","siqShowDailyLog",
+     "fqFetchOnlineDeck","fqUseStoredOnly","siqFetchOnlineBank"].forEach(function (name) {
+      w[name] = function () { return false; };
+    });
+  }
+
+  function boot() {
+    if (!root()) return;
+    neutralizeGlobals();
+    bind();
+    showTab("daily");
+    renderDaily();
+  }
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = "";
+    try { tab = String((ev && ev.detail && ev.detail.tab) || "").toLowerCase(); } catch (e) {}
+    if (!tab || tab === "reminder" || tab === "notes") setTimeout(boot, 50);
+  });
+})(window, document);
+
+(function(){
+  function go(){
+    try {
+      var root=document.getElementById("fiqh-quiz-card");
+      if(!root) return;
+      /* seal self-boots on DOMContentLoaded; nudge if already past */
+      if(window.__NOTES_QUIZ_SEAL_V3__){
+        var q=document.getElementById("quiz-seal-question");
+        if(q && (!q.textContent || /Loading/i.test(q.textContent))){
+          try {
+            var ev=new Event("DOMContentLoaded");
+            document.dispatchEvent(ev);
+          } catch(e){}
+        }
+      }
+    } catch(e){}
+  }
+  go();
+  [80,250,700,1500,3000].forEach(function(ms){ setTimeout(go,ms); });
+  document.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="reminder"){ go(); setTimeout(go,200); setTimeout(go,900); }
+  });
+})();
+</script>
+<script id="rp-seerah-inline-engine">
+/* Reminder-only Seerah engine — inlined so mount-fortify RUN_INLINE executes it */
+/*! companion-reminder-seerah-v1.js
+ * Port of monolith Seerah deep-learning cards into Companion Reminder
+ * Banks from Clarity monolith · educational only — not a fatwa
+ */
+(function (w, d) {
+  "use strict";
+  w.__COMPANION_REMINDER_SEERAH_V1__ = "20261202S3-INLINE";
+
+  var seerahMoments = [{title:"The Prophet’s Mercy with Children",event:"The Prophet ﷺ would shorten the prayer when he heard a child crying so that the mother would not be distressed. He carried his granddaughter Umamah on his shoulder during prayer, putting her down when he prostrated and lifting her when he stood.",lesson:"True strength includes gentleness. Adjusting our plans out of mercy for the weak is part of following the Messenger ﷺ.",ref:"Sahih Muslim • Sahih al-Bukhari"},{title:"Forgiving the People of Makkah",event:"After years of persecution, when the Prophet ﷺ entered Makkah as a victor, he stood at the door of the Kaaba and said to those who had harmed him: “Go, for you are free.” He forgave even those who had killed his companions and mutilated their bodies.",lesson:"When we gain the upper hand, the Prophetic example is mercy over revenge. Forgiveness at the moment of power is one of the highest forms of character.",ref:"Seerah Ibn Hisham • Seerah Ibn Ishaq"},{title:"Serving His Family",event:"Aisha (RA) was asked what the Prophet ﷺ used to do in his house. She replied: “He used to serve his family, and when the time for prayer came he would go out to pray.” He mended his own clothes, milked the goat, and helped with household work.",lesson:"Helping at home is not a loss of dignity; it is part of the Sunnah of the best of creation. The one who is greatest in the sight of Allah is also the most humble with those closest to him.",ref:"Sahih al-Bukhari"},{title:"Visiting the Sick",event:"The Prophet ﷺ regularly visited the sick, sat with them, made du’a for them, and reminded them of the reward of patience. He even visited a Jewish servant who used to serve him when the boy fell ill, and invited him to Islam.",lesson:"A short visit, a sincere message, or a quiet du’a for someone who is ill is a living Sunnah that brings comfort in this life and reward in the next.",ref:"Sahih al-Bukhari • Sahih Muslim"},{title:"The Smile of the Prophet ﷺ",event:"The companions described the Prophet ﷺ as someone who smiled often. Jarir (RA) said: “The Messenger of Allah never saw me except that he smiled.” His face was described as more beautiful than the full moon.",lesson:"A genuine smile is charity. Bringing ease and light to the faces of others is a small deed with great weight when done for the sake of Allah.",ref:"Jami` at-Tirmidhi • Sahih al-Bukhari"},{title:"Standing for Justice Even Against His Own",event:"When a woman from Banu Makhzum stole and some companions tried to intercede because of her status, the Prophet ﷺ became angry and said: “By Allah, if Fatimah the daughter of Muhammad were to steal, I would cut off her hand.”",lesson:"Justice is not bent for family, status or friendship. The Prophet ﷺ established that the law of Allah applies equally to everyone.",ref:"Sahih al-Bukhari • Sahih Muslim"}];
+  var SEERAH_TIMELINE = [{year:'c. 570 CE',title:'Birth in Makkah',body:'Orphaned young; known later as al-Amīn — the trustworthy.',more:'Born in the Year of the Elephant to Āminah bint Wahb; father ʿAbdullāh had died before his birth. Cared for by Ḥalīmah al-Saʿdiyyah in the desert, then by his mother, then by grandfather ʿAbd al-Muṭṭalib, then by uncle Abū Ṭālib. Even before revelation he was known for honesty and for helping resolve disputes (e.g. the Black Stone).',wiki:'Muhammad'},{year:'595 CE',title:'Marriage to Khadījah رضي الله عنها',body:'Partnership in trade, faith, and the first years of revelation.',more:'Khadījah employed him in trade to Syria; impressed by his character, she proposed marriage. She was the first to believe in him, supported him with wealth and comfort, and remained his only wife until her death. Their home was the first shelter of the message.',wiki:'Khadija_bint_Khuwaylid'},{year:'610 CE',title:'First revelation',body:'Cave of Ḥirāʾ; “Iqraʾ” — prophethood at age forty.',more:'While in spiritual retreat in the Cave of Ḥirāʾ, Angel Jibrīl brought the first verses of Sūrat al-ʿAlaq. The Prophet ﷺ returned shaken; Khadījah reassured him and took him to Waraqah b. Nawfal, who affirmed the continuity of prophecy. A pause in revelation followed, then continuous wahy.',wiki:'Muhammad%27s_first_revelation'},{year:'613 CE',title:'Public call in Makkah',body:'Open invitation to Tawḥīd amid rising persecution.',more:'After a private phase, the call became public: “Warn your nearest kindred.” The early Muslims faced mockery, economic boycott, and violence. Bilāl, the family of Yāsir, and others were tortured. Some migrated to Abyssinia seeking a just Christian king’s protection.',wiki:'Meccan_surah'},{year:'619 CE',title:'Year of Sorrow',body:'Death of Khadījah and Abū Ṭālib; journey to Ṭāʾif.',more:'Loss of his wife and uncle removed major worldly support. The people of Ṭāʾif rejected him harshly; he responded with a famous duʿāʾ of dependence on Allah. Soon after came the gift of al-Isrāʾ wa-l-Miʿrāj.',wiki:'Year_of_Sorrow'},{year:'620–621',title:'Isrāʾ & Miʿrāj · First pledges of ʿAqabah',body:'Night journey and ascent; Madinan support begins.',more:'The night journey to Jerusalem and ascent to the heavens established the five daily prayers. Meetings with seekers from Yathrib (Madinah) at ʿAqabah laid the ground for Hijrah — a community ready to protect the message.',wiki:'Isra_and_Mi%27raj'},{year:'622 CE',title:'Hijrah to Madinah',body:'Migration that begins the Islamic calendar; a just community.',more:'Permission to migrate came after plots in Makkah. With Abū Bakr he reached Qubāʾ then Madinah. The Constitution of Madinah organised relations among Muslims, Jews, and others. Brotherhood (muʾākhāh) paired Muhājirūn and Anṣār.',wiki:'Hijrah'},{year:'624–627',title:'Badr, Uḥud, Khandaq',body:'Trials of war and patience; reliance and discipline.',more:'Badr (2 AH): a small force aided by Allah against a larger army. Uḥud (3 AH): a hard lesson when archers left their post. Khandaq (5 AH): trench defence against a confederate siege; trust and strategy under pressure.',wiki:'Battle_of_Badr'},{year:'628 CE',title:'Hudaybiyyah',body:'A treaty that looked like setback and became a clear opening.',more:'Prevented from ʿumrah, the Muslims accepted terms that seemed unfavourable. The Qurʾān called it a clear victory (fatḥ mubīn). The truce allowed peaceful dawah; numbers of Muslims grew rapidly. The Treaty was later broken by Quraysh’s allies.',wiki:'Treaty_of_Hudaybiyyah'},{year:'630 CE',title:'Conquest of Makkah',body:'Mercy over revenge: “Go, for you are free.”',more:'After Quraysh’s side violated the treaty, the Prophet ﷺ entered Makkah with overwhelming force but minimal bloodshed. Idols in the Kaʿbah were removed. General amnesty taught that power is for justice and mercy, not vengeance.',wiki:'Conquest_of_Mecca'},{year:'631–632',title:'Year of Delegations · Farewell Hajj',body:'Tribes enter Islam; the final sermon.',more:'Delegations from across Arabia accepted Islam. In the Farewell Hajj the Prophet ﷺ taught equality, the sanctity of life and property, and completion of the religion. “I leave among you the Book of Allah…”',wiki:'Farewell_Pilgrimage'},{year:'632 CE',title:'Return to Allah',body:'Religion completed; the ummah left with Quran and Sunnah.',more:'After a brief illness he ﷺ passed away in Madinah in the room of ʿĀʾishah رضي الله عنها. He was buried where he died. The companions preserved the Qurʾān and his Sunnah — the lasting legacy of guidance.',wiki:'Death_of_Muhammad'}];
+  var prophetStories = [{title:"Prophet Adam عليه السلام",short:"Allah created Adam from clay with His own hands, breathed into him of His spirit, and taught him the names of all things. The angels were commanded to prostrate to him in honour. Iblis refused out of arrogance and was expelled. Adam and Hawwa lived in Paradise until they were deceived by Shaytan and ate from the forbidden tree. They immediately repented with the words taught by Allah, and their repentance was accepted.",more:"Their story teaches that the first human being erred, yet the door of tawbah remained open. Every child of Adam inherits both the capacity to slip and the capacity to return to Allah. Despair is never an option while the heart can still turn back.",ref:"Quran 2:30-39 • 7:11-25 • 20:115-122"},{title:"Prophet Nuh عليه السلام",short:"Nuh called his people to the worship of Allah alone for nine hundred and fifty years. He used every method – private and public, night and day – yet only a few believed. Allah commanded him to build the Ark under His guidance. When the flood came, the believers were saved and the disbelievers, including Nuh’s own son who refused to board, were destroyed.",more:"His life is the greatest example of long-term perseverance in dawah. Results belong to Allah; our duty is to convey with patience and clarity, even when the response is rejection for decades.",ref:"Quran 11:25-49 • 71 • 7:59-64"},{title:"Prophet Ibrahim عليه السلام",short:"Ibrahim is Khalilullah – the close friend of Allah. From a young age he rejected the idols of his people. He was thrown into a great fire, but Allah ordered the fire to be cool and safe for him. He left his wife Hajar and infant son Ismail in the barren valley of Makkah in obedience to Allah. Later he and Ismail raised the foundations of the Kaaba. He was willing to sacrifice his son when commanded in a dream, and Allah replaced the son with a ram.",more:"Ibrahim’s life is pure Tawhid in action: courage against falsehood, complete trust when leaving his family in the desert, and total submission even when the command seemed impossible. He is the model of “Islam” – surrender to Allah.",ref:"Quran 21:51-70 • 37:83-113 • 2:124-129 • 14:35-41"},{title:"Prophet Musa عليه السلام",short:"Musa was saved as a baby from Pharaoh’s slaughter of the male children and raised in Pharaoh’s own palace. He fled to Madyan after an accidental killing, then was chosen by Allah at the burning bush and given clear signs. He confronted Pharaoh, led the Children of Israel out of Egypt, and the sea was parted for them while it closed over Pharaoh and his army. He received the Torah and spent forty nights in close communion with Allah on the mountain.",more:"Musa’s story shows that no tyrant is beyond Allah’s power. Speaking truth to oppressive authority, even when one feels inadequate in speech, is part of prophetic courage. Allah uses the weak to humble the mighty.",ref:"Quran 20 • 28 • 26 • 7:103-171"},{title:"Prophet Isa عليه السلام",short:"Isa was born miraculously to the pure Maryam without a father. He spoke from the cradle in defence of his mother. By Allah’s permission he healed the blind and the leper, raised the dead, and fashioned a bird from clay that came to life. His people plotted to kill him, but Allah raised him up and saved him from their schemes. He will return before the Day of Judgement.",more:"Muslims honour Isa as one of the greatest messengers, born of a pure mother, supported by clear miracles. We reject both the extremes that later groups attributed to him, and we await his return as a just ruler who will break the cross and kill the swine.",ref:"Quran 3:45-55 • 19 • 5:110-120 • 4:157-159"},{title:"Prophet Muhammad ﷺ",short:"Muhammad ﷺ is the final messenger, sent as a mercy to all the worlds. Orphaned young, known as Al-Amin before revelation, he received the first revelation in the cave of Hira at the age of forty. He called to pure monotheism for thirteen years in Makkah under severe persecution, then established a just society in Madinah. He forgave his enemies after the conquest of Makkah, completed the religion, and left behind the Quran and his Sunnah as guidance until the end of time.",more:"Following his character – mercy, honesty, humility, courage, and constant remembrance of Allah – is the practical way to prepare for the meeting with Allah. His life is the living tafsir of the Quran.",ref:"Quran 21:107 • 33:21 • 68:4 • 9:128"}];
+
+  var KEY_S = "clarity_rem_seerah_idx_v1";
+  var KEY_P = "clarity_rem_prophet_idx_v1";
+
+  function $(id) { return d.getElementById(id); }
+  function idx(key, len) {
+    try {
+      var n = parseInt(localStorage.getItem(key) || "0", 10);
+      if (isNaN(n) || n < 0) n = 0;
+      return n % len;
+    } catch (e) { return 0; }
+  }
+  function setIdx(key, i, len) {
+    i = ((i % len) + len) % len;
+    try { localStorage.setItem(key, String(i)); } catch (e) {}
+    return i;
+  }
+
+  function paintSeerah(i) {
+    if (!seerahMoments || !seerahMoments.length) return;
+    i = setIdx(KEY_S, typeof i === "number" ? i : idx(KEY_S, seerahMoments.length), seerahMoments.length);
+    var s = seerahMoments[i];
+    var el = $("rp-seerah-content");
+    if (!el) return;
+    el.innerHTML =
+      '<div class="story-title">' + s.title + "</div>" +
+      "<p>" + s.event + "</p>" +
+      '<div class="ponder-box">' + s.lesson + "</div>" +
+      '<div class="ref">' + s.ref + "</div>" +
+      '<p class="rp-status">Moment ' + (i + 1) + " / " + seerahMoments.length + " · on this device</p>";
+  }
+
+  function paintProphet(i) {
+    if (!prophetStories || !prophetStories.length) return;
+    i = setIdx(KEY_P, typeof i === "number" ? i : idx(KEY_P, prophetStories.length), prophetStories.length);
+    var s = prophetStories[i];
+    var el = $("rp-prophet-story");
+    if (!el) return;
+    el.innerHTML =
+      '<div class="story-title">' + s.title + "</div>" +
+      "<p>" + s.short + "</p>" +
+      '<div class="ponder-box">' + s.more + "</div>" +
+      '<div class="ref">' + s.ref + "</div>" +
+      '<p class="rp-status">Story ' + (i + 1) + " / " + prophetStories.length + "</p>";
+  }
+
+  function buildTimeline() {
+    var root = $("rp-seerah-timeline");
+    if (!root || !SEERAH_TIMELINE) return;
+    root.innerHTML = "";
+    SEERAH_TIMELINE.forEach(function (item, i) {
+      var div = d.createElement("div");
+      div.className = "seerah-tl-item";
+      div.innerHTML =
+        '<button type="button" class="seerah-tl-head" data-tl="' + i + '">' +
+        '<span class="tl-year">' + (item.year || "") + "</span>" +
+        '<span class="tl-title">' + (item.title || "") + "</span>" +
+        '<span class="tl-tog" id="rp-tl-tog-' + i + '">Show more ▾</span></button>' +
+        '<div class="seerah-tl-body" id="rp-tl-body-' + i + '" hidden>' +
+        "<p>" + (item.body || "") + "</p>" +
+        (item.more ? "<p>" + item.more + "</p>" : "") +
+        '<div class="tl-online" id="rp-tl-online-' + i + '"></div></div>';
+      root.appendChild(div);
+    });
+  }
+
+  function toggleTl(i) {
+    var body = $("rp-tl-body-" + i);
+    var tog = $("rp-tl-tog-" + i);
+    if (!body) return;
+    var open = body.hasAttribute("hidden");
+    if (open) body.removeAttribute("hidden");
+    else body.setAttribute("hidden", "");
+    if (tog) tog.textContent = open ? "Show less ▴" : "Show more ▾";
+  }
+
+  function expandAll() {
+    if (!SEERAH_TIMELINE) return;
+    for (var i = 0; i < SEERAH_TIMELINE.length; i++) {
+      var body = $("rp-tl-body-" + i);
+      var tog = $("rp-tl-tog-" + i);
+      if (body) body.removeAttribute("hidden");
+      if (tog) tog.textContent = "Show less ▴";
+    }
+  }
+
+  async function fetchOnline() {
+    if (!SEERAH_TIMELINE) return;
+    for (var i = 0; i < SEERAH_TIMELINE.length; i++) {
+      var item = SEERAH_TIMELINE[i];
+      var slot = $("rp-tl-online-" + i);
+      if (!slot || !item.wiki) continue;
+      slot.textContent = "Loading online abstract…";
+      try {
+        var url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + item.wiki;
+        var res = await fetch(url);
+        if (!res.ok) throw new Error("no");
+        var data = await res.json();
+        var extract = (data.extract || "").slice(0, 420);
+        if (extract) {
+          var more = data.content_urls && data.content_urls.desktop ? data.content_urls.desktop.page : "";
+          slot.innerHTML =
+            "<strong>Online abstract:</strong> " +
+            extract +
+            (data.extract && data.extract.length > 420 ? "…" : "") +
+            (more ? ' <a href="' + more + '" target="_blank" rel="noopener noreferrer">Read more →</a>' : "");
+        } else slot.textContent = "No abstract available.";
+      } catch (e) {
+        slot.textContent = "Could not fetch abstract (network). Local text remains.";
+      }
+    }
+    expandAll();
+  }
+
+  function bind() {
+    d.querySelectorAll("[data-rp='seerah-next']").forEach(function (b) {
+      b.onclick = function (ev) {
+        ev.preventDefault();
+        paintSeerah(idx(KEY_S, seerahMoments.length) + 1);
+      };
+    });
+    d.querySelectorAll("[data-rp='prophet-next']").forEach(function (b) {
+      b.onclick = function (ev) {
+        ev.preventDefault();
+        paintProphet(idx(KEY_P, prophetStories.length) + 1);
+      };
+    });
+    d.querySelectorAll("[data-rp='seerah-expand']").forEach(function (b) {
+      b.onclick = function (ev) {
+        ev.preventDefault();
+        expandAll();
+      };
+    });
+    d.querySelectorAll("[data-rp='seerah-online']").forEach(function (b) {
+      b.onclick = function (ev) {
+        ev.preventDefault();
+        fetchOnline();
+      };
+    });
+    var root = $("rp-seerah-timeline");
+    if (root && !root.__tlBound) {
+      root.__tlBound = true;
+      root.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest && ev.target.closest("[data-tl]");
+        if (!btn) return;
+        toggleTl(btn.getAttribute("data-tl"));
+      });
+    }
+  }
+
+  
+  function boot() {
+    try {
+      if (!$("rp-seerah-content") && !$("rp-prophet-story") && !$("rp-seerah-timeline")) return false;
+      try { buildTimeline(); } catch (e0) {}
+      try { bind(); } catch (e1) {}
+      try { paintSeerah(); } catch (e2) {}
+      try { paintProphet(); } catch (e3) {}
+      return true;
+    } catch (e) {
+      try { console.warn("[Seerah-inline]", e); } catch (e2) {}
+      return false;
+    }
+  }
+
+  function schedule() {
+    var tries = [0, 50, 150, 400, 900, 1800, 3500];
+    tries.forEach(function (ms) {
+      setTimeout(boot, ms);
+    });
+  }
+
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var t = (ev.detail && ev.detail.tab) || (d.body && d.body.getAttribute("data-active-tab")) || "";
+    if (!t || t === "reminder") schedule();
+  });
+
+  /* Shell may inject Reminder HTML after this file runs — watch mount */
+  try {
+    var mount = d.getElementById("cs-mount");
+    if (mount && w.MutationObserver) {
+      var tmo = null;
+      new MutationObserver(function () {
+        if (tmo) clearTimeout(tmo);
+        tmo = setTimeout(function () {
+          if ($("rp-seerah-content") || $("rp-prophet-story")) boot();
+        }, 80);
+      }).observe(mount, { childList: true, subtree: true });
+    }
+  } catch (e3) {}
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", schedule);
+  else schedule();
+
+  w.ClarityReminderSeerah = {
+    paintSeerah: paintSeerah,
+    paintProphet: paintProphet,
+    boot: boot,
+    version: "20261202S2"
+  };
+})(window, document);
+
+/* force boots after inject */
+(function(){
+  function go(){
+    try {
+      if (window.ClarityReminderSeerah && window.ClarityReminderSeerah.boot) window.ClarityReminderSeerah.boot();
+      else if (window.ClarityReminderSeerah) {
+        if (window.ClarityReminderSeerah.paintSeerah) window.ClarityReminderSeerah.paintSeerah();
+        if (window.ClarityReminderSeerah.paintProphet) window.ClarityReminderSeerah.paintProphet();
+      }
+    } catch (e) {}
+  }
+  go();
+  [50,150,400,1000,2000,4000].forEach(function(ms){ setTimeout(go, ms); });
+  document.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="reminder"){ go(); setTimeout(go,200); setTimeout(go,800); }
+  });
+})();
+</script>
+<script src="/companion/assets/tafseer-studio-v1.js?v=20261130R3R"></script>
+<script src="/companion/assets/tafseer-studio-owner-v1.js?v=20261130R3R"></script>
+<script>
+(function(){
+  var KEY="clarity_reminder_ilm_week_v1";
+  function load(){ try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return{};} }
+  function save(o){ try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){} }
+  function paint(){
+    var o=load();
+    document.querySelectorAll("[data-ilm-day]").forEach(function(el){
+      var d=el.getAttribute("data-ilm-day");
+      el.style.outline=o[d]?"1px solid rgba(42,157,110,.7)":"";
+    });
+    var st=document.getElementById("rp-ilm-status");
+    var done=Object.keys(o).filter(function(k){return o[k];}).length;
+    if(st) st.textContent="This week · "+done+"/7 marked · on-device only";
+  }
+  document.addEventListener("click",function(ev){
+    if(ev.target&&ev.target.id==="rp-ilm-mark"){
+      var idx=String(((new Date().getDay()+6)%7)+1);
+      var o=load(); o[idx]=true; save(o); paint();
+    }
+    if(ev.target&&ev.target.id==="rp-ilm-reset"){ save({}); paint(); }
+  });
+  document.addEventListener("clarity:tab-mounted",function(){ setTimeout(paint,80); });
+  setTimeout(paint,200);
+})();
+</script>
+<script>
+(function(){
+  function enrichTools(){
+    var panel=document.querySelector('#tafseer-studio-card [data-ts-panel="tools"]');
+    if(!panel || panel.getAttribute("data-r3o-unified")) return;
+    panel.setAttribute("data-r3o-unified","1");
+    var box=document.createElement("div");
+    box.className="ts-unify-extra";
+    box.innerHTML='<h3 class="ts-subh">Companion map · where tafsīr lives</h3>'+
+      '<ul class="ts-list">'+
+      '<li><strong>Reminder · this studio</strong> — full path, teacher shelf, embeds.</li>'+
+      '<li><strong>Reflection</strong> — heart work; open studio when you need tafsīr depth.</li>'+
+      '<li><strong>Reality</strong> — seerah/facts; verify āyah claims via studio tools.</li>'+
+      '<li><strong>Action</strong> — deeds; optional lesson after the deed, not instead of it.</li>'+
+      '</ul>'+
+      '<p class="disc">Unified Nov 2026 · educational only — not a fatwa.</p>';
+    panel.appendChild(box);
+  }
+  document.addEventListener("clarity:tab-mounted", function(){ setTimeout(enrichTools, 120); });
+  setTimeout(enrichTools, 400);
+})();
+</script>
+<script src="/companion/assets/companion-asma-enrich-v1.js?v=20261201ASMA3"></script>
+<script src="/companion/assets/companion-asma-deep-v1.js?v=20261202ASMA4"></script>
+
+<script id="reminder-embed-fold">
+(function(d){
+  d.querySelectorAll("details.clarity-embed-fold").forEach(function(det){
+    det.addEventListener("toggle", function(){
+      if(!det.open) return;
+      var body=det.querySelector(".clarity-embed-body");
+      if(!body) return;
+      body.querySelectorAll("iframe[data-src]").forEach(function(ifr){
+        if(!ifr.getAttribute("src")) ifr.setAttribute("src", ifr.getAttribute("data-src"));
+      });
+    });
+  });
+})(document);
+</script>
+
+<style id="rp-asma-ux-css">
+/* FAQ answers must expand */
+#rp-names details.asma-faq-item,
+#rp-name-faq details{
+  border:1px solid rgba(201,162,39,.35);
+  border-radius:10px;
+  margin:.35rem 0;
+  padding:.35rem .65rem;
+  background:rgba(0,0,0,.22);
+}
+#rp-name-faq details > summary{
+  cursor:pointer;
+  font-weight:650;
+  color:#e8d5a3;
+  list-style:inside disclosure-closed;
+}
+#rp-name-faq details[open] > summary{
+  margin-bottom:.35rem;
+  list-style:inside disclosure-open;
+}
+#rp-name-faq details > p{
+  margin:.25rem 0 .15rem;
+  line-height:1.45;
+  display:block !important;
+  visibility:visible !important;
+  max-height:none !important;
+  overflow:visible !important;
+  opacity:1 !important;
+}
+#asma-media-frame{
+  margin-top:.5rem;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid rgba(201,162,39,.3);
+  aspect-ratio:16/9;
+  background:#000;
+}
+#asma-media-frame iframe{
+  width:100%;
+  height:100%;
+  min-height:200px;
+  border:0;
+  display:block;
+}
+#asma-media-select{width:100%;max-width:100%;margin:.35rem 0;padding:.45rem .6rem;border-radius:10px}
+</style>
+<script id="rp-asma-ux-fix">
+/*! Reminder Asmāʾ UX: order · FAQ open · media play — educational only */
+(function(w,d){
+  "use strict";
+  if(w.__RP_ASMA_UX__==="20261203A") return;
+  w.__RP_ASMA_UX__="20261203A";
+
+  function loadMedia(val){
+    var frame=d.getElementById("asma-media-frame");
+    if(!frame) return;
+    val=(val||"").trim();
+    if(!val){
+      frame.hidden=true;
+      frame.innerHTML="";
+      return;
+    }
+    var src="";
+    if(val.indexOf("list:")===0){
+      src="https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(val.slice(5))+"&rel=0&modestbranding=1";
+    } else if(val.indexOf("video:")===0){
+      src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(val.slice(6))+"?rel=0&modestbranding=1";
+    } else if(/^[\w-]{6,}$/.test(val)){
+      src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(val)+"?rel=0";
+    } else {
+      frame.hidden=true;
+      return;
+    }
+    frame.hidden=false;
+    frame.innerHTML='<iframe src="'+src+'" title="Asmāʾ study lecture · educational only" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  }
+
+  /* Export where shell expects it */
+  w.ClarityAsmaDeep=w.ClarityAsmaDeep||{};
+  w.ClarityAsmaDeep.loadMedia=loadMedia;
+
+  function bindMedia(){
+    var sel=d.getElementById("asma-media-select");
+    if(!sel) return;
+    if(sel.__rpAsmaUxBound) return;
+    sel.__rpAsmaUxBound=true;
+    sel.addEventListener("change", function(){
+      loadMedia(sel.value);
+    });
+    /* if already selected */
+    if(sel.value) loadMedia(sel.value);
+  }
+
+  function fixFaqDetails(){
+    var box=d.getElementById("rp-name-faq");
+    if(!box) return;
+    box.querySelectorAll("details").forEach(function(det){
+      det.classList.add("asma-faq-item");
+      /* ensure answer paragraph is not display:none from foreign CSS */
+      var p=det.querySelector("p");
+      if(p){
+        p.style.display="block";
+        p.style.visibility="visible";
+        p.style.maxHeight="none";
+        p.style.overflow="visible";
+      }
+      /* click toggle reliability */
+      var sum=det.querySelector("summary");
+      if(sum && !sum.__rpFaqBound){
+        sum.__rpFaqBound=true;
+        sum.addEventListener("click", function(){
+          /* native toggle; force paint */
+          setTimeout(function(){
+            if(det.open && p){
+              p.style.display="block";
+              p.style.visibility="visible";
+            }
+          }, 0);
+        });
+      }
+    });
+  }
+
+  function reorder(){
+    var root=d.getElementById("rp-names");
+    if(!root) return;
+    var faq=root.querySelector(".asma-faq")||d.getElementById("rp-name-faq");
+    if(faq && faq.id==="rp-name-faq") faq=faq.parentNode;
+    var media=d.getElementById("rp-name-media");
+    var nearbyWrap=d.getElementById("rp-name-nearby");
+    if(nearbyWrap) nearbyWrap=nearbyWrap.closest(".asma-section")||nearbyWrap;
+    var row=root.querySelector(".rp-row");
+    var deed=d.getElementById("rp-name-deed");
+    var links=d.getElementById("rp-name-links");
+
+    /* Desired order after deed/links area:
+       media (optional) → nearby → prev/next row → FAQ questions
+    */
+    if(row && nearbyWrap && row.parentNode){
+      try{ row.parentNode.insertBefore(nearbyWrap, row); }catch(e){}
+    }
+    if(row && media && row.parentNode){
+      try{ row.parentNode.insertBefore(media, nearbyWrap||row); }catch(e){}
+    }
+    if(faq && row && row.parentNode){
+      /* FAQ after the name selection row */
+      try{
+        if(row.nextSibling) row.parentNode.insertBefore(faq, row.nextSibling);
+        else row.parentNode.appendChild(faq);
+      }catch(e){}
+    }
+  }
+
+  function boot(){
+    reorder();
+    bindMedia();
+    fixFaqDetails();
+  }
+  boot();
+  [100,400,1000,2500].forEach(function(ms){ setTimeout(boot, ms); });
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="reminder"){ setTimeout(boot,120); setTimeout(boot,600); }
+  });
+  /* re-fix when name paints replace FAQ */
+  try{
+    var root=d.getElementById("rp-names");
+    if(root && w.MutationObserver){
+      var mo=new MutationObserver(function(){ fixFaqDetails(); bindMedia(); });
+      mo.observe(root,{childList:true,subtree:true});
+    }
+  }catch(e){}
+})(window, document);
+</script>
+
+</article>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
