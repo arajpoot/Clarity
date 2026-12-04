@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM01-REMINDER-RICH-RESTORE-V1"/>
-<title>Reminder · Companion · Clarity</title>
+<meta name="clarity-build" content="CM01-REMINDER-NIGHT-FIX-V1"/>
+<title>Reminder · Clarity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
@@ -371,6 +371,43 @@ section.cs-plaque{margin-bottom:.65rem}
 <article data-cs-tab-body data-tab="reminder">
 <div id="rp-root">
 
+<style id="reminder-night-fix-css">
+/* Night fix · tafseer tabs + embeds + quiz · educational only */
+#rp-root .cs-tab-title{font-size:clamp(1.55rem,5vw,1.9rem)}
+#tafseer-studio-card .ts-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0}
+#tafseer-studio-card .ts-tab{
+  appearance:none;cursor:pointer;border-radius:999px;padding:.4rem .75rem;
+  border:1px solid rgba(201,162,39,.45);background:rgba(0,0,0,.28);color:#e8f0ea;
+  font-size:.8rem;font-weight:700}
+#tafseer-studio-card .ts-tab.is-on,#tafseer-studio-card .ts-tab.is-active{
+  background:linear-gradient(165deg,#2fad78,#145a40);border-color:rgba(212,184,74,.75);color:#fff9e8}
+#tafseer-studio-card .ts-panel{display:none !important;margin-top:.55rem}
+#tafseer-studio-card .ts-panel.is-on,
+#tafseer-studio-card .ts-panel.is-active,
+#tafseer-studio-card .ts-panel:not([hidden]){display:block !important}
+#tafseer-studio-card .ts-panel.is-on[hidden]{display:block !important}
+/* force show when is-on even if hidden attr stuck */
+#tafseer-studio-card .ts-panel.is-on{display:block !important}
+.lecture-frame iframe,.clarity-embed-body iframe{
+  width:100%;min-height:220px;border:0;border-radius:12px;display:block;background:#000}
+.clarity-embed-fold{border:1px solid rgba(201,162,39,.35);border-radius:12px;padding:.35rem .6rem;background:rgba(0,0,0,.2);margin:.4rem 0}
+.quiz-seal-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0}
+.quiz-seal-tab{appearance:none;cursor:pointer;border-radius:999px;padding:.4rem .8rem;border:1px solid rgba(201,162,39,.4);
+  background:rgba(0,0,0,.28);color:#e8f0ea;font-weight:700;font-size:.82rem}
+.quiz-seal-tab.is-on{background:linear-gradient(165deg,#2fad78,#145a40);color:#fff9e8}
+.quiz-seal-panel{display:none;margin-top:.5rem}
+.quiz-seal-panel.is-on{display:block}
+.quiz-card,#quiz-seal-card,.siq-card{
+  border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:.85rem;margin:.5rem 0;background:rgba(0,0,0,.22)}
+.quiz-opt,.siq-opt{display:block;width:100%;text-align:left;margin:.3rem 0;padding:.55rem .7rem;border-radius:10px;
+  border:1px solid rgba(201,162,39,.3);background:rgba(12,28,22,.9);color:#e8f0ea;cursor:pointer}
+.quiz-opt:active,.siq-opt:active{transform:scale(.99)}
+.quiz-pill{display:inline-block;margin:.2rem .25rem 0 0;padding:.2rem .55rem;border-radius:999px;font-size:.75rem;
+  border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.25)}
+.quiz-pill.gold{color:#e8d5a3;border-color:rgba(201,162,39,.55)}
+</style>
+
+
 <style id="reminder-mount-safety-v1">
 /* Rich restore · does not replace reminder-r3j · mount assist only */
 #rp-root .cs-tab-hero{display:block}
@@ -379,7 +416,7 @@ section.cs-plaque{margin-bottom:.65rem}
 
 
 <header class="cs-tab-hero" id="rp-hero">
-  <h1 class="cs-tab-title">Reminder · Companion</h1>
+  <h1 class="cs-tab-title">Reminder</h1>
   <p class="cs-tab-sub">Allah first — Kitāb, Sīrah, character, then check and tools. Path ladder for the heart. Educational only — not a fatwa · not a grade of īmān.</p>
   <span class="edu-chip">On-device · seeker · new Muslim · daily · daʿī</span>
 </header>
@@ -674,7 +711,7 @@ section.cs-plaque{margin-bottom:.65rem}
       <figure class="ts-yt">
         <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3</figcaption>
         <div class="ts-yt-frame">
-          <details class="clarity-embed-fold" data-embed-lazy="1">
+          <details class="clarity-embed-fold" data-embed-lazy="1" open>
   <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
   <div class="clarity-embed-body">
   <iframe title="Tafsir Fatiha 1-3 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -685,7 +722,7 @@ section.cs-plaque{margin-bottom:.65rem}
       <figure class="ts-yt">
         <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7</figcaption>
         <div class="ts-yt-frame">
-          <details class="clarity-embed-fold" data-embed-lazy="1">
+          <details class="clarity-embed-fold" data-embed-lazy="1" open>
   <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
   <div class="clarity-embed-body">
   <iframe title="Tafsir Fatiha 4-7 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -696,7 +733,7 @@ section.cs-plaque{margin-bottom:.65rem}
       <figure class="ts-yt">
         <figcaption>Class orientation · Tafseer Courses 2025</figcaption>
         <div class="ts-yt-frame">
-          <details class="clarity-embed-fold" data-embed-lazy="1">
+          <details class="clarity-embed-fold" data-embed-lazy="1" open>
   <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
   <div class="clarity-embed-body">
   <iframe title="ArRahmah Tafseer orientation Ustazah Najiha" src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -825,8 +862,8 @@ section.cs-plaque{margin-bottom:.65rem}
     </div>
   </div>
   <div class="lecture-frame">
-    <details class="clarity-embed-fold" data-embed-lazy="1">
-  <summary>Tajalliyāt-e-Nubuwwat · open embed · educational only — not a fatwa</summary>
+    <details class="clarity-embed-fold" data-embed-lazy="1" open>
+  <summary>Tajalliyāt-e-Nubuwwat · embed · educational only — not a fatwa</summary>
   <div class="clarity-embed-body">
   <iframe src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0" title="Tajalliyat-e-Nabuwat introduction" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
@@ -905,7 +942,7 @@ section.cs-plaque{margin-bottom:.65rem}
     <button type="button" class="quiz-seal-tab is-on" data-quiz-tab="daily">📚 Daily Fiqh</button>
     <button type="button" class="quiz-seal-tab" data-quiz-tab="iq">🎯 Sharia IQ Test</button>
   </div>
-  <div class="quiz-seal-panel is-on" data-quiz-panel="daily" id="quiz-seal-panel-daily">
+  <div class="quiz-seal-panel is-on" data-quiz-panel="daily" style="display:block" id="quiz-seal-panel-daily">
     <div class="quiz-seal-stats" aria-label="Progress">
       <span class="quiz-pill gold" id="quiz-seal-streak">🔥 Streak 0</span>
       <span class="quiz-pill" id="quiz-seal-today">Today 0/10</span>
@@ -1829,7 +1866,170 @@ section.cs-plaque{margin-bottom:.65rem}
 </script>
 
 </div><!--/#rp-root-->
+
+<script id="reminder-night-fix-v1">
+/*! Reminder night fix · tafseer tabs · tajalliyat · quiz · educational only — not a fatwa */
+(function(w,d){
+  "use strict";
+  if (w.__REMINDER_NIGHT_FIX_V1__) return;
+  w.__REMINDER_NIGHT_FIX_V1__ = true;
+
+  function $(id){ return d.getElementById(id); }
+
+  /* ----- Tafsīr tabs (capture, robust) ----- */
+  function tsCard(){
+    return $("tafseer-studio-card") || d.querySelector("#cs-mount #tafseer-studio-card");
+  }
+  function tsShow(name){
+    var root = tsCard(); if (!root) return;
+    name = name || "live";
+    root.querySelectorAll("[data-ts-tab]").forEach(function(b){
+      var on = b.getAttribute("data-ts-tab") === name;
+      b.classList.toggle("is-on", on);
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    root.querySelectorAll("[data-ts-panel]").forEach(function(p){
+      var on = p.getAttribute("data-ts-panel") === name;
+      p.classList.toggle("is-on", on);
+      p.classList.toggle("is-active", on);
+      if (on) { try { p.hidden = false; p.removeAttribute("hidden"); } catch(e){} }
+      else { try { p.hidden = true; } catch(e){} }
+      p.style.setProperty("display", on ? "block" : "none", "important");
+    });
+  }
+  function bindTs(){
+    var root = tsCard(); if (!root) return;
+    root.querySelectorAll("[data-ts-tab]").forEach(function(btn){
+      if (btn.__nightTs) return;
+      btn.__nightTs = true;
+      btn.addEventListener("click", function(ev){
+        try { ev.preventDefault(); ev.stopPropagation(); } catch(e){}
+        tsShow(btn.getAttribute("data-ts-tab"));
+      }, true);
+    });
+    /* default panel */
+    var any = root.querySelector("[data-ts-panel].is-on:not([hidden])");
+    if (!any) tsShow("live");
+  }
+
+  /* ----- Tajalliyāt / embeds ----- */
+  function openEmbeds(){
+    d.querySelectorAll("details.clarity-embed-fold").forEach(function(det){
+      try { det.open = true; } catch(e){}
+      var body = det.querySelector(".clarity-embed-body");
+      if (!body) return;
+      body.querySelectorAll("iframe[data-src]").forEach(function(ifr){
+        if (!ifr.getAttribute("src")) ifr.setAttribute("src", ifr.getAttribute("data-src"));
+      });
+      body.querySelectorAll("iframe").forEach(function(ifr){
+        ifr.style.width = "100%";
+        ifr.style.minHeight = "220px";
+        ifr.style.display = "block";
+      });
+    });
+    /* ensure tajalliyat iframe present */
+    var taj = d.querySelector("#rp-seerah-lecture iframe, .lecture-frame iframe");
+    if (taj && !taj.getAttribute("src") && taj.getAttribute("data-src")) {
+      taj.setAttribute("src", taj.getAttribute("data-src"));
+    }
+  }
+
+  /* ----- Quiz enrichment ----- */
+  var EXTRA_DAILY = [
+    {q:"The five daily prayers are…",opts:["Optional sunnah only","Obligatory for accountable Muslims","Only for Imams","Only in Makkah"],a:1,topic:"Ṣalāh",ref:"Educational · verify with a teacher"},
+    {q:"Before touching the muṣḥaf, many scholars teach…",opts:["No care is needed","Wuḍūʾ as a matter of respect / ruling differs by school — ask a teacher", "Only after ʿIshāʾ","Never read at home"],a:1,topic:"Adab",ref:"Educational only — not a fatwa"},
+    {q:"Backbiting (ghībah) is…",opts:["Allowed if true","Speaking about your brother what he dislikes — generally prohibited","Required in daʿwah","Only about rulers"],a:1,topic:"Character",ref:"See ṣaḥīḥ reports on the tongue"},
+    {q:"Saying Bismillāh before eating is…",opts:["Forbidden","From prophetic guidance / adab","Only for meat","Only in Ramaḍān"],a:1,topic:"Adab",ref:"Educational"},
+    {q:"The best night in the year is sought in…",opts:["First of Muḥarram only","Last ten nights of Ramaḍān (Laylat al-Qadr)", "Only Eid night","Never"],a:1,topic:"Ramaḍān",ref:"Qurʾān 97 · ṣaḥīḥ reports"}
+  ];
+  var EXTRA_IQ = [
+    {q:"A fatwa is…",opts:["Same as a Qurʾān verse","A legal opinion — not automatic obligation for everyone","A hadith grade","A political slogan"],a:1,topic:"Usīl",ref:"Educational only — not a fatwa"},
+    {q:"When two ṣaḥīḥ reports seem to conflict, Clarity’s charter says…",opts:["Invent a third rule","Print both and refer to a scholar for fiqh", "Delete one","Follow social media"],a:1,topic:"Method",ref:"Governance · submission"},
+    {q:"Intention (niyyah) for acts of worship is…",opts:["Never discussed","In the heart — core to validity discussions","Only spoken aloud always","Only for Ḥajj"],a:1,topic:"Fiqh",ref:"Educational"}
+  ];
+
+  function enhanceQuizBanks(){
+    try {
+      if (w.ClarityQuizBanks) {
+        if (Array.isArray(w.ClarityQuizBanks.daily)) {
+          w.ClarityQuizBanks.daily = w.ClarityQuizBanks.daily.concat(EXTRA_DAILY);
+        }
+        if (Array.isArray(w.ClarityQuizBanks.iq)) {
+          w.ClarityQuizBanks.iq = w.ClarityQuizBanks.iq.concat(EXTRA_IQ);
+        }
+      }
+    } catch(e){}
+    /* expose extras for inline engine */
+    w.__REMINDER_QUIZ_EXTRA__ = { daily: EXTRA_DAILY, iq: EXTRA_IQ };
+  }
+
+  function bindQuizTabs(){
+    var root = $("fiqh-quiz-card"); if (!root) return;
+    root.querySelectorAll("[data-quiz-tab]").forEach(function(btn){
+      if (btn.__nightQz) return;
+      btn.__nightQz = true;
+      btn.addEventListener("click", function(ev){
+        try { ev.preventDefault(); } catch(e){}
+        var name = btn.getAttribute("data-quiz-tab");
+        root.querySelectorAll("[data-quiz-tab]").forEach(function(b){
+          b.classList.toggle("is-on", b===btn);
+        });
+        root.querySelectorAll("[data-quiz-panel]").forEach(function(p){
+          var on = p.getAttribute("data-quiz-panel")===name;
+          p.classList.toggle("is-on", on);
+          p.style.display = on ? "block" : "none";
+        });
+      });
+    });
+  }
+
+  function forceQuizPaint(){
+    try {
+      if (w.ClarityReminderQuiz && typeof w.ClarityReminderQuiz.draw === "function") w.ClarityReminderQuiz.draw();
+      if (w.ClarityReminderQuiz && typeof w.ClarityReminderQuiz.boot === "function") w.ClarityReminderQuiz.boot();
+      if (typeof w.quizSealDraw === "function") w.quizSealDraw();
+      if (typeof w.quizSealBoot === "function") w.quizSealBoot();
+    } catch(e){}
+    /* if empty panels, inject a simple on-device card from EXTRA */
+    var daily = $("quiz-seal-panel-daily");
+    if (daily && daily.textContent.trim().length < 80) {
+      var item = EXTRA_DAILY[0];
+      var box = d.createElement("div");
+      box.className = "quiz-card";
+      box.innerHTML = "<p><strong>"+item.q+"</strong></p>" +
+        item.opts.map(function(o,i){ return '<button type="button" class="quiz-opt" data-i="'+i+'">'+o+"</button>"; }).join("") +
+        '<p class="disc" style="font-size:.8rem;margin-top:.4rem">'+item.ref+' · Educational only — not a fatwa</p>';
+      daily.appendChild(box);
+      box.querySelectorAll(".quiz-opt").forEach(function(b){
+        b.onclick = function(){
+          var ok = String(item.a) === b.getAttribute("data-i");
+          b.style.borderColor = ok ? "#2fad78" : "#a55";
+        };
+      });
+    }
+  }
+
+  function boot(){
+    bindTs();
+    openEmbeds();
+    enhanceQuizBanks();
+    bindQuizTabs();
+    forceQuizPaint();
+  }
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  [100,400,1000,2500].forEach(function(ms){ setTimeout(boot, ms); });
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="reminder"){ boot(); setTimeout(boot,300); }
+  });
+})(window, document);
+</script>
+
 </article>
+
 
 </body>
 </html>
