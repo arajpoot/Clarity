@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
-<meta name="clarity-build" content="CM01-NOTES-RICH-V1"/>
+<meta name="clarity-build" content="CM01-NOTES-MEME-FIX-V2"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
 <style id="notes-meme-inline-css">
@@ -1421,6 +1421,297 @@ function hajjPrintChecklist(){var p=hajjProg(),nusk=(document.getElementById('ha
 })(window, document);
 </script>
 
+
+<script id="notes-meme-fix-v2">
+/*! Notes meme fix v2 — greeting ≠ āyah ref · hard PNG · X/Facebook desks
+ * Educational only — not a fatwa
+ */
+(function(w,d){
+  "use strict";
+  if (w.__NOTES_MEME_FIX_V2__) return;
+  w.__NOTES_MEME_FIX_V2__ = true;
+
+  function $(id){ return d.getElementById(id); }
+  function status(msg){
+    var el = $("meme-fetch-status");
+    if (el) el.textContent = msg || "";
+  }
+  function canvas(){
+    return $("meme-canvas") || d.querySelector("#meme-stage canvas") || d.querySelector("canvas");
+  }
+  function layers(){
+    return {
+      top: ($("meme-top-input")&&$("meme-top-input").value) || (w.memeState&&w.memeState.top) || "",
+      mid: ($("meme-mid-input")&&$("meme-mid-input").value) || (w.memeState&&w.memeState.mid) || "",
+      bot: ($("meme-bottom-input")&&$("meme-bottom-input").value) || (w.memeState&&w.memeState.bottom) || ""
+    };
+  }
+  function isScriptureRef(s){
+    s = String(s||"").trim();
+    return /^Qur[’']an\s+\d+/i.test(s) || /^\d+:\d+/.test(s) ||
+      /Bukhari|Muslim|Tirmidhi|Abu Dawud|Nasai|Ibn Majah/i.test(s);
+  }
+
+  /** Strip false Qur'an/hadith ref lines from greeting bottoms */
+  function sanitizeGreetingLayers(){
+    if (!w.memeState) return;
+    var kind = w.memeState._contentKind || "";
+    var L = layers();
+    // If greeting mode or bottom is only a scripture ref while top/mid are Urdu greetings
+    var urduHeavy = /[\u0600-\u06FF]/.test(L.top+L.mid) && /صبح|شب|سلام|اسلام|آمین|بخیر/.test(L.top+L.mid+L.bot);
+    if (kind === "greeting" || urduHeavy) {
+      var parts = String(L.bot||"").split(/\n+/).filter(function(line){
+        return line.trim() && !isScriptureRef(line);
+      });
+      var bot = parts.join("\n");
+      w.memeState.bottom = bot;
+      w.memeState.ref = "";
+      w.memeState._contentKind = "greeting";
+      if ($("meme-bottom-input")) $("meme-bottom-input").value = bot;
+      try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch(e){}
+    }
+  }
+
+  // Hook greeting apply
+  var _apply = w.memeApplyGreetingToCanvas;
+  if (typeof _apply === "function") {
+    w.memeApplyGreetingToCanvas = function(d, withFlowers){
+      if (w.memeState) { w.memeState._contentKind = "greeting"; w.memeState.ref = ""; }
+      _apply(d, withFlowers);
+      setTimeout(sanitizeGreetingLayers, 0);
+      setTimeout(sanitizeGreetingLayers, 100);
+    };
+  }
+
+  // Also intercept common greeting buttons
+  d.addEventListener("click", function(ev){
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest("button");
+    if (!btn) return;
+    var label = (btn.textContent||"");
+    if (/صبح بخیر|Night quote|سلام|Next du|Apply du|Duʿā \+ nature|greet/i.test(label)) {
+      if (w.memeState) { w.memeState._contentKind = "greeting"; w.memeState.ref = ""; }
+      setTimeout(sanitizeGreetingLayers, 50);
+      setTimeout(sanitizeGreetingLayers, 200);
+    }
+    if (/Verse|Command|Hadith|Asmā|online|bank/i.test(label) && !/greeting|صبح|Night quote/i.test(label)) {
+      if (w.memeState) w.memeState._contentKind = "verse";
+    }
+  }, true);
+
+  function bakeWm(source){
+    var c = d.createElement("canvas");
+    c.width = source.width; c.height = source.height;
+    var ctx = c.getContext("2d");
+    ctx.drawImage(source, 0, 0);
+    var on = !$("meme-opt-watermark") || $("meme-opt-watermark").checked;
+    if (!on) return c;
+    var text = ($("meme-wm-text") && $("meme-wm-text").value.trim()) || "clarity-dawah.fyi · educational only";
+    var pad = Math.max(10, Math.round(c.height * 0.02));
+    var fontSize = Math.max(12, Math.round(c.width * 0.016));
+    var barH = fontSize + pad * 1.5;
+    ctx.fillStyle = "rgba(8,28,22,0.48)";
+    ctx.fillRect(0, c.height - barH, c.width, barH);
+    ctx.font = "600 " + fontSize + "px Inter, system-ui, sans-serif";
+    ctx.fillStyle = "rgba(246,241,231,0.92)";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    ctx.fillText(text, c.width/2, c.height - pad*0.8);
+    return c;
+  }
+
+  function hardDownload(){
+    sanitizeGreetingLayers();
+    var src = canvas();
+    if (!src){ status("Canvas not ready"); alert("Canvas not ready"); return; }
+    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch(e){}
+    status("Preparing PNG…");
+    try {
+      var baked = bakeWm(src);
+      var filename = "clarity-meme-" + Date.now() + ".png";
+      function viaAnchor(href){
+        var a = d.createElement("a");
+        a.href = href; a.download = filename;
+        a.style.display = "none";
+        d.body.appendChild(a); a.click();
+        setTimeout(function(){ try{ a.remove(); }catch(e){} }, 2000);
+        status("PNG download started");
+      }
+      if (baked.toBlob) {
+        baked.toBlob(function(blob){
+          if (!blob){ viaAnchor(baked.toDataURL("image/png")); return; }
+          try {
+            var url = URL.createObjectURL(blob);
+            viaAnchor(url);
+            setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 3000);
+          } catch(e2) {
+            viaAnchor(baked.toDataURL("image/png"));
+          }
+        }, "image/png");
+      } else {
+        viaAnchor(baked.toDataURL("image/png"));
+      }
+    } catch (err) {
+      status("Download blocked — try Blank background (untainted) then PNG");
+      try {
+        if (typeof w.memeDownload === "function") w.memeDownload();
+      } catch(e3){}
+    }
+  }
+
+  w.memeHardDownload = hardDownload;
+  w.memeDownload = hardDownload;
+
+  function composeShareText(){
+    sanitizeGreetingLayers();
+    var L = layers();
+    var lines = [L.top, L.mid, L.bot].map(function(s){ return String(s||"").trim(); }).filter(Boolean);
+    // never present greeting as Qur'an
+    lines = lines.filter(function(line, idx){
+      if (w.memeState && w.memeState._contentKind === "greeting" && isScriptureRef(line)) return false;
+      return true;
+    });
+    lines.push("— via clarity-dawah.fyi · educational only, not a fatwa");
+    return lines.join("\n");
+  }
+
+  function blobPng(cb){
+    var src = canvas();
+    if (!src){ cb(null); return; }
+    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch(e){}
+    try {
+      var baked = bakeWm(src);
+      if (baked.toBlob) baked.toBlob(function(b){ cb(b); }, "image/png");
+      else cb(null);
+    } catch(e){ cb(null); }
+  }
+
+  function shareX(){
+    var text = composeShareText();
+    var url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text.slice(0, 240));
+    w.open(url, "_blank", "noopener");
+    status("Opened X share · paste image from Download PNG if needed");
+  }
+
+  function shareFB(){
+    var text = composeShareText();
+    // Facebook: sharer uses URL; quote limited — open sharer to site + copy text
+    var page = "https://clarity-dawah.fyi/companion/";
+    var url = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(page) +
+      "&quote=" + encodeURIComponent(text.slice(0, 500));
+    w.open(url, "_blank", "noopener");
+    status("Opened Facebook share · download PNG to attach image in post");
+    try {
+      if (w.navigator.clipboard && w.navigator.clipboard.writeText)
+        w.navigator.clipboard.writeText(text);
+    } catch(e){}
+  }
+
+  function shareNative(){
+    var text = composeShareText();
+    blobPng(function(blob){
+      if (w.navigator.share) {
+        var data = { text: text, title: "Clarity meme" };
+        if (blob && w.navigator.canShare) {
+          try {
+            var file = new File([blob], "clarity-meme.png", { type: "image/png" });
+            if (w.navigator.canShare({ files: [file] })) {
+              data.files = [file];
+            }
+          } catch(e){}
+        }
+        w.navigator.share(data).then(function(){ status("Shared"); }).catch(function(){ status("Share cancelled"); });
+      } else {
+        shareX();
+      }
+    });
+  }
+
+  /** Desk: apply compose text → canvas layers (control display without re-upload) */
+  function applyDeskToCanvas(){
+    var box = $("meme-share-desk-text");
+    if (!box) return;
+    var raw = String(box.value||"").trim();
+    if (!raw){ status("Desk empty — write text first"); return; }
+    var parts = raw.split(/\n+/).filter(Boolean);
+    var top = parts[0] || "";
+    var mid = parts[1] || "";
+    var bot = parts.slice(2).join("\n");
+    // if user pasted a Qur'an ref alone as bot ok only when kind verse
+    if (w.memeState) {
+      w.memeState._contentKind = isScriptureRef(bot) && !/[\u0600-\u06FF]/.test(top+mid) ? "verse" : "desk";
+      if (w.memeState._contentKind === "desk") w.memeState.ref = "";
+    }
+    if ($("meme-top-input")) $("meme-top-input").value = top;
+    if ($("meme-mid-input")) $("meme-mid-input").value = mid;
+    if ($("meme-bottom-input")) $("meme-bottom-input").value = bot;
+    if (w.memeState) {
+      w.memeState.top = top; w.memeState.mid = mid; w.memeState.bottom = bot;
+    }
+    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch(e){}
+    status("Desk text applied to canvas");
+  }
+
+  function injectDesks(){
+    if ($("meme-share-desks")) return;
+    var host = $("meme-section");
+    if (!host) return;
+    var desk = d.createElement("div");
+    desk.id = "meme-share-desks";
+    desk.style.cssText = "margin:.75rem 0;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.22)";
+    desk.innerHTML =
+      '<strong style="color:#e8d5a3;font-size:.9rem">Share desks · X · Facebook</strong>' +
+      '<p style="font-size:.78rem;margin:.25rem 0 .45rem;opacity:.9">Compose text for canvas or share. Greetings are never labeled as Qurʾān. Educational only — not a fatwa.</p>' +
+      '<textarea id="meme-share-desk-text" rows="3" placeholder="Line 1 = top · Line 2 = middle · more = bottom" ' +
+      'style="width:100%;max-width:100%;box-sizing:border-box;font-size:.85rem;padding:.45rem;border-radius:8px;border:1px solid rgba(201,162,39,.3);background:rgba(255,253,248,.06);color:inherit"></textarea>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem">' +
+      '<button type="button" class="btn-soft" id="meme-desk-to-canvas">↓ Apply desk → canvas</button>' +
+      '<button type="button" class="btn-soft" id="meme-desk-from-canvas">↑ Load canvas → desk</button>' +
+      '<button type="button" class="btn-soft" id="meme-share-x">𝕏 Share on X</button>' +
+      '<button type="button" class="btn-soft" id="meme-share-fb">Facebook</button>' +
+      '<button type="button" class="btn-soft" id="meme-share-native">Share…</button>' +
+      '<button type="button" class="btn primary" id="meme-hard-png">⬇ Download PNG</button>' +
+      '</div>';
+    // insert after watermark wrap or before urdu section
+    var wm = $("meme-wm-rich-wrap");
+    if (wm && wm.parentNode) wm.parentNode.insertBefore(desk, wm.nextSibling);
+    else host.appendChild(desk);
+
+    $("meme-desk-to-canvas").onclick = applyDeskToCanvas;
+    $("meme-desk-from-canvas").onclick = function(){
+      var L = layers();
+      $("meme-share-desk-text").value = [L.top,L.mid,L.bot].filter(Boolean).join("\n");
+      status("Canvas text loaded into desk");
+    };
+    $("meme-share-x").onclick = shareX;
+    $("meme-share-fb").onclick = shareFB;
+    $("meme-share-native").onclick = shareNative;
+    $("meme-hard-png").onclick = hardDownload;
+  }
+
+  function rebindDownloadPills(){
+    d.querySelectorAll("button").forEach(function(b){
+      var t = b.textContent || "";
+      if (/Download PNG/i.test(t) || (t.indexOf("⬇")>=0 && /png/i.test(t))) {
+        b.onclick = function(ev){ if(ev) ev.preventDefault(); hardDownload(); };
+      }
+    });
+  }
+
+  function boot(){
+    injectDesks();
+    rebindDownloadPills();
+    sanitizeGreetingLayers();
+    status("Meme fix v2 · greeting refs cleared · PNG · share desks");
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  setTimeout(boot, 400);
+  setTimeout(boot, 1600);
+})(window, document);
+</script>
+
 </body></html>';var w=window.open('','_blank');if(!w){alert('Allow pop-ups');return}w.document.write(h);w.document.close();try{w.print()}catch(e){}}
 function hajjInit(){try{hajjChecklistRender()}catch(e){}if(!document.getElementById('hajj-guide-card'))return;hajjFill();try{var el=document.getElementById('hajj-talbiyah-count');if(el)el.textContent=String(parseInt(clarityLS.getItem(HAJJ_TALB)||'0',10)||0)}catch(e){}hajjShowStep(hajjId()||'prep')}
 try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
@@ -2060,10 +2351,10 @@ function memeApplyGreetingToCanvas(d,withFlowers){
   var top=d.top||'اسلام علیکم';
   var mid=d.mid||'صبح بخیر';
   var bot=(d.bottom||'')+(d.ameen?'\n'+d.ameen:'');
-  memeState.top=top;memeState.mid=mid;memeState.bottom=bot;
+  memeState.top=top;memeState.mid=mid;memeState.bottom=bot;memeState._contentKind='greeting';/* never keep a prior āyah/ḥadīth ref on greeting graphics */if(memeState.ref) memeState.ref='';
   var t=document.getElementById('meme-top-input');if(t)t.value=top;
   var m=document.getElementById('meme-mid-input');if(m)m.value=mid;
-  var b=document.getElementById('meme-bottom-input');if(b)b.value=bot;
+  var b=document.getElementById('meme-bottom-input');if(b)b.value=bot;/*GREET_REF_CLEAR*/try{var _refish=/^Qur[’']an\s+\d+/i;if(_refish.test((bot||'').trim())){bot=(d.bottom||'')+(d.ameen?'\n'+d.ameen:'');memeState.bottom=bot;if(b)b.value=bot;}}catch(_e){}try{if(typeof memeDraw==='function')memeDraw();}catch(_e2){}
   var re=document.getElementById('meme-ratio');if(re)re.value='4:5';
   var fe=document.getElementById('meme-font');if(fe){try{fe.value='arabic';}catch(e){}}
   var se=document.getElementById('meme-style');if(se){try{se.value='gold';}catch(e){}}
@@ -2275,7 +2566,7 @@ window.memeGetCanvas=memeGetCanvas;
       if(typeof w.memeDraw==="function") w.memeDraw();
     }catch(e){}
   }
-  function applyVerse(v){ if(v) setLayers(v.ar||"", v.en||"", v.ref||""); }
+  function applyVerse(v){ if(v){ if(w.memeState) w.memeState._contentKind="verse"; setLayers(v.ar||"", v.en||"", v.ref||""); } }
 
   async function fetchRandomAyah(){
     try{
