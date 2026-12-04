@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
-<meta name="clarity-build" content="CM01-NOTES-HYGIENE-V1"/>
+<meta name="clarity-build" content="CM01-NOTES-REPAIR-V1"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
 <style id="notes-meme-inline-css">
@@ -387,7 +387,7 @@ html.beginner-mode .deep-learn { display: none !important; }
 .notes-solo .nl-doors a{display:inline-block;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(201,162,39,.4);color:#e8d5a3;text-decoration:none;font-size:.85rem;font-weight:650;background:rgba(0,0,0,.25)}
 </style>
 </head>
-<body class="cs-rich-tab notes-solo" data-notes-hygiene="v1" data-cs-tab="notes" data-notes-solo="1">
+<body class="cs-rich-tab notes-solo" data-notes-hygiene="v1" data-notes-repair="v1" data-cs-tab="notes" data-notes-solo="1">
 <article data-cs-tab-body data-tab="notes">
 <header class="cs-tab-hero" data-cs-primary="1">
   <h1 class="cs-tab-title">Notes</h1>
@@ -417,6 +417,7 @@ html.beginner-mode .deep-learn { display: none !important; }
 </section>
 <section class="cs-plaque meme-atelier-live" id="meme-section" data-rrra="notes" data-path-min="seeker">
 <h2 data-i18n="meme_title">🎨 Meme Studio</h2>
+<p id="meme-fetch-status" class="panel-note" aria-live="polite" style="font-size:.82rem;min-height:1.2em;margin:.35rem 0;color:var(--gold,#c9a227)"></p>
 
 <div class="meme-enrich-banner" style="border-radius:12px;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.28);padding:.65rem .8rem;margin:0 0 .65rem">
   <strong style="color:#e8d5a3">Meme Studio · full atelier</strong>
@@ -1089,7 +1090,163 @@ function hajjMarkDone(){var p=hajjProg();p[hajjId()]=true;hajjSave(p);hajjShowSt
 function hajjMarkUndone(){var p=hajjProg();delete p[hajjId()];hajjSave(p);hajjShowStep(hajjId());try{hajjChecklistRender()}catch(e){}}
 function hajjTalbiyah(d){var n=0;try{n=parseInt(clarityLS.getItem(HAJJ_TALB)||'0',10)||0}catch(e){}if(d===0)n=0;else n=Math.max(0,n+d);try{clarityLS.setItem(HAJJ_TALB,String(n))}catch(e){}var el=document.getElementById('hajj-talbiyah-count');if(el)el.textContent=String(n)}
 function hajjWhereAmI(){var a=prompt('Day? 0=before, 8=Mina, 9=Arafah, 10=Eid, 11-13=Tashriq');if(a===null)return;var map={'0':'prep','8':'tarwiyah','9':'arafah','10':'jamarat10','11':'tashreeq','12':'tashreeq','13':'tashreeq'};hajjShowStep(map[String(a).trim()]||'prep')}
-function hajjPrintChecklist(){var p=hajjProg(),nusk=(document.getElementById('hajj-nusk')||{}).value||'tamattu',h='<html><head><title>Hajj checklist</title></head><body><h1>Hajj checklist</h1><p>Nusk: '+nusk+'</p><ol>';HAJJ_STEPS.forEach(function(s){if(s.id==='mistakes')return;h+='<li>'+(p[s.id]?'[x] ':'[ ] ')+s.title+'</li>'});h+='</ol></body></html>';var w=window.open('','_blank');if(!w){alert('Allow pop-ups');return}w.document.write(h);w.document.close();try{w.print()}catch(e){}}
+function hajjPrintChecklist(){var p=hajjProg(),nusk=(document.getElementById('hajj-nusk')||{}).value||'tamattu',h='<html><head><title>Hajj checklist</title></head><body><h1>Hajj checklist</h1><p>Nusk: '+nusk+'</p><ol>';HAJJ_STEPS.forEach(function(s){if(s.id==='mistakes')return;h+='<li>'+(p[s.id]?'[x] ':'[ ] ')+s.title+'</li>'});h+='</ol>
+<script id="notes-meme-bg-repair-v1">
+/*! Notes Meme BG repair v1 — hardened scene chips · blank fallback · status
+ * Educational only — not a fatwa. Confined to Notes tab.
+ */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_BG_REPAIR_V1__) return;
+  w.__NOTES_MEME_BG_REPAIR_V1__ = true;
+
+  function $(id) { return d.getElementById(id); }
+  function status(msg) {
+    var el = $("meme-fetch-status");
+    if (!el) {
+      var host = $("meme-section") || d.querySelector(".meme-atelier-live");
+      if (host) {
+        el = d.createElement("p");
+        el.id = "meme-fetch-status";
+        el.className = "panel-note";
+        el.setAttribute("aria-live", "polite");
+        el.style.cssText = "font-size:.82rem;min-height:1.2em;margin:.35rem 0;color:var(--gold,#c9a227)";
+        host.appendChild(el);
+      }
+    }
+    if (el) el.textContent = msg || "";
+  }
+
+  function ensurePools() {
+    if (!w.MEME_BG_POOLS) w.MEME_BG_POOLS = {};
+    var P = w.MEME_BG_POOLS;
+    // alias common mismatches
+    if (P.flower && !P.flowers) P.flowers = P.flower;
+    if (P.flowers && !P.flower) P.flower = P.flowers;
+    ["nature","flowers","holy","spirit","night","water","dynamic"].forEach(function (k) {
+      if (!Array.isArray(P[k])) P[k] = [];
+    });
+  }
+
+  function blankFallback(kind) {
+    status((kind || "scene") + " image blocked — blank gradient");
+    if (typeof w.memeSetBlankColor === "function") {
+      var pairs = [
+        ["#0f4c3a", "#1a2a22"],
+        ["#1a2830", "#0c1410"],
+        ["#0d2137", "#1a3a4a"],
+        ["#2c4a3a", "#0a1812"]
+      ];
+      var p = pairs[Math.floor(Math.random() * pairs.length)];
+      try { w.memeSetBlankColor(p[0], p[1]); } catch (e) {}
+      return;
+    }
+    if (typeof w.memeShowBlankPalette === "function") {
+      try { w.memeShowBlankPalette(); } catch (e2) {}
+    }
+    if (w.memeState) {
+      w.memeState.img = null;
+      if (typeof w.memeDraw === "function") try { w.memeDraw(); } catch (e3) {}
+    }
+  }
+
+  function loadUrl(url, kind) {
+    if (!url) { blankFallback(kind); return; }
+    status("Loading " + (kind || "scene") + "…");
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function () {
+      try {
+        if (!w.memeState) w.memeState = {};
+        w.memeState.img = img;
+        if (typeof w.memeDraw === "function") w.memeDraw();
+        else if (typeof w.memePaint === "function") w.memePaint();
+        if (typeof w.memeBumpUse === "function") w.memeBumpUse(kind);
+        status("Background ready · " + (kind || "scene"));
+      } catch (e) {
+        status("Draw error — try Blank");
+      }
+    };
+    img.onerror = function () {
+      // retry without cache-buster once
+      if (url.indexOf("cb=") >= 0) {
+        blankFallback(kind);
+        return;
+      }
+      var u2 = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
+      var img2 = new Image();
+      img2.crossOrigin = "anonymous";
+      img2.onload = img.onload;
+      img2.onerror = function () { blankFallback(kind); };
+      img2.src = u2;
+    };
+    img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
+  }
+
+  // Authoritative fetch — last writer wins after inline engine
+  w.memeFetchBg = function (kind) {
+    ensurePools();
+    kind = String(kind || "nature").toLowerCase();
+    if (kind === "flower") kind = "flowers";
+    if (kind === "blank" || kind === "gradient") {
+      blankFallback("blank");
+      status("Blank palette");
+      return;
+    }
+    var pool = w.MEME_BG_POOLS[kind];
+    if (!pool || !pool.length) {
+      status("No pool for " + kind + " — blank");
+      blankFallback(kind);
+      return;
+    }
+    if (!w.memeBgIdx) w.memeBgIdx = {};
+    if (typeof w.memeBgIdx[kind] !== "number") w.memeBgIdx[kind] = -1;
+    w.memeBgIdx[kind] = (w.memeBgIdx[kind] + 1) % pool.length;
+    var base = pool[w.memeBgIdx[kind]];
+    w.memeLastBgKind = kind;
+    loadUrl(base, kind);
+  };
+
+  function tagChips() {
+    var map = {
+      nature: "meme-nature-btn",
+      flowers: "meme-flowers-btn",
+      holy: "meme-holy-btn",
+      spirit: "meme-spirit-btn",
+      night: "meme-night-btn",
+      water: "meme-water-btn",
+      dynamic: "meme-dynamicbg-btn"
+    };
+    d.querySelectorAll("button.meme-scene-chip, button[onclick*='memeFetchBg']").forEach(function (btn) {
+      var oc = btn.getAttribute("onclick") || "";
+      var m = oc.match(/memeFetchBg\(['\"](\w+)['\"]\)/);
+      if (!m) return;
+      var kind = m[1] === "flower" ? "flowers" : m[1];
+      if (map[kind] && !btn.id) btn.id = map[kind];
+      // ensure click works even if inline onclick stripped by CSP later
+      if (!btn._bgRepair) {
+        btn._bgRepair = true;
+        btn.addEventListener("click", function (ev) {
+          // let inline run too; repair is same function
+          try { w.memeFetchBg(kind); } catch (e) {}
+        });
+      }
+    });
+  }
+
+  function boot() {
+    ensurePools();
+    tagChips();
+    status("Scene chips ready · educational scenery");
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  setTimeout(boot, 400);
+  setTimeout(boot, 1500);
+})(window, document);
+</script>
+
+</body></html>';var w=window.open('','_blank');if(!w){alert('Allow pop-ups');return}w.document.write(h);w.document.close();try{w.print()}catch(e){}}
 function hajjInit(){try{hajjChecklistRender()}catch(e){}if(!document.getElementById('hajj-guide-card'))return;hajjFill();try{var el=document.getElementById('hajj-talbiyah-count');if(el)el.textContent=String(parseInt(clarityLS.getItem(HAJJ_TALB)||'0',10)||0)}catch(e){}hajjShowStep(hajjId()||'prep')}
 try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){try{hajjInit();if(typeof renderQuestions==='function')renderQuestions()}catch(e){}});
