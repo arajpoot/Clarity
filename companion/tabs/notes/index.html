@@ -1,11 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion" data-cs-tab="notes">
 <head>
+
+<!-- Notes hygiene v1 · 2026-12-04
+  Ownership: this tab is the Meme atelier host + light Notes shelf.
+  Shell may load companion-notes-meme-callig-v1.* for mount assist — engines here are authoritative for #meme-section.
+  Quiz → Reminder · Vault → Amānah · Callig/Tajweed → Craft.
+  Orphans listed in docs/NOTES_ORPHAN_MANIFEST.md — do not re-link without smoke.
+-->
+
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
-<meta name="clarity-build" content="CM01-NOTES-MEME-WIRE2"/>
+<meta name="clarity-build" content="CM01-NOTES-HYGIENE-V1"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
 <style id="notes-meme-inline-css">
@@ -295,7 +303,6 @@ margin-bottom:0}.meme-palette{display:flex;flex-wrap:wrap;align-items:center;gap
 .meme-studio-compact .meme-stage-wrap{border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#0a1210}
 
 
-
 /* Meme preview — force visible canvas */
 #meme-card .meme-studio.meme-studio-compact{
   display:block !important;
@@ -380,7 +387,7 @@ html.beginner-mode .deep-learn { display: none !important; }
 .notes-solo .nl-doors a{display:inline-block;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(201,162,39,.4);color:#e8d5a3;text-decoration:none;font-size:.85rem;font-weight:650;background:rgba(0,0,0,.25)}
 </style>
 </head>
-<body class="cs-rich-tab notes-solo" data-cs-tab="notes" data-notes-solo="1">
+<body class="cs-rich-tab notes-solo" data-notes-hygiene="v1" data-cs-tab="notes" data-notes-solo="1">
 <article data-cs-tab-body data-tab="notes">
 <header class="cs-tab-hero" data-cs-primary="1">
   <h1 class="cs-tab-title">Notes</h1>
@@ -400,7 +407,13 @@ html.beginner-mode .deep-learn { display: none !important; }
     <li><strong>Vault / ledger / heir notes</strong> → Amānah room</li>
     <li><strong>Calligraphy · Tajweed</strong> → Craft room</li>
   </ul>
-  <p class="edu-chip">Educational only — not a fatwa · not a grade of īmān</p>
+  
+  <div class="notes-hygiene-ar" style="margin:.65rem 0;padding:.55rem .7rem;border-radius:12px;border:1px solid rgba(201,162,39,.28);background:rgba(0,0,0,.15)">
+    <p class="arabic" lang="ar" dir="rtl" style="font-size:1.25rem;line-height:1.9;margin:0 0 .3rem">رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ</p>
+    <p style="font-size:.84rem;margin:0;opacity:.92"><span style="font-size:.72rem;opacity:.75">Bridge · </span>Our Lord, accept from us. Indeed You are the Hearing, the Knowing.</p>
+    <p style="font-size:.78rem;margin:.3rem 0 0"><a href="https://quran.com/2/127" target="_blank" rel="noopener">Qurʾān 2:127 · quran.com/2/127</a> · educational only — not a fatwa</p>
+  </div>
+<p class="edu-chip">Educational only — not a fatwa · not a grade of īmān</p>
 </section>
 <section class="cs-plaque meme-atelier-live" id="meme-section" data-rrra="notes" data-path-min="seeker">
 <h2 data-i18n="meme_title">🎨 Meme Studio</h2>
@@ -1083,7 +1096,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else setTimeout(function(){try{hajjInit();if(typeof renderQuestions==='function')renderQuestions()}catch(e){}},0);
 
 
-
 function hajjChecklistSetNusk(v){
   try{clarityLS.setItem('clarity_hajj_nusk', v||'tamattu');}catch(e){}
   var s=document.getElementById('hajj-nusk');
@@ -1258,7 +1270,6 @@ function ilmPathwayRender(){
 }
 
 
-
 function memeSetRatio(r){
   try{
     var st=document.getElementById('meme-stage');
@@ -1301,7 +1312,6 @@ function memeApplyGrade(ctx,w,h){
   }
   ctx.restore();
 }
-
 
 
 function memeNightQuote(){
@@ -1401,7 +1411,6 @@ function memeUpdateWmLink(){
     noteA.onclick = null;
   }
 }
-
 
 
 function memeSurpriseMe(){
@@ -1698,7 +1707,6 @@ function memeSurpriseMe(){
 })();
 
 
-
 function memePickGreeting(kind){
   var pool=(typeof MEME_URDU_GREETINGS!=='undefined'?MEME_URDU_GREETINGS:[]).filter(function(x){return !kind||x.kind===kind||(kind==='morning'&&x.kind==='morning');});
   if(!pool.length&&typeof MEME_URDU_GREETINGS!=='undefined')pool=MEME_URDU_GREETINGS.slice();
@@ -1782,7 +1790,6 @@ function memeSetCalligraphy(style){
   try{ if(typeof memeSetFont==='function') memeSetFont(f); }catch(e){ memeState.font=f; }
   try{ memeDraw(); }catch(e){}
 }
-
 
 
 /* === SOLO2 download/share harden === */
@@ -2128,7 +2135,5 @@ window.memeGetCanvas=memeGetCanvas;
 </script>
 
 </article>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
