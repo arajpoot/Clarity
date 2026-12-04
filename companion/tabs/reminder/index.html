@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM01-REMINDER-PILLS-ROOTFIX-V1"/>
+<meta name="clarity-build" content="CM01-REMINDER-NIGHT-CLOSE-V1"/>
 <title>Reminder · Clarity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -371,6 +371,42 @@ section.cs-plaque{margin-bottom:.65rem}
 <article data-cs-tab-body data-tab="reminder">
 <div id="rp-root">
 
+<style id="reminder-night-close-css">
+/* Night close · visible YT + quiz card/countdown */
+.ts-yt-grid{display:grid;gap:.75rem;margin:.55rem 0}
+@media(min-width:640px){.ts-yt-grid{grid-template-columns:1fr 1fr}}
+.ts-yt{margin:0}
+.ts-yt figcaption{font-size:.85rem;font-weight:700;color:#e8d5a3;margin:0 0 .35rem}
+.ts-yt-frame,.ts-yt-direct{
+  position:relative;width:100%;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(201,162,39,.4);background:#000;min-height:220px}
+.ts-yt-frame iframe,.ts-yt-direct iframe,.lecture-frame iframe,.clarity-embed-body iframe{
+  display:block!important;width:100%!important;min-height:220px!important;height:min(56vw,280px)!important;
+  border:0!important;background:#000!important;visibility:visible!important;opacity:1!important}
+.ts-actions,.ts-btn-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.ts-btn,.ts-btn.ghost{display:inline-flex;align-items:center;padding:.45rem .85rem;border-radius:999px;
+  border:1px solid rgba(201,162,39,.45);text-decoration:none;font-weight:700;font-size:.82rem;color:#f0e6c8;
+  background:rgba(0,0,0,.28)}
+.ts-btn.primary{background:linear-gradient(165deg,#2fad78,#145a40);color:#fff9e8}
+a.ts-btn:link,a.ts-btn:visited{color:#f0e6c8}
+#quiz-seal-question,.quiz-seal-q{
+  margin:.55rem 0 .4rem;padding:.85rem .9rem;border-radius:14px;
+  border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.28);
+  font-size:1.02rem;font-weight:650;line-height:1.45;color:#f6f1e7}
+#quiz-seal-options,.quiz-seal-opts{display:flex;flex-direction:column;gap:.4rem;margin:.4rem 0}
+#quiz-seal-options button,.quiz-seal-opts button,.quiz-opt{
+  display:block;width:100%;text-align:left;padding:.65rem .8rem;border-radius:12px;
+  border:1px solid rgba(201,162,39,.35);background:rgba(12,28,22,.95);color:#e8f0ea;
+  font-size:.92rem;cursor:pointer}
+#quiz-seal-timer{
+  display:inline-flex;align-items:center;gap:.35rem;margin:.35rem 0;
+  padding:.25rem .65rem;border-radius:999px;font-size:.8rem;font-weight:750;
+  border:1px solid rgba(201,162,39,.45);background:rgba(0,0,0,.3);color:#e8d5a3}
+#quiz-seal-timer.is-low{color:#ffb4a2;border-color:rgba(200,80,60,.55)}
+.quiz-seal-fb{min-height:1.2em;margin:.35rem 0}
+</style>
+
+
 <style id="reminder-night-fix-css">
 /* Night fix · tafseer tabs + embeds + quiz · educational only */
 #rp-root .cs-tab-title{font-size:clamp(1.55rem,5vw,1.9rem)}
@@ -711,34 +747,19 @@ section.cs-plaque{margin-bottom:.65rem}
       <figure class="ts-yt">
         <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3</figcaption>
         <div class="ts-yt-frame">
-          <details class="clarity-embed-fold" data-embed-lazy="1" open>
-  <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
-  <div class="clarity-embed-body">
-  <iframe title="Tafsir Fatiha 1-3 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
-</details>
+          <div class="ts-yt-frame ts-yt-direct"><iframe title="Tafsir Fatiha 1-3 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="disc" style="margin:.35rem 0 0"><a href="https://www.youtube.com/watch?v=lASaveBQ3Ew" target="_blank" rel="noopener">Open on YouTube</a> · educational only — not a fatwa</p></div>
         </div>
       </figure>
       <figure class="ts-yt">
         <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7</figcaption>
         <div class="ts-yt-frame">
-          <details class="clarity-embed-fold" data-embed-lazy="1" open>
-  <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
-  <div class="clarity-embed-body">
-  <iframe title="Tafsir Fatiha 4-7 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
-</details>
+          <div class="ts-yt-frame ts-yt-direct"><iframe title="Tafsir Fatiha 4-7 Ustazah Najiha Hashmi" src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="disc" style="margin:.35rem 0 0"><a href="https://www.youtube.com/watch?v=MPui7HkjFgM" target="_blank" rel="noopener">Open on YouTube</a> · educational only — not a fatwa</p></div>
         </div>
       </figure>
       <figure class="ts-yt">
         <figcaption>Class orientation · Tafseer Courses 2025</figcaption>
         <div class="ts-yt-frame">
-          <details class="clarity-embed-fold" data-embed-lazy="1" open>
-  <summary>Open lecture (YouTube) · educational only — not a fatwa</summary>
-  <div class="clarity-embed-body">
-  <iframe title="ArRahmah Tafseer orientation Ustazah Najiha" src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
-</details>
+          <div class="ts-yt-frame ts-yt-direct"><iframe title="ArRahmah Tafseer orientation Ustazah Najiha" src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="disc" style="margin:.35rem 0 0"><a href="https://www.youtube.com/watch?v=ZZanI2sDDEc" target="_blank" rel="noopener">Open on YouTube</a> · educational only — not a fatwa</p></div>
         </div>
       </figure>
     </div>
@@ -963,6 +984,7 @@ section.cs-plaque{margin-bottom:.65rem}
       <button type="button" class="quiz-chip" data-quiz-topic="Seerah">🕊 Seerah</button>
       <button type="button" class="quiz-chip" data-quiz-topic="Daily">Daily</button>
     </div>
+    <div id="quiz-seal-timer" aria-live="polite">⏱ 30s</div>
     <div id="quiz-seal-question" class="quiz-seal-q">Loading question…</div>
     <div id="quiz-seal-options" class="quiz-seal-opts"></div>
     <div id="quiz-seal-feedback" class="quiz-seal-fb disc" aria-live="polite"></div>
@@ -1987,7 +2009,94 @@ section.cs-plaque{margin-bottom:.65rem}
 })(window, document);
 </script>
 
+
+<script id="reminder-night-close-v1">
+/*! Night close · quiz countdown + force YT visible · educational only — not a fatwa */
+(function(w,d){
+  "use strict";
+  var timerIv=null, left=30;
+
+  function $(id){ return d.getElementById(id); }
+
+  function ensureEmbeds(){
+    d.querySelectorAll("#tafseer-studio-card iframe, .lecture-frame iframe, .ts-yt-direct iframe").forEach(function(ifr){
+      ifr.style.setProperty("display","block","important");
+      ifr.style.setProperty("min-height","220px","important");
+      ifr.style.setProperty("width","100%","important");
+      if(!ifr.getAttribute("src") && ifr.getAttribute("data-src")){
+        ifr.setAttribute("src", ifr.getAttribute("data-src"));
+      }
+    });
+    d.querySelectorAll("#tafseer-studio-card details.clarity-embed-fold").forEach(function(det){
+      try{ det.open=true; }catch(e){}
+    });
+  }
+
+  function stopTimer(){ if(timerIv){ clearInterval(timerIv); timerIv=null; } }
+
+  function startTimer(){
+    stopTimer();
+    left=30;
+    var el=$("quiz-seal-timer");
+    if(!el) return;
+    el.textContent="⏱ "+left+"s";
+    el.classList.remove("is-low");
+    timerIv=setInterval(function(){
+      left-=1;
+      if(left<=10) el.classList.add("is-low");
+      if(left<=0){
+        stopTimer();
+        el.textContent="⏱ Time · reflect, then Next";
+        var fb=$("quiz-seal-feedback");
+        if(fb && !fb.textContent) fb.textContent="Time paused for reflection · not a grade of īmān.";
+        return;
+      }
+      el.textContent="⏱ "+left+"s";
+    },1000);
+  }
+
+  function watchQuiz(){
+    var q=$("quiz-seal-question");
+    if(!q) return;
+    var obs=new MutationObserver(function(){
+      if(q.textContent && q.textContent.trim().length>8 && !/Loading/i.test(q.textContent)){
+        startTimer();
+      }
+    });
+    try{ obs.observe(q,{childList:true,characterData:true,subtree:true}); }catch(e){}
+    if(q.textContent && !/Loading/i.test(q.textContent)) startTimer();
+    var opts=$("quiz-seal-options");
+    if(opts && !opts.__cdBound){
+      opts.__cdBound=true;
+      opts.addEventListener("click", function(ev){
+        if(ev.target && ev.target.closest && ev.target.closest("button")) stopTimer();
+      });
+    }
+    var root=$("fiqh-quiz-card");
+    if(root && !root.__cdNext){
+      root.__cdNext=true;
+      root.addEventListener("click", function(ev){
+        var t=ev.target && ev.target.closest && ev.target.closest("[data-quiz-act='next'], [data-quiz-act=\"next\"]");
+        if(t) setTimeout(startTimer, 80);
+      });
+    }
+  }
+
+  function boot(){
+    ensureEmbeds();
+    watchQuiz();
+  }
+  boot();
+  [100,500,1500,3000].forEach(function(ms){ setTimeout(boot, ms); });
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="reminder"){ boot(); setTimeout(boot,300); }
+  });
+})(window, document);
+</script>
+
 </article>
+
 
 
 
