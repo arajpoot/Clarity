@@ -1,20 +1,11 @@
-# Notes script seal v1
+# Notes meme fetch desk v1
 
-**Audit: GREEN (15/15)**
+**Audit: GREEN**
 
-## Root cause
-Repair scripts were injected **inside** `notes-meme-full-engine`. The first `</script>` closed the engine early; the remaining engine source rendered as **visible page text**.
+- Hard PNG + tainted-canvas fallback
+- Source desk: Verse bank · online · Sahih hadith · Command  
+- Free-type Top/Middle/Bottom hidden
+- Injected only before **last** `</body>` (does not break engine strings)
 
-## Fix
-- Reassembled full-engine (head + tail after injection)
-- Escaped `</script>` / `<script` inside engine body
-- Script order: greet → full-engine → bg-repair → richness → fix-v2 → wire
-- Build `CM01-NOTES-SCRIPT-SEAL-V1`
-
-## Deploy
-```
-companion/tabs/notes/index.html
-```
-Purge Notes · hard refresh · **no JS flood**; try Download PNG + greeting.
-
+Deploy: `companion/tabs/notes/index.html`  
 Educational only — not a fatwa.
