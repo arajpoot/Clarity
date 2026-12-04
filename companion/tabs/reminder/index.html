@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM01-REMINDER-NIGHT-CLOSE-V1"/>
+<meta name="clarity-build" content="CM01-REMINDER-HARDEN-V1"/>
 <title>Reminder · Clarity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -370,6 +370,29 @@ section.cs-plaque{margin-bottom:.65rem}
 <body class="cs-rich-tab" data-cs-tab="reminder" data-reminder-rich="v1">
 <article data-cs-tab-body data-tab="reminder">
 <div id="rp-root">
+
+<style id="reminder-harden-css">
+/* Harden · tajalliyat + embeds + seeker advance */
+#rp-seerah-lecture[data-harden="tajalliyat-v1"]{display:block!important;visibility:visible!important}
+#rp-seerah-lecture .lecture-frame,#rp-seerah-lecture .ts-yt-direct{
+  display:block!important;width:100%;min-height:220px;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(201,162,39,.45);background:#000;margin:.45rem 0}
+#rp-seerah-lecture iframe,.ts-yt-direct iframe{
+  display:block!important;width:100%!important;min-height:220px!important;height:min(56vw,280px)!important;
+  border:0!important;visibility:visible!important;opacity:1!important}
+#tafseer-studio-card .ts-yt-direct{margin:.4rem 0}
+.quiz-seeker-card{
+  margin:.55rem 0 .65rem;padding:.7rem .85rem;border-radius:14px;
+  border:1px solid rgba(201,162,39,.42);
+  background:linear-gradient(165deg,rgba(30,70,55,.45),rgba(8,20,14,.9))}
+.qsa-kicker{margin:0;font-size:.78rem;font-weight:800;color:#e8d5a3;letter-spacing:.04em}
+.qsa-title{margin:.2rem 0;font-size:1rem;font-weight:750;color:#f6f1e7}
+.qsa-prog{margin:.15rem 0;font-size:.9rem;color:#cfe0d6}
+.qsa-disc{margin:.25rem 0 0;font-size:.75rem;opacity:.9;color:rgba(200,218,208,.9)}
+.qsa-bar{height:6px;border-radius:999px;background:rgba(0,0,0,.35);margin-top:.45rem;overflow:hidden}
+.qsa-bar>span{display:block;height:100%;background:linear-gradient(90deg,#2fad78,#c9a227);width:0%;transition:width .3s}
+</style>
+
 
 <style id="reminder-night-close-css">
 /* Night close · visible YT + quiz card/countdown */
@@ -873,25 +896,26 @@ a.ts-btn:link,a.ts-btn:visited{color:#f0e6c8}
   </div>
 </section>
 
-<section class="cs-plaque cs-ladder-g2" id="rp-seerah-lecture" data-arch-level="2" data-path-min="practicing">
+
+<section class="cs-plaque cs-ladder-g2" id="rp-seerah-lecture" data-arch-level="2" data-path-min="seeker" data-visibility="required" data-harden="tajalliyat-v1" data-rrra="reminder">
   <span class="rp-chip">L2 · Listen</span>
   <div class="cs-plaque-head">
     <span class="cs-ico" aria-hidden="true">🎧</span>
     <div>
       <h2>Tajalliyāt-e-Nubuwwat · entry</h2>
-      <p class="lead">Dr. Farhat Hashmi — start with the introduction; full series on YouTube.</p>
+      <p class="lead">Dr. Farhat Hashmi — introduction to the series. Educational listening only — not a fatwa · not a grade of īmān.</p>
     </div>
   </div>
-  <div class="lecture-frame">
-    <details class="clarity-embed-fold" data-embed-lazy="1" open>
-  <summary>Tajalliyāt-e-Nubuwwat · embed · educational only — not a fatwa</summary>
-  <div class="clarity-embed-body">
-  <iframe src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0" title="Tajalliyat-e-Nabuwat introduction" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <div class="lecture-frame ts-yt-direct" data-harden-embed="1">
+    <iframe title="Tajalliyat-e-Nabuwat introduction" src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
-</details>
+  <div class="rp-row" style="margin-top:.5rem">
+    <a class="rp-btn soft" href="https://www.youtube.com/watch?v=s17YH8xrCS8" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+    <a class="rp-btn soft" href="https://www.youtube.com/results?search_query=Tajalliyat-e-Nabuwwat+Farhat+Hashmi" target="_blank" rel="noopener noreferrer">Series search</a>
   </div>
-  <p class="edu-chip"><a href="https://www.youtube.com/watch?v=s17YH8xrCS8" target="_blank" rel="noopener noreferrer">Open on YouTube</a> · educational · not a fatwa</p>
+  <p class="edu-chip">Hardened card · path-min seeker · educational only — not a fatwa</p>
 </section>
+
 
 <section class="cs-plaque cs-ladder-g2" id="rp-path-curriculum" data-arch-level="2" data-enrichment="companion-inline" data-path-min="new_muslim">
   <span class="rp-chip">L2 · Path</span>
@@ -959,6 +983,17 @@ a.ts-btn:link,a.ts-btn:visited{color:#f0e6c8}
     </p>
     <p class="siq-sub" style="margin:.2rem 0 0;font-size:.85rem;opacity:.9">Train the heart and mind · on-device bank · new draw every day</p>
   </div>
+  
+</div>
+
+  <div id="quiz-seeker-advance" class="quiz-seeker-card" data-harden="quiz-seeker-v1">
+  <p class="qsa-kicker">مسار · Seeker practice path</p>
+  <p class="qsa-title">Beginning the practice path</p>
+  <p class="qsa-prog" id="quiz-seeker-prog">0 · next Student at 15</p>
+  <p class="qsa-disc">Local practice path only — not a certificate · not a fatwa · not a grade of īmān</p>
+  <div class="qsa-bar"><span id="quiz-seeker-bar" style="width:0%"></span></div>
+</div>
+
   <div class="quiz-seal-tabs" role="tablist">
     <button type="button" class="quiz-seal-tab is-on" data-quiz-tab="daily" onclick="var r=document.getElementById('fiqh-quiz-card');if(!r)return false;r.querySelectorAll('[data-quiz-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-quiz-tab')==='daily');});r.querySelectorAll('[data-quiz-panel]').forEach(function(p){var on=p.getAttribute('data-quiz-panel')==='daily';p.classList.toggle('is-on',on);p.style.display=on?'block':'none';if(on){p.hidden=false;}else{p.hidden=true;}});try{if(window.ClarityQuizShowTab)window.ClarityQuizShowTab('daily');}catch(e){}return false;">📚 Daily Fiqh</button>
     <button type="button" class="quiz-seal-tab" data-quiz-tab="iq" onclick="var r=document.getElementById('fiqh-quiz-card');if(!r)return false;r.querySelectorAll('[data-quiz-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-quiz-tab')==='iq');});r.querySelectorAll('[data-quiz-panel]').forEach(function(p){var on=p.getAttribute('data-quiz-panel')==='iq';p.classList.toggle('is-on',on);p.style.display=on?'block':'none';if(on){p.hidden=false;}else{p.hidden=true;}});try{if(window.ClarityQuizShowTab)window.ClarityQuizShowTab('iq');}catch(e){}return false;">🎯 Sharia IQ Test</button>
@@ -2095,7 +2130,112 @@ a.ts-btn:link,a.ts-btn:visited{color:#f0e6c8}
 })(window, document);
 </script>
 
+
+<script id="reminder-harden-v1">
+/*! Harden tajalliyat + quiz seeker advance · educational only — not a fatwa */
+(function(w,d){
+  "use strict";
+  var KEY="clarity_reminder_quiz_seeker_v1";
+  var GOAL=15;
+
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ return {}; }
+  }
+  function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+
+  function paintSeeker(){
+    var o=load();
+    var n=Math.max(0, parseInt(o.correct||0,10)||0);
+    var el=d.getElementById("quiz-seeker-prog");
+    var bar=d.getElementById("quiz-seeker-bar");
+    var title=d.querySelector("#quiz-seeker-advance .qsa-title");
+    var stage="Seeker";
+    if(n>=GOAL) stage="Student · practice";
+    if(el){
+      if(n>=GOAL) el.textContent=n+" correct · Student practice unlocked on this device";
+      else el.textContent=n+" · next Student at "+GOAL;
+    }
+    if(title) title.textContent = n>=GOAL ? "Student practice path" : "Beginning the practice path";
+    if(bar) bar.style.width = Math.min(100, Math.round((n/GOAL)*100))+"%";
+  }
+
+  function bumpCorrect(){
+    var o=load();
+    o.correct=(parseInt(o.correct||0,10)||0)+1;
+    o.updatedAt=new Date().toISOString();
+    save(o);
+    paintSeeker();
+  }
+
+  function watchQuizAnswers(){
+    var root=d.getElementById("fiqh-quiz-card");
+    if(!root||root.__seekerWatch) return;
+    root.__seekerWatch=true;
+    root.addEventListener("click", function(ev){
+      var btn=ev.target && ev.target.closest && ev.target.closest("#quiz-seal-options button, .quiz-seal-opts button, .quiz-opt");
+      if(!btn) return;
+      /* engine paints feedback — observe shortly */
+      setTimeout(function(){
+        var fb=d.getElementById("quiz-seal-feedback");
+        var t=(fb && fb.textContent||"").toLowerCase();
+        if(/correct|well done|yes\b|ṣaḥīḥ|right/.test(t) && !btn.__counted){
+          btn.__counted=true;
+          bumpCorrect();
+        }
+        /* also green border convention */
+        if(btn.style && /2fad78|green/i.test(btn.style.borderColor||"") && !btn.__counted){
+          btn.__counted=true;
+          bumpCorrect();
+        }
+      }, 120);
+    });
+  }
+
+  function forceTajalliyat(){
+    var sec=d.getElementById("rp-seerah-lecture");
+    if(!sec) return;
+    sec.setAttribute("data-path-min","seeker");
+    sec.setAttribute("data-visibility","required");
+    sec.style.setProperty("display","block","important");
+    sec.style.setProperty("visibility","visible","important");
+    sec.querySelectorAll("iframe").forEach(function(ifr){
+      ifr.style.setProperty("display","block","important");
+      ifr.style.setProperty("min-height","220px","important");
+      if(!ifr.getAttribute("src") && ifr.getAttribute("data-src")) ifr.setAttribute("src", ifr.getAttribute("data-src"));
+    });
+  }
+
+  function forceTafseerEmbeds(){
+    var root=d.getElementById("tafseer-studio-card");
+    if(!root) return;
+    root.querySelectorAll("iframe").forEach(function(ifr){
+      ifr.style.setProperty("display","block","important");
+      ifr.style.setProperty("min-height","220px","important");
+    });
+  }
+
+  function boot(){
+    forceTajalliyat();
+    forceTafseerEmbeds();
+    paintSeeker();
+    watchQuizAnswers();
+  }
+  boot();
+  [100,500,1500].forEach(function(ms){ setTimeout(boot,ms); });
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="reminder"){
+      var root=d.getElementById("fiqh-quiz-card");
+      if(root) root.__seekerWatch=false;
+      boot();
+    }
+  });
+  w.ClarityReminderSeekerAdvance={ paint:paintSeeker, bump:bumpCorrect, goal:GOAL };
+})(window, document);
+</script>
+
 </article>
+
 
 
 
