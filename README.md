@@ -1,8 +1,12 @@
-# Reminder rich restore v1
+# Reminder night final v1
 
-**Audit: GREEN (17/17)**
+**Audit: GREEN**
 
-Restores visual richness activation (`#rp-root` + hero) from original attachment without curriculum loss.
+Honest fix:
+- **Tajalliyāt-e-Nubuwwat** lives **inside** Seerah · deep learning (`#rp-seerah-block`)
+- Standalone `#rp-seerah-lecture` section **removed** (no more homeless card)
+- Direct YouTube embed + link
+- Seeker path-min (visible by default)
 
 Deploy:
 ```
