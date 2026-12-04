@@ -1,91 +1,13 @@
 
 
-<style id="rp-media-contain-css">
-/* Contain players without killing YouTube playback */
-#tafseer-studio-card .ts-yt-frame,
-#rp-char-tajalliyat .lecture-frame {
-  position: relative !important;
-  width: 100% !important;
-  aspect-ratio: 16/9;
-  min-height: 200px;
-  overflow: hidden !important;
-  background: #000;
-  border-radius: 12px;
-}
-#tafseer-studio-card .ts-yt-frame iframe,
-#rp-char-tajalliyat .lecture-frame iframe,
-#rp-char-taj-iframe {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  border: 0 !important;
-  display: block !important;
-  max-width: 100% !important;
-}
-details.ts-yt-fold > summary.cef-summary,
-#rp-char-taj-fold > summary {
-  position: relative;
-  z-index: 2;
-  display: block !important;
-  cursor: pointer;
-  list-style: none;
-}
-details.ts-yt-fold > summary::-webkit-details-marker { display: none; }
-/* Hide body when closed — not the iframe rule that breaks YT */
-details.ts-yt-fold:not([open]) > .ts-yt-fold-body {
-  display: none !important;
-}
-details.ts-yt-fold[open] > .ts-yt-fold-body {
-  display: block !important;
-  margin-top: 0.4rem;
-}
-</style>
 
 
-<style id="ts-yt-fold-css">
-details.ts-yt-fold > summary { display:block; }
-details.ts-yt-fold:not([open]) .ts-yt-fold-body { display:none; }
-details.ts-yt-fold[open] .ts-yt-fold-body { display:block; }
-details.ts-yt-fold .ts-yt-frame iframe {
-  width:100%; min-height:200px; aspect-ratio:16/9; border:0; border-radius:12px; background:#000;
-}
-/* prevent open player from covering whole card — contain */
-#tafseer-studio-card .ts-yt-frame {
-  position:relative; width:100%; max-width:100%; overflow:hidden; border-radius:12px;
-}
-#tafseer-studio-card .ts-yt-frame iframe {
-  position:relative !important; width:100% !important; max-width:100%;
-  height:auto !important; min-height:180px; aspect-ratio:16/9;
-  display:block;
-}
-#tafseer-studio-card { overflow:visible; }
-</style>
 
-<style id="quiz-seeker-once-css">
-/* Exactly one seeker path card in Reminder quiz */
-#fiqh-quiz-card #quiz-seeker-advance { display: block !important; }
-#fiqh-quiz-card .quiz-seeker-card:not(#quiz-seeker-advance),
-#fiqh-quiz-card [data-seeker-dup="1"] {
-  display: none !important; height: 0 !important; overflow: hidden !important;
-  margin: 0 !important; padding: 0 !important; border: 0 !important;
-}
-</style>
 
-<script id="quiz-seeker-once-js">
-(function(d){
-  function once(){
-    var keep = d.getElementById("quiz-seeker-advance");
-    if (!keep) return;
-    var root = d.getElementById("fiqh-quiz-card") || d;
-    root.querySelectorAll(".quiz-seeker-card").forEach(function(el){
-      if (el !== keep) { try { el.remove(); } catch(e){ el.style.display="none"; } }
-    });
-  }
-  [0,200,600].forEach(function(ms){ setTimeout(once, ms); });
-  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(once, 80); });
-})(document);
-</script>
+
+
+
+
 
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion" data-clarity-tab="reminder">
@@ -461,6 +383,111 @@ section.cs-plaque{margin-bottom:.65rem}
 </head>
 <body class="cs-rich-tab" data-cs-tab="reminder" data-peak-inline="1">
 <article data-cs-tab-body data-tab="reminder" class="cs-rich-tab cs-rich-reminder">
+
+<style id="rp-tab-only-css">
+/* Reminder tab-only · no script required · educational only — not a fatwa */
+
+/* One Seeker path card */
+#fiqh-quiz-card #quiz-seeker-advance {
+  display: block !important;
+  visibility: visible !important;
+  margin: 0.5rem 0 0.75rem;
+}
+#fiqh-quiz-card .quiz-seeker-card:not(#quiz-seeker-advance) {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+}
+
+/* Tajalliyāt in Prophetic character — always visible, playable iframe */
+#rp-char-tajalliyat,
+#rp-char .char-tajalliyat {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  margin-top: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(201, 162, 39, 0.28);
+}
+#rp-char-tajalliyat .lecture-frame,
+#rp-char-taj-fold .lecture-frame {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  max-height: none !important;
+  overflow: hidden !important;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  background: #000;
+  margin-top: 0.4rem;
+}
+#rp-char-tajalliyat iframe,
+#rp-char-taj-iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  display: block !important;
+  background: #000 !important;
+}
+
+/* Tafsīr folds: summary pill always available; body contained */
+details.ts-yt-fold {
+  margin: 0.5rem 0;
+}
+details.ts-yt-fold > summary.cef-summary {
+  display: block !important;
+  cursor: pointer;
+  list-style: none;
+  padding: 0.4rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: rgba(0, 0, 0, 0.3);
+  color: #e8d5a3;
+  font-weight: 650;
+  position: relative;
+  z-index: 2;
+}
+details.ts-yt-fold > summary.cef-summary::-webkit-details-marker { display: none; }
+details.ts-yt-fold .ts-yt-fold-body {
+  margin-top: 0.4rem;
+}
+details.ts-yt-fold .ts-yt-frame {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9;
+  min-height: 180px;
+  overflow: hidden !important;
+  border-radius: 12px;
+  background: #000;
+}
+details.ts-yt-fold .ts-yt-frame iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  display: block !important;
+}
+/* Closed fold: hide body via details UA + explicit rule on body wrapper only (not iframe display:none) */
+details.ts-yt-fold:not([open]) > .ts-yt-fold-body {
+  display: none;
+}
+details.ts-yt-fold[open] > .ts-yt-fold-body {
+  display: block;
+}
+#tafseer-studio-card {
+  overflow: visible;
+}
+</style>
+
+
 
 
 
@@ -920,19 +947,19 @@ section.cs-plaque{margin-bottom:.65rem}
       <details class="clarity-embed-fold ts-yt-fold" style="margin:.5rem 0"><summary class="cef-summary" style="cursor:pointer;list-style:none;padding:.4rem .65rem;border-radius:10px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.3);color:#e8d5a3;font-weight:650">▶ Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3 · tap to expand/collapse</summary><div class="ts-yt-fold-body" style="margin-top:.4rem"><figure class="ts-yt">
         <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3</figcaption>
         <div class="ts-yt-frame">
-          <iframe title="Tafsir Fatiha 1-3 Ustazah Najiha Hashmi" data-src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew" src="about:blank" data-rp-yt="1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew" title="Tafsir Fatiha 1-3 Ustazah Najiha Hashmi" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
       </figure></div></details>
       <details class="clarity-embed-fold ts-yt-fold" style="margin:.5rem 0"><summary class="cef-summary" style="cursor:pointer;list-style:none;padding:.4rem .65rem;border-radius:10px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.3);color:#e8d5a3;font-weight:650">▶ Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7 · tap to expand/collapse</summary><div class="ts-yt-fold-body" style="margin-top:.4rem"><figure class="ts-yt">
         <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7</figcaption>
         <div class="ts-yt-frame">
-          <iframe title="Tafsir Fatiha 4-7 Ustazah Najiha Hashmi" data-src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM" src="about:blank" data-rp-yt="1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM" title="Tafsir Fatiha 4-7 Ustazah Najiha Hashmi" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
       </figure></div></details>
       <details class="clarity-embed-fold ts-yt-fold" style="margin:.5rem 0"><summary class="cef-summary" style="cursor:pointer;list-style:none;padding:.4rem .65rem;border-radius:10px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.3);color:#e8d5a3;font-weight:650">▶ Class orientation · Tafseer Courses 2025 · tap to expand/collapse</summary><div class="ts-yt-fold-body" style="margin-top:.4rem"><figure class="ts-yt">
         <figcaption>Class orientation · Tafseer Courses 2025</figcaption>
         <div class="ts-yt-frame">
-          <iframe title="Class orientation · Tafseer Courses 2025" data-src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc?rel=0&modestbranding=1" src="about:blank" data-rp-yt="1" loading="lazy" style="display:block;width:100%;min-height:200px;aspect-ratio:16/9;border:0;background:#000;border-radius:12px" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc?rel=0&modestbranding=1" title="Class orientation · Tafseer Courses 2025" loading="lazy" style="display:block;width:100%;min-height:200px;aspect-ratio:16/9;border:0;background:#000;border-radius:12px" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           <p class="edu-chip"><a href="https://www.youtube.com/watch?v=ZZanI2sDDEc" target="_blank" rel="noopener noreferrer">Open lecture on YouTube</a> · educational only</p>
         </div>
       </figure></div></details>
@@ -1107,35 +1134,7 @@ section.cs-plaque{margin-bottom:.65rem}
   </div>
 
   
-<style id="rp-char-tajalliyat-visible">
-#rp-char-tajalliyat, #rp-char-tajalliyat .lecture-frame, #rp-char-tajalliyat iframe {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  max-height: none !important;
-  height: auto !important;
-  overflow: visible !important;
-  pointer-events: auto !important;
-}
-#rp-char-tajalliyat .lecture-frame {
-  width: 100%;
-  min-height: 220px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(201,162,39,.28);
-  background: #000;
-  margin: 0.4rem 0;
-}
-#rp-char-tajalliyat iframe {
-  width: 100% !important;
-  min-height: 220px !important;
-  aspect-ratio: 16 / 9;
-  border: 0 !important;
-}
-/* Do not let generic lecture-frame max-height hide character embed */
-#rp-char #rp-char-tajalliyat .lecture-frame { max-height: none !important; }
-#rp-seerah-lecture .lecture-frame { max-height: 280px; }
-</style>
+
 
   
 <div class="char-tajalliyat" id="rp-char-tajalliyat" data-anchor="tajalliyat-in-character" data-path-min="seeker" style="display:block;visibility:visible;margin-top:.75rem">
@@ -1210,6 +1209,8 @@ section.cs-plaque{margin-bottom:.65rem}
 
 
   
+
+
 <div id="quiz-seeker-advance" class="quiz-seeker-card" data-harden="quiz-seeker-v1">
     <p class="qsa-kicker">مسار · Seeker practice path</p>
     <p class="qsa-title" id="quiz-seeker-title">Beginning the practice path</p>
@@ -2631,162 +2632,10 @@ section.cs-plaque{margin-bottom:.65rem}
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <!-- beacon deduped -->
 
-<script id="rp-reminder-boot-v1">
-/*! Reminder boot · post-mount painters · educational only — not a fatwa */
-(function(w,d){
-  "use strict";
-  if (w.__RP_REMINDER_BOOT_V1__ === "20261204B1") return;
-  w.__RP_REMINDER_BOOT_V1__ = "20261204B1";
-
-  function safe(fn){ try { fn(); } catch(e) { try { console.warn("[reminder-boot]", e); } catch(_){} } }
-
-  function paintPeak(){
-    // peak exposes functions in inline scope may be global
-    if (typeof w.paintSeerah === "function") w.paintSeerah();
-    if (typeof w.paintProphet === "function") w.paintProphet();
-    if (typeof w.paintPName === "function") w.paintPName();
-    if (typeof w.paintSpark === "function") w.paintSpark();
-    if (typeof w.paintChar === "function") w.paintChar();
-    if (typeof w.buildTimeline === "function") w.buildTimeline();
-    if (typeof w.paintCmd === "function") w.paintCmd(0, false);
-    if (typeof w.paintVerse === "function") w.paintVerse();
-  }
-
-  function paintAsma(){
-    if (w.ClarityAsmaDeep && typeof w.ClarityAsmaDeep.paint === "function") {
-      w.ClarityAsmaDeep.paint(0);
-      return;
-    }
-    if (w.ClarityAsmaShell && typeof w.ClarityAsmaShell.paint === "function") {
-      w.ClarityAsmaShell.paint(0);
-    }
-  }
-
-  function paintProphetName(){
-    if (w.ClarityProphetName && typeof w.ClarityProphetName.paint === "function") {
-      w.ClarityProphetName.paint(0);
-    }
-  }
-
-  function paintQuiz(){
-    var q = d.getElementById("quiz-seal-question");
-    if (q && /loading/i.test(q.textContent||"")) {
-      // trigger any known global
-      if (typeof w.renderDaily === "function") w.renderDaily();
-    }
-    // dispatch click on next if still loading after short wait
-    setTimeout(function(){
-      var q2 = d.getElementById("quiz-seal-question");
-      if (q2 && /loading/i.test(q2.textContent||"")) {
-        var btn = d.querySelector("#fiqh-quiz-card [data-quiz-act='next'], #fiqh-quiz-card [data-quiz-act=\"next\"]");
-        if (btn) try { btn.click(); } catch(e){}
-      }
-    }, 400);
-  }
-
-  function dedupeSeeker(){
-    var keep = d.getElementById("quiz-seeker-advance");
-    d.querySelectorAll("#fiqh-quiz-card .quiz-seeker-card").forEach(function(el){
-      if (keep && el !== keep) {
-        try { el.parentNode && el.parentNode.removeChild(el); } catch(e){ el.style.display="none"; }
-      }
-    });
-  }
-
-  function ensureTajVisible(){
-    var box = d.getElementById("rp-char-tajalliyat");
-    if (!box) return;
-    box.style.display = "block";
-    box.style.visibility = "visible";
-    var fr = box.querySelector(".lecture-frame");
-    if (fr) { fr.style.maxHeight = "none"; fr.style.display = "block"; }
-    var ifr = box.querySelector("iframe");
-    if (ifr) {
-      ifr.style.display = "block";
-      ifr.style.minHeight = "220px";
-      if (!ifr.getAttribute("src") || ifr.getAttribute("src")==="about:blank") {
-        ifr.setAttribute("src", "https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1");
-      }
-    }
-  }
-
-  function boot(){
-    if (!d.getElementById("rp-names") && !d.getElementById("rp-seerah-block") && !d.getElementById("fiqh-quiz-card")) return;
-    safe(paintPeak);
-    safe(paintAsma);
-    safe(paintProphetName);
-    safe(paintQuiz);
-    safe(dedupeSeeker);
-    safe(ensureTajVisible);
-    // fill loading leftovers from peak globals if assigned without w.
-    safe(function(){
-      var el = d.getElementById("rp-seerah-content");
-      if (el && /loading/i.test(el.textContent||"") && typeof paintSeerah === "function") paintSeerah();
-      var pr = d.getElementById("rp-prophet-story");
-      if (pr && /loading/i.test(pr.textContent||"") && typeof paintProphet === "function") paintProphet();
-      if (typeof buildTimeline === "function") buildTimeline();
-    });
-  }
-
-  function schedule(){
-    [0, 50, 150, 400, 900, 1800, 3200].forEach(function(ms){ setTimeout(boot, ms); });
-  }
-
-  d.addEventListener("clarity:tab-mounted", function(ev){
-    var t = "";
-    try { t = String((ev.detail && ev.detail.tab) || ""); } catch(e){}
-    if (!t || t === "reminder") schedule();
-  });
-
-  var mount = d.getElementById("cs-mount");
-  if (mount && typeof MutationObserver === "function") {
-    var tmr = null;
-    new MutationObserver(function(){
-      if (tmr) clearTimeout(tmr);
-      tmr = setTimeout(function(){
-        if (d.getElementById("rp-seerah-block") || d.getElementById("fiqh-quiz-card")) boot();
-      }, 40);
-    }).observe(mount, { childList: true, subtree: true });
-  }
-
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", schedule);
-  else schedule();
-  w.addEventListener("load", schedule);
-})(window, document);
-</script>
 
 
-<script id="rp-yt-fold-play-js">
-(function(d){
-  function activate(details){
-    if (!details) return;
-    details.querySelectorAll("iframe[data-src]").forEach(function(ifr){
-      var ds = ifr.getAttribute("data-src");
-      if (!ds) return;
-      if (details.open) {
-        if (ifr.getAttribute("src") !== ds) ifr.setAttribute("src", ds);
-      } else {
-        /* unload when collapsed to free media — keeps summary pill clean */
-        ifr.setAttribute("src", "about:blank");
-      }
-    });
-  }
-  function bind(details){
-    if (!details || details.__ytBound) return;
-    details.__ytBound = true;
-    details.addEventListener("toggle", function(){ activate(details); });
-    if (details.open) activate(details);
-  }
-  function scan(){
-    d.querySelectorAll("details.ts-yt-fold, details#rp-char-taj-fold, details.clarity-embed-fold").forEach(bind);
-  }
-  [0,100,400,1000].forEach(function(ms){ setTimeout(scan, ms); });
-  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(scan, 60); setTimeout(scan, 400); });
-  d.addEventListener("toggle", function(ev){
-    if (ev.target && ev.target.tagName === "DETAILS") activate(ev.target);
-  }, true);
-})(document);
-</script>
+
+
 
 </body>
 </html>
