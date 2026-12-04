@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM01-REMINDER-HARDEN-V1"/>
+<meta name="clarity-build" content="CM01-REMINDER-NIGHT-FINAL-V1"/>
 <title>Reminder · Clarity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -370,6 +370,15 @@ section.cs-plaque{margin-bottom:.65rem}
 <body class="cs-rich-tab" data-cs-tab="reminder" data-reminder-rich="v1">
 <article data-cs-tab-body data-tab="reminder">
 <div id="rp-root">
+
+<style id="reminder-night-final-css">
+#rp-seerah-block .lecture-frame{
+  margin:.4rem 0;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,39,.4);background:#000;min-height:200px}
+#rp-seerah-block .lecture-frame iframe{
+  display:block;width:100%;min-height:200px;height:min(52vw,260px);border:0;background:#000}
+#rp-seerah-block .seerah-tajalliyat{margin-top:.5rem;padding-top:.35rem;border-top:1px solid rgba(201,162,39,.22)}
+</style>
+
 
 <style id="reminder-harden-css">
 /* Harden · tajalliyat + embeds + seeker advance */
@@ -845,6 +854,16 @@ a.ts-btn:link,a.ts-btn:visited{color:#f0e6c8}
   <div class="rp-row" style="margin:.5rem 0">
     <button type="button" class="rp-btn" data-rp="seerah-next">Another moment →</button>
   </div>
+
+  <div class="seerah-tajalliyat" id="rp-seerah-tajalliyat" data-path-min="seeker">
+    <h3 class="ts-subh" style="margin:0.85rem 0 0.35rem">🎧 Tajalliyāt-e-Nubuwwat · entry</h3>
+    <p class="rp-meta" style="margin:0 0 0.4rem">Dr. Farhat Hashmi — introduction · educational listening only — not a fatwa</p>
+    <div class="lecture-frame">
+      <iframe title="Tajalliyat-e-Nabuwat introduction" src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <p class="edu-chip" style="margin-top:0.4rem"><a href="https://www.youtube.com/watch?v=s17YH8xrCS8" target="_blank" rel="noopener noreferrer">Open on YouTube</a> · lives inside Seerah card</p>
+  </div>
+
 </section>
 
 <section class="cs-plaque cs-ladder-g2" id="rp-seerah-timeline-card" data-arch-level="2" data-path-min="seeker">
@@ -896,25 +915,6 @@ a.ts-btn:link,a.ts-btn:visited{color:#f0e6c8}
   </div>
 </section>
 
-
-<section class="cs-plaque cs-ladder-g2" id="rp-seerah-lecture" data-arch-level="2" data-path-min="seeker" data-visibility="required" data-harden="tajalliyat-v1" data-rrra="reminder">
-  <span class="rp-chip">L2 · Listen</span>
-  <div class="cs-plaque-head">
-    <span class="cs-ico" aria-hidden="true">🎧</span>
-    <div>
-      <h2>Tajalliyāt-e-Nubuwwat · entry</h2>
-      <p class="lead">Dr. Farhat Hashmi — introduction to the series. Educational listening only — not a fatwa · not a grade of īmān.</p>
-    </div>
-  </div>
-  <div class="lecture-frame ts-yt-direct" data-harden-embed="1">
-    <iframe title="Tajalliyat-e-Nabuwat introduction" src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
-  <div class="rp-row" style="margin-top:.5rem">
-    <a class="rp-btn soft" href="https://www.youtube.com/watch?v=s17YH8xrCS8" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
-    <a class="rp-btn soft" href="https://www.youtube.com/results?search_query=Tajalliyat-e-Nabuwwat+Farhat+Hashmi" target="_blank" rel="noopener noreferrer">Series search</a>
-  </div>
-  <p class="edu-chip">Hardened card · path-min seeker · educational only — not a fatwa</p>
-</section>
 
 
 <section class="cs-plaque cs-ladder-g2" id="rp-path-curriculum" data-arch-level="2" data-enrichment="companion-inline" data-path-min="new_muslim">
@@ -2192,7 +2192,7 @@ a.ts-btn:link,a.ts-btn:visited{color:#f0e6c8}
   }
 
   function forceTajalliyat(){
-    var sec=d.getElementById("rp-seerah-lecture");
+    var sec=d.getElementById("rp-seerah-tajalliyat")||d.getElementById("rp-seerah-block");
     if(!sec) return;
     sec.setAttribute("data-path-min","seeker");
     sec.setAttribute("data-visibility","required");
@@ -2235,6 +2235,7 @@ a.ts-btn:link,a.ts-btn:visited{color:#f0e6c8}
 </script>
 
 </article>
+
 
 
 
