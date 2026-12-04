@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM01-REMINDER-TAJ-ANCHOR-V1"/>
+<meta name="clarity-build" content="CM01-REMINDER-CHAR-QUIZ-V1"/>
 <title>Reminder · Companion · Clarity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -373,15 +373,44 @@ section.cs-plaque{margin-bottom:.65rem}
 <body class="cs-rich-tab" data-cs-tab="reminder">
 <article data-cs-tab-body data-tab="reminder" class="cs-rich-tab cs-rich-reminder">
 
+
 <style id="char-tajalliyat-css">
-/* Tajalliyāt anchored in Character · keep visible · educational only */
-#rp-char .char-tajalliyat{margin-top:0.75rem;padding-top:0.55rem;border-top:1px solid rgba(201,162,39,.28)}
+/* Character hosts Tajalliyāt · hardened display · educational only */
+#rp-char[data-has-tajalliyat="1"]{display:block!important;visibility:visible!important}
+#rp-char .char-tajalliyat,#rp-char-tajalliyat{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  margin-top:0.75rem;padding-top:0.55rem;border-top:1px solid rgba(201,162,39,.28)}
 #rp-char .lecture-frame{
-  margin:0.35rem 0;border-radius:14px;overflow:hidden;
-  border:1px solid rgba(201,162,39,.4);background:#000;min-height:200px}
-#rp-char .lecture-frame iframe{
-  display:block;width:100%;min-height:200px;height:min(52vw,260px);border:0;background:#000}
+  display:block!important;margin:0.35rem 0;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(201,162,39,.45);background:#000;min-height:220px}
+#rp-char .lecture-frame iframe,#rp-char-tajalliyat iframe{
+  display:block!important;width:100%!important;min-height:220px!important;
+  height:min(52vw,280px)!important;border:0!important;background:#000!important;
+  visibility:visible!important;opacity:1!important}
+/* Quiz seeker path + timer */
+#quiz-seeker-advance{
+  display:block!important;margin:0.5rem 0 0.65rem;padding:0.7rem 0.85rem;border-radius:14px;
+  border:1px solid rgba(201,162,39,.42);
+  background:linear-gradient(165deg,rgba(30,70,55,.45),rgba(8,20,14,.9))}
+#quiz-seeker-advance .qsa-kicker{margin:0;font-size:.78rem;font-weight:800;color:#e8d5a3}
+#quiz-seeker-advance .qsa-title{margin:.2rem 0;font-size:1rem;font-weight:750;color:#f6f1e7}
+#quiz-seeker-advance .qsa-prog{margin:.15rem 0;font-size:.9rem;color:#cfe0d6}
+#quiz-seeker-advance .qsa-stages{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 .2rem}
+#quiz-seeker-advance .qsa-stage{
+  font-size:.72rem;font-weight:750;padding:.18rem .5rem;border-radius:999px;
+  border:1px solid rgba(201,162,39,.35);color:#cfe0d6;opacity:.75}
+#quiz-seeker-advance .qsa-stage.is-on{opacity:1;border-color:rgba(212,184,74,.75);color:#f0e6c8;background:rgba(42,157,110,.35)}
+#quiz-seeker-advance .qsa-bar{height:6px;border-radius:999px;background:rgba(0,0,0,.35);margin-top:.4rem;overflow:hidden}
+#quiz-seeker-advance .qsa-bar>span{display:block;height:100%;background:linear-gradient(90deg,#2fad78,#c9a227);width:0%}
+#quiz-seal-timer{
+  display:inline-flex!important;align-items:center;gap:.35rem;margin:.35rem 0;
+  padding:.25rem .65rem;border-radius:999px;font-size:.8rem;font-weight:750;
+  border:1px solid rgba(201,162,39,.45);background:rgba(0,0,0,.3);color:#e8d5a3}
+#quiz-seal-timer.is-low{color:#ffb4a2;border-color:rgba(200,80,60,.55)}
+#quiz-seal-question{margin:.45rem 0;padding:.75rem .85rem;border-radius:14px;
+  border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.25);font-weight:650}
 </style>
+
 
 <style id="rp-seerah-inline-css">
 /* companion-reminder-seerah-v1 · Reminder Seerah plaques */
@@ -964,7 +993,7 @@ section.cs-plaque{margin-bottom:.65rem}
 
 
 <!-- ladder:L3 · Character -->
-<section class="cs-plaque cs-ladder-g2" id="rp-char" data-arch-level="3" data-path-min="practicing" data-has-tajalliyat="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-char" data-arch-level="3" data-path-min="seeker" data-visibility="required" data-has-tajalliyat="1">
   <span class="rp-chip">L3 · Character</span>
   <div class="cs-plaque-head">
     <span class="cs-ico" aria-hidden="true">♥</span>
@@ -989,7 +1018,8 @@ section.cs-plaque{margin-bottom:.65rem}
       <iframe
         title="Tajalliyat-e-Nabuwat introduction"
         src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1"
-        loading="lazy"
+        loading="eager"
+        style="display:block;width:100%;min-height:220px;border:0;background:#000"
         allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -1038,6 +1068,21 @@ section.cs-plaque{margin-bottom:.65rem}
     </p>
     <p class="siq-sub" style="margin:.2rem 0 0;font-size:.85rem;opacity:.9">Train the heart and mind · on-device bank · new draw every day</p>
   </div>
+  
+  <div id="quiz-seeker-advance" class="quiz-seeker-card" data-harden="quiz-seeker-v1">
+    <p class="qsa-kicker">مسار · Seeker practice path</p>
+    <p class="qsa-title" id="quiz-seeker-title">Beginning the practice path</p>
+    <p class="qsa-prog" id="quiz-seeker-prog">0 · next Student at 15</p>
+    <div class="qsa-stages" aria-label="Path stages">
+      <span class="qsa-stage is-on" data-stage="seeker">Seeker</span>
+      <span class="qsa-stage" data-stage="student">Student · 15</span>
+      <span class="qsa-stage" data-stage="keeper">Keeper · 40</span>
+      <span class="qsa-stage" data-stage="guide">Guide · 80</span>
+    </div>
+    <div class="qsa-bar"><span id="quiz-seeker-bar" style="width:0%"></span></div>
+    <p class="qsa-disc" style="margin:.35rem 0 0;font-size:.75rem;opacity:.9">Local practice path only — not a certificate · not a fatwa · not a grade of īmān</p>
+  </div>
+
   <div class="quiz-seal-tabs" role="tablist">
     <button type="button" class="quiz-seal-tab is-on" data-quiz-tab="daily">📚 Daily Fiqh</button>
     <button type="button" class="quiz-seal-tab" data-quiz-tab="iq">🎯 Sharia IQ Test</button>
@@ -1063,6 +1108,7 @@ section.cs-plaque{margin-bottom:.65rem}
       <button type="button" class="quiz-chip" data-quiz-topic="Seerah">🕊 Seerah</button>
       <button type="button" class="quiz-chip" data-quiz-topic="Daily">Daily</button>
     </div>
+    <div id="quiz-seal-timer" aria-live="polite">⏱ 30s</div>
     <div id="quiz-seal-question" class="quiz-seal-q">Loading question…</div>
     <div id="quiz-seal-options" class="quiz-seal-opts"></div>
     <div id="quiz-seal-feedback" class="quiz-seal-fb disc" aria-live="polite"></div>
@@ -1704,6 +1750,125 @@ section.cs-plaque{margin-bottom:.65rem}
 })();
 </script>
 
+
+<script id="reminder-char-quiz-hydrate-v1">
+(function(w,d){
+  "use strict";
+  var KEY="clarity_reminder_quiz_seeker_v1";
+  var GOALS={student:15,keeper:40,guide:80};
+  var timerIv=null, left=30;
+
+  function load(){ try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return{};} }
+  function save(o){ try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){} }
+
+  function paintSeeker(){
+    var o=load();
+    var n=Math.max(0,parseInt(o.correct||0,10)||0);
+    var prog=d.getElementById("quiz-seeker-prog");
+    var bar=d.getElementById("quiz-seeker-bar");
+    var title=d.getElementById("quiz-seeker-title");
+    var stage="seeker", nextLabel="Student at 15", goal=15;
+    if(n>=GOALS.guide){ stage="guide"; nextLabel="Guide path"; goal=GOALS.guide; }
+    else if(n>=GOALS.keeper){ stage="keeper"; nextLabel="next Guide at 80"; goal=GOALS.guide; }
+    else if(n>=GOALS.student){ stage="student"; nextLabel="next Keeper at 40"; goal=GOALS.keeper; }
+    else { nextLabel="next Student at 15"; goal=GOALS.student; }
+    if(prog) prog.textContent = n>=GOALS.guide ? (n+" correct · Guide practice on this device") : (n+" · "+nextLabel);
+    if(title){
+      title.textContent = stage==="seeker" ? "Beginning the practice path"
+        : stage==="student" ? "Student practice path"
+        : stage==="keeper" ? "Keeper practice path" : "Guide practice path";
+    }
+    if(bar){
+      var base = stage==="seeker" ? 0 : stage==="student" ? GOALS.student : stage==="keeper" ? GOALS.keeper : GOALS.guide;
+      var span = stage==="seeker" ? GOALS.student : stage==="student" ? (GOALS.keeper-GOALS.student) : stage==="keeper" ? (GOALS.guide-GOALS.keeper) : 1;
+      var pct = stage==="guide" ? 100 : Math.min(100, Math.round(((n-base)/span)*100));
+      if(stage==="seeker") pct = Math.min(100, Math.round((n/GOALS.student)*100));
+      bar.style.width = pct+"%";
+    }
+    d.querySelectorAll("#quiz-seeker-advance .qsa-stage").forEach(function(el){
+      el.classList.toggle("is-on", el.getAttribute("data-stage")===stage);
+    });
+  }
+
+  function stopTimer(){ if(timerIv){ clearInterval(timerIv); timerIv=null; } }
+  function startTimer(){
+    stopTimer(); left=30;
+    var el=d.getElementById("quiz-seal-timer"); if(!el) return;
+    el.textContent="⏱ "+left+"s"; el.classList.remove("is-low");
+    timerIv=setInterval(function(){
+      left--;
+      if(left<=10) el.classList.add("is-low");
+      if(left<=0){ stopTimer(); el.textContent="⏱ Time · reflect, then Next"; return; }
+      el.textContent="⏱ "+left+"s";
+    },1000);
+  }
+
+  function forceChar(){
+    var sec=d.getElementById("rp-char");
+    if(sec){
+      sec.setAttribute("data-path-min","seeker");
+      sec.style.setProperty("display","block","important");
+      sec.style.setProperty("visibility","visible","important");
+    }
+    var taj=d.getElementById("rp-char-tajalliyat");
+    if(taj){
+      taj.style.setProperty("display","block","important");
+      taj.style.setProperty("visibility","visible","important");
+    }
+    var ifr=d.querySelector("#rp-char-tajalliyat iframe, #rp-char .lecture-frame iframe");
+    if(ifr){
+      ifr.style.setProperty("display","block","important");
+      ifr.style.setProperty("min-height","220px","important");
+      if(!ifr.getAttribute("src")) ifr.setAttribute("src","https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1");
+    }
+  }
+
+  function watchAnswers(){
+    var root=d.getElementById("fiqh-quiz-card"); if(!root||root.__seekerH) return;
+    root.__seekerH=true;
+    root.addEventListener("click", function(ev){
+      var t=ev.target;
+      if(!t||!t.closest) return;
+      if(t.closest("[data-quiz-act='next']")) { setTimeout(startTimer,100); return; }
+      var opt=t.closest("#quiz-seal-options button, .quiz-seal-opts button");
+      if(opt){
+        stopTimer();
+        setTimeout(function(){
+          var fb=d.getElementById("quiz-seal-feedback");
+          var tx=(fb&&fb.textContent||"").toLowerCase();
+          if(/correct|well done|right\b|ṣaḥīḥ/.test(tx) && !opt.__c){
+            opt.__c=true;
+            var o=load(); o.correct=(parseInt(o.correct||0,10)||0)+1; save(o); paintSeeker();
+          }
+        },150);
+      }
+    });
+    var q=d.getElementById("quiz-seal-question");
+    if(q && w.MutationObserver){
+      new MutationObserver(function(){
+        if(q.textContent && q.textContent.trim().length>8 && !/Loading/i.test(q.textContent)) startTimer();
+      }).observe(q,{childList:true,characterData:true,subtree:true});
+    }
+  }
+
+  function boot(){
+    forceChar(); paintSeeker(); watchAnswers();
+    var q=d.getElementById("quiz-seal-question");
+    if(q && q.textContent && !/Loading/i.test(q.textContent)) startTimer();
+  }
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  [120,500,1500].forEach(function(ms){ setTimeout(boot,ms); });
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="reminder"){
+      var root=d.getElementById("fiqh-quiz-card"); if(root) root.__seekerH=false;
+      boot();
+    }
+  });
+})(window, document);
+</script>
+
 </article><!-- /data-cs-tab-body -->
 <script src="/companion/assets/tafseer-studio-v1.js?v=20261130R3R"></script>
 <script src="/companion/assets/tafseer-studio-owner-v1.js?v=20261130R3R"></script>
@@ -1758,6 +1923,7 @@ section.cs-plaque{margin-bottom:.65rem}
 </script>
 
 <script src="/companion/assets/companion-asma-enrich-v1.js?v=20261201ASMA3"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
