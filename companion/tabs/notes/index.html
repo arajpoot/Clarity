@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
-<meta name="clarity-build" content="CM01-NOTES-SCRIPT-SEAL-V1"/>
+<meta name="clarity-build" content="CM01-NOTES-FETCH-DESK-V1"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
 <style id="notes-meme-inline-css">
@@ -385,6 +385,18 @@ html.beginner-mode .deep-learn { display: none !important; }
 #callig-lab-card,.callig-lab,#callig-canvas,[id^="callig-"]{display:none!important;height:0!important;overflow:hidden!important}
 .notes-solo .nl-doors{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
 .notes-solo .nl-doors a{display:inline-block;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(201,162,39,.4);color:#e8d5a3;text-decoration:none;font-size:.85rem;font-weight:650;background:rgba(0,0,0,.25)}
+</style>
+<style id="notes-meme-fetch-desk-css">
+#meme-section textarea#meme-top-input,#meme-section textarea#meme-mid-input,#meme-section textarea#meme-bottom-input,
+#meme-section input#meme-top-input,#meme-section input#meme-mid-input,#meme-section input#meme-bottom-input{
+position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-9999px!important}
+#meme-fetch-desk-v1{margin:.55rem 0 .75rem;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(201,162,39,.38);background:rgba(0,0,0,.2)}
+#meme-fetch-desk-v1 strong{color:#e8d5a3;font-size:.9rem}
+#meme-fetch-desk-v1 .fd-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+#meme-fetch-desk-v1 .fd-preview{font-size:.8rem;line-height:1.45;margin-top:.5rem;padding:.45rem .55rem;border-radius:8px;border:1px solid rgba(201,162,39,.22);background:rgba(255,253,248,.04);min-height:2.5rem}
+#meme-fetch-desk-v1 .fd-preview .ar{font-size:1.05rem;direction:rtl;text-align:right;font-family:"Scheherazade New",Amiri,serif}
+#meme-fetch-desk-v1 .fd-preview .bridge{font-size:.78rem;opacity:.9;margin-top:.2rem}
+#meme-fetch-desk-v1 .fd-preview .ref{font-size:.72rem;color:#c9a227;margin-top:.25rem}
 </style>
 </head>
 <body data-notes-seal="v1" class="cs-rich-tab notes-solo" data-notes-hygiene="v1" data-notes-repair="v1" data-notes-rich="v1" data-cs-tab="notes" data-notes-solo="1">
@@ -2751,5 +2763,153 @@ window.memeGetCanvas=memeGetCanvas;
 </script>
 
 </article>
+
+
+<script id="notes-meme-fetch-desk-v1">
+(function(w,d){
+  "use strict";
+  if (w.__NOTES_MEME_FETCH_DESK_V1__) return;
+  w.__NOTES_MEME_FETCH_DESK_V1__ = true;
+  function $(id){ return d.getElementById(id); }
+  function status(msg){ var el=$("meme-fetch-status"); if(el) el.textContent=msg||""; }
+  function canvas(){ return $("meme-canvas")||d.querySelector("#meme-section canvas")||d.querySelector("canvas"); }
+  function bakeWm(src){
+    var c=d.createElement("canvas"); c.width=src.width; c.height=src.height;
+    var ctx=c.getContext("2d"); ctx.drawImage(src,0,0);
+    if(!$("meme-opt-watermark")||$("meme-opt-watermark").checked){
+      var text=($("meme-wm-text")&&$("meme-wm-text").value.trim())||"clarity-dawah.fyi · educational only";
+      var pad=Math.max(10,Math.round(c.height*0.02));
+      var fontSize=Math.max(12,Math.round(c.width*0.016));
+      var barH=fontSize+pad*1.5;
+      ctx.fillStyle="rgba(8,28,22,0.5)"; ctx.fillRect(0,c.height-barH,c.width,barH);
+      ctx.font="600 "+fontSize+"px Inter,system-ui,sans-serif";
+      ctx.fillStyle="rgba(246,241,231,0.92)"; ctx.textAlign="center"; ctx.textBaseline="bottom";
+      ctx.fillText(text,c.width/2,c.height-pad*0.8);
+    }
+    return c;
+  }
+  function safeExportCanvas(){
+    var src=canvas(); if(!src) return null;
+    try{ if(typeof w.memeDraw==="function") w.memeDraw(); }catch(e){}
+    try{ src.getContext("2d").getImageData(0,0,1,1); return bakeWm(src); }
+    catch(taint){
+      status("Scene blocked for export — text on blank gradient");
+      var c=d.createElement("canvas"); c.width=src.width||800; c.height=src.height||1000;
+      var ctx=c.getContext("2d");
+      var g=ctx.createLinearGradient(0,0,c.width,c.height);
+      g.addColorStop(0,(w.memeState&&w.memeState.blankColor1)||"#0f4c3a");
+      g.addColorStop(1,(w.memeState&&w.memeState.blankColor2)||"#1a2a22");
+      ctx.fillStyle=g; ctx.fillRect(0,0,c.width,c.height);
+      var top=($("meme-top-input")&&$("meme-top-input").value)||(w.memeState&&w.memeState.top)||"";
+      var mid=($("meme-mid-input")&&$("meme-mid-input").value)||(w.memeState&&w.memeState.mid)||"";
+      var bot=($("meme-bottom-input")&&$("meme-bottom-input").value)||(w.memeState&&w.memeState.bottom)||"";
+      function line(text,y,size){
+        text=String(text||"").trim(); if(!text) return;
+        var isAr=/[\u0600-\u06FF]/.test(text);
+        ctx.font="700 "+size+"px "+(isAr?"Amiri, serif":"Inter, sans-serif");
+        ctx.fillStyle="#f6f1e7"; ctx.strokeStyle="rgba(0,0,0,0.45)"; ctx.lineWidth=3;
+        ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.direction=isAr?"rtl":"ltr";
+        ctx.strokeText(text,c.width/2,y); ctx.fillText(text,c.width/2,y);
+      }
+      line(top,c.height*0.18,40); line(mid,c.height*0.42,36);
+      String(bot).split(/\n+/).forEach(function(ln,i){ line(ln,c.height*(0.72+i*0.06),22); });
+      return bakeWm(c);
+    }
+  }
+  function forceAnchor(href,name){
+    var a=d.createElement("a"); a.href=href; a.download=name||("clarity-meme-"+Date.now()+".png");
+    a.style.display="none"; d.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ a.remove(); }catch(e){} },2500);
+  }
+  function hardDownload(){
+    status("Exporting PNG…");
+    var baked=safeExportCanvas(); if(!baked){ status("Canvas not ready"); return; }
+    var filename="clarity-meme-"+Date.now()+".png";
+    try{
+      if(baked.toBlob){
+        baked.toBlob(function(blob){
+          if(!blob){ try{ forceAnchor(baked.toDataURL("image/png"),filename); status("PNG saved"); }catch(e){ status("Export failed"); } return; }
+          try{ var url=URL.createObjectURL(blob); forceAnchor(url,filename);
+            setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },5000); status("PNG saved"); }
+          catch(e2){ try{ forceAnchor(baked.toDataURL("image/png"),filename); status("PNG saved"); }catch(e3){ status("Export failed"); } }
+        },"image/png"); return;
+      }
+      forceAnchor(baked.toDataURL("image/png"),filename); status("PNG saved");
+    }catch(err){ status("Export blocked — try Blank then Download"); }
+  }
+  w.memeHardDownload=hardDownload; w.memeDownload=hardDownload;
+  function setLayers(ar,en,ref,kind){
+    if(w.memeState){ w.memeState._contentKind=kind||"verse"; w.memeState.top=ar||""; w.memeState.mid=en||"";
+      w.memeState.bottom=ref||""; w.memeState.ref=(kind==="greeting")?"":(ref||""); w.memeState.font="arabic"; w.memeState.style="gold"; }
+    if($("meme-top-input")) $("meme-top-input").value=ar||"";
+    if($("meme-mid-input")) $("meme-mid-input").value=en||"";
+    if($("meme-bottom-input")) $("meme-bottom-input").value=ref||"";
+    try{ if(typeof w.memeDraw==="function") w.memeDraw(); }catch(e){}
+    var box=$("meme-fd-preview");
+    if(box){
+      var kl=kind==="hadith"?"Sahih report":"Quran";
+      box.innerHTML='<div class="ar" lang="ar" dir="rtl">'+(ar||"").replace(/</g,"&lt;")+'</div>'
+        +(en?'<div class="bridge"><span style="opacity:.7">Bridge · </span>'+String(en).replace(/</g,"&lt;")+'</div>':'')
+        +(ref?'<div class="ref">'+String(ref).replace(/</g,"&lt;")+' · '+kl+' · educational only — not a fatwa</div>':'');
+    }
+  }
+  var VB=[{ar:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",en:"Indeed, with hardship comes ease.",ref:"Qur'an 94:6"},
+    {ar:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",en:"Unquestionably, by the remembrance of Allah hearts are assured.",ref:"Qur'an 13:28"},
+    {ar:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",en:"Indeed, Allah is with the patient.",ref:"Qur'an 2:153"}];
+  var HB=[{ar:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",en:"Actions are but by intention.",ref:"Bukhari 1 · Muslim 1907 · sahih"},
+    {ar:"مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",en:"Whoever believes in Allah and the Last Day should speak good or remain silent.",ref:"Bukhari 6018 · Muslim 47 · sahih"},
+    {ar:"لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",en:"None of you truly believes until he loves for his brother what he loves for himself.",ref:"Bukhari 13 · Muslim 45 · sahih"}];
+  var vi=0,hi=0;
+  function afterWire(kind){ setTimeout(function(){ setLayers(($("meme-top-input")||{}).value,($("meme-mid-input")||{}).value,($("meme-bottom-input")||{}).value,kind); },40); }
+  function fillVerse(){ if(typeof w.memeFillBankVerse==="function") w.memeFillBankVerse(); else if(typeof w.memeFillVerse==="function") w.memeFillVerse(); else { var v=VB[vi++%VB.length]; setLayers(v.ar,v.en,v.ref,"verse"); } afterWire("verse"); status("Verse loaded"); }
+  function fillHadith(){ if(typeof w.memeFillHadith==="function") w.memeFillHadith(); else { var h=HB[hi++%HB.length]; setLayers(h.ar,h.en,h.ref,"hadith"); } afterWire("hadith"); status("Sahih report loaded"); }
+  function fillCommand(){ if(typeof w.memeFillCommand==="function") w.memeFillCommand(); else fillVerse(); afterWire("verse"); }
+  async function fillOnline(){
+    if(typeof w.fetchRandomAyah==="function"){ try{ await w.fetchRandomAyah(); }catch(e){} afterWire("verse"); return; }
+    try{
+      var n=Math.floor(Math.random()*6236)+1;
+      var r=await fetch("https://api.alquran.cloud/v1/ayah/"+n+"/editions/quran-uthmani,en.sahih");
+      var j=await r.json();
+      setLayers(j.data[0].text,j.data[1].text,"Qur'an "+j.data[0].surah.number+":"+j.data[0].numberInSurah,"verse");
+    }catch(e){ fillVerse(); }
+    status("Online verse · verify on Quran.com");
+  }
+  function injectDesk(){
+    if($("meme-fetch-desk-v1")) return;
+    var host=$("meme-section"); if(!host) return;
+    var desk=d.createElement("div"); desk.id="meme-fetch-desk-v1";
+    desk.innerHTML="<strong>Source desk · Quran &amp; sahih</strong>"+
+      "<p style=\"font-size:.78rem;margin:.2rem 0 0;opacity:.9\">Free-type layers hidden. Arabic on top · bridge · named citation. Educational only — not a fatwa.</p>"+
+      "<div class=\"fd-row\">"+
+      "<button type=\"button\" class=\"btn-soft\" id=\"fd-verse\">Verse bank</button>"+
+      "<button type=\"button\" class=\"btn-soft\" id=\"fd-online\">Verse online</button>"+
+      "<button type=\"button\" class=\"btn-soft\" id=\"fd-hadith\">Sahih hadith</button>"+
+      "<button type=\"button\" class=\"btn-soft\" id=\"fd-cmd\">Command</button>"+
+      "<button type=\"button\" class=\"btn primary\" id=\"fd-png\">Download PNG</button></div>"+
+      "<div class=\"fd-preview\" id=\"meme-fd-preview\"><span style=\"opacity:.7\">Load a source…</span></div>";
+    var share=$("meme-share-desks");
+    if(share&&share.parentNode) share.parentNode.insertBefore(desk,share);
+    else host.appendChild(desk);
+    $("fd-verse").onclick=fillVerse; $("fd-online").onclick=function(){ fillOnline(); };
+    $("fd-hadith").onclick=fillHadith; $("fd-cmd").onclick=fillCommand; $("fd-png").onclick=hardDownload;
+  }
+  function rebindPng(){
+    d.querySelectorAll("button").forEach(function(b){
+      var t=b.textContent||"";
+      if(/Download PNG/i.test(t)||(t.indexOf("Download")>=0&&/png/i.test(t))) b.onclick=function(ev){ if(ev)ev.preventDefault(); hardDownload(); };
+    });
+    if($("meme-hard-png")) $("meme-hard-png").onclick=hardDownload;
+  }
+  function hideLabels(){
+    d.querySelectorAll("#meme-section *").forEach(function(el){
+      if(el.childNodes.length===1 && /^(Top|Middle|Bottom)$/.test((el.textContent||"").trim())) el.style.display="none";
+    });
+  }
+  function boot(){ hideLabels(); injectDesk(); rebindPng(); status("Fetch desk ready · PNG hardened"); }
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded",boot); else boot();
+  setTimeout(boot,500); setTimeout(boot,1800);
+})(window,document);
+</script>
+
 </body>
 </html>
