@@ -1,20 +1,22 @@
-# Notes fetch visible v1
+# Companion Reminder hygiene v1
 
-**Audit: GREEN**
+**Audit: GREEN (17/17)**
 
-Root cause: fetch-desk script was **outside** `<article>` so Companion mount never ran it; hide CSS was only in `<head>`.
+## Deliverables
+1. **Section inventory** — `docs/REMINDER_SECTION_INVENTORY.md` (+ JSON)
+2. **Hygiene** on `companion/tabs/reminder/index.html` only:
+   - Cloudflare beacon stripped
+   - Mount-safety CSS island **inside** `<article>`
+   - Build `CM01-REMINDER-HYGIENE-V1`
+   - `index-old` not shipped (manual delete note in docs)
 
-## Fix
-- Static **Source desk** in HTML (always visible when mounted)
-- CSS + desk script **inside** `<article>`
-- Top/Middle/Bottom free-type labels removed; hidden textareas kept for engine
-- Fixed `notes-doors` attribute leak
-- Hard PNG retained
+## Not touched
+Other tabs, Craft, Campus, Amānah, Port, curriculum copy, ladder order, quiz banks.
 
-Deploy:
+## Deploy
 ```
-companion/tabs/notes/index.html
+companion/tabs/reminder/index.html
 ```
-Hard refresh Notes — you should see Source desk pills, not Top/Middle/Bottom boxes.
+Optional docs under `/docs/`.
 
-Educational only — not a fatwa.
+Educational only — not a fatwa · not a grade of īmān.
