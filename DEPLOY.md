@@ -1,39 +1,17 @@
-# Reminder Seerah enrich S1 · from live Reality
+# Reminder fix v2 · self-contained HTML
 
-## Live scan summary (2026-12-04)
+**Only file:** `companion/tabs/reminder/index.html`
 
-### Reminder (already had shells)
-- `rp-seerah-block` — thin deep-learning shell
-- `rp-seerah-timeline-card` — milestones shell
-- `rp-seerah-family` — lineage
-- `rp-prophet-block` — stories of the prophets
-- `rp-seerah-lecture` — Tajalliyāt link only
-- `rp-spark` / `rp-pname` / `rp-char` — related
-
-### Reality (richer sources used)
-- `reality-seerah-daily` — Daily Seerah Moment + **seerahMoments** bank
-- `reality-seerah-hadith` — large study stack + playlists
-- Sealed Nectar + Tajalliyāt embeds
-- Study links: Sunnah.com · Prophetic biography · IslamQA
-
-## This pack ports into Reminder
-1. **Daily Seerah Moment** into `#rp-seerah-block` (6 educational moments from Reality)
-2. **Study stack pills** (Sunnah.com, biography notes, IslamQA)
-3. **In-card lecture embeds** into `#rp-seerah-lecture` (Sealed Nectar, Tajalliyāt intro, playlists)
-4. Shell-level boot (survives tab innerHTML)
-
-Does **not** move Janāzah/burial tools or duplicate entire Reality tab.
+## Fixes vs live report
+1. **Double Seeker card** — one `#quiz-seeker-advance` only, placed **after** daily quiz answers (not duplicated above tabs). CSS + JS remove any second path card without stages.
+2. **Tajalliyāt in Prophetic character** — collapsible fold (`open` by default) + contained 16:9 iframe (`s17YH8xrCS8`). YouTube link kept. Not removed.
+3. **Tafsīr YouTube over card** — each lecture wrapped in `<details class="ts-yt-fold">` with summary pill to **collapse/expand**. Iframes contained so they cannot cover the whole card.
 
 ## Deploy
-1. Upload to `companion/assets/`:
-   - `companion-reminder-seerah-enrich-v1.js`
-   - `companion-reminder-seerah-enrich-v1.css`
-2. Pack `index.html` or add link+script before `</body>`
-3. Purge CDN · open **Reminder** · scroll to Seerah plaques
+Upload `tabs/reminder/index.html` · purge CDN · hard refresh Reminder.
 
 ```js
-__COMPANION_REMINDER_SEERAH_V1__  // "20261204S1"
-ClarityReminderSeerah.paintMoment(0)
+document.querySelectorAll('#fiqh-quiz-card .quiz-seeker-card').length // 1
+document.getElementById('rp-char-taj-iframe').src
+document.querySelectorAll('#tafseer-studio-card details.ts-yt-fold').length // >= 1
 ```
-
-Educational only — not a fatwa.
