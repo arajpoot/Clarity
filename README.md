@@ -1,11 +1,20 @@
-# Notes meme fetch desk v1
+# Notes fetch visible v1
 
 **Audit: GREEN**
 
-- Hard PNG + tainted-canvas fallback
-- Source desk: Verse bank · online · Sahih hadith · Command  
-- Free-type Top/Middle/Bottom hidden
-- Injected only before **last** `</body>` (does not break engine strings)
+Root cause: fetch-desk script was **outside** `<article>` so Companion mount never ran it; hide CSS was only in `<head>`.
 
-Deploy: `companion/tabs/notes/index.html`  
+## Fix
+- Static **Source desk** in HTML (always visible when mounted)
+- CSS + desk script **inside** `<article>`
+- Top/Middle/Bottom free-type labels removed; hidden textareas kept for engine
+- Fixed `notes-doors` attribute leak
+- Hard PNG retained
+
+Deploy:
+```
+companion/tabs/notes/index.html
+```
+Hard refresh Notes — you should see Source desk pills, not Top/Middle/Bottom boxes.
+
 Educational only — not a fatwa.
