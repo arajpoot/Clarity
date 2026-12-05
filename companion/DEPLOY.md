@@ -1,22 +1,18 @@
-# Companion foundation unify · 20261205F1
+# Companion foundation harmony · 20261205H2
 
-## Deploy paths
+## Fixes
+1. **Dedupe Bismillah** — hide entry basmala strip above hero (`stripDupBasmala` + CSS); hero keeps one line  
+2. **Hero palette** — gold border/glow matched to bottom rail active pill (`--cs-rail-gold`)  
+3. **Standard hero** — shared foundation CSS for all tabs  
+4. **Refresh stick** — shell `20261205H2`: `?tab=` + hash + session + local + body attr  
+
+## Deploy
 ```
 companion/index.html
 companion/assets/companion-shell-v1.js
 companion/assets/companion-foundation-v1.css
-companion/tabs/reminder/index.html
-companion/tabs/reality/index.html
-companion/tabs/reflection/index.html
-companion/tabs/action/index.html
-companion/tabs/notes/index.html
-companion/tabs/about/index.html
-companion/docs/COMPANION_FOUNDATION.md   # optional docs folder
+companion/tabs/*/index.html
 ```
+Purge CDN · fully close browser · reopen.
 
-Purge CDN · hard-close all Companion tabs · reopen.
-
-## Verify refresh
-1. Open **Reality** (URL should gain `?tab=reality#reality`)
-2. Refresh page → must stay on Reality
-3. Repeat for Reflection, Action, Notes, About
+Smoke: Reality → one Bismillah in hero only · gold hero edge · refresh stays on Reality.
