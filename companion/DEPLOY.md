@@ -1,12 +1,13 @@
-# Path housekeeping H5
+# Quiz rite restore H6
 
-## Fixes
-1. **Tiles** — icon + title in CSS grid (1.1rem | 1fr), title wraps in-tile; tags wrap (no nowrap spill); curriculum hidden; min-height 0
-2. **Merged card** — progress panel relocated into `#cs-path-progress-host` inside rail card
-3. **Quiz rite links** — absolute Craft URLs + click not swallowed + Companion fallback
+## Problem
+Learning path progress card (Preview rite · Craft · Quiz) missing after rail merge.
+
+## Fix
+1. Static `#cs-path-progress-p0` panel with quiz link embedded in `#cs-path-progress-host`
+2. CSS forces panel + actions visible
+3. Script re-ensures panel, absolute quiz URL, click navigates to Craft quiz
 
 ## Deploy
-```
 companion/index.html
 companion/assets/companion-foundation-v1.css
-```

@@ -330,7 +330,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 }
 </style>
 
-<link rel="stylesheet" href="/companion/assets/companion-foundation-v1.css?v=20261205H5"/>
+<link rel="stylesheet" href="/companion/assets/companion-foundation-v1.css?v=20261205H6"/>
 </head>
 
 <script>
@@ -423,9 +423,23 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
   </div>
 
   <div class="cs-path-rail-card" id="cs-path-rail-card" aria-label="Path status and focus">
+    
     <div class="cs-path-rail-progress" id="cs-path-progress-host">
-      <!-- path-progress panel mounts here or after grid; CSS targets #cs-path-progress-p0 -->
+      <section id="cs-path-progress-p0" class="cs-path-progress-p0" aria-label="Learning path progress">
+        <div class="cpp-plaque">
+          <p class="cpp-kicker">Learning path · on this device</p>
+          <p class="cpp-stage" id="cpp-stage-label">Current: Seeker · Wake the heart</p>
+          <p class="cpp-msg" id="cpp-msg">Next open shelf: New Muslim · Establish pillars. Complete a short seeker quiz session (or mark rite complete), then return to Companion.</p>
+          <div class="cpp-actions" id="cpp-actions">
+            <a class="cpp-btn" id="cpp-rite-quiz" href="https://clarity-dawah.fyi/craft/quiz/?from=path&amp;rite=seeker" target="_self" rel="noopener">Preview rite · Craft · Quiz (seeker bank)</a>
+            <button type="button" class="cpp-btn soft" id="cpp-unlock-all">Study without path lock</button>
+            <a class="cpp-btn soft" data-path-fallback-quiz="1" href="https://clarity-dawah.fyi/companion/?tab=reminder&amp;focus=quiz&amp;from=path&amp;rite=seeker">Open quiz via Companion (fallback)</a>
+          </div>
+          <p class="cpp-disc">Educational path only — not a fatwa · not a grade of īmān. You may study without a path lock.</p>
+        </div>
+      </section>
     </div>
+
     <div class="cs-path-rail-focus">
       <p class="cs-focus-kicker">Today · focus</p>
       <p class="cs-focus-path" id="cs-focus-path">Seeker · reminder</p>
@@ -915,6 +929,92 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
       setTimeout(run, 30);
     }).observe(grid.parentNode, { childList: true, subtree: true });
   }
+})(window, document);
+</script>
+
+
+<script id="cs-quiz-rite-restore-v1">
+/*! Ensure path progress panel + quiz rite always work · educational only */
+(function (w, d) {
+  "use strict";
+  if (w.__CS_QUIZ_RITE_V1__ === "20261205H6") return;
+  w.__CS_QUIZ_RITE_V1__ = "20261205H6";
+
+  var QUIZ = "https://clarity-dawah.fyi/craft/quiz/?from=path&rite=seeker";
+
+  function ensurePanel() {
+    var host = d.getElementById("cs-path-progress-host");
+    var panel = d.getElementById("cs-path-progress-p0");
+    if (!panel && host) {
+      host.innerHTML =
+        '<section id="cs-path-progress-p0" class="cs-path-progress-p0" aria-label="Learning path progress">' +
+        '<div class="cpp-plaque">' +
+        '<p class="cpp-kicker">Learning path · on this device</p>' +
+        '<p class="cpp-stage" id="cpp-stage-label">Current: Seeker · Wake the heart</p>' +
+        '<p class="cpp-msg" id="cpp-msg">Complete a short seeker quiz session, then return to Companion.</p>' +
+        '<div class="cpp-actions" id="cpp-actions">' +
+        '<a class="cpp-btn" id="cpp-rite-quiz" href="' + QUIZ + '">Preview rite · Craft · Quiz (seeker bank)</a>' +
+        '<button type="button" class="cpp-btn soft" id="cpp-unlock-all">Study without path lock</button>' +
+        '</div>' +
+        '<p class="cpp-disc">Educational path only — not a fatwa · not a grade of īmān.</p>' +
+        '</div></section>';
+      panel = d.getElementById("cs-path-progress-p0");
+    }
+    if (panel && host && panel.parentNode !== host) {
+      try { host.appendChild(panel); } catch (e) {}
+    }
+    /* unhide */
+    [host, panel, d.getElementById("cs-path-rail-card")].forEach(function (el) {
+      if (!el) return;
+      el.style.setProperty("display", "block", "important");
+      el.style.setProperty("visibility", "visible", "important");
+      el.style.setProperty("opacity", "1", "important");
+    });
+  }
+
+  function wireQuiz() {
+    var actions = d.getElementById("cpp-actions");
+    if (!actions) return;
+    var a = d.getElementById("cpp-rite-quiz") || actions.querySelector('a.cpp-btn');
+    if (!a) {
+      a = d.createElement("a");
+      a.className = "cpp-btn";
+      a.id = "cpp-rite-quiz";
+      a.textContent = "Preview rite · Craft · Quiz (seeker bank)";
+      actions.insertBefore(a, actions.firstChild);
+    }
+    a.setAttribute("href", QUIZ);
+    a.setAttribute("target", "_self");
+    a.style.pointerEvents = "auto";
+    if (!a.__riteWired) {
+      a.__riteWired = true;
+      a.addEventListener(
+        "click",
+        function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          w.location.href = QUIZ;
+        },
+        true
+      );
+    }
+  }
+
+  function run() {
+    ensurePanel();
+    wireQuiz();
+  }
+
+  [0, 100, 400, 1000, 2500].forEach(function (ms) {
+    setTimeout(run, ms);
+  });
+  d.addEventListener("DOMContentLoaded", run);
+  d.addEventListener("clarity:path-stage", function () {
+    setTimeout(run, 50);
+  });
+  d.addEventListener("clarity:tab-mounted", function () {
+    setTimeout(run, 50);
+  });
 })(window, document);
 </script>
 
