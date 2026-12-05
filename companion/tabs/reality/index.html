@@ -79,22 +79,250 @@ section.cs-plaque{margin-bottom:.7rem}
 <body class="cs-rich-tab" data-cs-tab="reality">
 <article data-cs-tab-body data-tab="reality">
 
+<style id="reality-foundation-css">
+/* Reality foundation · named-area middle ground · educational only — not a fatwa */
+
+/* ---- Hero banner (in-tab restore) ---- */
+#reality-hero {
+  margin: 0 0 0.85rem;
+  padding: 1rem 1.05rem 1.05rem;
+  border-radius: 16px;
+  border: 1px solid rgba(201,162,39,.42);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(40,80,55,.45), transparent 70%),
+    linear-gradient(165deg, rgba(12,28,22,.95), rgba(4,10,8,.98));
+  isolation: isolate;
+  contain: layout paint;
+  text-align: center;
+}
+#reality-hero .rh-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c9a227;
+  font-weight: 800;
+}
+#reality-hero .rh-bismillah {
+  margin: 0.35rem 0 0.15rem;
+  font-family: "Amiri", "Traditional Arabic", serif;
+  font-size: 1.35rem;
+  color: #f0e6c8;
+  direction: rtl;
+}
+#reality-hero h1 {
+  margin: 0.2rem 0;
+  font-size: 1.35rem;
+  color: #f6f1e7;
+  font-weight: 800;
+}
+#reality-hero .rh-lead {
+  margin: 0.35rem auto 0;
+  max-width: 36rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #cfe0d6;
+}
+#reality-hero .rh-disc {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  color: #a8b8ae;
+}
+
+/* ---- Ladder map as named hierarchy ---- */
+#reality-map .rp-ladder-named {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "l1" "l2" "l3" "l4" "l5" "l6";
+}
+@media (min-width: 720px) {
+  #reality-map .rp-ladder-named {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "l1 l2"
+      "l3 l4"
+      "l5 l6";
+  }
+}
+#reality-map .rp-ladder-named .rl-item {
+  min-width: 0;
+  isolation: isolate;
+  contain: layout paint;
+  padding: 0.45rem 0.6rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201,162,39,.28);
+  background: rgba(0,0,0,.22);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #e8d5a3;
+}
+#reality-map .rl-item[data-ladder="1"] { grid-area: l1; }
+#reality-map .rl-item[data-ladder="2"] { grid-area: l2; }
+#reality-map .rl-item[data-ladder="3"] { grid-area: l3; }
+#reality-map .rl-item[data-ladder="4"] { grid-area: l4; }
+#reality-map .rl-item[data-ladder="5"] { grid-area: l5; }
+#reality-map .rl-item[data-ladder="6"] { grid-area: l6; }
+#reality-map .rl-item strong { color: #f0e6c8; }
+
+/* ---- Four-path architecture (named areas) ---- */
+#reality-path-arch {
+  margin: 0 0 0.85rem;
+}
+#reality-path-arch .rpa-grid {
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "rpa-seeker"
+    "rpa-new"
+    "rpa-daily"
+    "rpa-dai";
+}
+@media (min-width: 720px) {
+  #reality-path-arch .rpa-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "rpa-seeker rpa-new"
+      "rpa-daily  rpa-dai";
+  }
+}
+@media (min-width: 1100px) {
+  #reality-path-arch .rpa-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "rpa-seeker rpa-new rpa-daily rpa-dai";
+  }
+}
+#reality-path-arch .rpa-card {
+  min-width: 0;
+  isolation: isolate;
+  contain: layout paint;
+  padding: 0.7rem 0.8rem;
+  border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.32);
+  background: linear-gradient(165deg, rgba(20,40,32,.55), rgba(6,14,12,.92));
+  color: #e8d5a3;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+#reality-path-arch .rpa-card[data-path-track="seeker"]     { grid-area: rpa-seeker; }
+#reality-path-arch .rpa-card[data-path-track="new_muslim"] { grid-area: rpa-new; }
+#reality-path-arch .rpa-card[data-path-track="practicing"] { grid-area: rpa-daily; }
+#reality-path-arch .rpa-card[data-path-track="dai"]        { grid-area: rpa-dai; }
+#reality-path-arch .rpa-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  color: #f0e6c8;
+  font-weight: 750;
+}
+#reality-path-arch .rpa-card ol {
+  margin: 0.3rem 0 0 1.05rem;
+  padding: 0;
+}
+#reality-path-arch .rpa-card li { margin: 0.12rem 0; }
+
+/* Path-align chips on plaques */
+.reality-path-align {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.3);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #cfe0d6;
+}
+</style>
+
+
+
+
+<header class="reality-hero" id="reality-hero" data-enrichment="reality-hero-v1" data-path-min="seeker">
+  <p class="rh-kicker">Companion · Reality</p>
+  <p class="rh-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+  <h1>Reality · revelation &amp; prophetic pattern</h1>
+  <p class="rh-lead">See what Allah revealed and how the Messenger ﷺ lived it — then take one sincere step. Ordered for the heart, not for spectacle.</p>
+  <p class="rh-disc">Educational only — not a fatwa · not a grade of īmān · prefer a local teacher for rulings</p>
+</header>
+
 <section class="cs-plaque" id="reality-map" data-path-min="seeker">
   <h2>Reality · path ladder</h2>
   <p class="lead">Ordered for the heart — revelation and prophetic mercy first; path tracks next; tools last. Educational only — not a fatwa · not a grade of īmān.</p>
-  <ol class="rp-ladder-list" style="margin:.5rem 0 0;padding-inline-start:1.2rem;line-height:1.55;font-size:.9rem">
-    <li><strong>L1 · Revelation</strong> — Reality begins with revelation · how to walk</li>
-    <li><strong>L2 · Sīrah &amp; prophets</strong> — moments · timeline · prophets · lectures</li>
-    <li><strong>L3 · Character &amp; daʿwah adab</strong> — mercy · calling with adab</li>
-    <li><strong>L4 · Life &amp; practice</strong> — life events · ṭibb · janāzah</li>
-    <li><strong>L5 · Four paths</strong> — Seeker · New Muslim · Daily · Daʿī</li>
-    <li><strong>L6 · Deepen</strong> — nations · questions · libraries</li>
-  </ol>
+  
+  <div class="rp-ladder-named" aria-label="Reality hierarchy ladder">
+    <div class="rl-item" data-ladder="1"><strong>L1 · Revelation</strong> — Reality begins with revelation · how to walk</div>
+    <div class="rl-item" data-ladder="2"><strong>L2 · Sīrah &amp; prophets</strong> — moments · timeline · prophets · lectures</div>
+    <div class="rl-item" data-ladder="3"><strong>L3 · Character &amp; daʿwah adab</strong> — mercy · calling with adab</div>
+    <div class="rl-item" data-ladder="4"><strong>L4 · Life &amp; practice</strong> — life events · ṭibb · janāzah</div>
+    <div class="rl-item" data-ladder="5"><strong>L5 · Four paths</strong> — Seeker · New Muslim · Daily · Daʿī</div>
+    <div class="rl-item" data-ladder="6"><strong>L6 · Deepen</strong> — nations · questions · libraries</div>
+  </div>
+
   <p class="edu-chip">Path chips still respect seeker / new_muslim / practicing / dai via shell governance</p>
 </section>
 
-<section class="cs-plaque cs-plaque-deep" id="reality-verse-top" data-enrichment="added" data-path-min="seeker">
+<section class="cs-plaque" id="reality-path-arch" data-path-min="seeker" data-enrichment="reality-path-arch-v1" data-arch-level="5">
+  <span class="rp-chip">L5 · Four paths</span>
+  <div class="cs-plaque-head">
+    <span class="cs-ico" aria-hidden="true">🛤</span>
+    <div>
+      <h2>Learning path architecture · Reality shelf</h2>
+      <p class="lead">Same four doors as Companion. Primary modules stay available (enrichment hold); each card shows where to <em>lean</em> on this tab. Educational only — not a fatwa.</p>
+    </div>
+  </div>
+  <div class="rpa-grid">
+    <article class="rpa-card" data-path-track="seeker">
+      <h3>① Seeker · Wake the heart</h3>
+      <p>Aim: soft heart, no overload.</p>
+      <ol>
+        <li>Frame-verses (revelation)</li>
+        <li>How to walk Reality</li>
+        <li>Live sīrah moment / spark</li>
+        <li>Mercy path — one act</li>
+      </ol>
+    </article>
+    <article class="rpa-card" data-path-track="new_muslim">
+      <h3>② New Muslim · Establish pillars</h3>
+      <p>Aim: stability + clear belief.</p>
+      <ol>
+        <li>All Seeker steps, slower</li>
+        <li>Calling with adab (gentle)</li>
+        <li>Short sīrah pattern</li>
+        <li>Ask a teacher for fiqh</li>
+      </ol>
+    </article>
+    <article class="rpa-card" data-path-track="practicing">
+      <h3>③ Daily Muslim · Consistency</h3>
+      <p>Aim: pattern → habit.</p>
+      <ol>
+        <li>Timeline · prophets · ṭibb</li>
+        <li>Life events · janāzah literacy</li>
+        <li>Weekly mercy + adab review</li>
+        <li>One lecture, focused — not a wall</li>
+      </ol>
+    </article>
+    <article class="rpa-card" data-path-track="dai">
+      <h3>④ Aspiring Daʿī · Transmit light</h3>
+      <p>Aim: share with source and adab.</p>
+      <ol>
+        <li>Deep Reality · nations / Q&amp;A literacy</li>
+        <li>Lecture shelves with verification</li>
+        <li>Character before speech</li>
+        <li>No fatwa from this app</li>
+      </ol>
+    </article>
+  </div>
+  <p class="edu-chip" style="margin-top:.5rem">Rail path may soft-emphasize doors; this map is always on the shelf for orientation.</p>
+</section>
+
+
+
+<section class="cs-plaque cs-plaque-deep" id="reality-verse-top" data-enrichment="added" data-path-min="seeker" data-arch-level="1">
   <span class="rp-chip">L1 · Revelation</span>
+  <span class="reality-path-align" data-align="seeker">Seeker+ · L1 revelation</span>
+
   <div class="cs-plaque-head">
     <span class="cs-ico" aria-hidden="true">📖</span>
     <div>
@@ -273,8 +501,10 @@ section.cs-plaque{margin-bottom:.7rem}
     <a class="cs-chip" href="#reality-lectures">Lecture drawers</a>
   </div>
 </section>
-<section class="cs-plaque" id="reality-study-path" data-enrichment="added" data-path-min="seeker">
+<section class="cs-plaque" id="reality-study-path" data-enrichment="added" data-path-min="seeker" data-arch-level="1">
   <span class="rp-chip">L1 · Walk</span>
+  <span class="reality-path-align" data-align="seeker">Seeker+ · how to walk</span>
+
   <h2>How to walk Reality</h2>
   <p class="lead">Revelation → Prophetic pattern → one act of mercy or truth today. Clips stay folded until you open them.</p>
   <ol style="margin:.35rem 0;padding-left:1.2rem;font-size:.92rem;line-height:1.45">
@@ -286,8 +516,10 @@ section.cs-plaque{margin-bottom:.7rem}
   <p class="disc">Educational only — not a fatwa. Prefer a local teacher for rulings and long-term study.</p>
 </section>
 
-<section class="cs-plaque cs-ladder-g2" id="reality-seerah-daily" data-path-min="seeker">
+<section class="cs-plaque cs-ladder-g2" id="reality-seerah-daily" data-path-min="seeker" data-arch-level="2">
   <span class="rp-chip">L2 · Sīrah</span>
+  <span class="reality-path-align" data-align="seeker">Seeker+ · sīrah moment</span>
+
   <h2 data-i18n="seerah_moment">Daily Seerah Moment</h2>
 <p class="td-src clarity-disc" style="font-size:.82rem;margin:.25rem 0 .4rem"><strong>Educational only — not a fatwa.</strong> Reflect on the Prophet’s ﷺ example; verify reports on Sunnah.com.</p>
 <div class="deep-learn"><strong>📚 Seerah study stack</strong>
@@ -307,7 +539,7 @@ section.cs-plaque{margin-bottom:.7rem}
 </section>
 
 
-<section class="cs-plaque cs-ladder-g2" id="reality-seerah-hadith" data-path-min="seeker">
+<section class="cs-plaque cs-ladder-g2" id="reality-seerah-hadith" data-path-min="seeker" data-arch-level="2">
   <span class="rp-chip">L2 · Sīrah & ḥadīth</span>
   <h2 data-i18n="seerah_hadith">Seerah &amp; Hadith</h2><p style="margin-bottom:0.9rem; font-size:0.95rem;">
  Study the life of the Prophet ﷺ, authentic ḥadīth, and the stories of the Prophets. Primary reports first — lectures live under the Lectures tab.
@@ -541,8 +773,10 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
   <p class="edu-chip">Educational only — not a fatwa</p>
 </section>
 
-<section class="cs-plaque" id="mercy-path-card" data-cs-primary="0" data-path-min="seeker">
+<section class="cs-plaque" id="mercy-path-card" data-cs-primary="0" data-path-min="seeker" data-arch-level="3">
   <span class="rp-chip">L3 · Character</span>
+  <span class="reality-path-align" data-align="seeker">Seeker+ · mercy path</span>
+
   <div class="cs-plaque-head">
     <span class="cs-ico" aria-hidden="true">♡</span>
     <div>
@@ -572,8 +806,10 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
   </div>
   <p class="disc">Educational only — not a fatwa.</p>
 </section>
-<section class="cs-plaque" id="calling-adab-card" data-cs-primary="0" data-path-min="new_muslim">
+<section class="cs-plaque" id="calling-adab-card" data-cs-primary="0" data-path-min="new_muslim" data-arch-level="3">
   <span class="rp-chip">L3 · Adab</span>
+  <span class="reality-path-align" data-align="new_muslim">New Muslim+ · adab of calling</span>
+
   <div class="cs-plaque-head">
     <span class="cs-ico" aria-hidden="true">☪</span>
     <div>
@@ -603,8 +839,10 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
   <p class="disc">Educational only — not a fatwa. Transmit with sources named.</p>
 </section>
 
-<section class="cs-plaque cs-ladder-g2" id="reality-life-events" data-path-min="practicing">
+<section class="cs-plaque cs-ladder-g2" id="reality-life-events" data-path-min="practicing" data-arch-level="4">
   <span class="rp-chip">L4 · Life events</span>
+  <span class="reality-path-align" data-align="practicing">Daily+ · life events</span>
+
   <h2 data-i18n="life_title">Life Events Guidance</h2>
 <p style="font-size:.86rem;color:var(--text-muted);margin:.15rem 0 .45rem">Hardship and ease are both tests. Responses below are educational summaries grounded in Qurʾān and Sunnah — for your situation, ask a qualified local scholar.</p><p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.65rem">Real situations — job loss, illness, parents, marriage, birth, death, anger, prayer under pressure — with Sunnah, scholarly notes, and one action for today.</p><div id="life-event"><div class="loading-msg"><span class="cs-loading-soft">Fetching from allowed educational sources…</span></div></div><button type="button" onclick="loadLifeEvent()" data-i18n="another_life">Another life event</button></div>
 <div data-rrra="reality" class="card card-israeliyat" id="israeliyat-card" data-path-min="dai"><h2 data-i18n="prev_nations">🏛️ Lessons from Previous Nations</h2>
@@ -632,8 +870,10 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 </section>
 
 
-<section class="cs-plaque cs-ladder-g2" id="reality-janazah" data-path-min="practicing">
+<section class="cs-plaque cs-ladder-g2" id="reality-janazah" data-path-min="practicing" data-arch-level="4">
   <span class="rp-chip">L4 · Janāzah</span>
+  <span class="reality-path-align" data-align="practicing">Daily+ · janāzah literacy</span>
+
   janāzah. Follow qualified local procedure.", ref:"Educational only — not a fatwa"}
     ];
     if(!w.__lifeIdx) w.__lifeIdx=0;
@@ -962,8 +1202,10 @@ id="deepen-study-card" style="margin-top:1.2rem" data-path-min="seeker">
 
 <!-- P5 Archive3 deep learning · enrichment: added · educational only -->
 <div id="reality-lectures" class="reality-lectures-anchor"></div>
-<section class="p4-glory-rail cs-plaque" data-p5-deep="reality" data-enrichment="added" id="p5-deep-reality" data-path-min="dai">
-  <h2>Deep learning · Reality</h2>
+<section class="p4-glory-rail cs-plaque" data-p5-deep="reality" data-enrichment="added" id="p5-deep-reality" data-path-min="dai" data-arch-level="6">
+  
+  <span class="reality-path-align" data-align="dai">Daʿī+ · deepen</span>
+<h2>Deep learning · Reality</h2>
   <p class="lead">Seerah and prophetic character study — adab first. <strong>Educational only — not a fatwa.</strong></p>
   <div class="p4-glory-chips">
     <a href="https://www.youtube.com/results?search_query=seerah+prophet+muhammad" target="_blank" rel="noopener">Seerah series</a>
@@ -1130,7 +1372,7 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
   <p class="edu-chip">Educational only — not a fatwa</p>
 </section>
 
-<section class="cs-plaque cs-ladder-g2" id="reality-lectures" data-path-min="dai">
+<section class="cs-plaque cs-ladder-g2" id="reality-lectures" data-path-min="dai" data-arch-level="6">
   <span class="rp-chip">L6 · Series</span>
   <h2 data-i18n="lectures_title">Lectures &amp; Series</h2>
 <p class="td-src" style="font-size:.82rem;margin:0 0 .55rem"><strong>Educational only — not a fatwa.</strong> Split below: <em>primary texts</em> first, then contemporary speakers (orientation labeled). Optional Urdu drawer separate.</p>
