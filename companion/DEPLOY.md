@@ -1,8 +1,15 @@
-# Hero harmony H3
+# Top path sleek H4
 
-- One standard hero per tab (Bismillah + title + lead)
-- Removed double heroes (foundation + cs-tab-hero)
-- Hero border/glow + adhkār popup colors match bottom-nav tab pills
-- CSS: companion-foundation-v1.css?v=20261205H3
+## Changes
+1. Path tiles: icon **inline with title** (`.cs-path-head`), lower padding, no min-height 8.5rem, curriculum line hidden (tags remain)
+2. **Merged** Learning path progress + Streamlined focus into one **path-rail card**
+3. Standalone `.cs-focus` section hidden
 
-Deploy: foundation CSS + all tabs index.html (+ index.html if CSS link updated)
+## Deploy
+```
+companion/index.html
+companion/assets/companion-foundation-v1.css
+```
+Purge · hard-close · reopen Companion top.
+
+Educational only — not a fatwa.
