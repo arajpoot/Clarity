@@ -1,4 +1,4 @@
-/*! companion-shell-v1 · tab persist hardened 20261205F1
+/*! companion-shell-v1 · tab persist hardened 20261205H2
  * Dual persist: ?tab= + #hash + session + localStorage
  * Refresh / pageshow restores active tab (not forced to reminder)
  * Educational only — not a fatwa.
@@ -6,7 +6,7 @@
 (function (w, d) {
   "use strict";
   /* allow upgrade from older shell builds */
-  w.__COMPANION_SHELL_V1__ = "20261205F1";
+  w.__COMPANION_SHELL_V1__ = "20261205H2";
 
   var TABS = ["reminder", "reality", "reflection", "action", "notes", "about"];
   var PATHS = ["seeker", "new_muslim", "practicing", "dai"];
@@ -58,15 +58,19 @@
     return p;
   }
 
-  function getTab() {
-    /* 1) query ?tab=  2) hash  3) session  4) local  5) reminder */
+  
+  /* H2_HARDEN: sticky tab on mobile refresh */
+  function stickyRead() {
     try {
       var u = new URL(w.location.href);
       var q = normalizeTab(u.searchParams.get("tab") || "");
       if (q) return q;
     } catch (e0) {}
     try {
-      var h = normalizeTab((w.location.hash || "").replace(/^#/, ""));
+      var rawHash = (w.location.hash || "").replace(/^#/, "");
+      if (rawHash.indexOf("/") >= 0) rawHash = rawHash.split("/").pop();
+      if (rawHash.indexOf("=") >= 0) rawHash = rawHash.split("=").pop();
+      var h = normalizeTab(rawHash);
       if (h) return h;
     } catch (e1) {}
     try {
@@ -77,6 +81,34 @@
       var l = normalizeTab(localStorage.getItem(KEY_TAB) || "");
       if (l) return l;
     } catch (e3) {}
+    return "reminder";
+  }
+
+  function getTab() {
+    try {
+      var u = new URL(w.location.href);
+      var q = normalizeTab(u.searchParams.get("tab") || "");
+      if (q) return q;
+    } catch (e0) {}
+    try {
+      var rawHash = (w.location.hash || "").replace(/^#/, "");
+      if (rawHash.indexOf("?") >= 0) rawHash = rawHash.split("?")[0];
+      if (rawHash.indexOf("/") >= 0) rawHash = rawHash.split("/").pop();
+      var h = normalizeTab(rawHash);
+      if (h) return h;
+    } catch (e1) {}
+    try {
+      var s = normalizeTab(sessionStorage.getItem(KEY_TAB_SESSION) || "");
+      if (s) return s;
+    } catch (e2) {}
+    try {
+      var l = normalizeTab(localStorage.getItem(KEY_TAB) || "");
+      if (l) return l;
+    } catch (e3) {}
+    try {
+      var b = normalizeTab(d.body && d.body.getAttribute("data-active-tab") || "");
+      if (b) return b;
+    } catch (e4) {}
     return "reminder";
   }
 
@@ -109,6 +141,36 @@
       d.body.setAttribute("data-active-tab", tab);
     } catch (e5) {}
     return tab;
+  }
+
+  
+  function stripDupBasmala() {
+    try {
+      var mount = d.getElementById("cs-mount");
+      if (!mount) return;
+      /* remove thin entry plaques that only carry basmala + educational companion line */
+      var nodes = mount.querySelectorAll("p, div, section, header");
+      nodes.forEach(function (el) {
+        if (el.closest && el.closest("#reality-hero, .cs-foundation-hero, header.cs-tab-hero, #rp-char, .cs-plaque-deep")) return;
+        var t = (el.textContent || "").replace(/\s+/g, " ").trim();
+        if (!t) return;
+        var hasAr = /بِسْمِ|بسم الل/.test(t);
+        var hasEn = /Most Gracious.*Most Merciful/i.test(t) || /Educational companion/i.test(t);
+        if (hasAr && hasEn && t.length < 160 && !el.querySelector("h1, h2, .fh-title, .cs-tab-title")) {
+          el.setAttribute("data-cs-basmala-entry", "1");
+          el.style.display = "none";
+        }
+      });
+      /* previous sibling of mount */
+      var prev = mount.previousElementSibling;
+      if (prev) {
+        var pt = (prev.textContent || "").replace(/\s+/g, " ").trim();
+        if (/بِسْمِ|بسم الل/.test(pt) && /Educational companion|Most Gracious/i.test(pt) && pt.length < 200) {
+          prev.setAttribute("data-cs-basmala-entry", "1");
+          prev.style.display = "none";
+        }
+      }
+    } catch (e) {}
   }
 
   function status(msg) {
@@ -147,6 +209,8 @@
           );
         } catch (e) {}
         persistTab(tab);
+        setTimeout(stripDupBasmala, 0);
+        setTimeout(stripDupBasmala, 120);
       })
       .catch(function (err) {
         mount.innerHTML =
@@ -216,7 +280,7 @@
     getPath: getPath,
     setPath: setPath,
     persistTab: persistTab,
-    version: "20261205F1"
+    version: "20261205H2"
   };
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
