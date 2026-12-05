@@ -235,6 +235,100 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 
 
 
+
+<style id="cs-path-isolate-css">
+/* Path door isolation · reduce script-fight flicker · educational only — not a fatwa */
+.cs-path-grid {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+@media (min-width: 640px) {
+  .cs-path-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 960px) {
+  .cs-path-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.cs-path-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.35rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.32);
+  background: linear-gradient(165deg, rgba(18,36,28,.7), rgba(6,12,10,.95));
+  color: #e8d5a3;
+  min-height: 8.5rem;
+  isolation: isolate;
+  position: relative;
+  z-index: 1;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.cs-path-tile.is-active {
+  border-color: rgba(212,175,55,.85);
+  box-shadow: 0 0 0 1px rgba(212,175,55,.35), 0 8px 24px rgba(0,0,0,.35);
+  background: linear-gradient(165deg, rgba(30,70,55,.75), rgba(8,20,14,.95));
+  z-index: 2;
+}
+.cs-path-tile.is-path-soft,
+.cs-path-tile[data-path-locked="1"] {
+  opacity: 0.72;
+}
+.cs-path-tile .cpp-lock-badge {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #c9a227;
+  border: 1px solid rgba(201,162,39,.4);
+  border-radius: 999px;
+  padding: 0.12rem 0.45rem;
+}
+.cs-path-tile .cs-path-curriculum {
+  margin: 0.25rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #b8c9be;
+  opacity: 0.95;
+}
+#cs-path-progress-p0 {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.35);
+  background: rgba(0,0,0,.28);
+  isolation: isolate;
+}
+#cs-path-progress-p0 .cpp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+#cs-path-progress-p0 .cpp-btn {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.45);
+  background: rgba(30,70,55,.55);
+  color: #f0e6c8;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+#cs-path-progress-p0 .cpp-btn.soft {
+  background: rgba(0,0,0,.25);
+}
+#cs-path-progress-p0 a.cpp-btn:hover {
+  border-color: rgba(212,175,55,.9);
+}
+</style>
+
 </head>
 
 <script>
@@ -305,24 +399,28 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
       <strong>Seeker · Wake the heart</strong>
       <span class="cs-path-desc">Remember death. Send small light ahead. No overwhelm.</span>
       <span class="cs-path-tags">Soul audit · Short reminders · Seerah spark</span>
+      <span class="cs-path-curriculum" data-path-track="seeker">Curriculum lean: Commands · Names · Samiʿnā · Spark · Seerah moment · Deepen</span>
     </button>
     <button type="button" data-cs-path="new_muslim" class="cs-path-tile">
       <span class="cs-path-ico" aria-hidden="true">▣</span>
       <strong>New Muslim · Establish pillars</strong>
       <span class="cs-path-desc">Wudu, salah, short surahs, clear belief — stability first.</span>
       <span class="cs-path-tags">Prayer · Purification · Basic fiqh · Gentle path</span>
+      <span class="cs-path-curriculum" data-path-track="new_muslim">Curriculum lean: Seeker steps + Ilm 7-day · Names · Prophet ﷺ name · gentle fiqh with a teacher</span>
     </button>
     <button type="button" data-cs-path="practicing" class="cs-path-tile">
       <span class="cs-path-ico" aria-hidden="true">▤</span>
       <strong>Daily Muslim · Craft &amp; consistency</strong>
       <span class="cs-path-desc">Habits that outlive you: Qurʾān craft, character, weekly review.</span>
       <span class="cs-path-tags">Tajweed · Calligraphy · Deed ledger · Seerah mirror</span>
+      <span class="cs-path-curriculum" data-path-track="practicing">Curriculum lean: Tafsīr studio · Timeline · Character · Quiz · Craft doors</span>
     </button>
     <button type="button" data-cs-path="dai" class="cs-path-tile">
       <span class="cs-path-ico" aria-hidden="true">▲</span>
       <strong>Aspiring Daʿī · Transmit light</strong>
       <span class="cs-path-desc">Teach with adab. Guard sources. Leave beneficial knowledge.</span>
       <span class="cs-path-tags">Dawah tools · Critical study · Family legacy</span>
+      <span class="cs-path-curriculum" data-path-track="dai">Curriculum lean: Sources · seerah depth · character before speech · transmit with adab</span>
     </button>
   </div>
 </section>
@@ -612,6 +710,105 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 })(window, document);
 </script>
 
+
+
+<script id="cs-path-harden-v1">
+/*! Path harden v1 · isolate tiles · restore rite links · educational only — not a fatwa */
+(function(w,d){
+  "use strict";
+  if (w.__CS_PATH_HARDEN_V1__ === "20261205PH1") return;
+  w.__CS_PATH_HARDEN_V1__ = "20261205PH1";
+
+  var RITE_HREF = {
+    new_muslim: "https://clarity-dawah.fyi/craft/quiz/?from=path&rite=seeker",
+    practicing: "https://clarity-dawah.fyi/craft/tajweed/?from=path&rite=basic",
+    dai: "https://clarity-dawah.fyi/craft/meme/?from=path&rite=dai"
+  };
+  var RITE_FALLBACK = {
+    new_muslim: "https://clarity-dawah.fyi/companion/?tab=reminder&focus=quiz&from=path&rite=seeker",
+    practicing: "https://clarity-dawah.fyi/companion/?tab=reminder&focus=tajweed&from=path",
+    dai: "https://clarity-dawah.fyi/companion/?tab=notes&from=path"
+  };
+
+  function fixRiteLinks(){
+    var actions = d.getElementById("cpp-actions");
+    if (!actions) return;
+    actions.querySelectorAll("a.cpp-btn").forEach(function(a){
+      var href = a.getAttribute("href") || "";
+      // Absolute craft URLs
+      if (href.indexOf("/craft/quiz") === 0) a.setAttribute("href", RITE_HREF.new_muslim);
+      if (href.indexOf("/craft/tajweed") === 0) a.setAttribute("href", RITE_HREF.practicing);
+      if (href.indexOf("/craft/meme") === 0) a.setAttribute("href", RITE_HREF.dai);
+      a.setAttribute("target", "_self");
+      a.setAttribute("rel", "noopener");
+      // Ensure click is not swallowed: navigate explicitly on click
+      if (!a.__pathHardNav) {
+        a.__pathHardNav = true;
+        a.addEventListener("click", function(ev){
+          var url = a.getAttribute("href");
+          if (!url) return;
+          // Allow default; if something cancels, force navigate
+          setTimeout(function(){
+            if (d.visibilityState === "visible" && location.href.indexOf("/craft/") < 0) {
+              try { w.location.assign(url); } catch(e) { w.location.href = url; }
+            }
+          }, 100);
+        }, true);
+      }
+    });
+    // Add fallback open if missing
+    if (!actions.querySelector("[data-path-fallback-quiz]") && actions.querySelector("a.cpp-btn")) {
+      var fb = d.createElement("a");
+      fb.className = "cpp-btn soft";
+      fb.setAttribute("data-path-fallback-quiz", "1");
+      fb.href = RITE_FALLBACK.new_muslim;
+      fb.textContent = "Open quiz via Companion (fallback)";
+      actions.appendChild(fb);
+    }
+  }
+
+  function isolateTiles(){
+    d.querySelectorAll("[data-cs-path].cs-path-tile").forEach(function(btn){
+      btn.style.pointerEvents = "auto";
+      if (!btn.__pathHardClick) {
+        btn.__pathHardClick = true;
+        btn.addEventListener("click", function(ev){
+          // Stop other capture handlers from double-firing setStage after soft lock message
+          var locked = btn.getAttribute("data-path-locked") === "1";
+          if (locked) {
+            ev.stopPropagation();
+            // Let progress handler run first in bubble? We are bubble-ish — use capture false
+            // Show panel message only: trigger progress setStage via API
+            try {
+              if (w.ClarityPathProgress && w.ClarityPathProgress.setStage) {
+                w.ClarityPathProgress.setStage(btn.getAttribute("data-cs-path"));
+              }
+            } catch(e){}
+            fixRiteLinks();
+          }
+        }, false);
+      }
+    });
+  }
+
+  function run(){
+    try { isolateTiles(); } catch(e){}
+    try { fixRiteLinks(); } catch(e){}
+  }
+
+  [0, 100, 400, 1000, 2000].forEach(function(ms){ setTimeout(run, ms); });
+  d.addEventListener("clarity:path-stage", function(){ setTimeout(run, 30); });
+  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(run, 50); });
+  d.addEventListener("click", function(ev){
+    var t = ev.target && ev.target.closest && ev.target.closest("[data-cs-path], #cpp-actions");
+    if (t) setTimeout(run, 40);
+  }, true);
+  var host = d.querySelector(".cs-path-grid");
+  if (host && w.MutationObserver) {
+    new MutationObserver(function(){ setTimeout(run, 30); }).observe(host.parentElement || host, { childList: true, subtree: true });
+  }
+})(window, document);
+</script>
 
 </body>
 </html>

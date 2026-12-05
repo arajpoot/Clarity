@@ -1,31 +1,19 @@
-# Reminder v5 — why deploy still looked “same”
+# Path harden · isolation + quiz rite link
 
-## What live had after your last install
-Origin `tabs/reminder/index.html` was **not** tab-only v4.
-It was still the **older** body (~181 KB): `ts-yt-fold` + **8 onclick handlers**, **no** `rp-tab-only-css`, **no** CSS Tafsīr tabs.
+## Issues (from live)
+1. Script fight when forcing **Seeker** / tapping locked path tiles (multiple path listeners).
+2. **Preview rite · Craft · Quiz (seeker bank)** fails when advancing (next door selected/locked).
+3. Path tiles lacked isolated curriculum summaries.
 
-Likely the zip used was `companion-reminder-live-runtime` (shell + old Reminder), not the later tab-only v4 file.
+## Package
+| File | Change |
+|------|--------|
+| `companion/index.html` | Path tile isolation CSS; curriculum line on each door; `__CS_PATH_HARDEN_V1__` restores absolute Craft quiz/tajweed/meme links + Companion fallback; soft-lock tile clicks de-conflicted |
+| `companion/tabs/reminder/index.html` | Current live Reminder (path syllabus) |
 
-Shell **does** mount CSS/markup from `[data-cs-tab-body]`. Scripts inside the tab still do not run (`shell-v1` = `innerHTML` only).
+## Smoke
+1. Companion · Seeker active → **Preview rite · Craft · Quiz** opens `clarity-dawah.fyi/craft/quiz/?from=path&rite=seeker`  
+2. If needed, **Open quiz via Companion (fallback)**  
+3. Locked tiles show message without UI thrash; **Study without path lock** still works  
 
-## This package (v5)
-Deploy **both** files:
-
-| Path | Role |
-|------|------|
-| `companion/tabs/reminder/index.html` | Markup + CSS: one Seeker, CSS Tafsīr tabs, 3 embeds always on, Tajalliyāt, **0 onclick** |
-| `companion/index.html` | Shell runtime `__RP_REMINDER_SHELL_RUNTIME__ = "20261205R5"` removes **second Seeker clones** path scripts inject after mount |
-
-## After upload
-1. Purge CDN  
-2. Fully close Edge (not only refresh)  
-3. Optional: site settings → clear data for clarity-dawah.fyi  
-4. Open Companion → Reminder  
-
-**Confirm correct file is live:**
-```
-https://clarity-dawah.fyi/companion/tabs/reminder/?cb=v5
-```
-Page source must contain: `rp-tab-only-css` and `ts-rad-live` and **must not** contain long `onclick="var r=document.getElementById('tafseer-studio-card')`.
-
-If those strings are missing, the new Reminder file never landed on the server.
+Educational only — not a fatwa · not a grade of īmān.
