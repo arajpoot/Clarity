@@ -1,76 +1,11 @@
 
 
-<style id="rp-media-contain-css">
-/* Contain players without killing YouTube playback */
-#tafseer-studio-card .ts-yt-frame,
-#rp-char-tajalliyat .lecture-frame {
-  position: relative !important;
-  width: 100% !important;
-  aspect-ratio: 16/9;
-  min-height: 200px;
-  overflow: hidden !important;
-  background: #000;
-  border-radius: 12px;
-}
-#tafseer-studio-card .ts-yt-frame iframe,
-#rp-char-tajalliyat .lecture-frame iframe,
-#rp-char-taj-iframe {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  border: 0 !important;
-  display: block !important;
-  max-width: 100% !important;
-}
-details.ts-yt-fold > summary.cef-summary,
-#rp-char-taj-fold > summary {
-  position: relative;
-  z-index: 2;
-  display: block !important;
-  cursor: pointer;
-  list-style: none;
-}
-details.ts-yt-fold > summary::-webkit-details-marker { display: none; }
-/* Hide body when closed — not the iframe rule that breaks YT */
-details.ts-yt-fold:not([open]) > .ts-yt-fold-body {
-  display: none !important;
-}
-details.ts-yt-fold[open] > .ts-yt-fold-body {
-  display: block !important;
-  margin-top: 0.4rem;
-}
-</style>
 
 
-<style id="ts-yt-fold-css">
-details.ts-yt-fold > summary { display:block; }
-details.ts-yt-fold:not([open]) .ts-yt-fold-body { display:none; }
-details.ts-yt-fold[open] .ts-yt-fold-body { display:block; }
-details.ts-yt-fold .ts-yt-frame iframe {
-  width:100%; min-height:200px; aspect-ratio:16/9; border:0; border-radius:12px; background:#000;
-}
-/* prevent open player from covering whole card — contain */
-#tafseer-studio-card .ts-yt-frame {
-  position:relative; width:100%; max-width:100%; overflow:hidden; border-radius:12px;
-}
-#tafseer-studio-card .ts-yt-frame iframe {
-  position:relative !important; width:100% !important; max-width:100%;
-  height:auto !important; min-height:180px; aspect-ratio:16/9;
-  display:block;
-}
-#tafseer-studio-card { overflow:visible; }
-</style>
 
-<style id="quiz-seeker-once-css">
-/* Exactly one seeker path card in Reminder quiz */
-#fiqh-quiz-card #quiz-seeker-advance { display: block !important; }
-#fiqh-quiz-card .quiz-seeker-card:not(#quiz-seeker-advance),
-#fiqh-quiz-card [data-seeker-dup="1"] {
-  display: none !important; height: 0 !important; overflow: hidden !important;
-  margin: 0 !important; padding: 0 !important; border: 0 !important;
-}
-</style>
+
+
+
 
 <script id="quiz-seeker-once-js">
 (function(d){
@@ -462,6 +397,65 @@ section.cs-plaque{margin-bottom:.65rem}
 <body class="cs-rich-tab" data-cs-tab="reminder" data-peak-inline="1">
 <article data-cs-tab-body data-tab="reminder" class="cs-rich-tab cs-rich-reminder">
 
+<style id="rp-tab-only-css">
+#fiqh-quiz-card #quiz-seeker-advance {
+  display: block !important; visibility: visible !important;
+  margin: 0.55rem 0 0.75rem; padding: 0.7rem 0.85rem; border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.42);
+  background: linear-gradient(165deg, rgba(30,70,55,.45), rgba(8,20,14,.9));
+}
+#fiqh-quiz-card .quiz-seeker-card:not(#quiz-seeker-advance) {
+  display: none !important; height: 0 !important; overflow: hidden !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important;
+}
+#tafseer-studio-card .ts-css-tabs > input.ts-rad {
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+}
+#tafseer-studio-card .ts-css-labs {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.35rem 0 0.55rem;
+}
+#tafseer-studio-card .ts-css-labs > label {
+  cursor: pointer; padding: 0.32rem 0.65rem; border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.35); background: rgba(0,0,0,.25);
+  color: #e8d5a3; font-size: 0.78rem; font-weight: 700; user-select: none;
+}
+#tafseer-studio-card #ts-rad-live:checked ~ .ts-css-labs label[for="ts-rad-live"],
+#tafseer-studio-card #ts-rad-path:checked ~ .ts-css-labs label[for="ts-rad-path"],
+#tafseer-studio-card #ts-rad-reflect:checked ~ .ts-css-labs label[for="ts-rad-reflect"],
+#tafseer-studio-card #ts-rad-teacher:checked ~ .ts-css-labs label[for="ts-rad-teacher"],
+#tafseer-studio-card #ts-rad-tools:checked ~ .ts-css-labs label[for="ts-rad-tools"] {
+  border-color: rgba(212,175,55,.75); background: rgba(40,80,55,.55); color: #f6f1e7;
+}
+#tafseer-studio-card .ts-css-panel { display: none; margin-top: 0.35rem; }
+#tafseer-studio-card #ts-rad-live:checked ~ .ts-css-panels #ts-panel-live,
+#tafseer-studio-card #ts-rad-path:checked ~ .ts-css-panels #ts-panel-path,
+#tafseer-studio-card #ts-rad-reflect:checked ~ .ts-css-panels #ts-panel-reflect,
+#tafseer-studio-card #ts-rad-teacher:checked ~ .ts-css-panels #ts-panel-teacher,
+#tafseer-studio-card #ts-rad-tools:checked ~ .ts-css-panels #ts-panel-tools { display: block; }
+.rp-yt-open {
+  margin: 0.75rem 0 1rem; padding: 0.55rem 0.65rem 0.7rem; border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.28); background: rgba(0,0,0,.22);
+}
+.rp-yt-title { margin: 0 0 0.4rem; font-weight: 750; color: #f0e6c8; font-size: 0.95rem; }
+.rp-yt-frame {
+  position: relative !important; display: block !important; width: 100% !important;
+  aspect-ratio: 16/9; min-height: 200px; overflow: hidden !important; border-radius: 12px;
+  background: #000; border: 1px solid rgba(201,162,39,.35);
+}
+.rp-yt-frame iframe {
+  position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+  border: 0 !important; display: block !important; background: #000 !important;
+}
+.rp-yt-shelf-h { margin: 0.4rem 0 0.35rem; font-size: 0.9rem; font-weight: 750; color: #e8d5a3; }
+#rp-char-tajalliyat {
+  display: block !important; visibility: visible !important;
+  margin-top: 0.9rem; padding-top: 0.65rem; border-top: 1px solid rgba(201,162,39,.32);
+}
+#rp-char-tajalliyat .rp-yt-frame { min-height: 220px; }
+</style>
+
+
+
 
 
 
@@ -808,32 +802,28 @@ section.cs-plaque{margin-bottom:.65rem}
 
 
 <!-- ladder:L2 · Revelation & Sīrah -->
-<section class="cs-plaque cs-plaque-glass cs-plaque-rich ts-studio" id="tafseer-studio-card" data-path-min="new_muslim" data-rrra="reminder" data-visibility="required" data-enrichment="tafseer-studio-full-v1" data-path-min="practicing">
-  <span class="rp-chip">L2 · Tafsīr</span>
-  <!-- paint targets for R12/R3 (never hide the studio) -->
 
-
-
-
-<header class="ts-head">
-    <div class="ts-head-ico" aria-hidden="true">📖</div>
-    <div>
-      <h2>Tafsīr studio · deep learning</h2>
-      <p class="lead">A full path for one āyah: read · understand · act · go deeper. Educational only — not a fatwa.</p>
-    </div>
-  </header>
-
-  <nav class="ts-tabs" role="tablist" aria-label="Tafsīr studio sections">
-    <button type="button" class="ts-tab is-on" data-ts-tab="live" role="tab" aria-selected="true"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">1 · Live āyah</button>
-    <button type="button" class="ts-tab" data-ts-tab="path" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">2 · Learning path</button>
-    <button type="button" class="ts-tab" data-ts-tab="reflect" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">3 · Reflect &amp; act</button>
-    <button type="button" class="ts-tab" data-ts-tab="shelf" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">4 · Teacher shelf</button>
-    <button type="button" class="ts-tab" data-ts-tab="tools" role="tab" aria-selected="false"  onclick="var r=document.getElementById('tafseer-studio-card');if(!r)return false;var n=this.getAttribute('data-ts-tab');r.querySelectorAll('[data-ts-tab]').forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-ts-tab')===n);});r.querySelectorAll('[data-ts-panel]').forEach(function(p){var on=p.getAttribute('data-ts-panel')===n;p.hidden=!on;p.classList.toggle('is-on',on);});return false;">5 · Tools</button>
-  </nav>
-
-  <!-- ========== 1 LIVE ========== -->
-  <div class="ts-panel is-on" data-ts-panel="live" role="tabpanel">
-    <p class="ts-kicker">Read slowly · translation is a door</p>
+<section class="cs-plaque cs-plaque-glass cs-plaque-rich ts-studio" id="tafseer-studio-card" data-path-min="new_muslim" data-rrra="reminder" data-visibility="required" data-enrichment="tafseer-studio-css-tabs-v5">
+<span class="rp-chip">L2 · Tafsīr</span>
+<header class="ts-head"><div class="ts-head-ico" aria-hidden="true">📖</div><div>
+<h2>Tafsīr studio · deep learning</h2>
+<p class="lead">A full path for one āyah: read · understand · act · go deeper. Educational only — not a fatwa.</p>
+</div></header>
+<div class="ts-css-tabs">
+<input class="ts-rad" type="radio" name="ts-studio-tab" id="ts-rad-live" checked>
+<input class="ts-rad" type="radio" name="ts-studio-tab" id="ts-rad-path">
+<input class="ts-rad" type="radio" name="ts-studio-tab" id="ts-rad-reflect">
+<input class="ts-rad" type="radio" name="ts-studio-tab" id="ts-rad-teacher">
+<input class="ts-rad" type="radio" name="ts-studio-tab" id="ts-rad-tools">
+<div class="ts-css-labs" role="tablist" aria-label="Tafsīr studio sections">
+<label for="ts-rad-live">1 · Live āyah</label>
+<label for="ts-rad-path">2 · Learning path</label>
+<label for="ts-rad-reflect">3 · Reflect &amp; act</label>
+<label for="ts-rad-teacher">4 · Teacher shelf</label>
+<label for="ts-rad-tools">5 · Tools</label>
+</div>
+<div class="ts-css-panels">
+<div class="ts-css-panel" id="ts-panel-live" role="tabpanel"><p class="ts-kicker">Read slowly · translation is a door</p>
     <div class="ts-status" id="ts-live-status">Ready · educational only</div>
     <p class="td-src" id="tafseer-live-ref">Qur’an 1:5 · educational only</p>
     <div class="arabic ts-ayah" id="tafseer-live-ar" dir="rtl" lang="ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div>
@@ -848,18 +838,14 @@ section.cs-plaque{margin-bottom:.65rem}
       </ol>
     </div>
     <div class="ts-actions">
-      <button type="button" class="ts-btn primary" id="live-tafsir-new" onclick="(async function(btn){try{var pool=['1:5','2:152','2:153','2:186','13:28','14:7','16:98','17:80','18:10','20:25','21:87','25:74','33:41','39:53','94:5','112:1','2:255','4:59','3:173'];var key=pool[Math.floor(Math.random()*pool.length)];var res=await fetch('https://api.alquran.cloud/v1/ayah/'+encodeURIComponent(key)+'/editions/quran-uthmani,en.sahih',{credentials:'omit'});var data=await res.json();var eds=(data&&data.data)||[];var ar='',en='';eds.forEach(function(ed){if(!ed)return;var id=(ed.edition&&ed.edition.identifier)||'';if(id==='quran-uthmani')ar=ed.text||ar;if(/sahih|english/i.test(id))en=ed.text||en;});if(!ar&&eds[0])ar=eds[0].text||'';if(!en&&eds[1])en=eds[1].text||'';var a=document.getElementById('tafseer-live-ar');var e=document.getElementById('tafseer-live-en');var rf=document.getElementById('tafseer-live-ref');var st=document.getElementById('ts-live-status');if(a)a.textContent=ar;if(e)e.textContent=en;if(rf)rf.textContent='Qur\u2019an '+key+' \u00b7 educational only';if(st)st.textContent='Online \u00b7 Qur\u2019an '+key+' \u00b7 educational only \u2014 not a fatwa';var p=String(key).split(':');var ch=p[0]||'1',vs=p[1]||'1';var f=document.getElementById('tafseer-live-full');var t=document.getElementById('tafseer-live-tafsir');var c=document.getElementById('tafseer-live-corpus');if(f)f.href='https://quran.com/'+ch+'/'+vs;if(t)t.href='https://tafsir.app/'+ch+'/'+vs;if(c)c.href='https://corpus.quran.com/wordbyword.jsp?chapter='+ch+'&verse='+vs;}catch(err){var st2=document.getElementById('ts-live-status');if(st2)st2.textContent='Offline sample \u00b7 educational only \u2014 not a fatwa';}})(this);return false;">New ayah</button>
-      <button type="button" class="ts-btn" id="ts-live-today" onclick="(async function(btn){try{var pool=['1:5','2:152','2:153','2:186','13:28','14:7','16:98','17:80','18:10','20:25','21:87','25:74','33:41','39:53','94:5','112:1','2:255','4:59','3:173'];var key=pool[Math.floor(Math.random()*pool.length)];var res=await fetch('https://api.alquran.cloud/v1/ayah/'+encodeURIComponent(key)+'/editions/quran-uthmani,en.sahih',{credentials:'omit'});var data=await res.json();var eds=(data&&data.data)||[];var ar='',en='';eds.forEach(function(ed){if(!ed)return;var id=(ed.edition&&ed.edition.identifier)||'';if(id==='quran-uthmani')ar=ed.text||ar;if(/sahih|english/i.test(id))en=ed.text||en;});if(!ar&&eds[0])ar=eds[0].text||'';if(!en&&eds[1])en=eds[1].text||'';var a=document.getElementById('tafseer-live-ar');var e=document.getElementById('tafseer-live-en');var rf=document.getElementById('tafseer-live-ref');var st=document.getElementById('ts-live-status');if(a)a.textContent=ar;if(e)e.textContent=en;if(rf)rf.textContent='Qur\u2019an '+key+' \u00b7 educational only';if(st)st.textContent='Online \u00b7 Qur\u2019an '+key+' \u00b7 educational only \u2014 not a fatwa';var p=String(key).split(':');var ch=p[0]||'1',vs=p[1]||'1';var f=document.getElementById('tafseer-live-full');var t=document.getElementById('tafseer-live-tafsir');var c=document.getElementById('tafseer-live-corpus');if(f)f.href='https://quran.com/'+ch+'/'+vs;if(t)t.href='https://tafsir.app/'+ch+'/'+vs;if(c)c.href='https://corpus.quran.com/wordbyword.jsp?chapter='+ch+'&verse='+vs;}catch(err){var st2=document.getElementById('ts-live-status');if(st2)st2.textContent='Offline sample \u00b7 educational only \u2014 not a fatwa';}})(this);return false;">Today’s ayah</button>
+      <button type="button" class="ts-btn primary" id="live-tafsir-new">New ayah</button>
+      <button type="button" class="ts-btn" id="ts-live-today">Today’s ayah</button>
       <a class="ts-btn ghost" id="tafseer-live-full" href="https://quran.com/1/5" target="_blank" rel="noopener">Quran.com</a>
       <a class="ts-btn ghost" id="tafseer-live-tafsir" href="https://tafsir.app/1/5" target="_blank" rel="noopener">tafsir.app</a>
       <a class="ts-btn ghost" id="tafseer-live-corpus" href="https://corpus.quran.com/wordbyword.jsp?chapter=1&amp;verse=5" target="_blank" rel="noopener">Word-by-word</a>
     </div>
-    <p class="disc">Translation is not full tafsīr. Educational only — not a fatwa.</p>
-  </div>
-
-  <!-- ========== 2 PATH ========== -->
-  <div class="ts-panel" data-ts-panel="path" role="tabpanel" hidden>
-    <p class="ts-kicker">Guided path · āyah → meaning → practice</p>
+    <p class="disc">Translation is not full tafsīr. Educational only — not a fatwa.</p></div>
+<div class="ts-css-panel" id="ts-panel-path" role="tabpanel"><p class="ts-kicker">Guided path · āyah → meaning → practice</p>
     <p class="td-src" id="deep-path-ref">Path āyah · educational only</p>
     <div class="arabic ts-ayah" id="deep-path-ar" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
     <p id="deep-path-en" class="ts-en">In the name of Allah, the Entirely Merciful, the Especially Merciful.</p>
@@ -873,17 +859,13 @@ section.cs-plaque{margin-bottom:.65rem}
       <div class="ts-step"><span>4</span><div><strong>One deed</strong><p id="deep-path-deed"><strong>One way to act — not a ruling:</strong> Say the basmalah aloud before your next task.</p></div></div>
     </div>
     <div class="ts-actions">
-      <button type="button" class="ts-btn primary" id="deep-path-new" onclick="(async function(){try{var pool=['1:1','1:5','2:152','2:153','13:28','14:7','17:80','18:10','20:25','21:87','25:74','94:5','112:1','2:255'];var key=pool[Math.floor(Math.random()*pool.length)];var res=await fetch('https://api.alquran.cloud/v1/ayah/'+encodeURIComponent(key)+'/editions/quran-uthmani,en.sahih',{credentials:'omit'});var data=await res.json();var eds=(data&&data.data)||[];var ar='',en='';eds.forEach(function(ed){if(!ed)return;var id=(ed.edition&&ed.edition.identifier)||'';if(id==='quran-uthmani')ar=ed.text||ar;if(/sahih|english/i.test(id))en=ed.text||en;});if(!ar&&eds[0])ar=eds[0].text||'';if(!en&&eds[1])en=eds[1].text||'';var a=document.getElementById('deep-path-ar');var e=document.getElementById('deep-path-en');var rf=document.getElementById('deep-path-ref');if(a)a.textContent=ar;if(e)e.textContent=en;if(rf)rf.textContent='Path ayah · Qur\u2019an '+key+' · educational only';var p=String(key).split(':');var ch=p[0]||'1',vs=p[1]||'1';var f=document.getElementById('deep-path-quran');var t=document.getElementById('deep-path-tafsir');var c=document.getElementById('deep-path-corpus');if(f)f.href='https://quran.com/'+ch+'/'+vs;if(t)t.href='https://tafsir.app/'+ch+'/'+vs;if(c)c.href='https://corpus.quran.com/wordbyword.jsp?chapter='+ch+'&verse='+vs;}catch(err){}})();return false;">New path āyah</button>
+      <button type="button" class="ts-btn primary" id="deep-path-new">New path āyah</button>
       <a class="ts-btn ghost" id="deep-path-quran" href="https://quran.com/1/1" target="_blank" rel="noopener">Quran.com</a>
       <a class="ts-btn ghost" id="deep-path-tafsir" href="https://tafsir.app/1/1" target="_blank" rel="noopener">tafsir.app</a>
       <a class="ts-btn ghost" id="deep-path-corpus" href="https://corpus.quran.com/wordbyword.jsp?chapter=1&amp;verse=1" target="_blank" rel="noopener">Word grammar</a>
     </div>
-    <p class="ts-flow"><strong>Wider flow:</strong> Qur’an command → Sunnah practice → Beautiful Name matching the deed → one small act.</p>
-  </div>
-
-  <!-- ========== 3 REFLECT ========== -->
-  <div class="ts-panel" data-ts-panel="reflect" role="tabpanel" hidden>
-    <p class="ts-kicker">Reflect · write · act (on-device only)</p>
+    <p class="ts-flow"><strong>Wider flow:</strong> Qur’an command → Sunnah practice → Beautiful Name matching the deed → one small act.</p></div>
+<div class="ts-css-panel" id="ts-panel-reflect" role="tabpanel"><p class="ts-kicker">Reflect · write · act (on-device only)</p>
     <p class="lead">Use the live āyah above. These prompts are educational — not a spiritual grade.</p>
     <div class="ts-prompts">
       <label class="ts-prompt">What is one word that stopped you?
@@ -900,66 +882,16 @@ section.cs-plaque{margin-bottom:.65rem}
       <button type="button" class="ts-btn primary" id="ts-save-notes">Save notes on this device</button>
       <button type="button" class="ts-btn" id="ts-clear-notes">Clear</button>
     </div>
-    <p class="disc" id="ts-notes-status">Notes stay in localStorage on this device unless you export them.</p>
-  </div>
-
-  <!-- ========== 4 SHELF ========== -->
-  
-  <div class="ts-panel" data-ts-panel="shelf" role="tabpanel" hidden>
-    <p class="ts-kicker">Teacher shelf · verify independently · not affiliated</p>
-    <h3 class="ts-subh">Ustazah Najiha Hashmi · ArRahmah Islamic Institute</h3>
-    <ul class="ts-list">
-      <li><strong>How to use:</strong> one lesson → notes in Deepen → one deed. Not a binge queue.</li>
-      <li><strong>Language:</strong> many lessons in Urdu · follow on YouTube with the āyah open on Quran.com.</li>
-      <li><strong>Limit:</strong> educational links only — not an ijāzah, not a fatwa, not a grade of īmān.</li>
-    </ul>
-
-    <h3 class="ts-subh">Featured series embeds</h3>
-    <p class="ts-kicker">Start with Fātiḥah · then course orientation · then full channel playlists</p>
-    <div class="ts-yt-grid">
-      <details class="clarity-embed-fold ts-yt-fold" style="margin:.5rem 0"><summary class="cef-summary" style="cursor:pointer;list-style:none;padding:.4rem .65rem;border-radius:10px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.3);color:#e8d5a3;font-weight:650">▶ Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3 · tap to expand/collapse</summary><div class="ts-yt-fold-body" style="margin-top:.4rem"><figure class="ts-yt">
-        <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3</figcaption>
-        <div class="ts-yt-frame">
-          <iframe title="Tafsir Fatiha 1-3 Ustazah Najiha Hashmi" data-src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew" src="about:blank" data-rp-yt="1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-      </figure></div></details>
-      <details class="clarity-embed-fold ts-yt-fold" style="margin:.5rem 0"><summary class="cef-summary" style="cursor:pointer;list-style:none;padding:.4rem .65rem;border-radius:10px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.3);color:#e8d5a3;font-weight:650">▶ Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7 · tap to expand/collapse</summary><div class="ts-yt-fold-body" style="margin-top:.4rem"><figure class="ts-yt">
-        <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7</figcaption>
-        <div class="ts-yt-frame">
-          <iframe title="Tafsir Fatiha 4-7 Ustazah Najiha Hashmi" data-src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM" src="about:blank" data-rp-yt="1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-      </figure></div></details>
-      <details class="clarity-embed-fold ts-yt-fold" style="margin:.5rem 0"><summary class="cef-summary" style="cursor:pointer;list-style:none;padding:.4rem .65rem;border-radius:10px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.3);color:#e8d5a3;font-weight:650">▶ Class orientation · Tafseer Courses 2025 · tap to expand/collapse</summary><div class="ts-yt-fold-body" style="margin-top:.4rem"><figure class="ts-yt">
-        <figcaption>Class orientation · Tafseer Courses 2025</figcaption>
-        <div class="ts-yt-frame">
-          <iframe title="Class orientation · Tafseer Courses 2025" data-src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc?rel=0&modestbranding=1" src="about:blank" data-rp-yt="1" loading="lazy" style="display:block;width:100%;min-height:200px;aspect-ratio:16/9;border:0;background:#000;border-radius:12px" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          <p class="edu-chip"><a href="https://www.youtube.com/watch?v=ZZanI2sDDEc" target="_blank" rel="noopener noreferrer">Open lecture on YouTube</a> · educational only</p>
-        </div>
-      </figure></div></details>
-    </div>
-
-    <div class="ts-actions" style="margin-top:0.75rem;flex-wrap:wrap;gap:0.4rem;display:flex">
-      <a class="ts-btn primary" href="https://www.youtube.com/playlist?list=PLnumDux17XhHLJ0t2PPQJpktABfdmI8Rb" target="_blank" rel="noopener">Playlist · Tafseer Course 2025</a>
-      <a class="ts-btn ghost" href="https://www.youtube.com/@ArRahmahIslamicInstitute" target="_blank" rel="noopener">ArRahmah channel</a>
-      <a class="ts-btn ghost" href="https://www.arrahmah.org/" target="_blank" rel="noopener">arrahmah.org</a>
-      <a class="ts-btn ghost" href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a>
-      <a class="ts-btn ghost" href="https://quran.com" target="_blank" rel="noopener">Quran.com</a>
-    </div>
-
-    <h3 class="ts-subh">Careful study pattern</h3>
-    <ul class="ts-list">
-      <li>Qur’an text first (Quran.com).</li>
-      <li>Word help second (corpus.quran.com).</li>
-      <li>Short written tafsīr third (tafsir.app) — then stop and act.</li>
-      <li>Optional: one Ustazah lesson on the same āyah/sūrah.</li>
-      <li>Ask a local teacher when the text does not settle a point.</li>
-    </ul>
-    <p class="disc">Not affiliated with ArRahmah or any seminary. Clarity only links public educational media. Educational only — not a fatwa.</p>
-  </div>
-
-<!-- ========== 5 TOOLS ========== -->
-  <div class="ts-panel" data-ts-panel="tools" role="tabpanel" hidden>
-    <p class="ts-kicker">Study tools · outward links</p>
+    <p class="disc" id="ts-notes-status">Notes stay in localStorage on this device unless you export them.</p></div>
+<div class="ts-css-panel" id="ts-panel-teacher" role="tabpanel"><p class="ts-kicker">Teacher shelf · educational only — not a fatwa</p>
+<p class="lead">Ustazah Najiha Hashmi · ArRahmah Islamic Institute.</p>
+<div class="ts-actions" style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem">
+<a class="ts-btn primary" href="https://www.youtube.com/playlist?list=PLnumDux17XhHLJ0t2PPQJpktABfdmI8Rb" target="_blank" rel="noopener noreferrer">Playlist · Tafseer Course 2025</a>
+<a class="ts-btn ghost" href="https://www.youtube.com/@ArRahmahIslamicInstitute" target="_blank" rel="noopener noreferrer">ArRahmah channel</a>
+<a class="ts-btn ghost" href="https://tafsir.app" target="_blank" rel="noopener noreferrer">tafsir.app</a>
+<a class="ts-btn ghost" href="https://quran.com" target="_blank" rel="noopener noreferrer">Quran.com</a>
+</div></div>
+<div class="ts-css-panel" id="ts-panel-tools" role="tabpanel"><p class="ts-kicker">Study tools · outward links</p>
     <div class="ts-tools">
       <a class="ts-tool" href="https://quran.com" target="_blank" rel="noopener"><strong>Quran.com</strong><span>Text · audio · translations</span></a>
       <a class="ts-tool" href="https://tafsir.app" target="_blank" rel="noopener"><strong>tafsir.app</strong><span>Āyah-level tafsīr entries</span></a>
@@ -968,13 +900,25 @@ section.cs-plaque{margin-bottom:.65rem}
       <a class="ts-tool" href="https://seekersguidance.org" target="_blank" rel="noopener"><strong>SeekersGuidance</strong><span>Structured answers</span></a>
       <a class="ts-tool" href="https://dorar.net/en" target="_blank" rel="noopener"><strong>Dorar</strong><span>Ḥadīth research aid</span></a>
     </div>
-    <p class="disc">Path: āyah → word help → short tafsīr → one deed. Educational only — not a fatwa.</p>
-  </div>
+    <p class="disc">Path: āyah → word help → short tafsīr → one deed. Educational only — not a fatwa.</p></div>
+</div></div>
 
-  <footer class="ts-foot">
-    Educational only — not a fatwa. Not a grade of īmān. Not affiliated with any seminary. Last reviewed Nov 2026 · Quran.com / Sunnah.com.
-  </footer>
+<div class="rp-yt-shelf" id="rp-tafseer-yt-shelf">
+<p class="rp-yt-shelf-h">Study · lecture embeds · educational only — not a fatwa</p>
+<div class="rp-yt-open"><p class="rp-yt-title">Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3</p>
+<div class="rp-yt-frame"><iframe title="Tafsir Fatiha 1-3" src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew?rel=0&modestbranding=1&playsinline=1" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="edu-chip"><a href="https://www.youtube.com/watch?v=lASaveBQ3Ew" target="_blank" rel="noopener noreferrer">Open on YouTube</a> · educational only</p></div>
+<div class="rp-yt-open"><p class="rp-yt-title">Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7</p>
+<div class="rp-yt-frame"><iframe title="Tafsir Fatiha 4-7" src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM?rel=0&modestbranding=1&playsinline=1" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="edu-chip"><a href="https://www.youtube.com/watch?v=MPui7HkjFgM" target="_blank" rel="noopener noreferrer">Open on YouTube</a> · educational only</p></div>
+<div class="rp-yt-open"><p class="rp-yt-title">Class orientation · Tafseer Courses 2025</p>
+<div class="rp-yt-frame"><iframe title="Class orientation" src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc?rel=0&modestbranding=1&playsinline=1" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="edu-chip"><a href="https://www.youtube.com/watch?v=ZZanI2sDDEc" target="_blank" rel="noopener noreferrer">Open on YouTube</a> · educational only</p></div>
+</div>
+
+<p class="disc">Educational only — not a fatwa. Not a grade of īmān. Verify with Qurʾān, Sunnah, and a local teacher.</p>
 </section>
+
 
 <section class="cs-plaque cs-ladder-g2 asma-rich" id="rp-seerah-block" data-arch-level="2" data-path-min="seeker" data-rrra="reminder">
   <span class="rp-chip">L2 · Sīrah</span>
@@ -1107,61 +1051,25 @@ section.cs-plaque{margin-bottom:.65rem}
   </div>
 
   
-<style id="rp-char-tajalliyat-visible">
-#rp-char-tajalliyat, #rp-char-tajalliyat .lecture-frame, #rp-char-tajalliyat iframe {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  max-height: none !important;
-  height: auto !important;
-  overflow: visible !important;
-  pointer-events: auto !important;
-}
-#rp-char-tajalliyat .lecture-frame {
-  width: 100%;
-  min-height: 220px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(201,162,39,.28);
-  background: #000;
-  margin: 0.4rem 0;
-}
-#rp-char-tajalliyat iframe {
-  width: 100% !important;
-  min-height: 220px !important;
-  aspect-ratio: 16 / 9;
-  border: 0 !important;
-}
-/* Do not let generic lecture-frame max-height hide character embed */
-#rp-char #rp-char-tajalliyat .lecture-frame { max-height: none !important; }
-#rp-seerah-lecture .lecture-frame { max-height: 280px; }
-</style>
+
 
   
-<div class="char-tajalliyat" id="rp-char-tajalliyat" data-anchor="tajalliyat-in-character" data-path-min="seeker" style="display:block;visibility:visible;margin-top:.75rem">
-  <h3 class="ts-subh" style="margin:0.85rem 0 0.3rem;font-size:1rem;color:#f0e6c8">🎧 Tajalliyāt-e-Nubuwwat · entry</h3>
-  <p class="rp-meta" style="margin:0 0 0.4rem">Dr. Farhat Hashmi — introduction. Anchored in Character so it is not lost on upgrades. Educational only — not a fatwa.</p>
-  <details class="clarity-embed-fold" id="rp-char-taj-fold" open>
-    <summary class="cef-summary" style="cursor:pointer;list-style:none;padding:.45rem .65rem;border-radius:10px;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.35);color:#e8d5a3;font-weight:700">
-      ▶ Tajalliyāt introduction · tap to collapse/expand
-    </summary>
-    <div class="lecture-frame" style="display:block;width:100%;margin-top:.45rem;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,39,.45);background:#0a0a0a;min-height:240px;aspect-ratio:16/9;position:relative">
-      <iframe
-        id="rp-char-taj-iframe"
-        title="Tajalliyat-e-Nabuwat introduction — Dr. Farhat Hashmi"
-        src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1&playsinline=1"
-        loading="eager"
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin"
-        style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000"></iframe>
-    </div>
-  </details>
-  <p class="edu-chip" style="margin-top:0.4rem">
-    <a href="https://www.youtube.com/watch?v=s17YH8xrCS8" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
-    · verify independently · not a fatwa
-  </p>
+
+<div class="char-tajalliyat" id="rp-char-tajalliyat" data-anchor="tajalliyat-in-character" data-path-min="seeker">
+<h3 class="ts-subh" style="margin:0.85rem 0 0.3rem;font-size:1rem;color:#f0e6c8">🎧 Tajalliyāt-e-Nubuwwat · entry</h3>
+<p class="rp-meta" style="margin:0 0 0.4rem">Dr. Farhat Hashmi — introduction. Educational only — not a fatwa.</p>
+<div class="rp-yt-frame">
+<iframe id="rp-char-taj-iframe" title="Tajalliyat-e-Nabuwat introduction"
+src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1&playsinline=1"
+loading="eager" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share"
+allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div>
+<p class="edu-chip" style="margin-top:0.4rem">
+<a href="https://www.youtube.com/watch?v=s17YH8xrCS8" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+· verify independently · not a fatwa
+</p>
+</div>
+
 
 
 </section>
@@ -1210,6 +1118,8 @@ section.cs-plaque{margin-bottom:.65rem}
 
 
   
+
+
 <div id="quiz-seeker-advance" class="quiz-seeker-card" data-harden="quiz-seeker-v1">
     <p class="qsa-kicker">مسار · Seeker practice path</p>
     <p class="qsa-title" id="quiz-seeker-title">Beginning the practice path</p>
