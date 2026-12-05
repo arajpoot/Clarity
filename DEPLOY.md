@@ -1,31 +1,15 @@
-# Reminder v5 — why deploy still looked “same”
+# Path syllabus fortify · Reminder tab only
 
-## What live had after your last install
-Origin `tabs/reminder/index.html` was **not** tab-only v4.
-It was still the **older** body (~181 KB): `ts-yt-fold` + **8 onclick handlers**, **no** `rp-tab-only-css`, **no** CSS Tafsīr tabs.
+## Problem
+Soft path governance **shows all primary educational cards** on every path (enrichment hold). Tips changed; deep modules felt identical across Seeker / New Muslim / Daily / Daʿī.
 
-Likely the zip used was `companion-reminder-live-runtime` (shell + old Reminder), not the later tab-only v4 file.
+## Solution (tab HTML only)
+1. **Path focus strips** (`data-cs-path-only`) — shell shows the tip for the **active** path only  
+2. **Four-door curriculum expanded** — full syllabus outline per path (aim, ordered modules, lean-less / boundaries)  
+3. **Section alignment badges** — each major plaque labeled Seeker+ / New Muslim+ / Daily+ / Daʿī+  
+4. **data-path-min stamps** aligned to syllabus (Tafsīr, character, timeline, sources…) without deleting cards  
 
-Shell **does** mount CSS/markup from `[data-cs-tab-body]`. Scripts inside the tab still do not run (`shell-v1` = `innerHTML` only).
+## Deploy
+`companion/tabs/reminder/index.html` only · purge CDN · hard-close · switch paths on the rail and compare **focus strip** + **Path curriculum** outlines.
 
-## This package (v5)
-Deploy **both** files:
-
-| Path | Role |
-|------|------|
-| `companion/tabs/reminder/index.html` | Markup + CSS: one Seeker, CSS Tafsīr tabs, 3 embeds always on, Tajalliyāt, **0 onclick** |
-| `companion/index.html` | Shell runtime `__RP_REMINDER_SHELL_RUNTIME__ = "20261205R5"` removes **second Seeker clones** path scripts inject after mount |
-
-## After upload
-1. Purge CDN  
-2. Fully close Edge (not only refresh)  
-3. Optional: site settings → clear data for clarity-dawah.fyi  
-4. Open Companion → Reminder  
-
-**Confirm correct file is live:**
-```
-https://clarity-dawah.fyi/companion/tabs/reminder/?cb=v5
-```
-Page source must contain: `rp-tab-only-css` and `ts-rad-live` and **must not** contain long `onclick="var r=document.getElementById('tafseer-studio-card')`.
-
-If those strings are missing, the new Reminder file never landed on the server.
+Educational only — not a fatwa · not a grade of īmān.
