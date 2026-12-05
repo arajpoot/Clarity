@@ -1,20 +1,14 @@
-# Reminder tab-only v2
+# Reminder tab-only v3
 
-**Only file:** `companion/tabs/reminder/index.html`
+**File only:** `companion/tabs/reminder/index.html`
 
-## Why live Edge differed from the direct link
-- Direct URL loads the full tab document.
-- Companion shell mounts only `[data-cs-tab-body]` via `innerHTML` (no tab scripts).
-- Native `<details>` toggles were unreliable in the shell (pills looked present but did not open players).
+## Fixes vs v2 feedback
+1. **Tafsīr embeds** — accordion removed (did not open reliably in shell). **All three** lecture players are **always visible** with titles:
+   - Fātiḥah Āyāt 1–3  
+   - Fātiḥah Āyāt 4–7  
+   - Class orientation · Tafseer Courses 2025  
+2. **Tajalliyāt** — still under Prophetic character, always-visible player (`s17YH8xrCS8`).
+3. **Character card** — trait text re-enriched (title, ḥadīth, ponder, Sunnah link).
+4. Still **tab HTML only** (CSS + markup; no tab scripts).
 
-## v2 (still tab HTML only)
-1. **Tafsīr embeds** — CSS **checkbox accordion** (`label for=` + `:checked`), named pills (Fātiḥah 1–3, 4–7, Class orientation). No JS. Tap label → panel with live iframe.
-2. **Tajalliyāt** — always-visible player under Prophetic character (same as the direct view you liked).
-3. **Seeker** — one full card at top of quiz + CSS hide of duplicates.
-4. Real `iframe src=` everywhere (no `data-src`).
-
-## Deploy
-Upload `companion/tabs/reminder/index.html` · purge CDN · fully close Edge tab · reopen Companion → Reminder.
-
-Direct check: `…/companion/tabs/reminder/?cb=2`  
-Shell check: Companion → Reminder → Tafsīr pills should expand; Character shows Tajalliyāt video.
+Deploy · purge CDN · fully close Edge · reopen Reminder.
