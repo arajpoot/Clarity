@@ -1,55 +1,45 @@
-/*! companion-foundation-v1 · harmony 20261205H2 · educational only — not a fatwa */
-/* Rail-active gold (matches bottom nav is-active pill) */
+/*! companion-foundation-v1 · hero harmony 20261205H3 · educational only — not a fatwa */
 :root {
   --cs-rail-gold: #d4af37;
-  --cs-rail-gold-soft: rgba(212, 175, 55, 0.55);
-  --cs-rail-gold-border: rgba(212, 175, 55, 0.75);
-  --cs-hero-bg0: rgba(36, 72, 52, 0.55);
-  --cs-hero-bg1: rgba(10, 22, 16, 0.98);
+  --cs-hero-bg0: rgba(20, 40, 32, 0.75);
+  --cs-hero-bg1: rgba(6, 14, 12, 0.98);
 }
 
-/* Hide shell/entry basmala strip when tab hero already carries Bismillah */
-#cs-entry-basmala,
-.cs-entry-basmala,
-.cs-basmala-bar,
-#cs-basmala-bar,
-[data-cs-basmala-entry] {
+/* Hide entry basmala strips outside hero */
+#cs-entry-basmala, .cs-entry-basmala, .cs-basmala-bar, #cs-basmala-bar, [data-cs-basmala-entry] {
   display: none !important;
-  height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: 0 !important;
+  height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; border: 0 !important;
 }
 
+/* Base hero */
 .cs-foundation-hero,
 #reality-hero,
-header.cs-tab-hero {
+header.cs-tab-hero.cs-hero-standard {
   margin: 0 0 0.85rem;
   padding: 1rem 1.05rem 1.1rem;
   border-radius: 16px;
-  border: 1px solid var(--cs-rail-gold-border);
-  background:
-    radial-gradient(ellipse 90% 70% at 50% -10%, var(--cs-rail-gold-soft), transparent 55%),
-    linear-gradient(165deg, var(--cs-hero-bg0), var(--cs-hero-bg1));
+  text-align: center;
   isolation: isolate;
   contain: layout paint;
-  text-align: center;
-  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.2), 0 10px 28px rgba(0, 0, 0, 0.35);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, var(--cs-hero-glow, rgba(212,175,55,.35)), transparent 55%),
+    linear-gradient(165deg, var(--cs-hero-bg0), var(--cs-hero-bg1));
+  border: 1px solid var(--cs-hero-border, rgba(212,175,55,.75));
+  box-shadow: 0 0 0 1px var(--cs-hero-glow, rgba(212,175,55,.2)), 0 10px 28px rgba(0,0,0,.35);
 }
 .cs-foundation-hero .fh-kicker,
 #reality-hero .rh-kicker,
-header.cs-tab-hero .cs-tab-kicker {
+header.cs-tab-hero.cs-hero-standard .cs-tab-kicker {
   margin: 0;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cs-rail-gold);
+  color: var(--cs-hero-kicker, #e8d5a3);
   font-weight: 800;
 }
 .cs-foundation-hero .fh-bismillah,
 #reality-hero .rh-bismillah,
-header.cs-tab-hero .fh-bismillah {
+header.cs-tab-hero.cs-hero-standard .fh-bismillah {
   margin: 0.4rem 0 0.2rem;
   font-family: "Amiri", "Traditional Arabic", serif;
   font-size: 1.28rem;
@@ -59,7 +49,7 @@ header.cs-tab-hero .fh-bismillah {
 .cs-foundation-hero h1,
 .cs-foundation-hero .fh-title,
 #reality-hero h1,
-header.cs-tab-hero .cs-tab-title {
+header.cs-tab-hero.cs-hero-standard .cs-tab-title {
   margin: 0.2rem 0;
   font-size: 1.28rem;
   color: #f6f1e7;
@@ -67,7 +57,7 @@ header.cs-tab-hero .cs-tab-title {
 }
 .cs-foundation-hero .fh-lead,
 #reality-hero .rh-lead,
-header.cs-tab-hero .cs-tab-sub {
+header.cs-tab-hero.cs-hero-standard .cs-tab-sub {
   margin: 0.35rem auto 0;
   max-width: 36rem;
   font-size: 0.88rem;
@@ -76,92 +66,300 @@ header.cs-tab-hero .cs-tab-sub {
 }
 .cs-foundation-hero .fh-disc,
 #reality-hero .rh-disc,
-header.cs-tab-hero .edu-chip {
+header.cs-tab-hero.cs-hero-standard .edu-chip {
   margin: 0.45rem 0 0;
   font-size: 0.72rem;
   color: #a8b8ae;
 }
 
+/* Hide legacy second hero / plain title plaque when standard hero present */
+.cs-hero-dedupe-hide {
+  display: none !important;
+}
+
+
+/* --- reminder --- */
+body[data-active-tab="reminder"] {
+  --cs-hero-border: rgba(80, 180, 130, 0.65);
+  --cs-hero-glow: rgba(80, 180, 130, 0.35);
+  --cs-hero-kicker: #8fd4a8;
+  --cs-tab-pill: #2f6b4f;
+  --cs-tab-pill-soft: rgba(47, 107, 79, 0.55);
+}
+body[data-active-tab="reminder"] .cs-foundation-hero,
+body[data-active-tab="reminder"] #reality-hero,
+body[data-active-tab="reminder"] header.cs-tab-hero.cs-hero-standard,
+[data-cs-mounted="reminder"] .cs-foundation-hero,
+[data-cs-mounted="reminder"] #reality-hero,
+[data-cs-mounted="reminder"] header.cs-tab-hero.cs-hero-standard {
+  border-color: rgba(80, 180, 130, 0.65);
+  box-shadow: 0 0 0 1px rgba(80, 180, 130, 0.35), 0 10px 28px rgba(0,0,0,.35);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(47, 107, 79, 0.55), transparent 55%),
+    linear-gradient(165deg, rgba(20,40,32,.75), rgba(6,14,12,.98));
+}
+body[data-active-tab="reminder"] .cs-foundation-hero .fh-kicker,
+body[data-active-tab="reminder"] #reality-hero .rh-kicker,
+[data-cs-mounted="reminder"] .cs-foundation-hero .fh-kicker,
+[data-cs-mounted="reminder"] #reality-hero .rh-kicker {
+  color: #8fd4a8;
+}
+/* Adhkār popup matches tab pill */
+body[data-active-tab="reminder"] #cs-tab-adhkar,
+body[data-active-tab="reminder"] .cs-tab-adhkar {
+  border-color: rgba(80, 180, 130, 0.65) !important;
+  background: linear-gradient(165deg, rgba(47, 107, 79, 0.55), rgba(6,14,12,.95)) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4), 0 0 0 1px rgba(80, 180, 130, 0.35) !important;
+}
+body[data-active-tab="reminder"] #cs-tab-adhkar-kicker,
+body[data-active-tab="reminder"] .cs-tab-adhkar-kicker {
+  color: #8fd4a8 !important;
+}
+
+
+/* --- reality --- */
+body[data-active-tab="reality"] {
+  --cs-hero-border: rgba(212, 175, 55, 0.75);
+  --cs-hero-glow: rgba(212, 175, 55, 0.35);
+  --cs-hero-kicker: #e8d5a3;
+  --cs-tab-pill: #c9a227;
+  --cs-tab-pill-soft: rgba(201, 162, 39, 0.5);
+}
+body[data-active-tab="reality"] .cs-foundation-hero,
+body[data-active-tab="reality"] #reality-hero,
+body[data-active-tab="reality"] header.cs-tab-hero.cs-hero-standard,
+[data-cs-mounted="reality"] .cs-foundation-hero,
+[data-cs-mounted="reality"] #reality-hero,
+[data-cs-mounted="reality"] header.cs-tab-hero.cs-hero-standard {
+  border-color: rgba(212, 175, 55, 0.75);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 10px 28px rgba(0,0,0,.35);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(201, 162, 39, 0.5), transparent 55%),
+    linear-gradient(165deg, rgba(20,40,32,.75), rgba(6,14,12,.98));
+}
+body[data-active-tab="reality"] .cs-foundation-hero .fh-kicker,
+body[data-active-tab="reality"] #reality-hero .rh-kicker,
+[data-cs-mounted="reality"] .cs-foundation-hero .fh-kicker,
+[data-cs-mounted="reality"] #reality-hero .rh-kicker {
+  color: #e8d5a3;
+}
+/* Adhkār popup matches tab pill */
+body[data-active-tab="reality"] #cs-tab-adhkar,
+body[data-active-tab="reality"] .cs-tab-adhkar {
+  border-color: rgba(212, 175, 55, 0.75) !important;
+  background: linear-gradient(165deg, rgba(201, 162, 39, 0.5), rgba(6,14,12,.95)) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4), 0 0 0 1px rgba(212, 175, 55, 0.35) !important;
+}
+body[data-active-tab="reality"] #cs-tab-adhkar-kicker,
+body[data-active-tab="reality"] .cs-tab-adhkar-kicker {
+  color: #e8d5a3 !important;
+}
+
+
+/* --- reflection --- */
+body[data-active-tab="reflection"] {
+  --cs-hero-border: rgba(90, 190, 200, 0.7);
+  --cs-hero-glow: rgba(90, 190, 200, 0.35);
+  --cs-hero-kicker: #9fd4dc;
+  --cs-tab-pill: #3d8a9a;
+  --cs-tab-pill-soft: rgba(61, 138, 154, 0.5);
+}
+body[data-active-tab="reflection"] .cs-foundation-hero,
+body[data-active-tab="reflection"] #reality-hero,
+body[data-active-tab="reflection"] header.cs-tab-hero.cs-hero-standard,
+[data-cs-mounted="reflection"] .cs-foundation-hero,
+[data-cs-mounted="reflection"] #reality-hero,
+[data-cs-mounted="reflection"] header.cs-tab-hero.cs-hero-standard {
+  border-color: rgba(90, 190, 200, 0.7);
+  box-shadow: 0 0 0 1px rgba(90, 190, 200, 0.35), 0 10px 28px rgba(0,0,0,.35);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(61, 138, 154, 0.5), transparent 55%),
+    linear-gradient(165deg, rgba(20,40,32,.75), rgba(6,14,12,.98));
+}
+body[data-active-tab="reflection"] .cs-foundation-hero .fh-kicker,
+body[data-active-tab="reflection"] #reality-hero .rh-kicker,
+[data-cs-mounted="reflection"] .cs-foundation-hero .fh-kicker,
+[data-cs-mounted="reflection"] #reality-hero .rh-kicker {
+  color: #9fd4dc;
+}
+/* Adhkār popup matches tab pill */
+body[data-active-tab="reflection"] #cs-tab-adhkar,
+body[data-active-tab="reflection"] .cs-tab-adhkar {
+  border-color: rgba(90, 190, 200, 0.7) !important;
+  background: linear-gradient(165deg, rgba(61, 138, 154, 0.5), rgba(6,14,12,.95)) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4), 0 0 0 1px rgba(90, 190, 200, 0.35) !important;
+}
+body[data-active-tab="reflection"] #cs-tab-adhkar-kicker,
+body[data-active-tab="reflection"] .cs-tab-adhkar-kicker {
+  color: #9fd4dc !important;
+}
+
+
+/* --- action --- */
+body[data-active-tab="action"] {
+  --cs-hero-border: rgba(100, 160, 220, 0.7);
+  --cs-hero-glow: rgba(100, 160, 220, 0.35);
+  --cs-hero-kicker: #a8c8e8;
+  --cs-tab-pill: #3b6ea5;
+  --cs-tab-pill-soft: rgba(59, 110, 165, 0.5);
+}
+body[data-active-tab="action"] .cs-foundation-hero,
+body[data-active-tab="action"] #reality-hero,
+body[data-active-tab="action"] header.cs-tab-hero.cs-hero-standard,
+[data-cs-mounted="action"] .cs-foundation-hero,
+[data-cs-mounted="action"] #reality-hero,
+[data-cs-mounted="action"] header.cs-tab-hero.cs-hero-standard {
+  border-color: rgba(100, 160, 220, 0.7);
+  box-shadow: 0 0 0 1px rgba(100, 160, 220, 0.35), 0 10px 28px rgba(0,0,0,.35);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(59, 110, 165, 0.5), transparent 55%),
+    linear-gradient(165deg, rgba(20,40,32,.75), rgba(6,14,12,.98));
+}
+body[data-active-tab="action"] .cs-foundation-hero .fh-kicker,
+body[data-active-tab="action"] #reality-hero .rh-kicker,
+[data-cs-mounted="action"] .cs-foundation-hero .fh-kicker,
+[data-cs-mounted="action"] #reality-hero .rh-kicker {
+  color: #a8c8e8;
+}
+/* Adhkār popup matches tab pill */
+body[data-active-tab="action"] #cs-tab-adhkar,
+body[data-active-tab="action"] .cs-tab-adhkar {
+  border-color: rgba(100, 160, 220, 0.7) !important;
+  background: linear-gradient(165deg, rgba(59, 110, 165, 0.5), rgba(6,14,12,.95)) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4), 0 0 0 1px rgba(100, 160, 220, 0.35) !important;
+}
+body[data-active-tab="action"] #cs-tab-adhkar-kicker,
+body[data-active-tab="action"] .cs-tab-adhkar-kicker {
+  color: #a8c8e8 !important;
+}
+
+
+/* --- notes --- */
+body[data-active-tab="notes"] {
+  --cs-hero-border: rgba(120, 160, 190, 0.7);
+  --cs-hero-glow: rgba(120, 160, 190, 0.35);
+  --cs-hero-kicker: #b0c8dc;
+  --cs-tab-pill: #4a6d8c;
+  --cs-tab-pill-soft: rgba(74, 109, 140, 0.5);
+}
+body[data-active-tab="notes"] .cs-foundation-hero,
+body[data-active-tab="notes"] #reality-hero,
+body[data-active-tab="notes"] header.cs-tab-hero.cs-hero-standard,
+[data-cs-mounted="notes"] .cs-foundation-hero,
+[data-cs-mounted="notes"] #reality-hero,
+[data-cs-mounted="notes"] header.cs-tab-hero.cs-hero-standard {
+  border-color: rgba(120, 160, 190, 0.7);
+  box-shadow: 0 0 0 1px rgba(120, 160, 190, 0.35), 0 10px 28px rgba(0,0,0,.35);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(74, 109, 140, 0.5), transparent 55%),
+    linear-gradient(165deg, rgba(20,40,32,.75), rgba(6,14,12,.98));
+}
+body[data-active-tab="notes"] .cs-foundation-hero .fh-kicker,
+body[data-active-tab="notes"] #reality-hero .rh-kicker,
+[data-cs-mounted="notes"] .cs-foundation-hero .fh-kicker,
+[data-cs-mounted="notes"] #reality-hero .rh-kicker {
+  color: #b0c8dc;
+}
+/* Adhkār popup matches tab pill */
+body[data-active-tab="notes"] #cs-tab-adhkar,
+body[data-active-tab="notes"] .cs-tab-adhkar {
+  border-color: rgba(120, 160, 190, 0.7) !important;
+  background: linear-gradient(165deg, rgba(74, 109, 140, 0.5), rgba(6,14,12,.95)) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4), 0 0 0 1px rgba(120, 160, 190, 0.35) !important;
+}
+body[data-active-tab="notes"] #cs-tab-adhkar-kicker,
+body[data-active-tab="notes"] .cs-tab-adhkar-kicker {
+  color: #b0c8dc !important;
+}
+
+
+/* --- about --- */
+body[data-active-tab="about"] {
+  --cs-hero-border: rgba(200, 170, 90, 0.7);
+  --cs-hero-glow: rgba(200, 170, 90, 0.35);
+  --cs-hero-kicker: #e0d0a0;
+  --cs-tab-pill: #8a7340;
+  --cs-tab-pill-soft: rgba(138, 115, 64, 0.5);
+}
+body[data-active-tab="about"] .cs-foundation-hero,
+body[data-active-tab="about"] #reality-hero,
+body[data-active-tab="about"] header.cs-tab-hero.cs-hero-standard,
+[data-cs-mounted="about"] .cs-foundation-hero,
+[data-cs-mounted="about"] #reality-hero,
+[data-cs-mounted="about"] header.cs-tab-hero.cs-hero-standard {
+  border-color: rgba(200, 170, 90, 0.7);
+  box-shadow: 0 0 0 1px rgba(200, 170, 90, 0.35), 0 10px 28px rgba(0,0,0,.35);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(138, 115, 64, 0.5), transparent 55%),
+    linear-gradient(165deg, rgba(20,40,32,.75), rgba(6,14,12,.98));
+}
+body[data-active-tab="about"] .cs-foundation-hero .fh-kicker,
+body[data-active-tab="about"] #reality-hero .rh-kicker,
+[data-cs-mounted="about"] .cs-foundation-hero .fh-kicker,
+[data-cs-mounted="about"] #reality-hero .rh-kicker {
+  color: #e0d0a0;
+}
+/* Adhkār popup matches tab pill */
+body[data-active-tab="about"] #cs-tab-adhkar,
+body[data-active-tab="about"] .cs-tab-adhkar {
+  border-color: rgba(200, 170, 90, 0.7) !important;
+  background: linear-gradient(165deg, rgba(138, 115, 64, 0.5), rgba(6,14,12,.95)) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4), 0 0 0 1px rgba(200, 170, 90, 0.35) !important;
+}
+body[data-active-tab="about"] #cs-tab-adhkar-kicker,
+body[data-active-tab="about"] .cs-tab-adhkar-kicker {
+  color: #e0d0a0 !important;
+}
+
+
 .cs-ladder-named {
-  display: grid;
-  gap: 0.4rem;
-  margin-top: 0.55rem;
-  grid-template-columns: minmax(0, 1fr);
+  display: grid; gap: 0.4rem; margin-top: 0.55rem;
+  grid-template-columns: minmax(0,1fr);
   grid-template-areas: "l1" "l2" "l3" "l4" "l5" "l6";
 }
 @media (min-width: 720px) {
   .cs-ladder-named {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
     grid-template-areas: "l1 l2" "l3 l4" "l5 l6";
   }
 }
 .cs-ladder-named .rl-item {
-  min-width: 0;
-  isolation: isolate;
-  contain: layout paint;
-  padding: 0.45rem 0.6rem;
-  border-radius: 12px;
-  border: 1px solid rgba(201, 162, 39, 0.28);
-  background: rgba(0, 0, 0, 0.22);
-  font-size: 0.82rem;
-  line-height: 1.4;
-  color: #e8d5a3;
+  min-width: 0; isolation: isolate; contain: layout paint;
+  padding: 0.45rem 0.6rem; border-radius: 12px;
+  border: 1px solid rgba(201,162,39,.28); background: rgba(0,0,0,.22);
+  font-size: 0.82rem; line-height: 1.4; color: #e8d5a3;
 }
-.cs-ladder-named .rl-item[data-ladder="1"] { grid-area: l1; }
-.cs-ladder-named .rl-item[data-ladder="2"] { grid-area: l2; }
-.cs-ladder-named .rl-item[data-ladder="3"] { grid-area: l3; }
-.cs-ladder-named .rl-item[data-ladder="4"] { grid-area: l4; }
-.cs-ladder-named .rl-item[data-ladder="5"] { grid-area: l5; }
-.cs-ladder-named .rl-item[data-ladder="6"] { grid-area: l6; }
-.cs-ladder-named .rl-item strong { color: #f0e6c8; }
-
+.cs-ladder-named .rl-item[data-ladder="1"]{grid-area:l1}
+.cs-ladder-named .rl-item[data-ladder="2"]{grid-area:l2}
+.cs-ladder-named .rl-item[data-ladder="3"]{grid-area:l3}
+.cs-ladder-named .rl-item[data-ladder="4"]{grid-area:l4}
+.cs-ladder-named .rl-item[data-ladder="5"]{grid-area:l5}
+.cs-ladder-named .rl-item[data-ladder="6"]{grid-area:l6}
 .cs-path-arch-grid {
-  display: grid;
-  gap: 0.55rem;
-  grid-template-columns: minmax(0, 1fr);
+  display: grid; gap: 0.55rem; grid-template-columns: minmax(0,1fr);
   grid-template-areas: "rpa-seeker" "rpa-new" "rpa-daily" "rpa-dai";
 }
 @media (min-width: 720px) {
   .cs-path-arch-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
     grid-template-areas: "rpa-seeker rpa-new" "rpa-daily rpa-dai";
   }
 }
 @media (min-width: 1100px) {
   .cs-path-arch-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0,1fr));
     grid-template-areas: "rpa-seeker rpa-new rpa-daily rpa-dai";
   }
 }
 .cs-path-arch-grid .rpa-card {
-  min-width: 0;
-  isolation: isolate;
-  contain: layout paint;
-  padding: 0.7rem 0.8rem;
-  border-radius: 14px;
-  border: 1px solid rgba(201, 162, 39, 0.32);
-  background: linear-gradient(165deg, rgba(20, 40, 32, 0.55), rgba(6, 14, 12, 0.92));
-  color: #e8d5a3;
-  font-size: 0.82rem;
-  line-height: 1.4;
+  min-width: 0; isolation: isolate; contain: layout paint;
+  padding: 0.7rem 0.8rem; border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.32);
+  background: linear-gradient(165deg, rgba(20,40,32,.55), rgba(6,14,12,.92));
+  color: #e8d5a3; font-size: 0.82rem; line-height: 1.4;
 }
-.cs-path-arch-grid .rpa-card[data-path-track="seeker"] { grid-area: rpa-seeker; }
-.cs-path-arch-grid .rpa-card[data-path-track="new_muslim"] { grid-area: rpa-new; }
-.cs-path-arch-grid .rpa-card[data-path-track="practicing"] { grid-area: rpa-daily; }
-.cs-path-arch-grid .rpa-card[data-path-track="dai"] { grid-area: rpa-dai; }
-.cs-path-arch-grid .rpa-card h3 {
-  margin: 0 0 0.25rem;
-  font-size: 0.95rem;
-  color: #f0e6c8;
-  font-weight: 750;
-}
-.cs-path-align {
-  display: inline-block;
-  margin: 0 0 0.35rem;
-  padding: 0.12rem 0.45rem;
-  border-radius: 999px;
-  border: 1px solid rgba(201, 162, 39, 0.3);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #cfe0d6;
-}
+.cs-path-arch-grid .rpa-card[data-path-track="seeker"]{grid-area:rpa-seeker}
+.cs-path-arch-grid .rpa-card[data-path-track="new_muslim"]{grid-area:rpa-new}
+.cs-path-arch-grid .rpa-card[data-path-track="practicing"]{grid-area:rpa-daily}
+.cs-path-arch-grid .rpa-card[data-path-track="dai"]{grid-area:rpa-dai}
+.cs-path-arch-grid .rpa-card h3{margin:0 0 .25rem;font-size:.95rem;color:#f0e6c8;font-weight:750}
