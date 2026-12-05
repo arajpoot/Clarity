@@ -365,105 +365,110 @@ body[data-active-tab="about"] .cs-tab-adhkar-kicker {
 .cs-path-arch-grid .rpa-card h3{margin:0 0 .25rem;font-size:.95rem;color:#f0e6c8;font-weight:750}
 
 
-/* ===== Top path sleek · H4 · educational only — not a fatwa ===== */
-.cs-path > h2 {
-  margin: 0 0 0.2rem;
-  font-size: 1.05rem;
-}
-.cs-path > p {
-  margin: 0 0 0.55rem;
-  font-size: 0.82rem;
-  opacity: 0.9;
-}
+
+/* ===== Top path housekeeping H5 · educational only — not a fatwa ===== */
+.cs-path > h2 { margin: 0 0 0.2rem; font-size: 1.05rem; }
+.cs-path > p { margin: 0 0 0.5rem; font-size: 0.82rem; opacity: 0.9; }
+
 .cs-path-grid {
   display: grid !important;
-  gap: 0.4rem !important;
+  gap: 0.45rem !important;
   grid-template-columns: 1fr 1fr !important;
+  align-items: stretch;
 }
 @media (min-width: 900px) {
-  .cs-path-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  }
+  .cs-path-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
+
 .cs-path-tile {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
-  gap: 0.15rem !important;
-  padding: 0.45rem 0.55rem !important;
+  gap: 0.25rem !important;
+  padding: 0.55rem 0.65rem !important;
   min-height: 0 !important;
+  max-width: 100%;
   border-radius: 12px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
 }
+
+/* Icon + title on ONE row — title can wrap under without sideways push */
 .cs-path-head {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
+  display: grid !important;
+  grid-template-columns: 1.1rem minmax(0, 1fr) !important;
+  column-gap: 0.4rem !important;
+  align-items: start !important;
+  width: 100%;
   min-width: 0;
 }
 .cs-path-head .cs-path-ico {
-  flex: 0 0 auto;
-  font-size: 0.95rem;
-  line-height: 1;
+  grid-column: 1;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: center;
   opacity: 0.95;
 }
 .cs-path-head strong {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-size: 0.82rem !important;
-  font-weight: 750;
-  line-height: 1.25;
+  grid-column: 2;
   margin: 0 !important;
+  font-size: 0.8rem !important;
+  font-weight: 750;
+  line-height: 1.35 !important;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
-.cs-path-tile > .cs-path-ico { display: none; } /* if not wrapped, hide orphan - head has it */
+
 .cs-path-tile .cs-path-desc {
   margin: 0 !important;
   font-size: 0.72rem !important;
-  line-height: 1.3 !important;
-  opacity: 0.88;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  line-height: 1.35 !important;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
 }
+
 .cs-path-tile .cs-path-tags {
-  margin: 0.1rem 0 0 !important;
+  margin: 0.05rem 0 0 !important;
   font-size: 0.62rem !important;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  opacity: 0.8;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  opacity: 0.85;
+  line-height: 1.3;
+  white-space: normal !important; /* do NOT nowrap — was spilling into next tile */
+  overflow: visible !important;
+  text-overflow: unset !important;
 }
+
 .cs-path-tile .cs-path-curriculum {
-  display: none !important; /* lean on tags + progress card — less height */
+  display: none !important;
 }
+
 .cs-path-tile .cpp-lock-badge {
+  align-self: flex-start;
   margin-top: 0.15rem !important;
-  font-size: 0.6rem !important;
+  font-size: 0.58rem !important;
   padding: 0.08rem 0.35rem !important;
 }
 
-/* Single merged path-status card (progress + focus) */
+/* Merged status card */
 .cs-path-rail-card {
   margin-top: 0.5rem;
-  padding: 0.55rem 0.7rem 0.65rem;
+  padding: 0.6rem 0.75rem 0.7rem;
   border-radius: 14px;
   border: 1px solid rgba(201, 162, 39, 0.35);
   background: linear-gradient(165deg, rgba(12, 28, 22, 0.75), rgba(4, 10, 8, 0.95));
   isolation: isolate;
 }
-#cs-path-progress-p0 {
+
+/* Progress panel lives inside rail card after relocate */
+.cs-path-rail-card #cs-path-progress-p0,
+#cs-path-progress-host #cs-path-progress-p0 {
   margin: 0 !important;
   padding: 0 !important;
   border: none !important;
   background: transparent !important;
   box-shadow: none !important;
-}
-#cs-path-progress-p0 .cpp-plaque {
-  padding: 0 !important;
-  border: none !important;
-  background: transparent !important;
 }
 #cs-path-progress-p0 .cpp-kicker {
   font-size: 0.68rem !important;
@@ -484,18 +489,37 @@ body[data-active-tab="about"] .cs-tab-adhkar-kicker {
   line-height: 1.35;
   color: #cfe0d6;
 }
+#cs-path-progress-p0 .cpp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem !important;
+}
+#cs-path-progress-p0 .cpp-btn {
+  display: inline-block;
+  padding: 0.32rem 0.65rem !important;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  background: rgba(30, 70, 55, 0.55);
+  color: #f0e6c8;
+  font-weight: 700;
+  font-size: 0.75rem !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 2;
+}
+#cs-path-progress-p0 a.cpp-btn {
+  color: #f0e6c8 !important;
+}
+#cs-path-progress-p0 .cpp-btn.soft {
+  background: rgba(0, 0, 0, 0.25);
+}
 #cs-path-progress-p0 .cpp-disc {
   font-size: 0.68rem !important;
   margin: 0.35rem 0 0 !important;
   opacity: 0.85;
-}
-#cs-path-progress-p0 .cpp-actions {
-  margin-top: 0.35rem !important;
-  gap: 0.3rem !important;
-}
-#cs-path-progress-p0 .cpp-btn {
-  padding: 0.28rem 0.6rem !important;
-  font-size: 0.75rem !important;
 }
 
 .cs-path-rail-focus {
@@ -530,23 +554,14 @@ body[data-active-tab="about"] .cs-tab-adhkar-kicker {
   color: #a8b8ae;
 }
 
-/* If old standalone .cs-focus remains, fold it visually */
-section.cs-focus {
-  display: none !important;
-}
+/* Hide legacy standalone focus if any */
+section.cs-focus { display: none !important; }
 
-/* When progress injects after grid (not in host), pull into visual group */
-.cs-path #cs-path-progress-p0 {
+/* Progress inserted after grid (default JS): still style as card; relocate script moves into rail */
+.cs-path > #cs-path-progress-p0 {
   margin-top: 0.5rem !important;
-  padding: 0.55rem 0.7rem !important;
+  padding: 0.6rem 0.75rem !important;
   border-radius: 14px !important;
   border: 1px solid rgba(201, 162, 39, 0.35) !important;
   background: linear-gradient(165deg, rgba(12, 28, 22, 0.75), rgba(4, 10, 8, 0.95)) !important;
-}
-/* If both rail-card and p0 exist, prefer p0 inside rail - hide outer border double */
-.cs-path-rail-card #cs-path-progress-p0 {
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
-  background: transparent !important;
 }
