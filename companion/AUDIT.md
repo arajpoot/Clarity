@@ -1,4 +1,4 @@
-# Audit H2 · GREEN
-- Shell syntax OK · braces balanced · version 20261205H2  
-- Node recovery: reality/action/notes/about storage + query  
-- stripDupBasmala present · foundation CSS rail gold tokens  
+# Hero harmony H3 GREEN
+- One cs-foundation-hero per tab
+- Per-tab hero + adhkar colors via body[data-active-tab]
+- Double heroes removed (cs-tab-hero / second banner)
