@@ -1,10 +1,12 @@
-/*! companion-shell-v1 · tab persist + path-aware mount
+/*! companion-shell-v1 · tab persist hardened 20261205F1
+ * Dual persist: ?tab= + #hash + session + localStorage
+ * Refresh / pageshow restores active tab (not forced to reminder)
  * Educational only — not a fatwa.
  */
 (function (w, d) {
   "use strict";
-  if (w.__COMPANION_SHELL_V1__ === "20261201TAB") return;
-  w.__COMPANION_SHELL_V1__ = "20261201TAB";
+  /* allow upgrade from older shell builds */
+  w.__COMPANION_SHELL_V1__ = "20261205F1";
 
   var TABS = ["reminder", "reality", "reflection", "action", "notes", "about"];
   var PATHS = ["seeker", "new_muslim", "practicing", "dai"];
@@ -13,7 +15,8 @@
   var KEY_PATH = "clarity_gate_v1";
 
   function normalizeTab(id) {
-    id = String(id || "").toLowerCase().replace(/^#/, "");
+    id = String(id || "").toLowerCase().replace(/^#/, "").trim();
+    if (id.indexOf("?") >= 0) id = id.split("?")[0];
     if (id === "journey" || id === "commands" || id === "seerah") id = "reminder";
     if (id === "tajweed" || id === "meme" || id === "callig") id = "action";
     return TABS.indexOf(id) >= 0 ? id : "";
@@ -21,7 +24,7 @@
   function normalizePath(p) {
     p = String(p || "").toLowerCase();
     if (p.indexOf("new") >= 0) return "new_muslim";
-    if (p.indexOf("dai") >= 0 || p.indexOf("da'i") >= 0) return "dai";
+    if (p.indexOf("dai") >= 0 || p.indexOf("da'i") >= 0 || p.indexOf("daʿ") >= 0) return "dai";
     if (p.indexOf("practic") >= 0 || p.indexOf("daily") >= 0) return "practicing";
     if (p.indexOf("seeker") >= 0) return "seeker";
     return PATHS.indexOf(p) >= 0 ? p : "seeker";
@@ -29,7 +32,6 @@
 
   function getPath() {
     try {
-      /* prefer curriculum path key if present */
       var raw = localStorage.getItem("clarity_path_v1");
       if (raw) {
         try {
@@ -37,7 +39,9 @@
           if (o && o.stage) return normalizePath(o.stage);
         } catch (e0) {}
       }
-      return normalizePath(localStorage.getItem(KEY_PATH) || localStorage.getItem("cu_companion_path_v1") || "seeker");
+      return normalizePath(
+        localStorage.getItem(KEY_PATH) || localStorage.getItem("cu_companion_path_v1") || "seeker"
+      );
     } catch (e) {
       return "seeker";
     }
@@ -55,11 +59,16 @@
   }
 
   function getTab() {
-    var h = "";
+    /* 1) query ?tab=  2) hash  3) session  4) local  5) reminder */
     try {
-      h = normalizeTab((w.location.hash || "").replace(/^#/, ""));
-    } catch (e) {}
-    if (h) return h;
+      var u = new URL(w.location.href);
+      var q = normalizeTab(u.searchParams.get("tab") || "");
+      if (q) return q;
+    } catch (e0) {}
+    try {
+      var h = normalizeTab((w.location.hash || "").replace(/^#/, ""));
+      if (h) return h;
+    } catch (e1) {}
     try {
       var s = normalizeTab(sessionStorage.getItem(KEY_TAB_SESSION) || "");
       if (s) return s;
@@ -80,11 +89,25 @@
       sessionStorage.setItem(KEY_TAB_SESSION, tab);
     } catch (e2) {}
     try {
-      var want = "#" + tab;
-      if ((w.location.hash || "") !== want) {
-        history.replaceState(null, "", want);
+      var u = new URL(w.location.href);
+      /* stay on /companion/ path */
+      if (u.pathname.indexOf("/companion") < 0) {
+        u.pathname = "/companion/";
       }
-    } catch (e3) {}
+      u.searchParams.set("tab", tab);
+      u.hash = tab;
+      var next = u.pathname + u.search + "#" + tab;
+      if ((w.location.pathname + w.location.search + w.location.hash) !== next) {
+        history.replaceState({ clarityTab: tab }, "", next);
+      }
+    } catch (e3) {
+      try {
+        history.replaceState({ clarityTab: tab }, "", "?tab=" + encodeURIComponent(tab) + "#" + tab);
+      } catch (e4) {}
+    }
+    try {
+      d.body.setAttribute("data-active-tab", tab);
+    } catch (e5) {}
     return tab;
   }
 
@@ -102,43 +125,28 @@
       btn.classList.toggle("is-active", btn.getAttribute("data-rail-tab") === tab);
     });
 
-    var url = "/companion/tabs/" + tab + "/?path=" + encodeURIComponent(getPath());
+    var url = "/companion/tabs/" + tab + "/?path=" + encodeURIComponent(getPath()) + "&_=" + Date.now();
     status("Loading " + tab + "…");
     return fetch(url, { credentials: "same-origin", cache: "no-cache" })
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.text();
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
       })
       .then(function (html) {
         var doc = new DOMParser().parseFromString(html, "text/html");
         var body = doc.querySelector("[data-cs-tab-body]") || doc.body;
-        mount.innerHTML = "";
         var wrap = d.createElement("div");
         wrap.setAttribute("data-cs-mounted", tab);
-        wrap.innerHTML = body.innerHTML;
+        wrap.innerHTML = body ? body.innerHTML : html;
+        mount.innerHTML = "";
         mount.appendChild(wrap);
         status("");
-        if (w.ClarityContentStreamV2 && typeof w.ClarityContentStreamV2.apply === "function") {
-          try {
-            w.ClarityContentStreamV2.apply(mount, tab, getPath());
-          } catch (e) {}
-        }
-        if (w.ClarityContentStreamV2 && typeof w.ClarityContentStreamV2.paintFocus === "function") {
-          try {
-            w.ClarityContentStreamV2.paintFocus(tab, getPath());
-          } catch (e2) {}
-        }
         try {
-          d.dispatchEvent(new CustomEvent("clarity:tab-mounted", { detail: { tab: tab } }));
-        } catch (e3) {}
-        /* path curriculum owns soft hides — do not let gov force-show */
-        if (w.ClarityPathVisibility && typeof w.ClarityPathVisibility.apply === "function") {
-          setTimeout(function () {
-            try {
-              w.ClarityPathVisibility.apply();
-            } catch (e4) {}
-          }, 40);
-        }
+          d.dispatchEvent(
+            new CustomEvent("clarity:tab-mounted", { detail: { tab: tab, root: wrap } })
+          );
+        } catch (e) {}
+        persistTab(tab);
       })
       .catch(function (err) {
         mount.innerHTML =
@@ -158,22 +166,35 @@
     });
     d.querySelectorAll("[data-cs-path]").forEach(function (btn) {
       btn.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        setPath(btn.getAttribute("data-cs-path"));
-        mountTab(getTab());
-        if (w.ClarityPathVisibility && w.ClarityPathVisibility.apply) {
-          setTimeout(function () {
-            try {
-              w.ClarityPathVisibility.apply();
-            } catch (e) {}
-          }, 60);
-        }
+        /* path progress may own locked tiles; still re-mount current tab */
+        setTimeout(function () {
+          try {
+            setPath(btn.getAttribute("data-cs-path"));
+          } catch (e) {}
+          mountTab(getTab());
+        }, 0);
       });
     });
     w.addEventListener("hashchange", function () {
       mountTab(getTab());
     });
+    w.addEventListener("popstate", function () {
+      mountTab(getTab());
+    });
+    w.addEventListener("pageshow", function (ev) {
+      /* bfcache / mobile refresh restore */
+      var t = getTab();
+      persistTab(t);
+      if ((d.body.getAttribute("data-active-tab") || "") !== t) {
+        mountTab(t);
+      }
+    });
     w.addEventListener("pagehide", function () {
+      try {
+        persistTab(d.body.getAttribute("data-active-tab") || getTab());
+      } catch (e) {}
+    });
+    w.addEventListener("beforeunload", function () {
       try {
         persistTab(d.body.getAttribute("data-active-tab") || getTab());
       } catch (e) {}
@@ -194,7 +215,8 @@
     getTab: getTab,
     getPath: getPath,
     setPath: setPath,
-    persistTab: persistTab
+    persistTab: persistTab,
+    version: "20261205F1"
   };
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
