@@ -480,6 +480,133 @@
 #rp-path-focus-wrap .rp-path-focus { margin-bottom: 0.35rem; }
 </style>
 
+<style id="rp-path-named-grid-css">
+/* Named-area path isolation · in-tab middle ground · educational only — not a fatwa */
+
+/* ---- Path curriculum syllabus grid (true section isolation) ---- */
+#rp-path-viewer .rps-grid {
+  display: grid;
+  gap: 0.65rem;
+  align-items: stretch;
+  /* mobile: one column, named rows */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "path-seeker"
+    "path-new"
+    "path-daily"
+    "path-dai";
+}
+@media (min-width: 720px) {
+  #rp-path-viewer .rps-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "path-seeker path-new"
+      "path-daily  path-dai";
+  }
+}
+@media (min-width: 1100px) {
+  #rp-path-viewer .rps-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "path-seeker path-new path-daily path-dai";
+  }
+}
+
+#rp-path-viewer .rps-card {
+  min-width: 0;
+  isolation: isolate;
+  contain: layout paint;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+#rp-path-viewer .rps-card[data-path-track="seeker"]     { grid-area: path-seeker; }
+#rp-path-viewer .rps-card[data-path-track="new_muslim"] { grid-area: path-new; }
+#rp-path-viewer .rps-card[data-path-track="practicing"] { grid-area: path-daily; }
+#rp-path-viewer .rps-card[data-path-track="dai"]        { grid-area: path-dai; }
+
+/* Single-path view: keep named slot, hide others without breaking grid template */
+#rp-path-viewer #rpv-seeker:checked ~ .rps-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "path-seeker";
+}
+#rp-path-viewer #rpv-new:checked ~ .rps-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "path-new";
+}
+#rp-path-viewer #rpv-daily:checked ~ .rps-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "path-daily";
+}
+#rp-path-viewer #rpv-dai:checked ~ .rps-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "path-dai";
+}
+
+/* ---- Optional: focus strips stacked as named band ---- */
+#rp-path-focus-wrap {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "focus-seeker"
+    "focus-new"
+    "focus-daily"
+    "focus-dai";
+  margin: 0.5rem 0 0.75rem;
+}
+#rp-path-focus-wrap .rp-path-focus { min-width: 0; isolation: isolate; }
+#rp-focus-seeker     { grid-area: focus-seeker; }
+#rp-focus-new-muslim { grid-area: focus-new; }
+#rp-focus-practicing { grid-area: focus-daily; }
+#rp-focus-dai        { grid-area: focus-dai; }
+
+/* ---- Path map four doors (if present as cards inside curriculum) ---- */
+#rp-path-curriculum .rp-path {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "door-seeker"
+    "door-new"
+    "door-daily"
+    "door-dai";
+}
+@media (min-width: 720px) {
+  #rp-path-curriculum .rp-path {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "door-seeker door-new"
+      "door-daily  door-dai";
+  }
+}
+@media (min-width: 1100px) {
+  #rp-path-curriculum .rp-path {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "door-seeker door-new door-daily door-dai";
+  }
+}
+#rp-path-curriculum .rp-path-card {
+  min-width: 0;
+  isolation: isolate;
+  contain: layout paint;
+  box-sizing: border-box;
+}
+/* Map by title text order via nth-child as stable fallback */
+#rp-path-curriculum .rp-path-card:nth-child(1) { grid-area: door-seeker; }
+#rp-path-curriculum .rp-path-card:nth-child(2) { grid-area: door-new; }
+#rp-path-curriculum .rp-path-card:nth-child(3) { grid-area: door-daily; }
+#rp-path-curriculum .rp-path-card:nth-child(4) { grid-area: door-dai; }
+</style>
+
+<style id="rp-path-named-doors-css">
+#rp-path-curriculum .rp-path-card[data-path-track="seeker"]     { grid-area: door-seeker; }
+#rp-path-curriculum .rp-path-card[data-path-track="new_muslim"] { grid-area: door-new; }
+#rp-path-curriculum .rp-path-card[data-path-track="practicing"] { grid-area: door-daily; }
+#rp-path-curriculum .rp-path-card[data-path-track="dai"]        { grid-area: door-dai; }
+</style>
+
+
+
 
 </style>
 <link rel="stylesheet" href="/companion/assets/companion-reminder-harmony-r3o.css?v=20261130R3R"/>
@@ -1221,10 +1348,10 @@ section.cs-plaque{margin-bottom:.65rem}
     </div>
   </div>
   <div class="rp-path">
-    <div class="rp-path-card"><p class="rp-path-title">Seeker · Wake the heart</p><p class="rp-path-body">Remember death. Send small light ahead. No overwhelm. Soul audit · short reminders · seerah spark</p></div>
-    <div class="rp-path-card"><p class="rp-path-title">New Muslim · Establish pillars</p><p class="rp-path-body">Wudu, salah, short surahs, clear belief — stability first. Prayer · purification · basic fiqh · gentle path</p></div>
-    <div class="rp-path-card"><p class="rp-path-title">Daily Muslim · Craft &amp; consistency</p><p class="rp-path-body">Habits that outlive you: Qurʾān craft, character, weekly review. Tajweed · calligraphy · deed ledger · seerah home</p></div>
-    <div class="rp-path-card"><p class="rp-path-title">Aspiring Daʿī · Transmit light</p><p class="rp-path-body">Teach with adab. Guard sources. Leave beneficial knowledge. Dawah tools · critical study · family legacy</p></div>
+    <div class="rp-path-card" data-path-track="seeker"><p class="rp-path-title">Seeker · Wake the heart</p><p class="rp-path-body">Remember death. Send small light ahead. No overwhelm. Soul audit · short reminders · seerah spark</p></div>
+    <div class="rp-path-card" data-path-track="new_muslim"><p class="rp-path-title">New Muslim · Establish pillars</p><p class="rp-path-body">Wudu, salah, short surahs, clear belief — stability first. Prayer · purification · basic fiqh · gentle path</p></div>
+    <div class="rp-path-card" data-path-track="practicing"><p class="rp-path-title">Daily Muslim · Craft &amp; consistency</p><p class="rp-path-body">Habits that outlive you: Qurʾān craft, character, weekly review. Tajweed · calligraphy · deed ledger · seerah home</p></div>
+    <div class="rp-path-card" data-path-track="dai"><p class="rp-path-title">Aspiring Daʿī · Transmit light</p><p class="rp-path-body">Teach with adab. Guard sources. Leave beneficial knowledge. Dawah tools · critical study · family legacy</p></div>
   </div>
 
   
