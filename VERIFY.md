@@ -1,35 +1,28 @@
-# Live verification report (2026-12-04)
+# Live verify report · path curriculum (2026-12-05)
 
-## Static crawl (cache-busted)
-- Live `tabs/reminder/index.html` **===** package v3 (same SHA, 180707 bytes).
-- Markers present in live HTML: `rp-yt-fold-play-js`, `quiz-seeker-advance` (1), `rp-char-taj-fold`, `data-src` YT, `__RP_REMINDER_BOOT_V1__`.
+## Crawl (cache-busted)
+- Live `tabs/reminder/index.html` **===** path-syllabus package (sha match, 181265 B) at first check.
+- Markers present in **mount fragment**: `rp-path-syllabus`, 4× `rps-card`, `rp-path-focus-wrap`, 4× `data-cs-path-only`.
 
-## Why UI looked "unchanged"
-Live shell loads **`companion-shell-v1.js`**, which mounts tabs as:
+**Deployment of syllabus markup: GREEN.**
 
-```js
-wrap.innerHTML = body.innerHTML
-```
+## Why rail path switch did not “verify” on device
+1. **Enrichment hold / soft visibility** — primary Reminder plaques stay open on every door; modules do not swap away.
+2. **All four syllabus cards were always listed** under Path curriculum (full map) — switching Seeker→Daʿī did not hide three outlines.
+3. **`data-cs-path-only` is treated by path-visibility as a minimum stage**, not exclusive membership — on **Daʿī / unlockedAll**, every focus strip can show together.
+4. Focus tip text in the shell bar (`cs-focus-msg`) may change while the **card body looks the same**.
 
-**Inline `<script>` inside the Reminder tab is NOT executed** after mount.  
-`companion-super-mount-v1.js` has `runScripts`, but it is **not** on the live shell index.
+So live not “feeling different” ≠ file missing; the **interaction model** did not isolate one curriculum at a time.
 
-So tab-only JS (boot, YT fold play, seeker once) never ran in the browser.
+## Fix in this pack (path-verify)
+In-tab **Path viewer pills** (CSS-only, no tab JS):
+- All four | ① Seeker | ② New Muslim | ③ Daily | ④ Daʿī  
+Tap one → **only that path’s deep outline** displays. Verifiable on direct tab URL and in shell.
 
-## Live sim limitation
-Headless Chrome CDP was SIGTERM'd in this environment; verification is from HTTP identity + shell source analysis.
+## Smoke
+1. Reminder → Path curriculum · four doors  
+2. Tap **① Seeker** → only Seeker outline  
+3. Tap **④ Aspiring Daʿī** → only Daʿī outline  
+4. Tap **All four** → full map  
 
-## Fix in this package
-1. Keep Reminder **v3 markup** (seeker, folds, taj iframe).
-2. Add **`rp-reminder-shell-runtime-v1`** to **`companion/index.html`** so logic runs in the shell after `clarity:tab-mounted` / mount mutations.
-
-## Deploy both
-```
-companion/index.html
-companion/tabs/reminder/index.html
-```
-Purge CDN + unregister SW if needed + hard close.
-
-```js
-__RP_REMINDER_SHELL_RUNTIME__  // "20261204R1"
-```
+Educational only — not a fatwa · not a grade of īmān.
