@@ -385,49 +385,74 @@ section.cs-plaque{margin-bottom:.65rem}
 <article data-cs-tab-body data-tab="reminder" class="cs-rich-tab cs-rich-reminder">
 
 <style id="rp-tab-only-css">
-/* Reminder tab-only · no script required · educational only — not a fatwa */
+/* Tab-only · CSS accordion (works under shell innerHTML) · educational only — not a fatwa */
 
-/* One Seeker path card */
 #fiqh-quiz-card #quiz-seeker-advance {
   display: block !important;
   visibility: visible !important;
-  margin: 0.5rem 0 0.75rem;
+  margin: 0.55rem 0 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.42);
+  background: linear-gradient(165deg, rgba(30,70,55,.45), rgba(8,20,14,.9));
 }
 #fiqh-quiz-card .quiz-seeker-card:not(#quiz-seeker-advance) {
   display: none !important;
   height: 0 !important;
+  overflow: hidden !important;
   margin: 0 !important;
   padding: 0 !important;
-  overflow: hidden !important;
   border: 0 !important;
 }
 
-/* Tajalliyāt in Prophetic character — always visible, playable iframe */
-#rp-char-tajalliyat,
-#rp-char .char-tajalliyat {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  margin-top: 0.75rem;
-  padding-top: 0.55rem;
-  border-top: 1px solid rgba(201, 162, 39, 0.28);
+/* Checkbox fold — no JS, works when mounted via innerHTML */
+.rp-yt-acc { margin: 0.55rem 0; }
+.rp-yt-acc > input.rp-yt-cb {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
 }
-#rp-char-tajalliyat .lecture-frame,
-#rp-char-taj-fold .lecture-frame {
+.rp-yt-acc > label.rp-yt-lab {
+  display: block;
+  cursor: pointer;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201,162,39,.4);
+  background: rgba(0,0,0,.32);
+  color: #e8d5a3;
+  font-weight: 700;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rp-yt-acc > label.rp-yt-lab::before {
+  content: "▶ ";
+  opacity: 0.9;
+}
+.rp-yt-acc > input.rp-yt-cb:checked + label.rp-yt-lab::before {
+  content: "▼ ";
+}
+.rp-yt-acc > .rp-yt-panel {
+  display: none;
+  margin-top: 0.45rem;
+}
+.rp-yt-acc > input.rp-yt-cb:checked + label.rp-yt-lab + .rp-yt-panel {
+  display: block;
+}
+.rp-yt-frame {
   position: relative !important;
-  display: block !important;
   width: 100% !important;
   aspect-ratio: 16 / 9;
-  min-height: 220px;
-  max-height: none !important;
+  min-height: 200px;
   overflow: hidden !important;
-  border-radius: 14px;
-  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 12px;
   background: #000;
-  margin-top: 0.4rem;
+  border: 1px solid rgba(201,162,39,.28);
 }
-#rp-char-tajalliyat iframe,
-#rp-char-taj-iframe {
+.rp-yt-frame iframe {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -437,37 +462,32 @@ section.cs-plaque{margin-bottom:.65rem}
   background: #000 !important;
 }
 
-/* Tafsīr folds: summary pill always available; body contained */
-details.ts-yt-fold {
-  margin: 0.5rem 0;
-}
-details.ts-yt-fold > summary.cef-summary {
+/* Character Tajalliyāt — always open/visible (matches direct-tab UI you liked) */
+#rp-char-tajalliyat,
+#rp-char .char-tajalliyat {
   display: block !important;
-  cursor: pointer;
-  list-style: none;
-  padding: 0.4rem 0.65rem;
-  border-radius: 10px;
-  border: 1px solid rgba(201, 162, 39, 0.35);
-  background: rgba(0, 0, 0, 0.3);
-  color: #e8d5a3;
-  font-weight: 650;
-  position: relative;
-  z-index: 2;
+  visibility: visible !important;
+  opacity: 1 !important;
+  margin-top: 0.85rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(201,162,39,.28);
 }
-details.ts-yt-fold > summary.cef-summary::-webkit-details-marker { display: none; }
-details.ts-yt-fold .ts-yt-fold-body {
-  margin-top: 0.4rem;
-}
-details.ts-yt-fold .ts-yt-frame {
+#rp-char-tajalliyat .rp-yt-frame,
+#rp-char-tajalliyat .lecture-frame {
   position: relative !important;
+  display: block !important;
   width: 100% !important;
   aspect-ratio: 16 / 9;
-  min-height: 180px;
+  min-height: 220px;
+  max-height: none !important;
   overflow: hidden !important;
-  border-radius: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.45);
   background: #000;
+  margin: 0.4rem 0;
 }
-details.ts-yt-fold .ts-yt-frame iframe {
+#rp-char-tajalliyat iframe,
+#rp-char-taj-iframe {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -475,17 +495,13 @@ details.ts-yt-fold .ts-yt-frame iframe {
   border: 0 !important;
   display: block !important;
 }
-/* Closed fold: hide body via details UA + explicit rule on body wrapper only (not iframe display:none) */
-details.ts-yt-fold:not([open]) > .ts-yt-fold-body {
-  display: none;
-}
-details.ts-yt-fold[open] > .ts-yt-fold-body {
-  display: block;
-}
-#tafseer-studio-card {
-  overflow: visible;
-}
+
+#tafseer-studio-card { overflow: visible; }
 </style>
+
+
+
+
 
 
 
@@ -944,25 +960,9 @@ details.ts-yt-fold[open] > .ts-yt-fold-body {
     <h3 class="ts-subh">Featured series embeds</h3>
     <p class="ts-kicker">Start with Fātiḥah · then course orientation · then full channel playlists</p>
     <div class="ts-yt-grid">
-      <details class="clarity-embed-fold ts-yt-fold" style="margin:.5rem 0"><summary class="cef-summary" style="cursor:pointer;list-style:none;padding:.4rem .65rem;border-radius:10px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.3);color:#e8d5a3;font-weight:650">▶ Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3 · tap to expand/collapse</summary><div class="ts-yt-fold-body" style="margin-top:.4rem"><figure class="ts-yt">
-        <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3</figcaption>
-        <div class="ts-yt-frame">
-          <iframe src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew" title="Tafsir Fatiha 1-3 Ustazah Najiha Hashmi" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-      </figure></div></details>
-      <details class="clarity-embed-fold ts-yt-fold" style="margin:.5rem 0"><summary class="cef-summary" style="cursor:pointer;list-style:none;padding:.4rem .65rem;border-radius:10px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.3);color:#e8d5a3;font-weight:650">▶ Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7 · tap to expand/collapse</summary><div class="ts-yt-fold-body" style="margin-top:.4rem"><figure class="ts-yt">
-        <figcaption>Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7</figcaption>
-        <div class="ts-yt-frame">
-          <iframe src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM" title="Tafsir Fatiha 4-7 Ustazah Najiha Hashmi" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-      </figure></div></details>
-      <details class="clarity-embed-fold ts-yt-fold" style="margin:.5rem 0"><summary class="cef-summary" style="cursor:pointer;list-style:none;padding:.4rem .65rem;border-radius:10px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.3);color:#e8d5a3;font-weight:650">▶ Class orientation · Tafseer Courses 2025 · tap to expand/collapse</summary><div class="ts-yt-fold-body" style="margin-top:.4rem"><figure class="ts-yt">
-        <figcaption>Class orientation · Tafseer Courses 2025</figcaption>
-        <div class="ts-yt-frame">
-          <iframe src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc?rel=0&modestbranding=1" title="Class orientation · Tafseer Courses 2025" loading="lazy" style="display:block;width:100%;min-height:200px;aspect-ratio:16/9;border:0;background:#000;border-radius:12px" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          <p class="edu-chip"><a href="https://www.youtube.com/watch?v=ZZanI2sDDEc" target="_blank" rel="noopener noreferrer">Open lecture on YouTube</a> · educational only</p>
-        </div>
-      </figure></div></details>
+      <div class="rp-yt-acc"><input type="checkbox" class="rp-yt-cb" id="rp-yt-acc-1"><label class="rp-yt-lab" for="rp-yt-acc-1">Tafsīr Sūrah al-Fātiḥah · Āyāt 1–3</label><div class="rp-yt-panel"><div class="rp-yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/lASaveBQ3Ew" title="Tafsir Fatiha 1-3 Ustazah Najiha Hashmi" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></div><p class="edu-chip" style="margin:.35rem 0 0"><a href="https://www.youtube.com/watch?v=lASaveBQ3Ew" target="_blank" rel="noopener noreferrer">Open on YouTube</a> · educational only</p></div></div>
+      <div class="rp-yt-acc"><input type="checkbox" class="rp-yt-cb" id="rp-yt-acc-2"><label class="rp-yt-lab" for="rp-yt-acc-2">Tafsīr Sūrah al-Fātiḥah · Āyāt 4–7</label><div class="rp-yt-panel"><div class="rp-yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/MPui7HkjFgM" title="Tafsir Fatiha 4-7 Ustazah Najiha Hashmi" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></div><p class="edu-chip" style="margin:.35rem 0 0"><a href="https://www.youtube.com/watch?v=MPui7HkjFgM" target="_blank" rel="noopener noreferrer">Open on YouTube</a> · educational only</p></div></div>
+      <div class="rp-yt-acc"><input type="checkbox" class="rp-yt-cb" id="rp-yt-acc-3"><label class="rp-yt-lab" for="rp-yt-acc-3">Class orientation · Tafseer Courses 2025</label><div class="rp-yt-panel"><div class="rp-yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/ZZanI2sDDEc?rel=0&modestbranding=1" title="Class orientation · Tafseer Courses 2025" loading="lazy" style="display:block;width:100%;min-height:200px;aspect-ratio:16/9;border:0;background:#000;border-radius:12px" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></div><p class="edu-chip" style="margin:.35rem 0 0"><a href="https://www.youtube.com/watch?v=ZZanI2sDDEc" target="_blank" rel="noopener noreferrer">Open on YouTube</a> · educational only</p></div></div>
     </div>
 
     <div class="ts-actions" style="margin-top:0.75rem;flex-wrap:wrap;gap:0.4rem;display:flex">
@@ -1137,30 +1137,23 @@ details.ts-yt-fold[open] > .ts-yt-fold-body {
 
 
   
-<div class="char-tajalliyat" id="rp-char-tajalliyat" data-anchor="tajalliyat-in-character" data-path-min="seeker" style="display:block;visibility:visible;margin-top:.75rem">
+
+<div class="char-tajalliyat" id="rp-char-tajalliyat" data-anchor="tajalliyat-in-character" data-path-min="seeker">
   <h3 class="ts-subh" style="margin:0.85rem 0 0.3rem;font-size:1rem;color:#f0e6c8">🎧 Tajalliyāt-e-Nubuwwat · entry</h3>
   <p class="rp-meta" style="margin:0 0 0.4rem">Dr. Farhat Hashmi — introduction. Anchored in Character so it is not lost on upgrades. Educational only — not a fatwa.</p>
-  <details class="clarity-embed-fold" id="rp-char-taj-fold" open>
-    <summary class="cef-summary" style="cursor:pointer;list-style:none;padding:.45rem .65rem;border-radius:10px;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.35);color:#e8d5a3;font-weight:700">
-      ▶ Tajalliyāt introduction · tap to collapse/expand
-    </summary>
-    <div class="lecture-frame" style="display:block;width:100%;margin-top:.45rem;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,39,.45);background:#0a0a0a;min-height:240px;aspect-ratio:16/9;position:relative">
-      <iframe
-        id="rp-char-taj-iframe"
-        title="Tajalliyat-e-Nabuwat introduction — Dr. Farhat Hashmi"
-        src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1&playsinline=1"
-        loading="eager"
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin"
-        style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000"></iframe>
-    </div>
-  </details>
+  <div class="rp-yt-frame lecture-frame">
+    <iframe id="rp-char-taj-iframe" title="Tajalliyat-e-Nabuwat introduction — Dr. Farhat Hashmi"
+      src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1&playsinline=1"
+      loading="eager"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
   <p class="edu-chip" style="margin-top:0.4rem">
     <a href="https://www.youtube.com/watch?v=s17YH8xrCS8" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
     · verify independently · not a fatwa
   </p>
 </div>
+
 
 
 </section>
@@ -1209,6 +1202,8 @@ details.ts-yt-fold[open] > .ts-yt-fold-body {
 
 
   
+
+
 
 
 <div id="quiz-seeker-advance" class="quiz-seeker-card" data-harden="quiz-seeker-v1">
