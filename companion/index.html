@@ -252,19 +252,20 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 .cs-path-tile {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   text-align: left;
-  gap: 0.35rem;
-  padding: 0.75rem 0.85rem;
-  border-radius: 14px;
+  gap: 0.25rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
   border: 1px solid rgba(201,162,39,.32);
   background: linear-gradient(165deg, rgba(18,36,28,.7), rgba(6,12,10,.95));
   color: #e8d5a3;
-  min-height: 8.5rem;
+  min-height: 0;
   isolation: isolate;
   position: relative;
   z-index: 1;
-  transition: border-color .15s ease, box-shadow .15s ease;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 .cs-path-tile.is-active {
   border-color: rgba(212,175,55,.85);
@@ -329,7 +330,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 }
 </style>
 
-<link rel="stylesheet" href="/companion/assets/companion-foundation-v1.css?v=20261205H4"/>
+<link rel="stylesheet" href="/companion/assets/companion-foundation-v1.css?v=20261205H5"/>
 </head>
 
 <script>
@@ -807,6 +808,112 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
   var host = d.querySelector(".cs-path-grid");
   if (host && w.MutationObserver) {
     new MutationObserver(function(){ setTimeout(run, 30); }).observe(host.parentElement || host, { childList: true, subtree: true });
+  }
+})(window, document);
+</script>
+
+
+<script id="cs-path-hk-v1">
+/*! Path housekeeping · relocate progress into rail card · fix rite links · educational only */
+(function (w, d) {
+  "use strict";
+  if (w.__CS_PATH_HK_V1__ === "20261205H5") return;
+  w.__CS_PATH_HK_V1__ = "20261205H5";
+
+  var RITE = {
+    quiz: "https://clarity-dawah.fyi/craft/quiz/?from=path&rite=seeker",
+    tajweed: "https://clarity-dawah.fyi/craft/tajweed/?from=path&rite=basic",
+    meme: "https://clarity-dawah.fyi/craft/meme/?from=path&rite=dai",
+    fallback: "https://clarity-dawah.fyi/companion/?tab=reminder&focus=quiz&from=path&rite=seeker"
+  };
+
+  function relocateProgress() {
+    var panel = d.getElementById("cs-path-progress-p0");
+    var host = d.getElementById("cs-path-progress-host");
+    var rail = d.getElementById("cs-path-rail-card");
+    if (!panel) return;
+    if (host && panel.parentNode !== host) {
+      host.appendChild(panel);
+    } else if (rail && host && !host.contains(panel) && panel.parentNode !== rail) {
+      host.appendChild(panel);
+    }
+  }
+
+  function fixRiteLinks() {
+    var actions = d.getElementById("cpp-actions");
+    if (!actions) return;
+    actions.querySelectorAll("a.cpp-btn").forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      if (/\/craft\/quiz/i.test(href)) a.setAttribute("href", RITE.quiz);
+      if (/\/craft\/tajweed/i.test(href)) a.setAttribute("href", RITE.tajweed);
+      if (/\/craft\/meme/i.test(href)) a.setAttribute("href", RITE.meme);
+      a.setAttribute("target", "_self");
+      a.style.pointerEvents = "auto";
+      if (!a.__hkNav) {
+        a.__hkNav = true;
+        a.addEventListener(
+          "click",
+          function (ev) {
+            var url = a.getAttribute("href");
+            if (!url) return;
+            /* stop path tile handlers from eating the click */
+            ev.stopPropagation();
+            /* allow default; force if blocked */
+            setTimeout(function () {
+              if (d.visibilityState === "visible" && String(w.location.href).indexOf("/craft/") < 0) {
+                try {
+                  w.location.assign(url);
+                } catch (e) {
+                  w.location.href = url;
+                }
+              }
+            }, 120);
+          },
+          true
+        );
+      }
+    });
+    if (!actions.querySelector("[data-path-fallback-quiz]") && actions.querySelector("a.cpp-btn")) {
+      var fb = d.createElement("a");
+      fb.className = "cpp-btn soft";
+      fb.setAttribute("data-path-fallback-quiz", "1");
+      fb.href = RITE.fallback;
+      fb.textContent = "Open quiz via Companion (fallback)";
+      actions.appendChild(fb);
+    }
+  }
+
+  function run() {
+    try {
+      relocateProgress();
+    } catch (e) {}
+    try {
+      fixRiteLinks();
+    } catch (e2) {}
+  }
+
+  [0, 80, 250, 600, 1500].forEach(function (ms) {
+    setTimeout(run, ms);
+  });
+  d.addEventListener("clarity:path-stage", function () {
+    setTimeout(run, 40);
+  });
+  d.addEventListener("clarity:tab-mounted", function () {
+    setTimeout(run, 40);
+  });
+  d.addEventListener(
+    "click",
+    function (ev) {
+      var t = ev.target && ev.target.closest && ev.target.closest("#cpp-actions, [data-cs-path], #cs-path-progress-p0");
+      if (t) setTimeout(run, 50);
+    },
+    true
+  );
+  var grid = d.querySelector(".cs-path-grid");
+  if (grid && grid.parentNode && w.MutationObserver) {
+    new MutationObserver(function () {
+      setTimeout(run, 30);
+    }).observe(grid.parentNode, { childList: true, subtree: true });
   }
 })(window, document);
 </script>
