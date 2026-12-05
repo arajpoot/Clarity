@@ -1,10 +1,14 @@
-# Named-area path isolation · Reminder tab only
+# Reality foundation · middle-ground model (tab only)
 
-Middle ground: CSS Grid **named areas** inside the tab (not shell path-tile JS).
+**File:** `companion/tabs/reality/index.html`
 
-- Syllabus cards → `path-seeker | path-new | path-daily | path-dai`
-- Curriculum door cards → `door-seeker | door-new | door-daily | door-dai`
-- `minmax(0,1fr)` + `isolation: isolate` + `contain: layout paint`
-- Viewer pills still filter one path; template areas collapse to that single slot
+## Restored / solidified
+1. **Hero banner** — Bismillah + Reality title + educational frame (in-tab)
+2. **Hierarchy ladder** — L1–L6 as **named CSS grid areas** (stable slots)
+3. **Learning path architecture** — four-door Reality syllabus (Seeker · New Muslim · Daily · Daʿī) with named areas
+4. **Path-align badges** + **data-arch-level** stamps on major plaques
+5. **No section removal** — enrichment hold; modules stay on the shelf
 
-Deploy: `companion/tabs/reminder/index.html` only.
+Deploy · purge CDN · hard-close · open Companion → Reality.
+
+Educational only — not a fatwa · not a grade of īmān.
