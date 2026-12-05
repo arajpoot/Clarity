@@ -1,19 +1,14 @@
-# Path harden · isolation + quiz rite link
+# Reality foundation · middle-ground model (tab only)
 
-## Issues (from live)
-1. Script fight when forcing **Seeker** / tapping locked path tiles (multiple path listeners).
-2. **Preview rite · Craft · Quiz (seeker bank)** fails when advancing (next door selected/locked).
-3. Path tiles lacked isolated curriculum summaries.
+**File:** `companion/tabs/reality/index.html`
 
-## Package
-| File | Change |
-|------|--------|
-| `companion/index.html` | Path tile isolation CSS; curriculum line on each door; `__CS_PATH_HARDEN_V1__` restores absolute Craft quiz/tajweed/meme links + Companion fallback; soft-lock tile clicks de-conflicted |
-| `companion/tabs/reminder/index.html` | Current live Reminder (path syllabus) |
+## Restored / solidified
+1. **Hero banner** — Bismillah + Reality title + educational frame (in-tab)
+2. **Hierarchy ladder** — L1–L6 as **named CSS grid areas** (stable slots)
+3. **Learning path architecture** — four-door Reality syllabus (Seeker · New Muslim · Daily · Daʿī) with named areas
+4. **Path-align badges** + **data-arch-level** stamps on major plaques
+5. **No section removal** — enrichment hold; modules stay on the shelf
 
-## Smoke
-1. Companion · Seeker active → **Preview rite · Craft · Quiz** opens `clarity-dawah.fyi/craft/quiz/?from=path&rite=seeker`  
-2. If needed, **Open quiz via Companion (fallback)**  
-3. Locked tiles show message without UI thrash; **Study without path lock** still works  
+Deploy · purge CDN · hard-close · open Companion → Reality.
 
 Educational only — not a fatwa · not a grade of īmān.
