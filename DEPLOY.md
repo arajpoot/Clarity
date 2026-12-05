@@ -1,14 +1,12 @@
-# Reminder tab-only v3
+# Reminder tab-only v4 — Tafsīr script-leak fix
 
-**File only:** `companion/tabs/reminder/index.html`
+**File:** `companion/tabs/reminder/index.html` only
 
-## Fixes vs v2 feedback
-1. **Tafsīr embeds** — accordion removed (did not open reliably in shell). **All three** lecture players are **always visible** with titles:
-   - Fātiḥah Āyāt 1–3  
-   - Fātiḥah Āyāt 4–7  
-   - Class orientation · Tafseer Courses 2025  
-2. **Tajalliyāt** — still under Prophetic character, always-visible player (`s17YH8xrCS8`).
-3. **Character card** — trait text re-enriched (title, ḥadīth, ponder, Sunnah link).
-4. Still **tab HTML only** (CSS + markup; no tab scripts).
+## Fix
+- Removed **all** inline `onclick="…"` handlers from Tafsīr studio (those were the visible “script leaks”).
+- Tabs are **CSS-only** radio + label (works under shell `innerHTML`, no tab JS).
+- **Three** lecture embeds always visible under the studio (Fātiḥah 1–3, 4–7, Class orientation).
+- Teacher shelf restored with playlist/channel links.
+- Character Tajalliyāt + Seeker one-card kept.
 
-Deploy · purge CDN · fully close Edge · reopen Reminder.
+Deploy · purge CDN · fully close Edge · reopen.
