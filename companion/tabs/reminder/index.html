@@ -446,6 +446,41 @@
 .rp-path-align[data-align="dai"] { border-color: rgba(212,175,55,.7); color: #f6f1e7; }
 </style>
 
+<style id="rp-path-viewer-css">
+/* In-tab path syllabus viewer · verifies curriculum per door without shell path state · educational only */
+#rp-path-viewer { margin: 0.5rem 0 0.75rem; }
+#rp-path-viewer > input.rpv-rad {
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+}
+#rp-path-viewer .rpv-labs {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.35rem 0 0.5rem;
+}
+#rp-path-viewer .rpv-labs label {
+  cursor: pointer; padding: 0.35rem 0.7rem; border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.4); background: rgba(0,0,0,.28);
+  color: #e8d5a3; font-size: 0.8rem; font-weight: 750; user-select: none;
+}
+#rp-path-viewer #rpv-all:checked ~ .rpv-labs label[for="rpv-all"],
+#rp-path-viewer #rpv-seeker:checked ~ .rpv-labs label[for="rpv-seeker"],
+#rp-path-viewer #rpv-new:checked ~ .rpv-labs label[for="rpv-new"],
+#rp-path-viewer #rpv-daily:checked ~ .rpv-labs label[for="rpv-daily"],
+#rp-path-viewer #rpv-dai:checked ~ .rpv-labs label[for="rpv-dai"] {
+  border-color: rgba(212,175,55,.85); background: rgba(40,80,55,.55); color: #f6f1e7;
+}
+#rp-path-viewer .rps-card { display: none; }
+#rp-path-viewer #rpv-all:checked ~ .rps-grid .rps-card { display: block; }
+#rp-path-viewer #rpv-seeker:checked ~ .rps-grid .rps-card[data-path-track="seeker"] { display: block; }
+#rp-path-viewer #rpv-new:checked ~ .rps-grid .rps-card[data-path-track="new_muslim"] { display: block; }
+#rp-path-viewer #rpv-daily:checked ~ .rps-grid .rps-card[data-path-track="practicing"] { display: block; }
+#rp-path-viewer #rpv-dai:checked ~ .rps-grid .rps-card[data-path-track="dai"] { display: block; }
+#rp-path-viewer .rpv-hint {
+  margin: 0 0 0.4rem; font-size: 0.8rem; color: #cfe0d6; opacity: 0.95;
+}
+/* Focus strips: show all lightly when governance shows all; stack cleanly */
+#rp-path-focus-wrap .rp-path-focus { margin-bottom: 0.35rem; }
+</style>
+
+
 </style>
 <link rel="stylesheet" href="/companion/assets/companion-reminder-harmony-r3o.css?v=20261130R3R"/>
 <link rel="stylesheet" href="/companion/assets/companion-asma-enrich-v1.css?v=20261201ASMA3"/>
@@ -1192,11 +1227,25 @@ section.cs-plaque{margin-bottom:.65rem}
     <div class="rp-path-card"><p class="rp-path-title">Aspiring Daʿī · Transmit light</p><p class="rp-path-body">Teach with adab. Guard sources. Leave beneficial knowledge. Dawah tools · critical study · family legacy</p></div>
   </div>
 
-  <div class="rp-path-syllabus" id="rp-path-syllabus">
-    <p class="rp-meta" style="margin:.55rem 0 .35rem">Deep outline · modules on this Reminder shelf · educational only</p>
+  
+<div class="rp-path-syllabus" id="rp-path-syllabus">
+  <p class="rp-meta" style="margin:.55rem 0 .35rem">Deep outline · pick a door to verify alignment · educational only</p>
+  <div id="rp-path-viewer">
+    <p class="rpv-hint">Tap a path below to display <strong>only that curriculum</strong>. Choose “All four” for the full map. This is on-page verification — independent of rail path cache.</p>
+    <input class="rpv-rad" type="radio" name="rpv-path" id="rpv-all" checked>
+    <input class="rpv-rad" type="radio" name="rpv-path" id="rpv-seeker">
+    <input class="rpv-rad" type="radio" name="rpv-path" id="rpv-new">
+    <input class="rpv-rad" type="radio" name="rpv-path" id="rpv-daily">
+    <input class="rpv-rad" type="radio" name="rpv-path" id="rpv-dai">
+    <div class="rpv-labs" role="tablist" aria-label="Path curriculum viewer">
+      <label for="rpv-all">All four</label>
+      <label for="rpv-seeker">① Seeker</label>
+      <label for="rpv-new">② New Muslim</label>
+      <label for="rpv-daily">③ Daily Muslim</label>
+      <label for="rpv-dai">④ Aspiring Daʿī</label>
+    </div>
     <div class="rps-grid">
-
-      <article class="rps-card" data-path-track="seeker">
+<article class="rps-card" data-path-track="seeker">
         <h3>① Seeker · curriculum</h3>
         <p class="rps-aim"><strong>Aim:</strong> soften the heart, one sincere step, no overload.</p>
         <ol>
@@ -1209,8 +1258,7 @@ section.cs-plaque{margin-bottom:.65rem}
         </ol>
         <p class="rps-mod"><strong>Lean less (for now):</strong> long Tafsīr volume, Daʿī source shelves, craft studios — still open if you wish; not the daily load.</p>
       </article>
-
-      <article class="rps-card" data-path-track="new_muslim">
+<article class="rps-card" data-path-track="new_muslim">
         <h3>② New Muslim · curriculum</h3>
         <p class="rps-aim"><strong>Aim:</strong> stability in pillars and clear belief, with mercy toward yourself.</p>
         <ol>
@@ -1223,8 +1271,7 @@ section.cs-plaque{margin-bottom:.65rem}
         </ol>
         <p class="rps-mod"><strong>Ask a local teacher</strong> for fiqh of salah, purification, and new-Muslim questions. This shelf is educational only — not a fatwa.</p>
       </article>
-
-      <article class="rps-card" data-path-track="practicing">
+<article class="rps-card" data-path-track="practicing">
         <h3>③ Daily Muslim · curriculum</h3>
         <p class="rps-aim"><strong>Aim:</strong> consistency — knowledge that becomes habit and character.</p>
         <ol>
@@ -1237,8 +1284,7 @@ section.cs-plaque{margin-bottom:.65rem}
         </ol>
         <p class="rps-mod"><strong>Rhythm:</strong> one deep module + one light spark daily. Full Reminder shelf stays open.</p>
       </article>
-
-      <article class="rps-card" data-path-track="dai">
+<article class="rps-card" data-path-track="dai">
         <h3>④ Aspiring Daʿī · curriculum</h3>
         <p class="rps-aim"><strong>Aim:</strong> transmit with adab — share only what you practice; guard sources.</p>
         <ol>
@@ -1251,10 +1297,12 @@ section.cs-plaque{margin-bottom:.65rem}
         </ol>
         <p class="rps-mod"><strong>Boundary:</strong> no rulings from this app. Invite to Qurʾān &amp; Sunnah; leave fatwa to qualified scholars. Educational only — not a fatwa.</p>
       </article>
-
     </div>
   </div>
-  <p class="rp-meta">Path tips also follow your selected door on the Companion rail. Primary modules are not deleted by path — enrichment hold. Educational only — not a fatwa.</p>
+</div>
+
+  <p class="rp-meta">Path tips also follow your selected door on the Companion rail. <p class="rp-meta" id="rp-path-verify-note">Rail path may keep all primary modules visible (enrichment hold). Use the <strong>path viewer pills</strong> above to confirm each door’s deep outline. Educational only — not a fatwa · not a grade of īmān.</p>
+  Primary modules are not deleted by path — enrichment hold. Educational only — not a fatwa.</p>
 </section>
 
 
