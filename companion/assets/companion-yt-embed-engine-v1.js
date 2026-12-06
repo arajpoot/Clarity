@@ -81,7 +81,7 @@
           ? value.replace("youtube.com/embed", "youtube-nocookie.com/embed")
           : "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(value) + "?rel=0&modestbranding=1&playsinline=1";
     slot.innerHTML =
-      '<div style="position:relative;width:100%;aspect-ratio:16/9;background:#0a1410;border-radius:12px;overflow:hidden">' +
+      '<div style="position:relative;width:100%;aspect-ratio:16/9;max-height:min(56vw,360px);background:#0a1410;border-radius:12px;overflow:hidden">' +
       '<iframe src="' + src + '" title="Educational lecture" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>' +
       '<p style="font-size:.72rem;opacity:.85;margin:.35rem 0 0">Educational only — not a fatwa</p>';
   }
