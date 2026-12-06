@@ -158,26 +158,36 @@
 
   function speakArabic(text, slow) {
     return new Promise(function (resolve) {
+      var t = String(text || "").trim();
+      if (typeof w.calSpeakArabicNatural === "function") {
+        status(slow ? "Slow natural Arabic · pad follows" : "Natural Arabic tone · listen then pad");
+        w.calSpeakArabicNatural(t, { slow: !!slow }).then(resolve);
+        return;
+      }
       if (!w.speechSynthesis) {
         status("Speech synthesis not available on this device");
         resolve(false);
         return;
       }
       try { w.speechSynthesis.cancel(); } catch (e) {}
-      var u = new SpeechSynthesisUtterance(String(text || ""));
+      var u = new SpeechSynthesisUtterance(t);
       u.lang = "ar-SA";
-      u.rate = slow ? 0.55 : 0.75;
+      u.rate = slow ? 0.62 : 0.78;
       u.pitch = 1;
-      /* prefer Arabic voice if listed */
       try {
         var voices = w.speechSynthesis.getVoices() || [];
         var ar = voices.filter(function (v) { return /^ar/i.test(v.lang); });
-        if (ar.length) u.voice = ar[0];
+        var best = ar[0];
+        for (var i = 0; i < ar.length; i++) {
+          var n = (ar[i].name || "").toLowerCase();
+          if (/neural|natural|google|microsoft|saudi|maged/.test(n)) { best = ar[i]; break; }
+        }
+        if (best) u.voice = best;
       } catch (e2) {}
       u.onend = function () { resolve(true); };
       u.onerror = function () { resolve(false); };
       w.speechSynthesis.speak(u);
-      status("Listening model · follow with your voice, then the pad");
+      status("Natural Arabic tone · follow with your voice, then the pad");
     });
   }
 

@@ -161,21 +161,39 @@
   };
 
   w.calEnrichHear = function () {
-    var t = STATE.guide || "ا";
-    /* prefer qaida human letter if single base */
-    if (typeof w.playModel === "function") {
-      try { w.playModel(t, false); status("Listen · model"); return; } catch (e) {}
+    var t = (STATE.guide || "").trim() || "ا";
+    /* Verses / long phrases → online reciter (Alafasy) when available */
+    if (typeof w.calLooksLikeAyah === "function" && w.calLooksLikeAyah(t) && typeof w.calReciteAyah === "function") {
+      status("Hear · reciter · " + t.slice(0, 24) + "…");
+      try { w.calReciteAyah(); return; } catch (e) {}
+    }
+    if (STATE.ayahKey && typeof w.calReciteAyah === "function" && t.length > 10) {
+      try { w.calReciteAyah(STATE.ayahKey); status("Hear · Alafasy · " + STATE.ayahKey); return; } catch (e2) {}
+    }
+    /* Single letters → human teacher audio when qaida provides it */
+    if (t.length <= 2 && typeof w.playModel === "function") {
+      try {
+        var played = w.playModel(t, false);
+        if (played !== false) { status("Hear · teacher letter · " + t); return; }
+      } catch (e3) {}
+    }
+    /* Words / letters → natural Arabic system voice */
+    if (typeof w.calSpeakArabicNatural === "function") {
+      w.calSpeakArabicNatural(t, { slow: t.length <= 2 }).then(function (ok) {
+        status(ok ? ("Hear · natural Arabic · " + t) : "Speech unavailable");
+      });
+      return;
     }
     if (!w.speechSynthesis) { status("Speech unavailable"); return; }
-    try { w.speechSynthesis.cancel(); } catch (e) {}
+    try { w.speechSynthesis.cancel(); } catch (e4) {}
     var u = new SpeechSynthesisUtterance(t);
     u.lang = "ar-SA";
-    u.rate = 0.85;
+    u.rate = t.length <= 2 ? 0.72 : 0.82;
     try {
       var voices = w.speechSynthesis.getVoices() || [];
-      var ar = voices.find(function (v) { return /^ar/i.test(v.lang); });
-      if (ar) u.voice = ar;
-    } catch (e) {}
+      var ar = voices.filter(function (v) { return /^ar/i.test(v.lang); });
+      if (ar.length) u.voice = ar[0];
+    } catch (e5) {}
     w.speechSynthesis.speak(u);
     status("Hear · " + t);
   };
