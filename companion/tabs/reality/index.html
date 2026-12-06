@@ -91,6 +91,86 @@ section.cs-plaque{margin-bottom:.7rem}
 <body class="cs-rich-tab" data-cs-tab="reality">
 <article data-cs-tab-body data-tab="reality">
 
+<style id="reality-yt-contain-v1">
+/* YouTube containment · click-to-load · educational only */
+.rp-yt-open, .rp-yt-fold {
+  margin: 0.65rem 0 0.85rem;
+  padding: 0.5rem 0.65rem 0.65rem;
+  border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.28);
+  background: rgba(0,0,0,.22);
+  max-width: 100%;
+  overflow: hidden;
+}
+.rp-yt-title, .rp-yt-fold > summary {
+  margin: 0 0 0.35rem;
+  font-weight: 750;
+  color: #f0e6c8;
+  font-size: 0.92rem;
+  cursor: pointer;
+  list-style: none;
+}
+.rp-yt-fold > summary::-webkit-details-marker { display: none; }
+.rp-yt-frame {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  max-height: min(56vw, 360px) !important;
+  min-height: 0 !important;
+  background: #0a1218 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.rp-yt-frame iframe,
+.rp-yt-open iframe,
+.cs-yt-slot iframe,
+#sealed-player-host iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  display: block !important;
+}
+.rp-yt-fold:not([open]) .rp-yt-frame {
+  display: none !important;
+  height: 0 !important;
+  max-height: 0 !important;
+}
+.rp-yt-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  font-size: 0.82rem;
+  color: #cfe0d6;
+  opacity: 0.9;
+}
+.rp-yt-load-btn {
+  display: inline-block;
+  margin: 0.25rem 0 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.45);
+  background: rgba(30,70,55,.55);
+  color: #f0e6c8;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+#reality-lecture-embeds {
+  display: grid;
+  gap: 0.5rem;
+}
+</style>
+
+
 <style id="reality-lectures-ux-v1">
 #reality-lectures select, .lecture-box select {
   background:#0f1c16!important;color:#e8f0ea!important;
@@ -578,10 +658,7 @@ section.cs-plaque{margin-bottom:.7rem}
 <div class="rp-yt-open" data-embed-id="feature-yt">
   <p class="rp-yt-title">▶ Feature lecture video</p>
   <div class="rp-yt-frame">
-    <iframe title="Feature lecture video" src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1&playsinline=1" loading="lazy"
-      allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen"
-      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
-      style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
+    <iframe title="Feature lecture video" data-src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
   <p class="edu-chip" style="font-size:.75rem;margin:.35rem 0 0">Educational only — not a fatwa · <a href="https://www.youtube.com/watch?v=s17YH8xrCS8" target="_blank" rel="noopener">Open on YouTube</a></p>
 </div>
@@ -589,10 +666,7 @@ section.cs-plaque{margin-bottom:.7rem}
 <div class="rp-yt-open" data-embed-id="yaqeen-player">
   <p class="rp-yt-title">▶ Yaqeen Institute series</p>
   <div class="rp-yt-frame">
-    <iframe title="Yaqeen Institute series" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp&rel=0&modestbranding=1&playsinline=1" loading="lazy"
-      allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen"
-      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
-      style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
+    <iframe title="Yaqeen Institute series" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
   <p class="edu-chip" style="font-size:.75rem;margin:.35rem 0 0">Educational only — not a fatwa · <a href="https://www.youtube.com/playlist?list=PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp" target="_blank" rel="noopener">Open on YouTube</a></p>
 </div>
@@ -600,10 +674,7 @@ section.cs-plaque{margin-bottom:.7rem}
 <div class="rp-yt-open" data-embed-id="ishaq-player">
   <p class="rp-yt-title">▶ Seerah study lectures</p>
   <div class="rp-yt-frame">
-    <iframe title="Seerah study lectures" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN&rel=0&modestbranding=1&playsinline=1" loading="lazy"
-      allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen"
-      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
-      style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
+    <iframe title="Seerah study lectures" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
   <p class="edu-chip" style="font-size:.75rem;margin:.35rem 0 0">Educational only — not a fatwa · <a href="https://www.youtube.com/playlist?list=PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN" target="_blank" rel="noopener">Open on YouTube</a></p>
 </div>
@@ -611,10 +682,7 @@ section.cs-plaque{margin-bottom:.7rem}
 <div class="rp-yt-open" data-embed-id="ishaq-player-b">
   <p class="rp-yt-title">▶ Classical seerah playlist</p>
   <div class="rp-yt-frame">
-    <iframe title="Classical seerah playlist" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ&rel=0&modestbranding=1&playsinline=1" loading="lazy"
-      allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen"
-      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
-      style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
+    <iframe title="Classical seerah playlist" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
   <p class="edu-chip" style="font-size:.75rem;margin:.35rem 0 0">Educational only — not a fatwa · <a href="https://www.youtube.com/playlist?list=PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ" target="_blank" rel="noopener">Open on YouTube</a></p>
 </div>
@@ -691,10 +759,7 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 <div class="rp-yt-open" id="sealed-ep-live-host">
   <p class="rp-yt-title">The Sealed Nectar</p>
   <div class="rp-yt-frame">
-    <iframe title="The Sealed Nectar" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ&rel=0&modestbranding=1&playsinline=1" loading="lazy"
-      allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen"
-      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
-      style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
+    <iframe title="The Sealed Nectar" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
   <p class="edu-chip" style="font-size:.75rem">Educational only — not a fatwa</p>
 </div>
@@ -730,10 +795,7 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 <div class="rp-yt-open" id="yaqeen-select-live-host">
   <p class="rp-yt-title">Yaqeen · The Firsts</p>
   <div class="rp-yt-frame">
-    <iframe title="Yaqeen · The Firsts" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp&rel=0&modestbranding=1&playsinline=1" loading="lazy"
-      allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen"
-      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
-      style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
+    <iframe title="Yaqeen · The Firsts" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
   <p class="edu-chip" style="font-size:.75rem">Educational only — not a fatwa</p>
 </div>
@@ -742,10 +804,7 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 <div class="rp-yt-open" id="farhat-select-live-host">
   <p class="rp-yt-title">Urdu · Seerat-e-Sahabiyat</p>
   <div class="rp-yt-frame">
-    <iframe title="Urdu · Seerat-e-Sahabiyat" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLVnvYMcW6CAEZSZcuwfeTO7EdqpPS3_qs&rel=0&modestbranding=1&playsinline=1" loading="lazy"
-      allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen"
-      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
-      style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
+    <iframe title="Urdu · Seerat-e-Sahabiyat" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLVnvYMcW6CAEZSZcuwfeTO7EdqpPS3_qs&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
   <p class="edu-chip" style="font-size:.75rem">Educational only — not a fatwa</p>
 </div>
@@ -754,10 +813,7 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 <div class="rp-yt-open" id="ishaq-select-live-host">
   <p class="rp-yt-title">Seerah study (Ishaq)</p>
   <div class="rp-yt-frame">
-    <iframe title="Seerah study (Ishaq)" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN&rel=0&modestbranding=1&playsinline=1" loading="lazy"
-      allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen"
-      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
-      style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
+    <iframe title="Seerah study (Ishaq)" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
   <p class="edu-chip" style="font-size:.75rem">Educational only — not a fatwa</p>
 </div>
@@ -1005,7 +1061,7 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
           ? value.replace("youtube.com/embed", "youtube-nocookie.com/embed")
           : "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(value) + "?rel=0&modestbranding=1&playsinline=1";
     slot.innerHTML =
-      '<div style="position:relative;width:100%;aspect-ratio:16/9;background:#0a1410;border-radius:12px;overflow:hidden">' +
+      '<div style="position:relative;width:100%;aspect-ratio:16/9;max-height:min(56vw,360px);background:#0a1410;border-radius:12px;overflow:hidden">' +
       '<iframe src="' + src + '" title="Educational lecture" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>' +
       '<p style="font-size:.72rem;opacity:.85;margin:.35rem 0 0">Educational only — not a fatwa</p>';
   }
@@ -1075,6 +1131,76 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
   w.ClarityYTEngine = { scan: scan, registry: REGISTRY, version: "20261206YT2" };
 })(window, document);
 </script>
+
+<script id="reality-yt-clickload-v1">
+/*! Reality YT click-to-load + containment · educational only */
+(function (w, d) {
+  "use strict";
+  if (w.__REALITY_YT_CLICKLOAD__ === "20261206CL1") return;
+  w.__REALITY_YT_CLICKLOAD__ = "20261206CL1";
+
+  function activateFrame(fr) {
+    if (!fr) return;
+    var ds = fr.getAttribute("data-src");
+    if (ds && (!fr.getAttribute("src") || fr.getAttribute("src") === "about:blank")) {
+      fr.setAttribute("src", ds);
+    }
+    fr.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px";
+  }
+
+  function wireOpen(box) {
+    if (!box || box.__ytCL) return;
+    box.__ytCL = true;
+    var frame = box.querySelector(".rp-yt-frame");
+    var fr = box.querySelector("iframe");
+    if (!fr) return;
+    // ensure blank until click
+    var ds = fr.getAttribute("data-src") || fr.getAttribute("src") || "";
+    if (ds && ds.indexOf("youtube") >= 0) {
+      fr.setAttribute("data-src", ds);
+      if (fr.getAttribute("src") !== "about:blank") fr.setAttribute("src", "about:blank");
+    }
+    if (frame) {
+      frame.style.cssText = "position:relative;width:100%;aspect-ratio:16/9;max-height:min(56vw,360px);overflow:hidden;border-radius:12px;background:#0a1218";
+    }
+    var btn = box.querySelector(".rp-yt-load-btn");
+    if (!btn) {
+      btn = d.createElement("button");
+      btn.type = "button";
+      btn.className = "rp-yt-load-btn";
+      btn.textContent = "▶ Load player (educational)";
+      var title = box.querySelector(".rp-yt-title");
+      if (title && title.nextSibling) title.parentNode.insertBefore(btn, title.nextSibling);
+      else box.insertBefore(btn, frame);
+    }
+    btn.addEventListener("click", function () {
+      activateFrame(fr);
+      btn.textContent = "✓ Player loaded";
+      btn.disabled = true;
+    });
+  }
+
+  function scan(root) {
+    root = root || d.getElementById("cs-mount") || d;
+    root.querySelectorAll(".rp-yt-open").forEach(wireOpen);
+    root.querySelectorAll("details.clarity-embed-fold").forEach(function (fold) {
+      if (fold.__ytCL) return;
+      fold.__ytCL = true;
+      fold.addEventListener("toggle", function () {
+        if (!fold.open) return;
+        fold.querySelectorAll("iframe[data-src]").forEach(activateFrame);
+      });
+    });
+  }
+
+  function boot() { scan(); }
+  d.addEventListener("clarity:tab-mounted", function () { setTimeout(boot, 40); });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  setTimeout(boot, 100);
+})(window, document);
+</script>
+
 
 
 
