@@ -12,7 +12,7 @@
   var CFG = {
     baseWidth: 5.5,
     minWidth: 1.6,
-    maxWidth: 11,
+    maxWidth: 18,
     smooth: 0.65,
     ink: "#1a1a1a",
     paper: "#f4efe3"
@@ -121,27 +121,30 @@
 
   function widthFor(pt, prev) {
     var p = typeof pt.p === "number" && isFinite(pt.p) ? pt.p : 0.5;
-    if (p < 0.05) p = 0.45; /* some touch stacks report ~0 */
+    if (p < 0.05) p = 0.5;
     if (p > 1) p = 1;
     var brush = w.__calBrush;
-    var base = (brush && brush.baseWidth) || CFG.baseWidth;
-    var minW = (brush && brush.minWidth) || CFG.minWidth;
-    var maxW = Math.min(CFG.maxWidth, (brush && brush.maxWidth) || CFG.maxWidth);
+    var base = CFG.baseWidth || (brush && brush.baseWidth) || 5.5;
+    var minW = CFG.minWidth || 1.6;
+    var maxW = Math.min(18, CFG.maxWidth || 14);
     var pg = (brush && brush.pressureGain) || 1;
     var vg = (brush && brush.velocityGain) || 1;
-    var ww = base * (0.45 + p * 1.0 * pg);
+    var ww = base * (0.75 + p * 0.5 * pg);
+    if (brush && brush.id === "marker") ww = base;
     if (prev && prev.t) {
-      var dt = Math.max(8, pt.t - prev.t); /* floor dt — avoids explode on same-ms samples */
+      var dt = Math.max(8, pt.t - prev.t);
       var dist = Math.hypot(pt.x - prev.x, pt.y - prev.y);
       if (dist < 0.4) return Math.max(minW, Math.min(maxW, ww));
       var speed = dist / dt;
-      ww *= Math.max(0.6, Math.min(1.2, 1.05 - speed * 0.25 * vg));
+      if (!(brush && brush.id === "marker")) {
+        ww *= Math.max(0.65, Math.min(1.25, 1.05 - speed * 0.2 * vg));
+      }
     }
     if (!isFinite(ww)) ww = base;
     return Math.max(minW, Math.min(maxW, ww));
   }
 
-  function smoothPoint(a, b, t) {
+    function smoothPoint(a, b, t) {
     return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, p: a.p + (b.p - a.p) * t, t: b.t };
   }
 
@@ -299,16 +302,20 @@
     state.drawing = false;
     var c = canvas();
     if (c) {
+      /* reassign size to guarantee bitmap wipe on all engines */
+      var cw = c.width, ch = c.height;
+      c.width = cw;
+      c.height = ch;
       var ctx = c.getContext("2d");
       if (ctx) {
-        /* hard wipe bitmap so nothing ghosts back */
-        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, cw, ch);
         paintPaper(ctx, c);
       }
     } else {
       redraw();
     }
-    status("Pad cleared");
+    status("Pad cleared · " + state.strokes.length + " strokes");
   }
   function undo() {
     state.strokes.pop();
@@ -436,12 +443,29 @@
     $("cal-step-done").addEventListener("click", markStepDone);
 
     /* wire existing buttons if present */
-    var clr = $("cal-clear");
-    if (clr) {
+    function bindClearBtn() {
+      var clr = $("cal-clear");
+      if (!clr) return;
       clr.onclick = function (e) {
-        try { if (e) e.preventDefault(); } catch (err) {}
+        try { if (e) { e.preventDefault(); e.stopPropagation(); } } catch (err) {}
         clearPad();
       };
+    }
+    bindClearBtn();
+    setTimeout(bindClearBtn, 300);
+    setTimeout(bindClearBtn, 1000);
+    w.calClearPad = clearPad;
+    /* capture-phase safety net */
+    if (!w.__calClearDelegate) {
+      w.__calClearDelegate = true;
+      d.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t) return;
+        var id = t.id || (t.closest && t.closest("#cal-clear") && "cal-clear");
+        if (id === "cal-clear" || (t.closest && t.closest("#cal-clear"))) {
+          clearPad();
+        }
+      }, true);
     }
     var und = $("cal-undo");
     if (und && !und._craft) { und._craft = true; und.addEventListener("click", undo); }
@@ -451,11 +475,38 @@
     updateGuide();
   }
 
+  function bindClearAlways() {
+    function bindClearBtn() {
+      var clr = $("cal-clear");
+      if (!clr) return;
+      clr.onclick = function (e) {
+        try { if (e) { e.preventDefault(); e.stopPropagation(); } } catch (err) {}
+        clearPad();
+      };
+    }
+    bindClearBtn();
+    setTimeout(bindClearBtn, 300);
+    setTimeout(bindClearBtn, 1200);
+    w.calClearPad = clearPad;
+    if (!w.__calClearDelegate) {
+      w.__calClearDelegate = true;
+      d.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t) return;
+        if (t.id === "cal-clear" || (t.closest && t.closest("#cal-clear"))) {
+          clearPad();
+        }
+      }, true);
+    }
+  }
+
   function boot() {
     loadProgress();
     renderChrome();
     bindPad();
+    bindClearAlways();
     setTimeout(bindPad, 400);
+    setTimeout(bindClearAlways, 500);
     status("Pad ready · stylus pressure & velocity width · educational only");
   }
 
@@ -472,7 +523,7 @@
       if (opts.baseWidth != null) CFG.baseWidth = +opts.baseWidth;
       if (opts.smooth != null) CFG.smooth = +opts.smooth;
       if (opts.minWidth != null) CFG.minWidth = +opts.minWidth;
-      if (opts.maxWidth != null) CFG.maxWidth = Math.min(11, +opts.maxWidth);
+      if (opts.maxWidth != null) CFG.maxWidth = Math.min(18, +opts.maxWidth);
       w.__calBrush = {
         id: opts.id || "reed",
         baseWidth: CFG.baseWidth,

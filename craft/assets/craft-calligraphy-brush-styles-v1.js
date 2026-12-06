@@ -11,63 +11,63 @@
   var BRUSHES = {
     feather: {
       label: "🪶 Feather",
-      tip: "Light entry · soft taper · high smooth",
-      baseWidth: 4.2,
-      smooth: 0.82,
-      minWidth: 1.2,
-      maxWidth: 9,
+      tip: "Fine hairline · soft taper",
+      baseWidth: 2.8,
+      smooth: 0.85,
+      minWidth: 1.0,
+      maxWidth: 5,
       velocityGain: 0.7,
-      pressureGain: 1.15
+      pressureGain: 0.9
     },
     reed: {
       label: "✒️ Reed pen",
-      tip: "Classic qalam · firm edge · medium smooth",
+      tip: "Classic qalam · firm edge",
       baseWidth: 5.5,
       smooth: 0.62,
-      minWidth: 2,
-      maxWidth: 12,
+      minWidth: 2.5,
+      maxWidth: 11,
       velocityGain: 1,
       pressureGain: 1.1
     },
     stylus: {
       label: "🖊️ Stylus",
-      tip: "Pressure-true · precise · low jitter",
-      baseWidth: 4.8,
+      tip: "Precise · medium line",
+      baseWidth: 4.0,
       smooth: 0.55,
       minWidth: 1.5,
-      maxWidth: 11,
+      maxWidth: 9,
       velocityGain: 0.9,
-      pressureGain: 1.35
+      pressureGain: 1.2
     },
     finger: {
       label: "👆 Finger",
-      tip: "Wide soft contact · heavy smooth · forgiving",
-      baseWidth: 8.5,
-      smooth: 0.88,
-      minWidth: 4,
-      maxWidth: 16,
-      velocityGain: 0.55,
-      pressureGain: 0.85
+      tip: "Wide soft contact · bold",
+      baseWidth: 14,
+      smooth: 0.9,
+      minWidth: 10,
+      maxWidth: 18,
+      velocityGain: 0.4,
+      pressureGain: 0.7
     },
     marker: {
       label: "🖋️ Marker",
-      tip: "Even width · little taper · teaching hand",
-      baseWidth: 6.5,
-      smooth: 0.7,
-      minWidth: 5,
-      maxWidth: 9,
-      velocityGain: 0.3,
-      pressureGain: 0.4
+      tip: "Even teaching width",
+      baseWidth: 8,
+      smooth: 0.72,
+      minWidth: 7.5,
+      maxWidth: 8.5,
+      velocityGain: 0.1,
+      pressureGain: 0.2
     },
     soft: {
       label: "🖌️ Soft brush",
-      tip: "Inky · expressive · high pressure response",
-      baseWidth: 7,
-      smooth: 0.75,
-      minWidth: 1.5,
+      tip: "Inky · expressive",
+      baseWidth: 11,
+      smooth: 0.78,
+      minWidth: 3,
       maxWidth: 18,
-      velocityGain: 1.2,
-      pressureGain: 1.5
+      velocityGain: 1.1,
+      pressureGain: 1.4
     }
   };
 
@@ -92,7 +92,7 @@
       baseWidth: b.baseWidth,
       smooth: b.smooth,
       minWidth: b.minWidth,
-      maxWidth: Math.min(11, b.maxWidth),
+      maxWidth: Math.min(18, b.maxWidth),
       velocityGain: b.velocityGain,
       pressureGain: b.pressureGain
     };
