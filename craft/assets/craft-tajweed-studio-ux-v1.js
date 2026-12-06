@@ -49,7 +49,7 @@
       d.querySelector(".tj-lmr-toolbar select") ||
       d.querySelector("#tj-lmr select");
     if (!sel) return null;
-    if (sel.getAttribute("data-full-surah") === "1" && sel.options.length >= 100) return sel;
+    if (sel.getAttribute("data-full-surah") === "1" && sel.options && sel.options.length >= 100) return sel;
     var cur = sel.value;
     var html = "";
     SURAHS.forEach(function (S) {

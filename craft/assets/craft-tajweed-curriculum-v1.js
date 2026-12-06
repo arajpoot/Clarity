@@ -9,8 +9,8 @@
 
   var CURRICULUM = [
     { id: "L0", title: "Orientation", minutes: 5, goals: ["Intention", "Posture", "One slow āyah"], rule: null,
-      drills: [{ surah: 1, ayah: 1, tip: "Basmalah — clear, unhurried." }] },
-    { id: "L1", title: "Makhārij", minutes: 12, goals: ["Throat", "Tongue", "Lips"], rule: "makharij",
+      drills: [{ surah: 1, ayah: 1, tip: "Basmalah — clear, unhurried. Use Spoken sample deck (1b) for letters first." }] },
+    { id: "L1", title: "Makhārij", minutes: 12, goals: ["Throat", "Tongue", "Lips", "Sample deck L1 words"], rule: "makharij",
       drills: [
         { surah: 1, ayah: 2, tip: "Al-ḥamdu — ḥāʾ from middle throat." },
         { surah: 112, ayah: 1, tip: "Qul huwa — qāf deep." },
