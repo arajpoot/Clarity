@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<title>Clarity Companion · Shell</title>
+<title>Clarity Companion · Furnish Your Grave</title>
 
 <meta name="description" content="Companion shell — banner, path, tabs. Educational only — not a fatwa."/>
 <meta name="companion-engine-allowlist" content="v1-20261116F1"/>
@@ -331,6 +331,53 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 </style>
 
 <link rel="stylesheet" href="/companion/assets/companion-foundation-v1.css?v=20261205H6"/>
+
+  <!-- Clarity brand icons · enriched H7 -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="icon" href="/favicon.svg" sizes="any"/>
+  <link rel="apple-touch-icon" href="/favicon.svg"/>
+  <link rel="mask-icon" href="/favicon.svg" color="#0d1f17"/>
+  <meta name="theme-color" content="#0d1f17"/>
+  <meta name="msapplication-TileColor" content="#0d1f17"/>
+  <meta property="og:site_name" content="Clarity Dawah"/>
+  <meta property="og:title" content="Clarity Companion · on-device learning"/>
+  <meta property="og:description" content="Educational companion — Commands, Names, Seerah, craft. Not a fatwa."/>
+  <meta property="og:image" content="https://clarity-dawah.fyi/favicon.svg"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="Clarity Companion"/>
+  <meta name="twitter:image" content="https://clarity-dawah.fyi/favicon.svg"/>
+
+
+<style id="cs-room-nav-wire-css">
+/* Room strip wiring + contrast · H7 · educational only */
+.cs-top-chrome { position: sticky; top: 0; z-index: 120; }
+.cs-room-nav-inline a {
+  color: #e8f0ea !important;
+  text-decoration: none !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative;
+  z-index: 2;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.28rem 0.55rem !important;
+  font-weight: 750;
+}
+.cs-room-nav-inline a:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+  background: rgba(42, 157, 110, 0.2);
+  color: #fff9e8 !important;
+}
+.cs-room-nav-inline a.is-here,
+.cs-room-nav-inline a[aria-current="page"] {
+  border-color: rgba(212, 175, 55, 0.65) !important;
+  background: rgba(42, 157, 110, 0.32) !important;
+  color: #f5edd8 !important;
+}
+/* kill dark-on-dark override if present */
+.cs-top-chrome .cs-room-nav-inline a { color: #e8f0ea !important; }
+</style>
+
 </head>
 
 <script>
@@ -363,14 +410,16 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
     <span class="cs-top-mark" aria-hidden="true">ن</span>
     <span class="cs-top-brand-text"><strong>Clarity</strong><small>NurOS · on-device</small></span>
   </a>
-  <nav class="cs-room-nav cs-room-nav-inline" aria-label="Clarity rooms">
-    <a href="/">Port</a>
-    <a href="/companion/" class="is-here" aria-current="page">Companion</a>
-    <a href="/daily/">Yawm</a>
-    <a href="/campus/">University</a>
-    <a href="/amana/">Amānah</a>
-    <a href="/craft/">Craft</a>
+  
+  <nav class="cs-room-nav cs-room-nav-inline" aria-label="Clarity rooms" data-clarity-room-nav="1">
+    <a href="/" data-room-link="port" title="Port · home">Port</a>
+    <a href="/companion/" data-room-link="companion" class="is-here" aria-current="page" title="Companion">Companion</a>
+    <a href="/daily/" data-room-link="yawm" title="Yawm · daily">Yawm</a>
+    <a href="/campus/" data-room-link="university" title="University · campus">University</a>
+    <a href="/amana/" data-room-link="amana" title="Amānah">Amānah</a>
+    <a href="/craft/" data-room-link="craft" title="Craft">Craft</a>
   </nav>
+
   <div class="cs-theme-pills" role="group" aria-label="Color theme">
     <button type="button" class="cs-theme-pill" data-cs-theme="light" title="Day">Day</button>
     <button type="button" class="cs-theme-pill" data-cs-theme="dark" title="Night">Night</button>
@@ -1015,6 +1064,78 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
   d.addEventListener("clarity:tab-mounted", function () {
     setTimeout(run, 50);
   });
+})(window, document);
+</script>
+
+
+<script id="cs-room-nav-wire-v1">
+/*! Wire top room strip · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__CS_ROOM_NAV_WIRE_V1__ === "20261205H7") return;
+  w.__CS_ROOM_NAV_WIRE_V1__ = "20261205H7";
+
+  var MAP = {
+    port: "/",
+    companion: "/companion/",
+    yawm: "/daily/",
+    daily: "/daily/",
+    university: "/campus/",
+    campus: "/campus/",
+    amana: "/amana/",
+    craft: "/craft/"
+  };
+
+  function go(href) {
+    try {
+      w.location.assign(href);
+    } catch (e) {
+      w.location.href = href;
+    }
+  }
+
+  function wire() {
+    d.querySelectorAll(".cs-room-nav a[href], nav.cs-room-nav-inline a[href], [data-room-link]").forEach(function (a) {
+      if (a.__roomWired) return;
+      a.__roomWired = true;
+      a.style.pointerEvents = "auto";
+      a.addEventListener(
+        "click",
+        function (ev) {
+          var room = (a.getAttribute("data-room-link") || "").toLowerCase();
+          var href = a.getAttribute("href") || MAP[room] || "";
+          if (!href) return;
+          /* full page navigation to rooms — do not trap as in-app tab */
+          ev.stopPropagation();
+          /* allow default; if still on same app after tick, force */
+          setTimeout(function () {
+            var path = (w.location.pathname || "").replace(/\/$/, "") || "/";
+            var want = href.replace(/\/$/, "") || "/";
+            if (path !== want && path.indexOf(want) !== 0) {
+              go(href);
+            }
+          }, 50);
+        },
+        false
+      );
+    });
+    /* brand → port */
+    var brand = d.querySelector(".cs-top-brand[href]");
+    if (brand && !brand.__roomWired) {
+      brand.__roomWired = true;
+      brand.addEventListener(
+        "click",
+        function (ev) {
+          ev.stopPropagation();
+        },
+        false
+      );
+    }
+  }
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", wire);
+  else wire();
+  setTimeout(wire, 200);
 })(window, document);
 </script>
 
