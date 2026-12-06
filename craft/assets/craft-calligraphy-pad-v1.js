@@ -150,18 +150,20 @@
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.strokeStyle = CFG.ink;
+    var brush = w.__calBrush;
+    var sm = (brush && brush.smooth != null) ? brush.smooth : CFG.smooth;
     for (var i = 1; i < pts.length; i++) {
       var a = pts[i - 1], b = pts[i];
-      var sm = (w.__calBrush && w.__calBrush.smooth != null) ? w.__calBrush.smooth : CFG.smooth;
       var mid = smoothPoint(a, b, sm);
-      var w = (widthFor(a, pts[i - 2] || a) + widthFor(b, a)) / 2;
+      var lw = (widthFor(a, pts[i - 2] || a) + widthFor(b, a)) / 2;
+      if (!isFinite(lw) || lw < 0.5) lw = CFG.baseWidth;
       ctx.beginPath();
-      ctx.lineWidth = w;
+      ctx.lineWidth = lw;
       ctx.moveTo(a.x, a.y);
       ctx.quadraticCurveTo(a.x, a.y, mid.x, mid.y);
       ctx.stroke();
       ctx.beginPath();
-      ctx.lineWidth = w;
+      ctx.lineWidth = lw;
       ctx.moveTo(mid.x, mid.y);
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
