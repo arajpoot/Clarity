@@ -12,11 +12,13 @@
   var CFG = {
     baseWidth: 5.5,
     minWidth: 1.6,
-    maxWidth: 14,
+    maxWidth: 11,
     smooth: 0.65,
     ink: "#1a1a1a",
     paper: "#f4efe3"
   };
+  /* expose for brush/repair modules */
+  w.__CALLIG_PAD_CFG__ = CFG;
 
   /* Ruqʿah-first path (people's script) — alif = 3 dots teaching note */
   var CURRICULUM = {
@@ -103,24 +105,40 @@
 
   function pos(ev, c) {
     var r = c.getBoundingClientRect();
-    var x = (ev.clientX - r.left) * (c.width / Math.max(1, r.width));
-    var y = (ev.clientY - r.top) * (c.height / Math.max(1, r.height));
+    var rw = Math.max(1, r.width);
+    var rh = Math.max(1, r.height);
+    /* ignore transformed ancestors that skew mapping */
+    var x = (ev.clientX - r.left) * (c.width / rw);
+    var y = (ev.clientY - r.top) * (c.height / rh);
+    if (!isFinite(x) || !isFinite(y)) { x = 0; y = 0; }
+    x = Math.max(0, Math.min(c.width, x));
+    y = Math.max(0, Math.min(c.height, y));
     var pressure = typeof ev.pressure === "number" && ev.pressure > 0 ? ev.pressure : 0.5;
-    if (ev.pointerType === "mouse" && !(ev.buttons > 0 && ev.pressure)) pressure = 0.5;
+    if (ev.pointerType === "mouse") pressure = 0.55;
+    if (ev.pointerType === "touch" && !(pressure > 0.05 && pressure < 1)) pressure = 0.5;
     return { x: x, y: y, p: pressure, t: Date.now() };
   }
 
   function widthFor(pt, prev) {
-    var p = pt.p > 0 ? pt.p : 0.5;
-    var w = CFG.baseWidth * (0.45 + p * 1.1);
+    var p = typeof pt.p === "number" && isFinite(pt.p) ? pt.p : 0.5;
+    if (p < 0.05) p = 0.45; /* some touch stacks report ~0 */
+    if (p > 1) p = 1;
+    var brush = w.__calBrush;
+    var base = (brush && brush.baseWidth) || CFG.baseWidth;
+    var minW = (brush && brush.minWidth) || CFG.minWidth;
+    var maxW = Math.min(CFG.maxWidth, (brush && brush.maxWidth) || CFG.maxWidth);
+    var pg = (brush && brush.pressureGain) || 1;
+    var vg = (brush && brush.velocityGain) || 1;
+    var ww = base * (0.45 + p * 1.0 * pg);
     if (prev && prev.t) {
-      var dt = Math.max(1, pt.t - prev.t);
+      var dt = Math.max(8, pt.t - prev.t); /* floor dt — avoids explode on same-ms samples */
       var dist = Math.hypot(pt.x - prev.x, pt.y - prev.y);
-      var speed = dist / dt; /* px/ms */
-      /* faster → slightly thinner (ink lift illusion) */
-      w *= Math.max(0.55, Math.min(1.25, 1.05 - speed * 0.35));
+      if (dist < 0.4) return Math.max(minW, Math.min(maxW, ww));
+      var speed = dist / dt;
+      ww *= Math.max(0.6, Math.min(1.2, 1.05 - speed * 0.25 * vg));
     }
-    return Math.max(CFG.minWidth, Math.min(CFG.maxWidth, w));
+    if (!isFinite(ww)) ww = base;
+    return Math.max(minW, Math.min(maxW, ww));
   }
 
   function smoothPoint(a, b, t) {
@@ -211,13 +229,20 @@
   function onMove(ev) {
     if (!state.drawing || !state.current) return;
     var c = canvas();
-    var p = pos(ev, c);
-    /* coalesced events for smoother stylus */
+    if (!c) return;
+    function pushPt(pt) {
+      var arr = state.current.pts;
+      if (!arr.length) { arr.push(pt); return; }
+      var last = arr[arr.length - 1];
+      var dist = Math.hypot(pt.x - last.x, pt.y - last.y);
+      if (dist < 0.75) return; /* dedupe — stops fan stacks */
+      arr.push(pt);
+    }
     var pts = typeof ev.getCoalescedEvents === "function" ? ev.getCoalescedEvents() : null;
-    if (pts && pts.length) {
-      for (var i = 0; i < pts.length; i++) state.current.pts.push(pos(pts[i], c));
+    if (pts && pts.length && pts.length < 40) {
+      for (var i = 0; i < pts.length; i++) pushPt(pos(pts[i], c));
     } else {
-      state.current.pts.push(p);
+      pushPt(pos(ev, c));
     }
     redraw();
     try { ev.preventDefault(); } catch (e) {}
@@ -249,9 +274,12 @@
     c.addEventListener("pointerleave", function (e) { if (state.drawing) onUp(e); });
     /* size for crispness */
     var wrap = c.parentElement;
-    var cssW = (wrap && wrap.clientWidth) || 640;
-    c.width = Math.min(1400, Math.max(640, Math.floor(cssW * 2)));
+    var cssW = (wrap && wrap.clientWidth) || c.clientWidth || 640;
+    var dpr = Math.min(2, w.devicePixelRatio || 1);
+    c.width = Math.min(1200, Math.max(480, Math.floor(cssW * dpr)));
     c.height = Math.round(c.width * 0.52);
+    c.style.width = "100%";
+    c.style.height = "auto";
     redraw();
   }
 

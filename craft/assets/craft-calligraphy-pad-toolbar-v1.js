@@ -1,6 +1,6 @@
-/*! craft-calligraphy-pad-toolbar-v1 · guide-only zoom · darker guide · pad pills
- * Canvas size stays fixed so controls are never covered
- * Craft/calligraphy only · educational only — not an ijāzah / fatwa
+/*! craft-calligraphy-pad-toolbar-v1 · GUIDE-ONLY zoom pills
+ * Canvas & pad-wrap NEVER scale (finger pinch blocked on pad)
+ * Educational only — not an ijāzah / fatwa
  */
 (function (w, d) {
   "use strict";
@@ -15,19 +15,38 @@
     if (el) el.textContent = msg;
   }
 
+  function lockCanvasSize() {
+    var wrap = $("cal-pad-wrap");
+    var c = $("cal-canvas");
+    if (wrap) {
+      wrap.style.transform = "none";
+      wrap.style.zoom = "normal";
+      wrap.style.marginBottom = "0";
+      wrap.style.overflow = "hidden";
+      wrap.style.touchAction = "none";
+    }
+    if (c) {
+      c.style.transform = "none";
+      c.style.zoom = "normal";
+      c.style.maxWidth = "100%";
+      c.style.width = "100%";
+      c.style.height = "auto";
+      c.style.touchAction = "none";
+      c.style.userSelect = "none";
+    }
+  }
+
   function applyGuideScale() {
+    lockCanvasSize();
     var g = $("cal-guide-layer");
     if (!g) return;
-    g.style.transformOrigin = "center center";
     var enrich = Number(g.getAttribute("data-enrich-scale") || "1") || 1;
-    g.style.transform = "scale(" + (guideScale * enrich) + ")";
+    var total = Math.max(0.5, Math.min(2.2, guideScale * enrich));
+    g.style.transformOrigin = "center center";
+    g.style.transform = "scale(" + total + ")";
+    g.style.willChange = "transform";
     var z = $("cal-zoom-val");
     if (z) z.textContent = Math.round(guideScale * 100) + "%";
-    var wrap = $("cal-pad-wrap");
-    if (wrap) {
-      wrap.style.transform = "";
-      wrap.style.marginBottom = "";
-    }
   }
 
   w.calPadZoom = function (delta) {
@@ -49,9 +68,27 @@
     g.style.color = "rgba(22, 42, 36, 0.9)";
     g.style.fontWeight = "600";
     g.style.fontFamily = "'Noto Naskh Arabic', 'Scheherazade New', Amiri, serif";
-    g.style.letterSpacing = "0.02em";
     g.style.pointerEvents = "none";
     applyGuideScale();
+  }
+
+  function blockFingerZoomOnPad() {
+    var wrap = $("cal-pad-wrap") || $("cal-fallback");
+    var c = $("cal-canvas");
+    function kill(ev) {
+      /* multi-touch pinch on pad → prevent browser page/canvas zoom */
+      if (ev.touches && ev.touches.length > 1) {
+        try { ev.preventDefault(); } catch (e) {}
+      }
+    }
+    [wrap, c].forEach(function (el) {
+      if (!el || el.__calNoPinch) return;
+      el.__calNoPinch = true;
+      el.addEventListener("touchstart", kill, { passive: false });
+      el.addEventListener("touchmove", kill, { passive: false });
+      el.addEventListener("gesturestart", function (e) { try { e.preventDefault(); } catch (err) {} });
+      el.addEventListener("gesturechange", function (e) { try { e.preventDefault(); } catch (err) {} });
+    });
   }
 
   function wireButtons() {
@@ -77,15 +114,18 @@
   };
 
   function boot() {
+    lockCanvasSize();
     darkenGuide();
     wireButtons();
+    blockFingerZoomOnPad();
     var g = $("cal-guide-layer");
     if (g && w.MutationObserver) {
       new MutationObserver(function () { darkenGuide(); }).observe(g, {
         childList: true, characterData: true, subtree: true
       });
     }
-    status("Pad toolbar · guide zoom only · canvas fixed");
+    setInterval(lockCanvasSize, 1000);
+    status("Guide zoom pills only · canvas size locked · pinch blocked on pad");
   }
 
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
