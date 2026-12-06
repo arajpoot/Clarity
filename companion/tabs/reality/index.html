@@ -91,84 +91,92 @@ section.cs-plaque{margin-bottom:.7rem}
 <body class="cs-rich-tab" data-cs-tab="reality">
 <article data-cs-tab-body data-tab="reality">
 
+
 <style id="reality-yt-contain-v1">
-/* YouTube containment · click-to-load · educational only */
-.rp-yt-open, .rp-yt-fold {
-  margin: 0.65rem 0 0.85rem;
-  padding: 0.5rem 0.65rem 0.65rem;
+/* YouTube click-to-load · no black empty frames · educational only */
+.rp-yt-open {
+  margin: 0.55rem 0 0.75rem;
+  padding: 0.55rem 0.7rem 0.7rem;
   border-radius: 14px;
-  border: 1px solid rgba(201,162,39,.28);
+  border: 1px solid rgba(201,162,39,.32);
   background: rgba(0,0,0,.22);
   max-width: 100%;
   overflow: hidden;
 }
-.rp-yt-title, .rp-yt-fold > summary {
+.rp-yt-title {
   margin: 0 0 0.35rem;
   font-weight: 750;
   color: #f0e6c8;
   font-size: 0.92rem;
-  cursor: pointer;
-  list-style: none;
 }
-.rp-yt-fold > summary::-webkit-details-marker { display: none; }
+.rp-yt-load-btn {
+  display: inline-block !important;
+  margin: 0.2rem 0 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.5);
+  background: rgba(30,70,55,.65);
+  color: #f0e6c8 !important;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 2;
+}
+.rp-yt-load-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+/* HIDDEN until loaded — no black box */
 .rp-yt-frame {
+  display: none !important;
   position: relative !important;
   width: 100% !important;
-  max-width: 100% !important;
   aspect-ratio: 16 / 9 !important;
-  height: auto !important;
   max-height: min(56vw, 360px) !important;
-  min-height: 0 !important;
   background: #0a1218 !important;
   border-radius: 12px !important;
   overflow: hidden !important;
-  margin: 0 !important;
-  padding: 0 !important;
+  margin: 0.35rem 0 0 !important;
 }
-.rp-yt-frame iframe,
-.rp-yt-open iframe,
-.cs-yt-slot iframe,
-#sealed-player-host iframe {
+.rp-yt-open.is-yt-loaded .rp-yt-frame {
+  display: block !important;
+}
+.rp-yt-frame iframe {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  max-height: 100% !important;
   border: 0 !important;
   border-radius: 12px !important;
-  display: block !important;
 }
-.rp-yt-fold:not([open]) .rp-yt-frame {
-  display: none !important;
-  height: 0 !important;
-  max-height: 0 !important;
+.rp-yt-open .edu-chip a { color: #d4af37; }
+#sealed-player-host:empty { display: none !important; }
+#sealed-player-host:not(:empty) {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: min(56vw, 360px);
+  overflow: hidden;
+  border-radius: 12px;
+  margin-top: 0.5rem;
+  background: #0a1218;
 }
-.rp-yt-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  font-size: 0.82rem;
-  color: #cfe0d6;
-  opacity: 0.9;
+#sealed-player-host iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
 }
-.rp-yt-load-btn {
-  display: inline-block;
-  margin: 0.25rem 0 0.4rem;
-  padding: 0.4rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid rgba(201,162,39,.45);
-  background: rgba(30,70,55,.55);
-  color: #f0e6c8;
-  font-weight: 700;
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-#reality-lecture-embeds {
-  display: grid;
-  gap: 0.5rem;
+.cs-yt-slot:empty { display: none !important; min-height: 0 !important; }
+.cs-yt-slot:not(:empty) {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: min(56vw, 360px);
+  overflow: hidden;
+  border-radius: 12px;
 }
 </style>
+
 
 
 <style id="reality-lectures-ux-v1">
@@ -657,6 +665,7 @@ section.cs-plaque{margin-bottom:.7rem}
 
 <div class="rp-yt-open" data-embed-id="feature-yt">
   <p class="rp-yt-title">▶ Feature lecture video</p>
+<button type="button" class="rp-yt-load-btn">▶ Load player</button>
   <div class="rp-yt-frame">
     <iframe title="Feature lecture video" data-src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
@@ -665,6 +674,7 @@ section.cs-plaque{margin-bottom:.7rem}
 
 <div class="rp-yt-open" data-embed-id="yaqeen-player">
   <p class="rp-yt-title">▶ Yaqeen Institute series</p>
+<button type="button" class="rp-yt-load-btn">▶ Load player</button>
   <div class="rp-yt-frame">
     <iframe title="Yaqeen Institute series" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
@@ -673,6 +683,7 @@ section.cs-plaque{margin-bottom:.7rem}
 
 <div class="rp-yt-open" data-embed-id="ishaq-player">
   <p class="rp-yt-title">▶ Seerah study lectures</p>
+<button type="button" class="rp-yt-load-btn">▶ Load player</button>
   <div class="rp-yt-frame">
     <iframe title="Seerah study lectures" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
@@ -681,6 +692,7 @@ section.cs-plaque{margin-bottom:.7rem}
 
 <div class="rp-yt-open" data-embed-id="ishaq-player-b">
   <p class="rp-yt-title">▶ Classical seerah playlist</p>
+<button type="button" class="rp-yt-load-btn">▶ Load player</button>
   <div class="rp-yt-frame">
     <iframe title="Classical seerah playlist" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
@@ -758,6 +770,7 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 
 <div class="rp-yt-open" id="sealed-ep-live-host">
   <p class="rp-yt-title">The Sealed Nectar</p>
+<button type="button" class="rp-yt-load-btn">▶ Load player</button>
   <div class="rp-yt-frame">
     <iframe title="The Sealed Nectar" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
@@ -794,6 +807,7 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 
 <div class="rp-yt-open" id="yaqeen-select-live-host">
   <p class="rp-yt-title">Yaqeen · The Firsts</p>
+<button type="button" class="rp-yt-load-btn">▶ Load player</button>
   <div class="rp-yt-frame">
     <iframe title="Yaqeen · The Firsts" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
@@ -803,6 +817,7 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 
 <div class="rp-yt-open" id="farhat-select-live-host">
   <p class="rp-yt-title">Urdu · Seerat-e-Sahabiyat</p>
+<button type="button" class="rp-yt-load-btn">▶ Load player</button>
   <div class="rp-yt-frame">
     <iframe title="Urdu · Seerat-e-Sahabiyat" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLVnvYMcW6CAEZSZcuwfeTO7EdqpPS3_qs&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
@@ -812,6 +827,7 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 
 <div class="rp-yt-open" id="ishaq-select-live-host">
   <p class="rp-yt-title">Seerah study (Ishaq)</p>
+<button type="button" class="rp-yt-load-btn">▶ Load player</button>
   <div class="rp-yt-frame">
     <iframe title="Seerah study (Ishaq)" data-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN&rel=0&modestbranding=1&playsinline=1" src="about:blank" loading="lazy" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe>
   </div>
@@ -1132,74 +1148,84 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 })(window, document);
 </script>
 
+
 <script id="reality-yt-clickload-v1">
-/*! Reality YT click-to-load + containment · educational only */
+/*! Reality YT click-to-load · no black empty frames · educational only */
 (function (w, d) {
   "use strict";
-  if (w.__REALITY_YT_CLICKLOAD__ === "20261206CL1") return;
-  w.__REALITY_YT_CLICKLOAD__ = "20261206CL1";
+  if (w.__REALITY_YT_CLICKLOAD__ === "20261206CL2") return;
+  w.__REALITY_YT_CLICKLOAD__ = "20261206CL2";
 
-  function activateFrame(fr) {
-    if (!fr) return;
-    var ds = fr.getAttribute("data-src");
-    if (ds && (!fr.getAttribute("src") || fr.getAttribute("src") === "about:blank")) {
-      fr.setAttribute("src", ds);
-    }
-    fr.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px";
-  }
-
-  function wireOpen(box) {
-    if (!box || box.__ytCL) return;
-    box.__ytCL = true;
-    var frame = box.querySelector(".rp-yt-frame");
+  function loadBox(box) {
+    if (!box) return;
     var fr = box.querySelector("iframe");
     if (!fr) return;
-    // ensure blank until click
-    var ds = fr.getAttribute("data-src") || fr.getAttribute("src") || "";
-    if (ds && ds.indexOf("youtube") >= 0) {
-      fr.setAttribute("data-src", ds);
-      if (fr.getAttribute("src") !== "about:blank") fr.setAttribute("src", "about:blank");
+    var ds = fr.getAttribute("data-src") || "";
+    if (!ds) return;
+    fr.setAttribute("src", ds);
+    fr.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px";
+    box.classList.add("is-yt-loaded");
+    var btn = box.querySelector(".rp-yt-load-btn");
+    if (btn) {
+      btn.textContent = "✓ Playing";
+      btn.disabled = true;
     }
-    if (frame) {
-      frame.style.cssText = "position:relative;width:100%;aspect-ratio:16/9;max-height:min(56vw,360px);overflow:hidden;border-radius:12px;background:#0a1218";
+  }
+
+  function wireBox(box) {
+    if (!box || box.__ytCL2) return;
+    box.__ytCL2 = true;
+    var fr = box.querySelector("iframe");
+    if (fr) {
+      var ds = fr.getAttribute("data-src") || fr.getAttribute("src") || "";
+      if (ds && ds.indexOf("youtube") >= 0) {
+        fr.setAttribute("data-src", ds);
+        fr.setAttribute("src", "about:blank");
+      }
     }
     var btn = box.querySelector(".rp-yt-load-btn");
     if (!btn) {
       btn = d.createElement("button");
       btn.type = "button";
       btn.className = "rp-yt-load-btn";
-      btn.textContent = "▶ Load player (educational)";
+      btn.textContent = "▶ Load player";
       var title = box.querySelector(".rp-yt-title");
-      if (title && title.nextSibling) title.parentNode.insertBefore(btn, title.nextSibling);
-      else box.insertBefore(btn, frame);
+      if (title) title.insertAdjacentElement("afterend", btn);
+      else box.insertBefore(btn, box.firstChild);
     }
-    btn.addEventListener("click", function () {
-      activateFrame(fr);
-      btn.textContent = "✓ Player loaded";
-      btn.disabled = true;
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      loadBox(box);
     });
+    // title click also loads
+    var title = box.querySelector(".rp-yt-title");
+    if (title) {
+      title.style.cursor = "pointer";
+      title.addEventListener("click", function () { loadBox(box); });
+    }
   }
 
-  function scan(root) {
-    root = root || d.getElementById("cs-mount") || d;
-    root.querySelectorAll(".rp-yt-open").forEach(wireOpen);
-    root.querySelectorAll("details.clarity-embed-fold").forEach(function (fold) {
-      if (fold.__ytCL) return;
-      fold.__ytCL = true;
-      fold.addEventListener("toggle", function () {
-        if (!fold.open) return;
-        fold.querySelectorAll("iframe[data-src]").forEach(activateFrame);
-      });
-    });
+  function scan() {
+    var root = d.getElementById("cs-mount") || d;
+    root.querySelectorAll(".rp-yt-open").forEach(wireBox);
   }
+
+  d.addEventListener("clarity:tab-mounted", function () { setTimeout(scan, 30); });
+  d.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest && ev.target.closest(".rp-yt-load-btn");
+    if (!btn) return;
+    var box = btn.closest(".rp-yt-open");
+    if (box) loadBox(box);
+  }, true);
 
   function boot() { scan(); }
-  d.addEventListener("clarity:tab-mounted", function () { setTimeout(boot, 40); });
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  setTimeout(boot, 100);
+  [0, 100, 400, 1000].forEach(function (ms) { setTimeout(scan, ms); });
 })(window, document);
 </script>
+
 
 
 
