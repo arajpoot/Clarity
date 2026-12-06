@@ -87,17 +87,31 @@
     var b = BRUSHES[id];
     if (!b) return;
     active = id;
-    /* Prefer pad API if exposed */
+    var payload = {
+      id: id,
+      baseWidth: b.baseWidth,
+      smooth: b.smooth,
+      minWidth: b.minWidth,
+      maxWidth: Math.min(11, b.maxWidth),
+      velocityGain: b.velocityGain,
+      pressureGain: b.pressureGain
+    };
     var api = getPadApi();
     try {
-      if (api && api.cfg) {
-        api.cfg.baseWidth = b.baseWidth;
-        api.cfg.smooth = b.smooth;
-        if (api.cfg.minWidth != null) api.cfg.minWidth = b.minWidth;
-        if (api.cfg.maxWidth != null) api.cfg.maxWidth = b.maxWidth;
+      if (api && typeof api.setBrush === "function") {
+        api.setBrush(payload);
+      } else if (api && api.cfg) {
+        api.cfg.baseWidth = payload.baseWidth;
+        api.cfg.smooth = payload.smooth;
+        api.cfg.minWidth = payload.minWidth;
+        api.cfg.maxWidth = payload.maxWidth;
+        w.__calBrush = payload;
+      } else {
+        w.__calBrush = payload;
       }
-    } catch (e) {}
-    /* Sync visible nib/smooth sliders if curriculum injected them */
+    } catch (e) {
+      w.__calBrush = payload;
+    }
     var nib = $("cal-nib");
     if (nib) {
       nib.value = String(b.baseWidth);
@@ -108,16 +122,6 @@
       sm.value = String(b.smooth);
       try { sm.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
     }
-    /* Global hints for pad if it reads them */
-    w.__calBrush = {
-      id: id,
-      baseWidth: b.baseWidth,
-      smooth: b.smooth,
-      minWidth: b.minWidth,
-      maxWidth: b.maxWidth,
-      velocityGain: b.velocityGain,
-      pressureGain: b.pressureGain
-    };
     d.querySelectorAll("[data-cal-brush]").forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-cal-brush") === id);
     });

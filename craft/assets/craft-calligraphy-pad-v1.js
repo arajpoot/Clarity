@@ -152,7 +152,8 @@
     ctx.strokeStyle = CFG.ink;
     for (var i = 1; i < pts.length; i++) {
       var a = pts[i - 1], b = pts[i];
-      var mid = smoothPoint(a, b, CFG.smooth);
+      var sm = (w.__calBrush && w.__calBrush.smooth != null) ? w.__calBrush.smooth : CFG.smooth;
+      var mid = smoothPoint(a, b, sm);
       var w = (widthFor(a, pts[i - 2] || a) + widthFor(b, a)) / 2;
       ctx.beginPath();
       ctx.lineWidth = w;
@@ -293,7 +294,18 @@
   function clearPad() {
     state.strokes = [];
     state.current = null;
-    redraw();
+    state.drawing = false;
+    var c = canvas();
+    if (c) {
+      var ctx = c.getContext("2d");
+      if (ctx) {
+        /* hard wipe bitmap so nothing ghosts back */
+        ctx.clearRect(0, 0, c.width, c.height);
+        paintPaper(ctx, c);
+      }
+    } else {
+      redraw();
+    }
     status("Pad cleared");
   }
   function undo() {
@@ -423,7 +435,12 @@
 
     /* wire existing buttons if present */
     var clr = $("cal-clear");
-    if (clr && !clr._craft) { clr._craft = true; clr.addEventListener("click", clearPad); }
+    if (clr) {
+      clr.onclick = function (e) {
+        try { if (e) e.preventDefault(); } catch (err) {}
+        clearPad();
+      };
+    }
     var und = $("cal-undo");
     if (und && !und._craft) { und._craft = true; und.addEventListener("click", undo); }
     var exp = $("cal-export");
@@ -441,12 +458,33 @@
   }
 
   w.CraftCalligPad = {
+    cfg: CFG,
     redraw: redraw,
     clear: clearPad,
     undo: undo,
     exportPng: exportPng,
     curriculum: CURRICULUM,
     strokeCount: function () { return state.strokes.length; },
+    setBrush: function (opts) {
+      if (!opts) return;
+      if (opts.baseWidth != null) CFG.baseWidth = +opts.baseWidth;
+      if (opts.smooth != null) CFG.smooth = +opts.smooth;
+      if (opts.minWidth != null) CFG.minWidth = +opts.minWidth;
+      if (opts.maxWidth != null) CFG.maxWidth = Math.min(11, +opts.maxWidth);
+      w.__calBrush = {
+        id: opts.id || "reed",
+        baseWidth: CFG.baseWidth,
+        smooth: CFG.smooth,
+        minWidth: CFG.minWidth,
+        maxWidth: CFG.maxWidth,
+        velocityGain: opts.velocityGain != null ? +opts.velocityGain : 1,
+        pressureGain: opts.pressureGain != null ? +opts.pressureGain : 1
+      };
+      var nib = $("cal-nib");
+      if (nib) nib.value = String(CFG.baseWidth);
+      var smEl = $("cal-smooth");
+      if (smEl) smEl.value = String(CFG.smooth);
+    },
     setFocus: function (script, glyph) {
       if (script && CURRICULUM[script]) {
         state.script = script;
