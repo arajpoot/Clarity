@@ -1,23 +1,19 @@
-# Craft Calligraphy · C19CALLIG6-HEAR · ALL GREEN
+# Craft Calligraphy · C19CALLIG7-PAD · ALL GREEN
 
 **Bismillah.** Educational only — not an ijāzah / fatwa.
 
-## Live parity
-- Shell: banner · companion-calling · edu-stamp · pad · Adab · footer — **preserved**
-- Core scripts refreshed from live: pad · curriculum · qaida
-- Pack adds only: session-enrich · whisper-mic · recitation
+## User-facing fixes (from live screenshot)
+- Practice **pad pills wired**: Clear · Undo · PNG · Zoom −/+ / Fit · Score · Hear · Recite · Daily ayah · Mic
+- Guide glyph **darker** (opacity ~0.42) + Naskh/Scheherazade stack
+- **Noorani qaida** glyph buttons larger / weight 600 / readable font
+- **Theme bar**: Clarity home mark ◈ + Day · Night · System (ports onto room-nav bar when present)
+- Unique control ids (no duplicate listeners)
 
 ## Modules
-| Module | Role |
-|--------|------|
-| session-enrich | score · scale · type→guide · daily mashq · hear guide |
-| whisper-mic | on-device SpeechRecognition · AR/EN/UR · no upload |
-| recitation | Alafasy via alquran.cloud / islamic.network when ayah ref set |
+pad-toolbar · theme-bar · session-enrich · whisper-mic · recitation (+ live pad/curriculum/qaida)
 
 ## Sim
-- JS syntax GREEN  
-- VM 6/6 GREEN  
-- scale · guide · score · hear · daily · mic · recite · stop GREEN  
+8/8 scripts · zoom · theme · score · mic · recite · scale · GREEN
 
 ## Isolation
-`craft/calligraphy` only · meme & other rooms untouched
+calligraphy only
