@@ -1,4 +1,2 @@
-Deploy ONLY companion/tabs/reality/index.html
-CM01-REALITY-SHELL-INLINE
-Works inside Companion shell without script fortify.
-Educational only — not a fatwa.
+Deploy companion/tabs/reality/index.html
+CM01-REALITY-REM-PATTERN — Reminder-style embeds (src in HTML).
