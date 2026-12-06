@@ -1,12 +1,9 @@
-# Clarity Craft Calligraphy · C19CALLIG6-HEAR (ALL GREEN)
+# Clarity Craft Calligraphy · C19CALLIG7-PAD
 
-Deploy to `main`:
+Deploy:
 - `craft/calligraphy/index.html`
-- `craft/assets/craft-calligraphy-session-enrich-v1.js`
-- `craft/assets/craft-calligraphy-whisper-mic-v1.js`
-- `craft/assets/craft-calligraphy-recitation-v1.js`
-(optional: refresh pad/curriculum/qaida from this pack)
+- all `craft/assets/craft-calligraphy-*.js` in this pack
 
 Hard-refresh `/craft/calligraphy/`.
 
-Smoke: Daily ayah → Recite · Mic · Score · scale centered · banner/pills intact.
+Smoke: pad pills · zoom · darker guide · Day/Night chips · Recite after Daily ayah.
