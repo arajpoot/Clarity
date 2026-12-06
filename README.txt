@@ -1,2 +1,3 @@
 Deploy ONLY companion/tabs/reality/index.html
-Tap Play — uses youtube.com embed. Open on YouTube link as fallback.
+CM01-REALITY-NIGHT-FIX — honest sim fixes.
+Play buttons + series selects. Educational only — not a fatwa.
