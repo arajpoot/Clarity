@@ -1,14 +1,18 @@
-# Craft Calligraphy · C19CALLIG12-STROKE · ALL GREEN
+# Craft Calligraphy · C19CALLIG14-VOICE · ALL GREEN
 
 **Bismillah.** Educational only — not an ijāzah / fatwa.
 
-## Root cause
-`drawStroke` used `var w = lineWidth`, which **shadowed** the window `w` and broke brush lookup / stroke drawing.
+## Hear upgrade
+| Content | Source |
+|---------|--------|
+| Isolated letters | Teacher letter audio when available, else **natural Arabic TTS** |
+| Words / short phrases | **Natural Arabic system voice** (best ar-* scored) |
+| Verses / long ayah text | **Online Alafasy** via existing recitation module |
 
-## Fixed
-- Stroke drawing restored (`lw` for line width)
-- Brush styles still drive width + smooth via `setBrush` / `__calBrush`
-- Clear still hard-wipes bitmap + empties stroke list
+## Modules
+- `craft-calligraphy-voice-v1.js` — voice picker + `calSpeakArabicNatural`
+- session-enrich Hear routes letter / word / ayah
+- qaida Listen uses natural tone helper
 
 ## Sim
-draw → strokes≥1 · clear → 0 · finger brush cfg=8.5 · draw again · GREEN
+natural TTS letter+word · ayah detect · GREEN
