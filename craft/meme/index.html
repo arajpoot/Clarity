@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html class="nuros-tokens-g1" lang="en" data-theme="dark" data-clarity-room="craft" data-craft-meme-build="C19MEME27-CLEAN">
+<html class="nuros-tokens-g1" lang="en" data-theme="dark" data-clarity-room="craft" data-craft-meme-build="C19MEME27-SESSION2">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Meme Studio · Full options · Craft</title>
   <meta name="description" content="Full-richness Meme Studio — RRRA, scenery, layers, scale, ratios, desks. Educational only — not a fatwa." />
-  <meta name="clarity-build" content="C21F3MEME" />
+  <meta name="clarity-build" content="C21F3MEME-SESSION2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Cormorant+Garamond:wght@500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Reem+Kufi:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&family=Lateef:wght@400;700&family=Cairo:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/craft/assets/craft-room-footer-v1.css?v=20261118C21F3" />
 
   <link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261110C19MEME27" />
@@ -32,6 +32,8 @@
     .opt-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:.35rem 0}
     .opt-row label{font-size:.8rem;display:flex;align-items:center;gap:.35rem}
     .glass-opt{border:1px solid rgba(201,162,39,.25);border-radius:12px;padding:.75rem .9rem;margin:.6rem 0;background:rgba(11,22,18,.4)}
+      #meme-mic-btn.listening{animation:meme-mic-pulse 1.1s ease-in-out infinite;border-color:rgba(232,120,100,.85);background:rgba(120,30,30,.35)}
+    @keyframes meme-mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,120,100,.45)}50%{box-shadow:0 0 0 8px rgba(232,120,100,0)}}
   </style>
 <link rel="stylesheet" href="/companion/assets/companion-nuros-tokens-v1.css?v=20261127GH"/>
 <script src="/companion/assets/companion-nuros-tokens-v1.js?v=20261127GH" defer></script>
@@ -104,6 +106,13 @@
         <button type="button" data-scene="ocean">Ocean</button>
         <button type="button" data-scene="sunrise">Sunrise</button>
         <button type="button" data-scene="clouds">Clouds</button>
+        <button type="button" data-scene="holy">🕌 Holy</button>
+        <button type="button" data-scene="flowers">🌸 Flowers</button>
+        <button type="button" data-scene="spiritual">✨ Spiritual</button>
+        <button type="button" data-scene="night">🌙 Night</button>
+        <button type="button" data-scene="dynamic">🎬 Dynamic</button>
+        <button type="button" id="meme-session-blank" data-scene="blank">⬛ Blank</button>
+        <label class="opt-chips" style="display:inline-flex;align-items:center;gap:.25rem;padding:.28rem .7rem;border-radius:999px;border:1px solid rgba(201,162,39,.4);cursor:pointer;font-size:.78rem">📁 Upload<input type="file" id="meme-session-file" accept="image/*" hidden></label>
       </div>
       <div class="wire-actions">
         <button type="button" class="btn primary" id="meme-surprise-bg">Fetch scenery</button>
@@ -121,6 +130,10 @@
         <canvas id="meme-canvas" width="1200" height="675" aria-label="Meme canvas"></canvas>
       </div>
       <div class="wire-actions">
+        <button type="button" class="btn primary" id="meme-barakah-btn" title="Verse + scene + hear">✨ Barakah pack</button>
+        <button type="button" class="btn" id="meme-hear-btn" title="Speak meme text">🔊 Hear meme</button>
+        <button type="button" class="btn" id="meme-mic-btn" title="Dictate reflection on-device" aria-pressed="false">🎙️ Mic</button>
+        <button type="button" class="btn" id="meme-mic-hear-loop" title="Dictate or play back">🎙️→🔊</button>
         <button type="button" class="btn" id="meme-wire-preview">Re-paint</button>
         <button type="button" class="btn primary" id="meme-export-png">⬇ PNG</button>
         <button type="button" class="btn" id="meme-copy-png">Copy PNG</button>
@@ -196,6 +209,42 @@
       <p class="panel-note" id="meme-ratio-status"></p>
     </section>
 
+
+    <!-- SESSION ENRICH · prior inventory -->
+    <section class="tool-section" id="meme-session-section" style="border-top:2px solid rgba(201,162,39,.35)">
+      <h2>✦ Session atelier · calligraphy · voice · greetings</h2>
+      <p class="panel-note">Restored from earlier Clarity work · on-device · free-type is personal reflection only — never painted as revelation.</p>
+      <p class="panel-note"><strong>Calligraphy</strong></p>
+      <div class="opt-chips" role="group" aria-label="Calligraphy scripts">
+        <button type="button" data-callig="naskh" class="active">نسخ Naskh</button>
+        <button type="button" data-callig="kufi">كوفي Kufi</button>
+        <button type="button" data-callig="ruqaa">رقعة Ruqʿah</button>
+        <button type="button" data-callig="thuluth">ثلث Thuluth</button>
+        <button type="button" data-callig="diwani">ديواني Diwani</button>
+        <button type="button" data-callig="nastaliq">نستعلیق Nastaliq</button>
+      </div>
+      <p class="panel-note"><strong>Urdu greetings</strong> (reflection lines)</p>
+      <div class="wire-actions">
+        <button type="button" class="btn" id="meme-greet-morning">🌸 صبح بخیر</button>
+        <button type="button" class="btn" id="meme-greet-night">🌙 شب بخیر</button>
+        <button type="button" class="btn" id="meme-greet-salam">🕊️ سلام</button>
+        <button type="button" class="btn" id="meme-hear-btn-2" onclick="typeof memeSpeakCard==='function'&&memeSpeakCard()">🔊 Hear again</button>
+      </div>
+      <p class="panel-note"><strong>Reflection → canvas</strong> (not scripture) · mic is on-device only</p>
+      <div class="wire-actions" style="align-items:stretch">
+        <input type="text" id="meme-session-reflect" class="composer-textarea" style="min-height:2.4rem;flex:1" placeholder="Type or dictate a short reflection for the middle line…" maxlength="280" />
+        <button type="button" class="btn" id="meme-session-reflect-btn">✏️ To canvas</button>
+      </div>
+      <p class="panel-note"><strong>Mic language</strong> <span id="meme-mic-support" style="opacity:.75">…</span></p>
+      <div class="opt-chips" role="group" aria-label="Mic language">
+        <button type="button" data-mic-lang="en-US" class="active">EN</button>
+        <button type="button" data-mic-lang="ar-SA">AR</button>
+        <button type="button" data-mic-lang="ur-PK">UR</button>
+      </div>
+      <p class="panel-note" id="meme-mic-status" aria-live="polite">Mic idle</p>
+      <p class="panel-note" id="meme-session-status" aria-live="polite">Session enrich idle</p>
+    </section>
+
     <!-- 6 DESKS -->
     <section class="tool-section" id="desks">
       <h2>7 · Desks · share</h2>
@@ -229,7 +278,7 @@
   </main>
 
   <footer class="craft-footer">
-    <p>Clarity Craft · Meme Studio C19MEME27 · Educational only — not a fatwa</p>
+    <p>Clarity Craft · Meme Studio C19MEME27 · Session+Mic · Educational only — not a fatwa</p>
   </footer>
 
   <script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261110C19MEME27" defer></script>
@@ -264,6 +313,14 @@
   </script>
 
   <script src="/craft/assets/craft-meme-source-v1.js?v=20261110C19MEME27" defer></script>
+
+  <!-- Governance required (PROJECT_CONTRACT / GOVERNANCE_MANIFEST) -->
+  <script src="/craft/assets/craft-meme-shariah-scan-v1.js?v=20261206SESS" defer></script>
+  <script src="/craft/assets/craft-meme-bridge-v1.js?v=20261206SESS" defer></script>
+  <script src="/craft/assets/craft-meme-ratio-v1.js?v=20261206SESS" defer></script>
+  <script src="/craft/assets/craft-meme-session-enrich-v1.js?v=20261206SESS" defer></script>
+  <script src="/craft/assets/craft-meme-whisper-mic-v1.js?v=20261206SESS2" defer></script>
+
 <script src="/craft/assets/craft-meme-verse-cycle-v1.js?v=20261126VC3" defer></script>
 
   <script src="/craft/assets/desks-v1.js?v=20261110C19MEME27" defer></script>
