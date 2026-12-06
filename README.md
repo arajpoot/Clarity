@@ -1,17 +1,9 @@
-# Clarity Craft Calligraphy · FULL GREEN (C19CALLIG10-GUIDEZOOM)
+# Clarity Craft Tajweed · DECK1G GREEN (multi-cycle audited)
 
-Includes **all** session fixes through guide-only zoom.
+Deploy to GitHub `main`:
+- `craft/tajweed/index.html`
+- all files under `craft/assets/` in this pack (esp. voice, sample-deck, curriculum, vendor/practice-coach, studio-ux)
 
-## Deploy
-Copy onto GitHub `main`:
-- `craft/calligraphy/index.html`
-- `craft/assets/craft-calligraphy-*.js` (all files from this pack)
+Hard-refresh `/craft/tajweed/`.
 
-Hard-refresh `/craft/calligraphy/`.
-
-## Smoke
-1. Day theme = parchment (not pure white)
-2. −/+ /Fit enlarge **guide letter only** · canvas box fixed · pills stay
-3. Pinch on pad does not zoom canvas
-4. Brushes · Score · Mic · Daily ayah → Recite
-5. Banner / room pills / edu stamp intact
+Smoke: **1b Spoken sample deck** · Hear letter · Reciter on 1:1 · LMR still works.
