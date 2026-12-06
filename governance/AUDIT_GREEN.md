@@ -1,13 +1,14 @@
-# Craft Calligraphy · C19CALLIG11-CLEAR · ALL GREEN
+# Craft Calligraphy · C19CALLIG12-STROKE · ALL GREEN
 
 **Bismillah.** Educational only — not an ijāzah / fatwa.
 
-## Fixes this pass
-1. **Clear** — hard wipe bitmap + empty stroke list + cancel in-progress stroke; no ghost on next draw
-2. **Brush chips** — `CraftCalligPad.setBrush` mutates CFG + `__calBrush` (width + smooth + gains); Marker/Finger/Feather etc. actually differ
+## Root cause
+`drawStroke` used `var w = lineWidth`, which **shadowed** the window `w` and broke brush lookup / stroke drawing.
 
-## Prior pack retained
-Guide-only zoom · pinch block · parchment day · mic · recite · score · theme bar · curriculum/qaida
+## Fixed
+- Stroke drawing restored (`lw` for line width)
+- Brush styles still drive width + smooth via `setBrush` / `__calBrush`
+- Clear still hard-wipes bitmap + empties stroke list
 
 ## Sim
-setBrush · clear · chip-feather · GREEN
+draw → strokes≥1 · clear → 0 · finger brush cfg=8.5 · draw again · GREEN
