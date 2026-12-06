@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion">
-<head><meta name="clarity-build" content="CM01-REALITY-YT-NUCLEAR"/>
+<head><meta name="clarity-build" content="CM01-REALITY-YT-DIRECT"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Reality · Companion</title>
@@ -79,43 +79,25 @@ section.cs-plaque{margin-bottom:.7rem}
 .rp-chip{display:inline-block;font-size:.72rem;font-weight:700;color:#e8d5a3;border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:.15rem .55rem;margin:.15rem 0 .35rem}
 </style>
 
-<style id="reality-yt-ux-css">
-details.clarity-embed-fold{border:1px solid rgba(201,162,39,.3);border-radius:12px;margin:.4rem 0;padding:.15rem .55rem;background:rgba(0,0,0,.2)}
-details.clarity-embed-fold>summary{cursor:pointer;font-weight:650;color:#e8d5a3;padding:.35rem 0}
-details.clarity-embed-fold[open] .clarity-embed-body{display:block!important;position:relative;width:100%;aspect-ratio:16/9;min-height:220px;background:#000;margin:.35rem 0}
-details.clarity-embed-fold[open] iframe{display:block!important;position:absolute;inset:0;width:100%;height:100%;border:0}
+
+<style id="reality-yt-direct-css">
+/* Direct players — no empty black shelves */
+.yt-nuclear{margin:.4rem 0;padding:.5rem .65rem;border-radius:12px;border:1px solid rgba(201,162,39,.35);background:rgba(8,18,24,.9)}
+.yt-nuclear-btn{display:inline-flex;align-items:center;gap:.3rem;font-weight:700;font-size:.88rem;color:#e8d5a3;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.45);border-radius:999px;padding:.38rem .8rem;cursor:pointer}
+.yt-nuclear-slot{display:none!important;height:0!important;min-height:0!important;overflow:hidden;margin:0;padding:0}
+.yt-nuclear.is-on .yt-nuclear-slot{display:block!important;height:auto!important;min-height:200px;margin-top:.5rem;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;position:relative}
+.yt-nuclear.is-on .yt-nuclear-slot iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-nuclear-links{margin-top:.35rem;font-size:.78rem}
+.yt-nuclear-links a{color:#c9a227}
+.lecture-player-host{display:none;margin-top:.5rem;width:100%;aspect-ratio:16/9;min-height:200px;background:#000;border-radius:12px;overflow:hidden;position:relative}
+.lecture-player-host.is-on{display:block}
+.lecture-player-host iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* force-hide leftover about:blank frames */
+iframe[src="about:blank"]{display:none!important;height:0!important;min-height:0!important}
+details.clarity-embed-fold:not([open]) iframe{display:none!important;height:0!important}
 </style>
 
-
-<style id="reality-yt-nuclear-css">
-.yt-nuclear{
-  margin:.45rem 0;padding:.55rem .7rem;border-radius:12px;
-  border:1px solid rgba(201,162,39,.4);background:rgba(8,18,24,.92);
-}
-.yt-nuclear-btn{
-  display:inline-flex;align-items:center;gap:.35rem;
-  font-weight:700;font-size:.9rem;color:#e8d5a3;
-  background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.45);
-  border-radius:999px;padding:.4rem .85rem;cursor:pointer;
-}
-.yt-nuclear-btn:hover{background:rgba(201,162,39,.22)}
-.yt-nuclear-slot{
-  display:none;margin-top:.55rem;width:100%;aspect-ratio:16/9;
-  min-height:220px;background:#000;border-radius:12px;overflow:hidden;
-  position:relative;
-}
-.yt-nuclear.is-on .yt-nuclear-slot{display:block}
-.yt-nuclear-slot iframe{
-  position:absolute;inset:0;width:100%;height:100%;border:0;display:block;
-}
-/* kill old fold black-hole rules for nuclear path */
-details.clarity-embed-fold.yt-retired{display:none!important}
-</style>
-
-<style id="reality-yt-nuclear-override">
-details.clarity-embed-fold[open] .clarity-embed-body{display:block!important;min-height:220px!important;aspect-ratio:16/9;background:#000}
-details.clarity-embed-fold[open] iframe{display:block!important;width:100%!important;height:100%!important;min-height:220px!important;border:0!important}
-</style></head>
+</head>
 <body class="cs-rich-tab" data-cs-tab="reality">
 <article data-cs-tab-body data-tab="reality">
 
@@ -589,13 +571,13 @@ details.clarity-embed-fold[open] iframe{display:block!important;width:100%!impor
 <a href="https://islamqa.info/en/search?q=seerah" target="_blank" rel="noopener">IslamQA — Seerah</a>
 </div></div><div id="seerah-content"><div class="loading-msg"><span class="cs-loading-soft">Fetching from allowed educational sources…</span></div></div><button type="button" onclick="loadSeerah()" data-i18n="another_moment">Another moment</button></div>
 <div data-rrra="reality" class="card card-seerah"><div class="hajj-video-frame lecture-player-wrap" data-embed-host="sealed-yt-frame"><!-- tajalliyat embed removed --></div>
-<div class="hajj-video-frame lecture-player-wrap" data-embed-host="feature-yt"><div class="yt-nuclear" data-embed-id="feature-yt" data-yt-src="https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1"><button type="button" class="yt-nuclear-btn" onclick="clarityYtNuclearPlay(this)">▶ Play · Feature lecture video</button><div class="yt-nuclear-slot"></div><p class="edu-chip" style="margin:.35rem 0 0;font-size:.75rem">Educational only — not a fatwa</p></div>
+<div class="hajj-video-frame lecture-player-wrap" data-embed-host="feature-yt"><div class="yt-nuclear" data-embed-id="feature-yt" data-yt-src="https://www.youtube.com/embed/s17YH8xrCS8?rel=0&modestbranding=1"><button type="button" class="yt-nuclear-btn" onclick="clarityYtNuclearPlay(this)">▶ Play · Feature lecture video</button><div class="yt-nuclear-slot"></div><p class="edu-chip" style="margin:.35rem 0 0;font-size:.75rem">Educational only — not a fatwa</p><div class="yt-nuclear-links"><a href="https://www.youtube.com/watch?v=s17YH8xrCS8" target="_blank" rel="noopener">Open on YouTube</a></div></div>
 </div>
-<div class="hajj-video-frame lecture-player-wrap" data-embed-host="yaqeen-player"><div class="yt-nuclear" data-embed-id="yaqeen-player" data-yt-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp&rel=0&modestbranding=1"><button type="button" class="yt-nuclear-btn" onclick="clarityYtNuclearPlay(this)">▶ Play · Yaqeen Institute series</button><div class="yt-nuclear-slot"></div><p class="edu-chip" style="margin:.35rem 0 0;font-size:.75rem">Educational only — not a fatwa</p></div>
+<div class="hajj-video-frame lecture-player-wrap" data-embed-host="yaqeen-player"><div class="yt-nuclear" data-embed-id="yaqeen-player" data-yt-src="https://www.youtube.com/embed/videoseries?list=PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp&rel=0&modestbranding=1"><button type="button" class="yt-nuclear-btn" onclick="clarityYtNuclearPlay(this)">▶ Play · Yaqeen Institute series</button><div class="yt-nuclear-slot"></div><p class="edu-chip" style="margin:.35rem 0 0;font-size:.75rem">Educational only — not a fatwa</p></div>
 </div>
-<div class="hajj-video-frame lecture-player-wrap" data-embed-host="ishaq-player"><div class="yt-nuclear" data-embed-id="ishaq-player" data-yt-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN&rel=0&modestbranding=1"><button type="button" class="yt-nuclear-btn" onclick="clarityYtNuclearPlay(this)">▶ Play · Seerah study lectures</button><div class="yt-nuclear-slot"></div><p class="edu-chip" style="margin:.35rem 0 0;font-size:.75rem">Educational only — not a fatwa</p></div>
+<div class="hajj-video-frame lecture-player-wrap" data-embed-host="ishaq-player"><div class="yt-nuclear" data-embed-id="ishaq-player" data-yt-src="https://www.youtube.com/embed/videoseries?list=PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN&rel=0&modestbranding=1"><button type="button" class="yt-nuclear-btn" onclick="clarityYtNuclearPlay(this)">▶ Play · Seerah study lectures</button><div class="yt-nuclear-slot"></div><p class="edu-chip" style="margin:.35rem 0 0;font-size:.75rem">Educational only — not a fatwa</p></div>
 </div>
-<div class="hajj-video-frame lecture-player-wrap" data-embed-host="ishaq-player-b"><div class="yt-nuclear" data-embed-id="ishaq-player-b" data-yt-src="https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ&rel=0&modestbranding=1"><button type="button" class="yt-nuclear-btn" onclick="clarityYtNuclearPlay(this)">▶ Play · Classical seerah playlist</button><div class="yt-nuclear-slot"></div><p class="edu-chip" style="margin:.35rem 0 0;font-size:.75rem">Educational only — not a fatwa</p></div>
+<div class="hajj-video-frame lecture-player-wrap" data-embed-host="ishaq-player-b"><div class="yt-nuclear" data-embed-id="ishaq-player-b" data-yt-src="https://www.youtube.com/embed/videoseries?list=PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ&rel=0&modestbranding=1"><button type="button" class="yt-nuclear-btn" onclick="clarityYtNuclearPlay(this)">▶ Play · Classical seerah playlist</button><div class="yt-nuclear-slot"></div><p class="edu-chip" style="margin:.35rem 0 0;font-size:.75rem">Educational only — not a fatwa</p></div>
 </div>
 
   <p class="edu-chip">Educational only — not a fatwa</p>
@@ -817,8 +799,8 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
   function fillYt(slot, value) {
     if (!slot || !value) return;
     var src = String(value).indexOf('video:') === 0
-      ? 'https://www.youtube-nocookie.com/embed/' + String(value).slice(6)
-      : 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(value);
+      ? 'https://www.youtube.com/embed/' + String(value).slice(6)
+      : 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(value);
     slot.innerHTML = '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:.5rem 0;border:1px solid rgba(201,162,39,.25)">' +
       '<iframe src="' + src + '" title="Educational lecture" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
       '<p style="font-size:.72rem;opacity:.85">Educational orientation — not a fatwa · not an endorsement of every view</p>';
@@ -885,9 +867,9 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
     var q = "rel=0&modestbranding=1";
     if (extra) q += "&" + extra;
     if (entry.type === "video") {
-      return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(entry.id) + "?" + q;
+      return "https://www.youtube.com/embed/" + encodeURIComponent(entry.id) + "?" + q;
     }
-    return "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(entry.id) + "&" + q;
+    return "https://www.youtube.com/embed/videoseries?list=" + encodeURIComponent(entry.id) + "&" + q;
   }
 
   function resolveSrc(el) {
@@ -1061,179 +1043,162 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 })(window, document);
 
 </script>
-<script id="reality-yt-hardwire">
-/*! Reality YT hardwire · data-src → play on open · educational only */
-(function(w,d){
-  "use strict";
-  if(w.__REALITY_YT_HARD__==="20261206N1") return;
-  w.__REALITY_YT_HARD__="20261206N1";
-
-  function playFold(fold){
-    if(!fold) return;
-    var body=fold.querySelector(".clarity-embed-body");
-    var ifr=fold.querySelector("iframe");
-    var ds="";
-    if(ifr) ds=ifr.getAttribute("data-src")||"";
-    if(!ds) ds=fold.getAttribute("data-src")||"";
-    if(!ds){
-      var eid=fold.getAttribute("data-embed-id")||"";
-      var reg={
-        "feature-yt":"https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1",
-        "yaqeen-player":"https://www.youtube-nocookie.com/embed/videoseries?list=PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp&rel=0&modestbranding=1",
-        "ishaq-player":"https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN&rel=0&modestbranding=1",
-        "ishaq-player-b":"https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ&rel=0&modestbranding=1",
-        "farhat-sahabiyat":"https://www.youtube-nocookie.com/embed/videoseries?list=PLVnvYMcW6CAEZSZcuwfeTO7EdqpPS3_qs&rel=0&modestbranding=1"
-      };
-      ds=reg[eid]||"";
-    }
-    if(!body){
-      body=d.createElement("div");
-      body.className="clarity-embed-body";
-      fold.appendChild(body);
-    }
-    if(!ifr){
-      ifr=d.createElement("iframe");
-      ifr.className="clarity-embed-iframe";
-      ifr.setAttribute("allowfullscreen","");
-      ifr.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen");
-      ifr.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
-      ifr.setAttribute("loading","lazy");
-      body.appendChild(ifr);
-    }
-    if(ds){
-      ifr.setAttribute("data-src", ds);
-      ifr.setAttribute("src", ds);
-    }
-    body.style.cssText="display:block;position:relative;width:100%;aspect-ratio:16/9;background:#000;min-height:200px;";
-    ifr.style.cssText="display:block;position:absolute;inset:0;width:100%;height:100%;border:0;";
-  }
-
-  function collapseFold(fold){
-    if(!fold) return;
-    var body=fold.querySelector(".clarity-embed-body");
-    var ifr=fold.querySelector("iframe");
-    if(ifr){
-      var s=ifr.getAttribute("src")||"";
-      if(s && s!=="about:blank"){
-        if(!ifr.getAttribute("data-src")) ifr.setAttribute("data-src", s);
-        ifr.setAttribute("src","about:blank");
-      }
-      ifr.style.cssText="display:none;height:0";
-    }
-    if(body) body.style.cssText="display:none;height:0;overflow:hidden;margin:0;padding:0";
-  }
-
-  function onToggle(ev){
-    var fold=ev.target;
-    if(!fold || !fold.classList || !fold.classList.contains("clarity-embed-fold")) return;
-    if(fold.open) playFold(fold);
-    else collapseFold(fold);
-  }
-
-  function wire(){
-    d.querySelectorAll("details.clarity-embed-fold").forEach(function(fold){
-      if(fold.__ytHard) return;
-      fold.__ytHard=true;
-      fold.addEventListener("toggle", function(){
-        if(fold.open) playFold(fold);
-        else collapseFold(fold);
-      });
-      /* ensure data-src from registry */
-      var eid=fold.getAttribute("data-embed-id");
-      var ifr=fold.querySelector("iframe");
-      if(eid && ifr && !(ifr.getAttribute("data-src")||"").trim()){
-        playFold(fold);
-        collapseFold(fold);
-      }
-      if(fold.open) playFold(fold);
-      else collapseFold(fold);
-    });
-  }
-
-  w.sealedLoadEp=function(sel){
-    try{
-      var v=(sel&&sel.value)||"";
-      if(!v) return;
-      var src=/^PL/.test(v)
-        ? "https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(v)+"&rel=0"
-        : (v.indexOf("http")===0?v:"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v)+"?rel=0");
-      var fold=d.querySelector("[data-embed-id='feature-yt']")||d.querySelector("details.clarity-embed-fold");
-      if(!fold) return;
-      var ifr=fold.querySelector("iframe");
-      if(ifr){ ifr.setAttribute("data-src",src); }
-      if(fold.open) playFold(fold);
-    }catch(e){}
-  };
-
-  wire();
-  [50,200,800,2000].forEach(function(ms){ setTimeout(wire,ms); });
-  d.addEventListener("toggle", onToggle, true);
-  d.addEventListener("clarity:tab-mounted", function(ev){
-    var t=(ev.detail&&ev.detail.tab)||"";
-    if(!t||t==="reality"){ setTimeout(wire,30); setTimeout(wire,300); }
-  });
-  /* also call engine if present */
-  try{ if(w.ClarityYTEngine&&w.ClarityYTEngine.scan) w.ClarityYTEngine.scan(d); }catch(e){}
-})(window, document);
-</script>
-
-
 <section hidden data-path-min="dai" data-cs-path-only="dai"></section>
 <section hidden data-path-min="new_muslim" data-cs-path-only="new_muslim"></section>
-<script id="reality-yt-nuclear-js">
+<script id="reality-yt-direct-js">
 (function(w,d){
   "use strict";
-  if(w.__REALITY_YT_NUCLEAR__==="20261206N2") return;
-  w.__REALITY_YT_NUCLEAR__="20261206N2";
+  if(w.__REALITY_YT_DIRECT__==="20261206D1") return;
+  w.__REALITY_YT_DIRECT__="20261206D1";
+
+  function embedUrl(raw){
+    if(!raw) return "";
+    raw=String(raw).trim();
+    if(raw.indexOf("list:")===0)
+      return "https://www.youtube.com/embed/videoseries?list="+encodeURIComponent(raw.slice(5))+"&rel=0";
+    if(raw.indexOf("http")===0)
+      return raw.replace("youtube-nocookie.com","youtube.com");
+    if(/^PL[\w-]+$/.test(raw))
+      return "https://www.youtube.com/embed/videoseries?list="+encodeURIComponent(raw)+"&rel=0";
+    if(/^[\w-]{6,20}$/.test(raw))
+      return "https://www.youtube.com/embed/"+encodeURIComponent(raw)+"?rel=0";
+    return raw;
+  }
 
   w.clarityYtNuclearPlay=function(btn){
     try{
-      var box=btn && btn.closest ? btn.closest(".yt-nuclear") : null;
+      var box=btn.closest(".yt-nuclear");
       if(!box) return;
       var slot=box.querySelector(".yt-nuclear-slot");
-      var src=box.getAttribute("data-yt-src")||"";
+      var src=embedUrl(box.getAttribute("data-yt-src")||"");
       if(!slot||!src) return;
-      if(box.classList.contains("is-on") && slot.querySelector("iframe")){
-        /* toggle off */
+      if(box.classList.contains("is-on")){
         slot.innerHTML="";
         box.classList.remove("is-on");
-        btn.textContent=btn.getAttribute("data-label")||"▶ Play lecture";
+        btn.textContent=btn.getAttribute("data-lab")||btn.textContent.replace("■ Close","▶ Play");
         return;
       }
-      slot.innerHTML="";
-      var ifr=d.createElement("iframe");
-      ifr.src=src;
-      ifr.setAttribute("allowfullscreen","true");
-      ifr.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen");
-      ifr.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
-      ifr.title="Educational lecture";
-      slot.appendChild(ifr);
+      btn.setAttribute("data-lab", btn.textContent);
+      slot.innerHTML='<iframe src="'+src+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Educational lecture"></iframe>';
       box.classList.add("is-on");
-      btn.setAttribute("data-label", btn.textContent);
       btn.textContent="■ Close player";
     }catch(e){}
   };
 
-  /* Also revive any remaining details folds */
-  function reviveFolds(){
-    d.querySelectorAll("details.clarity-embed-fold").forEach(function(fold){
-      if(fold.__nuclearBound) return;
-      fold.__nuclearBound=true;
-      fold.addEventListener("toggle", function(){
-        if(!fold.open) return;
-        var ifr=fold.querySelector("iframe");
-        if(!ifr) return;
-        var ds=ifr.getAttribute("data-src")||fold.getAttribute("data-src")||"";
-        if(ds) ifr.setAttribute("src", ds);
-        var body=fold.querySelector(".clarity-embed-body");
-        if(body) body.style.cssText="display:block;width:100%;aspect-ratio:16/9;min-height:220px;background:#000;position:relative";
-        ifr.style.cssText="display:block;width:100%;height:100%;min-height:220px;border:0";
-      });
+  function ensureHost(afterEl, id){
+    var host=d.getElementById(id);
+    if(host) return host;
+    host=d.createElement("div");
+    host.id=id;
+    host.className="lecture-player-host";
+    if(afterEl && afterEl.parentNode) afterEl.parentNode.insertBefore(host, afterEl.nextSibling);
+    else d.body.appendChild(host);
+    return host;
+  }
+
+  function playInHost(host, src){
+    src=embedUrl(src);
+    if(!host||!src) return;
+    host.innerHTML='<iframe src="'+src+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Educational series"></iframe>';
+    host.classList.add("is-on");
+    host.style.display="block";
+  }
+
+  w.loadYaqeenPlayer=function(){
+    try{
+      var sel=d.getElementById("yaqeen-series")||d.querySelector("select[id*='yaqeen'], select.yaqeen-series");
+      var v=sel?sel.value:"";
+      if(!v){
+        /* try first option with value */
+        if(sel){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value){ v=sel.options[i].value; break; } } }
+      }
+      if(!v) v="PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp";
+      var host=ensureHost(sel, "yaqeen-player-host");
+      playInHost(host, v.indexOf("http")===0||v.indexOf("PL")===0?v:"list:"+v);
+    }catch(e){}
+  };
+  w.loadFarhatPlayer=function(){
+    try{
+      var sel=d.querySelector("select[id*='farhat'], select[id*='urdu']");
+      var v=sel&&sel.value?sel.value:"PLVnvYMcW6CAEZSZcuwfeTO7EdqpPS3_qs";
+      var host=ensureHost(sel||d.querySelector("details"), "farhat-player-host");
+      playInHost(host, v);
+    }catch(e){}
+  };
+  w.loadIshaqPlayer=function(){
+    try{
+      var sel=d.querySelector("select[id*='ishaq']");
+      var v=sel&&sel.value?sel.value:"PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN";
+      var host=ensureHost(sel, "ishaq-player-host");
+      playInHost(host, v);
+    }catch(e){}
+  };
+  w.sealedLoadEp=function(sel){
+    try{
+      var v=(sel&&sel.value)||"";
+      if(!v) return;
+      var host=d.getElementById("sealed-player-host");
+      if(!host){
+        var box=d.querySelector("[data-embed-id='feature-yt']")||sel;
+        host=ensureHost(box, "sealed-player-host");
+      }
+      playInHost(host, v);
+    }catch(e){}
+  };
+  w.qaToggleList=function(){
+    try{
+      var list=d.getElementById("qa-list")||d.querySelector(".qa-list, #common-questions-list, [data-qa-list]");
+      if(!list){
+        /* show questions panel */
+        var panel=d.getElementById("qa-panel")||d.querySelector(".qa-panel");
+        if(panel) panel.hidden=!panel.hidden;
+        return;
+      }
+      list.hidden=!list.hidden;
+      list.style.display=list.hidden?"none":"block";
+    }catch(e){}
+  };
+
+  function wireSelects(){
+    d.querySelectorAll("select").forEach(function(sel){
+      if(sel.__ytDirect) return;
+      var id=(sel.id||"")+(sel.className||"");
+      if(/yaqeen|firsts|series/i.test(id) || /yaqeen|Firsts/i.test(sel.innerHTML||"")){
+        sel.__ytDirect=true;
+        sel.addEventListener("change", function(){ w.loadYaqeenPlayer(); });
+      }
+      if(/farhat|urdu|sahabiyat/i.test(id)){
+        sel.__ytDirect=true;
+        sel.addEventListener("change", function(){ w.loadFarhatPlayer(); });
+      }
+      if(/ishaq|sealed/i.test(id)){
+        sel.__ytDirect=true;
+        sel.addEventListener("change", function(){ w.sealedLoadEp(sel); });
+      }
+    });
+    /* Show questions button */
+    d.querySelectorAll("button, a").forEach(function(b){
+      var t=(b.textContent||"");
+      if(/Show questions/i.test(t) && !b.__qaBound){
+        b.__qaBound=true;
+        b.addEventListener("click", function(ev){ ev.preventDefault(); w.qaToggleList(); });
+      }
     });
   }
-  reviveFolds();
-  [100,500,1500].forEach(function(ms){ setTimeout(reviveFolds, ms); });
-  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(reviveFolds, 50); });
+
+  function hideBlankFrames(){
+    d.querySelectorAll('iframe[src="about:blank"]').forEach(function(f){
+      f.style.cssText="display:none!important;height:0;width:0;min-height:0";
+    });
+  }
+
+  function boot(){
+    hideBlankFrames();
+    wireSelects();
+  }
+  boot();
+  [100,400,1200].forEach(function(ms){ setTimeout(boot,ms); });
+  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot,40); });
 })(window, document);
 </script>
 
