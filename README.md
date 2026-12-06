@@ -1,9 +1,5 @@
-# Clarity Craft Calligraphy · C19CALLIG7-PAD
+# Clarity Craft Calligraphy · C19CALLIG8-BRUSH
 
-Deploy:
-- `craft/calligraphy/index.html`
-- all `craft/assets/craft-calligraphy-*.js` in this pack
+Deploy `craft/calligraphy/index.html` + `craft/assets/craft-calligraphy-*.js`.
 
-Hard-refresh `/craft/calligraphy/`.
-
-Smoke: pad pills · zoom · darker guide · Day/Night chips · Recite after Daily ayah.
+Smoke: Day theme parchment · zoom guide only · brush chips · Score/Mic/Recite.
