@@ -1,15 +1,11 @@
-# Reality QA + Urdu fix · RQA1
+# Reality lectures + QA RL2b
 
-## Deploy (only)
-```
+Deploy ONLY:
 companion/tabs/reality/index.html
-```
-Other tabs / rooms untouched.
 
-## Fixed
-- `renderQuestions` + `qaToggleList` restored with deep educational bank (rituals · life · hajj)
-- Urdu drawer players: `loadFarhatPlayer` · `loadIshaqPlayer` (YouTube nocookie)
-- Event re-bind after shell innerHTML mount
-- Duplicate IDs soft-renamed so first controls work
+- Tajalliyat card removed (stays in Reminder)
+- loadYaqeenPlayer / Farhat / Ishaq YouTube nocookie embeds
+- Common Questions + IslamQA search deep links
+- Lectures select UX
 
 Educational only — not a fatwa.
