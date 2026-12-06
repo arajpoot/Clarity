@@ -1,20 +1,17 @@
-# Companion YouTube embed engine YT1
+# Reality solid build · Phases 0–5 GREEN
 
 ## Deploy
 ```
+companion/tabs/reality/index.html
 companion/assets/companion-yt-embed-engine-v1.js
 companion/index.html
-companion/tabs/reality/index.html
 ```
 
-## What it does
-- Central registry of educational playlists/videos by `data-embed-id`
-- Lazy-load iframe **only when** a lecture drawer opens (no black empty box)
-- Re-scans after every `clarity:tab-mounted` and mount mutations
-- Works with `.clarity-embed-fold`, `.cs-yt-collapse`, `.cs-yt-slot`
-
-## Smoke
-Reality → Daily Seerah Moment → open each “Open lecture video” drawer → player appears.
-Yaqeen / Urdu selectors still use loadYaqeenPlayer etc. + slots.
+## Phases
+1. DOM hygiene — no ID dups, empty host shells removed
+2. Single YT engine YT2 — sealedLoadEp + Yaqeen/Farhat/Ishaq fillSlot; retired triple embed boots
+3. Junk — taj comments, empty iframes without src
+4. Guards — version locks on engine
+5. Multi-cycle sim — 10 mounts, no handler explosion
 
 Educational only — not a fatwa.
