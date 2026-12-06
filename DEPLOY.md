@@ -1,29 +1,15 @@
-# SEO root pages enrich · 2026-12-05
+# Reality QA + Urdu fix · RQA1
 
-Each folder → site root same folder `index.html`.
+## Deploy (only)
+```
+companion/tabs/reality/index.html
+```
+Other tabs / rooms untouched.
 
-| Package folder | GitHub path |
-|----------------|-------------|
-| `about/index.html` | `/about/index.html` |
-| `charter/index.html` | `/charter/index.html` |
-| `library/index.html` | `/library/index.html` |
-| `islamic-will/index.html` | `/islamic-will/index.html` |
-| `wasiyyah/index.html` | `/wasiyyah/index.html` |
-| `prepare-for-death/index.html` | `/prepare-for-death/index.html` |
-| `janazah-prayer/index.html` | `/janazah-prayer/index.html` |
-| `debts-and-trusts/index.html` | `/debts-and-trusts/index.html` |
-| `sadaqah-jariyah/index.html` | `/sadaqah-jariyah/index.html` |
-| `hajj-checklist/index.html` | `/hajj-checklist/index.html` |
-| `dua-for-the-deceased/index.html` | `/dua-for-the-deceased/index.html` |
-| `adhkar/index.html` | `/adhkar/index.html` |
-| `what-benefits-the-deceased/index.html` | `/what-benefits-the-deceased/index.html` |
-| `islamic-inheritance-calculator/index.html` | `/islamic-inheritance-calculator/index.html` |
+## Fixed
+- `renderQuestions` + `qaToggleList` restored with deep educational bank (rituals · life · hajj)
+- Urdu drawer players: `loadFarhatPlayer` · `loadIshaqPlayer` (YouTube nocookie)
+- Event re-bind after shell innerHTML mount
+- Duplicate IDs soft-renamed so first controls work
 
-## Enrichments
-- Room nav: Port · Companion · Yawm · University(`/campus/`) · Amānah · Craft
-- “Continue in Clarity” doors with updated deep links
-- Favicon / theme-color / og:image
-- Footer: sitemap · robots · docs · privacy
-- Fixed `/university/` → `/campus/`, `/#tab-reminder` → `/companion/?tab=reminder`
-
-Educational only — not a fatwa · not legal advice.
+Educational only — not a fatwa.
