@@ -1,14 +1,23 @@
-# Reality foundation · middle-ground model (tab only)
+# Sitemap + SEO room doors · 2026-12-05
 
-**File:** `companion/tabs/reality/index.html`
+## Upload map (GitHub / site root)
 
-## Restored / solidified
-1. **Hero banner** — Bismillah + Reality title + educational frame (in-tab)
-2. **Hierarchy ladder** — L1–L6 as **named CSS grid areas** (stable slots)
-3. **Learning path architecture** — four-door Reality syllabus (Seeker · New Muslim · Daily · Daʿī) with named areas
-4. **Path-align badges** + **data-arch-level** stamps on major plaques
-5. **No section removal** — enrichment hold; modules stay on the shelf
+| Package file | Deploy path |
+|--------------|-------------|
+| `sitemap.xml` | `/sitemap.xml` (root) |
+| `robots.txt` | `/robots.txt` (root) |
+| `index.html` | `/index.html` (Port home) |
+| `university/index.html` | `/university/index.html` (alias → Campus) |
+| `yawm/index.html` | `/yawm/index.html` (alias → Daily) |
 
-Deploy · purge CDN · hard-close · open Companion → Reality.
+## What changed
+- Sitemap **lastmod 2026-12-05**, priorities, changefreq
+- Added **Companion tabs** + verified craft/yawm/docs/SEO landings
+- **robots.txt** points at sitemap; notes University = `/campus/`
+- Port home: clearer **five-room** map + sitemap/robots links
+- `/university/` and `/yawm/` soft landings → correct rooms (were 404)
 
-Educational only — not a fatwa · not a grade of īmān.
+## After deploy
+Submit / resubmit in Google Search Console: `https://clarity-dawah.fyi/sitemap.xml`
+
+Educational only — not a fatwa.
