@@ -1,23 +1,29 @@
-# Sitemap + SEO room doors · 2026-12-05
+# SEO root pages enrich · 2026-12-05
 
-## Upload map (GitHub / site root)
+Each folder → site root same folder `index.html`.
 
-| Package file | Deploy path |
-|--------------|-------------|
-| `sitemap.xml` | `/sitemap.xml` (root) |
-| `robots.txt` | `/robots.txt` (root) |
-| `index.html` | `/index.html` (Port home) |
-| `university/index.html` | `/university/index.html` (alias → Campus) |
-| `yawm/index.html` | `/yawm/index.html` (alias → Daily) |
+| Package folder | GitHub path |
+|----------------|-------------|
+| `about/index.html` | `/about/index.html` |
+| `charter/index.html` | `/charter/index.html` |
+| `library/index.html` | `/library/index.html` |
+| `islamic-will/index.html` | `/islamic-will/index.html` |
+| `wasiyyah/index.html` | `/wasiyyah/index.html` |
+| `prepare-for-death/index.html` | `/prepare-for-death/index.html` |
+| `janazah-prayer/index.html` | `/janazah-prayer/index.html` |
+| `debts-and-trusts/index.html` | `/debts-and-trusts/index.html` |
+| `sadaqah-jariyah/index.html` | `/sadaqah-jariyah/index.html` |
+| `hajj-checklist/index.html` | `/hajj-checklist/index.html` |
+| `dua-for-the-deceased/index.html` | `/dua-for-the-deceased/index.html` |
+| `adhkar/index.html` | `/adhkar/index.html` |
+| `what-benefits-the-deceased/index.html` | `/what-benefits-the-deceased/index.html` |
+| `islamic-inheritance-calculator/index.html` | `/islamic-inheritance-calculator/index.html` |
 
-## What changed
-- Sitemap **lastmod 2026-12-05**, priorities, changefreq
-- Added **Companion tabs** + verified craft/yawm/docs/SEO landings
-- **robots.txt** points at sitemap; notes University = `/campus/`
-- Port home: clearer **five-room** map + sitemap/robots links
-- `/university/` and `/yawm/` soft landings → correct rooms (were 404)
+## Enrichments
+- Room nav: Port · Companion · Yawm · University(`/campus/`) · Amānah · Craft
+- “Continue in Clarity” doors with updated deep links
+- Favicon / theme-color / og:image
+- Footer: sitemap · robots · docs · privacy
+- Fixed `/university/` → `/campus/`, `/#tab-reminder` → `/companion/?tab=reminder`
 
-## After deploy
-Submit / resubmit in Google Search Console: `https://clarity-dawah.fyi/sitemap.xml`
-
-Educational only — not a fatwa.
+Educational only — not a fatwa · not legal advice.
