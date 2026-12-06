@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion">
-<head><meta name="clarity-build" content="CM01-REALITY-LIVE-GREEN"/>
+<head><meta name="clarity-build" content="CM01-REALITY-YT-HARD"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Reality · Companion</title>
@@ -78,6 +78,14 @@ section.cs-plaque{margin-bottom:.7rem}
 <style id="reality-path-css">
 .rp-chip{display:inline-block;font-size:.72rem;font-weight:700;color:#e8d5a3;border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:.15rem .55rem;margin:.15rem 0 .35rem}
 </style>
+
+<style id="reality-yt-ux-css">
+details.clarity-embed-fold{border:1px solid rgba(201,162,39,.3);border-radius:12px;margin:.4rem 0;padding:.15rem .55rem;background:rgba(0,0,0,.2)}
+details.clarity-embed-fold>summary{cursor:pointer;font-weight:650;color:#e8d5a3;padding:.35rem 0}
+details.clarity-embed-fold[open] .clarity-embed-body{display:block!important;position:relative;width:100%;aspect-ratio:16/9;min-height:220px;background:#000;margin:.35rem 0}
+details.clarity-embed-fold[open] iframe{display:block!important;position:absolute;inset:0;width:100%;height:100%;border:0}
+</style>
+
 </head>
 <body class="cs-rich-tab" data-cs-tab="reality">
 <article data-cs-tab-body data-tab="reality">
@@ -305,27 +313,6 @@ section.cs-plaque{margin-bottom:.7rem}
         <li>Mercy path — one act</li>
       </ol>
     
-<section class="cs-plaque" id="reality-path-seeker" data-path-min="seeker" data-cs-path-only="seeker">
-  <span class="rp-chip">L5 · Seeker</span>
-  <h2>Seeker track</h2>
-  <p class="lead">Revelation and one sīrah moment. No rush — educational only, not a grade of īmān.</p>
-</section>
-<section class="cs-plaque" id="reality-path-new" data-path-min="new_muslim" data-cs-path-only="new_muslim">
-  <span class="rp-chip">L5 · New Muslim</span>
-  <h2>New Muslim track</h2>
-  <p class="lead">Belonging and clear teaching. Ask a local teacher for rulings — not a fatwa desk.</p>
-</section>
-<section class="cs-plaque" id="reality-path-daily" data-path-min="practicing" data-cs-path-only="practicing">
-  <span class="rp-chip">L5 · Daily</span>
-  <h2>Daily track</h2>
-  <p class="lead">Steady sīrah, lectures, and character in motion.</p>
-</section>
-<section class="cs-plaque" id="reality-path-dai" data-path-min="dai" data-cs-path-only="dai">
-  <span class="rp-chip">L5 · Daʿī</span>
-  <h2>Daʿī track</h2>
-  <p class="lead">Transmit with adab; verify citations. Educational only — not a certificate of scholarship.</p>
-</section>
-
 </article>
     <article class="rpa-card" data-path-track="new_muslim">
       <h3>② New Muslim · Establish pillars</h3>
@@ -1041,57 +1028,124 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
 })(window, document);
 
 </script>
-<script id="reality-yt-activate">
+<script id="reality-yt-hardwire">
+/*! Reality YT hardwire · data-src → play on open · educational only */
 (function(w,d){
   "use strict";
-  if(w.__REALITY_YT_ACTIVATE__==="20261205R2") return;
-  w.__REALITY_YT_ACTIVATE__="20261205R2";
-  function paint(){
-    try{
-      if(w.ClarityYTEngine&&w.ClarityYTEngine.scan) w.ClarityYTEngine.scan(d.getElementById("cs-mount")||d);
-    }catch(e){}
-    d.querySelectorAll("details.clarity-embed-fold,details.cs-yt-collapse").forEach(function(f){
-      f.setAttribute("data-yt-engine","1");
-      var ifr=f.querySelector("iframe");
-      if(ifr && !(ifr.getAttribute("data-src")||"").trim()){
-        /* restore from registry via engine ensure */
+  if(w.__REALITY_YT_HARD__==="20261206N1") return;
+  w.__REALITY_YT_HARD__="20261206N1";
+
+  function playFold(fold){
+    if(!fold) return;
+    var body=fold.querySelector(".clarity-embed-body");
+    var ifr=fold.querySelector("iframe");
+    var ds="";
+    if(ifr) ds=ifr.getAttribute("data-src")||"";
+    if(!ds) ds=fold.getAttribute("data-src")||"";
+    if(!ds){
+      var eid=fold.getAttribute("data-embed-id")||"";
+      var reg={
+        "feature-yt":"https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1",
+        "yaqeen-player":"https://www.youtube-nocookie.com/embed/videoseries?list=PLQ02IYL5pmhHFl7j6wPcFTZmlQvRhsejp&rel=0&modestbranding=1",
+        "ishaq-player":"https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52MDUOlpiilZaJ_TNc8YMZVN&rel=0&modestbranding=1",
+        "ishaq-player-b":"https://www.youtube-nocookie.com/embed/videoseries?list=PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ&rel=0&modestbranding=1",
+        "farhat-sahabiyat":"https://www.youtube-nocookie.com/embed/videoseries?list=PLVnvYMcW6CAEZSZcuwfeTO7EdqpPS3_qs&rel=0&modestbranding=1"
+      };
+      ds=reg[eid]||"";
+    }
+    if(!body){
+      body=d.createElement("div");
+      body.className="clarity-embed-body";
+      fold.appendChild(body);
+    }
+    if(!ifr){
+      ifr=d.createElement("iframe");
+      ifr.className="clarity-embed-iframe";
+      ifr.setAttribute("allowfullscreen","");
+      ifr.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen");
+      ifr.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+      ifr.setAttribute("loading","lazy");
+      body.appendChild(ifr);
+    }
+    if(ds){
+      ifr.setAttribute("data-src", ds);
+      ifr.setAttribute("src", ds);
+    }
+    body.style.cssText="display:block;position:relative;width:100%;aspect-ratio:16/9;background:#000;min-height:200px;";
+    ifr.style.cssText="display:block;position:absolute;inset:0;width:100%;height:100%;border:0;";
+  }
+
+  function collapseFold(fold){
+    if(!fold) return;
+    var body=fold.querySelector(".clarity-embed-body");
+    var ifr=fold.querySelector("iframe");
+    if(ifr){
+      var s=ifr.getAttribute("src")||"";
+      if(s && s!=="about:blank"){
+        if(!ifr.getAttribute("data-src")) ifr.setAttribute("data-src", s);
+        ifr.setAttribute("src","about:blank");
       }
+      ifr.style.cssText="display:none;height:0";
+    }
+    if(body) body.style.cssText="display:none;height:0;overflow:hidden;margin:0;padding:0";
+  }
+
+  function onToggle(ev){
+    var fold=ev.target;
+    if(!fold || !fold.classList || !fold.classList.contains("clarity-embed-fold")) return;
+    if(fold.open) playFold(fold);
+    else collapseFold(fold);
+  }
+
+  function wire(){
+    d.querySelectorAll("details.clarity-embed-fold").forEach(function(fold){
+      if(fold.__ytHard) return;
+      fold.__ytHard=true;
+      fold.addEventListener("toggle", function(){
+        if(fold.open) playFold(fold);
+        else collapseFold(fold);
+      });
+      /* ensure data-src from registry */
+      var eid=fold.getAttribute("data-embed-id");
+      var ifr=fold.querySelector("iframe");
+      if(eid && ifr && !(ifr.getAttribute("data-src")||"").trim()){
+        playFold(fold);
+        collapseFold(fold);
+      }
+      if(fold.open) playFold(fold);
+      else collapseFold(fold);
     });
   }
+
   w.sealedLoadEp=function(sel){
     try{
-      var v=(sel&&sel.value)||(typeof sel==="string"?sel:"")||"";
+      var v=(sel&&sel.value)||"";
       if(!v) return;
-      var src="";
-      if(v.indexOf("list:")===0) src="https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(v.slice(5))+"&rel=0&modestbranding=1";
-      else if(v.indexOf("http")===0) src=v.replace("youtube.com/embed","youtube-nocookie.com/embed");
-      else if(/^PL/.test(v)) src="https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(v)+"&rel=0";
-      else src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v)+"?rel=0&modestbranding=1";
-      var host=d.querySelector("[data-embed-id='feature-yt']")||d.querySelector("details.clarity-embed-fold");
-      var frame=host&&host.querySelector("iframe");
-      if(host){
-        if(!frame){
-          var body=host.querySelector(".clarity-embed-body")||host;
-          frame=d.createElement("iframe");
-          frame.className="clarity-embed-iframe";
-          frame.setAttribute("allowfullscreen","");
-          frame.setAttribute("allow","accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture");
-          body.appendChild(frame);
-        }
-        frame.setAttribute("data-src",src);
-        if(host.open) frame.setAttribute("src",src); else frame.setAttribute("src","about:blank");
-      }
-      paint();
+      var src=/^PL/.test(v)
+        ? "https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(v)+"&rel=0"
+        : (v.indexOf("http")===0?v:"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v)+"?rel=0");
+      var fold=d.querySelector("[data-embed-id='feature-yt']")||d.querySelector("details.clarity-embed-fold");
+      if(!fold) return;
+      var ifr=fold.querySelector("iframe");
+      if(ifr){ ifr.setAttribute("data-src",src); }
+      if(fold.open) playFold(fold);
     }catch(e){}
   };
-  paint();
-  [100,400,1200].forEach(function(ms){setTimeout(paint,ms);});
-  d.addEventListener("clarity:tab-mounted",function(ev){
+
+  wire();
+  [50,200,800,2000].forEach(function(ms){ setTimeout(wire,ms); });
+  d.addEventListener("toggle", onToggle, true);
+  d.addEventListener("clarity:tab-mounted", function(ev){
     var t=(ev.detail&&ev.detail.tab)||"";
-    if(!t||t==="reality"){setTimeout(paint,50);setTimeout(paint,400);}
+    if(!t||t==="reality"){ setTimeout(wire,30); setTimeout(wire,300); }
   });
-})(window,document);
+  /* also call engine if present */
+  try{ if(w.ClarityYTEngine&&w.ClarityYTEngine.scan) w.ClarityYTEngine.scan(d); }catch(e){}
+})(window, document);
 </script>
 
+
+<section hidden data-path-min="dai" data-cs-path-only="dai"></section>
+<section hidden data-path-min="new_muslim" data-cs-path-only="new_muslim"></section>
 </body>
 </html>
