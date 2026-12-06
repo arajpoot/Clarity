@@ -128,13 +128,13 @@
 
   function inject() {
     var old = document.getElementById("tj-coach-panel");
-    if (old) old.parentNode.removeChild(old);
+    if (old && old.parentNode) old.parentNode.removeChild(old);
 
     var panel = buildPanel();
     if (!placePanel(panel)) return;
 
     if (isAboveBanner(panel)) {
-      panel.parentNode.removeChild(panel);
+      if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
       var main = document.querySelector("main");
       if (main) main.appendChild(panel);
     }
