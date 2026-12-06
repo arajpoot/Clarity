@@ -1,26 +1,23 @@
-# Craft Meme · SESSION3 FINAL · ALL GREEN
+# Craft Calligraphy · C19CALLIG6-HEAR · ALL GREEN
 
-**Bismillah.** Educational only — not a fatwa.
+**Bismillah.** Educational only — not an ijāzah / fatwa.
 
 ## Live parity
-- Live bench is **SESSION2** (session enrich + whisper + fullPaint fix).
-- This pack is **SESSION3**: live shell **plus** motion + Alafasy recitation.
-- All live scripts present in pack; no shell regressions.
-
-## Cycles
-| Cycle | Result |
-|-------|--------|
-| 1 JS syntax | GREEN |
-| 2 Index assets + architecture | GREEN |
-| 3–6 VM 27 scripts + APIs | GREEN |
-| Motion stack-guard fix | GREEN |
-| 7 Live parity | GREEN |
+- Shell: banner · companion-calling · edu-stamp · pad · Adab · footer — **preserved**
+- Core scripts refreshed from live: pad · curriculum · qaida
+- Pack adds only: session-enrich · whisper-mic · recitation
 
 ## Modules
-- motion-v1 · recitation-v1 (Alafasy) · session-enrich · whisper-mic  
-- shariah-scan · bridge · ratio · paint-standard (fullPaintNow)
+| Module | Role |
+|--------|------|
+| session-enrich | score · scale · type→guide · daily mashq · hear guide |
+| whisper-mic | on-device SpeechRecognition · AR/EN/UR · no upload |
+| recitation | Alafasy via alquran.cloud / islamic.network when ayah ref set |
+
+## Sim
+- JS syntax GREEN  
+- VM 6/6 GREEN  
+- scale · guide · score · hear · daily · mic · recite · stop GREEN  
 
 ## Isolation
-rooms_touched: craft/meme only
-
-Ship seal: **ALL GREEN** · C19MEME27-SESSION3
+`craft/calligraphy` only · meme & other rooms untouched
