@@ -1,3 +1,4 @@
+/* AUDIT_FIX fullPaint alias → fullPaintNow · C19MEME27-SESSION1 */
 /*! craft-meme-paint-standard-v1 · C19MEME20
  * Single-owner paint: keep scenery · Arabic top · English · Urdu · ref bottom · gold frame
  * Captures BG from memeLoadImageFromUrl, memeState.img, and canvas snapshot
@@ -730,18 +731,18 @@ function schedulePaint() {
       var t = (b.textContent || "").toLowerCase();
       if ((t.indexOf("re-paint") !== -1 || t.indexOf("repaint") !== -1) && !b._stdRp) {
         b._stdRp = true;
-        b.addEventListener("click", function () { setTimeout(fullPaint, 50); });
+        b.addEventListener("click", function () { setTimeout(fullPaintNow, 50); });
       }
     });
     d.querySelectorAll("[data-meme-section]").forEach(function (btn) {
       if (btn._stdSec) return;
       btn._stdSec = true;
-      btn.addEventListener("click", function () { setTimeout(fullPaint, 500); });
+      btn.addEventListener("click", function () { setTimeout(fullPaintNow, 500); });
     });
     var refresh = $("meme-refresh-source");
     if (refresh && !refresh._std) {
       refresh._std = true;
-      refresh.addEventListener("click", function () { setTimeout(fullPaint, 400); });
+      refresh.addEventListener("click", function () { setTimeout(fullPaintNow, 400); });
     }
     /* next scenery should keep bg after fetch */
     var next = $("meme-next-bg");
@@ -777,7 +778,7 @@ function schedulePaint() {
   else boot();
   w.addEventListener("load", function () {
     setTimeout(installHooks, 200);
-    setTimeout(fullPaint, 500);
+    setTimeout(fullPaintNow, 500);
   });
 
   /* C19MEME20 · single-owner lock — neutralize legacy painters */
