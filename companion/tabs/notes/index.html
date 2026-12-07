@@ -732,6 +732,246 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 </article><article class="rpa-card" data-path-track="new_muslim"><h3>② New Muslim · Establish pillars</h3><ol><li>Gentle craft</li><li>No pressure</li></ol></article><article class="rpa-card" data-path-track="practicing"><h3>③ Daily Muslim · Consistency</h3><ol><li>Meme studio</li><li>Deed visuals</li></ol></article><article class="rpa-card" data-path-track="dai"><h3>④ Aspiring Daʿī · Transmit light</h3><ol><li>Export with adab</li><li>Watermark · sources</li></ol></article></div>
 </section>
 
+
+<section class="cs-plaque" id="notes-flashcards" data-notes-section="flashcards-horizon" data-upgrade-isolate="1" data-path-min="seeker">
+  <p class="rp-chip">Horizon · guidance cards</p>
+  <h2>Flash cards · Reminder quiz → flip guidance</h2>
+  <p class="lead">Front: MCQ from the Reminder quiz path. Back: short guidance + reference. Flip · learn · share with adab. Educational only — not a fatwa.</p>
+  <p style="font-size:.78rem;opacity:.88;margin:.25rem 0 .55rem">Pattern inspired by open CSS flip cards (e.g. client-side flashcard apps on GitHub). Deck seeded from Companion Reminder quiz bank · optional local progress.</p>
+
+  <div class="nfc-toolbar">
+    <button type="button" class="btn-soft" id="nfc-prev" aria-label="Previous">← Prev</button>
+    <span id="nfc-progress" class="nfc-progress">1 / 1</span>
+    <button type="button" class="btn-soft" id="nfc-next" aria-label="Next">Next →</button>
+    <button type="button" class="btn-soft" id="nfc-shuffle">Shuffle</button>
+    <button type="button" class="btn primary" id="nfc-flip">Flip</button>
+  </div>
+
+  <div class="nfc-scene" id="nfc-scene">
+    <div class="nfc-card" id="nfc-card" tabindex="0" role="button" aria-label="Flip flash card">
+      <div class="nfc-face nfc-front">
+        <span class="nfc-tag" id="nfc-topic">Fiqh</span>
+        <p class="nfc-q" id="nfc-q">…</p>
+        <ul class="nfc-opts" id="nfc-opts"></ul>
+        <p class="nfc-hint">Tap card or Flip · choose is optional</p>
+      </div>
+      <div class="nfc-face nfc-back">
+        <p class="nfc-ans-label">Guidance</p>
+        <p class="nfc-ans" id="nfc-ans">…</p>
+        <p class="nfc-guide" id="nfc-guide">…</p>
+        <p class="nfc-ref" id="nfc-ref">…</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="nfc-share-desk" data-notes-section="flashcards-share-desk" data-upgrade-isolate="1">
+    <strong>Share desk</strong>
+    <p style="font-size:.78rem;margin:.2rem 0 .45rem;opacity:.9">Share the <em>question + guidance line</em> — not as a ruling. Watermark the path home.</p>
+    <div class="nfc-share-row">
+      <button type="button" class="btn-soft" id="nfc-share-x">Share on X</button>
+      <button type="button" class="btn-soft" id="nfc-share-fb">Share on Facebook</button>
+      <button type="button" class="btn-soft" id="nfc-copy">Copy text</button>
+      <button type="button" class="btn primary" id="nfc-reminder">Open Reminder quiz</button>
+    </div>
+    <p id="nfc-share-status" class="nfc-status"></p>
+  </div>
+  <p class="disc">Educational self-check only — not a fatwa · not a grade of īmān · prefer a local teacher for rulings</p>
+</section>
+<style id="notes-flashcards-horizon-css">
+#notes-flashcards{margin:1rem 0 1.25rem}
+#notes-flashcards .nfc-toolbar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0 .65rem}
+#notes-flashcards .nfc-progress{font-size:.85rem;opacity:.9;min-width:4rem;text-align:center}
+#notes-flashcards .nfc-scene{perspective:1200px;margin:0 auto .75rem;max-width:420px}
+#notes-flashcards .nfc-card{
+  position:relative;width:100%;min-height:280px;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer;
+  border-radius:16px;
+}
+#notes-flashcards .nfc-card.is-flipped{transform:rotateY(180deg)}
+#notes-flashcards .nfc-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:16px;padding:1rem 1.05rem 1.1rem;
+  border:1px solid rgba(201,162,39,.4);
+  background:linear-gradient(165deg,rgba(18,44,34,.97),rgba(6,14,10,.96));
+  box-shadow:0 12px 36px rgba(0,0,0,.35);overflow:auto;
+}
+#notes-flashcards .nfc-back{transform:rotateY(180deg);
+  background:linear-gradient(165deg,rgba(22,52,40,.98),rgba(8,18,12,.97));
+  border-color:rgba(42,157,110,.45);
+}
+#notes-flashcards .nfc-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:#e8d5a3;border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:.15rem .5rem;margin-bottom:.5rem}
+#notes-flashcards .nfc-q{font-size:1.05rem;font-weight:700;color:#f0e6c8;margin:.35rem 0 .55rem;line-height:1.4}
+#notes-flashcards .nfc-opts{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+#notes-flashcards .nfc-opts li{font-size:.88rem;padding:.4rem .55rem;border-radius:10px;
+  border:1px solid rgba(201,162,39,.22);background:rgba(0,0,0,.2)}
+#notes-flashcards .nfc-opts li.is-pick{border-color:rgba(42,157,110,.55);background:rgba(42,157,110,.15)}
+#notes-flashcards .nfc-hint{font-size:.72rem;opacity:.75;margin-top:.55rem}
+#notes-flashcards .nfc-ans-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#c9a227;margin:0 0 .35rem}
+#notes-flashcards .nfc-ans{font-size:1.05rem;font-weight:700;color:#e8f0ea;margin:0 0 .5rem}
+#notes-flashcards .nfc-guide{font-size:.88rem;line-height:1.45;color:rgba(200,218,208,.95);margin:0 0 .5rem}
+#notes-flashcards .nfc-ref{font-size:.78rem;color:#e8d5a3;margin:0}
+#notes-flashcards .nfc-share-desk{margin-top:.75rem;padding:.65rem .75rem;border-radius:12px;
+  border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.2)}
+#notes-flashcards .nfc-share-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+#notes-flashcards .nfc-status{font-size:.75rem;min-height:1.1rem;margin:.35rem 0 0;opacity:.9}
+</style>
+<script id="notes-flashcards-horizon-v1">
+/*! Notes Flash Cards Horizon · Reminder quiz deck · flip guidance · share desk · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_FLASHCARDS_HORIZON__ === "20261207FC1") return;
+  w.__NOTES_FLASHCARDS_HORIZON__ = "20261207FC1";
+
+  /* Seeded from Companion Reminder quiz bank (rp-quiz-inline-engine) + guidance backs */
+  var DECK = [
+    { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh",
+      guide: "The five daily prayers are the backbone of the day. Build them gently and consistently.", ref: "Pillars · educational self-check — not a fatwa" },
+    { q: "What is the first pillar of Islam?", opts: ["Shahāda", "Zakāh", "Hajj", "Ṣawm"], a: 0, topic: "Fiqh",
+      guide: "Shahāda is the door of entry and renewal — knowledge, acceptance, and living testimony.", ref: "Pillars · ask a teacher for personal situations" },
+    { q: "Zakāh is primarily…", opts: ["Optional tip only", "Worship and purification of wealth", "A secular tax", "Only in Ramadan"], a: 1, topic: "Fiqh",
+      guide: "Zakāh is worship and purification of wealth — details of niṣāb and due need a teacher.", ref: "Fiqh of worship · educational only" },
+    { q: "Al-Fātiḥah is recited in…", opts: ["Only Jumuʿah", "Every unit of the prayer", "Once a year", "Only in Ramadan"], a: 1, topic: "Fiqh",
+      guide: "Al-Fātiḥah opens the prayer in each unit — learn it with presence, not rush.", ref: "Ṣalāh · educational only" },
+    { q: "Wudu includes washing the…", opts: ["Hands, face, arms, head-wipe, feet", "Only hands", "Only face", "Only feet"], a: 0, topic: "Fiqh",
+      guide: "Learn the obligatory acts of wuḍūʾ from a reliable teacher; this card only orients.", ref: "Purification · not a complete manual" },
+    { q: "A ṣaḥīḥ report is…", opts: ["Always a personal fatwa", "A graded authentic report — still not your fatwa", "Always weak", "Unrelated to Sunnah"], a: 1, topic: "Seerah",
+      guide: "Authenticity grades help study; applying a report to your case still needs knowledge and adab.", ref: "Ḥadīth literacy · educational only" },
+    { q: "The Prophet ﷺ is described as a mercy to…", opts: ["One tribe only", "The worlds", "Traders only", "Scholars only"], a: 1, topic: "Seerah",
+      guide: "Mercy to the worlds — character, message, and method. Mirror one trait today.", ref: "Qurʾān 21:107 theme · educational only" },
+    { q: "Niyyah (intention) for worship is…", opts: ["Irrelevant", "In the heart; essential to sincerity", "Must always be shouted", "Only for Hajj"], a: 1, topic: "Daily",
+      guide: "Intention lives in the heart. Renew sincerity before small deeds.", ref: "Ikhlāṣ · educational only" },
+    { q: "The Qur’an was revealed in…", opts: ["Persian", "Arabic", "Greek", "Latin"], a: 1, topic: "Tafseer",
+      guide: "Arabic is the language of revelation; translations open doors but are not the whole house.", ref: "Ulūm al-Qurʾān · educational only" },
+    { q: "Translation of the Qur’an is…", opts: ["Equal to full tafsīr", "A door to meaning — not the whole house", "A fatwa", "Unnecessary"], a: 1, topic: "Tafseer",
+      guide: "Use translation as a bridge, then short tafsīr, then one deed.", ref: "Study path · Reminder Tafsīr studio" },
+    { q: "When the text does not settle a point, one should…", opts: ["Invent a ruling online", "Ask a trusted teacher; this page does not issue a verdict", "Ignore the issue forever", "Treat a quiz answer as law"], a: 1, topic: "Tafseer",
+      guide: "Quizzes never replace a teacher. Pause, ask, and act on what is clear.", ref: "Adab of knowledge · not a fatwa" },
+    { q: "Educational quizzes on this page are…", opts: ["A grade of īmān", "Self-check only — not a fatwa", "An ijāzah", "Legal advice"], a: 1, topic: "Daily",
+      guide: "Self-check only. Never treat a card as a grade of faith or a legal verdict.", ref: "Companion path policy · educational only" },
+    { q: "Seeking help through patience and prayer is mentioned in connection with…", opts: ["Qur’an 2:153 (theme)", "Only sports", "Only business", "Never in the Qur’an"], a: 0, topic: "Tafseer",
+      guide: "Seek help through patience and prayer — a lived theme, not a slogan.", ref: "Qurʾān 2:153 theme · educational only" },
+    { q: "Ghibah (backbiting) is…", opts: ["Recommended", "Mentioning your brother with what he dislikes (as in the known ḥadīth theme)", "Always allowed online", "Only about non-Muslims"], a: 1, topic: "Daily",
+      guide: "Guard the tongue online and offline. Share reminders without exposing people.", ref: "Ḥadīth theme · educational only" },
+    { q: "Before deep tafsīr study, a careful path is…", opts: ["Skip Arabic entirely", "Text → word help → short tafsīr → one deed", "Only watch long playlists", "Argue first"], a: 1, topic: "Tafseer",
+      guide: "Steady path: text, word help, short tafsīr, one deed. Avoid arguing first.", ref: "Reminder study path · educational only" },
+    { q: "Jumuʿah prayer replaces…", opts: ["All five prayers that day", "The Dhuhr prayer for those obligated to attend (general rule — ask a teacher for details)", "Only Maghrib", "Only Fajr"], a: 1, topic: "Fiqh",
+      guide: "General orientation only. Personal obligation details need a local teacher.", ref: "Jumuʿah · ask a teacher — not a fatwa" }
+  ];
+
+  var idx = 0;
+  var flipped = false;
+
+  function $(id) { return d.getElementById(id); }
+  function status(msg) {
+    var el = $("nfc-share-status");
+    if (el) el.textContent = msg || "";
+  }
+  function card() { return $("nfc-card"); }
+
+  function render() {
+    var item = DECK[idx];
+    if (!item) return;
+    flipped = false;
+    var c = card();
+    if (c) c.classList.remove("is-flipped");
+    $("nfc-topic").textContent = item.topic || "Guidance";
+    $("nfc-q").textContent = item.q;
+    $("nfc-ans").textContent = item.opts[item.a];
+    $("nfc-guide").textContent = item.guide || "";
+    $("nfc-ref").textContent = item.ref || "Educational only — not a fatwa";
+    $("nfc-progress").textContent = (idx + 1) + " / " + DECK.length;
+    var ul = $("nfc-opts");
+    ul.innerHTML = "";
+    item.opts.forEach(function (o, i) {
+      var li = d.createElement("li");
+      li.textContent = o;
+      li.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ul.querySelectorAll("li").forEach(function (x) { x.classList.remove("is-pick"); });
+        li.classList.add("is-pick");
+      });
+      ul.appendChild(li);
+    });
+  }
+
+  function flip() {
+    flipped = !flipped;
+    var c = card();
+    if (c) c.classList.toggle("is-flipped", flipped);
+  }
+  function next() { idx = (idx + 1) % DECK.length; render(); }
+  function prev() { idx = (idx - 1 + DECK.length) % DECK.length; render(); }
+  function shuffle() {
+    for (var i = DECK.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = DECK[i]; DECK[i] = DECK[j]; DECK[j] = t;
+    }
+    idx = 0; render(); status("Deck shuffled");
+  }
+
+  function shareText() {
+    var item = DECK[idx];
+    if (!item) return "";
+    return (
+      "Q: " + item.q + "\n" +
+      "Guidance: " + (item.guide || item.opts[item.a]) + "\n" +
+      (item.ref ? item.ref + "\n" : "") +
+      "clarity-dawah.fyi/companion/?tab=notes · educational only — not a fatwa"
+    );
+  }
+
+  function shareX() {
+    var u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText());
+    w.open(u, "_blank", "noopener,noreferrer");
+    status("Opening X share…");
+  }
+  function shareFb() {
+    var page = encodeURIComponent("https://clarity-dawah.fyi/companion/?tab=notes");
+    var u = "https://www.facebook.com/sharer/sharer.php?u=" + page + "&quote=" + encodeURIComponent(shareText());
+    w.open(u, "_blank", "noopener,noreferrer");
+    status("Opening Facebook share…");
+  }
+  function copyTxt() {
+    var t = shareText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { status("Copied"); }).catch(function () { status("Copy failed"); });
+    } else {
+      status("Copy manually from share text");
+    }
+  }
+
+  function bind() {
+    if (!$("notes-flashcards")) return;
+    $("nfc-flip") && $("nfc-flip").addEventListener("click", flip);
+    $("nfc-next") && $("nfc-next").addEventListener("click", next);
+    $("nfc-prev") && $("nfc-prev").addEventListener("click", prev);
+    $("nfc-shuffle") && $("nfc-shuffle").addEventListener("click", shuffle);
+    $("nfc-share-x") && $("nfc-share-x").addEventListener("click", shareX);
+    $("nfc-share-fb") && $("nfc-share-fb").addEventListener("click", shareFb);
+    $("nfc-copy") && $("nfc-copy").addEventListener("click", copyTxt);
+    $("nfc-reminder") && $("nfc-reminder").addEventListener("click", function () {
+      w.location.href = "/companion/?tab=reminder";
+    });
+    var c = card();
+    if (c && !c._nfcBound) {
+      c._nfcBound = true;
+      c.addEventListener("click", flip);
+      c.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); flip(); }
+        if (ev.key === "ArrowRight") next();
+        if (ev.key === "ArrowLeft") prev();
+      });
+    }
+    render();
+  }
+
+  d.addEventListener("clarity:tab-mounted", function () { setTimeout(bind, 60); });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})(window, document);
+</script>
+
 <section class="cs-plaque" data-notes-section="craft-bridge" data-upgrade-isolate="1" data-path-min="practicing" style="margin:.75rem 0">
   <p class="rp-chip">Craft room · optional</p>
   <h2>Deeper design tools</h2>
