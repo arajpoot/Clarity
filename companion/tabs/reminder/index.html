@@ -636,6 +636,24 @@ section.cs-plaque{margin-bottom:.65rem}
 <body class="cs-rich-tab" data-cs-tab="reminder" data-peak-inline="1">
 <article data-cs-tab-body data-tab="reminder" class="cs-rich-tab cs-rich-reminder">
 
+<style id="reminder-mount-vis-v1">
+/* Force Reminder primary content visible after shell mount */
+#cs-mount #rp-root,
+#cs-mount .cs-foundation-hero,
+#cs-mount .cs-plaque,
+#cs-mount #rp-map,
+#cs-mount #rp-names,
+#cs-mount #tafseer-studio-card,
+#cs-mount #fiqh-quiz-card {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#cs-mount [data-path-min="seeker"] {
+  /* path-vis may still gate advanced; seeker floor stays open */
+}
+</style>
+
+
 <style id="tab-yt-contain-v1">
 /* Companion tab YT containment · same standard as Reality · educational only */
 .rp-yt-open,.cs-yt-card{
@@ -3042,9 +3060,107 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     if(!t||t==="reminder"){ run(); setTimeout(run,200); }
   });
 })(window, document);
+
+ document.addEventListener("clarity:tab-mounted", function(){ setTimeout(function(){ try{ if(window.ClarityReminderPeakR3&&ClarityReminderPeakR3.paintAll)ClarityReminderPeakR3.paintAll(); if(window.ClarityReminderPeakR3&&ClarityReminderPeakR3.boot)ClarityReminderPeakR3.boot(); }catch(e){} }, 60); });
 </script>
 
-</article><!-- /data-cs-tab-body -->
+
+
+<script id="rp-reminder-boot-v1">
+/*! Reminder boot · mount-safe re-paint · educational only — not a fatwa */
+(function(w,d){
+  "use strict";
+  w.__RP_REMINDER_BOOT_V1__ = "20261207V1";
+
+  function safe(fn){ try { fn(); } catch(e) { try { console.warn("[reminder-boot]", e); } catch(_){} } }
+
+  function forceVisible(root){
+    root = root || d.getElementById("cs-mount") || d;
+    var sel = [
+      "#rp-root", "#rp-map", "#rp-commands", "#rp-names", "#rp-samina", "#rp-spark",
+      "#rp-pname", "#rp-verse", "#tafseer-studio-card", "#rp-char", "#rp-deepen",
+      "#fiqh-quiz-card", ".cs-foundation-hero", ".cs-deep-shelf", "[data-cs-tab-body]"
+    ];
+    sel.forEach(function(s){
+      root.querySelectorAll(s).forEach(function(el){
+        el.style.removeProperty("display");
+        el.style.setProperty("display", "block", "important");
+        el.style.setProperty("visibility", "visible", "important");
+        el.style.setProperty("opacity", "1", "important");
+        el.removeAttribute("hidden");
+        el.classList.remove("cpp-path-hidden");
+      });
+    });
+    /* primary cards with data-path-min seeker always show */
+    root.querySelectorAll("[data-path-min='seeker'], [data-path-min=seeker]").forEach(function(el){
+      el.style.setProperty("display", "block", "important");
+      el.style.setProperty("visibility", "visible", "important");
+      el.removeAttribute("hidden");
+    });
+  }
+
+  function paintAll(){
+    forceVisible();
+    safe(function(){ if (typeof w.paintSeerah === "function") w.paintSeerah(); });
+    safe(function(){ if (typeof w.paintProphet === "function") w.paintProphet(); });
+    safe(function(){ if (typeof w.paintPName === "function") w.paintPName(); });
+    safe(function(){ if (typeof w.paintNames === "function") w.paintNames(); });
+    safe(function(){ if (typeof w.paintName === "function") w.paintName(); });
+    safe(function(){ if (typeof w.paintSpark === "function") w.paintSpark(); });
+    safe(function(){ if (typeof w.paintVerse === "function") w.paintVerse(); });
+    safe(function(){ if (typeof w.paintSamina === "function") w.paintSamina(); });
+    safe(function(){
+      if (w.ClarityReminderPeakR3) {
+        if (typeof w.ClarityReminderPeakR3.boot === "function") w.ClarityReminderPeakR3.boot();
+        else if (typeof w.ClarityReminderPeakR3.paintAll === "function") w.ClarityReminderPeakR3.paintAll();
+      }
+    });
+    safe(function(){
+      if (w.ClarityPathVisibility && typeof w.ClarityPathVisibility.apply === "function") {
+        w.ClarityPathVisibility.apply();
+      }
+    });
+    /* after path apply, force seeker-level content visible again (path vis may hide) */
+    setTimeout(forceVisible, 30);
+    setTimeout(forceVisible, 120);
+  }
+
+  function boot(){
+    paintAll();
+    setTimeout(paintAll, 50);
+    setTimeout(paintAll, 200);
+    setTimeout(paintAll, 600);
+  }
+
+  d.addEventListener("clarity:tab-mounted", function(){
+    setTimeout(boot, 20);
+  });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})(window, document);
+</script>
+
+<script id="rp-yt-fold-play-js">
+(function(w,d){
+  "use strict";
+  if (w.__RP_YT_FOLD_PLAY__ === "20261207V1") return;
+  w.__RP_YT_FOLD_PLAY__ = "20261207V1";
+  function act(f){
+    if(!f) return;
+    var ds=f.getAttribute("data-src");
+    if(ds && (!f.src || f.src==="about:blank" || f.getAttribute("src")==="about:blank")) f.setAttribute("src", ds);
+  }
+  function scan(root){
+    (root||d).querySelectorAll("details.clarity-embed-fold").forEach(function(det){
+      if(det.__rpYt) return; det.__rpYt=true;
+      det.addEventListener("toggle", function(){ if(det.open) det.querySelectorAll("iframe").forEach(act); });
+      if(det.open) det.querySelectorAll("iframe").forEach(act);
+    });
+  }
+  d.addEventListener("clarity:tab-mounted", function(ev){ setTimeout(function(){ scan(ev.detail&&ev.detail.root); }, 40); });
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", function(){ scan(); }); else scan();
+})(window, document);
+</script>
 <script>
 (function(){
   var KEY="clarity_reminder_ilm_week_v1";
@@ -3071,7 +3187,6 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   setTimeout(paint,200);
 })();
 </script>
-
 <script>
 (function(){
   function enrichTools(){
@@ -3094,165 +3209,4 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   setTimeout(enrichTools, 400);
 })();
 </script>
-
-<!-- beacon deduped -->
-
-<script id="rp-reminder-boot-v1">
-/*! Reminder boot · post-mount painters · educational only — not a fatwa */
-(function(w,d){
-  "use strict";
-  if (w.__RP_REMINDER_BOOT_V1__ === "20261204B1") return;
-  w.__RP_REMINDER_BOOT_V1__ = "20261204B1";
-
-  function safe(fn){ try { fn(); } catch(e) { try { console.warn("[reminder-boot]", e); } catch(_){} } }
-
-  function paintPeak(){
-    // peak exposes functions in inline scope may be global
-    if (typeof w.paintSeerah === "function") w.paintSeerah();
-    if (typeof w.paintProphet === "function") w.paintProphet();
-    if (typeof w.paintPName === "function") w.paintPName();
-    if (typeof w.paintSpark === "function") w.paintSpark();
-    if (typeof w.paintChar === "function") w.paintChar();
-    if (typeof w.buildTimeline === "function") w.buildTimeline();
-    if (typeof w.paintCmd === "function") w.paintCmd(0, false);
-    if (typeof w.paintVerse === "function") w.paintVerse();
-  }
-
-  function paintAsma(){
-    if (w.ClarityAsmaDeep && typeof w.ClarityAsmaDeep.paint === "function") {
-      w.ClarityAsmaDeep.paint(0);
-      return;
-    }
-    if (w.ClarityAsmaShell && typeof w.ClarityAsmaShell.paint === "function") {
-      w.ClarityAsmaShell.paint(0);
-    }
-  }
-
-  function paintProphetName(){
-    if (w.ClarityProphetName && typeof w.ClarityProphetName.paint === "function") {
-      w.ClarityProphetName.paint(0);
-    }
-  }
-
-  function paintQuiz(){
-    var q = d.getElementById("quiz-seal-question");
-    if (q && /loading/i.test(q.textContent||"")) {
-      // trigger any known global
-      if (typeof w.renderDaily === "function") w.renderDaily();
-    }
-    // dispatch click on next if still loading after short wait
-    setTimeout(function(){
-      var q2 = d.getElementById("quiz-seal-question");
-      if (q2 && /loading/i.test(q2.textContent||"")) {
-        var btn = d.querySelector("#fiqh-quiz-card [data-quiz-act='next'], #fiqh-quiz-card [data-quiz-act=\"next\"]");
-        if (btn) try { btn.click(); } catch(e){}
-      }
-    }, 400);
-  }
-
-  function dedupeSeeker(){
-    var keep = d.getElementById("quiz-seeker-advance");
-    d.querySelectorAll("#fiqh-quiz-card .quiz-seeker-card").forEach(function(el){
-      if (keep && el !== keep) {
-        try { el.parentNode && el.parentNode.removeChild(el); } catch(e){ el.style.display="none"; }
-      }
-    });
-  }
-
-  function ensureTajVisible(){
-    var box = d.getElementById("rp-char-tajalliyat");
-    if (!box) return;
-    box.style.display = "block";
-    box.style.visibility = "visible";
-    var fr = box.querySelector(".lecture-frame");
-    if (fr) { fr.style.maxHeight = "none"; fr.style.display = "block"; }
-    var ifr = box.querySelector("iframe");
-    if (ifr) {
-      ifr.style.display = "block";
-      ifr.style.minHeight = "220px";
-      if (!ifr.getAttribute("src") || ifr.getAttribute("src")==="about:blank") {
-        ifr.setAttribute("src", "https://www.youtube-nocookie.com/embed/s17YH8xrCS8?rel=0&modestbranding=1");
-      }
-    }
-  }
-
-  function boot(){
-    if (!d.getElementById("rp-names") && !d.getElementById("rp-seerah-block") && !d.getElementById("fiqh-quiz-card")) return;
-    safe(paintPeak);
-    safe(paintAsma);
-    safe(paintProphetName);
-    safe(paintQuiz);
-    safe(dedupeSeeker);
-    safe(ensureTajVisible);
-    // fill loading leftovers from peak globals if assigned without w.
-    safe(function(){
-      var el = d.getElementById("rp-seerah-content");
-      if (el && /loading/i.test(el.textContent||"") && typeof paintSeerah === "function") paintSeerah();
-      var pr = d.getElementById("rp-prophet-story");
-      if (pr && /loading/i.test(pr.textContent||"") && typeof paintProphet === "function") paintProphet();
-      if (typeof buildTimeline === "function") buildTimeline();
-    });
-  }
-
-  function schedule(){
-    [0, 50, 150, 400, 900, 1800, 3200].forEach(function(ms){ setTimeout(boot, ms); });
-  }
-
-  d.addEventListener("clarity:tab-mounted", function(ev){
-    var t = "";
-    try { t = String((ev.detail && ev.detail.tab) || ""); } catch(e){}
-    if (!t || t === "reminder") schedule();
-  });
-
-  var mount = d.getElementById("cs-mount");
-  if (mount && typeof MutationObserver === "function") {
-    var tmr = null;
-    new MutationObserver(function(){
-      if (tmr) clearTimeout(tmr);
-      tmr = setTimeout(function(){
-        if (d.getElementById("rp-seerah-block") || d.getElementById("fiqh-quiz-card")) boot();
-      }, 40);
-    }).observe(mount, { childList: true, subtree: true });
-  }
-
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", schedule);
-  else schedule();
-  w.addEventListener("load", schedule);
-})(window, document);
-</script>
-
-
-<script id="rp-yt-fold-play-js">
-(function(d){
-  function activate(details){
-    if (!details) return;
-    details.querySelectorAll("iframe[data-src]").forEach(function(ifr){
-      var ds = ifr.getAttribute("data-src");
-      if (!ds) return;
-      if (details.open) {
-        if (ifr.getAttribute("src") !== ds) ifr.setAttribute("src", ds);
-      } else {
-        /* unload when collapsed to free media — keeps summary pill clean */
-        ifr.setAttribute("src", "about:blank");
-      }
-    });
-  }
-  function bind(details){
-    if (!details || details.__ytBound) return;
-    details.__ytBound = true;
-    details.addEventListener("toggle", function(){ activate(details); });
-    if (details.open) activate(details);
-  }
-  function scan(){
-    d.querySelectorAll("details.ts-yt-fold, details#rp-char-taj-fold, details.clarity-embed-fold").forEach(bind);
-  }
-  [0,100,400,1000].forEach(function(ms){ setTimeout(scan, ms); });
-  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(scan, 60); setTimeout(scan, 400); });
-  d.addEventListener("toggle", function(ev){
-    if (ev.target && ev.target.tagName === "DETAILS") activate(ev.target);
-  }, true);
-})(document);
-</script>
-
-</body>
-</html>
+</article><!-- /data-cs-tab-body -->
