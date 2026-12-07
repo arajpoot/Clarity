@@ -6,7 +6,7 @@
 (function (w, d) {
   "use strict";
   /* allow upgrade from older shell builds */
-  w.__COMPANION_SHELL_V1__ = "20261207V1";
+  w.__COMPANION_SHELL_V1__ = "20261207TJ2";
 
   var TABS = ["reminder", "reality", "reflection", "action", "notes", "about"];
   var PATHS = ["seeker", "new_muslim", "practicing", "dai"];
@@ -200,18 +200,23 @@
         var wrap = d.createElement("div");
         wrap.setAttribute("data-cs-mounted", tab);
         /* Phase A: capture scripts BEFORE innerHTML (scripts in string do not run) */
-        var scriptNodes = doc.querySelectorAll("script"); /* full document — include boots after tab body */
+        var scriptNodes = [];
+        try {
+          var scope = body || doc.body;
+          if (scope) scriptNodes = scope.querySelectorAll("script");
+        } catch (e0) {}
         var scriptPayloads = [];
         scriptNodes.forEach(function (sc) {
           var src = sc.getAttribute("src");
-          var type = sc.getAttribute("type") || "";
-          if (type && type !== "text/javascript" && type !== "module" && type !== "") return;
-          scriptPayloads.push({
-            src: src || "",
-            text: src ? "" : sc.textContent || "",
-            id: sc.id || ""
-          });
+          if (src) return; /* CALM: never sync-load external on mount — Action uses deferred loader */
+          var type = (sc.getAttribute("type") || "").toLowerCase();
+          if (type && type !== "text/javascript" && type !== "module" && type.indexOf("json") >= 0) return;
+          var text = sc.textContent || "";
+          if (!text.trim()) return;
+          scriptPayloads.push({ src: "", text: text, id: sc.id || "" });
         });
+
+        
         wrap.innerHTML = body ? body.innerHTML : html;
         /* strip inert script tags left in HTML copy */
         wrap.querySelectorAll("script").forEach(function (dead) {
@@ -220,7 +225,7 @@
         mount.innerHTML = "";
         mount.appendChild(wrap);
         /* re-inject executable scripts into mount root */
-        scriptPayloads.forEach(function (p) {
+        scriptPayloads.slice(0, 16).forEach(function (p) {
           if (!p.src && !(p.text && p.text.trim())) return;
           /* drop duplicate engine ids already on shell page */
           if (p.id && d.getElementById(p.id) && p.id.indexOf("companion-yt-embed-engine") >= 0) {
@@ -320,7 +325,7 @@
     getPath: getPath,
     setPath: setPath,
     persistTab: persistTab,
-    version: "20261207V1"
+    version: "20261207TJ2"
   };
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
