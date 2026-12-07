@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clarity · Companion Foundation Board</title>
+  <meta name="description" content="Companion Foundation Board: core file list, load order, do-not-remove modules. Campus-grade. Educational only — not a fatwa.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://clarity-dawah.fyi/docs/governance/foundation-board/">
+  <style>
+    :root {
+      --bg: #0b1f1a; --card: #0f2a22; --text: #e8f0ea; --muted: #9bb5a8;
+      --gold: #d4b45a; --border: rgba(212, 180, 90, 0.28); --accent: #1fa67a;
+      --soft: rgba(15, 76, 58, 0.45); --danger: #c97878;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f1e7; --card: #fffdf8; --text: #1c2a22; --muted: #5a6358;
+        --gold: #8a6a1a; --border: #e1dacb; --accent: #0d4f3c; --soft: #e6f2ec; --danger: #8b3a3a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55; font-size: 1rem; }
+    a { color: var(--accent); }
+    .wrap { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
+    .crumb { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+    .crumb a { color: var(--muted); text-decoration: none; }
+    h1 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 0.4rem; color: var(--gold); font-weight: 800; }
+    .lede { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; }
+    .stamp { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
+      text-transform: uppercase; color: var(--gold); border: 1px solid var(--border);
+      border-radius: 999px; padding: 0.28rem 0.65rem; margin-bottom: 1rem; background: var(--soft); }
+    h2 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--gold); font-weight: 700; }
+    h3 { font-size: 0.92rem; margin: 1rem 0 0.35rem; font-weight: 700; }
+    p, li { font-size: 0.92rem; }
+    p { margin: 0.4rem 0; }
+    ul, ol { margin: 0.3rem 0 0.7rem; padding-left: 1.15rem; }
+    li { margin: 0.25rem 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 0.9rem 1rem; margin: 0.75rem 0; }
+    .rule { border-left: 3px solid var(--gold); padding-left: 0.75rem; margin: 0.6rem 0; }
+    code { font-size: 0.84em; word-break: break-all; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.5rem 0; }
+    th, td { border: 1px solid var(--border); padding: 0.4rem 0.45rem; text-align: left; vertical-align: top; }
+    th { color: var(--gold); background: var(--soft); }
+    .dnr { color: var(--danger); font-weight: 700; }
+    .foot { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--muted); }
+    .ol-tight li { margin: 0.2rem 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="crumb">
+      <a href="/">Port</a> · <a href="/docs/">Docs</a> ·
+      <a href="/docs/governance/">Governance</a> · Foundation Board
+    </p>
+    <p class="stamp">Foundation Board · v1 · 2026-12-07</p>
+    <h1>Companion Foundation Board</h1>
+    <p class="lede">
+      One-page operator board: <strong>core files</strong>, <strong>load order</strong>, and
+      <strong class="dnr">do not remove</strong> modules. Campus-grade Companion only.
+      Aligns with governance §6 and §F1. Educational only — not a fatwa.
+    </p>
+
+    <div class="card rule">
+      <p><strong>Seal (required on shell):</strong></p>
+      <p><code>data-companion-foundation-seal="v1"</code></p>
+      <p><code>data-clarity-room="companion"</code></p>
+      <p>Own graph: <code>/companion/</code> + <code>/companion/assets/</code>. Shared icons may load from root <code>/assets/css/nuros-icons-v3.css</code>.</p>
+    </div>
+
+    <h2 id="dnr">1. Do not remove (ship together)</h2>
+    <p>These modules form the non-negotiable core. An upgrade may version them (<code>*-v2</code>); it must not delete the layer without a named foundation bump and migration.</p>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Module</th><th>Path</th><th>Duty</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="dnr">Shell</td><td><code>companion/assets/companion-shell-v1.js</code> (+ shell CSS)</td><td>Mount tabs, persist, <code>clarity:tab-mounted</code></td></tr>
+          <tr><td class="dnr">Foundation CSS</td><td><code>companion/assets/companion-foundation-v1.css</code></td><td>Hero, plaques, ladder chrome</td></tr>
+          <tr><td class="dnr">Path progress</td><td><code>companion-path-progress-v1.js</code> + <code>.css</code></td><td>Path tiles / progress host</td></tr>
+          <tr><td class="dnr">Path visibility</td><td><code>companion-path-visibility-v1.js</code></td><td>§V2 path lock without wipe</td></tr>
+          <tr><td class="dnr">Path curriculum</td><td><code>companion-path-curriculum-v1.js</code></td><td>Path × tab focus tips</td></tr>
+          <tr><td class="dnr">Path governance</td><td><code>companion-path-governance-shell-v1.js</code></td><td>Educational track rules</td></tr>
+          <tr><td class="dnr">Nav polish</td><td><code>companion-nav-polish-v1.js</code> + <code>.css</code></td><td>Rail + adhkār chips</td></tr>
+          <tr><td class="dnr">YT engine</td><td><code>companion-yt-embed-engine-v1.js</code></td><td>Central lazy embeds</td></tr>
+          <tr><td class="dnr">Visibility foundation</td><td><code>companion-visibility-foundation-v1.js</code> + <code>.css</code></td><td>§V1–V4 seeable mount</td></tr>
+          <tr><td class="dnr">Hold-fix</td><td><code>companion-hold-fix-v1.js</code> + <code>.css</code></td><td>§R2 enrichment hold</td></tr>
+          <tr><td class="dnr">Integrity</td><td><code>companion-integrity-v1.js</code></td><td>Gating / isolation pass</td></tr>
+          <tr><td class="dnr">Mount fortify</td><td><code>companion-mount-fortify-v1.js</code></td><td>§R3 engine rehydrate</td></tr>
+          <tr><td class="dnr">Baseline fortify</td><td><code>companion-baseline-fortify-v1.js</code></td><td>Baseline fortify</td></tr>
+          <tr><td class="dnr">Ladder CSS</td><td><code>companion-g12-ladder.css</code></td><td>Hierarchy ladder</td></tr>
+          <tr><td class="dnr">Tab bodies</td><td><code>companion/tabs/{reminder,reality,reflection,action,notes,about}/</code></td><td>Isolated room content</td></tr>
+          <tr><td class="dnr">Shell HTML</td><td><code>companion/index.html</code></td><td>Seal + load graph host</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="chrome">2. Chrome (identity — refine, don’t orphan)</h2>
+    <div class="card">
+      <ul>
+        <li><code>/assets/css/nuros-icons-v3.css</code> — NurOS icon pack (root shared)</li>
+        <li><code>companion-shell-v1.css</code>, <code>companion-surface-v1.css</code></li>
+        <li><code>companion-rail-glory-v1.css</code>, <code>companion-rail-icons-v2.css</code></li>
+        <li><code>companion-banner-policy-g3.css</code>, <code>companion-glory-seal-g5.css</code></li>
+        <li><code>companion-shariah-ui-v1.css</code></li>
+        <li>Optional archive3 surface/guide/mahtaab — additive only</li>
+      </ul>
+      <p>Chrome may be slimmed if visual parity is verified; it must not remove the seal or core table above.</p>
+    </div>
+
+    <h2 id="order">3. Recommended load order</h2>
+    <div class="card">
+      <ol class="ol-tight">
+        <li><strong>Icons / base chrome CSS</strong> — NurOS, shell surface, rail, shariah, ladder, banner</li>
+        <li><strong>Foundation CSS</strong> — <code>companion-foundation-v1.css</code>, visibility + hold-fix CSS, path-progress CSS, nav-polish CSS</li>
+        <li><strong>Shell JS</strong> — <code>companion-shell-v1.js</code></li>
+        <li><strong>Path cluster</strong> — progress → visibility → curriculum → governance</li>
+        <li><strong>Nav polish</strong> — rail + adhkār</li>
+        <li><strong>YT engine</strong> — <code>companion-yt-embed-engine-v1.js</code></li>
+        <li><strong>Fortify / integrity</strong> — mount-fortify, baseline-fortify, visibility-foundation JS, hold-fix JS, integrity</li>
+        <li><strong>Tab mount</strong> — fetch tab HTML into <code>#cs-mount</code>; rehydrate <em>inline</em> engines; external enrich scripts deferred (never block first paint)</li>
+      </ol>
+      <p><strong>Mount policy:</strong> prefer re-executing inline tab scripts only. Heavy external stacks (e.g. Craft Tajweed) load async after mount or on user open — empty shell is a defect; frozen shell is also a defect.</p>
+    </div>
+
+    <h2 id="checklist">4. Deploy checklist</h2>
+    <div class="card">
+      <ol>
+        <li>Seal attributes present on Companion shell.</li>
+        <li>Every row in §1 still reachable (200) under <code>/companion/assets/</code> or tab paths.</li>
+        <li>Hard refresh: each tab paints content on first open (Reminder → … → About).</li>
+        <li>Path chips change curriculum gating without wiping markup (§V2).</li>
+        <li>Rail adhkār still switch with tab.</li>
+        <li>Room nav still reaches Port, Yawm, University, Amānah, Craft.</li>
+        <li>No silent delete of foundation filenames without <code>*-v2</code> + migration note.</li>
+        <li>Educational disclaimers remain (not a fatwa).</li>
+      </ol>
+    </div>
+
+    <h2 id="enrichment">5. Enrichment vs foundation</h2>
+    <div class="card">
+      <p><strong>Foundation</strong> = seal, shell, path, visibility, integrity, mount, nav, YT core.</p>
+      <p><strong>Enrichment</strong> = asma packs, tafseer studio extras, tajweed/LMR, hajj panels, meme desks, archive3 guide — versioned, tab-scoped, additive.</p>
+      <p>Enrichment may grow high (Burj floors). It must rest on this board. Stripping enrichment requires a named migration; stripping foundation without a major seal bump fails governance.</p>
+    </div>
+
+    <p class="foot">
+      Parent contract: <a href="/docs/governance/">/docs/governance/</a> · Clause <a href="/docs/governance/#foundation-board">§F1 Foundation Board</a><br>
+      Educational only — not a fatwa · not a grade of īmān · prefer a local teacher for rulings.
+    </p>
+  </div>
+</body>
+</html>
