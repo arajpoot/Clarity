@@ -6,7 +6,7 @@
 (function (w, d) {
   "use strict";
   if (w.__COMPANION_PATH_VIS_V1__) return;
-  w.__COMPANION_PATH_VIS_V1__ = "20261201SAFE";
+  w.__COMPANION_PATH_VIS_V1__ = "20261207V1";
 
   var STAGES = ["seeker", "new_muslim", "practicing", "dai"];
   var KEY = "clarity_path_v1";
