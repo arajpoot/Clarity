@@ -1,11 +1,11 @@
-# Craft Flip Card · C20SIQ-FLIP1 · ALL GREEN
+# Craft Flip Card · FLIP2 · ALL GREEN
 
 **Bismillah.** Educational only — not a fatwa.
 
-## Wire
-- **Quiz**: Make flip card · flip face · scenes · Islamic BG fetch · PNG front/back · Open Meme Studio
-- **Meme**: `?flip=1` loads payload · front/back · scene · BG · PNG
-- Shared core: Islamic borders, topography lines, 8 scene washes, online architecture BGs
+## Added
+- Canvas ratios: 4:5 · 1:1 · 9:16 · 16:9 · 2:3 · 3:2 · 3:4 · 4:3 · X wide
+- Text scale S/M/L/XL on quiz · S/M/L on meme
+- **Share on X** / **Copy tease line** — question only + flip link, no answer spoilers
 
 ## Sim
-scenes · payload · paint front/back · GREEN
+ratios · landscape 16:9 · portrait 9:16 · share line safe · GREEN
