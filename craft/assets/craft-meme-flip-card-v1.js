@@ -28,7 +28,7 @@
     if (el) el.textContent = msg || "";
   }
 
-  var state = { side: "front", sceneId: null, bgImg: null, payload: null };
+  var state = { side: "front", sceneId: null, bgImg: null, payload: null, ratio: "4:5", textScale: 1 };
 
   function injectUI(payload) {
     if ($("meme-flip-dock")) return;
@@ -49,6 +49,21 @@
       '<button type="button" class="btn" id="meme-flip-scene">Scene</button>' +
       '<button type="button" class="btn" id="meme-flip-bg">Islamic BG</button>' +
       '<button type="button" class="btn" id="meme-flip-png">Download PNG</button>' +
+      '<button type="button" class="btn" id="meme-flip-share-x">Share on X</button>' +
+      "</div>" +
+      '<div class="siq-flip-size" role="group" aria-label="Canvas size">' +
+      '<button type="button" class="btn siq-flip-ratio on" data-flip-ratio="4:5">4:5</button>' +
+      '<button type="button" class="btn siq-flip-ratio" data-flip-ratio="1:1">1:1</button>' +
+      '<button type="button" class="btn siq-flip-ratio" data-flip-ratio="9:16">9:16</button>' +
+      '<button type="button" class="btn siq-flip-ratio" data-flip-ratio="16:9">16:9</button>' +
+      '<button type="button" class="btn siq-flip-ratio" data-flip-ratio="2:3">2:3</button>' +
+      '<button type="button" class="btn siq-flip-ratio" data-flip-ratio="3:2">3:2</button>' +
+      '<button type="button" class="btn siq-flip-ratio" data-flip-ratio="twitter">X wide</button>' +
+      "</div>" +
+      '<div class="siq-flip-size" role="group" aria-label="Text size">' +
+      '<button type="button" class="btn siq-flip-ts" data-flip-ts="0.85">S</button>' +
+      '<button type="button" class="btn siq-flip-ts on" data-flip-ts="1">M</button>' +
+      '<button type="button" class="btn siq-flip-ts" data-flip-ts="1.25">L</button>' +
       "</div>" +
       '<p class="panel-note" id="meme-flip-status"></p>' +
       '<canvas id="meme-flip-canvas" width="1080" height="1350" style="width:100%;max-width:420px;height:auto;border-radius:12px;display:block;margin:.5rem auto"></canvas>';
@@ -86,6 +101,26 @@
         status("Export failed");
       }
     };
+    var sx = $("meme-flip-share-x");
+    if (sx) sx.onclick = function () {
+      var line = w.ClarityFlipCard.shareLine(payload);
+      w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(line), "_blank", "noopener,noreferrer");
+      status("X share · question tease only");
+    };
+    dock.querySelectorAll("[data-flip-ratio]").forEach(function (b) {
+      b.onclick = function () {
+        state.ratio = b.getAttribute("data-flip-ratio") || "4:5";
+        dock.querySelectorAll("[data-flip-ratio]").forEach(function (x) { x.classList.toggle("on", x === b); });
+        paint(state.side, payload);
+      };
+    });
+    dock.querySelectorAll("[data-flip-ts]").forEach(function (b) {
+      b.onclick = function () {
+        state.textScale = parseFloat(b.getAttribute("data-flip-ts")) || 1;
+        dock.querySelectorAll("[data-flip-ts]").forEach(function (x) { x.classList.toggle("on", x === b); });
+        paint(state.side, payload);
+      };
+    });
     status("Flip payload · " + (payload.title || payload.cardId || "card"));
   }
 
@@ -93,14 +128,12 @@
     state.side = side;
     var c = $("meme-flip-canvas");
     if (!c || !w.ClarityFlipCard) return;
-    w.ClarityFlipCard.paintSide(side, payload, state.sceneId, state.bgImg, c);
-    /* also stamp main meme canvas if present */
+    var opts = { ratio: state.ratio || "4:5", textScale: state.textScale || 1 };
+    w.ClarityFlipCard.paintSide(side, payload, state.sceneId, state.bgImg, c, opts);
     var main = $("meme-canvas");
     if (main) {
       try {
-        main.width = 1080;
-        main.height = 1350;
-        w.ClarityFlipCard.paintSide(side, payload, state.sceneId, state.bgImg, main);
+        w.ClarityFlipCard.paintSide(side, payload, state.sceneId, state.bgImg, main, opts);
       } catch (e) {}
     }
     status("Showing " + side + " · educational only — not a fatwa");

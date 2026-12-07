@@ -20,6 +20,18 @@
     { id: "ocean-and", label: "Ocean andalus", top: "#0a2a32", bot: "#1a5a5e", accent: "#7ec8c8" }
   ];
 
+  var RATIOS = {
+    "4:5": { w: 1080, h: 1350, label: "4:5 post" },
+    "1:1": { w: 1080, h: 1080, label: "1:1 square" },
+    "9:16": { w: 1080, h: 1920, label: "9:16 story" },
+    "16:9": { w: 1920, h: 1080, label: "16:9 wide" },
+    "2:3": { w: 1080, h: 1620, label: "2:3 portrait" },
+    "3:2": { w: 1620, h: 1080, label: "3:2 landscape" },
+    "4:3": { w: 1440, h: 1080, label: "4:3 landscape" },
+    "3:4": { w: 1080, h: 1440, label: "3:4 portrait" },
+    "twitter": { w: 1200, h: 675, label: "X / Twitter wide" }
+  };
+
   var ONLINE_BG = [
     "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1200&q=80",
     "https://images.unsplash.com/photo-1580418827493-f2b22c0dc76a?w=1200&q=80",
@@ -167,15 +179,16 @@
 
   function paintFront(ctx, w0, h0, card, scene, bgImg) {
     fillScene(ctx, w0, h0, scene, bgImg);
+    var ts = scene.textScale || 1;
     var ink = textColor(scene);
     var mut = mutedColor(scene);
     ctx.fillStyle = mut;
-    ctx.font = "600 18px Quicksand, system-ui, sans-serif";
+    ctx.font = "600 " + Math.round(18 * ts) + "px Quicksand, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("Sharia IQ · Flash card · FRONT", w0 / 2, 48);
     ctx.fillStyle = ink;
-    ctx.font = "700 28px Quicksand, system-ui, sans-serif";
-    var qLines = wrapText(ctx, card.q || "Question", w0 - 100, 34, 5);
+    ctx.font = "700 " + Math.round(28 * ts) + "px Quicksand, system-ui, sans-serif";
+    var qLines = wrapText(ctx, card.q || "Question", w0 - 100, Math.round(34 * ts), 5);
     var y = 100;
     qLines.forEach(function (ln) {
       ctx.fillText(ln, w0 / 2, y);
@@ -184,10 +197,10 @@
     y += 16;
     var opts = card.opts || [];
     var letters = ["A", "B", "C", "D", "E", "F"];
-    ctx.font = "600 22px Quicksand, system-ui, sans-serif";
+    ctx.font = "600 " + Math.round(22 * ts) + "px Quicksand, system-ui, sans-serif";
     opts.forEach(function (opt, i) {
       var label = letters[i] + " · " + opt;
-      var lines = wrapText(ctx, label, w0 - 120, 28, 2);
+      var lines = wrapText(ctx, label, w0 - 120, Math.round(28 * ts), 2);
       /* chip background */
       var boxH = lines.length * 28 + 16;
       ctx.fillStyle = scene.dark === false ? "rgba(255,255,255,0.45)" : "rgba(0,0,0,0.28)";
@@ -210,17 +223,18 @@
 
   function paintBack(ctx, w0, h0, card, scene, bgImg) {
     fillScene(ctx, w0, h0, scene, bgImg);
+    var ts = scene.textScale || 1;
     var ink = textColor(scene);
     var mut = mutedColor(scene);
     ctx.textAlign = "center";
     ctx.fillStyle = mut;
-    ctx.font = "600 18px Quicksand, system-ui, sans-serif";
+    ctx.font = "600 " + Math.round(18 * ts) + "px Quicksand, system-ui, sans-serif";
     ctx.fillText("Sharia IQ · Flash card · BACK", w0 / 2, 48);
     var letters = ["A", "B", "C", "D", "E", "F"];
     var ans = typeof card.a === "number" && card.opts ? letters[card.a] + " · " + card.opts[card.a] : String(card.a);
     ctx.fillStyle = scene.accent;
-    ctx.font = "700 26px Quicksand, system-ui, sans-serif";
-    var aLines = wrapText(ctx, "Answer · " + ans, w0 - 100, 32, 3);
+    ctx.font = "700 " + Math.round(26 * ts) + "px Quicksand, system-ui, sans-serif";
+    var aLines = wrapText(ctx, "Answer · " + ans, w0 - 100, Math.round(32 * ts), 3);
     var y = 95;
     aLines.forEach(function (ln) {
       ctx.fillText(ln, w0 / 2, y);
@@ -228,8 +242,8 @@
     });
     y += 12;
     ctx.fillStyle = ink;
-    ctx.font = "500 20px Quicksand, system-ui, sans-serif";
-    var teachLines = wrapText(ctx, card.teach || "", w0 - 110, 26, 8);
+    ctx.font = "500 " + Math.round(20 * ts) + "px Quicksand, system-ui, sans-serif";
+    var teachLines = wrapText(ctx, card.teach || "", w0 - 110, Math.round(26 * ts), 8);
     teachLines.forEach(function (ln) {
       ctx.fillText(ln, w0 / 2, y);
       y += 26;
@@ -272,17 +286,35 @@
     ctx.closePath();
   }
 
-  function paintSide(side, card, sceneId, bgImg, canvas) {
+  function resolveSize(opts) {
+    opts = opts || {};
+    var key = opts.ratio || "4:5";
+    var r = RATIOS[key] || RATIOS["4:5"];
+    return { w: r.w, h: r.h, key: key, label: r.label };
+  }
+
+  function paintSide(side, card, sceneId, bgImg, canvas, opts) {
+    opts = opts || {};
+    var size = resolveSize(opts);
     var c = canvas;
     if (!c) {
       c = d.createElement("canvas");
-      c.width = 1080;
-      c.height = 1350; /* 4:5 post */
     }
+    c.width = size.w;
+    c.height = size.h;
     var ctx = c.getContext("2d");
     var scene = pickScene(sceneId || "emerald");
-    if (side === "back") paintBack(ctx, c.width, c.height, card, scene, bgImg);
-    else paintFront(ctx, c.width, c.height, card, scene, bgImg);
+    var scale = typeof opts.textScale === "number" ? opts.textScale : 1;
+    if (scale < 0.7) scale = 0.7;
+    if (scale > 1.6) scale = 1.6;
+    ctx.save();
+    /* textScale via font multiplier passed on scene object copy */
+    var sceneUse = {};
+    for (var k in scene) if (Object.prototype.hasOwnProperty.call(scene, k)) sceneUse[k] = scene[k];
+    sceneUse.textScale = scale;
+    if (side === "back") paintBack(ctx, c.width, c.height, card, sceneUse, bgImg);
+    else paintFront(ctx, c.width, c.height, card, sceneUse, bgImg);
+    ctx.restore();
     return c;
   }
 
@@ -315,15 +347,30 @@
     };
   }
 
+  function shareLine(payload) {
+    if (!payload) return "";
+    var q = String(payload.q || "").trim();
+    if (q.length > 140) q = q.slice(0, 137) + "…";
+    var base = (w.location && w.location.origin) ? w.location.origin : "https://clarity-dawah.fyi";
+    return (
+      "🧠 Sharia IQ flash · " + q +
+      "\n\nFlip the card for the answer + teach + reference (educational only — not a fatwa)." +
+      "\n" + base + "/craft/meme/?flip=1"
+    );
+  }
+
   w.ClarityFlipCard = {
     STORE: STORE,
     SCENES: SCENES,
+    RATIOS: RATIOS,
     ONLINE_BG: ONLINE_BG,
     save: savePayload,
     load: loadPayload,
     fromQuizCard: fromQuizCard,
     paintSide: paintSide,
+    resolveSize: resolveSize,
     loadOnlineBg: loadOnlineBg,
-    pickScene: pickScene
+    pickScene: pickScene,
+    shareLine: shareLine
   };
 })(window, document);
