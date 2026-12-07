@@ -729,6 +729,223 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 })(window, document);
 </script>
 
+
+<script id="notes-flashcards-flip-pkg-v1">
+/*! Flip package export · standalone HTML (true CSS 3D flip) + Anki TSV · educational only — not a fatwa
+ * Formats researched: CSS 3D flip single-file (GitHub/CSS-only cards), Anki TSV import (no WASM needed).
+ * Forums/hosts that allow .html attachment or static hosting can mount the flip package.
+ */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_FLASH_FLIP_PKG__ === "20261207FP1") return;
+  w.__NOTES_FLASH_FLIP_PKG__ = "20261207FP1";
+
+  function status(msg) {
+    var el = d.getElementById("nfc-share-status");
+    if (el) el.textContent = msg || "";
+  }
+
+  function getDeck() {
+    /* Prefer live DECK if canvas script exposed; else parse from known structure via progress */
+    if (w.__NFC_DECK_EXPORT__) return w.__NFC_DECK_EXPORT__;
+    return null;
+  }
+
+  /* Hook into canvas module deck by re-reading from DOM is limited; embed fallback copy */
+  var FALLBACK = null;
+
+  function currentItemFromDom() {
+    var q = (d.getElementById("nfc-q") || {}).textContent || "";
+    var ans = (d.getElementById("nfc-ans") || {}).textContent || "";
+    var guide = (d.getElementById("nfc-guide") || {}).textContent || "";
+    var ref = (d.getElementById("nfc-ref") || {}).textContent || "";
+    var topic = (d.getElementById("nfc-topic") || {}).textContent || "Guidance";
+    var opts = [];
+    d.querySelectorAll("#nfc-opts li").forEach(function (li) { opts.push(li.textContent); });
+    return { q: q, opts: opts, a: Math.max(0, opts.indexOf(ans)), topic: topic, guide: guide, ref: ref, ans: ans };
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function oneCardHtml(item) {
+    var optsHtml = (item.opts || []).map(function (o) {
+      return "<li>" + escapeHtml(o) + "</li>";
+    }).join("");
+    var ans = item.ans || (item.opts && item.opts[item.a]) || "";
+    return [
+      "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"/>",
+      "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>",
+      "<title>Clarity flip card · educational only</title>",
+      "<style>",
+      "body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;",
+      "font-family:system-ui,sans-serif;background:#0b1f1a;color:#e8f0ea;padding:1rem;}",
+      ".wrap{width:min(100%,420px);}",
+      ".hint{font-size:.8rem;opacity:.85;margin-bottom:.6rem;text-align:center}",
+      ".card{perspective:1200px;}",
+      ".inner{position:relative;width:100%;aspect-ratio:16/9;transform-style:preserve-3d;",
+      "transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer;border-radius:16px;}",
+      ".inner.is-flipped{transform:rotateY(180deg)}",
+      ".face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;",
+      "border-radius:16px;padding:1rem;border:1px solid rgba(201,162,39,.45);",
+      "background:linear-gradient(165deg,#12302a,#0a1812);box-shadow:0 12px 40px rgba(0,0,0,.4);overflow:auto}",
+      ".back{transform:rotateY(180deg);border-color:rgba(42,157,110,.5)}",
+      ".tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;",
+      "color:#e8d5a3;border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:.12rem .45rem}",
+      ".q{font-size:1.05rem;font-weight:700;color:#f5edd8;margin:.45rem 0}",
+      "ul{margin:0;padding-left:1.1rem;font-size:.88rem}",
+      ".ans{font-size:1.1rem;font-weight:700;color:#f0f6f2;margin:.35rem 0}",
+      ".guide{font-size:.9rem;line-height:1.45;opacity:.95}",
+      ".ref{font-size:.78rem;color:#e8d5a3;margin-top:.5rem}",
+      ".wm{font-size:.72rem;opacity:.75;margin-top:1rem;text-align:center}",
+      "</style></head><body>",
+      "<div class=\"wrap\">",
+      "<p class=\"hint\">Tap the card to flip · educational only — not a fatwa</p>",
+      "<div class=\"card\"><div class=\"inner\" id=\"inner\">",
+      "<div class=\"face front\"><span class=\"tag\">" + escapeHtml(item.topic || "Guidance") + "</span>",
+      "<p class=\"q\">" + escapeHtml(item.q) + "</p><ul>" + optsHtml + "</ul></div>",
+      "<div class=\"face back\"><span class=\"tag\">Guidance</span>",
+      "<p class=\"ans\">" + escapeHtml(ans) + "</p>",
+      "<p class=\"guide\">" + escapeHtml(item.guide || "") + "</p>",
+      "<p class=\"ref\">" + escapeHtml(item.ref || "Educational only — not a fatwa") + "</p></div>",
+      "</div></div>",
+      "<p class=\"wm\">clarity-dawah.fyi · educational only — not a fatwa</p>",
+      "</div>",
+      "<script>(function(){var el=document.getElementById('inner');",
+      "function flip(){el.classList.toggle('is-flipped');}",
+      "el.addEventListener('click',flip);",
+      "document.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();}});",
+      "})();<\/script>",
+      "</body></html>"
+    ].join("");
+  }
+
+  function deckHtml(items) {
+    var cards = items.map(function (item, i) {
+      var opts = (item.opts || []).map(function (o) { return "<li>" + escapeHtml(o) + "</li>"; }).join("");
+      var ans = item.ans || (item.opts && item.opts[item.a]) || "";
+      return (
+        "<article class=\"card\" data-i=\"" + i + "\">" +
+        "<div class=\"inner\"><div class=\"face front\">" +
+        "<span class=\"tag\">" + escapeHtml(item.topic || "") + "</span>" +
+        "<p class=\"q\">" + escapeHtml(item.q) + "</p><ul>" + opts + "</ul></div>" +
+        "<div class=\"face back\"><span class=\"tag\">Guidance</span>" +
+        "<p class=\"ans\">" + escapeHtml(ans) + "</p>" +
+        "<p class=\"guide\">" + escapeHtml(item.guide || "") + "</p>" +
+        "<p class=\"ref\">" + escapeHtml(item.ref || "") + "</p></div></div></article>"
+      );
+    }).join("\n");
+    return [
+      "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"/>",
+      "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>",
+      "<title>Clarity Horizon deck · flip package</title>",
+      "<style>",
+      "body{margin:0;font-family:system-ui,sans-serif;background:#0b1f1a;color:#e8f0ea;padding:1rem}",
+      "h1{font-size:1.1rem;color:#e8d5a3;text-align:center}",
+      ".bar{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:.75rem 0}",
+      "button{padding:.4rem .7rem;border-radius:999px;border:1px solid rgba(201,162,39,.4);background:#12302a;color:#e8f0ea}",
+      ".stage{max-width:420px;margin:0 auto}",
+      ".card{display:none;perspective:1200px}",
+      ".card.on{display:block}",
+      ".inner{position:relative;width:100%;aspect-ratio:16/9;transform-style:preserve-3d;",
+      "transition:transform .55s ease;cursor:pointer;border-radius:16px}",
+      ".inner.is-flipped{transform:rotateY(180deg)}",
+      ".face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:1rem;",
+      "border:1px solid rgba(201,162,39,.45);background:linear-gradient(165deg,#12302a,#0a1812);overflow:auto}",
+      ".back{transform:rotateY(180deg)}",
+      ".tag{font-size:.7rem;color:#e8d5a3;text-transform:uppercase}",
+      ".q,.ans{font-weight:700;margin:.4rem 0}",
+      ".wm{text-align:center;font-size:.75rem;opacity:.8;margin-top:1rem}",
+      "</style></head><body>",
+      "<h1>Horizon guidance deck</h1>",
+      "<p class=\"wm\">Tap card to flip · educational only — not a fatwa</p>",
+      "<div class=\"bar\">",
+      "<button type=\"button\" id=\"prev\">← Prev</button>",
+      "<button type=\"button\" id=\"flip\">Flip</button>",
+      "<button type=\"button\" id=\"next\">Next →</button>",
+      "</div>",
+      "<div class=\"stage\" id=\"stage\">" + cards + "</div>",
+      "<p class=\"wm\">clarity-dawah.fyi · educational only — not a fatwa</p>",
+      "<script>(function(){",
+      "var cards=[].slice.call(document.querySelectorAll('.card'));var i=0;",
+      "function show(){cards.forEach(function(c,n){c.classList.toggle('on',n===i);",
+      "var inn=c.querySelector('.inner');if(inn)inn.classList.remove('is-flipped');});}",
+      "function flip(){var c=cards[i];if(!c)return;c.querySelector('.inner').classList.toggle('is-flipped');}",
+      "document.getElementById('next').onclick=function(){i=(i+1)%cards.length;show();};",
+      "document.getElementById('prev').onclick=function(){i=(i-1+cards.length)%cards.length;show();};",
+      "document.getElementById('flip').onclick=flip;",
+      "document.getElementById('stage').addEventListener('click',function(e){",
+      "if(e.target.closest('.inner'))flip();});",
+      "show();",
+      "})();<\/script></body></html>"
+    ].join("");
+  }
+
+  function downloadBlob(filename, text, mime) {
+    var blob = new Blob([text], { type: mime || "text/html;charset=utf-8" });
+    var a = d.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+  }
+
+  function downloadOneHtml() {
+    var item = currentItemFromDom();
+    if (!item.q) { status("No card loaded"); return; }
+    downloadBlob("clarity-flip-card.html", oneCardHtml(item), "text/html;charset=utf-8");
+    status("Flip HTML downloaded · open in browser to flip");
+  }
+
+  function downloadDeckHtml() {
+    /* Try to use DECK from canvas scope via repeated questions in engine - fallback single + note */
+    var items = w.__NFC_EXPORT_DECK__;
+    if (!items || !items.length) {
+      items = [currentItemFromDom()];
+      status("Deck export: current card only (full deck when available)");
+    }
+    downloadBlob("clarity-horizon-deck-flip.html", deckHtml(items), "text/html;charset=utf-8");
+    status("Deck Flip HTML ready · open offline to flip through cards");
+  }
+
+  function downloadTsv() {
+    var items = w.__NFC_EXPORT_DECK__;
+    if (!items || !items.length) items = [currentItemFromDom()];
+    var lines = ["#separator:tab", "#html:false", "#notetype:Basic", "#deck:Clarity Horizon"];
+    items.forEach(function (it) {
+      var front = (it.q || "").replace(/\t/g, " ").replace(/\n/g, " ");
+      var back = ((it.guide || it.ans || (it.opts && it.opts[it.a]) || "") + " | " + (it.ref || "educational only — not a fatwa"))
+        .replace(/\t/g, " ").replace(/\n/g, " ");
+      lines.push(front + "\t" + back);
+    });
+    downloadBlob("clarity-horizon-anki.tsv", lines.join("\n"), "text/tab-separated-values;charset=utf-8");
+    status("Anki TSV · File → Import in Anki");
+  }
+
+  function exposeDeck() {
+    /* Mirror DECK if notes canvas defined it on window later */
+  }
+
+  function bind() {
+    var b1 = d.getElementById("nfc-download-html");
+    var b2 = d.getElementById("nfc-download-deck");
+    var b3 = d.getElementById("nfc-download-tsv");
+    if (b1 && !b1._fp) { b1._fp = true; b1.addEventListener("click", downloadOneHtml); }
+    if (b2 && !b2._fp) { b2._fp = true; b2.addEventListener("click", downloadDeckHtml); }
+    if (b3 && !b3._fp) { b3._fp = true; b3.addEventListener("click", downloadTsv); }
+  }
+
+  d.addEventListener("clarity:tab-mounted", function () { setTimeout(bind, 100); setTimeout(bind, 500); });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})(window, document);
+</script>
+
 </article><article class="rpa-card" data-path-track="new_muslim"><h3>② New Muslim · Establish pillars</h3><ol><li>Gentle craft</li><li>No pressure</li></ol></article><article class="rpa-card" data-path-track="practicing"><h3>③ Daily Muslim · Consistency</h3><ol><li>Meme studio</li><li>Deed visuals</li></ol></article><article class="rpa-card" data-path-track="dai"><h3>④ Aspiring Daʿī · Transmit light</h3><ol><li>Export with adab</li><li>Watermark · sources</li></ol></article></div>
 </section>
 
@@ -746,7 +963,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       <li><strong>Pick scenery</strong> — optional Nature / Holy / Night… (Meme Studio pools).</li>
       <li><strong>Choose ratio</strong> — default <strong>16:9 wide</strong> (best for X timeline); 1:1 or 4:5 if you prefer.</li>
       <li><strong>Show the face you want</strong> — front = question; Flip = guidance answer. <em>Only the face on screen is exported.</em></li>
-      <li><strong>⬇ Card PNG</strong> — downloads the visible face with watermark.</li>
+      <li><strong>⬇ Card PNG</strong> — one face for X/Facebook.</li>
+      <li><strong>⬇ Flip HTML</strong> — self-contained file with <em>real 3D flip</em> (open in browser / host on GitHub Pages / forums that allow HTML).</li>
+      <li><strong>⬇ Deck HTML</strong> — whole deck, one flip package.</li>
+      <li><strong>⬇ Anki TSV</strong> — Front/Back text for Anki File → Import.</li>
       <li><strong>Share desk</strong> — attach the PNG on X/Facebook and paste the short text (always includes “educational only — not a fatwa”).</li>
     </ol>
     <p class="nfc-tip">Tip: Flip to the guidance side before download so the post teaches, not only quizzes.</p>
@@ -778,6 +998,9 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <button type="button" class="btn-soft" id="nfc-shuffle">Shuffle</button>
     <button type="button" class="btn primary" id="nfc-flip">Flip</button>
     <button type="button" class="btn primary" id="nfc-download">⬇ Card PNG</button>
+    <button type="button" class="btn-soft" id="nfc-download-html" title="Self-contained HTML with real 3D flip">⬇ Flip HTML</button>
+    <button type="button" class="btn-soft" id="nfc-download-deck" title="Full deck as flip HTML package">⬇ Deck HTML</button>
+    <button type="button" class="btn-soft" id="nfc-download-tsv" title="Anki/import TSV front-back">⬇ Anki TSV</button>
   </div>
   <p id="nfc-face-hint" class="nfc-face-hint">Exporting: <strong>question face</strong> · 16:9</p>
 
@@ -867,7 +1090,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   if (w.__NOTES_FLASHCARDS_CANVAS__ === "20261207FC3") return;
   w.__NOTES_FLASHCARDS_CANVAS__ = "20261207FC3";
 
-  var DECK = [
+  var DECK = window.__NFC_EXPORT_DECK__ = [
     { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh",
       guide: "The five daily prayers are the backbone of the day. Build them gently and consistently.", ref: "Pillars · educational self-check — not a fatwa" },
     { q: "What is the first pillar of Islam?", opts: ["Shahāda", "Zakāh", "Hajj", "Ṣawm"], a: 0, topic: "Fiqh",
