@@ -1,9 +1,18 @@
-# Companion tabs AF standard · Reminder · Reflection · Action · Notes · Reality
+# Companion deep enrichment D1 · 20261207
+
+## What
+Ports curriculum focus tips from `companion-path-curriculum-v1.js` and calm deep-study shelves
+into each tab — primary-text gateways (Qurʾān · Sunnah · Dorar · SeekersGuidance).
+
+Does **not** strip existing richness. Keeps AF shell YT + script re-exec.
 
 ## Deploy
 ```
 companion/assets/companion-shell-v1.js
 companion/assets/companion-yt-embed-engine-v1.js
+companion/assets/companion-path-curriculum-v1.js
+companion/assets/companion-deep-shelf-v1.js
+companion/assets/companion-deep-shelf-v1.css
 companion/index.html
 companion/tabs/reminder/index.html
 companion/tabs/reality/index.html
@@ -11,14 +20,5 @@ companion/tabs/reflection/index.html
 companion/tabs/action/index.html
 companion/tabs/notes/index.html
 ```
-About tab: untouched.
-
-## Standards applied
-- Shell script re-exec (tab engines run inside Companion)
-- YT: live src → data-src + about:blank; containment CSS; shell click-to-load / fold open
-- Action/Reflection: duplicate playlist iframes reduced
-- Script id soft-dedupe
-- Path levels / heroes preserved (no richness strip)
-- Reality: prior AF green + Urdu
 
 Educational only — not a fatwa.
