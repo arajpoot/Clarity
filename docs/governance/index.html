@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clarity · Governance contract</title>
-  <meta name="description" content="Full Clarity governance: submission rules, sources, privacy, visibility & richness, companion foundation, upgrade safety. Discovery only — does not replace room apps.">
+  <meta name="description" content="Full Clarity governance: submission rules, sources, privacy, visibility & richness, companion foundation, Foundation Board, upgrade safety. Discovery only — does not replace room apps.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://clarity-dawah.fyi/docs/governance/">
   <style>
@@ -80,6 +80,7 @@
         <li><a href="#privacy">Privacy &amp; on-device</a></li>
         <li><a href="#visibility">Visibility &amp; richness</a></li>
         <li><a href="#foundation">Companion foundation (Campus-grade)</a></li>
+        <li><a href="#foundation-board">Foundation Board</a></li>
         <li><a href="#upgrades">Upgrade &amp; preserve rules</a></li>
         <li><a href="#rooms">Five rooms</a></li>
         <li><a href="#charters">Room charters (summary)</a></li>
@@ -165,6 +166,25 @@
         <li><strong>Archive layers:</strong> versioned archive/enrich modules may stack; newer layers refine, older layers are not deleted casually.</li>
       </ul>
       <p>Operator note: offline pulls and deploys should ship the seal, shell, path governance, mount fortify, visibility foundation, and integrity modules together.</p>
+    </div>
+
+    
+    <div class="card" id="foundation-board">
+      <h3>§F1 — Foundation Board (binding operator list)</h3>
+      <p>
+        The <strong>Companion Foundation Board</strong> is the authoritative one-page list of
+        core modules, recommended load order, and <strong>do-not-remove</strong> assets for Campus-grade Companion.
+        It is part of this contract, not an optional wiki note.
+      </p>
+      <ul>
+        <li><strong>Document:</strong> <a href="/docs/governance/foundation-board/">/docs/governance/foundation-board/</a></li>
+        <li><strong>Seal:</strong> <code>data-companion-foundation-seal="v1"</code> remains until a major foundation bump.</li>
+        <li><strong>Ship-together:</strong> shell, foundation CSS, path progress/visibility/curriculum/governance, nav polish, YT engine, visibility foundation, hold-fix, integrity, mount fortify, baseline fortify, ladder CSS, and tab bodies under <code>/companion/tabs/</code>.</li>
+        <li><strong>Load order:</strong> chrome CSS → foundation CSS → shell JS → path cluster → nav → YT → fortify/integrity → tab mount with safe script rehydrate (inline first; heavy external deferred).</li>
+        <li><strong>Empty shell or frozen shell</strong> both fail §R1 / §V1 for that deploy surface.</li>
+        <li><strong>Enrichment</strong> (asma, tajweed, hajj, meme, archive layers) is additive and versioned; it must not replace or delete Foundation Board rows without a named migration.</li>
+      </ul>
+      <p>Operator checklist on the Board page is the minimum pre-release soak for Companion foundation deploys.</p>
     </div>
 
     <h2 id="upgrades">7. Upgrade &amp; preserve rules</h2>
