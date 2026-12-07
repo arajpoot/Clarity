@@ -387,6 +387,13 @@ html.beginner-mode .deep-learn { display: none !important; }
 .notes-solo .nl-doors a{display:inline-block;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(201,162,39,.4);color:#e8d5a3;text-decoration:none;font-size:.85rem;font-weight:650;background:rgba(0,0,0,.25)}
 </style>
 
+<style id="notes-scene-quiet-css">
+#meme-fetch-status{min-height:1.1rem;font-size:.78rem;opacity:.85;transition:opacity .2s}
+#meme-fetch-status:empty{min-height:0;opacity:0}
+.meme-scene-chip:disabled{opacity:.55;cursor:wait}
+.meme-scene-rail .meme-scene-chip{user-select:none}
+</style>
+
 </head>
 <body data-notes-seal="v1" class="cs-rich-tab notes-solo" data-notes-hygiene="v1" data-notes-repair="v1" data-notes-rich="v1" data-cs-tab="notes" data-notes-solo="1">
 <article data-cs-tab-body data-tab="notes">
@@ -499,7 +506,191 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <span class="rp-chip">L5 · Four paths</span>
   <h2>Learning path architecture · Notes</h2>
   <p class="lead">Named isolation · primary modules stay on the shelf (enrichment hold). Educational only — not a fatwa.</p>
-  <div class="cs-path-arch-grid"><article class="rpa-card" data-path-track="seeker"><h3>① Seeker · Wake the heart</h3><ol><li>Overview only</li><li>One simple note</li></ol></article><article class="rpa-card" data-path-track="new_muslim"><h3>② New Muslim · Establish pillars</h3><ol><li>Gentle craft</li><li>No pressure</li></ol></article><article class="rpa-card" data-path-track="practicing"><h3>③ Daily Muslim · Consistency</h3><ol><li>Meme studio</li><li>Deed visuals</li></ol></article><article class="rpa-card" data-path-track="dai"><h3>④ Aspiring Daʿī · Transmit light</h3><ol><li>Export with adab</li><li>Watermark · sources</li></ol></article></div>
+  <div class="cs-path-arch-grid"><article class="rpa-card" data-path-track="seeker"><h3>① Seeker · Wake the heart</h3><ol><li>Overview only</li><li>One simple note</li></ol>
+<script id="notes-scene-quiet-v1">
+/*! Notes scene quiet v1 · single-flight bg · soft status · no chip noise · educational only */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_SCENE_QUIET_V1__ === "20261207S1") return;
+  w.__NOTES_SCENE_QUIET_V1__ = "20261207S1";
+
+  var inflight = false;
+  var lastKind = "";
+  var lastAt = 0;
+  var DEBOUNCE_MS = 450;
+
+  function $(id) { return d.getElementById(id); }
+  function status(msg) {
+    var el = $("meme-fetch-status");
+    if (!el) return;
+    el.textContent = msg || "";
+    /* soft auto-clear to reduce rail noise */
+    clearTimeout(status._t);
+    if (msg) status._t = setTimeout(function () {
+      if (el.textContent === msg) el.textContent = "";
+    }, 2200);
+  }
+
+  function setChipBusy(kind, busy) {
+    var labels = {
+      nature: "🌿 Nature", flowers: "🌸 Flowers", holy: "🕌 Holy",
+      spirit: "✨ Spiritual", night: "🌙 Night", water: "💧 Water", dynamic: "🎬 Dynamic"
+    };
+    d.querySelectorAll("button.meme-scene-chip[onclick*='memeFetchBg']").forEach(function (btn) {
+      var oc = btn.getAttribute("onclick") || "";
+      var m = oc.match(/memeFetchBg\(['\"](\w+)['\"]\)/);
+      if (!m) return;
+      var k = m[1] === "flower" ? "flowers" : m[1];
+      if (kind && k !== kind) return;
+      btn.disabled = !!busy;
+      if (!busy && labels[k]) {
+        var uses = 0;
+        try { uses = (w.memeGetUses && w.memeGetUses()[k]) || 0; } catch (e) {}
+        var cnt = btn.querySelector(".meme-use-count");
+        if (cnt) cnt.textContent = String(uses);
+        else btn.innerHTML = labels[k] + ' <span class="meme-use-count">' + uses + "</span>";
+      }
+    });
+  }
+
+  function blankSoft(kind) {
+    inflight = false;
+    setChipBusy(kind, false);
+    try {
+      if (typeof w.memeSetBlankColor === "function") {
+        var pairs = [["#0f4c3a", "#1a2a22"], ["#1a2830", "#0c1410"], ["#0d2137", "#1a3a4a"]];
+        var p = pairs[(w.memeBgIdx && w.memeBgIdx[kind]) || 0 % pairs.length] || pairs[0];
+        w.memeSetBlankColor(p[0], p[1]);
+      } else if (w.memeState) {
+        w.memeState.img = null;
+        if (typeof w.memeDraw === "function") w.memeDraw();
+      }
+    } catch (e) {}
+    status("Soft scene · gradient");
+  }
+
+  function loadOne(url, kind) {
+    return new Promise(function (resolve) {
+      if (!url) return resolve(false);
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      var done = false;
+      var to = setTimeout(function () {
+        if (done) return;
+        done = true;
+        resolve(false);
+      }, 8000);
+      img.onload = function () {
+        if (done) return;
+        done = true;
+        clearTimeout(to);
+        try {
+          if (!w.memeState) w.memeState = {};
+          w.memeState.img = img;
+          if (typeof w.memeDraw === "function") w.memeDraw();
+          if (typeof w.memeBumpUse === "function") w.memeBumpUse(kind);
+        } catch (e) {}
+        resolve(true);
+      };
+      img.onerror = function () {
+        if (done) return;
+        done = true;
+        clearTimeout(to);
+        resolve(false);
+      };
+      img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
+    });
+  }
+
+  function quietFetch(kind) {
+    kind = String(kind || "nature").toLowerCase();
+    if (kind === "flower") kind = "flowers";
+    if (kind === "blank" || kind === "gradient") {
+      blankSoft("blank");
+      return;
+    }
+    var now = Date.now();
+    if (inflight) {
+      status("Wait…");
+      return;
+    }
+    if (kind === lastKind && now - lastAt < DEBOUNCE_MS) return;
+    lastKind = kind;
+    lastAt = now;
+    inflight = true;
+    setChipBusy(kind, true);
+    status("Scene…");
+
+    var pool = (w.MEME_BG_POOLS && w.MEME_BG_POOLS[kind]) || [];
+    if (!w.memeBgIdx) w.memeBgIdx = {};
+    if (typeof w.memeBgIdx[kind] !== "number") w.memeBgIdx[kind] = -1;
+
+    function tryNext(attempts) {
+      if (attempts >= Math.min(3, Math.max(1, pool.length))) {
+        blankSoft(kind);
+        return;
+      }
+      w.memeBgIdx[kind] = (w.memeBgIdx[kind] + 1) % Math.max(pool.length, 1);
+      var url = pool[w.memeBgIdx[kind]];
+      loadOne(url, kind).then(function (ok) {
+        if (ok) {
+          inflight = false;
+          setChipBusy(kind, false);
+          status("");
+          return;
+        }
+        tryNext(attempts + 1);
+      });
+    }
+
+    if (!pool.length) {
+      blankSoft(kind);
+      return;
+    }
+    tryNext(0);
+  }
+
+  /* Override noisy implementations after they load */
+  function install() {
+    w.memeFetchBg = quietFetch;
+    /* remove duplicate surprise chips injected by richness */
+    var sur = d.querySelectorAll("#meme-rich-surprise");
+    if (sur.length > 1) {
+      for (var i = 1; i < sur.length; i++) sur[i].parentNode && sur[i].parentNode.removeChild(sur[i]);
+    }
+    /* neutralize stacked click listeners by using capture once on rail */
+    var rail = d.querySelector(".meme-scene-rail");
+    if (rail && !rail._quietBound) {
+      rail._quietBound = true;
+      rail.addEventListener(
+        "click",
+        function (ev) {
+          var btn = ev.target && ev.target.closest && ev.target.closest("button.meme-scene-chip");
+          if (!btn) return;
+          var oc = btn.getAttribute("onclick") || "";
+          var m = oc.match(/memeFetchBg\(['\"](\w+)['\"]\)/);
+          if (!m) return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          quietFetch(m[1]);
+        },
+        true
+      );
+    }
+  }
+
+  d.addEventListener("clarity:tab-mounted", function () {
+    setTimeout(install, 50);
+    setTimeout(install, 300);
+    setTimeout(install, 800);
+  });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(install, 100); });
+  else setTimeout(install, 100);
+  setTimeout(install, 600);
+})(window, document);
+</script>
+
+</article><article class="rpa-card" data-path-track="new_muslim"><h3>② New Muslim · Establish pillars</h3><ol><li>Gentle craft</li><li>No pressure</li></ol></article><article class="rpa-card" data-path-track="practicing"><h3>③ Daily Muslim · Consistency</h3><ol><li>Meme studio</li><li>Deed visuals</li></ol></article><article class="rpa-card" data-path-track="dai"><h3>④ Aspiring Daʿī · Transmit light</h3><ol><li>Export with adab</li><li>Watermark · sources</li></ol></article></div>
 </section>
 
 <section class="cs-plaque meme-atelier-live" id="meme-section" data-rrra="notes" data-path-min="seeker" data-notes-section="meme-studio" data-upgrade-isolate="1">
