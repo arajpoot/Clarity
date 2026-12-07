@@ -1,12 +1,11 @@
-# Craft Sharia IQ · C20SIQ-METRICS1 · ALL GREEN
+# Craft Flip Card · C20SIQ-FLIP1 · ALL GREEN
 
 **Bismillah.** Educational only — not a fatwa.
 
-## Changes
-1. **Removed daily 5-question ceiling** (`SESSION_CAP = 0`) — unlimited checks with expanded banks
-2. **Journal** still shows **5 recent** by default (`MAX_SHOW = 5`), expand for more
-3. **Path metrics panel** placed **below Teach → Check**, above journal
-4. **Radar** (tajweed-style) + **donut pie** of correct checks + legend bars
+## Wire
+- **Quiz**: Make flip card · flip face · scenes · Islamic BG fetch · PNG front/back · Open Meme Studio
+- **Meme**: `?flip=1` loads payload · front/back · scene · BG · PNG
+- Shared core: Islamic borders, topography lines, 8 scene washes, online architecture BGs
 
 ## Sim
-panel · radar · pie · no soft cap · GREEN
+scenes · payload · paint front/back · GREEN
