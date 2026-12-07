@@ -1,4 +1,4 @@
-/*! companion-shell-v1 · Phase A script re-exec + persist 20261206AF
+/*! companion-shell-v1 · Phase A script re-exec + persist 20261207V1
  * Dual persist: ?tab= + #hash + session + localStorage
  * Refresh / pageshow restores active tab (not forced to reminder)
  * Educational only — not a fatwa.
@@ -6,7 +6,7 @@
 (function (w, d) {
   "use strict";
   /* allow upgrade from older shell builds */
-  w.__COMPANION_SHELL_V1__ = "20261206AF";
+  w.__COMPANION_SHELL_V1__ = "20261207V1";
 
   var TABS = ["reminder", "reality", "reflection", "action", "notes", "about"];
   var PATHS = ["seeker", "new_muslim", "practicing", "dai"];
@@ -200,9 +200,7 @@
         var wrap = d.createElement("div");
         wrap.setAttribute("data-cs-mounted", tab);
         /* Phase A: capture scripts BEFORE innerHTML (scripts in string do not run) */
-        var scriptNodes = body
-          ? body.querySelectorAll("script")
-          : doc.querySelectorAll("script");
+        var scriptNodes = doc.querySelectorAll("script"); /* full document — include boots after tab body */
         var scriptPayloads = [];
         scriptNodes.forEach(function (sc) {
           var src = sc.getAttribute("src");
@@ -322,7 +320,7 @@
     getPath: getPath,
     setPath: setPath,
     persistTab: persistTab,
-    version: "20261206AF"
+    version: "20261207V1"
   };
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
