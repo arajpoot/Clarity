@@ -1,17 +1,20 @@
-# Reminder verified GREEN · live crawl + 15-cycle sim · 20261207
+# Live Action · full Tajweed kept · deferred load · 20261207TJ2
 
-## Live verify
-- Boot `20261207V1` + forceVisible **inside** data-cs-tab-body
-- Shell re-exec full document scripts
-- Path-visibility re-applies on clarity:tab-mounted
-- 0 scripts outside tab body
-- Soft-deduped rp-path-syllabus-css
+Built from **live** companion (not a prior undeployed pack).
+
+## Enrichment
+- Full Action DOM: tajweed-live-card, path, deep studio, LMR, phases content
+- All 22 enrich scripts (Craft Tajweed stack + Action phases) load **async after mount**
+
+## Freeze fix
+- Shell does **not** sync-load external `src` on tab mount
+- Action deferred chain · 50ms yield between files · idle start
+- Cloudflare beacons not in tab HTML
 
 ## Deploy
 ```
-companion/tabs/reminder/index.html
+companion/tabs/action/index.html
 companion/assets/companion-shell-v1.js
-companion/assets/companion-path-visibility-v1.js
 companion/index.html
 ```
 
