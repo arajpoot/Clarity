@@ -1,4 +1,4 @@
-/*! companion-shell-v1 · tab persist hardened 20261205H2
+/*! companion-shell-v1 · Phase A script re-exec + persist 20261206AF
  * Dual persist: ?tab= + #hash + session + localStorage
  * Refresh / pageshow restores active tab (not forced to reminder)
  * Educational only — not a fatwa.
@@ -6,7 +6,7 @@
 (function (w, d) {
   "use strict";
   /* allow upgrade from older shell builds */
-  w.__COMPANION_SHELL_V1__ = "20261205H2";
+  w.__COMPANION_SHELL_V1__ = "20261206AF";
 
   var TABS = ["reminder", "reality", "reflection", "action", "notes", "about"];
   var PATHS = ["seeker", "new_muslim", "practicing", "dai"];
@@ -199,15 +199,57 @@
         var body = doc.querySelector("[data-cs-tab-body]") || doc.body;
         var wrap = d.createElement("div");
         wrap.setAttribute("data-cs-mounted", tab);
+        /* Phase A: capture scripts BEFORE innerHTML (scripts in string do not run) */
+        var scriptNodes = body
+          ? body.querySelectorAll("script")
+          : doc.querySelectorAll("script");
+        var scriptPayloads = [];
+        scriptNodes.forEach(function (sc) {
+          var src = sc.getAttribute("src");
+          var type = sc.getAttribute("type") || "";
+          if (type && type !== "text/javascript" && type !== "module" && type !== "") return;
+          scriptPayloads.push({
+            src: src || "",
+            text: src ? "" : sc.textContent || "",
+            id: sc.id || ""
+          });
+        });
         wrap.innerHTML = body ? body.innerHTML : html;
+        /* strip inert script tags left in HTML copy */
+        wrap.querySelectorAll("script").forEach(function (dead) {
+          dead.parentNode && dead.parentNode.removeChild(dead);
+        });
         mount.innerHTML = "";
         mount.appendChild(wrap);
+        /* re-inject executable scripts into mount root */
+        scriptPayloads.forEach(function (p) {
+          if (!p.src && !(p.text && p.text.trim())) return;
+          /* drop duplicate engine ids already on shell page */
+          if (p.id && d.getElementById(p.id) && p.id.indexOf("companion-yt-embed-engine") >= 0) {
+            return;
+          }
+          var s = d.createElement("script");
+          if (p.id) s.id = p.id + "-mounted";
+          if (p.src) {
+            s.src = p.src;
+            s.async = false;
+          } else {
+            s.textContent = p.text;
+          }
+          wrap.appendChild(s);
+        });
         status("");
         try {
           d.dispatchEvent(
             new CustomEvent("clarity:tab-mounted", { detail: { tab: tab, root: wrap } })
           );
         } catch (e) {}
+        /* Phase B: shell YT scan after mount */
+        try {
+          if (w.ClarityYTEngine && typeof w.ClarityYTEngine.scan === "function") {
+            setTimeout(function () { w.ClarityYTEngine.scan(wrap); }, 40);
+          }
+        } catch (e2) {}
         persistTab(tab);
         setTimeout(stripDupBasmala, 0);
         setTimeout(stripDupBasmala, 120);
@@ -280,7 +322,7 @@
     getPath: getPath,
     setPath: setPath,
     persistTab: persistTab,
-    version: "20261205H2"
+    version: "20261206AF"
   };
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
