@@ -1,24 +1,20 @@
-# Companion deep enrichment D1 · 20261207
+# Reminder visibility fix V1 · 20261207
 
-## What
-Ports curriculum focus tips from `companion-path-curriculum-v1.js` and calm deep-study shelves
-into each tab — primary-text gateways (Qurʾān · Sunnah · Dorar · SeekersGuidance).
+## Cause
+`rp-reminder-boot-v1` and other boots lived **after** `</article data-cs-tab-body>`, so Companion shell never mounted them. Content needed refreshes until side effects partially appeared.
 
-Does **not** strip existing richness. Keeps AF shell YT + script re-exec.
+## Fix
+1. Move boot + yt-fold **inside** tab body
+2. Boot re-paints on every `clarity:tab-mounted` (forceVisible + peak painters)
+3. Shell collects scripts from **full document**
+4. Path-visibility re-applies on tab-mounted
 
 ## Deploy
 ```
-companion/assets/companion-shell-v1.js
-companion/assets/companion-yt-embed-engine-v1.js
-companion/assets/companion-path-curriculum-v1.js
-companion/assets/companion-deep-shelf-v1.js
-companion/assets/companion-deep-shelf-v1.css
-companion/index.html
 companion/tabs/reminder/index.html
-companion/tabs/reality/index.html
-companion/tabs/reflection/index.html
-companion/tabs/action/index.html
-companion/tabs/notes/index.html
+companion/assets/companion-shell-v1.js
+companion/assets/companion-path-visibility-v1.js
+companion/index.html
 ```
 
 Educational only — not a fatwa.
