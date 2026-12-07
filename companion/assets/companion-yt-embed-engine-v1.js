@@ -1,8 +1,10 @@
-/*! companion-yt-embed-engine-v1 · Reality solid · educational only — not a fatwa */
+/*! companion-yt-embed-engine-v1 · Phase B shell brain 20261206AF
+ * Click-to-load, registry, scan on clarity:tab-mounted
+ * Educational only — not a fatwa
+ */
 (function (w, d) {
   "use strict";
-  if (w.__COMPANION_YT_ENGINE_V1__ === "20261206YT2") return;
-  w.__COMPANION_YT_ENGINE_V1__ = "20261206YT2";
+  w.__COMPANION_YT_ENGINE_V1__ = "20261206AF";
 
   var REGISTRY = {
     "feature-yt": { type: "video", id: "s17YH8xrCS8" },
@@ -20,55 +22,55 @@
     return "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(entry.id) + "&rel=0&modestbranding=1&playsinline=1";
   }
 
-  function resolve(el) {
-    if (!el) return "";
-    var ds = el.getAttribute("data-src") || "";
-    if (ds && ds.indexOf("youtube") >= 0) return ds;
-    var list = el.getAttribute("data-yt-list");
-    var vid = el.getAttribute("data-yt-video");
-    if (list) return toSrc({ type: "list", id: list });
-    if (vid) return toSrc({ type: "video", id: vid });
-    var id = el.getAttribute("data-embed-id") || "";
-    if (REGISTRY[id]) return toSrc(REGISTRY[id]);
-    var host = el.closest && el.closest("[data-embed-id],[data-embed-host]");
-    if (host) {
-      id = host.getAttribute("data-embed-id") || host.getAttribute("data-embed-host") || "";
-      if (REGISTRY[id]) return toSrc(REGISTRY[id]);
+  function loadBox(box) {
+    if (!box) return;
+    var fr = box.querySelector("iframe");
+    if (!fr) return;
+    var ds = fr.getAttribute("data-src") || "";
+    if (!ds) {
+      var id = box.getAttribute("data-embed-id") || "";
+      if (REGISTRY[id]) ds = toSrc(REGISTRY[id]);
     }
-    return ds;
+    if (!ds) return;
+    fr.setAttribute("data-src", ds);
+    fr.setAttribute("src", ds);
+    fr.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px";
+    box.classList.add("is-yt-loaded");
+    var frame = box.querySelector(".rp-yt-frame");
+    if (frame) frame.style.display = "block";
+    var btn = box.querySelector(".rp-yt-load-btn");
+    if (btn) {
+      btn.textContent = "✓ Playing";
+      btn.disabled = true;
+    }
   }
 
-  function ensureFrame(fold) {
-    var body = fold.querySelector(".clarity-embed-body") || fold.querySelector(".rp-yt-frame") || fold;
-    var fr = body.querySelector("iframe");
-    if (!fr) {
-      fr = d.createElement("iframe");
-      fr.className = "clarity-embed-iframe";
-      fr.setAttribute("loading", "lazy");
-      fr.setAttribute("allowfullscreen", "");
-      fr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen");
-      fr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-      fr.title = "Educational lecture";
-      body.appendChild(fr);
-    }
-    var src = resolve(fr) || resolve(fold);
-    if (src) fr.setAttribute("data-src", src);
-    return fr;
-  }
-
-  function activateFold(fold) {
-    if (!fold) return;
-    var fr = ensureFrame(fold);
-    var src = fr.getAttribute("data-src") || resolve(fr) || resolve(fold);
-    if (!src) return;
-    if (fold.tagName === "DETAILS" && !fold.open) {
-      if (fr.getAttribute("src") && fr.getAttribute("src") !== "about:blank") {
-        if (!fr.getAttribute("data-src")) fr.setAttribute("data-src", fr.getAttribute("src"));
-        fr.setAttribute("src", "about:blank");
+  function wireBox(box) {
+    if (!box || box.__ytAF) return;
+    box.__ytAF = true;
+    var fr = box.querySelector("iframe");
+    if (fr) {
+      var ds = fr.getAttribute("data-src") || fr.getAttribute("src") || "";
+      if (ds && ds.indexOf("youtube") >= 0) {
+        fr.setAttribute("data-src", ds);
+        if (fr.getAttribute("src") !== "about:blank") fr.setAttribute("src", "about:blank");
       }
-      return;
     }
-    if (fr.getAttribute("src") !== src) fr.setAttribute("src", src);
+    var btn = box.querySelector(".rp-yt-load-btn");
+    if (!btn) {
+      btn = d.createElement("button");
+      btn.type = "button";
+      btn.className = "rp-yt-load-btn";
+      btn.textContent = "▶ Load player";
+      var title = box.querySelector(".rp-yt-title");
+      if (title) title.insertAdjacentElement("afterend", btn);
+      else box.insertBefore(btn, box.firstChild);
+    }
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      loadBox(box);
+    });
   }
 
   function fillSlot(slot, value) {
@@ -78,7 +80,7 @@
       : String(value).indexOf("video:") === 0
         ? "https://www.youtube-nocookie.com/embed/" + String(value).slice(6) + "?rel=0&modestbranding=1&playsinline=1"
         : /^http/.test(value)
-          ? value.replace("youtube.com/embed", "youtube-nocookie.com/embed")
+          ? value.replace("://www.youtube.com/embed", "://www.youtube-nocookie.com/embed")
           : "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(value) + "?rel=0&modestbranding=1&playsinline=1";
     slot.innerHTML =
       '<div style="position:relative;width:100%;aspect-ratio:16/9;max-height:min(56vw,360px);background:#0a1410;border-radius:12px;overflow:hidden">' +
@@ -86,67 +88,64 @@
       '<p style="font-size:.72rem;opacity:.85;margin:.35rem 0 0">Educational only — not a fatwa</p>';
   }
 
-  /* Global players used by onchange= in Reality HTML */
-  w.loadYaqeenPlayer = w.loadYaqeenPlayer || function () {
+  w.loadYaqeenPlayer = function () {
     var sel = d.getElementById("yaqeen-select"); if (!sel) return;
-    var slot = sel.parentElement && sel.parentElement.querySelector(".cs-yt-slot");
-    fillSlot(slot, sel.value);
+    fillSlot(sel.parentElement && sel.parentElement.querySelector(".cs-yt-slot"), sel.value);
   };
-  w.loadFarhatPlayer = w.loadFarhatPlayer || function () {
+  w.loadFarhatPlayer = function () {
     var sel = d.getElementById("farhat-select"); if (!sel) return;
-    fillSlot(sel.parentElement && sel.parentElement.querySelector(".cs-yt-slot"), sel.value);
+    var host = d.getElementById("farhat-player-host") || (sel.parentElement && sel.parentElement.querySelector(".cs-yt-slot"));
+    fillSlot(host, sel.value);
   };
-  w.loadIshaqPlayer = w.loadIshaqPlayer || function () {
+  w.loadIshaqPlayer = function () {
     var sel = d.getElementById("ishaq-select"); if (!sel) return;
-    fillSlot(sel.parentElement && sel.parentElement.querySelector(".cs-yt-slot"), sel.value);
+    var host = d.getElementById("ishaq-player-host") || (sel.parentElement && sel.parentElement.querySelector(".cs-yt-slot"));
+    fillSlot(host, sel.value);
   };
   w.sealedLoadEp = function () {
     var sel = d.getElementById("sealed-ep"); if (!sel) return;
-    var v = sel.value || "";
-    if (!v || v === "videoseries") v = "PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ";
+    var v = sel.value || "PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ";
+    if (v === "videoseries") v = "PLH3gvuJis52OnlUkdat0ECcZVJ3lnJzuZ";
     var host = d.getElementById("sealed-player-host");
     if (!host) {
       host = d.createElement("div");
       host.id = "sealed-player-host";
-      sel.parentNode.insertBefore(host, sel.nextSibling);
+      if (sel.parentNode) sel.parentNode.insertBefore(host, sel.nextSibling);
     }
     fillSlot(host, v);
   };
 
   function scan(root) {
     root = root || d.getElementById("cs-mount") || d;
-    root.querySelectorAll("details.clarity-embed-fold, details.cs-yt-collapse").forEach(function (fold) {
-      if (!fold.__yt2) {
-        fold.__yt2 = true;
-        fold.addEventListener("toggle", function () { activateFold(fold); });
-      }
-      if (fold.open) activateFold(fold);
+    root.querySelectorAll(".rp-yt-open").forEach(wireBox);
+    root.querySelectorAll("details.clarity-embed-fold").forEach(function (fold) {
+      if (fold.__ytAF) return;
+      fold.__ytAF = true;
+      fold.addEventListener("toggle", function () {
+        if (!fold.open) return;
+        fold.querySelectorAll("iframe[data-src]").forEach(function (fr) {
+          var ds = fr.getAttribute("data-src");
+          if (ds) fr.setAttribute("src", ds);
+        });
+      });
     });
   }
 
-  function boot() {
-    scan();
-    var mount = d.getElementById("cs-mount");
-    if (mount && w.MutationObserver && !mount.__yt2obs) {
-      mount.__yt2obs = true;
-      var t = null;
-      new MutationObserver(function () {
-        if (t) clearTimeout(t);
-        t = setTimeout(function () { scan(mount); }, 40);
-      }).observe(mount, { childList: true, subtree: true });
-    }
-    var sealed = d.getElementById("sealed-ep");
-    if (sealed && !sealed.__yt2) {
-      sealed.__yt2 = true;
-      sealed.addEventListener("change", function () { w.sealedLoadEp(); });
-    }
-  }
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var root = (ev.detail && ev.detail.root) || d.getElementById("cs-mount");
+    setTimeout(function () { scan(root); }, 30);
+  });
+  d.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest && ev.target.closest(".rp-yt-load-btn");
+    if (!btn) return;
+    var box = btn.closest(".rp-yt-open");
+    if (box) loadBox(box);
+  }, true);
 
-  d.addEventListener("clarity:tab-mounted", function () { setTimeout(boot, 30); });
+  function boot() { scan(); }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  setTimeout(boot, 80);
-  setTimeout(boot, 400);
+  setTimeout(boot, 100);
 
-  w.ClarityYTEngine = { scan: scan, registry: REGISTRY, version: "20261206YT2" };
+  w.ClarityYTEngine = { scan: scan, loadBox: loadBox, registry: REGISTRY, version: "20261206AF" };
 })(window, document);
