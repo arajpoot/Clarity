@@ -734,10 +734,23 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 
 
 
+
 <section class="cs-plaque" id="notes-flashcards" data-notes-section="flashcards-horizon" data-upgrade-isolate="1" data-path-min="seeker">
-  <p class="rp-chip">Horizon · guidance cards · canvas</p>
+  <p class="rp-chip">Horizon · guidance cards · 16:9 share</p>
   <h2>Flash cards · scenery · share</h2>
-  <p class="lead">MCQ front · guidance back · optional meme scenery · download PNG · share with adab. Educational only — not a fatwa.</p>
+  <p class="lead">Visible face only → PNG. Default <strong>16:9</strong> for X/Facebook. Educational only — not a fatwa.</p>
+
+  <details class="nfc-tutorial" id="nfc-tutorial" open>
+    <summary>How to create &amp; share a flash card</summary>
+    <ol>
+      <li><strong>Pick scenery</strong> — optional Nature / Holy / Night… (Meme Studio pools).</li>
+      <li><strong>Choose ratio</strong> — default <strong>16:9 wide</strong> (best for X timeline); 1:1 or 4:5 if you prefer.</li>
+      <li><strong>Show the face you want</strong> — front = question; Flip = guidance answer. <em>Only the face on screen is exported.</em></li>
+      <li><strong>⬇ Card PNG</strong> — downloads the visible face with watermark.</li>
+      <li><strong>Share desk</strong> — attach the PNG on X/Facebook and paste the short text (always includes “educational only — not a fatwa”).</li>
+    </ol>
+    <p class="nfc-tip">Tip: Flip to the guidance side before download so the post teaches, not only quizzes.</p>
+  </details>
 
   <div class="nfc-scene-rail" aria-label="Card scenery">
     <span class="nfc-rail-label">Scenery</span>
@@ -750,6 +763,14 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <button type="button" class="nfc-chip" data-nfc-bg="blank">⬛ Soft blank</button>
   </div>
 
+  <div class="nfc-ratio-rail" aria-label="Export ratio">
+    <span class="nfc-rail-label">Canvas</span>
+    <button type="button" class="nfc-chip is-on" data-nfc-ratio="16:9">16:9 wide</button>
+    <button type="button" class="nfc-chip" data-nfc-ratio="1:1">1:1</button>
+    <button type="button" class="nfc-chip" data-nfc-ratio="4:5">4:5 post</button>
+    <button type="button" class="nfc-chip" data-nfc-ratio="9:16">9:16 story</button>
+  </div>
+
   <div class="nfc-toolbar">
     <button type="button" class="btn-soft" id="nfc-prev">← Prev</button>
     <span id="nfc-progress" class="nfc-progress">1 / 1</span>
@@ -758,6 +779,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <button type="button" class="btn primary" id="nfc-flip">Flip</button>
     <button type="button" class="btn primary" id="nfc-download">⬇ Card PNG</button>
   </div>
+  <p id="nfc-face-hint" class="nfc-face-hint">Exporting: <strong>question face</strong> · 16:9</p>
 
   <div class="nfc-scene" id="nfc-scene">
     <div class="nfc-card" id="nfc-card" tabindex="0" role="button" aria-label="Flip flash card">
@@ -767,7 +789,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
           <span class="nfc-tag" id="nfc-topic">Fiqh</span>
           <p class="nfc-q" id="nfc-q">…</p>
           <ul class="nfc-opts" id="nfc-opts"></ul>
-          <p class="nfc-hint">Tap to flip · scenery from Meme pools</p>
+          <p class="nfc-hint">Tap to flip · only this face downloads when visible</p>
         </div>
       </div>
       <div class="nfc-face nfc-back" id="nfc-back">
@@ -782,11 +804,11 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       </div>
     </div>
   </div>
-  <canvas id="nfc-export-canvas" width="1080" height="1350" hidden></canvas>
+  <canvas id="nfc-export-canvas" width="1920" height="1080" hidden></canvas>
 
   <div class="nfc-share-desk" data-notes-section="flashcards-share-desk" data-upgrade-isolate="1">
-    <strong>Share desk</strong>
-    <p style="font-size:.78rem;margin:.2rem 0 .45rem;opacity:.9">Text + optional PNG. Not a ruling. Prefer a teacher for personal cases.</p>
+    <strong>Share desk · X &amp; Facebook</strong>
+    <p style="font-size:.78rem;margin:.2rem 0 .45rem;opacity:.9">1) Download the <em>visible</em> face PNG · 2) Open X/Facebook · 3) Attach image · 4) Paste text. Not a ruling.</p>
     <div class="nfc-share-row">
       <button type="button" class="btn-soft" id="nfc-share-x">Share on X</button>
       <button type="button" class="btn-soft" id="nfc-share-fb">Share on Facebook</button>
@@ -799,53 +821,51 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 </section>
 <style id="notes-flashcards-horizon-css">
 #notes-flashcards{margin:1rem 0 1.25rem}
-#notes-flashcards .nfc-scene-rail{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.35rem 0 .55rem}
+#notes-flashcards .nfc-tutorial{margin:.4rem 0 .75rem;padding:.55rem .7rem;border-radius:12px;border:1px solid rgba(201,162,39,.28);background:rgba(0,0,0,.18);font-size:.86rem}
+#notes-flashcards .nfc-tutorial summary{cursor:pointer;font-weight:700;color:#e8d5a3}
+#notes-flashcards .nfc-tutorial ol{margin:.4rem 0 0;padding-left:1.2rem}
+#notes-flashcards .nfc-tutorial li{margin:.25rem 0}
+#notes-flashcards .nfc-tip{font-size:.8rem;opacity:.9;margin:.45rem 0 0;color:#c9e6d4}
+#notes-flashcards .nfc-scene-rail,#notes-flashcards .nfc-ratio-rail{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.3rem 0}
 #notes-flashcards .nfc-rail-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;opacity:.9;margin-right:.2rem}
 #notes-flashcards .nfc-chip{font-size:.78rem;padding:.28rem .55rem;border-radius:999px;border:1px solid rgba(201,162,39,.35);
   background:rgba(0,0,0,.25);color:inherit;cursor:pointer}
 #notes-flashcards .nfc-chip.is-on{border-color:rgba(42,157,110,.55);background:rgba(42,157,110,.18)}
-#notes-flashcards .nfc-toolbar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.35rem 0 .65rem}
+#notes-flashcards .nfc-toolbar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.45rem 0 .35rem}
 #notes-flashcards .nfc-progress{font-size:.85rem;opacity:.9;min-width:4rem;text-align:center}
-#notes-flashcards .nfc-scene{perspective:1200px;margin:0 auto .75rem;max-width:420px}
-#notes-flashcards .nfc-card{position:relative;width:100%;min-height:300px;transform-style:preserve-3d;
+#notes-flashcards .nfc-face-hint{font-size:.78rem;opacity:.88;margin:0 0 .55rem}
+#notes-flashcards .nfc-scene{perspective:1200px;margin:0 auto .75rem;max-width:min(100%,560px)}
+#notes-flashcards .nfc-card{position:relative;width:100%;aspect-ratio:16/9;min-height:200px;transform-style:preserve-3d;
   transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer;border-radius:16px}
 #notes-flashcards .nfc-card.is-flipped{transform:rotateY(180deg)}
 #notes-flashcards .nfc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  border-radius:16px;overflow:hidden;border:1px solid rgba(201,162,39,.4);
-  box-shadow:0 12px 36px rgba(0,0,0,.35)}
+  border-radius:16px;overflow:hidden;border:1px solid rgba(201,162,39,.4);box-shadow:0 12px 36px rgba(0,0,0,.35)}
 #notes-flashcards .nfc-back{transform:rotateY(180deg);border-color:rgba(42,157,110,.45)}
-#notes-flashcards .nfc-bg{position:absolute;inset:0;background:
-  linear-gradient(165deg,#0f2a22 0%,#0a1812 100%);
-  background-size:cover;background-position:center;filter:saturate(1.05)}
-#notes-flashcards .nfc-bg::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(6,14,10,.55),rgba(6,14,10,.78))}
-#notes-flashcards .nfc-content{position:relative;z-index:1;padding:1rem 1.05rem 1.1rem;min-height:300px;
-  display:flex;flex-direction:column}
-#notes-flashcards .nfc-tag{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.04em;
-  text-transform:uppercase;color:#e8d5a3;border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:.15rem .5rem;margin-bottom:.5rem;
-  background:rgba(0,0,0,.35)}
-#notes-flashcards .nfc-q{font-size:1.05rem;font-weight:700;color:#f5edd8;margin:.25rem 0 .55rem;line-height:1.4;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-#notes-flashcards .nfc-opts{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
-#notes-flashcards .nfc-opts li{font-size:.88rem;padding:.4rem .55rem;border-radius:10px;
-  border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.38);color:#e8f0ea}
+#notes-flashcards .nfc-bg{position:absolute;inset:0;background:linear-gradient(165deg,#0f2a22,#0a1812);background-size:cover;background-position:center}
+#notes-flashcards .nfc-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,10,.5),rgba(6,14,10,.78))}
+#notes-flashcards .nfc-content{position:relative;z-index:1;padding:.85rem 1rem;height:100%;display:flex;flex-direction:column;box-sizing:border-box}
+#notes-flashcards .nfc-tag{align-self:flex-start;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#e8d5a3;
+  border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:.12rem .45rem;margin-bottom:.35rem;background:rgba(0,0,0,.35)}
+#notes-flashcards .nfc-q{font-size:clamp(.95rem,2.8vw,1.1rem);font-weight:700;color:#f5edd8;margin:.15rem 0 .4rem;line-height:1.35;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#notes-flashcards .nfc-opts{list-style:none;padding:0;margin:0;display:grid;gap:.28rem;overflow:auto}
+#notes-flashcards .nfc-opts li{font-size:.82rem;padding:.32rem .5rem;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.38)}
 #notes-flashcards .nfc-opts li.is-pick{border-color:rgba(42,157,110,.65);background:rgba(42,157,110,.28)}
-#notes-flashcards .nfc-hint{font-size:.72rem;opacity:.8;margin-top:auto;padding-top:.55rem}
-#notes-flashcards .nfc-ans-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#c9a227;margin:0 0 .35rem}
-#notes-flashcards .nfc-ans{font-size:1.08rem;font-weight:700;color:#f0f6f2;margin:0 0 .5rem;text-shadow:0 1px 2px rgba(0,0,0,.4)}
-#notes-flashcards .nfc-guide{font-size:.9rem;line-height:1.45;color:rgba(220,235,228,.95);margin:0 0 .5rem}
-#notes-flashcards .nfc-ref{font-size:.78rem;color:#e8d5a3;margin:0 0 .35rem}
-#notes-flashcards .nfc-wm{font-size:.7rem;opacity:.75;margin-top:auto}
-#notes-flashcards .nfc-share-desk{margin-top:.75rem;padding:.65rem .75rem;border-radius:12px;
-  border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.2)}
+#notes-flashcards .nfc-hint{font-size:.7rem;opacity:.8;margin-top:auto;padding-top:.35rem}
+#notes-flashcards .nfc-ans-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;color:#c9a227;margin:0 0 .25rem}
+#notes-flashcards .nfc-ans{font-size:clamp(1rem,3vw,1.15rem);font-weight:700;color:#f0f6f2;margin:0 0 .35rem;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+#notes-flashcards .nfc-guide{font-size:.86rem;line-height:1.4;color:rgba(220,235,228,.95);margin:0 0 .35rem}
+#notes-flashcards .nfc-ref{font-size:.74rem;color:#e8d5a3;margin:0}
+#notes-flashcards .nfc-wm{font-size:.68rem;opacity:.75;margin-top:auto}
+#notes-flashcards .nfc-share-desk{margin-top:.75rem;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.2)}
 #notes-flashcards .nfc-share-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
 #notes-flashcards .nfc-status{font-size:.75rem;min-height:1.1rem;margin:.35rem 0 0;opacity:.9}
 </style>
 <script id="notes-flashcards-canvas-v1">
-/*! Notes Flash Cards Canvas · scenery from MEME_BG_POOLS · PNG export · share · educational only — not a fatwa */
+/*! Flash Cards · 16:9 default · visible-face PNG only · tutorial · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__NOTES_FLASHCARDS_CANVAS__ === "20261207FC2") return;
-  w.__NOTES_FLASHCARDS_CANVAS__ = "20261207FC2";
+  if (w.__NOTES_FLASHCARDS_CANVAS__ === "20261207FC3") return;
+  w.__NOTES_FLASHCARDS_CANVAS__ = "20261207FC3";
 
   var DECK = [
     { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh",
@@ -882,7 +902,14 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       guide: "General orientation only. Personal obligation details need a local teacher.", ref: "Jumuʿah · ask a teacher — not a fatwa" }
   ];
 
-  var idx = 0, flipped = false, bgUrl = null, bgKind = "blank";
+  var RATIOS = {
+    "16:9": [1920, 1080],
+    "1:1": [1080, 1080],
+    "4:5": [1080, 1350],
+    "9:16": [1080, 1920]
+  };
+
+  var idx = 0, flipped = false, bgUrl = null, bgKind = "blank", ratio = "16:9";
   var GRADIENTS = {
     blank: "linear-gradient(165deg,#0f2a22,#0a1812)",
     nature: "linear-gradient(165deg,#1a3a28,#0c1810)",
@@ -896,16 +923,39 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   function $(id) { return d.getElementById(id); }
   function status(msg) { var el = $("nfc-share-status"); if (el) el.textContent = msg || ""; }
 
+  function updateFaceHint() {
+    var el = $("nfc-face-hint");
+    if (!el) return;
+    el.innerHTML = "Exporting: <strong>" + (flipped ? "guidance face" : "question face") + "</strong> · " + ratio;
+  }
+
+  function setRatio(r) {
+    if (!RATIOS[r]) r = "16:9";
+    ratio = r;
+    d.querySelectorAll("#notes-flashcards [data-nfc-ratio]").forEach(function (b) {
+      b.classList.toggle("is-on", b.getAttribute("data-nfc-ratio") === r);
+    });
+    var card = $("nfc-card");
+    if (card) {
+      var parts = r.split(":");
+      card.style.aspectRatio = parts[0] + " / " + parts[1];
+    }
+    var canvas = $("nfc-export-canvas");
+    if (canvas) {
+      canvas.width = RATIOS[r][0];
+      canvas.height = RATIOS[r][1];
+    }
+    updateFaceHint();
+  }
+
   function applyBgLayers() {
     ["nfc-bg-front", "nfc-bg-back"].forEach(function (id) {
       var el = $(id);
       if (!el) return;
       if (bgUrl) {
         el.style.backgroundImage = "url('" + bgUrl + "')";
-        el.style.backgroundColor = "transparent";
       } else {
         el.style.backgroundImage = GRADIENTS[bgKind] || GRADIENTS.blank;
-        el.style.backgroundColor = "";
       }
     });
   }
@@ -913,7 +963,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   function loadScenery(kind) {
     kind = String(kind || "blank").toLowerCase();
     bgKind = kind;
-    d.querySelectorAll("#notes-flashcards .nfc-chip").forEach(function (b) {
+    d.querySelectorAll("#notes-flashcards [data-nfc-bg]").forEach(function (b) {
       b.classList.toggle("is-on", b.getAttribute("data-nfc-bg") === kind);
     });
     if (kind === "blank") {
@@ -973,12 +1023,14 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       });
       ul.appendChild(li);
     });
+    updateFaceHint();
   }
 
   function flip() {
     flipped = !flipped;
     var c = $("nfc-card");
     if (c) c.classList.toggle("is-flipped", flipped);
+    updateFaceHint();
   }
   function next() { idx = (idx + 1) % DECK.length; render(); }
   function prev() { idx = (idx - 1 + DECK.length) % DECK.length; render(); }
@@ -993,18 +1045,15 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   function shareText() {
     var item = DECK[idx];
     if (!item) return "";
-    return (
-      "Q: " + item.q + "\n" +
-      "Guidance: " + (item.guide || item.opts[item.a]) + "\n" +
-      (item.ref ? item.ref + "\n" : "") +
-      "clarity-dawah.fyi/companion/?tab=notes · educational only — not a fatwa"
-    );
+    var body = flipped
+      ? ("Guidance: " + (item.guide || item.opts[item.a]) + "\n" + (item.ref || ""))
+      : ("Q: " + item.q + "\n(Flip for guidance on clarity-dawah.fyi)");
+    return body + "\nclarity-dawah.fyi/companion/?tab=notes · educational only — not a fatwa";
   }
 
   function wrapText(ctx, text, x, y, maxW, lineH) {
     var words = String(text || "").split(/\s+/);
-    var line = "";
-    var lines = [];
+    var line = "", lines = [];
     for (var i = 0; i < words.length; i++) {
       var test = line ? line + " " + words[i] : words[i];
       if (ctx.measureText(test).width > maxW && line) {
@@ -1022,9 +1071,14 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     if (!item) return;
     var canvas = $("nfc-export-canvas");
     if (!canvas) return;
+    var dims = RATIOS[ratio] || RATIOS["16:9"];
+    canvas.width = dims[0];
+    canvas.height = dims[1];
     var ctx = canvas.getContext("2d");
     var W = canvas.width, H = canvas.height;
-    status("Rendering card…");
+    var pad = Math.round(W * 0.045);
+    var face = flipped ? "guidance" : "question";
+    status("Rendering " + face + " · " + ratio + "…");
 
     function paint(bgImg) {
       ctx.clearRect(0, 0, W, H);
@@ -1044,62 +1098,69 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
       }
-      ctx.fillStyle = "rgba(6,14,10,0.62)";
+      ctx.fillStyle = "rgba(6,14,10,0.58)";
       ctx.fillRect(0, 0, W, H);
 
-      ctx.fillStyle = "#e8d5a3";
-      ctx.font = "600 28px system-ui,sans-serif";
-      ctx.fillText((item.topic || "Guidance").toUpperCase(), 64, 80);
+      var y = pad + Math.round(H * 0.02);
+      var maxW = W - pad * 2;
+      var titleSize = Math.max(22, Math.round(W * 0.018));
+      var qSize = Math.max(28, Math.round(W * 0.028));
+      var bodySize = Math.max(22, Math.round(W * 0.022));
 
-      ctx.fillStyle = "#f5edd8";
-      ctx.font = "700 44px system-ui,serif";
-      var y = 140;
+      ctx.fillStyle = "#e8d5a3";
+      ctx.font = "600 " + titleSize + "px system-ui,sans-serif";
+      ctx.fillText((item.topic || "Guidance").toUpperCase(), pad, y);
+      y += titleSize + 16;
+
       if (!flipped) {
-        y += wrapText(ctx, item.q, 64, y, W - 128, 56);
-        y += 36;
-        ctx.font = "500 32px system-ui,sans-serif";
-        item.opts.forEach(function (o, i) {
-          ctx.fillStyle = i === item.a && flipped ? "#b8e0c8" : "rgba(232,240,234,0.92)";
-          ctx.fillText("•  " + o, 64, y);
-          y += 48;
+        ctx.fillStyle = "#f5edd8";
+        ctx.font = "700 " + qSize + "px system-ui,serif";
+        y += wrapText(ctx, item.q, pad, y, maxW, qSize + 10);
+        y += 20;
+        ctx.font = "500 " + bodySize + "px system-ui,sans-serif";
+        item.opts.forEach(function (o) {
+          ctx.fillStyle = "rgba(232,240,234,0.92)";
+          ctx.fillText("•  " + o, pad, y);
+          y += bodySize + 14;
         });
       } else {
         ctx.fillStyle = "#c9a227";
-        ctx.font = "600 26px system-ui,sans-serif";
-        ctx.fillText("GUIDANCE", 64, y);
-        y += 48;
+        ctx.font = "600 " + titleSize + "px system-ui,sans-serif";
+        ctx.fillText("GUIDANCE", pad, y);
+        y += titleSize + 18;
         ctx.fillStyle = "#f0f6f2";
-        ctx.font = "700 40px system-ui,serif";
-        y += wrapText(ctx, item.opts[item.a], 64, y, W - 128, 52);
-        y += 28;
+        ctx.font = "700 " + qSize + "px system-ui,serif";
+        y += wrapText(ctx, item.opts[item.a], pad, y, maxW, qSize + 8);
+        y += 16;
         ctx.fillStyle = "rgba(220,235,228,0.95)";
-        ctx.font = "500 30px system-ui,sans-serif";
-        y += wrapText(ctx, item.guide || "", 64, y, W - 128, 40);
-        y += 24;
+        ctx.font = "500 " + bodySize + "px system-ui,sans-serif";
+        y += wrapText(ctx, item.guide || "", pad, y, maxW, bodySize + 8);
+        y += 14;
         ctx.fillStyle = "#e8d5a3";
-        ctx.font = "500 26px system-ui,sans-serif";
-        wrapText(ctx, item.ref || "Educational only — not a fatwa", 64, y, W - 128, 34);
+        ctx.font = "500 " + Math.max(18, bodySize - 4) + "px system-ui,sans-serif";
+        wrapText(ctx, item.ref || "Educational only — not a fatwa", pad, y, maxW, bodySize);
       }
 
-      ctx.fillStyle = "rgba(0,0,0,0.45)";
-      ctx.fillRect(0, H - 72, W, 72);
+      var bar = Math.max(48, Math.round(H * 0.07));
+      ctx.fillStyle = "rgba(0,0,0,0.48)";
+      ctx.fillRect(0, H - bar, W, bar);
       ctx.strokeStyle = "rgba(201,162,39,0.55)";
       ctx.beginPath();
-      ctx.moveTo(0, H - 72);
-      ctx.lineTo(W, H - 72);
+      ctx.moveTo(0, H - bar);
+      ctx.lineTo(W, H - bar);
       ctx.stroke();
       ctx.fillStyle = "#e8d5a3";
-      ctx.font = "500 24px system-ui,sans-serif";
-      ctx.fillText("clarity-dawah.fyi · educational only — not a fatwa", 64, H - 30);
+      ctx.font = "500 " + Math.max(18, Math.round(W * 0.014)) + "px system-ui,sans-serif";
+      ctx.fillText("clarity-dawah.fyi · educational only — not a fatwa", pad, H - bar / 2 + 6);
 
       try {
         var a = d.createElement("a");
-        a.download = "clarity-flashcard-" + (idx + 1) + ".png";
+        a.download = "clarity-flash-" + face + "-" + ratio.replace(":", "x") + "-" + (idx + 1) + ".png";
         a.href = canvas.toDataURL("image/png");
         a.click();
-        status("PNG downloaded · share with adab");
+        status("PNG · " + face + " face · " + ratio);
       } catch (e2) {
-        status("Export blocked (try Soft blank scenery)");
+        status("Export blocked (try Soft blank)");
       }
     }
 
@@ -1121,11 +1182,11 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     $("nfc-download") && ($("nfc-download").onclick = downloadPng);
     $("nfc-share-x") && ($("nfc-share-x").onclick = function () {
       w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
-      status("Opening X…");
+      status("X · paste text · attach the PNG you downloaded");
     });
     $("nfc-share-fb") && ($("nfc-share-fb").onclick = function () {
       w.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://clarity-dawah.fyi/companion/?tab=notes") + "&quote=" + encodeURIComponent(shareText()), "_blank", "noopener");
-      status("Opening Facebook…");
+      status("Facebook · attach PNG + paste text");
     });
     $("nfc-copy") && ($("nfc-copy").onclick = function () {
       var t = shareText();
@@ -1133,12 +1194,15 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       else status("Copy manually");
     });
     $("nfc-reminder") && ($("nfc-reminder").onclick = function () { w.location.href = "/companion/?tab=reminder"; });
-    d.querySelectorAll("#notes-flashcards .nfc-chip").forEach(function (btn) {
+    d.querySelectorAll("#notes-flashcards [data-nfc-bg]").forEach(function (btn) {
       btn.addEventListener("click", function () { loadScenery(btn.getAttribute("data-nfc-bg")); });
     });
+    d.querySelectorAll("#notes-flashcards [data-nfc-ratio]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setRatio(btn.getAttribute("data-nfc-ratio")); });
+    });
     var c = $("nfc-card");
-    if (c && !c._nfc2) {
-      c._nfc2 = true;
+    if (c && !c._nfc3) {
+      c._nfc3 = true;
       c.addEventListener("click", flip);
       c.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); flip(); }
@@ -1146,6 +1210,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
         if (ev.key === "ArrowLeft") prev();
       });
     }
+    setRatio("16:9");
     applyBgLayers();
     render();
   }
