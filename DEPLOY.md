@@ -1,20 +1,24 @@
-# Companion + Reality AF Green · Urdu restored · 20261206U1
+# Companion tabs AF standard · Reminder · Reflection · Action · Notes · Reality
 
 ## Deploy
 ```
 companion/assets/companion-shell-v1.js
 companion/assets/companion-yt-embed-engine-v1.js
 companion/index.html
+companion/tabs/reminder/index.html
 companion/tabs/reality/index.html
+companion/tabs/reflection/index.html
+companion/tabs/action/index.html
+companion/tabs/notes/index.html
 ```
+About tab: untouched.
 
-## Preserved
-- 4 learning paths + hierarchy ladder (data-arch-level)
-- Foundation hero
-- Daily Seerah, Tibb, Israeliyat, Common Questions
-- Optional Urdu drawer (Farhat + Ishaq) with Load buttons
-- 4 main lecture players (Feature · Yaqeen · Seerah study · Classical)
-- Bottom rail adhkar via companion-nav-polish (shell)
-- Shell script re-exec so tab works inside Companion
+## Standards applied
+- Shell script re-exec (tab engines run inside Companion)
+- YT: live src → data-src + about:blank; containment CSS; shell click-to-load / fold open
+- Action/Reflection: duplicate playlist iframes reduced
+- Script id soft-dedupe
+- Path levels / heroes preserved (no richness strip)
+- Reality: prior AF green + Urdu
 
 Educational only — not a fatwa.
