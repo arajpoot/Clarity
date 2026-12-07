@@ -1,13 +1,11 @@
-# Reminder visibility fix V1 · 20261207
+# Reminder verified GREEN · live crawl + 15-cycle sim · 20261207
 
-## Cause
-`rp-reminder-boot-v1` and other boots lived **after** `</article data-cs-tab-body>`, so Companion shell never mounted them. Content needed refreshes until side effects partially appeared.
-
-## Fix
-1. Move boot + yt-fold **inside** tab body
-2. Boot re-paints on every `clarity:tab-mounted` (forceVisible + peak painters)
-3. Shell collects scripts from **full document**
-4. Path-visibility re-applies on tab-mounted
+## Live verify
+- Boot `20261207V1` + forceVisible **inside** data-cs-tab-body
+- Shell re-exec full document scripts
+- Path-visibility re-applies on clarity:tab-mounted
+- 0 scripts outside tab body
+- Soft-deduped rp-path-syllabus-css
 
 ## Deploy
 ```
