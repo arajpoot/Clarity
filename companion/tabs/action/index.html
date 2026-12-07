@@ -55,9 +55,6 @@
 
 
 <link rel="stylesheet" href="/companion/assets/css/cs-tab-theme-v1.css?v=20261125ROLLBACK" data-cs-tab-theme="1"/>
-<script src="/companion/assets/js/cs-tab-theme-v1.js?v=20261125ROLLBACK" defer data-cs-tab-theme="1"></script>
-
-
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta name="clarity-cache-bust" content="20261125CM20"/>
@@ -154,7 +151,77 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <span class="rp-chip">L5 · Four paths</span>
   <h2>Learning path architecture · Action</h2>
   <p class="lead">Named isolation · primary modules stay on the shelf (enrichment hold). Educational only — not a fatwa.</p>
-  <div class="cs-path-arch-grid"><article class="rpa-card" data-path-track="seeker"><h3>① Seeker · Wake the heart</h3><ol><li>Guard tongue</li><li>One steady deed</li><li>Short pillar practice</li></ol></article><article class="rpa-card" data-path-track="new_muslim"><h3>② New Muslim · Establish pillars</h3><ol><li>Building pillars</li><li>Gentle salah habits</li><li>Teacher for fiqh</li></ol></article><article class="rpa-card" data-path-track="practicing"><h3>③ Daily Muslim · Consistency</h3><ol><li>Hifẓ coach</li><li>Tajweed path</li><li>Weekly deed review</li></ol></article><article class="rpa-card" data-path-track="dai"><h3>④ Aspiring Daʿī · Transmit light</h3><ol><li>Ḥajj literacy</li><li>Teach what you practice</li><li>No fatwa from tools</li></ol></article></div>
+  <div class="cs-path-arch-grid"><article class="rpa-card" data-path-track="seeker"><h3>① Seeker · Wake the heart</h3><ol><li>Guard tongue</li><li>One steady deed</li><li>Short pillar practice</li></ol>
+<script id="action-calm-boot-v1">
+(function(w,d){"use strict";if(w.__ACTION_CALM_BOOT__==="20261207TJ2")return;w.__ACTION_CALM_BOOT__="20261207TJ2";
+function show(){var r=d.getElementById("cs-mount")||d;r.querySelectorAll(".cs-plaque,.cs-foundation-hero,#tajweed-live-card,#tajweed-path-card,#tj-deep-studio").forEach(function(el){try{el.style.removeProperty("display");el.removeAttribute("hidden");el.style.visibility="visible";el.style.opacity="1";}catch(e){}});}
+d.addEventListener("clarity:tab-mounted",function(){setTimeout(show,30);setTimeout(show,200);});
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",show);else show();
+})(window,document);
+</script>
+
+
+<script id="action-enrich-loader-v1">
+/*! Full Action + Tajweed studio loader · deferred async · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__ACTION_ENRICH_LOADER__ === "20261207TJ2") return;
+  w.__ACTION_ENRICH_LOADER__ = "20261207TJ2";
+
+  var SRCS = ["/companion/assets/js/cs-tab-theme-v1.js?v=20261125ROLLBACK", "/companion/assets/companion-hajj-ihram-panel-v1.js?v=20261126H", "/companion/assets/companion-hajj-steps-v1.js?v=20261126H2SS", "/companion/assets/companion-hajj-video-fix-v1.js?v=20261126V1", "/companion/assets/companion-action-phase3-honesty-v1.js?v=20261126P3", "/companion/assets/companion-action-phase4-tajweed-v1.js?v=20261126P4", "/companion/assets/companion-action-phase5-seerah-search-v1.js?v=20261126P5", "/companion/assets/companion-seerah-mirror-d1.js?v=20261126D1", "/companion/assets/companion-action-phase6-polish-v1.js?v=20261126P6", "/companion/assets/companion-action-hygiene-v1.js?v=20261126HY1", "/craft/assets/craft-tajweed-lmr-shell-v1.js?v=20261109C20TJ", "/craft/assets/vendor/tajweed-studio-v1.js?v=20261109C20TJ", "/craft/assets/vendor/nx-tajweed-deep-studio-js-v1.js?v=20261109C20TJ", "/craft/assets/vendor/nx-tj-lmr-js-v1.js?v=20261109C20TJ", "/companion/assets/companion-action-lmr-native-v1.js?v=20261126LMRN", "/craft/assets/vendor/inline-clarity_lmr_read_sync.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-local-v1.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-restore-v1.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-score-pill-v1.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-progress-bridge-v1.js?v=20261109C20TJ", "/companion/assets/companion-tajweed-daily-b1.js?v=20261126B1", "/companion/assets/companion-callig-c1.js?v=20261126SEAL"];
+
+  function loadScript(src) {
+    return new Promise(function (resolve) {
+      if (!src) return resolve();
+      if (d.querySelector('script[data-action-enrich="1"][src="' + src.replace(/"/g, '') + '"]')) return resolve();
+      var s = d.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.dataset.actionEnrich = "1";
+      s.onload = function () { resolve(); };
+      s.onerror = function () { resolve(); };
+      (d.body || d.documentElement).appendChild(s);
+    });
+  }
+
+  function chain(list, i) {
+    i = i || 0;
+    if (i >= list.length) {
+      try { d.dispatchEvent(new CustomEvent("clarity:action-enrich-ready")); } catch (e) {}
+      return;
+    }
+    loadScript(list[i]).then(function () {
+      setTimeout(function () { chain(list, i + 1); }, 50);
+    });
+  }
+
+  function start() {
+    if (w.__ACTION_ENRICH_STARTED__) return;
+    w.__ACTION_ENRICH_STARTED__ = true;
+    var run = function () { chain(SRCS, 0); };
+    if (w.requestIdleCallback) requestIdleCallback(function () { setTimeout(run, 100); }, { timeout: 1500 });
+    else setTimeout(run, 450);
+  }
+
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = (ev.detail && ev.detail.tab) || (d.body && d.body.getAttribute("data-active-tab")) || "";
+    if (tab && tab !== "action") return;
+    setTimeout(start, 120);
+  });
+
+  d.addEventListener("click", function (ev) {
+    var t = ev.target && ev.target.closest && ev.target.closest("#tajweed-live-card,#tajweed-path-card,#tj-deep-studio,#deep-tajweed-fold,#tj-lmr,[id*='tajweed'],[id*='tj-']");
+    if (t) start();
+  }, true);
+
+  if (/\/action\/?$/.test(location.pathname)) {
+    if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(start, 250); });
+    else setTimeout(start, 250);
+  }
+})(window, document);
+</script>
+
+</article><article class="rpa-card" data-path-track="new_muslim"><h3>② New Muslim · Establish pillars</h3><ol><li>Building pillars</li><li>Gentle salah habits</li><li>Teacher for fiqh</li></ol></article><article class="rpa-card" data-path-track="practicing"><h3>③ Daily Muslim · Consistency</h3><ol><li>Hifẓ coach</li><li>Tajweed path</li><li>Weekly deed review</li></ol></article><article class="rpa-card" data-path-track="dai"><h3>④ Aspiring Daʿī · Transmit light</h3><ol><li>Ḥajj literacy</li><li>Teach what you practice</li><li>No fatwa from tools</li></ol></article></div>
 </section>
 
 
@@ -1224,46 +1291,15 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
 })();
 </script>
 
-  <script defer src="/companion/assets/companion-hajj-ihram-panel-v1.js?v=20261126H"></script>
-  <script defer src="/companion/assets/companion-hajj-steps-v1.js?v=20261126H2SS"></script>
-  <script defer src="/companion/assets/companion-hajj-video-fix-v1.js?v=20261126V1"></script>
-<link rel="stylesheet" href="/companion/assets/companion-action-phase3-honesty-v1.css?v=20261126P3">
-<script defer src="/companion/assets/companion-action-phase3-honesty-v1.js?v=20261126P3"></script>
+  <link rel="stylesheet" href="/companion/assets/companion-action-phase3-honesty-v1.css?v=20261126P3">
 <link rel="stylesheet" href="/companion/assets/companion-action-phase4-tajweed-v1.css?v=20261126P4">
-<script defer src="/companion/assets/companion-action-phase4-tajweed-v1.js?v=20261126P4"></script>
 <link rel="stylesheet" href="/companion/assets/companion-action-phase5-seerah-search-v1.css?v=20261126P5">
-<script defer src="/companion/assets/companion-action-phase5-seerah-search-v1.js?v=20261126P5"></script>
-<script src="/companion/assets/companion-seerah-mirror-d1.js?v=20261126D1" defer></script>
-
 <link rel="stylesheet" href="/companion/assets/companion-action-phase6-polish-v1.css?v=20261126P6">
-<script defer src="/companion/assets/companion-action-phase6-polish-v1.js?v=20261126P6"></script>
-<script defer src="/companion/assets/companion-action-hygiene-v1.js?v=20261126HY1"></script>
-
-  <!-- Tajweed LMR · shared Craft engines (isolation: no Craft nav/banner) -->
+<!-- Tajweed LMR · shared Craft engines (isolation: no Craft nav/banner) -->
   <link rel="stylesheet" href="/craft/assets/vendor/nx-tajweed-deep-studio-v1.css?v=20261109C20TJ"/>
   <link rel="stylesheet" href="/craft/assets/craft-tajweed-restore-v1.css?v=20261109C20TJ"/>
   <link rel="stylesheet" href="/companion/assets/companion-action-tajweed-lmr-v1.css?v=20261126LMR"/>
-  <script defer src="/craft/assets/craft-tajweed-lmr-shell-v1.js?v=20261109C20TJ"></script>
-  <script defer src="/craft/assets/vendor/tajweed-studio-v1.js?v=20261109C20TJ"></script>
-  <script defer src="/craft/assets/vendor/nx-tajweed-deep-studio-js-v1.js?v=20261109C20TJ"></script>
-  <script defer src="/craft/assets/vendor/nx-tj-lmr-js-v1.js?v=20261109C20TJ"></script>
-<script src="/companion/assets/companion-action-lmr-native-v1.js?v=20261126LMRN" defer></script>
-
-
-  <script defer src="/craft/assets/vendor/inline-clarity_lmr_read_sync.js?v=20261109C20TJ"></script>
-  <script defer src="/craft/assets/craft-tajweed-local-v1.js?v=20261109C20TJ"></script>
-  <script defer src="/craft/assets/craft-tajweed-restore-v1.js?v=20261109C20TJ"></script>
-  <script defer src="/craft/assets/craft-tajweed-score-pill-v1.js?v=20261109C20TJ"></script>
-  <script defer src="/craft/assets/craft-tajweed-progress-bridge-v1.js?v=20261109C20TJ"></script>
-<script src="/companion/assets/companion-tajweed-daily-b1.js?v=20261126B1" defer></script>
-
-
-
-<script src="/companion/assets/companion-callig-c1.js?v=20261126SEAL" defer></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
-</body>
+  </body>
 </html>
 
 <p class="edu cs-yt-moved">Seerah / primary lecture series live on the <strong>Reality</strong> tab.</p>
