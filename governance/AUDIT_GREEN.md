@@ -1,15 +1,12 @@
-# Craft Sharia IQ · C20SIQ-PATH2 · ALL GREEN
+# Craft Sharia IQ · C20SIQ-METRICS1 · ALL GREEN
 
-**Bismillah.** Educational only — not a fatwa · not a grade of īmān.
+**Bismillah.** Educational only — not a fatwa.
 
-## Merged curriculum
-12 levels: Orient → Purity → Prayer → Speech → Īmān → Qurʾān → Prophets → Pillars → Sīrah → Ḥadīth adab → Akhlāq → Knowledge  
-Each level ties a **bank** + suggested **stage** (warmup/drill/reflect) + mastery threshold (correct checks on-device).
-
-## Daily online card
-- `Fetch today’s āyah card` → alquran.cloud (Arabic + English)
-- Injects **Daily spark** bank · literacy MCQ · not a fatwa
-- Cached per day on-device · offline fallback
+## Changes
+1. **Removed daily 5-question ceiling** (`SESSION_CAP = 0`) — unlimited checks with expanded banks
+2. **Journal** still shows **5 recent** by default (`MAX_SHOW = 5`), expand for more
+3. **Path metrics panel** placed **below Teach → Check**, above journal
+4. **Radar** (tajweed-style) + **donut pie** of correct checks + legend bars
 
 ## Sim
-12 levels · 13 banks (incl. daily) · LV0–LV1 achieved from sample progress · GREEN
+panel · radar · pie · no soft cap · GREEN
