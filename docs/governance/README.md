@@ -31,3 +31,16 @@ In `/docs/seo/` list, add:
 ## Purge
 
 After upload, purge Cloudflare cache for `/docs/*` and hard-refresh.
+
+
+## Foundation Board
+
+Authoritative core file list + load order + do-not-remove:
+
+```
+docs/governance/foundation-board/index.html
+```
+
+URL: `https://clarity-dawah.fyi/docs/governance/foundation-board/`
+
+Contract clause: **§F1** on the main governance page (`#foundation-board`).
