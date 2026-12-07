@@ -1,46 +1,11 @@
-# Clarity · `/docs/governance/`
 
-Standalone **governance contract** page. Does not touch Companion, Yawm, University, Amānah, or Craft.
 
-## Deploy (Cloudflare Pages / static host)
+## Build Seal (§P1)
 
-Upload this folder as:
+Invoke key: **`BUILD_SEAL`** (or “Bismillāh · Build Seal”).
 
 ```
-docs/governance/index.html
+docs/governance/build-seal/index.html
 ```
 
-Final URL: `https://clarity-dawah.fyi/docs/governance/`
-
-## Optional: link from docs hub
-
-In `/docs/index.html` (docs orientation only — not a room app), add one list item:
-
-```html
-<li><a href="/docs/governance/">Governance contract</a> — submission rules, sources, privacy, room boundaries</li>
-```
-
-## Optional: SEO discovery
-
-In `/docs/seo/` list, add:
-
-```html
-<li><a href="/docs/governance/">Governance contract</a></li>
-```
-
-## Purge
-
-After upload, purge Cloudflare cache for `/docs/*` and hard-refresh.
-
-
-## Foundation Board
-
-Authoritative core file list + load order + do-not-remove:
-
-```
-docs/governance/foundation-board/index.html
-```
-
-URL: `https://clarity-dawah.fyi/docs/governance/foundation-board/`
-
-Contract clause: **§F1** on the main governance page (`#foundation-board`).
+Contract anchor: `/docs/governance/#build-seal`

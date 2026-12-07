@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clarity · Governance contract</title>
-  <meta name="description" content="Full Clarity governance: submission rules, sources, privacy, visibility & richness, companion foundation, Foundation Board, upgrade safety. Discovery only — does not replace room apps.">
+  <meta name="description" content="Full Clarity governance: submission rules, sources, privacy, visibility & richness, companion foundation, Foundation Board, Build Seal, upgrade safety. Discovery only — does not replace room apps.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://clarity-dawah.fyi/docs/governance/">
   <style>
@@ -81,6 +81,7 @@
         <li><a href="#visibility">Visibility &amp; richness</a></li>
         <li><a href="#foundation">Companion foundation (Campus-grade)</a></li>
         <li><a href="#foundation-board">Foundation Board</a></li>
+        <li><a href="#build-seal">Build Seal</a></li>
         <li><a href="#upgrades">Upgrade &amp; preserve rules</a></li>
         <li><a href="#rooms">Five rooms</a></li>
         <li><a href="#charters">Room charters (summary)</a></li>
@@ -187,7 +188,38 @@
       <p>Operator checklist on the Board page is the minimum pre-release soak for Companion foundation deploys.</p>
     </div>
 
+    
+    <div class="card" id="build-seal">
+      <h3>§P1 — Build Seal (post-build proof)</h3>
+      <p>
+        Every enrichment or foundation deploy that touches a room surface must leave a
+        <strong>Build Seal</strong>: evidence that the change was crawled live, simulated,
+        fixed to green, snapshotted, and audited — not merely uploaded.
+      </p>
+      <p class="rule"><strong>Invoke key (prompt):</strong> <code>BUILD_SEAL</code>
+        · spoken form: <em>“Bismillāh · Build Seal”</em></p>
+      <p>When an operator or assistant receives <code>BUILD_SEAL</code>, they run the sealed process below and may not claim green without the artifact set.</p>
+      <ol>
+        <li><strong>Crawl live</strong> — fetch the deployed URL(s) with cache-bust; record bytes and markers.</li>
+        <li><strong>Multi-cycle sim</strong> — at least <strong>12</strong> mount/use cycles in sandbox covering fetch, functional paths, and foundation gates (§V1, §R2, §R3, §F1 as applicable).</li>
+        <li><strong>Fix until green</strong> — zero hard errors; warn-only items must be named, not ignored silently.</li>
+        <li><strong>Snapshot</strong> — write <code>governance/snapshots/{ID}.json</code> with section excerpts, cycle log, clause refs, and timestamp (UTC).</li>
+        <li><strong>Audit note</strong> — short <code>AUDIT_*.md</code> stating GREEN/RED, clauses checked, smoke steps.</li>
+        <li><strong>Meta</strong> — update <code>governance/snapshots/SNAPSHOT_META.json</code> <code>latest</code> pointer.</li>
+      </ol>
+      <p>
+        <strong>Minimum artifact set:</strong> snapshot JSON · SNAPSHOT_META · AUDIT note · deploy path list.
+        Empty shell, frozen tab, or missing snapshot after a claimed “green” deploy <strong>fails §P1</strong> for that surface.
+      </p>
+      <p>
+        Full operator page: <a href="/docs/governance/build-seal/">/docs/governance/build-seal/</a>
+        · Snapshots live under <code>governance/snapshots/</code> (repo) and may be mirrored for discovery.
+      </p>
+      <p><em>Educational builds only — not a fatwa. Proof of process is not proof of religious ruling.</em></p>
+    </div>
+
     <h2 id="upgrades">7. Upgrade &amp; preserve rules</h2>
+    <p>Post-build proof for Companion (and recommended castle-wide) follows <a href="#build-seal">§P1 Build Seal</a> — invoke key <code>BUILD_SEAL</code>.</p>
     <p>
       These rules bind the <strong>Port lobby</strong> and <strong>every room</strong>:
       Companion, Yawm, University (Campus), Amānah, and Craft.
