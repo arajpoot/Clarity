@@ -1698,10 +1698,41 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 
 
 
+
 <section class="cs-plaque" id="reminder-flip-recall" data-path-min="seeker" data-upgrade-isolate="1" data-rrra="reminder" data-arch-level="4">
   <p class="rp-chip">L4 · Flip recall · below quiz</p>
-  <h2 style="margin:0;color:var(--gold,#d4b45a)">🃏 Flip recall · scenery · MCQ</h2>
-  <p class="lead" style="font-size:.85rem">Topic scenery · choices on the card · Reveal guidance. Educational only — not a fatwa.</p>
+  <h2 style="margin:0;color:var(--gold,#d4b45a)">🃏 Flip recall · scenery · path</h2>
+  <p class="lead" style="font-size:.85rem">Two-way flip · scene survives refresh · local practice path. Educational only — not a fatwa.</p>
+
+  <details class="rfr-tutorial" id="rfr-tutorial">
+    <summary>How this desk works · apps to explore</summary>
+    <ol>
+      <li><strong>Scene</strong> — Auto follows topic, or pick Nature / Holy / Night. Saved on this device.</li>
+      <li><strong>MCQ on the card</strong> — Tap a choice, then Reveal (or tap the card).</li>
+      <li><strong>Two-way flip</strong> — Reveal shows guidance; Flip back returns to the question.</li>
+      <li><strong>Rate honesty</strong> — Again / Hard / Good / Easy advances the local practice path (not a certificate).</li>
+      <li><strong>Path stages</strong> — Seeker → Student (15) → Keeper (40) → Guide (80). Stored only on this device.</li>
+    </ol>
+    <p class="rfr-res"><strong>Similar study tools (external · verify independently):</strong>
+      <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer">Anki</a> ·
+      <a href="https://quizlet.com/" target="_blank" rel="noopener noreferrer">Quizlet</a> ·
+      <a href="https://flashdeck.net/" target="_blank" rel="noopener noreferrer">FlashDeck</a> ·
+      <a href="https://www.algoapp.ai/" target="_blank" rel="noopener noreferrer">AlgoApp</a>
+    </p>
+    <p class="rfr-tip">Companion cards are educational self-check only — prefer a local teacher for rulings.</p>
+  </details>
+
+  <div class="rfr-path" id="rfr-path" aria-label="Practice path">
+    <p class="rfr-path-title">Practice path · on this device</p>
+    <p class="rfr-path-prog" id="rfr-path-prog">0 · next Student at 15</p>
+    <div class="rfr-stages">
+      <span class="rfr-stage is-on" data-stage="seeker">Seeker</span>
+      <span class="rfr-stage" data-stage="student">Student · 15</span>
+      <span class="rfr-stage" data-stage="keeper">Keeper · 40</span>
+      <span class="rfr-stage" data-stage="guide">Guide · 80</span>
+    </div>
+    <div class="rfr-path-bar"><span id="rfr-path-fill" style="width:0%"></span></div>
+  </div>
 
   <div class="rfr-scene-rail" aria-label="Scenery">
     <span class="rfr-rail-label">Scene</span>
@@ -1714,14 +1745,14 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   </div>
 
   <div class="rfr-wrap">
-    <div class="rfr-card" id="rfr-card" tabindex="0" role="button" aria-label="Flip card">
+    <div class="rfr-card" id="rfr-card" tabindex="0" role="button" aria-label="Flip card both ways">
       <div class="rfr-face rfr-front">
         <div class="rfr-bg" id="rfr-bg-front" aria-hidden="true"></div>
         <div class="rfr-content">
           <span class="rfr-tag" id="rfr-topic">Fiqh</span>
           <p class="rfr-q" id="rfr-q">…</p>
           <ul class="rfr-opts" id="rfr-opts"></ul>
-          <p class="rfr-hint">Pick a choice · then Reveal</p>
+          <p class="rfr-hint">Pick · Reveal · or tap card to flip both ways</p>
         </div>
       </div>
       <div class="rfr-face rfr-back">
@@ -1737,13 +1768,14 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   </div>
 
   <div class="rfr-bar">
-    <button type="button" class="btn primary" id="rfr-reveal">Reveal</button>
+    <button type="button" class="btn primary" id="rfr-reveal">Flip</button>
     <button type="button" class="btn-soft" id="rfr-prev">←</button>
     <span id="rfr-prog">1 / 1</span>
     <button type="button" class="btn-soft" id="rfr-next">→</button>
     <button type="button" class="btn-soft" id="rfr-shuffle">Shuffle</button>
   </div>
   <div class="rfr-grade" id="rfr-grade" hidden>
+    <span class="rfr-grade-label">How well did you recall?</span>
     <button type="button" class="rfr-g" data-g="again">Again</button>
     <button type="button" class="rfr-g" data-g="hard">Hard</button>
     <button type="button" class="rfr-g" data-g="good">Good</button>
@@ -1753,6 +1785,21 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 </section>
 <style id="reminder-flip-recall-css">
 #reminder-flip-recall{margin:1rem 0 1.25rem}
+#reminder-flip-recall .rfr-tutorial{margin:.35rem 0 .65rem;padding:.5rem .7rem;border-radius:12px;border:1px solid rgba(201,162,39,.28);background:rgba(0,0,0,.18);font-size:.84rem}
+#reminder-flip-recall .rfr-tutorial summary{cursor:pointer;font-weight:700;color:#e8d5a3}
+#reminder-flip-recall .rfr-tutorial ol{margin:.4rem 0 0;padding-left:1.15rem}
+#reminder-flip-recall .rfr-tutorial li{margin:.22rem 0}
+#reminder-flip-recall .rfr-res{font-size:.8rem;margin:.45rem 0 0}
+#reminder-flip-recall .rfr-res a{color:#c9e6d4}
+#reminder-flip-recall .rfr-tip{font-size:.76rem;opacity:.88;margin:.35rem 0 0}
+#reminder-flip-recall .rfr-path{margin:.4rem 0 .55rem;padding:.55rem .7rem;border-radius:12px;border:1px solid rgba(42,157,110,.28);background:rgba(0,0,0,.16)}
+#reminder-flip-recall .rfr-path-title{font-size:.78rem;font-weight:700;margin:0 0 .2rem;color:#c9e6d4}
+#reminder-flip-recall .rfr-path-prog{font-size:.8rem;margin:0 0 .35rem;opacity:.9}
+#reminder-flip-recall .rfr-stages{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.35rem}
+#reminder-flip-recall .rfr-stage{font-size:.72rem;padding:.2rem .45rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);opacity:.75}
+#reminder-flip-recall .rfr-stage.is-on{opacity:1;border-color:rgba(42,157,110,.55);background:rgba(42,157,110,.2);color:#e8f0ea}
+#reminder-flip-recall .rfr-path-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+#reminder-flip-recall .rfr-path-bar span{display:block;height:100%;background:linear-gradient(90deg,#2a9d6e,#c9a227);border-radius:999px;transition:width .35s ease}
 #reminder-flip-recall .rfr-scene-rail{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.35rem 0 .55rem}
 #reminder-flip-recall .rfr-rail-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
 #reminder-flip-recall .rfr-chip{font-size:.76rem;padding:.26rem .52rem;border-radius:999px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.25);color:inherit;cursor:pointer}
@@ -1776,16 +1823,18 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 #reminder-flip-recall .rfr-guide{font-size:.86rem;line-height:1.45;opacity:.95}
 #reminder-flip-recall .rfr-ref{font-size:.74rem;color:#e8d5a3;margin-top:.35rem}
 #reminder-flip-recall .rfr-bar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;justify-content:center;margin:.55rem 0 .35rem}
-#reminder-flip-recall .rfr-grade{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin:.25rem 0}
+#reminder-flip-recall .rfr-grade{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;align-items:center;margin:.25rem 0}
+#reminder-flip-recall .rfr-grade-label{width:100%;text-align:center;font-size:.76rem;opacity:.9}
 #reminder-flip-recall .rfr-g{font-size:.78rem;padding:.3rem .6rem;border-radius:999px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.25);color:inherit;cursor:pointer}
 </style>
 <script id="reminder-flip-recall-v1">
-/*! Flip recall UX · topic scenery · MCQ on card · isolated · educational only — not a fatwa */
+/*! Flip recall final · persist scene · two-way flip · local path · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__RFR_V1__ === "20261207RFR3") return;
-  w.__RFR_V1__ = "20261207RFR3";
+  if (w.__RFR_V1__ === "20261207RFR4") return;
+  w.__RFR_V1__ = "20261207RFR4";
 
+  var STORE = "clarity_rfr_v4";
   var BANK = [
     { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh",
       guide: "The five daily prayers are the backbone of the day. Build them gently." },
@@ -1805,23 +1854,20 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       guide: "Use translation as a bridge, then short tafsīr, then one deed." }
   ];
 
-  /* Unsplash topic pools — educational scenery only */
   var POOLS = {
     nature: [
       "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=60",
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=60"
     ],
     holy: [
-      "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=60",
-      "https://images.unsplash.com/photo-1580418827634-2303c0b0b0b0?auto=format&fit=crop&w=1200&q=60"
+      "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=60"
     ],
     spirit: [
       "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=60",
       "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60"
     ],
     night: [
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1200&q=60",
-      "https://images.unsplash.com/photo-1507400492013-162706c8c05e?auto=format&fit=crop&w=1200&q=60"
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1200&q=60"
     ]
   };
   var TOPIC_SCENE = { Fiqh: "holy", Seerah: "spirit", Tafseer: "nature", Daily: "night" };
@@ -1832,26 +1878,80 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     spirit: "linear-gradient(165deg,#1a2838,#0c1018)",
     night: "linear-gradient(165deg,#0c1420,#060a12)"
   };
+  var STAGES = [
+    { id: "seeker", at: 0, label: "Seeker" },
+    { id: "student", at: 15, label: "Student · 15" },
+    { id: "keeper", at: 40, label: "Keeper · 40" },
+    { id: "guide", at: 80, label: "Guide · 80" }
+  ];
+  var GRADE_PTS = { again: 0, hard: 1, good: 2, easy: 3 };
 
   var idx = 0, flipped = false, bgMode = "auto", bgUrl = null, bgKind = "blank";
-  var poolIdx = {};
+  var poolIdx = {}, state = { score: 0, grades: {}, bgMode: "auto", bgUrl: null, bgKind: "blank" };
 
   function $(id) { return d.getElementById(id); }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch (e) {}
+    bgMode = state.bgMode || "auto";
+    bgUrl = state.bgUrl || null;
+    bgKind = state.bgKind || "blank";
+  }
+  function saveState() {
+    try {
+      state.bgMode = bgMode;
+      state.bgUrl = bgUrl;
+      state.bgKind = bgKind;
+      localStorage.setItem(STORE, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function stageFor(score) {
+    var cur = STAGES[0];
+    for (var i = 0; i < STAGES.length; i++) {
+      if (score >= STAGES[i].at) cur = STAGES[i];
+    }
+    return cur;
+  }
+  function nextStage(score) {
+    for (var i = 0; i < STAGES.length; i++) {
+      if (score < STAGES[i].at) return STAGES[i];
+    }
+    return null;
+  }
+  function paintPath() {
+    var score = state.score || 0;
+    var cur = stageFor(score);
+    var nxt = nextStage(score);
+    var prog = $("rfr-path-prog");
+    if (prog) {
+      prog.textContent = nxt
+        ? (score + " · next " + nxt.label)
+        : (score + " · Guide path held · local only");
+    }
+    d.querySelectorAll("#rfr-path .rfr-stage").forEach(function (el) {
+      el.classList.toggle("is-on", el.getAttribute("data-stage") === cur.id);
+    });
+    var fill = $("rfr-path-fill");
+    if (fill) {
+      var pct = Math.min(100, Math.round((score / 80) * 100));
+      fill.style.width = pct + "%";
+    }
+  }
 
   function applyBg() {
     ["rfr-bg-front", "rfr-bg-back"].forEach(function (id) {
       var el = $(id);
       if (!el) return;
-      if (bgUrl) {
-        el.style.backgroundImage = "url('" + bgUrl + "')";
-      } else {
-        el.style.backgroundImage = GRADIENTS[bgKind] || GRADIENTS.blank;
-      }
+      if (bgUrl) el.style.backgroundImage = "url('" + bgUrl + "')";
+      else el.style.backgroundImage = GRADIENTS[bgKind] || GRADIENTS.blank;
     });
   }
 
-  function loadScene(kind) {
-    kind = String(kind || "blank");
+  function loadScene(kind, persistUrl) {
     if (kind === "auto") {
       bgMode = "auto";
       var topic = (BANK[idx] && BANK[idx].topic) || "Fiqh";
@@ -1861,31 +1961,41 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     }
     d.querySelectorAll("#reminder-flip-recall [data-rfr-bg]").forEach(function (b) {
       var v = b.getAttribute("data-rfr-bg");
-      b.classList.toggle("is-on", v === bgMode || (bgMode === "auto" && v === "auto"));
+      b.classList.toggle("is-on", v === bgMode);
     });
     if (kind === "blank") {
-      bgUrl = null; bgKind = "blank"; applyBg(); return;
+      bgUrl = null; bgKind = "blank"; applyBg(); saveState(); return;
     }
     bgKind = kind;
+    if (persistUrl) {
+      bgUrl = persistUrl;
+      applyBg();
+      saveState();
+      return;
+    }
     var pool = POOLS[kind] || POOLS.nature || [];
-    if (!pool.length) { bgUrl = null; applyBg(); return; }
+    if (!pool.length) { bgUrl = null; applyBg(); saveState(); return; }
     poolIdx[kind] = ((poolIdx[kind] || 0) + 1) % pool.length;
     var url = pool[poolIdx[kind]];
     var img = new Image();
     img.crossOrigin = "anonymous";
-    img.onload = function () { bgUrl = url; applyBg(); };
-    img.onerror = function () { bgUrl = null; applyBg(); };
+    img.onload = function () { bgUrl = url; applyBg(); saveState(); };
+    img.onerror = function () { bgUrl = null; applyBg(); saveState(); };
     img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
+  }
+
+  function setFlipped(on) {
+    flipped = !!on;
+    var c = $("rfr-card");
+    if (c) c.classList.toggle("is-flipped", flipped);
+    if ($("rfr-grade")) $("rfr-grade").hidden = !flipped;
+    if ($("rfr-reveal")) $("rfr-reveal").textContent = flipped ? "Flip back" : "Flip";
   }
 
   function render() {
     var item = BANK[idx];
     if (!item) return;
-    flipped = false;
-    var c = $("rfr-card");
-    if (c) c.classList.remove("is-flipped");
-    if ($("rfr-grade")) $("rfr-grade").hidden = true;
-    if ($("rfr-reveal")) $("rfr-reveal").hidden = false;
+    setFlipped(false);
     $("rfr-topic").textContent = item.topic || "Fiqh";
     $("rfr-q").textContent = item.q;
     $("rfr-ans").textContent = (item.opts && item.opts[item.a]) || "";
@@ -1893,7 +2003,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     $("rfr-prog").textContent = (idx + 1) + " / " + BANK.length;
     var ul = $("rfr-opts");
     ul.innerHTML = "";
-    (item.opts || []).forEach(function (o, n) {
+    (item.opts || []).forEach(function (o) {
       var li = d.createElement("li");
       li.textContent = o;
       li.addEventListener("click", function (ev) {
@@ -1905,26 +2015,40 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     });
     if (bgMode === "auto") loadScene("auto");
     else applyBg();
+    paintPath();
   }
 
-  function reveal() {
-    flipped = true;
-    var c = $("rfr-card");
-    if (c) c.classList.add("is-flipped");
-    if ($("rfr-reveal")) $("rfr-reveal").hidden = true;
-    if ($("rfr-grade")) $("rfr-grade").hidden = false;
-    var item = BANK[idx];
-    var ul = $("rfr-opts");
-    if (ul && item) {
-      ul.querySelectorAll("li").forEach(function (li, n) {
-        if (n === item.a) li.classList.add("is-correct");
-      });
+  function toggleFlip() {
+    if (!flipped) {
+      setFlipped(true);
+      var item = BANK[idx];
+      var ul = $("rfr-opts");
+      if (ul && item) {
+        ul.querySelectorAll("li").forEach(function (li, n) {
+          if (n === item.a) li.classList.add("is-correct");
+        });
+      }
+    } else {
+      setFlipped(false);
     }
+  }
+
+  function grade(g) {
+    var pts = GRADE_PTS[g] || 0;
+    state.score = (state.score || 0) + pts;
+    state.grades = state.grades || {};
+    state.grades["c" + idx] = g;
+    state.last = Date.now();
+    saveState();
+    paintPath();
+    idx = (idx + 1) % BANK.length;
+    render();
   }
 
   function bind() {
     if (!$("reminder-flip-recall")) return;
-    $("rfr-reveal") && ($("rfr-reveal").onclick = reveal);
+    loadState();
+    $("rfr-reveal") && ($("rfr-reveal").onclick = function (e) { e.stopPropagation(); toggleFlip(); });
     $("rfr-next") && ($("rfr-next").onclick = function () { idx = (idx + 1) % BANK.length; render(); });
     $("rfr-prev") && ($("rfr-prev").onclick = function () { idx = (idx - 1 + BANK.length) % BANK.length; render(); });
     $("rfr-shuffle") && ($("rfr-shuffle").onclick = function () {
@@ -1935,7 +2059,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       idx = 0; render();
     });
     d.querySelectorAll("#rfr-grade .rfr-g").forEach(function (btn) {
-      btn.onclick = function () { idx = (idx + 1) % BANK.length; render(); };
+      btn.onclick = function (e) { e.stopPropagation(); grade(btn.getAttribute("data-g")); };
     });
     d.querySelectorAll("#reminder-flip-recall [data-rfr-bg]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1943,10 +2067,17 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       });
     });
     var c = $("rfr-card");
-    if (c && !c._rfr3) {
-      c._rfr3 = true;
-      c.addEventListener("click", function () { if (!flipped) reveal(); });
+    if (c && !c._rfr4) {
+      c._rfr4 = true;
+      c.addEventListener("click", function () { toggleFlip(); });
+      c.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggleFlip(); }
+      });
     }
+    /* restore scene after refresh */
+    if (bgMode === "blank") loadScene("blank");
+    else if (bgMode !== "auto" && bgUrl) loadScene(bgMode, bgUrl);
+    else if (bgMode !== "auto") loadScene(bgMode);
     render();
   }
 
