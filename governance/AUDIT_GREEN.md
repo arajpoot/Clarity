@@ -1,42 +1,29 @@
-# Companion Banner · C5BANNER-SEAL1 · BUILD_SEAL · ALL GREEN
+# Companion Reminder · CM01-REMINDER-SEAL2 · BUILD_SEAL · GREEN
 
-**Bismillah.** Scope: `/companion/banner/` only. Other rooms/tabs untouched.
+**Bismillah.** Live crawl verified SEAL1 deployed but mount still failed. Root cause found and fixed.
 
-## Governance reviewed
-- `docs/GOVERNANCE_CONTRACT.md` — Companion job protected; enrichment hold; visibility; no false green
-- `docs/COMPANION_FOUNDATION.md`
-- `companion/GOVERNANCE_CONTRACT.md` — Companion-only path; banner AV retained
-- `companion/C5_BANNER.md`
+## Live verification (before SEAL2)
+- Shell wires SEAL1 assets: yes
+- Reminder closed document: yes
+- **Blocking error:** `#rp-asma-ux-fix` inline script  
+  `data-src="..." src="about:blank"+encodeURIComponent(...)` → **Invalid left-hand side in assignment**
+- Global error fence recorded fails → after 2 faults → soft-reset plaque (even when HTML had mounted)
 
-## Surface inventory (retained)
-- Hijrī calendar grid · next event
-- Local ṣalāh list · next prayer
-- Makkah / Madinah temps
-- Ḥaramain live controls (Makkah / Madinah stream)
-- Still image fallback
-- Rabbana cycle
-- Surah listen (combo / search / play / stop)
-- Educational seal: *educational only — not a fatwa · prayer times are approximate*
+## Multi-cycle sim (8/8 GREEN)
+1. All 15 inline scripts syntax OK  
+2. Asma list src assignment fixed  
+3. Document closed  
+4. Fortify sanitize + syntaxSafe  
+5. syntaxSafe rejects bad code  
+6. Sandbox ERROR_FENCE_SEAL2  
+7. No plaque when tab body present  
+8. Body payload `#rp-root` present  
 
-## Pass fixes
-| Issue | Action |
-|-------|--------|
-| 8× Cloudflare beacon tags in source | Removed (CF injects live) |
-| Missing fatwa-line seal | Footer added |
-| Build stamp | `data-banner-build="C5BANNER-SEAL1"` |
-| Asset cache | `?v=20261208SEAL1` |
+## Deploy (required)
+- `companion/tabs/reminder/index.html` — asma JS fix  
+- `companion/assets/companion-tab-sandbox-v1.js` — SEAL2 fence  
+- `companion/assets/companion-mount-fortify-v1.js` — syntaxSafe gate  
+- `companion/assets/companion-reminder-stabilize-v1.js`  
+- `companion/index.html` — `?v=20261208SEAL2`  
 
-## Audit checks
-- Required DOM ids present
-- 7 local script tags · 8 JS files on disk · 0 missing
-- `node --check` all banner JS: pass
-- 0 Craft/quiz/meme leaks
-- `data-clarity-room="companion-banner"`
-- **GREEN → BUILD_SEAL**
-
-## Deploy
-Replace on host:
-- `companion/banner/index.html`
-- `companion/banner/assets/css/*`
-- `companion/banner/assets/js/*`
-Hard-refresh `/companion/` (iframe) or open `/companion/banner/` directly.
+Hard-refresh `/companion/`. If plaque persists once: **Retry tab** (clears quarantine).
