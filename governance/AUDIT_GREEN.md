@@ -1,18 +1,20 @@
-# Notes Local Directory DIR2 · BUILD_SEAL · GREEN
+# Notes housekeeping · CM-NOTES-HK1 · BUILD_SEAL · GREEN
 
-**Bismillah.** Notes tab only · self-contained HTML.
+**Bismillah.** Notes tab only.
+
+## Root causes (live)
+1. **Directory stuck on Waiting** — Overpass could hang; promise never settled; lists never updated.
+2. **Share desk not in meme studio** — `injectDesks` only appended/inserted relative to watermark; often appeared **below** directory at page bottom.
 
 ## Fixes
-1. **IP default, GPS fallback** — auto + primary button = IP (`ipwho.is` → `geojs` → `ipapi.co`); GPS is explicit fallback.
-2. **Self-contained** — directory CSS+JS **inlined in Notes body** so shell mount still runs logic (head scripts often do not re-exec).
-3. **Section at bottom** of Notes tab body.
-4. **Path identifiers remain early** (Deep shelf / path-arch after hero); directory no longer sits under the hero.
-5. Multi-mirror Overpass retained.
+| Item | Fix |
+|------|-----|
+| Overpass hang | `fetchTimeout` + AbortController (~16s) per mirror |
+| Empty results | **Nominatim** viewbox fallback for mosque / ḥalāl grocery / food |
+| UX | Clear status when falling back or when both fail (point to Maps category buttons) |
+| Share desk | **Static HTML** inside `#meme-section` (after enrich banner) |
+| injectDesks | Wires existing static desk; does not create a second copy at bottom |
+| Pins / categories | Restored (DIR4) |
 
 ## Deploy
-Replace only:
-- `companion/tabs/notes/index.html`
-Optional safety net:
-- `companion/assets/companion-notes-directory-v1.js`
-
-Hard-refresh Notes. Status should show “Locating via IP…” then results or a clear error.
+Replace `companion/tabs/notes/index.html` only. Hard-refresh Notes.
