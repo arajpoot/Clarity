@@ -14,7 +14,7 @@
   }
   if (!roomOk()) return;
   if (w.__COMPANION_TAB_SANDBOX_V1__) return;
-  w.__COMPANION_TAB_SANDBOX_V1__ = "20261208SEAL2";
+  w.__COMPANION_TAB_SANDBOX_V1__ = "20261208CALM1";
 
   var TAB_FAILS = {};
   var MAX_FAILS = 2;
@@ -211,8 +211,8 @@
 
   /** Global error fence — only when Companion is the active room */
   function installErrorFence() {
-    if (w.__COMPANION_ERROR_FENCE_SEAL2__) return;
-    w.__COMPANION_ERROR_FENCE_SEAL2__ = true;
+    if (w.__COMPANION_ERROR_FENCE_CALM1__) return;
+    w.__COMPANION_ERROR_FENCE_CALM1__ = true;
     var last = 0;
     function note(tab, msg) {
       /* Syntax / third-party noise must not unmount a healthy tab */
