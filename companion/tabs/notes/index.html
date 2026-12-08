@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR1">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR2">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -573,35 +573,9 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p class="fh-disc">Educational only — not a fatwa · not a grade of īmān · prefer a local teacher for rulings</p>
 </header>
 
-<section id="notes-local-directory" class="nd-shell" data-path-min="seeker" data-enrichment="local-directory-v1">
-  <div class="nd-head">
-    <span class="nd-kicker">Notes · local directory</span>
-    <h2>Near you · masjid &amp; ḥalāl</h2>
-    <p class="nd-lead">Area masājid, ḥalāl groceries, restaurants &amp; takeout — from OpenStreetMap community tags near your location (GPS or IP). Always verify ḥalāl certification yourself.</p>
-  </div>
-  <div class="nd-toolbar">
-    <button type="button" class="nd-btn nd-btn-primary" id="nd-btn-gps">Use my location</button>
-    <button type="button" class="nd-btn" id="nd-btn-ip">Use IP area</button>
-    <button type="button" class="nd-btn" id="nd-btn-refresh">Refresh</button>
-  </div>
-  <p id="nd-loc-label">Locating…</p>
-  <p id="nd-status" role="status"></p>
-  <div class="nd-cols">
-    <div class="nd-col">
-      <h3>🕌 Masjid</h3>
-      <div class="nd-list" id="nd-list-masjid"><p class="nd-empty">Waiting for location…</p></div>
-    </div>
-    <div class="nd-col">
-      <h3>🛒 Ḥalāl grocery</h3>
-      <div class="nd-list" id="nd-list-grocery"><p class="nd-empty">Waiting for location…</p></div>
-    </div>
-    <div class="nd-col">
-      <h3>🍽️ Restaurants &amp; takeout</h3>
-      <div class="nd-list" id="nd-list-food"><p class="nd-empty">Waiting for location…</p></div>
-    </div>
-  </div>
-  <p class="nd-disc">Data: OpenStreetMap (ODbL) via Overpass · location via device GPS or IP estimate · educational convenience only — not a fatwa, not a ḥalāl certification authority. Prefer local imam / trusted certifiers.</p>
-</section>
+
+<!-- dir moved -->
+
 
 
 <section class="cs-plaque cs-deep-shelf" data-cs-deep-shelf-static="1" data-path-min="seeker">
@@ -4157,6 +4131,200 @@ window.memeGetCanvas=memeGetCanvas;
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", show);
   else show();
 })(window, document);
+</script>
+
+
+<section id="notes-local-directory" class="nd-shell" data-path-min="seeker" data-enrichment="local-directory-v2" data-notes-self-contained="1">
+  <div class="nd-head">
+    <span class="nd-kicker">Notes · local directory</span>
+    <h2>Near you · masjid &amp; ḥalāl</h2>
+    <p class="nd-lead">Area masājid, ḥalāl groceries, restaurants &amp; takeout — OpenStreetMap tags near your <strong>IP area by default</strong> (GPS optional). Always verify ḥalāl certification yourself.</p>
+  </div>
+  <div class="nd-toolbar">
+    <button type="button" class="nd-btn nd-btn-primary" id="nd-btn-ip">Use IP area</button>
+    <button type="button" class="nd-btn" id="nd-btn-gps">Use GPS (fallback)</button>
+    <button type="button" class="nd-btn" id="nd-btn-refresh">Refresh</button>
+  </div>
+  <p id="nd-loc-label">Starting IP locate…</p>
+  <p id="nd-status" role="status"></p>
+  <div class="nd-cols">
+    <div class="nd-col"><h3>🕌 Masjid</h3><div class="nd-list" id="nd-list-masjid"><p class="nd-empty">Waiting…</p></div></div>
+    <div class="nd-col"><h3>🛒 Ḥalāl grocery</h3><div class="nd-list" id="nd-list-grocery"><p class="nd-empty">Waiting…</p></div></div>
+    <div class="nd-col"><h3>🍽️ Restaurants &amp; takeout</h3><div class="nd-list" id="nd-list-food"><p class="nd-empty">Waiting…</p></div></div>
+  </div>
+  <p class="nd-disc">Data: OpenStreetMap (ODbL) via Overpass · IP via public geo endpoints · educational only — not a fatwa, not a ḥalāl certification authority.</p>
+</section>
+<style id="notes-directory-inline-css">
+#notes-local-directory{margin:1rem 0 1.5rem;padding:1rem;border-radius:16px;border:1px solid rgba(107,114,128,.4);background:linear-gradient(165deg,rgba(18,24,32,.97),rgba(8,12,18,.97))}
+#notes-local-directory .nd-kicker{display:inline-block;padding:.15rem .55rem;border-radius:999px;font-size:.7rem;font-weight:700;text-transform:uppercase;background:linear-gradient(180deg,#6b7280,#4b5563);color:#f3f4f6}
+#notes-local-directory h2{margin:.35rem 0;font-size:1.15rem;color:#f3f0e6}
+#notes-local-directory .nd-lead{font-size:.9rem;color:rgba(220,220,210,.9);line-height:1.45}
+#notes-local-directory .nd-toolbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0}
+#notes-local-directory .nd-btn{border:1px solid rgba(180,190,200,.35);background:rgba(0,0,0,.3);color:#e8e6dc;border-radius:999px;padding:.35rem .75rem;font-size:.82rem;cursor:pointer}
+#notes-local-directory .nd-btn-primary{background:linear-gradient(180deg,#3b82f6,#2563eb);border-color:rgba(160,200,255,.4);color:#fff}
+#notes-local-directory #nd-loc-label,#notes-local-directory #nd-status{font-size:.8rem;margin:.2rem 0;color:rgba(220,210,180,.9)}
+#notes-local-directory .nd-cols{display:grid;gap:.65rem}
+@media(min-width:840px){#notes-local-directory .nd-cols{grid-template-columns:1fr 1fr 1fr}}
+#notes-local-directory .nd-col h3{margin:0 0 .4rem;font-size:.95rem;color:#e8d5a3}
+#notes-local-directory .nd-card{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.55rem .65rem;background:rgba(0,0,0,.22);margin:.35rem 0}
+#notes-local-directory .nd-card-top{display:flex;justify-content:space-between;gap:.4rem}
+#notes-local-directory .nd-name{color:#f5f2e8;font-size:.9rem}
+#notes-local-directory .nd-dist{font-size:.75rem;color:#9fd4b0}
+#notes-local-directory .nd-addr{font-size:.78rem;color:rgba(200,200,190,.8);margin:.2rem 0 0}
+#notes-local-directory .nd-actions{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem}
+#notes-local-directory .nd-chip{font-size:.72rem;padding:.2rem .45rem;border-radius:8px;border:1px solid rgba(255,255,255,.12);color:#dfe6ef;text-decoration:none}
+#notes-local-directory .nd-empty{font-size:.82rem;opacity:.85}
+#notes-local-directory .nd-disc{margin:.75rem 0 0;font-size:.75rem;opacity:.8}
+</style>
+<script id="notes-directory-inline-js">
+(function(w,d){
+  "use strict";
+  if(w.__NOTES_DIR_INLINE_V2__) return;
+  w.__NOTES_DIR_INLINE_V2__="20261208DIR2";
+  var RADIUS=12000;
+  var OVERPASS=["https://overpass-api.de/api/interpreter","https://lz4.overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
+  function $(id){return d.getElementById(id)}
+  function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  function status(msg,err){var el=$("nd-status");if(!el)return;el.textContent=msg||"";el.style.color=err?"#f0b4a0":"rgba(232,220,180,.9)"}
+  function setLoc(t){var el=$("nd-loc-label");if(el)el.textContent=t||""}
+  function hav(a,b,c,e){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(e-b)*r,s=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.atan2(Math.sqrt(s),Math.sqrt(1-s))}
+  function fmt(m){if(m==null||isNaN(m))return"";return m<1000?Math.round(m)+" m":(m/1000).toFixed(1)+" km"}
+  function card(it){
+    var dist=it.dist!=null?'<span class="nd-dist">'+fmt(it.dist)+"</span>":"";
+    var addr=it.address?'<p class="nd-addr">'+esc(it.address)+"</p>":"";
+    var osm="https://www.openstreetmap.org/?mlat="+it.lat+"&mlon="+it.lon+"#map=17/"+it.lat+"/"+it.lon;
+    var gmap="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((it.name||"")+" "+it.lat+","+it.lon);
+    return '<article class="nd-card"><div class="nd-card-top"><strong class="nd-name">'+esc(it.name||"Unnamed")+"</strong>"+dist+"</div>"+addr+
+      '<div class="nd-actions"><a class="nd-chip" href="'+osm+'" target="_blank" rel="noopener">OSM</a><a class="nd-chip" href="'+gmap+'" target="_blank" rel="noopener">Maps</a>'+
+      (it.phone?'<a class="nd-chip" href="tel:'+esc(it.phone)+'">'+esc(it.phone)+"</a>":"")+"</div></article>";
+  }
+  function render(id,items,empty){
+    var el=$(id);if(!el)return;
+    if(!items||!items.length){el.innerHTML='<p class="nd-empty">'+esc(empty)+"</p>";return}
+    el.innerHTML=items.map(card).join("");
+  }
+  function tags(el){return el.tags||{}}
+  function split(els,lat,lon){
+    var M=[],G=[],F=[],seen={};
+    (els||[]).forEach(function(el){
+      var t=tags(el),la=el.lat!=null?el.lat:(el.center&&el.center.lat),lo=el.lon!=null?el.lon:(el.center&&el.center.lon);
+      if(la==null||lo==null)return;
+      var name=t.name||t["name:en"]||t["name:ar"]||t.brand||"Unnamed";
+      var key=(name+"|"+la.toFixed(4)+"|"+lo.toFixed(4)).toLowerCase();
+      if(seen[key])return;seen[key]=1;
+      var item={name:name,lat:la,lon:lo,dist:hav(lat,lon,la,lo),address:[t["addr:housenumber"],t["addr:street"],t["addr:city"]].filter(Boolean).join(", "),phone:t.phone||t["contact:phone"]||""};
+      if(t.building==="mosque"||(t.amenity==="place_of_worship"&&t.religion==="muslim"))M.push(item);
+      else if(t.shop)G.push(item);
+      else F.push(item);
+    });
+    function s(a){return a.sort(function(x,y){return x.dist-y.dist})}
+    return{masjid:s(M).slice(0,12),grocery:s(G).slice(0,12),food:s(F).slice(0,16)};
+  }
+  function q(lat,lon){
+    var r=RADIUS;
+    return "[out:json][timeout:28];("+
+      'node["amenity"="place_of_worship"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
+      'way["amenity"="place_of_worship"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
+      'node["building"="mosque"](around:'+r+","+lat+","+lon+");"+
+      'node["shop"~"supermarket|convenience|butcher|greengrocer"]["diet:halal"](around:'+r+","+lat+","+lon+");"+
+      'node["shop"~"supermarket|convenience|butcher"]["name"~"[Hh]alal",i](around:'+r+","+lat+","+lon+");"+
+      'node["amenity"~"restaurant|fast_food|cafe"]["diet:halal"](around:'+r+","+lat+","+lon+");"+
+      'node["amenity"~"restaurant|fast_food|cafe"]["name"~"[Hh]alal",i](around:'+r+","+lat+","+lon+");"+
+      ");out center tags 40;";
+  }
+  function overpass(lat,lon){
+    var body="data="+encodeURIComponent(q(lat,lon)),i=0;
+    function next(){
+      if(i>=OVERPASS.length)return Promise.reject(new Error("Map directory busy — try Refresh in a moment"));
+      var url=OVERPASS[i++];
+      return fetch(url,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body})
+        .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+        .catch(function(){return next()});
+    }
+    return next();
+  }
+  function loadAt(lat,lon,label){
+    setLoc(label+" · "+lat.toFixed(4)+", "+lon.toFixed(4));
+    status("Searching OSM within ~12 km…");
+    return overpass(lat,lon).then(function(data){
+      var p=split(data.elements||[],lat,lon);
+      render("nd-list-masjid",p.masjid,"No masjid tags nearby in OSM.");
+      render("nd-list-grocery",p.grocery,"No ḥalāl-tagged grocery nearby in OSM.");
+      render("nd-list-food",p.food,"No ḥalāl-tagged restaurants nearby in OSM.");
+      var n=p.masjid.length+p.grocery.length+p.food.length;
+      status(n?"Found "+n+" places · verify ḥalāl locally":"No tagged places in radius — try GPS or another network");
+      try{sessionStorage.setItem("clarity_notes_dir_v2",JSON.stringify({lat:lat,lon:lon,at:Date.now()}))}catch(e){}
+    }).catch(function(e){status(String(e&&e.message||e),true)});
+  }
+  function parseIp(j){
+    if(!j)return null;
+    if(j.success&&j.latitude!=null)return{lat:+j.latitude,lon:+j.longitude,label:[j.city,j.region,j.country].filter(Boolean).join(", ")};
+    if(j.latitude!=null&&j.longitude!=null)return{lat:+j.latitude,lon:+j.longitude,label:[j.city,j.region,j.country].filter(Boolean).join(", ")||"IP area"};
+    if(j.loc&&typeof j.loc==="string"){var p=j.loc.split(",");return{lat:+p[0],lon:+p[1],label:j.city||"IP area"}}
+    return null;
+  }
+  function geoIp(){
+    status("Locating via IP…");
+    var endpoints=[
+      "https://ipwho.is/",
+      "https://get.geojs.io/v1/ip/geo.json",
+      "https://ipapi.co/json/"
+    ];
+    var i=0;
+    function tryOne(){
+      if(i>=endpoints.length){
+        status("IP location failed on all providers — try GPS fallback",true);
+        return Promise.resolve();
+      }
+      var url=endpoints[i++];
+      return fetch(url,{credentials:"omit",cache:"no-store"}).then(function(r){
+        if(!r.ok)throw new Error("HTTP "+r.status);
+        return r.json();
+      }).then(function(j){
+        var loc=parseIp(j);
+        if(!loc||isNaN(loc.lat)||isNaN(loc.lon))throw new Error("bad payload");
+        setLoc("IP · "+(loc.label||"area"));
+        return loadAt(loc.lat,loc.lon,"IP · "+(loc.label||"area"));
+      }).catch(function(){return tryOne()});
+    }
+    return tryOne();
+  }
+  function geoGps(){
+    status("Requesting GPS…");
+    if(!navigator.geolocation){status("GPS unavailable — using IP",true);return geoIp()}
+    navigator.geolocation.getCurrentPosition(function(pos){
+      loadAt(pos.coords.latitude,pos.coords.longitude,"GPS");
+    },function(err){
+      status("GPS denied/failed ("+(err&&err.message||"error")+") — IP fallback",true);
+      geoIp();
+    },{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
+  }
+  function bind(){
+    var root=$("notes-local-directory");
+    if(!root||root.__nd2)return;
+    root.__nd2=true;
+    var ip=$("nd-btn-ip"),gps=$("nd-btn-gps"),ref=$("nd-btn-refresh");
+    if(ip)ip.onclick=function(){geoIp()};
+    if(gps)gps.onclick=function(){geoGps()};
+    if(ref)ref.onclick=function(){
+      try{var o=JSON.parse(sessionStorage.getItem("clarity_notes_dir_v2")||"{}");if(o.lat!=null)return loadAt(o.lat,o.lon,"Refresh")}catch(e){}
+      geoIp();
+    };
+    /* default: IP first */
+    setTimeout(geoIp,300);
+  }
+  function boot(){
+    var tab=(d.body&&d.body.getAttribute("data-active-tab"))||"";
+    if(tab&&tab!=="notes")return;
+    bind();
+  }
+  d.addEventListener("clarity:tab-mounted",function(ev){
+    var t=(ev&&ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="notes")setTimeout(bind,80);
+  });
+  if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",function(){setTimeout(boot,50)});
+  else setTimeout(boot,50);
+})(window,document);
 </script>
 
 </article>
