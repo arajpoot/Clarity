@@ -1637,6 +1637,208 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <div class="qsa-bar"><span id="quiz-seeker-bar" style="width:0%"></span></div>
     <p class="qsa-disc" style="margin:.35rem 0 0;font-size:.75rem;opacity:.9">Local practice path only — not a certificate · not a fatwa · not a grade of īmān</p>
   </div>
+
+<div id="quiz-flash-mode" class="quiz-flash-mode" data-notes-section="quiz-flash-mode" data-upgrade-isolate="1">
+  <div class="qfm-bar">
+    <button type="button" class="quiz-chip is-on" id="qfm-mode-quiz" data-qfm="quiz">MCQ quiz</button>
+    <button type="button" class="quiz-chip" id="qfm-mode-flash" data-qfm="flash">🃏 Flip cards</button>
+  </div>
+  <div id="qfm-stage" class="qfm-stage" hidden>
+    <p class="qfm-lead">Think first · then reveal · rate honesty (on-device only). Educational only — not a fatwa.</p>
+    <div class="qfm-card-wrap">
+      <div class="qfm-card" id="qfm-card" tabindex="0">
+        <div class="qfm-face qfm-front">
+          <span class="qfm-tag" id="qfm-topic">Fiqh</span>
+          <p class="qfm-q" id="qfm-q">…</p>
+          <p class="qfm-think">Recall the answer, then Reveal</p>
+        </div>
+        <div class="qfm-face qfm-back">
+          <span class="qfm-tag">Guidance</span>
+          <p class="qfm-ans" id="qfm-ans">…</p>
+          <p class="qfm-guide" id="qfm-guide">Educational self-check — verify with a teacher when it matters.</p>
+        </div>
+      </div>
+    </div>
+    <div class="qfm-controls">
+      <button type="button" class="btn primary" id="qfm-reveal">Reveal answer</button>
+      <div class="qfm-grade" id="qfm-grade" hidden>
+        <span class="qfm-grade-label">How well did you recall?</span>
+        <button type="button" class="qfm-g" data-g="again">Again</button>
+        <button type="button" class="qfm-g" data-g="hard">Hard</button>
+        <button type="button" class="qfm-g" data-g="good">Good</button>
+        <button type="button" class="qfm-g" data-g="easy">Easy</button>
+      </div>
+      <div class="qfm-nav">
+        <button type="button" class="btn-soft" id="qfm-prev">←</button>
+        <span id="qfm-prog">1 / 1</span>
+        <button type="button" class="btn-soft" id="qfm-next">→</button>
+        <button type="button" class="btn-soft" id="qfm-shuffle">Shuffle</button>
+      </div>
+    </div>
+    <p class="qfm-disc">Local recall practice only — not a certificate · not a fatwa · not a grade of īmān</p>
+  </div>
+</div>
+<style id="quiz-flash-mode-css">
+#fiqh-quiz-card .quiz-flash-mode{margin:.55rem 0 .75rem}
+#fiqh-quiz-card .qfm-bar{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.5rem}
+#fiqh-quiz-card .qfm-lead{font-size:.82rem;opacity:.9;margin:0 0 .55rem}
+#fiqh-quiz-card .qfm-card-wrap{perspective:1100px;max-width:420px;margin:0 auto}
+#fiqh-quiz-card .qfm-card{position:relative;min-height:220px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer;border-radius:16px}
+#fiqh-quiz-card .qfm-card.is-flipped{transform:rotateY(180deg)}
+#fiqh-quiz-card .qfm-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:1rem 1.05rem;border:1px solid rgba(201,162,39,.42);background:linear-gradient(165deg,rgba(18,44,34,.97),rgba(6,14,10,.96));box-shadow:0 12px 32px rgba(0,0,0,.35);overflow:auto}
+#fiqh-quiz-card .qfm-back{transform:rotateY(180deg);border-color:rgba(42,157,110,.5)}
+#fiqh-quiz-card .qfm-tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#e8d5a3;border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:.12rem .45rem}
+#fiqh-quiz-card .qfm-q{font-size:1.05rem;font-weight:700;color:#f5edd8;margin:.5rem 0;line-height:1.4}
+#fiqh-quiz-card .qfm-think{font-size:.78rem;opacity:.8;margin-top:auto}
+#fiqh-quiz-card .qfm-ans{font-size:1.1rem;font-weight:700;color:#e8f0ea;margin:.45rem 0}
+#fiqh-quiz-card .qfm-guide{font-size:.86rem;line-height:1.45;opacity:.92}
+#fiqh-quiz-card .qfm-controls{margin-top:.65rem;display:flex;flex-direction:column;gap:.45rem;align-items:center}
+#fiqh-quiz-card .qfm-grade{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;align-items:center}
+#fiqh-quiz-card .qfm-grade-label{width:100%;text-align:center;font-size:.78rem;opacity:.9}
+#fiqh-quiz-card .qfm-g{font-size:.8rem;padding:.35rem .65rem;border-radius:999px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.28);color:inherit;cursor:pointer}
+#fiqh-quiz-card .qfm-g[data-g="again"]{border-color:rgba(200,80,80,.45)}
+#fiqh-quiz-card .qfm-g[data-g="easy"]{border-color:rgba(42,157,110,.55)}
+#fiqh-quiz-card .qfm-nav{display:flex;gap:.4rem;align-items:center}
+#fiqh-quiz-card .qfm-disc{font-size:.72rem;opacity:.85;text-align:center;margin:.45rem 0 0}
+#fiqh-quiz-card.is-flash-on .quiz-seal-tabs,
+#fiqh-quiz-card.is-flash-on .quiz-seal-panel,
+#fiqh-quiz-card.is-flash-on .quiz-seal-stats{opacity:.35;pointer-events:none;max-height:0;overflow:hidden;margin:0;padding:0;border:0}
+</style>
+<script id="quiz-flash-mode-v1">
+/*! Reminder Quiz Flip mode · reveal → self-grade (Again/Hard/Good/Easy) · local only · educational only — not a fatwa
+ * UX modeled on prevalent flashcard review: think → reveal → rate recall (screensdesign / Anki-style controls), no external plugin CDN.
+ */
+(function (w, d) {
+  "use strict";
+  if (w.__QUIZ_FLASH_MODE__ === "20261207QF1") return;
+  w.__QUIZ_FLASH_MODE__ = "20261207QF1";
+
+  var BANK = [
+    { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh", level: "beginner" },
+    { q: "What is the first pillar of Islam?", opts: ["Shahāda", "Zakāh", "Hajj", "Ṣawm"], a: 0, topic: "Fiqh", level: "beginner" },
+    { q: "Zakāh is primarily…", opts: ["Optional tip only", "Worship and purification of wealth", "A secular tax", "Only in Ramadan"], a: 1, topic: "Fiqh", level: "beginner" },
+    { q: "Al-Fātiḥah is recited in…", opts: ["Only Jumuʿah", "Every unit of the prayer", "Once a year", "Only in Ramadan"], a: 1, topic: "Fiqh", level: "beginner" },
+    { q: "Wudu includes washing the…", opts: ["Hands, face, arms, head-wipe, feet", "Only hands", "Only face", "Only feet"], a: 0, topic: "Fiqh", level: "beginner" },
+    { q: "A ṣaḥīḥ report is…", opts: ["Always a personal fatwa", "A graded authentic report — still not your fatwa", "Always weak", "Unrelated to Sunnah"], a: 1, topic: "Seerah", level: "intermediate" },
+    { q: "The Prophet ﷺ is described as a mercy to…", opts: ["One tribe only", "The worlds", "Traders only", "Scholars only"], a: 1, topic: "Seerah", level: "beginner" },
+    { q: "Niyyah (intention) for worship is…", opts: ["Irrelevant", "In the heart; essential to sincerity", "Must always be shouted", "Only for Hajj"], a: 1, topic: "Daily", level: "beginner" },
+    { q: "The Qur’an was revealed in…", opts: ["Persian", "Arabic", "Greek", "Latin"], a: 1, topic: "Tafseer", level: "beginner" },
+    { q: "Translation of the Qur’an is…", opts: ["Equal to full tafsīr", "A door to meaning — not the whole house", "A fatwa", "Unnecessary"], a: 1, topic: "Tafseer", level: "intermediate" },
+    { q: "When the text does not settle a point, one should…", opts: ["Invent a ruling online", "Ask a trusted teacher; this page does not issue a verdict", "Ignore the issue forever", "Treat a quiz answer as law"], a: 1, topic: "Tafseer", level: "intermediate" },
+    { q: "Educational quizzes on this page are…", opts: ["A grade of īmān", "Self-check only — not a fatwa", "An ijāzah", "Legal advice"], a: 1, topic: "Daily", level: "beginner" },
+    { q: "Seeking help through patience and prayer is mentioned in connection with…", opts: ["Qur’an 2:153 (theme)", "Only sports", "Only business", "Never in the Qur’an"], a: 0, topic: "Tafseer", level: "intermediate" },
+    { q: "Ghibah (backbiting) is…", opts: ["Recommended", "Mentioning your brother with what he dislikes (as in the known ḥadīth theme)", "Always allowed online", "Only about non-Muslims"], a: 1, topic: "Daily", level: "advanced" },
+    { q: "Before deep tafsīr study, a careful path is…", opts: ["Skip Arabic entirely", "Text → word help → short tafsīr → one deed", "Only watch long playlists", "Argue first"], a: 1, topic: "Tafseer", level: "advanced" },
+    { q: "Jumuʿah prayer replaces…", opts: ["All five prayers that day", "The Dhuhr prayer for those obligated to attend (general rule — ask a teacher for details)", "Only Maghrib", "Only Fajr"], a: 1, topic: "Fiqh", level: "intermediate" }
+  ];
+
+  var GUIDE = {
+    "Fiqh": "Practice gently; confirm rulings with a trusted teacher when needed.",
+    "Seerah": "Character is the curriculum — mirror one trait today.",
+    "Tafseer": "Text → word help → short tafsīr → one deed.",
+    "Daily": "Self-check only — never a grade of īmān."
+  };
+
+  var idx = 0, flipped = false;
+  var KEY = "clarity_quiz_flash_v1";
+
+  function $(id) { return d.getElementById(id); }
+  function root() { return $("fiqh-quiz-card"); }
+
+  function loadMem() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function saveMem(o) {
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+
+  function render() {
+    var item = BANK[idx];
+    if (!item) return;
+    flipped = false;
+    var card = $("qfm-card");
+    if (card) card.classList.remove("is-flipped");
+    $("qfm-grade").hidden = true;
+    $("qfm-reveal").hidden = false;
+    $("qfm-topic").textContent = item.topic || "Fiqh";
+    $("qfm-q").textContent = item.q;
+    $("qfm-ans").textContent = (item.opts && item.opts[item.a]) || "";
+    $("qfm-guide").textContent = GUIDE[item.topic] || GUIDE.Daily;
+    $("qfm-prog").textContent = (idx + 1) + " / " + BANK.length;
+  }
+
+  function reveal() {
+    flipped = true;
+    var card = $("qfm-card");
+    if (card) card.classList.add("is-flipped");
+    $("qfm-reveal").hidden = true;
+    $("qfm-grade").hidden = false;
+  }
+
+  function grade(g) {
+    var mem = loadMem();
+    mem.grades = mem.grades || {};
+    var id = "c" + idx;
+    mem.grades[id] = g;
+    mem.last = Date.now();
+    saveMem(mem);
+    /* soft schedule hint only — not true FSRS engine */
+    idx = (idx + 1) % BANK.length;
+    render();
+  }
+
+  function setMode(mode) {
+    var r = root();
+    var stage = $("qfm-stage");
+    var mq = $("qfm-mode-quiz");
+    var mf = $("qfm-mode-flash");
+    if (!r || !stage) return;
+    var flash = mode === "flash";
+    stage.hidden = !flash;
+    r.classList.toggle("is-flash-on", flash);
+    if (mq) mq.classList.toggle("is-on", !flash);
+    if (mf) mf.classList.toggle("is-on", flash);
+    if (flash) render();
+  }
+
+  function bind() {
+    if (!$("quiz-flash-mode")) return;
+    $("qfm-mode-quiz") && ($("qfm-mode-quiz").onclick = function () { setMode("quiz"); });
+    $("qfm-mode-flash") && ($("qfm-mode-flash").onclick = function () { setMode("flash"); });
+    $("qfm-reveal") && ($("qfm-reveal").onclick = reveal);
+    $("qfm-next") && ($("qfm-next").onclick = function () { idx = (idx + 1) % BANK.length; render(); });
+    $("qfm-prev") && ($("qfm-prev").onclick = function () { idx = (idx - 1 + BANK.length) % BANK.length; render(); });
+    $("qfm-shuffle") && ($("qfm-shuffle").onclick = function () {
+      for (var i = BANK.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = BANK[i]; BANK[i] = BANK[j]; BANK[j] = t;
+      }
+      idx = 0; render();
+    });
+    d.querySelectorAll("#qfm-grade .qfm-g").forEach(function (btn) {
+      btn.addEventListener("click", function () { grade(btn.getAttribute("data-g")); });
+    });
+    var card = $("qfm-card");
+    if (card && !card._qfm) {
+      card._qfm = true;
+      card.addEventListener("click", function () {
+        if (!flipped) reveal();
+        else {
+          flipped = false;
+          card.classList.remove("is-flipped");
+          $("qfm-reveal").hidden = false;
+          $("qfm-grade").hidden = true;
+        }
+      });
+    }
+  }
+
+  d.addEventListener("clarity:tab-mounted", function () { setTimeout(bind, 80); });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})(window, document);
+</script>
+
 <div class="quiz-seal-tabs" role="tablist">
     <button type="button" class="quiz-seal-tab is-on" data-quiz-tab="daily">📚 Daily Fiqh</button>
     <button type="button" class="quiz-seal-tab" data-quiz-tab="iq">🎯 Sharia IQ Test</button>
