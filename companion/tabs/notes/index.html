@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR2">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-HK1">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -1470,6 +1470,21 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <strong style="color:#e8d5a3">Meme Studio · full atelier</strong>
   <p style="margin:.25rem 0 0;font-size:.86rem;line-height:1.45;opacity:.95">Surprise scenes · upload · text layers · watermark · export PNG. Local-first. Educational graphics only — not a fatwa.</p>
 </div>
+
+<div id="meme-share-desks" class="meme-share-desks-static" data-share-desk="1" style="margin:.75rem 0;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.22)">
+  <strong style="color:#e8d5a3;font-size:.9rem">Share desks · X · Facebook</strong>
+  <p style="font-size:.78rem;margin:.25rem 0 .45rem;opacity:.9">Compose text for canvas or share. Greetings are never labeled as Qurʾān. Educational only — not a fatwa.</p>
+  <textarea id="meme-share-desk-text" rows="3" placeholder="Line 1 = top · Line 2 = middle · more = bottom" style="width:100%;max-width:100%;box-sizing:border-box;font-size:.85rem;padding:.45rem;border-radius:8px;border:1px solid rgba(201,162,39,.3);background:rgba(255,253,248,.06);color:inherit"></textarea>
+  <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem">
+    <button type="button" class="btn-soft" id="meme-desk-to-canvas">↓ Apply desk → canvas</button>
+    <button type="button" class="btn-soft" id="meme-desk-from-canvas">↑ Load canvas → desk</button>
+    <button type="button" class="btn-soft" id="meme-share-x">𝕏 Share on X</button>
+    <button type="button" class="btn-soft" id="meme-share-fb">Facebook</button>
+    <button type="button" class="btn-soft" id="meme-share-native">Share…</button>
+    <button type="button" class="btn primary" id="meme-hard-png">⬇ Download PNG</button>
+  </div>
+</div>
+
 
 <p class="meme-atelier-kicker" style="font-size:.86rem;color:var(--text-muted);margin:0 0 .55rem">One-tap scenes, upload, or fetch a background — then export PNG with site watermark. Local-first.</p>
 
@@ -3535,9 +3550,12 @@ window.memeGetCanvas=memeGetCanvas;
   }
 
   function injectDesks(){
-    if ($("meme-share-desks")) return;
     var host = $("meme-section");
     if (!host) return;
+    if ($("meme-share-desks")) {
+      /* static desk already in meme studio — only bind once */
+      if ($("meme-share-desks").__wired) return;
+    } else {
     var desk = d.createElement("div");
     desk.id = "meme-share-desks";
     desk.style.cssText = "margin:.75rem 0;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.22)";
@@ -3558,8 +3576,11 @@ window.memeGetCanvas=memeGetCanvas;
     var wm = $("meme-wm-rich-wrap");
     if (wm && wm.parentNode) wm.parentNode.insertBefore(desk, wm.nextSibling);
     else host.appendChild(desk);
+    }
 
-    $("meme-desk-to-canvas").onclick = applyDeskToCanvas;
+    if ($("meme-share-desks").__wired) return;
+    $("meme-share-desks").__wired = true;
+    if ($("meme-desk-to-canvas")) $("meme-desk-to-canvas").onclick = applyDeskToCanvas;
     $("meme-desk-from-canvas").onclick = function(){
       var L = layers();
       $("meme-share-desk-text").value = [L.top,L.mid,L.bot].filter(Boolean).join("\n");
@@ -4134,35 +4155,60 @@ window.memeGetCanvas=memeGetCanvas;
 </script>
 
 
-<section id="notes-local-directory" class="nd-shell" data-path-min="seeker" data-enrichment="local-directory-v2" data-notes-self-contained="1">
+
+<section id="notes-local-directory" class="nd-shell" data-path-min="seeker" data-enrichment="local-directory-v4" data-notes-self-contained="1">
   <div class="nd-head">
     <span class="nd-kicker">Notes · local directory</span>
     <h2>Near you · masjid &amp; ḥalāl</h2>
-    <p class="nd-lead">Area masājid, ḥalāl groceries, restaurants &amp; takeout — OpenStreetMap tags near your <strong>IP area by default</strong> (GPS optional). Always verify ḥalāl certification yourself.</p>
+    <p class="nd-lead">OSM tags near your <strong>IP area</strong> (GPS optional). Pin trusted places. Category buttons open Google Maps. Educational only — verify ḥalāl yourself.</p>
   </div>
   <div class="nd-toolbar">
     <button type="button" class="nd-btn nd-btn-primary" id="nd-btn-ip">Use IP area</button>
-    <button type="button" class="nd-btn" id="nd-btn-gps">Use GPS (fallback)</button>
+    <button type="button" class="nd-btn" id="nd-btn-gps">Use GPS</button>
     <button type="button" class="nd-btn" id="nd-btn-refresh">Refresh</button>
   </div>
-  <p id="nd-loc-label">Starting IP locate…</p>
+  <p id="nd-loc-label">Starting…</p>
   <p id="nd-status" role="status"></p>
+  <div class="nd-online">
+    <h3 class="nd-subh">Open online by category</h3>
+    <div class="nd-cat-row" id="nd-cat-row">
+      <button type="button" class="nd-cat" data-q="mosque OR masjid">🕌 Masjid · Maps</button>
+      <button type="button" class="nd-cat" data-q="halal grocery OR halal meat">🛒 Grocery · Maps</button>
+      <button type="button" class="nd-cat" data-q="halal restaurant OR halal food">🍽️ Food · Maps</button>
+      <button type="button" class="nd-cat" data-q="islamic center">🏛️ Centre · Maps</button>
+      <a class="nd-cat nd-link" id="nd-osm-browse" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">🗺️ OSM</a>
+    </div>
+  </div>
+  <div class="nd-pins" id="nd-pins-wrap">
+    <h3 class="nd-subh">Pinned on this device</h3>
+    <div class="nd-pin-form">
+      <input type="text" id="nd-pin-name" placeholder="Name" maxlength="80" />
+      <select id="nd-pin-cat"><option value="masjid">Masjid</option><option value="grocery">Grocery</option><option value="food">Food</option><option value="other">Other</option></select>
+      <input type="text" id="nd-pin-note" placeholder="Note / phone" maxlength="120" />
+      <button type="button" class="nd-btn nd-btn-primary" id="nd-pin-save">Pin current area</button>
+    </div>
+    <div class="nd-list" id="nd-list-pins"><p class="nd-empty">No pins yet.</p></div>
+  </div>
   <div class="nd-cols">
     <div class="nd-col"><h3>🕌 Masjid</h3><div class="nd-list" id="nd-list-masjid"><p class="nd-empty">Waiting…</p></div></div>
     <div class="nd-col"><h3>🛒 Ḥalāl grocery</h3><div class="nd-list" id="nd-list-grocery"><p class="nd-empty">Waiting…</p></div></div>
     <div class="nd-col"><h3>🍽️ Restaurants &amp; takeout</h3><div class="nd-list" id="nd-list-food"><p class="nd-empty">Waiting…</p></div></div>
   </div>
-  <p class="nd-disc">Data: OpenStreetMap (ODbL) via Overpass · IP via public geo endpoints · educational only — not a fatwa, not a ḥalāl certification authority.</p>
+  <p class="nd-disc">OSM · Nominatim fallback · pins on-device only · not a fatwa / not ḥalāl certification.</p>
 </section>
 <style id="notes-directory-inline-css">
 #notes-local-directory{margin:1rem 0 1.5rem;padding:1rem;border-radius:16px;border:1px solid rgba(107,114,128,.4);background:linear-gradient(165deg,rgba(18,24,32,.97),rgba(8,12,18,.97))}
 #notes-local-directory .nd-kicker{display:inline-block;padding:.15rem .55rem;border-radius:999px;font-size:.7rem;font-weight:700;text-transform:uppercase;background:linear-gradient(180deg,#6b7280,#4b5563);color:#f3f4f6}
 #notes-local-directory h2{margin:.35rem 0;font-size:1.15rem;color:#f3f0e6}
 #notes-local-directory .nd-lead{font-size:.9rem;color:rgba(220,220,210,.9);line-height:1.45}
-#notes-local-directory .nd-toolbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0}
-#notes-local-directory .nd-btn{border:1px solid rgba(180,190,200,.35);background:rgba(0,0,0,.3);color:#e8e6dc;border-radius:999px;padding:.35rem .75rem;font-size:.82rem;cursor:pointer}
+#notes-local-directory .nd-subh{margin:.85rem 0 .35rem;font-size:.95rem;color:#e8d5a3}
+#notes-local-directory .nd-toolbar,#notes-local-directory .nd-cat-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0}
+#notes-local-directory .nd-btn,#notes-local-directory .nd-cat{border:1px solid rgba(180,190,200,.35);background:rgba(0,0,0,.3);color:#e8e6dc;border-radius:999px;padding:.35rem .75rem;font-size:.8rem;cursor:pointer;text-decoration:none}
 #notes-local-directory .nd-btn-primary{background:linear-gradient(180deg,#3b82f6,#2563eb);border-color:rgba(160,200,255,.4);color:#fff}
 #notes-local-directory #nd-loc-label,#notes-local-directory #nd-status{font-size:.8rem;margin:.2rem 0;color:rgba(220,210,180,.9)}
+#notes-local-directory .nd-pin-form{display:grid;gap:.4rem;margin:.4rem 0 .6rem}
+@media(min-width:720px){#notes-local-directory .nd-pin-form{grid-template-columns:1.4fr .9fr 1.2fr auto}}
+#notes-local-directory .nd-pin-form input,#notes-local-directory .nd-pin-form select{border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35);color:#f0ece0;padding:.4rem .55rem;font-size:.85rem}
 #notes-local-directory .nd-cols{display:grid;gap:.65rem}
 @media(min-width:840px){#notes-local-directory .nd-cols{grid-template-columns:1fr 1fr 1fr}}
 #notes-local-directory .nd-col h3{margin:0 0 .4rem;font-size:.95rem;color:#e8d5a3}
@@ -4172,36 +4218,65 @@ window.memeGetCanvas=memeGetCanvas;
 #notes-local-directory .nd-dist{font-size:.75rem;color:#9fd4b0}
 #notes-local-directory .nd-addr{font-size:.78rem;color:rgba(200,200,190,.8);margin:.2rem 0 0}
 #notes-local-directory .nd-actions{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem}
-#notes-local-directory .nd-chip{font-size:.72rem;padding:.2rem .45rem;border-radius:8px;border:1px solid rgba(255,255,255,.12);color:#dfe6ef;text-decoration:none}
+#notes-local-directory .nd-chip{font-size:.72rem;padding:.2rem .45rem;border-radius:8px;border:1px solid rgba(255,255,255,.12);color:#dfe6ef;text-decoration:none;background:rgba(255,255,255,.04);cursor:pointer}
+#notes-local-directory .nd-chip-pin{border-color:rgba(212,180,90,.4);color:#f0e0b0}
 #notes-local-directory .nd-empty{font-size:.82rem;opacity:.85}
 #notes-local-directory .nd-disc{margin:.75rem 0 0;font-size:.75rem;opacity:.8}
 </style>
 <script id="notes-directory-inline-js">
 (function(w,d){
   "use strict";
-  if(w.__NOTES_DIR_INLINE_V2__) return;
-  w.__NOTES_DIR_INLINE_V2__="20261208DIR2";
-  var RADIUS=12000;
+  if(w.__NOTES_DIR_INLINE_V4__) return;
+  w.__NOTES_DIR_INLINE_V4__="20261208DIR4";
+  var RADIUS=12000, PIN_KEY="clarity_notes_pins_v1", LOC_KEY="clarity_notes_dir_v2";
   var OVERPASS=["https://overpass-api.de/api/interpreter","https://lz4.overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
+  var lastLoc=null;
   function $(id){return d.getElementById(id)}
   function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
   function status(msg,err){var el=$("nd-status");if(!el)return;el.textContent=msg||"";el.style.color=err?"#f0b4a0":"rgba(232,220,180,.9)"}
   function setLoc(t){var el=$("nd-loc-label");if(el)el.textContent=t||""}
-  function hav(a,b,c,e){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(e-b)*r,s=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.atan2(Math.sqrt(s),Math.sqrt(1-s))}
+  function hav(a,b,c,e){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(e-b)*r,s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.atan2(Math.sqrt(s),Math.sqrt(1-s))}
   function fmt(m){if(m==null||isNaN(m))return"";return m<1000?Math.round(m)+" m":(m/1000).toFixed(1)+" km"}
-  function card(it){
+  function mapsGoogle(lat,lon,name){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((name||"")+" "+lat+","+lon)}
+  function mapsGoogleQuery(q,lat,lon){if(lat!=null&&lon!=null)return "https://www.google.com/maps/search/"+encodeURIComponent(q)+"/@"+lat+","+lon+",13z";return "https://www.google.com/maps/search/"+encodeURIComponent(q+" near me")}
+  function osmLink(lat,lon){return "https://www.openstreetmap.org/?mlat="+lat+"&mlon="+lon+"#map=16/"+lat+"/"+lon}
+  function loadPins(){try{return JSON.parse(localStorage.getItem(PIN_KEY)||"[]")}catch(e){return []}}
+  function savePins(arr){try{localStorage.setItem(PIN_KEY,JSON.stringify(arr.slice(0,40)))}catch(e){}}
+  function renderPins(){
+    var el=$("nd-list-pins"); if(!el)return;
+    var pins=loadPins();
+    if(!pins.length){el.innerHTML='<p class="nd-empty">No pins yet.</p>';return}
+    el.innerHTML=pins.map(function(p,i){
+      return '<article class="nd-card"><div class="nd-card-top"><strong class="nd-name">'+esc(p.name)+'</strong></div>'+
+        (p.note?'<p class="nd-addr">'+esc(p.note)+'</p>':'')+
+        '<div class="nd-actions"><a class="nd-chip" href="'+mapsGoogle(p.lat,p.lon,p.name)+'" target="_blank" rel="noopener">Google Maps</a>'+
+        '<a class="nd-chip" href="'+osmLink(p.lat,p.lon)+'" target="_blank" rel="noopener">OSM</a>'+
+        '<button type="button" class="nd-chip" data-unpin="'+i+'">Unpin</button></div></article>';
+    }).join("");
+    el.querySelectorAll("[data-unpin]").forEach(function(btn){btn.onclick=function(){var pins=loadPins();pins.splice(+btn.getAttribute("data-unpin"),1);savePins(pins);renderPins()}});
+  }
+  function pinPlace(p){
+    if(!p||p.lat==null)return;
+    var pins=loadPins();
+    var key=(p.name+"|"+Number(p.lat).toFixed(4)).toLowerCase();
+    if(pins.some(function(x){return (x.name+"|"+Number(x.lat).toFixed(4)).toLowerCase()===key})){status("Already pinned");return}
+    pins.unshift({name:p.name||"Pin",lat:+p.lat,lon:+p.lon,cat:p.cat||"other",note:p.note||"",at:Date.now()});
+    savePins(pins);renderPins();status("Pinned: "+(p.name||"place"));
+  }
+  function card(it,kind){
     var dist=it.dist!=null?'<span class="nd-dist">'+fmt(it.dist)+"</span>":"";
     var addr=it.address?'<p class="nd-addr">'+esc(it.address)+"</p>":"";
-    var osm="https://www.openstreetmap.org/?mlat="+it.lat+"&mlon="+it.lon+"#map=17/"+it.lat+"/"+it.lon;
-    var gmap="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((it.name||"")+" "+it.lat+","+it.lon);
     return '<article class="nd-card"><div class="nd-card-top"><strong class="nd-name">'+esc(it.name||"Unnamed")+"</strong>"+dist+"</div>"+addr+
-      '<div class="nd-actions"><a class="nd-chip" href="'+osm+'" target="_blank" rel="noopener">OSM</a><a class="nd-chip" href="'+gmap+'" target="_blank" rel="noopener">Maps</a>'+
-      (it.phone?'<a class="nd-chip" href="tel:'+esc(it.phone)+'">'+esc(it.phone)+"</a>":"")+"</div></article>";
+      '<div class="nd-actions"><a class="nd-chip" href="'+mapsGoogle(it.lat,it.lon,it.name)+'" target="_blank" rel="noopener">Google Maps</a>'+
+      '<a class="nd-chip" href="'+osmLink(it.lat,it.lon)+'" target="_blank" rel="noopener">OSM</a>'+
+      (it.phone?'<a class="nd-chip" href="tel:'+esc(it.phone)+'">'+esc(it.phone)+"</a>":"")+
+      '<button type="button" class="nd-chip nd-chip-pin" data-pin-name="'+esc(it.name)+'" data-pin-lat="'+it.lat+'" data-pin-lon="'+it.lon+'" data-pin-cat="'+esc(kind||"other")+'">Pin</button></div></article>';
   }
-  function render(id,items,empty){
+  function render(id,items,empty,kind){
     var el=$(id);if(!el)return;
     if(!items||!items.length){el.innerHTML='<p class="nd-empty">'+esc(empty)+"</p>";return}
-    el.innerHTML=items.map(card).join("");
+    el.innerHTML=items.map(function(it){return card(it,kind)}).join("");
+    el.querySelectorAll("[data-pin-lat]").forEach(function(btn){btn.onclick=function(){pinPlace({name:btn.getAttribute("data-pin-name"),lat:+btn.getAttribute("data-pin-lat"),lon:+btn.getAttribute("data-pin-lon"),cat:btn.getAttribute("data-pin-cat")})}});
   }
   function tags(el){return el.tags||{}}
   function split(els,lat,lon){
@@ -4209,12 +4284,14 @@ window.memeGetCanvas=memeGetCanvas;
     (els||[]).forEach(function(el){
       var t=tags(el),la=el.lat!=null?el.lat:(el.center&&el.center.lat),lo=el.lon!=null?el.lon:(el.center&&el.center.lon);
       if(la==null||lo==null)return;
-      var name=t.name||t["name:en"]||t["name:ar"]||t.brand||"Unnamed";
-      var key=(name+"|"+la.toFixed(4)+"|"+lo.toFixed(4)).toLowerCase();
+      var name=t.name||t["name:en"]||t["name:ar"]||t.brand||el.display_name||"Unnamed";
+      if(el.display_name&&!t.name) name=String(el.display_name).split(",")[0];
+      var key=(name+"|"+Number(la).toFixed(4)).toLowerCase();
       if(seen[key])return;seen[key]=1;
-      var item={name:name,lat:la,lon:lo,dist:hav(lat,lon,la,lo),address:[t["addr:housenumber"],t["addr:street"],t["addr:city"]].filter(Boolean).join(", "),phone:t.phone||t["contact:phone"]||""};
-      if(t.building==="mosque"||(t.amenity==="place_of_worship"&&t.religion==="muslim"))M.push(item);
-      else if(t.shop)G.push(item);
+      var item={name:name,lat:+la,lon:+lo,dist:hav(lat,lon,+la,+lo),address:t["addr:street"]? [t["addr:housenumber"],t["addr:street"],t["addr:city"]].filter(Boolean).join(", "):(el.display_name||""),phone:t.phone||t["contact:phone"]||""};
+      var blob=(name+" "+(el.type||"")+" "+JSON.stringify(t)).toLowerCase();
+      if(t.building==="mosque"||(t.amenity==="place_of_worship"&&t.religion==="muslim")||/mosque|masjid/.test(blob))M.push(item);
+      else if(t.shop||/grocery|butcher|meat|supermarket/.test(blob))G.push(item);
       else F.push(item);
     });
     function s(a){return a.sort(function(x,y){return x.dist-y.dist})}
@@ -4222,110 +4299,134 @@ window.memeGetCanvas=memeGetCanvas;
   }
   function q(lat,lon){
     var r=RADIUS;
-    return "[out:json][timeout:28];("+
+    return "[out:json][timeout:20];("+
       'node["amenity"="place_of_worship"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
       'way["amenity"="place_of_worship"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
       'node["building"="mosque"](around:'+r+","+lat+","+lon+");"+
-      'node["shop"~"supermarket|convenience|butcher|greengrocer"]["diet:halal"](around:'+r+","+lat+","+lon+");"+
       'node["shop"~"supermarket|convenience|butcher"]["name"~"[Hh]alal",i](around:'+r+","+lat+","+lon+");"+
-      'node["amenity"~"restaurant|fast_food|cafe"]["diet:halal"](around:'+r+","+lat+","+lon+");"+
       'node["amenity"~"restaurant|fast_food|cafe"]["name"~"[Hh]alal",i](around:'+r+","+lat+","+lon+");"+
+      'node["amenity"~"restaurant|fast_food|cafe"]["diet:halal"](around:'+r+","+lat+","+lon+");"+
       ");out center tags 40;";
   }
+  function fetchTimeout(url, opts, ms){
+    var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+    var timer=setTimeout(function(){try{ctrl&&ctrl.abort()}catch(e){}}, ms||18000);
+    var o=Object.assign({}, opts||{});
+    if(ctrl) o.signal=ctrl.signal;
+    return fetch(url,o).then(function(r){clearTimeout(timer);return r}, function(e){clearTimeout(timer);throw e});
+  }
   function overpass(lat,lon){
-    var body="data="+encodeURIComponent(q(lat,lon)),i=0;
+    var body="data="+encodeURIComponent(q(lat,lon)), i=0;
     function next(){
-      if(i>=OVERPASS.length)return Promise.reject(new Error("Map directory busy — try Refresh in a moment"));
+      if(i>=OVERPASS.length) return Promise.reject(new Error("overpass-all-failed"));
       var url=OVERPASS[i++];
-      return fetch(url,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body})
+      return fetchTimeout(url,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body},16000)
         .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+        .then(function(j){if(!j||!j.elements)throw new Error("bad json");return j})
         .catch(function(){return next()});
     }
     return next();
   }
+  function nominatimAround(lat,lon){
+    /* Fallback when Overpass hangs — search by keyword near viewbox */
+    var dlt=0.12, dln=0.12;
+    var viewbox=(lon-dln)+","+(lat+dlt)+","+(lon+dln)+","+(lat-dlt);
+    var queries=["mosque","halal grocery","halal restaurant"];
+    return Promise.all(queries.map(function(qq){
+      var url="https://nominatim.openstreetmap.org/search?format=json&limit=8&q="+encodeURIComponent(qq)+"&viewbox="+viewbox+"&bounded=1";
+      return fetchTimeout(url,{headers:{"Accept":"application/json"}},12000)
+        .then(function(r){return r.ok?r.json():[]})
+        .catch(function(){return []});
+    })).then(function(arrs){
+      var els=[];
+      arrs.forEach(function(arr,idx){
+        (arr||[]).forEach(function(x){
+          els.push({lat:+x.lat,lon:+x.lon,display_name:x.display_name,tags:{name:(x.display_name||"").split(",")[0]},type:queries[idx]});
+        });
+      });
+      return {elements:els,source:"nominatim"};
+    });
+  }
+  function applyResults(data,lat,lon){
+    var p=split(data.elements||[],lat,lon);
+    render("nd-list-masjid",p.masjid,"No masjid found nearby.","masjid");
+    render("nd-list-grocery",p.grocery,"No ḥalāl grocery found nearby.","grocery");
+    render("nd-list-food",p.food,"No ḥalāl food found nearby.","food");
+    var n=p.masjid.length+p.grocery.length+p.food.length;
+    status((data.source==="nominatim"?"Fallback search · ":"")+(n?"Found "+n+" places · pin ones you trust":"None in range — use category Maps"));
+  }
   function loadAt(lat,lon,label){
+    lastLoc={lat:lat,lon:lon};
     setLoc(label+" · "+lat.toFixed(4)+", "+lon.toFixed(4));
+    var a=$("nd-osm-browse"); if(a) a.href=osmLink(lat,lon);
     status("Searching OSM within ~12 km…");
     return overpass(lat,lon).then(function(data){
-      var p=split(data.elements||[],lat,lon);
-      render("nd-list-masjid",p.masjid,"No masjid tags nearby in OSM.");
-      render("nd-list-grocery",p.grocery,"No ḥalāl-tagged grocery nearby in OSM.");
-      render("nd-list-food",p.food,"No ḥalāl-tagged restaurants nearby in OSM.");
-      var n=p.masjid.length+p.grocery.length+p.food.length;
-      status(n?"Found "+n+" places · verify ḥalāl locally":"No tagged places in radius — try GPS or another network");
-      try{sessionStorage.setItem("clarity_notes_dir_v2",JSON.stringify({lat:lat,lon:lon,at:Date.now()}))}catch(e){}
-    }).catch(function(e){status(String(e&&e.message||e),true)});
+      applyResults(data,lat,lon);
+      try{sessionStorage.setItem(LOC_KEY,JSON.stringify({lat:lat,lon:lon,at:Date.now()}))}catch(e){}
+    }).catch(function(){
+      status("OSM busy — trying place search fallback…");
+      return nominatimAround(lat,lon).then(function(data){
+        applyResults(data,lat,lon);
+      }).catch(function(e){
+        status("Directory unavailable — use category Maps buttons", true);
+        render("nd-list-masjid",[],"Use 🕌 Masjid · Maps","masjid");
+        render("nd-list-grocery",[],"Use 🛒 Grocery · Maps","grocery");
+        render("nd-list-food",[],"Use 🍽️ Food · Maps","food");
+      });
+    });
   }
   function parseIp(j){
     if(!j)return null;
     if(j.success&&j.latitude!=null)return{lat:+j.latitude,lon:+j.longitude,label:[j.city,j.region,j.country].filter(Boolean).join(", ")};
-    if(j.latitude!=null&&j.longitude!=null)return{lat:+j.latitude,lon:+j.longitude,label:[j.city,j.region,j.country].filter(Boolean).join(", ")||"IP area"};
-    if(j.loc&&typeof j.loc==="string"){var p=j.loc.split(",");return{lat:+p[0],lon:+p[1],label:j.city||"IP area"}}
+    if(j.latitude!=null&&j.longitude!=null)return{lat:+j.latitude,lon:+j.longitude,label:[j.city,j.region,j.country].filter(Boolean).join(", ")||"IP"};
+    if(j.loc){var p=String(j.loc).split(",");return{lat:+p[0],lon:+p[1],label:j.city||"IP"}}
     return null;
   }
   function geoIp(){
     status("Locating via IP…");
-    var endpoints=[
-      "https://ipwho.is/",
-      "https://get.geojs.io/v1/ip/geo.json",
-      "https://ipapi.co/json/"
-    ];
-    var i=0;
+    var endpoints=["https://ipwho.is/","https://get.geojs.io/v1/ip/geo.json","https://ipapi.co/json/"], i=0;
     function tryOne(){
-      if(i>=endpoints.length){
-        status("IP location failed on all providers — try GPS fallback",true);
-        return Promise.resolve();
-      }
-      var url=endpoints[i++];
-      return fetch(url,{credentials:"omit",cache:"no-store"}).then(function(r){
-        if(!r.ok)throw new Error("HTTP "+r.status);
-        return r.json();
-      }).then(function(j){
-        var loc=parseIp(j);
-        if(!loc||isNaN(loc.lat)||isNaN(loc.lon))throw new Error("bad payload");
-        setLoc("IP · "+(loc.label||"area"));
-        return loadAt(loc.lat,loc.lon,"IP · "+(loc.label||"area"));
-      }).catch(function(){return tryOne()});
+      if(i>=endpoints.length){status("IP failed — try GPS",true);return Promise.resolve()}
+      return fetchTimeout(endpoints[i++],{credentials:"omit",cache:"no-store"},10000)
+        .then(function(r){if(!r.ok)throw new Error("bad");return r.json()})
+        .then(function(j){var loc=parseIp(j);if(!loc||isNaN(loc.lat))throw new Error("bad");return loadAt(loc.lat,loc.lon,"IP · "+(loc.label||"area"))})
+        .catch(function(){return tryOne()});
     }
     return tryOne();
   }
   function geoGps(){
     status("Requesting GPS…");
-    if(!navigator.geolocation){status("GPS unavailable — using IP",true);return geoIp()}
-    navigator.geolocation.getCurrentPosition(function(pos){
-      loadAt(pos.coords.latitude,pos.coords.longitude,"GPS");
-    },function(err){
-      status("GPS denied/failed ("+(err&&err.message||"error")+") — IP fallback",true);
-      geoIp();
-    },{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
+    if(!navigator.geolocation){return geoIp()}
+    navigator.geolocation.getCurrentPosition(function(pos){loadAt(pos.coords.latitude,pos.coords.longitude,"GPS")},function(){status("GPS failed — IP",true);geoIp()},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
   }
   function bind(){
     var root=$("notes-local-directory");
-    if(!root||root.__nd2)return;
-    root.__nd2=true;
-    var ip=$("nd-btn-ip"),gps=$("nd-btn-gps"),ref=$("nd-btn-refresh");
-    if(ip)ip.onclick=function(){geoIp()};
-    if(gps)gps.onclick=function(){geoGps()};
-    if(ref)ref.onclick=function(){
-      try{var o=JSON.parse(sessionStorage.getItem("clarity_notes_dir_v2")||"{}");if(o.lat!=null)return loadAt(o.lat,o.lon,"Refresh")}catch(e){}
+    if(!root||root.__nd4)return; root.__nd4=true;
+    if($("nd-btn-ip"))$("nd-btn-ip").onclick=function(){geoIp()};
+    if($("nd-btn-gps"))$("nd-btn-gps").onclick=function(){geoGps()};
+    if($("nd-btn-refresh"))$("nd-btn-refresh").onclick=function(){
+      try{var o=JSON.parse(sessionStorage.getItem(LOC_KEY)||"{}");if(o.lat!=null)return loadAt(o.lat,o.lon,"Refresh")}catch(e){}
       geoIp();
     };
-    /* default: IP first */
-    setTimeout(geoIp,300);
+    var row=$("nd-cat-row");
+    if(row) row.querySelectorAll(".nd-cat[data-q]").forEach(function(btn){
+      btn.onclick=function(){var q=btn.getAttribute("data-q");w.open(mapsGoogleQuery(q,lastLoc&&lastLoc.lat,lastLoc&&lastLoc.lon),"_blank","noopener")};
+    });
+    if($("nd-pin-save"))$("nd-pin-save").onclick=function(){
+      var name=($("nd-pin-name")&&$("nd-pin-name").value||"").trim();
+      if(!name){status("Enter a name",true);return}
+      if(!lastLoc){status("Locate first",true);return}
+      pinPlace({name:name,lat:lastLoc.lat,lon:lastLoc.lon,cat:($("nd-pin-cat")&&$("nd-pin-cat").value)||"other",note:($("nd-pin-note")&&$("nd-pin-note").value)||""});
+    };
+    renderPins();
+    setTimeout(geoIp,250);
   }
-  function boot(){
-    var tab=(d.body&&d.body.getAttribute("data-active-tab"))||"";
-    if(tab&&tab!=="notes")return;
-    bind();
-  }
-  d.addEventListener("clarity:tab-mounted",function(ev){
-    var t=(ev&&ev.detail&&ev.detail.tab)||"";
-    if(!t||t==="notes")setTimeout(bind,80);
-  });
-  if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",function(){setTimeout(boot,50)});
-  else setTimeout(boot,50);
+  d.addEventListener("clarity:tab-mounted",function(ev){var t=(ev&&ev.detail&&ev.detail.tab)||"";if(!t||t==="notes")setTimeout(bind,80)});
+  if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",function(){setTimeout(bind,50)});
+  else setTimeout(bind,50);
 })(window,document);
 </script>
+
 
 </article>
 
