@@ -12,6 +12,16 @@
   var RUN_INLINE = true; // set false if a tab ever ships untrusted remote HTML
   var externalLoaded = {};
 
+  function syntaxSafe(code) {
+    try {
+      new Function(code);
+      return true;
+    } catch (e) {
+      try { console.warn("[mount-fortify] skip bad inline", e && e.message); } catch (x) {}
+      return false;
+    }
+  }
+
   function sanitizeTabHtml(html) {
     html = String(html || "");
     /* Drop leading junk before DOCTYPE / html */
@@ -84,6 +94,7 @@
             (host || d.body).appendChild(s);
           } else if (RUN_INLINE) {
             var code = old.textContent || old.innerHTML || "";
+            if (!syntaxSafe(code)) { resolve(); return; }
             s.textContent = "try{\n" + code + "\n}catch(e){try{console.warn('[mount-inline]',e)}catch(x){}}";
             try {
               (host || d.body).appendChild(s);

@@ -13,7 +13,7 @@
   }
   if (!roomOk()) return;
   if (w.__COMPANION_REMINDER_STABILIZE_V1__) return;
-  w.__COMPANION_REMINDER_STABILIZE_V1__ = "20261208SEAL1";
+  w.__COMPANION_REMINDER_STABILIZE_V1__ = "20261208SEAL2";
 
   function mount() {
     return d.getElementById("cs-mount");

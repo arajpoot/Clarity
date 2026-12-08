@@ -14,7 +14,7 @@
   }
   if (!roomOk()) return;
   if (w.__COMPANION_TAB_SANDBOX_V1__) return;
-  w.__COMPANION_TAB_SANDBOX_V1__ = "20261208SEAL1";
+  w.__COMPANION_TAB_SANDBOX_V1__ = "20261208SEAL2";
 
   var TAB_FAILS = {};
   var MAX_FAILS = 2;
@@ -193,23 +193,47 @@
     return true;
   }
 
+  function mountHasTabBody() {
+    try {
+      var m = mountEl();
+      if (!m) return false;
+      return !!(
+        m.querySelector("[data-cs-tab-body]") ||
+        m.querySelector("#rp-root") ||
+        m.querySelector("[data-cs-mounted]") ||
+        m.querySelector(".cs-foundation-hero") ||
+        (m.innerHTML && m.innerHTML.length > 800)
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
   /** Global error fence — only when Companion is the active room */
   function installErrorFence() {
-    if (w.__COMPANION_ERROR_FENCE__) return;
-    w.__COMPANION_ERROR_FENCE__ = true;
+    if (w.__COMPANION_ERROR_FENCE_SEAL2__) return;
+    w.__COMPANION_ERROR_FENCE_SEAL2__ = true;
     var last = 0;
+    function note(tab, msg) {
+      /* Syntax / third-party noise must not unmount a healthy tab */
+      if (/ResizeObserver|Script error\.|cloudflare|Invalid left-hand side|Unexpected token|SyntaxError/i.test(msg)) {
+        if (mountHasTabBody()) return;
+      }
+      recordFail(tab, new Error(msg));
+      /* Never replace live content with plaque if body is present */
+      if (mountHasTabBody()) return;
+      if ((TAB_FAILS[tab] || 0) >= MAX_FAILS) showFault(tab, new Error(msg));
+    }
     w.addEventListener("error", function (ev) {
       try {
         if (!roomOk()) return;
         var now = Date.now();
-        if (now - last < 400) return;
+        if (now - last < 600) return;
         last = now;
         var tab = d.body.getAttribute("data-active-tab") || "tab";
         var msg = (ev && (ev.message || (ev.error && ev.error.message))) || "script error";
-        /* ignore noise */
         if (/ResizeObserver|Script error\.|cloudflare/i.test(msg)) return;
-        recordFail(tab, new Error(msg));
-        if ((TAB_FAILS[tab] || 0) >= MAX_FAILS) showFault(tab, new Error(msg));
+        note(tab, msg);
       } catch (e) {}
     });
     w.addEventListener("unhandledrejection", function (ev) {
@@ -219,8 +243,7 @@
         var reason = ev && ev.reason;
         var msg = reason && (reason.message || String(reason));
         if (!msg || /cloudflare/i.test(msg)) return;
-        recordFail(tab, new Error(msg));
-        if ((TAB_FAILS[tab] || 0) >= MAX_FAILS) showFault(tab, new Error(msg));
+        note(tab, msg);
       } catch (e) {}
     });
   }
