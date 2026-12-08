@@ -14,7 +14,7 @@
   }
   if (!roomOk()) return;
   if (w.__COMPANION_HOUSEKEEP_V2__) return;
-  w.__COMPANION_HOUSEKEEP_V2__ = "20261202HK2";
+  w.__COMPANION_HOUSEKEEP_V2__ = "20261208STICKY2";
   w.__COMPANION_HOUSEKEEP_V1__ = "20261202HK2"; /* supersede */
 
   var TAB_KEYS = ["clarity_companion_tab_v1", "clarity_active_tab", "cu_companion_tab_v1"];
@@ -187,11 +187,22 @@
     }, 40);
     setTimeout(function () {
       var t = readTab();
-      if (t && w.ClarityCompanionShell && typeof w.ClarityCompanionShell.mountTab === "function") {
-        try {
-          w.ClarityCompanionShell.mountTab(t);
-        } catch (e) {}
-      }
+      if (!t || !w.ClarityCompanionShell || typeof w.ClarityCompanionShell.mountTab !== "function") return;
+      try {
+        var m = d.getElementById("cs-mount");
+        var wrap = m && m.querySelector("[data-cs-mounted]");
+        var have = wrap && wrap.getAttribute("data-cs-mounted");
+        var active = (d.body && d.body.getAttribute("data-active-tab")) || "";
+        /* STICKY2: do not remount reminder over a healthy non-reminder tab */
+        if (have && have === active && m && (m.innerHTML || "").length > 400) {
+          if (t !== have && t === "reminder") {
+            writeTab(have);
+            return;
+          }
+          if (t === have) return;
+        }
+        w.ClarityCompanionShell.mountTab(t);
+      } catch (e) {}
     }, 350);
   }
 

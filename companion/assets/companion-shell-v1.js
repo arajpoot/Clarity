@@ -358,7 +358,7 @@
     getPath: getPath,
     setPath: setPath,
     persistTab: persistTab,
-    version: "20261208STICKY1"
+    version: "20261208STICKY2"
   };
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();

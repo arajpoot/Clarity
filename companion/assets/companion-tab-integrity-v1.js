@@ -1,26 +1,76 @@
-/*! companion-tab-integrity-v1 · Phase 1 (no const tabKeys)
- * Bottom nav ↔ tab panels. Companion room only.
+/*! companion-tab-integrity-v1 · Phase 1 + STICKY2
+ * Bottom nav ↔ panels when present. Does NOT override ClarityCompanionShell mount.
+ * Educational only — not a fatwa · Companion only
  */
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_COMPANION_TAB_INTEGRITY_V1__) return;
-  w.__CLARITY_COMPANION_TAB_INTEGRITY_V1__ = true;
+  w.__CLARITY_COMPANION_TAB_INTEGRITY_V1__ = "20261208STICKY2";
+
+  var VALID = { reminder: 1, reality: 1, reflection: 1, action: 1, notes: 1, about: 1 };
+  var KEYS = ["clarity_companion_tab_v1", "clarity_active_tab", "cu_companion_tab_v1"];
 
   function roomOk() {
     try {
       var p = (w.location && w.location.pathname) || "";
       return p.indexOf("/companion") === 0;
-    } catch (e) { return false; }
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function shellOwns() {
+    return !!(w.ClarityCompanionShell && typeof w.ClarityCompanionShell.mountTab === "function");
+  }
+
+  function writeAll(id) {
+    id = String(id || "").toLowerCase();
+    if (!VALID[id]) return;
+    KEYS.forEach(function (k) {
+      try {
+        localStorage.setItem(k, id);
+        sessionStorage.setItem(k, id);
+      } catch (e) {}
+    });
+    try {
+      d.body.setAttribute("data-active-tab", id);
+    } catch (e2) {}
+  }
+
+  function readPreferred() {
+    try {
+      var u = new URL(w.location.href);
+      var q = (u.searchParams.get("tab") || "").toLowerCase();
+      if (VALID[q]) return q;
+    } catch (e0) {}
+    try {
+      var h = (w.location.hash || "").replace(/^#/, "").toLowerCase();
+      if (h.indexOf("/") >= 0) h = h.split("/").pop();
+      if (VALID[h]) return h;
+    } catch (e1) {}
+    try {
+      var b = (d.body && d.body.getAttribute("data-active-tab")) || "";
+      if (VALID[b]) return b;
+    } catch (e2) {}
+    for (var i = 0; i < KEYS.length; i++) {
+      try {
+        var v = sessionStorage.getItem(KEYS[i]) || localStorage.getItem(KEYS[i]);
+        if (v && VALID[v]) return v;
+      } catch (e3) {}
+    }
+    return "";
   }
 
   function ensureSwitchTab() {
     if (typeof w.switchTab === "function" && w.switchTab.__fromCore) return;
-    /* only install soft switchTab if core has not replaced yet */
-    if (typeof w.switchTab === "function") return;
+    if (typeof w.switchTab === "function" && w.switchTab.__sticky2) return;
+    var prev = typeof w.switchTab === "function" ? w.switchTab : null;
     w.switchTab = function (id) {
-      id = String(id || "reminder").replace(/^tab-/, "");
+      id = String(id || "reminder").replace(/^tab-/, "").toLowerCase();
+      if (!VALID[id]) id = "reminder";
+      writeAll(id);
       d.querySelectorAll(".tab-panel").forEach(function (t) {
-        var on = (t.id === "tab-" + id) || (t.getAttribute("data-rrra-hub") === id);
+        var on = t.id === "tab-" + id || t.getAttribute("data-rrra-hub") === id;
         t.classList.toggle("active", on);
         t.style.display = on ? "block" : "none";
         t.setAttribute("aria-hidden", on ? "false" : "true");
@@ -29,8 +79,20 @@
         var t = b.getAttribute("data-tab") || b.getAttribute("data-rrra-nav");
         b.classList.toggle("active", t === id);
       });
-      try { localStorage.setItem("clarity_active_tab", id); } catch (e) {}
+      /* Prefer modern shell when present — never only legacy panels */
+      if (shellOwns()) {
+        try {
+          w.ClarityCompanionShell.mountTab(id);
+          return;
+        } catch (e) {}
+      }
+      if (prev && prev !== w.switchTab) {
+        try {
+          prev(id);
+        } catch (e2) {}
+      }
     };
+    w.switchTab.__sticky2 = true;
   }
 
   function bindNav() {
@@ -53,8 +115,9 @@
   }
 
   function showDefault() {
-    var id = "reminder";
-    try { id = localStorage.getItem("clarity_active_tab") || "reminder"; } catch (e) {}
+    /* STICKY2: when shell owns routing, do not force reminder */
+    if (shellOwns()) return;
+    var id = readPreferred() || "reminder";
     ensureSwitchTab();
     if (typeof w.switchTab === "function") w.switchTab(id);
   }

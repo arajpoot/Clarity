@@ -1,17 +1,17 @@
-/*! companion-reflection-noise-diet-v1 · quiet cross-module noise on Reflection
- * Educational only — not a fatwa · Companion Reflection only
+/*! companion-reflection-noise-diet-v1 · STICKY2
+ * Quiet cross-module noise on Reflection · Companion only · not a fatwa
  */
 (function (w, d) {
   "use strict";
   if (w.__COMPANION_REFLECTION_NOISE_DIET_V1__) return;
-  w.__COMPANION_REFLECTION_NOISE_DIET_V1__ = "20261208R1";
+  w.__COMPANION_REFLECTION_NOISE_DIET_V1__ = "20261208STICKY2";
 
   function root() {
     return d.getElementById("cs-mount") || d;
   }
 
   function fold(el, summary) {
-    if (!el || el.closest && el.closest("details.cs-noise-fold")) return;
+    if (!el || (el.closest && el.closest("details.cs-noise-fold"))) return;
     var det = d.createElement("details");
     det.className = "cs-noise-fold";
     det.setAttribute("data-noise-runtime", "1");
@@ -31,14 +31,23 @@
     var tab = (d.body && d.body.getAttribute("data-active-tab")) || "";
     if (tab && tab !== "reflection") return;
 
-    /* tajweed card is cross-module — keep collapsed unless user opens */
     var tj = r.querySelector("#tajweed-live-card");
     if (tj && !tj.closest("details")) fold(tj, "Daily tajweed (optional · Action/Craft)");
 
-    /* path notes open stacks — close them */
     r.querySelectorAll("details").forEach(function (det) {
       var lab = (det.querySelector("summary") && det.querySelector("summary").textContent) || "";
       if (/path notes/i.test(lab)) det.open = false;
+    });
+
+    /* Deduplicate identical path-notes summaries */
+    var seen = {};
+    r.querySelectorAll("details").forEach(function (det) {
+      var lab = ((det.querySelector("summary") && det.querySelector("summary").textContent) || "").trim();
+      if (!/path notes/i.test(lab)) return;
+      if (seen[lab]) {
+        det.setAttribute("hidden", "true");
+        det.style.display = "none";
+      } else seen[lab] = 1;
     });
   }
 
@@ -47,4 +56,5 @@
     if (!t || t === "reflection") setTimeout(diet, 60);
   });
   setTimeout(diet, 400);
+  setTimeout(diet, 1200);
 })(window, document);
