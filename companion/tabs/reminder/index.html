@@ -1,33 +1,9 @@
-
-
-
-
-
-
-
-
-
-<script id="quiz-seeker-once-js">
-(function(d){
-  function once(){
-    var keep = d.getElementById("quiz-seeker-advance");
-    if (!keep) return;
-    var root = d.getElementById("fiqh-quiz-card") || d;
-    root.querySelectorAll(".quiz-seeker-card").forEach(function(el){
-      if (el !== keep) { try { el.remove(); } catch(e){ el.style.display="none"; } }
-    });
-  }
-  [0,200,600].forEach(function(ms){ setTimeout(once, ms); });
-  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(once, 80); });
-})(document);
-</script>
-
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder">
+<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="clarity-build" content="CM01-REMINDER-LIVE-GREEN"/>
+<meta name="clarity-build" content="CM01-REMINDER-SEAL1"/>
 <title>Reminder · Companion · Clarity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -634,6 +610,22 @@ section.cs-plaque{margin-bottom:.65rem}
 
 </head>
 <body class="cs-rich-tab" data-cs-tab="reminder" data-peak-inline="1">
+<!-- relocated pre-doctype scripts -->
+<script id="quiz-seeker-once-js">
+(function(d){
+  function once(){
+    var keep = d.getElementById("quiz-seeker-advance");
+    if (!keep) return;
+    var root = d.getElementById("fiqh-quiz-card") || d;
+    root.querySelectorAll(".quiz-seeker-card").forEach(function(el){
+      if (el !== keep) { try { el.remove(); } catch(e){ el.style.display="none"; } }
+    });
+  }
+  [0,200,600].forEach(function(ms){ setTimeout(once, ms); });
+  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(once, 80); });
+})(document);
+</script>
+
 <article data-cs-tab-body data-tab="reminder" class="cs-rich-tab cs-rich-reminder">
 
 <style id="reminder-mount-vis-v1">
@@ -3534,3 +3526,5 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 })();
 </script>
 </article><!-- /data-cs-tab-body -->
+</body>
+</html>
