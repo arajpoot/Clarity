@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME1">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME2">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -1669,6 +1669,316 @@ label.meme-field{display:none!important}
     <button type="button" class="btn primary" id="meme-hard-png">⬇ Download PNG</button>
   </div>
 </div>
+
+<script id="notes-meme-paint-fix-v1">
+/*! Notes meme paint fix · Surprise size · scenes · duʿā · size pills */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_PAINT_FIX_V1__) return;
+  w.__NOTES_MEME_PAINT_FIX_V1__ = "20261208MEME2";
+
+  function ensurePools() {
+    w.MEME_BG_POOLS = w.MEME_BG_POOLS || {};
+    var defaults = {
+      nature: [
+        "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80",
+        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80",
+        "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80"
+      ],
+      flowers: [
+        "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200&q=80",
+        "https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=1200&q=80"
+      ],
+      holy: [
+        "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1200&q=80",
+        "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1200&q=80"
+      ],
+      spirit: [
+        "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80",
+        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&q=80"
+      ],
+      night: [
+        "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1200&q=80",
+        "https://images.unsplash.com/photo-1507400492013-162706c8c05e?w=1200&q=80"
+      ],
+      water: [
+        "https://images.unsplash.com/photo-1505144808419-1957a94ca61e?w=1200&q=80",
+        "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=1200&q=80"
+      ],
+      dynamic: [
+        "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=80"
+      ]
+    };
+    Object.keys(defaults).forEach(function (k) {
+      if (!w.MEME_BG_POOLS[k] || !w.MEME_BG_POOLS[k].length) w.MEME_BG_POOLS[k] = defaults[k];
+    });
+  }
+
+  function ensureState() {
+    w.memeState = w.memeState || {};
+    var s = w.memeState;
+    if (s.fontSize == null || !isFinite(s.fontSize)) s.fontSize = 36;
+    if (s.topSize == null) s.topSize = s.fontSize;
+    if (s.midSize == null) s.midSize = s.fontSize;
+    if (s.bottomSize == null) s.bottomSize = Math.max(18, Math.round(s.fontSize * 0.85));
+    if (s.outline == null) s.outline = 4;
+    if (s.topY == null) s.topY = 0.18;
+    if (s.midY == null) s.midY = 0.5;
+    if (s.bottomY == null) s.bottomY = 0.82;
+    if (!s.ratio) s.ratio = "16:9";
+    if (!s.style) s.style = "outline";
+    if (!s.grade) s.grade = "none";
+  }
+
+  function syncSizeUI(n) {
+    n = Math.max(14, Math.min(72, parseInt(n, 10) || 36));
+    var s = w.memeState;
+    s.fontSize = n;
+    s.topSize = n;
+    s.midSize = n;
+    s.bottomSize = Math.max(16, Math.round(n * 0.85));
+    var el = d.getElementById("meme-size");
+    if (el) el.value = String(n);
+    var lab = d.getElementById("meme-size-val");
+    if (lab) lab.textContent = String(n);
+  }
+
+  function paint() {
+    ensureState();
+    try {
+      if (typeof w.memePositionBoxes === "function") w.memePositionBoxes();
+    } catch (e) {}
+    try {
+      if (typeof w.memeDraw === "function") w.memeDraw();
+    } catch (e2) {
+      console.warn("memeDraw", e2);
+    }
+  }
+
+  /* Wrap memeOnSize so slider always paints */
+  var prevOnSize = w.memeOnSize;
+  w.memeOnSize = function (v) {
+    ensureState();
+    var n = parseInt(v, 10) || 36;
+    if (typeof prevOnSize === "function") {
+      try {
+        prevOnSize(n);
+      } catch (e) {}
+    }
+    syncSizeUI(n);
+    paint();
+  };
+
+  /* Robust Surprise me — size + text + draw always */
+  w.memeSurpriseMe = function () {
+    ensurePools();
+    ensureState();
+    var ratios = ["16:9", "4:5", "1:1", "9:16", "4:3"];
+    var grades = ["night", "warm", "mist", "parchment", "none"];
+    var styles = ["gold", "outline", "glass", "soft", "ink"];
+    var fonts = ["serif", "impact", "arabic", "sans"];
+    var packs = [
+      { top: "If I die tonight…", mid: "What light have I sent ahead?", bottom: "— Clarity" },
+      { top: "The grave is a long stay", mid: "Send light before you arrive", bottom: "Qur'an · Sunnah" },
+      { top: "Speak good — or remain silent", mid: "Whoever believes in Allah and the Last Day", bottom: "Bukhari · Muslim" },
+      { top: "Hasbiyallahu wa ni'mal-wakil", mid: "Allah is sufficient for us", bottom: "Qur'an 3:173" },
+      { top: "A small deed, done always", mid: "Is more beloved than a burst that dies", bottom: "Bukhari · Muslim" },
+      { top: "Lower the wing of mercy", mid: "To your parents — even if it is hard", bottom: "Qur'an 17:24" },
+      { top: "Rabbana atina fid-dunya hasanah", mid: "Wa fil-akhirati hasanah wa qina adhaban-nar", bottom: "Qur'an 2:201" }
+    ];
+    var r = ratios[Math.floor(Math.random() * ratios.length)];
+    var g = grades[Math.floor(Math.random() * grades.length)];
+    var s = styles[Math.floor(Math.random() * styles.length)];
+    var f = fonts[Math.floor(Math.random() * fonts.length)];
+    var pick = packs[Math.floor(Math.random() * packs.length)];
+    var base = 34 + Math.floor(Math.random() * 8); /* 34–41 readable */
+
+    w.memeState.ratio = r;
+    w.memeState.grade = g;
+    w.memeState.style = s;
+    w.memeState.font = f;
+    w.memeState.top = pick.top;
+    w.memeState.mid = pick.mid;
+    w.memeState.bottom = pick.bottom;
+    w.memeState.topY = 0.16;
+    w.memeState.midY = 0.48;
+    w.memeState.bottomY = 0.8;
+    w.memeState.outline = 4;
+    syncSizeUI(base);
+
+    var ti = d.getElementById("meme-top-input");
+    var mi = d.getElementById("meme-mid-input");
+    var bi = d.getElementById("meme-bottom-input");
+    if (ti) ti.value = pick.top;
+    if (mi) mi.value = pick.mid;
+    if (bi) bi.value = pick.bottom;
+
+    var re = d.getElementById("meme-ratio");
+    if (re) re.value = r;
+    var ge = d.getElementById("meme-grade");
+    if (ge) ge.value = g;
+    var se = d.getElementById("meme-style");
+    if (se) se.value = s;
+    var fe = d.getElementById("meme-font");
+    if (fe) {
+      try {
+        fe.value = f;
+      } catch (e) {}
+    }
+    var pe = d.getElementById("meme-platform");
+    if (pe) {
+      try {
+        pe.value = r;
+      } catch (e2) {}
+    }
+
+    try {
+      if (typeof w.memeSetRatio === "function") w.memeSetRatio(r);
+    } catch (e3) {}
+    try {
+      if (typeof w.memeSetGrade === "function") w.memeSetGrade(g);
+    } catch (e4) {}
+    try {
+      if (typeof w.memeSetStyle === "function") w.memeSetStyle(s);
+    } catch (e5) {}
+    try {
+      if (typeof w.memeSetFont === "function") w.memeSetFont(f);
+    } catch (e6) {}
+
+    /* Force sizes again after ratio (ratio handlers sometimes reset) */
+    syncSizeUI(base);
+    paint();
+
+    /* Background after text is on canvas */
+    setTimeout(function () {
+      try {
+        if (typeof w.memeFetchBg === "function" && Math.random() > 0.25) {
+          var cats = ["nature", "night", "spirit", "holy", "water"];
+          w.memeFetchBg(cats[Math.floor(Math.random() * cats.length)]);
+        } else {
+          var pairs = [
+            ["#0f4c3a", "#1a2a22"],
+            ["#1a2830", "#0c1410"],
+            ["#3d2a0a", "#1a1208"]
+          ];
+          var p = pairs[Math.floor(Math.random() * pairs.length)];
+          w.memeState.blankColor1 = p[0];
+          w.memeState.blankColor2 = p[1];
+          w.memeState.img = null;
+          paint();
+        }
+      } catch (e7) {
+        paint();
+      }
+    }, 40);
+
+    /* Status line if present */
+    var st = d.getElementById("meme-fetch-status");
+    if (st) st.textContent = "Surprise · " + r + " · size " + base;
+  };
+
+  /* Duʿā apply always paints */
+  var prevGreet = w.memeApplyGreetingToCanvas;
+  w.memeApplyGreetingToCanvas = function (pack, withFlowers) {
+    ensureState();
+    if (typeof prevGreet === "function") {
+      try {
+        prevGreet(pack, withFlowers);
+      } catch (e) {}
+    }
+    if (pack) {
+      w.memeState.top = pack.top || w.memeState.top || "";
+      w.memeState.mid = pack.mid || w.memeState.mid || "";
+      w.memeState.bottom = (pack.bottom || "") + (pack.ameen ? "\n" + pack.ameen : "");
+      if (!w.memeState.fontSize) syncSizeUI(36);
+    }
+    setTimeout(paint, 30);
+    if (withFlowers && typeof w.memeFetchBg === "function") {
+      setTimeout(function () {
+        try {
+          w.memeFetchBg("flowers");
+        } catch (e) {}
+      }, 80);
+    }
+  };
+
+  /* Scene chips: rebind + ensure pools */
+  function bindScenes() {
+    ensurePools();
+    d.querySelectorAll(".meme-scene-chip[onclick], [data-nfc-bg]").forEach(function (btn) {
+      if (btn.__paintBound) return;
+      btn.__paintBound = true;
+      btn.addEventListener(
+        "click",
+        function () {
+          ensurePools();
+          var kind =
+            btn.getAttribute("data-nfc-bg") ||
+            (String(btn.getAttribute("onclick") || "").match(/memeFetchBg\('([^']+)'\)/) || [])[1];
+          if (kind && typeof w.memeFetchBg === "function") {
+            setTimeout(function () {
+              try {
+                paint();
+              } catch (e) {}
+            }, 200);
+          }
+        },
+        true
+      );
+    });
+    /* Outline / size inputs */
+    var size = d.getElementById("meme-size");
+    if (size && !size.__paintBound) {
+      size.__paintBound = true;
+      size.addEventListener("input", function () {
+        w.memeOnSize(size.value);
+      });
+      size.addEventListener("change", function () {
+        w.memeOnSize(size.value);
+      });
+    }
+    var out = d.getElementById("meme-outline");
+    if (out && !out.__paintBound) {
+      out.__paintBound = true;
+      out.addEventListener("input", function () {
+        ensureState();
+        w.memeState.outline = parseInt(out.value, 10) || 0;
+        var ol = d.getElementById("meme-outline-val");
+        if (ol) ol.textContent = String(w.memeState.outline);
+        paint();
+      });
+    }
+  }
+
+  /* Wrap memeFetchBg to paint after image load */
+  function wrapFetch() {
+    if (!w.memeFetchBg || w.memeFetchBg.__paintWrapped) return;
+    var prev = w.memeFetchBg;
+    w.memeFetchBg = function (kind) {
+      ensurePools();
+      var ret = prev.apply(this, arguments);
+      setTimeout(paint, 300);
+      setTimeout(paint, 900);
+      return ret;
+    };
+    w.memeFetchBg.__paintWrapped = true;
+  }
+
+  function boot() {
+    ensurePools();
+    ensureState();
+    bindScenes();
+    wrapFetch();
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 100); });
+  else setTimeout(boot, 100);
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = (ev && ev.detail && ev.detail.tab) || "";
+    if (!tab || tab === "notes") setTimeout(boot, 120);
+  });
+})(window, document);
+</script>
+
 <section class="cs-plaque" id="notes-doors" data-path-min="seeker">
   <h2 class="cs-plaque-title">Open elsewhere</h2>
   <p class="lead">Same tools, quieter Notes.</p>
@@ -1885,7 +2195,7 @@ function memeAutoScaleText(){
       var p = document.getElementById("meme-platform");
       if (r) r.value = "16:9";
       if (p) p.value = "16:9";
-      if (typeof memeSetRatio === "function") memeSetRatio("16:9");
+      if (typeof memeSetRatio === "function" && !(window.memeState && memeState.top)) memeSetRatio("16:9");
     } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(bootRatio, 200); });
