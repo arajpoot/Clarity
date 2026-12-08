@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME3">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME4">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -1463,6 +1463,53 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 </section>
 <section id="meme-section" class="cs-plaque meme-atelier-live" data-module="notes-meme-studio" data-isolated="1" data-path-min="seeker" data-notes-section="meme-studio" data-upgrade-isolate="1" aria-label="Meme Studio">
 
+<style id="notes-meme-studio-stable-css">
+/* Fortified Meme Studio — scroll-stable canvas · isolated */
+#meme-section[data-module="notes-meme-studio"] .meme-stage-wrap,
+#meme-section #meme-stage-wrap {
+  position: relative !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  transform: none !important;
+  -webkit-overflow-scrolling: auto;
+  contain: layout style;
+}
+#meme-section .meme-stage,
+#meme-section #meme-stage {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 800px !important;
+  margin: 0 auto !important;
+  transform: none !important;
+  touch-action: pan-y !important;
+  user-select: none;
+  aspect-ratio: 16 / 9;
+  background: #0a1210;
+}
+#meme-section #meme-canvas,
+#meme-section .meme-stage canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+  transform: none !important;
+  vertical-align: top;
+}
+/* Preview zoom applies to wrap scale factor via zoom property (no layout shift on scroll) */
+#meme-section .meme-stage-wrap[data-zoom] {
+  zoom: var(--meme-zoom, 1);
+}
+@supports not (zoom: 1) {
+  #meme-section .meme-stage-wrap[data-zoom] {
+    /* no transform scale — avoid scroll jitter */
+  }
+}
+</style>
+
+
 <h2 data-i18n="meme_title">🎨 Meme Studio</h2>
 <p id="meme-fetch-status" class="panel-note" aria-live="polite" style="font-size:.82rem;min-height:1.2em;margin:.35rem 0;color:var(--gold,#c9a227)"></p>
 
@@ -2352,8 +2399,7 @@ function memeCanvasScale(v){
   var stage = document.getElementById("meme-stage") || document.querySelector(".meme-stage");
   if (stage) {
     stage.style.transformOrigin = "center top";
-    if (n === 100) stage.style.transform = "none";
-    else stage.style.transform = "scale(" + (n / 100) + ")";
+    if (n === 100) stage.style.transform = "none"; /* scale disabled — use fortify zoom */
   }
 }
 function memeAutoScaleText(){
@@ -3593,7 +3639,7 @@ function memeCopyPng(){
     }, "image/png");
   } else memeDownload();
 }
-window.memeDownload=memeDownload;
+/* keep prior memeDownload */
 window.memeSharePng=memeSharePng;
 window.memeCopyPng=memeCopyPng;
 window.memeGetCanvas=memeGetCanvas;
@@ -4082,8 +4128,8 @@ window.memeGetCanvas=memeGetCanvas;
     }
   }
 
-  w.memeHardDownload = hardDownload;
-  w.memeDownload = hardDownload;
+  /* neutralized late memeHardDownload=hardDownload */
+  /* neutralized late memeDownload=hardDownload */
 
   function composeShareText(){
     sanitizeGreetingLayers();
@@ -4398,7 +4444,7 @@ window.memeGetCanvas=memeGetCanvas;
       setTimeout(function(){ try{ URL.revokeObjectURL(url);}catch(e){} }, 8000);
     }catch(e){ hardDownload(); }
   }
-  w.memeDownload=hardDownload;
+  /* neutralized late memeDownload=hardDownload */
   w.memeSharePng=hardShare;
   w.memeCopyPng=function(){
     var canvas=canvasEl(); if(!canvas) return;
@@ -4556,7 +4602,7 @@ window.memeGetCanvas=memeGetCanvas;
       forceAnchor(baked.toDataURL("image/png"),filename); status("PNG saved");
     }catch(err){ status("Export blocked — try Blank then Download"); }
   }
-  w.memeHardDownload=hardDownload; w.memeDownload=hardDownload;
+  /* neutralized late memeHardDownload=hardDownload */ /* neutralized late memeDownload=hardDownload */
 
   function setLayers(ar,en,ref,kind){
     if(w.memeState){ w.memeState._contentKind=kind||"verse"; w.memeState.top=ar||""; w.memeState.mid=en||"";
@@ -5170,4 +5216,325 @@ window.memeGetCanvas=memeGetCanvas;
 
 
 </body>
+
+<script id="notes-meme-studio-fortify">
+/*! Notes Meme Studio FORTIFY · last-wins download · stable canvas · X+auto-scale */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_FORTIFY_V1__) return;
+  w.__NOTES_MEME_FORTIFY_V1__ = "20261208MEME4";
+
+  function $(id) { return d.getElementById(id); }
+  function status(msg) {
+    var el = $("meme-fetch-status");
+    if (el) el.textContent = msg || "";
+  }
+  function getCanvas() {
+    return $("meme-canvas") || d.querySelector("#meme-section canvas") || d.querySelector("#meme-stage canvas");
+  }
+  function redraw() {
+    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch (e) {}
+  }
+  function ensureState() {
+    w.memeState = w.memeState || {};
+    var s = w.memeState;
+    if (!isFinite(s.fontSize)) s.fontSize = 36;
+    if (s.topSize == null) s.topSize = s.fontSize;
+    if (s.midSize == null) s.midSize = s.fontSize;
+    if (s.bottomSize == null) s.bottomSize = Math.max(18, Math.round(s.fontSize * 0.85));
+    if (s.topY == null) s.topY = 0.18;
+    if (s.midY == null) s.midY = 0.5;
+    if (s.bottomY == null) s.bottomY = 0.82;
+    if (s.outline == null) s.outline = 4;
+    if (!s.ratio) s.ratio = "16:9";
+  }
+  function layers() {
+    ensureState();
+    var s = w.memeState;
+    var top = s.top, mid = s.mid, bot = s.bottom;
+    if ($("meme-top-input") && $("meme-top-input").value) top = $("meme-top-input").value;
+    if ($("meme-mid-input") && $("meme-mid-input").value) mid = $("meme-mid-input").value;
+    if ($("meme-bottom-input") && $("meme-bottom-input").value) bot = $("meme-bottom-input").value;
+    if ((!top && !mid && !bot) && $("meme-share-desk-text") && $("meme-share-desk-text").value) {
+      var p = $("meme-share-desk-text").value.split(/\n/);
+      top = p[0] || ""; mid = p[1] || ""; bot = p.slice(2).join("\n");
+    }
+    return { top: top || "", mid: mid || "", bot: bot || "" };
+  }
+  function composeText() {
+    var L = layers();
+    return [L.top, L.mid, L.bot].map(function (x) { return String(x).trim(); }).filter(Boolean).join("\n");
+  }
+  function forceAnchor(href, name) {
+    var a = d.createElement("a");
+    a.href = href;
+    a.download = name || ("clarity-meme-" + Date.now() + ".png");
+    a.rel = "noopener";
+    a.style.cssText = "position:fixed;left:-9999px;top:0";
+    d.body.appendChild(a);
+    a.click();
+    setTimeout(function () { try { a.remove(); } catch (e) {} }, 3000);
+  }
+  function toBlob(canvas) {
+    return new Promise(function (resolve, reject) {
+      try {
+        if (canvas.toBlob) {
+          canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error("empty")); }, "image/png");
+        } else {
+          var data = canvas.toDataURL("image/png");
+          var bin = atob(data.split(",")[1]);
+          var u = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+          resolve(new Blob([u], { type: "image/png" }));
+        }
+      } catch (e) { reject(e); }
+    });
+  }
+
+  async function downloadPng(ev) {
+    if (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e) {} }
+    ensureState();
+    redraw();
+    await new Promise(function (r) { setTimeout(r, 50); });
+    redraw();
+    var canvas = getCanvas();
+    if (!canvas || !canvas.width) {
+      status("Canvas not ready");
+      alert("Meme canvas not ready — tap Surprise me first");
+      return;
+    }
+    var filename = "clarity-meme-" + Date.now() + ".png";
+    status("Preparing PNG…");
+    try {
+      var blob = await toBlob(canvas);
+      var url = URL.createObjectURL(blob);
+      forceAnchor(url, filename);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 10000);
+      status("PNG download started · " + canvas.width + "×" + canvas.height);
+    } catch (e1) {
+      try {
+        forceAnchor(canvas.toDataURL("image/png"), filename);
+        status("PNG download started (dataURL)");
+      } catch (e2) {
+        status("Download failed");
+        alert("PNG export failed");
+      }
+    }
+  }
+
+  async function shareX(ev) {
+    if (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e) {} }
+    ensureState();
+    redraw();
+    await new Promise(function (r) { setTimeout(r, 40); });
+    var canvas = getCanvas();
+    var text = composeText();
+    var site = "https://clarity-dawah.fyi";
+    try {
+      if (location.protocol.indexOf("http") === 0) site = location.protocol + "//" + location.host;
+    } catch (e) {}
+    var shareText = (text ? text + "\n\n" : "") + site + " · educational only — not a fatwa";
+
+    if (canvas && canvas.width) {
+      try {
+        var blob = await toBlob(canvas);
+        var file = new File([blob], "clarity-meme.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text: shareText, title: "Clarity Meme" });
+          status("Shared image to X/system sheet");
+          return;
+        }
+      } catch (e) {}
+      try { await downloadPng(); } catch (e2) {}
+    }
+    w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText.slice(0, 260)), "_blank", "noopener");
+    status("X opened · PNG downloaded if canvas ready");
+  }
+
+  function shareFB(ev) {
+    if (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e) {} }
+    var text = composeText();
+    var page = "https://clarity-dawah.fyi/companion/";
+    try {
+      if (location.protocol.indexOf("http") === 0)
+        page = location.protocol + "//" + location.host + (location.pathname || "/");
+    } catch (e) {}
+    w.open(
+      "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(page) +
+        (text ? "&quote=" + encodeURIComponent(text.slice(0, 200)) : ""),
+      "_blank",
+      "noopener"
+    );
+    status("Facebook opened");
+  }
+
+  function deskToCanvas() {
+    var desk = $("meme-share-desk-text");
+    if (!desk) return;
+    var lines = String(desk.value || "").split(/\n/);
+    ensureState();
+    w.memeState.top = (lines[0] || "").trim();
+    w.memeState.mid = (lines[1] || "").trim();
+    w.memeState.bottom = lines.slice(2).join("\n").trim();
+    if ($("meme-top-input")) $("meme-top-input").value = w.memeState.top;
+    if ($("meme-mid-input")) $("meme-mid-input").value = w.memeState.mid;
+    if ($("meme-bottom-input")) $("meme-bottom-input").value = w.memeState.bottom;
+    redraw();
+    status("Desk → canvas");
+  }
+  function canvasToDesk() {
+    var L = layers();
+    var desk = $("meme-share-desk-text");
+    if (!desk) return;
+    desk.value = [L.top, L.mid, L.bot].filter(Boolean).join("\n");
+    status("Canvas → desk");
+  }
+
+  function autoScale() {
+    ensureState();
+    var canvas = getCanvas();
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var L = layers();
+    var lines = [L.top, L.mid, L.bot].filter(Boolean);
+    if (!lines.length) {
+      status("No text to scale");
+      return;
+    }
+    var maxW = canvas.width * 0.88;
+    var size = 56;
+    var family = (w.memeState.fontFamily) || "Georgia, serif";
+    while (size > 14) {
+      ctx.font = "700 " + size + "px " + family;
+      var widest = 0;
+      for (var i = 0; i < lines.length; i++) {
+        widest = Math.max(widest, ctx.measureText(lines[i]).width);
+      }
+      if (widest <= maxW) break;
+      size -= 2;
+    }
+    w.memeState.fontSize = size;
+    w.memeState.topSize = size;
+    w.memeState.midSize = size;
+    w.memeState.bottomSize = Math.max(14, Math.round(size * 0.85));
+    var el = $("meme-size");
+    if (el) el.value = String(size);
+    var lab = $("meme-size-val");
+    if (lab) lab.textContent = String(size);
+    if (typeof w.memeOnSize === "function") {
+      try { w.memeOnSize(size); } catch (e) {}
+    }
+    redraw();
+    status("Auto-scale · " + size + "px");
+  }
+
+  function setPreviewZoom(pct) {
+    var n = parseInt(pct, 10) || 100;
+    n = Math.max(50, Math.min(120, n));
+    var wrap = $("meme-stage-wrap") || d.querySelector("#meme-section .meme-stage-wrap");
+    if (wrap) {
+      wrap.setAttribute("data-zoom", "1");
+      wrap.style.setProperty("--meme-zoom", String(n / 100));
+      try { wrap.style.zoom = String(n / 100); } catch (e) {}
+    }
+    /* never use transform:scale on stage — causes scroll jitter */
+    var stage = $("meme-stage") || d.querySelector("#meme-section .meme-stage");
+    if (stage) {
+      stage.style.transform = "none";
+    }
+    var lab = $("meme-canvas-scale-val");
+    if (lab) lab.textContent = n + "%";
+  }
+
+  function lockDownload() {
+    w.memeDownload = downloadPng;
+    w.memeHardDownload = downloadPng;
+    try {
+      Object.defineProperty(w, "memeDownload", {
+        configurable: true,
+        enumerable: true,
+        get: function () { return downloadPng; },
+        set: function () { /* ignore late overrides */ }
+      });
+      Object.defineProperty(w, "memeHardDownload", {
+        configurable: true,
+        enumerable: true,
+        get: function () { return downloadPng; },
+        set: function () { /* ignore */ }
+      });
+    } catch (e) {
+      w.memeDownload = downloadPng;
+      w.memeHardDownload = downloadPng;
+    }
+  }
+
+  function bindBtn(id, fn) {
+    var el = $(id);
+    if (!el) return;
+    el.onclick = null;
+    el.removeAttribute("onclick");
+    el.addEventListener("click", fn, true);
+  }
+
+  function wire() {
+    var root = $("meme-section");
+    if (!root) return;
+    lockDownload();
+    bindBtn("meme-hard-png", downloadPng);
+    bindBtn("meme-share-x", shareX);
+    bindBtn("meme-share-fb", shareFB);
+    bindBtn("meme-share-native", shareX);
+    bindBtn("meme-desk-to-canvas", function (e) { deskToCanvas(); });
+    bindBtn("meme-desk-from-canvas", function (e) { canvasToDesk(); });
+    bindBtn("meme-autoscale-btn", function (e) { autoScale(); });
+
+    var size = $("meme-size");
+    if (size) {
+      size.oninput = function () {
+        ensureState();
+        var n = parseInt(size.value, 10) || 36;
+        w.memeState.fontSize = n;
+        w.memeState.topSize = n;
+        w.memeState.midSize = n;
+        w.memeState.bottomSize = Math.max(14, Math.round(n * 0.85));
+        var lab = $("meme-size-val");
+        if (lab) lab.textContent = String(n);
+        redraw();
+      };
+    }
+    var zoom = $("meme-canvas-scale");
+    if (zoom) {
+      zoom.oninput = function () { setPreviewZoom(zoom.value); };
+    }
+    /* Deduplicate visible Download PNG inside section */
+    root.querySelectorAll("button").forEach(function (b) {
+      var lab = (b.textContent || "").replace(/\s+/g, " ").trim();
+      if (/Download PNG/i.test(lab)) {
+        b.onclick = null;
+        b.removeAttribute("onclick");
+        b.addEventListener("click", downloadPng, true);
+      }
+    });
+
+    w.memeAutoScaleText = autoScale;
+    w.memeCanvasScale = setPreviewZoom;
+  }
+
+  function boot() {
+    wire();
+    /* re-lock after other scripts settle */
+    setTimeout(lockDownload, 500);
+    setTimeout(wire, 800);
+    setTimeout(lockDownload, 2000);
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = (ev && ev.detail && ev.detail.tab) || "";
+    if (!tab || tab === "notes") setTimeout(boot, 100);
+  });
+})(window, document);
+</script>
+
 </html>
