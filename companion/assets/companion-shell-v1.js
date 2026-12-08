@@ -94,9 +94,20 @@
       var rawHash = (w.location.hash || "").replace(/^#/, "");
       if (rawHash.indexOf("?") >= 0) rawHash = rawHash.split("?")[0];
       if (rawHash.indexOf("/") >= 0) rawHash = rawHash.split("/").pop();
+      if (rawHash.indexOf("=") >= 0) rawHash = rawHash.split("=").pop();
       var h = normalizeTab(rawHash);
       if (h) return h;
     } catch (e1) {}
+    try {
+      var b = normalizeTab(d.body && d.body.getAttribute("data-active-tab") || "");
+      if (b) return b;
+    } catch (e4) {}
+    try {
+      var m = d.getElementById("cs-mount");
+      var wrap = m && m.querySelector("[data-cs-mounted]");
+      var cur = normalizeTab(wrap && wrap.getAttribute("data-cs-mounted") || "");
+      if (cur) return cur;
+    } catch (eM) {}
     try {
       var s = normalizeTab(sessionStorage.getItem(KEY_TAB_SESSION) || "");
       if (s) return s;
@@ -105,10 +116,6 @@
       var l = normalizeTab(localStorage.getItem(KEY_TAB) || "");
       if (l) return l;
     } catch (e3) {}
-    try {
-      var b = normalizeTab(d.body && d.body.getAttribute("data-active-tab") || "");
-      if (b) return b;
-    } catch (e4) {}
     return "reminder";
   }
 
@@ -297,10 +304,30 @@
       mountTab(getTab());
     });
     w.addEventListener("pageshow", function (ev) {
-      /* bfcache / mobile refresh restore */
+      /* bfcache / mobile refresh restore — do not bounce healthy mounts to reminder */
       var t = getTab();
+      if (!t || t === "reminder") {
+        /* prefer body / mounted marker over default reminder when storage empty mid-refresh */
+        try {
+          var m = d.getElementById("cs-mount");
+          var wrap = m && m.querySelector("[data-cs-mounted]");
+          var cur = (wrap && wrap.getAttribute("data-cs-mounted")) || d.body.getAttribute("data-active-tab") || "";
+          cur = normalizeTab(cur);
+          if (cur && cur !== "reminder") t = cur;
+        } catch (eR) {}
+      }
       persistTab(t);
+      try {
+        var m2 = d.getElementById("cs-mount");
+        var wrap2 = m2 && m2.querySelector("[data-cs-mounted]");
+        var have = wrap2 && wrap2.getAttribute("data-cs-mounted");
+        if (have === t && m2 && (m2.innerHTML || "").length > 400) {
+          return; /* already showing the right tab */
+        }
+      } catch (eH) {}
       if ((d.body.getAttribute("data-active-tab") || "") !== t) {
+        mountTab(t);
+      } else if (!d.getElementById("cs-mount") || !(d.getElementById("cs-mount").innerHTML || "").trim()) {
         mountTab(t);
       }
     });
@@ -331,7 +358,7 @@
     getPath: getPath,
     setPath: setPath,
     persistTab: persistTab,
-    version: "20261207TJ2"
+    version: "20261208STICKY1"
   };
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
