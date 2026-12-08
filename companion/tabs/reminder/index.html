@@ -1697,6 +1697,265 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 
 
 
+
+<section class="cs-plaque" id="reminder-flip-recall" data-path-min="seeker" data-upgrade-isolate="1" data-rrra="reminder" data-arch-level="4">
+  <p class="rp-chip">L4 · Flip recall · below quiz</p>
+  <h2 style="margin:0;color:var(--gold,#d4b45a)">🃏 Flip recall · scenery · MCQ</h2>
+  <p class="lead" style="font-size:.85rem">Topic scenery · choices on the card · Reveal guidance. Educational only — not a fatwa.</p>
+
+  <div class="rfr-scene-rail" aria-label="Scenery">
+    <span class="rfr-rail-label">Scene</span>
+    <button type="button" class="rfr-chip is-on" data-rfr-bg="auto">Auto topic</button>
+    <button type="button" class="rfr-chip" data-rfr-bg="nature">🌿 Nature</button>
+    <button type="button" class="rfr-chip" data-rfr-bg="holy">🕌 Holy</button>
+    <button type="button" class="rfr-chip" data-rfr-bg="spirit">✨ Spiritual</button>
+    <button type="button" class="rfr-chip" data-rfr-bg="night">🌙 Night</button>
+    <button type="button" class="rfr-chip" data-rfr-bg="blank">⬛ Soft</button>
+  </div>
+
+  <div class="rfr-wrap">
+    <div class="rfr-card" id="rfr-card" tabindex="0" role="button" aria-label="Flip card">
+      <div class="rfr-face rfr-front">
+        <div class="rfr-bg" id="rfr-bg-front" aria-hidden="true"></div>
+        <div class="rfr-content">
+          <span class="rfr-tag" id="rfr-topic">Fiqh</span>
+          <p class="rfr-q" id="rfr-q">…</p>
+          <ul class="rfr-opts" id="rfr-opts"></ul>
+          <p class="rfr-hint">Pick a choice · then Reveal</p>
+        </div>
+      </div>
+      <div class="rfr-face rfr-back">
+        <div class="rfr-bg" id="rfr-bg-back" aria-hidden="true"></div>
+        <div class="rfr-content">
+          <span class="rfr-tag">Guidance</span>
+          <p class="rfr-ans" id="rfr-ans">…</p>
+          <p class="rfr-guide" id="rfr-guide">Self-check only — verify with a teacher when it matters.</p>
+          <p class="rfr-ref">Educational only — not a fatwa</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rfr-bar">
+    <button type="button" class="btn primary" id="rfr-reveal">Reveal</button>
+    <button type="button" class="btn-soft" id="rfr-prev">←</button>
+    <span id="rfr-prog">1 / 1</span>
+    <button type="button" class="btn-soft" id="rfr-next">→</button>
+    <button type="button" class="btn-soft" id="rfr-shuffle">Shuffle</button>
+  </div>
+  <div class="rfr-grade" id="rfr-grade" hidden>
+    <button type="button" class="rfr-g" data-g="again">Again</button>
+    <button type="button" class="rfr-g" data-g="hard">Hard</button>
+    <button type="button" class="rfr-g" data-g="good">Good</button>
+    <button type="button" class="rfr-g" data-g="easy">Easy</button>
+  </div>
+  <p class="disc">Local recall only — not a certificate · not a fatwa · not a grade of īmān</p>
+</section>
+<style id="reminder-flip-recall-css">
+#reminder-flip-recall{margin:1rem 0 1.25rem}
+#reminder-flip-recall .rfr-scene-rail{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.35rem 0 .55rem}
+#reminder-flip-recall .rfr-rail-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+#reminder-flip-recall .rfr-chip{font-size:.76rem;padding:.26rem .52rem;border-radius:999px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.25);color:inherit;cursor:pointer}
+#reminder-flip-recall .rfr-chip.is-on{border-color:rgba(42,157,110,.55);background:rgba(42,157,110,.18)}
+#reminder-flip-recall .rfr-wrap{perspective:1100px;max-width:420px;margin:.45rem auto}
+#reminder-flip-recall .rfr-card{position:relative;min-height:260px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer;border-radius:16px}
+#reminder-flip-recall .rfr-card.is-flipped{transform:rotateY(180deg)}
+#reminder-flip-recall .rfr-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;border:1px solid rgba(201,162,39,.42);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+#reminder-flip-recall .rfr-back{transform:rotateY(180deg);border-color:rgba(42,157,110,.5)}
+#reminder-flip-recall .rfr-bg{position:absolute;inset:0;background:linear-gradient(165deg,#0f2a22,#0a1812);background-size:cover;background-position:center}
+#reminder-flip-recall .rfr-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,10,.55),rgba(6,14,10,.78))}
+#reminder-flip-recall .rfr-content{position:relative;z-index:1;padding:.9rem 1rem;min-height:260px;display:flex;flex-direction:column;box-sizing:border-box}
+#reminder-flip-recall .rfr-tag{align-self:flex-start;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#e8d5a3;border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:.12rem .45rem;background:rgba(0,0,0,.35)}
+#reminder-flip-recall .rfr-q{font-size:1.02rem;font-weight:700;color:#f5edd8;margin:.45rem 0 .4rem;line-height:1.35;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+#reminder-flip-recall .rfr-opts{list-style:none;padding:0;margin:0;display:grid;gap:.28rem}
+#reminder-flip-recall .rfr-opts li{font-size:.82rem;padding:.35rem .5rem;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.4);color:#e8f0ea;cursor:pointer}
+#reminder-flip-recall .rfr-opts li.is-pick{border-color:rgba(42,157,110,.65);background:rgba(42,157,110,.28)}
+#reminder-flip-recall .rfr-opts li.is-correct{border-color:rgba(42,157,110,.8);background:rgba(42,157,110,.35)}
+#reminder-flip-recall .rfr-hint{font-size:.72rem;opacity:.8;margin-top:auto;padding-top:.4rem}
+#reminder-flip-recall .rfr-ans{font-size:1.08rem;font-weight:700;color:#f0f6f2;margin:.4rem 0;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+#reminder-flip-recall .rfr-guide{font-size:.86rem;line-height:1.45;opacity:.95}
+#reminder-flip-recall .rfr-ref{font-size:.74rem;color:#e8d5a3;margin-top:.35rem}
+#reminder-flip-recall .rfr-bar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;justify-content:center;margin:.55rem 0 .35rem}
+#reminder-flip-recall .rfr-grade{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin:.25rem 0}
+#reminder-flip-recall .rfr-g{font-size:.78rem;padding:.3rem .6rem;border-radius:999px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.25);color:inherit;cursor:pointer}
+</style>
+<script id="reminder-flip-recall-v1">
+/*! Flip recall UX · topic scenery · MCQ on card · isolated · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__RFR_V1__ === "20261207RFR3") return;
+  w.__RFR_V1__ = "20261207RFR3";
+
+  var BANK = [
+    { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh",
+      guide: "The five daily prayers are the backbone of the day. Build them gently." },
+    { q: "What is the first pillar of Islam?", opts: ["Shahāda", "Zakāh", "Hajj", "Ṣawm"], a: 0, topic: "Fiqh",
+      guide: "Shahāda is the door of entry and renewal." },
+    { q: "Zakāh is primarily…", opts: ["Optional tip only", "Worship and purification of wealth", "A secular tax", "Only in Ramadan"], a: 1, topic: "Fiqh",
+      guide: "Zakāh is worship and purification of wealth — details need a teacher." },
+    { q: "Al-Fātiḥah is recited in…", opts: ["Only Jumuʿah", "Every unit of the prayer", "Once a year", "Only in Ramadan"], a: 1, topic: "Fiqh",
+      guide: "Al-Fātiḥah opens the prayer in each unit." },
+    { q: "Niyyah (intention) for worship is…", opts: ["Irrelevant", "In the heart; essential to sincerity", "Must always be shouted", "Only for Hajj"], a: 1, topic: "Daily",
+      guide: "Intention lives in the heart. Renew sincerity before small deeds." },
+    { q: "Educational quizzes on this page are…", opts: ["A grade of īmān", "Self-check only — not a fatwa", "An ijāzah", "Legal advice"], a: 1, topic: "Daily",
+      guide: "Self-check only. Never treat a card as a grade of faith." },
+    { q: "The Prophet ﷺ is described as a mercy to…", opts: ["One tribe only", "The worlds", "Traders only", "Scholars only"], a: 1, topic: "Seerah",
+      guide: "Mercy to the worlds — mirror one trait today." },
+    { q: "Translation of the Qur’an is…", opts: ["Equal to full tafsīr", "A door to meaning — not the whole house", "A fatwa", "Unnecessary"], a: 1, topic: "Tafseer",
+      guide: "Use translation as a bridge, then short tafsīr, then one deed." }
+  ];
+
+  /* Unsplash topic pools — educational scenery only */
+  var POOLS = {
+    nature: [
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=60",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=60"
+    ],
+    holy: [
+      "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=60",
+      "https://images.unsplash.com/photo-1580418827634-2303c0b0b0b0?auto=format&fit=crop&w=1200&q=60"
+    ],
+    spirit: [
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=60",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60"
+    ],
+    night: [
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1200&q=60",
+      "https://images.unsplash.com/photo-1507400492013-162706c8c05e?auto=format&fit=crop&w=1200&q=60"
+    ]
+  };
+  var TOPIC_SCENE = { Fiqh: "holy", Seerah: "spirit", Tafseer: "nature", Daily: "night" };
+  var GRADIENTS = {
+    blank: "linear-gradient(165deg,#0f2a22,#0a1812)",
+    nature: "linear-gradient(165deg,#1a3a28,#0c1810)",
+    holy: "linear-gradient(165deg,#2a3a28,#121a14)",
+    spirit: "linear-gradient(165deg,#1a2838,#0c1018)",
+    night: "linear-gradient(165deg,#0c1420,#060a12)"
+  };
+
+  var idx = 0, flipped = false, bgMode = "auto", bgUrl = null, bgKind = "blank";
+  var poolIdx = {};
+
+  function $(id) { return d.getElementById(id); }
+
+  function applyBg() {
+    ["rfr-bg-front", "rfr-bg-back"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      if (bgUrl) {
+        el.style.backgroundImage = "url('" + bgUrl + "')";
+      } else {
+        el.style.backgroundImage = GRADIENTS[bgKind] || GRADIENTS.blank;
+      }
+    });
+  }
+
+  function loadScene(kind) {
+    kind = String(kind || "blank");
+    if (kind === "auto") {
+      bgMode = "auto";
+      var topic = (BANK[idx] && BANK[idx].topic) || "Fiqh";
+      kind = TOPIC_SCENE[topic] || "nature";
+    } else {
+      bgMode = kind;
+    }
+    d.querySelectorAll("#reminder-flip-recall [data-rfr-bg]").forEach(function (b) {
+      var v = b.getAttribute("data-rfr-bg");
+      b.classList.toggle("is-on", v === bgMode || (bgMode === "auto" && v === "auto"));
+    });
+    if (kind === "blank") {
+      bgUrl = null; bgKind = "blank"; applyBg(); return;
+    }
+    bgKind = kind;
+    var pool = POOLS[kind] || POOLS.nature || [];
+    if (!pool.length) { bgUrl = null; applyBg(); return; }
+    poolIdx[kind] = ((poolIdx[kind] || 0) + 1) % pool.length;
+    var url = pool[poolIdx[kind]];
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function () { bgUrl = url; applyBg(); };
+    img.onerror = function () { bgUrl = null; applyBg(); };
+    img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
+  }
+
+  function render() {
+    var item = BANK[idx];
+    if (!item) return;
+    flipped = false;
+    var c = $("rfr-card");
+    if (c) c.classList.remove("is-flipped");
+    if ($("rfr-grade")) $("rfr-grade").hidden = true;
+    if ($("rfr-reveal")) $("rfr-reveal").hidden = false;
+    $("rfr-topic").textContent = item.topic || "Fiqh";
+    $("rfr-q").textContent = item.q;
+    $("rfr-ans").textContent = (item.opts && item.opts[item.a]) || "";
+    $("rfr-guide").textContent = item.guide || "Educational self-check — not a fatwa.";
+    $("rfr-prog").textContent = (idx + 1) + " / " + BANK.length;
+    var ul = $("rfr-opts");
+    ul.innerHTML = "";
+    (item.opts || []).forEach(function (o, n) {
+      var li = d.createElement("li");
+      li.textContent = o;
+      li.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ul.querySelectorAll("li").forEach(function (x) { x.classList.remove("is-pick"); });
+        li.classList.add("is-pick");
+      });
+      ul.appendChild(li);
+    });
+    if (bgMode === "auto") loadScene("auto");
+    else applyBg();
+  }
+
+  function reveal() {
+    flipped = true;
+    var c = $("rfr-card");
+    if (c) c.classList.add("is-flipped");
+    if ($("rfr-reveal")) $("rfr-reveal").hidden = true;
+    if ($("rfr-grade")) $("rfr-grade").hidden = false;
+    var item = BANK[idx];
+    var ul = $("rfr-opts");
+    if (ul && item) {
+      ul.querySelectorAll("li").forEach(function (li, n) {
+        if (n === item.a) li.classList.add("is-correct");
+      });
+    }
+  }
+
+  function bind() {
+    if (!$("reminder-flip-recall")) return;
+    $("rfr-reveal") && ($("rfr-reveal").onclick = reveal);
+    $("rfr-next") && ($("rfr-next").onclick = function () { idx = (idx + 1) % BANK.length; render(); });
+    $("rfr-prev") && ($("rfr-prev").onclick = function () { idx = (idx - 1 + BANK.length) % BANK.length; render(); });
+    $("rfr-shuffle") && ($("rfr-shuffle").onclick = function () {
+      for (var a = BANK.length - 1; a > 0; a--) {
+        var b = Math.floor(Math.random() * (a + 1));
+        var t = BANK[a]; BANK[a] = BANK[b]; BANK[b] = t;
+      }
+      idx = 0; render();
+    });
+    d.querySelectorAll("#rfr-grade .rfr-g").forEach(function (btn) {
+      btn.onclick = function () { idx = (idx + 1) % BANK.length; render(); };
+    });
+    d.querySelectorAll("#reminder-flip-recall [data-rfr-bg]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        loadScene(btn.getAttribute("data-rfr-bg"));
+      });
+    });
+    var c = $("rfr-card");
+    if (c && !c._rfr3) {
+      c._rfr3 = true;
+      c.addEventListener("click", function () { if (!flipped) reveal(); });
+    }
+    render();
+  }
+
+  d.addEventListener("clarity:tab-mounted", function () { setTimeout(bind, 100); setTimeout(bind, 400); });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})(window, document);
+</script>
+
 <!-- ladder:L4 · Iḥsān -->
 <section class="cs-plaque cs-ladder-g2" id="rp-deepen" data-arch-level="4" data-path-min="seeker">
   <span class="rp-chip">L4 · Iḥsān</span>
@@ -1735,110 +1994,6 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 
 
 <!-- ladder:L5 · Tools -->
-
-<section class="cs-plaque" id="reminder-flip-recall" data-path-min="seeker" data-upgrade-isolate="1" data-rrra="reminder">
-  <p class="rp-chip">L4 · Flip recall · optional</p>
-  <h2 style="margin:0;color:var(--gold,#d4b45a)">🃏 Flip recall · same quiz bank</h2>
-  <p class="lead" style="font-size:.85rem">Think first · Reveal · rate honesty. On-device only. Educational only — not a fatwa.</p>
-  <div class="rfr-wrap">
-    <div class="rfr-card" id="rfr-card" tabindex="0">
-      <div class="rfr-face rfr-front">
-        <span class="rfr-tag" id="rfr-topic">Fiqh</span>
-        <p class="rfr-q" id="rfr-q">…</p>
-        <p class="rfr-hint">Tap or press Reveal</p>
-      </div>
-      <div class="rfr-face rfr-back">
-        <span class="rfr-tag">Guidance</span>
-        <p class="rfr-ans" id="rfr-ans">…</p>
-        <p class="rfr-guide">Self-check only — verify with a teacher when it matters.</p>
-      </div>
-    </div>
-  </div>
-  <div class="rfr-bar">
-    <button type="button" class="btn primary" id="rfr-reveal">Reveal</button>
-    <button type="button" class="btn-soft" id="rfr-prev">←</button>
-    <span id="rfr-prog">1</span>
-    <button type="button" class="btn-soft" id="rfr-next">→</button>
-    <button type="button" class="btn-soft" id="rfr-shuffle">Shuffle</button>
-  </div>
-  <div class="rfr-grade" id="rfr-grade" hidden>
-    <button type="button" class="rfr-g" data-g="again">Again</button>
-    <button type="button" class="rfr-g" data-g="hard">Hard</button>
-    <button type="button" class="rfr-g" data-g="good">Good</button>
-    <button type="button" class="rfr-g" data-g="easy">Easy</button>
-  </div>
-  <p class="disc">Local recall only — not a certificate · not a fatwa · not a grade of īmān</p>
-</section>
-<style id="reminder-flip-recall-css">
-#reminder-flip-recall{margin:1rem 0}
-#reminder-flip-recall .rfr-wrap{perspective:1000px;max-width:400px;margin:.5rem auto}
-#reminder-flip-recall .rfr-card{position:relative;min-height:200px;transform-style:preserve-3d;transition:transform .5s ease;cursor:pointer;border-radius:14px}
-#reminder-flip-recall .rfr-card.is-flipped{transform:rotateY(180deg)}
-#reminder-flip-recall .rfr-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:1rem;border:1px solid rgba(201,162,39,.4);background:linear-gradient(165deg,#12302a,#0a1812);overflow:auto}
-#reminder-flip-recall .rfr-back{transform:rotateY(180deg);border-color:rgba(42,157,110,.45)}
-#reminder-flip-recall .rfr-tag{font-size:.68rem;font-weight:700;color:#e8d5a3;text-transform:uppercase}
-#reminder-flip-recall .rfr-q{font-size:1.02rem;font-weight:700;color:#f5edd8;margin:.4rem 0}
-#reminder-flip-recall .rfr-ans{font-size:1.05rem;font-weight:700;margin:.35rem 0}
-#reminder-flip-recall .rfr-hint,.rfr-guide{font-size:.8rem;opacity:.85}
-#reminder-flip-recall .rfr-bar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;justify-content:center;margin:.5rem 0}
-#reminder-flip-recall .rfr-grade{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin:.35rem 0}
-#reminder-flip-recall .rfr-g{font-size:.78rem;padding:.3rem .6rem;border-radius:999px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.25);color:inherit;cursor:pointer}
-</style>
-<script id="reminder-flip-recall-v1">
-/*! Isolated Flip Recall · does not mutate fiqh-quiz-card · educational only — not a fatwa */
-(function(w,d){
-  "use strict";
-  if(w.__RFR_V1__==="20261207RFR2") return;
-  w.__RFR_V1__="20261207RFR2";
-  var BANK=[
-    {q:"How many obligatory prayers are there each day?",opts:["3","4","5","6"],a:2,topic:"Fiqh"},
-    {q:"What is the first pillar of Islam?",opts:["Shahāda","Zakāh","Hajj","Ṣawm"],a:0,topic:"Fiqh"},
-    {q:"Zakāh is primarily…",opts:["Optional tip only","Worship and purification of wealth","A secular tax","Only in Ramadan"],a:1,topic:"Fiqh"},
-    {q:"Al-Fātiḥah is recited in…",opts:["Only Jumuʿah","Every unit of the prayer","Once a year","Only in Ramadan"],a:1,topic:"Fiqh"},
-    {q:"Niyyah (intention) for worship is…",opts:["Irrelevant","In the heart; essential to sincerity","Must always be shouted","Only for Hajj"],a:1,topic:"Daily"},
-    {q:"Educational quizzes on this page are…",opts:["A grade of īmān","Self-check only — not a fatwa","An ijāzah","Legal advice"],a:1,topic:"Daily"},
-    {q:"The Prophet ﷺ is described as a mercy to…",opts:["One tribe only","The worlds","Traders only","Scholars only"],a:1,topic:"Seerah"},
-    {q:"Translation of the Qur’an is…",opts:["Equal to full tafsīr","A door to meaning — not the whole house","A fatwa","Unnecessary"],a:1,topic:"Tafseer"}
-  ];
-  var i=0,flipped=false;
-  function $(id){return d.getElementById(id)}
-  function render(){
-    var it=BANK[i]; if(!it) return;
-    flipped=false;
-    var c=$("rfr-card"); if(c) c.classList.remove("is-flipped");
-    var g=$("rfr-grade"); if(g) g.hidden=true;
-    var rv=$("rfr-reveal"); if(rv) rv.hidden=false;
-    if($("rfr-topic")) $("rfr-topic").textContent=it.topic||"Fiqh";
-    if($("rfr-q")) $("rfr-q").textContent=it.q;
-    if($("rfr-ans")) $("rfr-ans").textContent=(it.opts&&it.opts[it.a])||"";
-    if($("rfr-prog")) $("rfr-prog").textContent=(i+1)+" / "+BANK.length;
-  }
-  function reveal(){
-    flipped=true;
-    var c=$("rfr-card"); if(c) c.classList.add("is-flipped");
-    if($("rfr-reveal")) $("rfr-reveal").hidden=true;
-    if($("rfr-grade")) $("rfr-grade").hidden=false;
-  }
-  function bind(){
-    if(!$("reminder-flip-recall")) return;
-    if($("rfr-reveal")) $("rfr-reveal").onclick=reveal;
-    if($("rfr-next")) $("rfr-next").onclick=function(){i=(i+1)%BANK.length;render()};
-    if($("rfr-prev")) $("rfr-prev").onclick=function(){i=(i-1+BANK.length)%BANK.length;render()};
-    if($("rfr-shuffle")) $("rfr-shuffle").onclick=function(){
-      for(var a=BANK.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1));var t=BANK[a];BANK[a]=BANK[b];BANK[b]=t}
-      i=0;render();
-    };
-    d.querySelectorAll("#rfr-grade .rfr-g").forEach(function(btn){
-      btn.onclick=function(){i=(i+1)%BANK.length;render()};
-    });
-    var c=$("rfr-card");
-    if(c && !c._rfr){c._rfr=true;c.addEventListener("click",function(){if(!flipped)reveal();});}
-    render();
-  }
-  d.addEventListener("clarity:tab-mounted",function(){setTimeout(bind,100);});
-  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded",bind); else bind();
-})(window,document);
-</script>
 
 <section class="cs-plaque cs-ladder-g2" id="rp-craft" data-arch-level="5" data-path-min="practicing">
   <span class="rp-chip">L5 · Tools</span>
