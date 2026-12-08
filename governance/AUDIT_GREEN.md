@@ -1,29 +1,30 @@
-# Companion STICKY2 · CM-REFLECT-STICKY2 · BUILD_SEAL · GREEN
+# Notes Local Directory · CM-NOTES-DIR1 · BUILD_SEAL · GREEN
 
-**Bismillah.** Live crawl confirmed STICKY1 assets deployed; bounce still possible via legacy race.
+**Bismillah.** Scope: Companion **Notes** tab only.
 
-## Persistent root cause (bounce → Reminder)
-1. `companion-tab-integrity-v1.js` `showDefault()` wrote `clarity_active_tab = reminder` when that key was empty.
-2. `companion-housekeep-v2.js` `earlyPersist()` at ~350ms called `mountTab(readTab())`, which could read the integrity key and **remount Reminder** over Reflection/Action/etc.
+## Feature
+**Near you · masjid & ḥalāl** directory:
+- 🕌 Masjid / Islamic centres  
+- 🛒 Ḥalāl grocery  
+- 🍽️ Restaurants & takeout  
 
-## Persistent noise
-- Duplicate **path notes** blocks (×2 pairs) in Reflection HTML.
-- Cross-module tajweed card still competing unless folded at runtime.
+## Location
+1. **Use my location** — browser GPS  
+2. **Use IP area** — `ipwho.is` (HTTPS, no key)  
+3. Auto IP on Notes open  
 
-## Fixes (STICKY2)
-| Module | Change |
-|--------|--------|
-| tab-integrity | No `showDefault` force when `ClarityCompanionShell` owns tabs; `switchTab` delegates to `mountTab`; writes all tab keys |
-| housekeep-v2 | Skip remount if healthy non-reminder body present and readTab is reminder |
-| reflection HTML | Deduped path notes |
-| noise-diet | Runtime dedupe + fold |
+## Places data
+OpenStreetMap via **Overpass** mirrors (no API key):
+- `amenity=place_of_worship` + `religion=muslim` / `building=mosque`
+- shops & restaurants with `diet:halal`, cuisine/name ḥalāl tags  
+
+## Honesty
+Educational convenience only — **not a fatwa**, not a ḥalāl certification authority. OSM tags vary; verify locally.
 
 ## Deploy
-- `companion/index.html` (`?v=20261208STICKY2`)
-- `companion/assets/companion-tab-integrity-v1.js`
-- `companion/assets/companion-housekeep-v2.js`
-- `companion/assets/companion-shell-v1.js`
-- `companion/assets/companion-reflection-noise-diet-v1.js`
-- `companion/tabs/reflection/index.html`
+- `companion/tabs/notes/index.html`
+- `companion/assets/companion-notes-directory-v1.js`
+- `companion/assets/companion-notes-directory-v1.css`
+- `companion/index.html` (wire)
 
-Hard-refresh. Open Reflection → full refresh → stay on Reflection.
+Other tabs/rooms untouched.
