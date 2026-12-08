@@ -1,30 +1,18 @@
-# Notes Local Directory · CM-NOTES-DIR1 · BUILD_SEAL · GREEN
+# Notes Local Directory DIR2 · BUILD_SEAL · GREEN
 
-**Bismillah.** Scope: Companion **Notes** tab only.
+**Bismillah.** Notes tab only · self-contained HTML.
 
-## Feature
-**Near you · masjid & ḥalāl** directory:
-- 🕌 Masjid / Islamic centres  
-- 🛒 Ḥalāl grocery  
-- 🍽️ Restaurants & takeout  
-
-## Location
-1. **Use my location** — browser GPS  
-2. **Use IP area** — `ipwho.is` (HTTPS, no key)  
-3. Auto IP on Notes open  
-
-## Places data
-OpenStreetMap via **Overpass** mirrors (no API key):
-- `amenity=place_of_worship` + `religion=muslim` / `building=mosque`
-- shops & restaurants with `diet:halal`, cuisine/name ḥalāl tags  
-
-## Honesty
-Educational convenience only — **not a fatwa**, not a ḥalāl certification authority. OSM tags vary; verify locally.
+## Fixes
+1. **IP default, GPS fallback** — auto + primary button = IP (`ipwho.is` → `geojs` → `ipapi.co`); GPS is explicit fallback.
+2. **Self-contained** — directory CSS+JS **inlined in Notes body** so shell mount still runs logic (head scripts often do not re-exec).
+3. **Section at bottom** of Notes tab body.
+4. **Path identifiers remain early** (Deep shelf / path-arch after hero); directory no longer sits under the hero.
+5. Multi-mirror Overpass retained.
 
 ## Deploy
+Replace only:
 - `companion/tabs/notes/index.html`
+Optional safety net:
 - `companion/assets/companion-notes-directory-v1.js`
-- `companion/assets/companion-notes-directory-v1.css`
-- `companion/index.html` (wire)
 
-Other tabs/rooms untouched.
+Hard-refresh Notes. Status should show “Locating via IP…” then results or a clear error.
