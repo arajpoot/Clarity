@@ -14,7 +14,7 @@
   }
   if (!roomOk()) return;
   if (w.__COMPANION_TAB_SANDBOX_V1__) return;
-  w.__COMPANION_TAB_SANDBOX_V1__ = "20261201F2";
+  w.__COMPANION_TAB_SANDBOX_V1__ = "20261208SEAL1";
 
   var TAB_FAILS = {};
   var MAX_FAILS = 2;
@@ -137,7 +137,7 @@
       var timed = false;
       var timer = setTimeout(function () {
         timed = true;
-      }, 12000);
+      }, 20000);
       try {
         var ret = prev.call(S, tab);
         return Promise.resolve(ret)
@@ -148,14 +148,28 @@
               showFault(tab, new Error("mount timeout"));
               return v;
             }
-            /* Detect shell-handled load failure plaque */
+            /* Detect shell-handled load failure plaque (ignore if real tab body mounted) */
             try {
               var m = mountEl();
               var html = (m && m.innerHTML) || "";
-              if (/Could not load tab|Load error|cs-tab-fault/i.test(html)) {
+              var hasBody =
+                (m && m.querySelector && (
+                  m.querySelector("[data-cs-tab-body]") ||
+                  m.querySelector("#rp-root") ||
+                  m.querySelector("[data-cs-mounted]") ||
+                  m.querySelector(".cs-foundation-hero") ||
+                  m.querySelector(".cs-rich-tab")
+                ));
+              var hardFail = /Could not load tab|Load error/i.test(html) && !hasBody;
+              var faultOnly = /cs-tab-fault/i.test(html) && !hasBody;
+              if (hardFail || faultOnly) {
                 recordFail(tab, new Error("tab load failed"));
                 if ((TAB_FAILS[tab] || 0) >= MAX_FAILS) showFault(tab, new Error("tab load failed"));
                 return v;
+              }
+              /* mounted content wins — clear quarantine pressure */
+              if (hasBody && html.length > 400) {
+                TAB_FAILS[tab] = 0;
               }
             } catch (eDet) {}
             /* success soft-reset fail count */

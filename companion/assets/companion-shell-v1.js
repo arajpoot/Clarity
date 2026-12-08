@@ -195,7 +195,13 @@
         return res.text();
       })
       .then(function (html) {
-        var doc = new DOMParser().parseFromString(html, "text/html");
+        var _h = String(html || "");
+        var _dt = _h.search(/<!DOCTYPE/i), _ht = _h.search(/<html[\s>]/i), _cut = -1;
+        if (_dt >= 0 && _ht >= 0) _cut = Math.min(_dt, _ht); else if (_dt >= 0) _cut = _dt; else if (_ht >= 0) _cut = _ht;
+        if (_cut > 0) _h = _h.slice(_cut);
+        if (!/<\/body\s*>/i.test(_h)) _h += "\n</body>";
+        if (!/<\/html\s*>/i.test(_h)) _h += "\n</html>";
+        var doc = new DOMParser().parseFromString(_h, "text/html");
         var body = doc.querySelector("[data-cs-tab-body]") || doc.body;
         var wrap = d.createElement("div");
         wrap.setAttribute("data-cs-mounted", tab);

@@ -12,6 +12,22 @@
   var RUN_INLINE = true; // set false if a tab ever ships untrusted remote HTML
   var externalLoaded = {};
 
+  function sanitizeTabHtml(html) {
+    html = String(html || "");
+    /* Drop leading junk before DOCTYPE / html */
+    var dt = html.search(/<!DOCTYPE/i);
+    var ht = html.search(/<html[\s>]/i);
+    var cut = -1;
+    if (dt >= 0 && ht >= 0) cut = Math.min(dt, ht);
+    else if (dt >= 0) cut = dt;
+    else if (ht >= 0) cut = ht;
+    if (cut > 0) html = html.slice(cut);
+    if (!/<\/body\s*>/i.test(html)) html += "\n</body>";
+    if (!/<\/html\s*>/i.test(html)) html += "\n</html>";
+    return html;
+  }
+
+
   function dispatchMounted(tab, wrap) {
     try {
       d.body.setAttribute("data-active-tab", tab || "");
@@ -84,7 +100,7 @@
 
   /** Campus-style HTML mount: scripts execute after DOM inject */
   function fortifyMountHTML(mount, html, tab) {
-    var doc = new DOMParser().parseFromString(html, "text/html");
+    var doc = new DOMParser().parseFromString(sanitizeTabHtml(html), "text/html");
     var body = doc.querySelector("[data-cs-tab-body]") || doc.body;
     var scripts = Array.prototype.slice.call(body.querySelectorAll("script"));
     scripts.forEach(function (s) {
