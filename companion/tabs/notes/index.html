@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-HK1">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-HK2">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -1471,19 +1471,8 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p style="margin:.25rem 0 0;font-size:.86rem;line-height:1.45;opacity:.95">Surprise scenes · upload · text layers · watermark · export PNG. Local-first. Educational graphics only — not a fatwa.</p>
 </div>
 
-<div id="meme-share-desks" class="meme-share-desks-static" data-share-desk="1" style="margin:.75rem 0;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.22)">
-  <strong style="color:#e8d5a3;font-size:.9rem">Share desks · X · Facebook</strong>
-  <p style="font-size:.78rem;margin:.25rem 0 .45rem;opacity:.9">Compose text for canvas or share. Greetings are never labeled as Qurʾān. Educational only — not a fatwa.</p>
-  <textarea id="meme-share-desk-text" rows="3" placeholder="Line 1 = top · Line 2 = middle · more = bottom" style="width:100%;max-width:100%;box-sizing:border-box;font-size:.85rem;padding:.45rem;border-radius:8px;border:1px solid rgba(201,162,39,.3);background:rgba(255,253,248,.06);color:inherit"></textarea>
-  <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem">
-    <button type="button" class="btn-soft" id="meme-desk-to-canvas">↓ Apply desk → canvas</button>
-    <button type="button" class="btn-soft" id="meme-desk-from-canvas">↑ Load canvas → desk</button>
-    <button type="button" class="btn-soft" id="meme-share-x">𝕏 Share on X</button>
-    <button type="button" class="btn-soft" id="meme-share-fb">Facebook</button>
-    <button type="button" class="btn-soft" id="meme-share-native">Share…</button>
-    <button type="button" class="btn primary" id="meme-hard-png">⬇ Download PNG</button>
-  </div>
-</div>
+<!-- share-desk moved below canvas -->
+
 
 
 <p class="meme-atelier-kicker" style="font-size:.86rem;color:var(--text-muted);margin:0 0 .55rem">One-tap scenes, upload, or fetch a background — then export PNG with site watermark. Local-first.</p>
@@ -1622,6 +1611,20 @@ label.meme-field{display:none!important}
       <!-- deduped dock row: source desk owns verse/command -->
 
       <p class="meme-wm-note" style="font-size:.75rem;color:var(--text-muted)">Watermark is baked into every PNG. <a href="https://clarity-dawah.fyi/" target="_blank" rel="noopener">Open site ↗</a></p>
+<div id="meme-share-desks" class="meme-share-desks-static" data-share-desk="1" style="margin:.75rem 0;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.22)">
+  <strong style="color:#e8d5a3;font-size:.9rem">Share desks · X · Facebook</strong>
+  <p style="font-size:.78rem;margin:.25rem 0 .45rem;opacity:.9">Compose text for canvas or share. Greetings are never labeled as Qurʾān. Educational only — not a fatwa.</p>
+  <textarea id="meme-share-desk-text" rows="3" placeholder="Line 1 = top · Line 2 = middle · more = bottom" style="width:100%;max-width:100%;box-sizing:border-box;font-size:.85rem;padding:.45rem;border-radius:8px;border:1px solid rgba(201,162,39,.3);background:rgba(255,253,248,.06);color:inherit"></textarea>
+  <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem">
+    <button type="button" class="btn-soft" id="meme-desk-to-canvas">↓ Apply desk → canvas</button>
+    <button type="button" class="btn-soft" id="meme-desk-from-canvas">↑ Load canvas → desk</button>
+    <button type="button" class="btn-soft" id="meme-share-x">𝕏 Share on X</button>
+    <button type="button" class="btn-soft" id="meme-share-fb">Facebook</button>
+    <button type="button" class="btn-soft" id="meme-share-native">Share…</button>
+    <button type="button" class="btn primary" id="meme-hard-png">⬇ Download PNG</button>
+  </div>
+</div>
+
     </div>
   </div>
 
@@ -4156,7 +4159,7 @@ window.memeGetCanvas=memeGetCanvas;
 
 
 
-<section id="notes-local-directory" class="nd-shell" data-path-min="seeker" data-enrichment="local-directory-v4" data-notes-self-contained="1">
+<section id="notes-local-directory" class="nd-shell" data-path-min="seeker" data-enrichment="local-directory-v5" data-notes-self-contained="1">
   <div class="nd-head">
     <span class="nd-kicker">Notes · local directory</span>
     <h2>Near you · masjid &amp; ḥalāl</h2>
@@ -4226,9 +4229,12 @@ window.memeGetCanvas=memeGetCanvas;
 <script id="notes-directory-inline-js">
 (function(w,d){
   "use strict";
-  if(w.__NOTES_DIR_INLINE_V4__) return;
-  w.__NOTES_DIR_INLINE_V4__="20261208DIR4";
-  var RADIUS=12000, PIN_KEY="clarity_notes_pins_v1", LOC_KEY="clarity_notes_dir_v2";
+  if(w.__NOTES_DIR_INLINE_V5__) return;
+  w.__NOTES_DIR_INLINE_V5__="20261208DIR5";
+  var RADIUS=25000;
+  var PIN_KEY="clarity_notes_pins_v1";
+  var LOC_KEY="clarity_notes_dir_v2";
+  var GPS_KEY="clarity_notes_gps_v1";
   var OVERPASS=["https://overpass-api.de/api/interpreter","https://lz4.overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
   var lastLoc=null;
   function $(id){return d.getElementById(id)}
@@ -4237,83 +4243,117 @@ window.memeGetCanvas=memeGetCanvas;
   function setLoc(t){var el=$("nd-loc-label");if(el)el.textContent=t||""}
   function hav(a,b,c,e){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(e-b)*r,s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.atan2(Math.sqrt(s),Math.sqrt(1-s))}
   function fmt(m){if(m==null||isNaN(m))return"";return m<1000?Math.round(m)+" m":(m/1000).toFixed(1)+" km"}
-  function mapsGoogle(lat,lon,name){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((name||"")+" "+lat+","+lon)}
-  function mapsGoogleQuery(q,lat,lon){if(lat!=null&&lon!=null)return "https://www.google.com/maps/search/"+encodeURIComponent(q)+"/@"+lat+","+lon+",13z";return "https://www.google.com/maps/search/"+encodeURIComponent(q+" near me")}
-  function osmLink(lat,lon){return "https://www.openstreetmap.org/?mlat="+lat+"&mlon="+lon+"#map=16/"+lat+"/"+lon}
-  function loadPins(){try{return JSON.parse(localStorage.getItem(PIN_KEY)||"[]")}catch(e){return []}}
+  function num(v){var n=Number(v);return isFinite(n)?n:null}
+  /* Hardened map links — coordinates first so pins always open */
+  function mapsGoogle(lat,lon,name){
+    lat=num(lat); lon=num(lon);
+    if(lat==null||lon==null) return "https://www.google.com/maps/search/"+encodeURIComponent(name||"masjid");
+    var q=encodeURIComponent((name?name+" ":"")+lat+","+lon);
+    return "https://www.google.com/maps/search/?api=1&query="+q;
+  }
+  function mapsGoogleQuery(q,lat,lon){
+    lat=num(lat); lon=num(lon);
+    if(lat!=null&&lon!=null) return "https://www.google.com/maps/search/"+encodeURIComponent(q)+"/@"+lat+","+lon+",12z";
+    return "https://www.google.com/maps/search/"+encodeURIComponent(q+" near me");
+  }
+  function osmLink(lat,lon){
+    lat=num(lat); lon=num(lon);
+    if(lat==null||lon==null) return "https://www.openstreetmap.org/";
+    return "https://www.openstreetmap.org/?mlat="+lat+"&mlon="+lon+"#map=16/"+lat+"/"+lon;
+  }
+  function loadPins(){
+    try{
+      var arr=JSON.parse(localStorage.getItem(PIN_KEY)||"[]");
+      return (arr||[]).map(function(p){return {name:p.name,lat:num(p.lat),lon:num(p.lon),cat:p.cat,note:p.note,at:p.at}}).filter(function(p){return p.lat!=null&&p.lon!=null});
+    }catch(e){return []}
+  }
   function savePins(arr){try{localStorage.setItem(PIN_KEY,JSON.stringify(arr.slice(0,40)))}catch(e){}}
+  function loadStoredGps(){
+    try{var o=JSON.parse(localStorage.getItem(GPS_KEY)||"null");if(o&&num(o.lat)!=null&&num(o.lon)!=null)return{lat:num(o.lat),lon:num(o.lon),at:o.at||0}}catch(e){}
+    return null;
+  }
+  function saveStoredGps(lat,lon){
+    try{localStorage.setItem(GPS_KEY,JSON.stringify({lat:num(lat),lon:num(lon),at:Date.now()}))}catch(e){}
+  }
   function renderPins(){
     var el=$("nd-list-pins"); if(!el)return;
     var pins=loadPins();
     if(!pins.length){el.innerHTML='<p class="nd-empty">No pins yet.</p>';return}
     el.innerHTML=pins.map(function(p,i){
+      var g=mapsGoogle(p.lat,p.lon,p.name);
+      var o=osmLink(p.lat,p.lon);
       return '<article class="nd-card"><div class="nd-card-top"><strong class="nd-name">'+esc(p.name)+'</strong></div>'+
         (p.note?'<p class="nd-addr">'+esc(p.note)+'</p>':'')+
-        '<div class="nd-actions"><a class="nd-chip" href="'+mapsGoogle(p.lat,p.lon,p.name)+'" target="_blank" rel="noopener">Google Maps</a>'+
-        '<a class="nd-chip" href="'+osmLink(p.lat,p.lon)+'" target="_blank" rel="noopener">OSM</a>'+
+        '<p class="nd-addr">'+Number(p.lat).toFixed(5)+', '+Number(p.lon).toFixed(5)+'</p>'+
+        '<div class="nd-actions">'+
+        '<a class="nd-chip" href="'+g+'" target="_blank" rel="noopener noreferrer">Google Maps</a>'+
+        '<a class="nd-chip" href="'+o+'" target="_blank" rel="noopener noreferrer">OSM</a>'+
         '<button type="button" class="nd-chip" data-unpin="'+i+'">Unpin</button></div></article>';
     }).join("");
-    el.querySelectorAll("[data-unpin]").forEach(function(btn){btn.onclick=function(){var pins=loadPins();pins.splice(+btn.getAttribute("data-unpin"),1);savePins(pins);renderPins()}});
+    el.querySelectorAll("[data-unpin]").forEach(function(btn){
+      btn.onclick=function(){var pins=loadPins();pins.splice(+btn.getAttribute("data-unpin"),1);savePins(pins);renderPins()};
+    });
   }
   function pinPlace(p){
-    if(!p||p.lat==null)return;
+    var lat=num(p&&p.lat), lon=num(p&&p.lon);
+    if(lat==null||lon==null){status("Cannot pin — no coordinates",true);return}
     var pins=loadPins();
-    var key=(p.name+"|"+Number(p.lat).toFixed(4)).toLowerCase();
-    if(pins.some(function(x){return (x.name+"|"+Number(x.lat).toFixed(4)).toLowerCase()===key})){status("Already pinned");return}
-    pins.unshift({name:p.name||"Pin",lat:+p.lat,lon:+p.lon,cat:p.cat||"other",note:p.note||"",at:Date.now()});
+    var key=((p.name||"")+"|"+lat.toFixed(4)+"|"+lon.toFixed(4)).toLowerCase();
+    if(pins.some(function(x){return ((x.name||"")+"|"+Number(x.lat).toFixed(4)+"|"+Number(x.lon).toFixed(4)).toLowerCase()===key})){status("Already pinned");return}
+    pins.unshift({name:p.name||"Pin",lat:lat,lon:lon,cat:p.cat||"other",note:p.note||"",at:Date.now()});
     savePins(pins);renderPins();status("Pinned: "+(p.name||"place"));
   }
   function card(it,kind){
+    var lat=num(it.lat), lon=num(it.lon);
     var dist=it.dist!=null?'<span class="nd-dist">'+fmt(it.dist)+"</span>":"";
     var addr=it.address?'<p class="nd-addr">'+esc(it.address)+"</p>":"";
     return '<article class="nd-card"><div class="nd-card-top"><strong class="nd-name">'+esc(it.name||"Unnamed")+"</strong>"+dist+"</div>"+addr+
-      '<div class="nd-actions"><a class="nd-chip" href="'+mapsGoogle(it.lat,it.lon,it.name)+'" target="_blank" rel="noopener">Google Maps</a>'+
-      '<a class="nd-chip" href="'+osmLink(it.lat,it.lon)+'" target="_blank" rel="noopener">OSM</a>'+
+      '<div class="nd-actions"><a class="nd-chip" href="'+mapsGoogle(lat,lon,it.name)+'" target="_blank" rel="noopener noreferrer">Google Maps</a>'+
+      '<a class="nd-chip" href="'+osmLink(lat,lon)+'" target="_blank" rel="noopener noreferrer">OSM</a>'+
       (it.phone?'<a class="nd-chip" href="tel:'+esc(it.phone)+'">'+esc(it.phone)+"</a>":"")+
-      '<button type="button" class="nd-chip nd-chip-pin" data-pin-name="'+esc(it.name)+'" data-pin-lat="'+it.lat+'" data-pin-lon="'+it.lon+'" data-pin-cat="'+esc(kind||"other")+'">Pin</button></div></article>';
+      '<button type="button" class="nd-chip nd-chip-pin" data-pin-name="'+esc(it.name)+'" data-pin-lat="'+lat+'" data-pin-lon="'+lon+'" data-pin-cat="'+esc(kind||"other")+'">Pin</button></div></article>';
   }
   function render(id,items,empty,kind){
     var el=$(id);if(!el)return;
     if(!items||!items.length){el.innerHTML='<p class="nd-empty">'+esc(empty)+"</p>";return}
     el.innerHTML=items.map(function(it){return card(it,kind)}).join("");
-    el.querySelectorAll("[data-pin-lat]").forEach(function(btn){btn.onclick=function(){pinPlace({name:btn.getAttribute("data-pin-name"),lat:+btn.getAttribute("data-pin-lat"),lon:+btn.getAttribute("data-pin-lon"),cat:btn.getAttribute("data-pin-cat")})}});
+    el.querySelectorAll("[data-pin-lat]").forEach(function(btn){
+      btn.onclick=function(){pinPlace({name:btn.getAttribute("data-pin-name"),lat:btn.getAttribute("data-pin-lat"),lon:btn.getAttribute("data-pin-lon"),cat:btn.getAttribute("data-pin-cat")})};
+    });
   }
   function tags(el){return el.tags||{}}
   function split(els,lat,lon){
     var M=[],G=[],F=[],seen={};
     (els||[]).forEach(function(el){
       var t=tags(el),la=el.lat!=null?el.lat:(el.center&&el.center.lat),lo=el.lon!=null?el.lon:(el.center&&el.center.lon);
-      if(la==null||lo==null)return;
-      var name=t.name||t["name:en"]||t["name:ar"]||t.brand||el.display_name||"Unnamed";
-      if(el.display_name&&!t.name) name=String(el.display_name).split(",")[0];
-      var key=(name+"|"+Number(la).toFixed(4)).toLowerCase();
-      if(seen[key])return;seen[key]=1;
-      var item={name:name,lat:+la,lon:+lo,dist:hav(lat,lon,+la,+lo),address:t["addr:street"]? [t["addr:housenumber"],t["addr:street"],t["addr:city"]].filter(Boolean).join(", "):(el.display_name||""),phone:t.phone||t["contact:phone"]||""};
+      la=num(la); lo=num(lo); if(la==null||lo==null)return;
+      var name=t.name||t["name:en"]||t["name:ar"]||t.brand||(el.display_name?String(el.display_name).split(",")[0]:"Unnamed");
+      var key=(name+"|"+la.toFixed(4)).toLowerCase(); if(seen[key])return; seen[key]=1;
+      var item={name:name,lat:la,lon:lo,dist:hav(lat,lon,la,lo),address:t["addr:street"]?[t["addr:housenumber"],t["addr:street"],t["addr:city"]].filter(Boolean).join(", "):(el.display_name||""),phone:t.phone||t["contact:phone"]||""};
       var blob=(name+" "+(el.type||"")+" "+JSON.stringify(t)).toLowerCase();
       if(t.building==="mosque"||(t.amenity==="place_of_worship"&&t.religion==="muslim")||/mosque|masjid/.test(blob))M.push(item);
       else if(t.shop||/grocery|butcher|meat|supermarket/.test(blob))G.push(item);
       else F.push(item);
     });
     function s(a){return a.sort(function(x,y){return x.dist-y.dist})}
-    return{masjid:s(M).slice(0,12),grocery:s(G).slice(0,12),food:s(F).slice(0,16)};
+    return{masjid:s(M).slice(0,15),grocery:s(G).slice(0,15),food:s(F).slice(0,18)};
   }
   function q(lat,lon){
     var r=RADIUS;
-    return "[out:json][timeout:20];("+
+    return "[out:json][timeout:22];("+
       'node["amenity"="place_of_worship"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
       'way["amenity"="place_of_worship"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
       'node["building"="mosque"](around:'+r+","+lat+","+lon+");"+
       'node["shop"~"supermarket|convenience|butcher"]["name"~"[Hh]alal",i](around:'+r+","+lat+","+lon+");"+
       'node["amenity"~"restaurant|fast_food|cafe"]["name"~"[Hh]alal",i](around:'+r+","+lat+","+lon+");"+
       'node["amenity"~"restaurant|fast_food|cafe"]["diet:halal"](around:'+r+","+lat+","+lon+");"+
-      ");out center tags 40;";
+      ");out center tags 50;";
   }
   function fetchTimeout(url, opts, ms){
     var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
     var timer=setTimeout(function(){try{ctrl&&ctrl.abort()}catch(e){}}, ms||18000);
-    var o=Object.assign({}, opts||{});
-    if(ctrl) o.signal=ctrl.signal;
-    return fetch(url,o).then(function(r){clearTimeout(timer);return r}, function(e){clearTimeout(timer);throw e});
+    var o=Object.assign({}, opts||{}); if(ctrl) o.signal=ctrl.signal;
+    return fetch(url,o).then(function(r){clearTimeout(timer);return r},function(e){clearTimeout(timer);throw e});
   }
   function overpass(lat,lon){
     var body="data="+encodeURIComponent(q(lat,lon)), i=0;
@@ -4328,22 +4368,15 @@ window.memeGetCanvas=memeGetCanvas;
     return next();
   }
   function nominatimAround(lat,lon){
-    /* Fallback when Overpass hangs — search by keyword near viewbox */
-    var dlt=0.12, dln=0.12;
+    var dlt=0.22, dln=0.28; /* ~25km-ish box */
     var viewbox=(lon-dln)+","+(lat+dlt)+","+(lon+dln)+","+(lat-dlt);
     var queries=["mosque","halal grocery","halal restaurant"];
     return Promise.all(queries.map(function(qq){
-      var url="https://nominatim.openstreetmap.org/search?format=json&limit=8&q="+encodeURIComponent(qq)+"&viewbox="+viewbox+"&bounded=1";
-      return fetchTimeout(url,{headers:{"Accept":"application/json"}},12000)
-        .then(function(r){return r.ok?r.json():[]})
-        .catch(function(){return []});
+      var url="https://nominatim.openstreetmap.org/search?format=json&limit=10&q="+encodeURIComponent(qq)+"&viewbox="+viewbox+"&bounded=1";
+      return fetchTimeout(url,{headers:{"Accept":"application/json"}},12000).then(function(r){return r.ok?r.json():[]}).catch(function(){return []});
     })).then(function(arrs){
       var els=[];
-      arrs.forEach(function(arr,idx){
-        (arr||[]).forEach(function(x){
-          els.push({lat:+x.lat,lon:+x.lon,display_name:x.display_name,tags:{name:(x.display_name||"").split(",")[0]},type:queries[idx]});
-        });
-      });
+      arrs.forEach(function(arr,idx){(arr||[]).forEach(function(x){els.push({lat:+x.lat,lon:+x.lon,display_name:x.display_name,tags:{name:(x.display_name||"").split(",")[0]},type:queries[idx]})})});
       return {elements:els,source:"nominatim"};
     });
   }
@@ -4353,25 +4386,25 @@ window.memeGetCanvas=memeGetCanvas;
     render("nd-list-grocery",p.grocery,"No ḥalāl grocery found nearby.","grocery");
     render("nd-list-food",p.food,"No ḥalāl food found nearby.","food");
     var n=p.masjid.length+p.grocery.length+p.food.length;
-    status((data.source==="nominatim"?"Fallback search · ":"")+(n?"Found "+n+" places · pin ones you trust":"None in range — use category Maps"));
+    status((data.source==="nominatim"?"Fallback · ":"")+(n?"Found "+n+" places (~25 km)":"None in range — use category Maps"));
   }
   function loadAt(lat,lon,label){
+    lat=num(lat); lon=num(lon);
+    if(lat==null||lon==null){status("Invalid coordinates",true);return Promise.resolve()}
     lastLoc={lat:lat,lon:lon};
     setLoc(label+" · "+lat.toFixed(4)+", "+lon.toFixed(4));
     var a=$("nd-osm-browse"); if(a) a.href=osmLink(lat,lon);
-    status("Searching OSM within ~12 km…");
+    status("Searching within ~25 km…");
     return overpass(lat,lon).then(function(data){
       applyResults(data,lat,lon);
       try{sessionStorage.setItem(LOC_KEY,JSON.stringify({lat:lat,lon:lon,at:Date.now()}))}catch(e){}
     }).catch(function(){
-      status("OSM busy — trying place search fallback…");
-      return nominatimAround(lat,lon).then(function(data){
-        applyResults(data,lat,lon);
-      }).catch(function(e){
-        status("Directory unavailable — use category Maps buttons", true);
-        render("nd-list-masjid",[],"Use 🕌 Masjid · Maps","masjid");
-        render("nd-list-grocery",[],"Use 🛒 Grocery · Maps","grocery");
-        render("nd-list-food",[],"Use 🍽️ Food · Maps","food");
+      status("OSM busy — fallback search…");
+      return nominatimAround(lat,lon).then(function(data){applyResults(data,lat,lon)}).catch(function(){
+        status("Directory unavailable — use category Maps",true);
+        render("nd-list-masjid",[],"Use Masjid · Maps","masjid");
+        render("nd-list-grocery",[],"Use Grocery · Maps","grocery");
+        render("nd-list-food",[],"Use Food · Maps","food");
       });
     });
   }
@@ -4396,30 +4429,42 @@ window.memeGetCanvas=memeGetCanvas;
   }
   function geoGps(){
     status("Requesting GPS…");
-    if(!navigator.geolocation){return geoIp()}
-    navigator.geolocation.getCurrentPosition(function(pos){loadAt(pos.coords.latitude,pos.coords.longitude,"GPS")},function(){status("GPS failed — IP",true);geoIp()},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
+    if(!navigator.geolocation){status("GPS unavailable — IP fallback",true);return geoIp()}
+    navigator.geolocation.getCurrentPosition(function(pos){
+      saveStoredGps(pos.coords.latitude, pos.coords.longitude);
+      loadAt(pos.coords.latitude, pos.coords.longitude, "GPS · saved on device");
+    },function(){status("GPS failed — IP fallback",true);geoIp()},{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+  }
+  function bootLocate(){
+    /* Prefer last GPS stored on device until user taps Use GPS again; else IP */
+    var g=loadStoredGps();
+    if(g){status("Using saved GPS…");return loadAt(g.lat,g.lon,"GPS · saved")}
+    return geoIp();
   }
   function bind(){
     var root=$("notes-local-directory");
-    if(!root||root.__nd4)return; root.__nd4=true;
+    if(!root||root.__nd5)return; root.__nd5=true;
     if($("nd-btn-ip"))$("nd-btn-ip").onclick=function(){geoIp()};
     if($("nd-btn-gps"))$("nd-btn-gps").onclick=function(){geoGps()};
     if($("nd-btn-refresh"))$("nd-btn-refresh").onclick=function(){
-      try{var o=JSON.parse(sessionStorage.getItem(LOC_KEY)||"{}");if(o.lat!=null)return loadAt(o.lat,o.lon,"Refresh")}catch(e){}
+      if(lastLoc) return loadAt(lastLoc.lat,lastLoc.lon,"Refresh");
+      var g=loadStoredGps(); if(g) return loadAt(g.lat,g.lon,"Refresh · saved GPS");
+      try{var o=JSON.parse(sessionStorage.getItem(LOC_KEY)||"{}");if(num(o.lat)!=null)return loadAt(o.lat,o.lon,"Refresh")}catch(e){}
       geoIp();
     };
     var row=$("nd-cat-row");
     if(row) row.querySelectorAll(".nd-cat[data-q]").forEach(function(btn){
-      btn.onclick=function(){var q=btn.getAttribute("data-q");w.open(mapsGoogleQuery(q,lastLoc&&lastLoc.lat,lastLoc&&lastLoc.lon),"_blank","noopener")};
+      btn.onclick=function(){w.open(mapsGoogleQuery(btn.getAttribute("data-q"), lastLoc&&lastLoc.lat, lastLoc&&lastLoc.lon),"_blank","noopener")};
     });
     if($("nd-pin-save"))$("nd-pin-save").onclick=function(){
       var name=($("nd-pin-name")&&$("nd-pin-name").value||"").trim();
       if(!name){status("Enter a name",true);return}
-      if(!lastLoc){status("Locate first",true);return}
-      pinPlace({name:name,lat:lastLoc.lat,lon:lastLoc.lon,cat:($("nd-pin-cat")&&$("nd-pin-cat").value)||"other",note:($("nd-pin-note")&&$("nd-pin-note").value)||""});
+      var loc=lastLoc||loadStoredGps();
+      if(!loc){status("Locate GPS/IP first",true);return}
+      pinPlace({name:name,lat:loc.lat,lon:loc.lon,cat:($("nd-pin-cat")&&$("nd-pin-cat").value)||"other",note:($("nd-pin-note")&&$("nd-pin-note").value)||""});
     };
     renderPins();
-    setTimeout(geoIp,250);
+    setTimeout(bootLocate,250);
   }
   d.addEventListener("clarity:tab-mounted",function(ev){var t=(ev&&ev.detail&&ev.detail.tab)||"";if(!t||t==="notes")setTimeout(bind,80)});
   if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",function(){setTimeout(bind,50)});
