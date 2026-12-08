@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME2">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME3">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -1461,7 +1461,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   </p>
   <p class="disc">Educational only — not a fatwa · cite sources when you share</p>
 </section>
-<section class="cs-plaque meme-atelier-live" id="meme-section" data-rrra="notes" data-path-min="seeker" data-notes-section="meme-studio" data-upgrade-isolate="1">
+<section id="meme-section" class="cs-plaque meme-atelier-live" data-module="notes-meme-studio" data-isolated="1" data-path-min="seeker" data-notes-section="meme-studio" data-upgrade-isolate="1" aria-label="Meme Studio">
 
 <h2 data-i18n="meme_title">🎨 Meme Studio</h2>
 <p id="meme-fetch-status" class="panel-note" aria-live="polite" style="font-size:.82rem;min-height:1.2em;margin:.35rem 0;color:var(--gold,#c9a227)"></p>
@@ -1483,7 +1483,6 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <button type="button" id="meme-btn-surprise" onclick="memeSurpriseMe()" title="Auto-generate">✨ Surprise me</button>
     <button type="button" class="btn-soft" onclick="memeUrduMorningGreeting()" title="Subah Bakhair">🌸 صبح بخیر</button>
     <button type="button" class="btn-soft" onclick="memeNightQuote()">🌙 Night quote</button>
-    <button type="button" class="btn-soft" onclick="memeDownload()">⬇ Download PNG</button>
     <button type="button" class="btn-secondary" onclick="memeSharePng()">📤 Share</button>
     <button type="button" class="btn-secondary" onclick="memeCopyPng()">📋 Copy</button>
   </div>
@@ -1598,7 +1597,6 @@ label.meme-field{display:none!important}
     <button type="button" class="btn-soft" id="fd-cmd" onclick="window.memeFetchDesk&&window.memeFetchDesk.command()">📜 Command</button>
     <button type="button" class="btn-soft" id="fd-dua" onclick="window.notesOnlineFetch&&window.notesOnlineFetch.dua()">🤲 Short duʿāʾ</button>
     <button type="button" class="btn-soft" id="fd-name" onclick="window.notesOnlineFetch&&window.notesOnlineFetch.name()">✨ Divine Name</button>
-    <button type="button" class="btn primary" id="fd-png" onclick="window.memeHardDownload?window.memeHardDownload():(window.memeDownload&&window.memeDownload())">⬇ Download PNG</button>
   </div>
   <div class="fd-row" style="margin-top:.35rem;align-items:center">
     <label for="fd-ref-input" style="font-size:.78rem;opacity:.9">Ref</label>
@@ -1661,12 +1659,12 @@ label.meme-field{display:none!important}
   <p style="font-size:.78rem;margin:.25rem 0 .45rem;opacity:.9">Compose text for canvas or share. Greetings are never labeled as Qurʾān. Educational only — not a fatwa.</p>
   <textarea id="meme-share-desk-text" rows="3" placeholder="Line 1 = top · Line 2 = middle · more = bottom" style="width:100%;max-width:100%;box-sizing:border-box;font-size:.85rem;padding:.45rem;border-radius:8px;border:1px solid rgba(201,162,39,.3);background:rgba(255,253,248,.06);color:inherit"></textarea>
   <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem">
-    <button type="button" class="btn-soft" id="meme-desk-to-canvas">↓ Apply desk → canvas</button>
-    <button type="button" class="btn-soft" id="meme-desk-from-canvas">↑ Load canvas → desk</button>
-    <button type="button" class="btn-soft" id="meme-share-x">𝕏 Share on X</button>
-    <button type="button" class="btn-soft" id="meme-share-fb">Facebook</button>
-    <button type="button" class="btn-soft" id="meme-share-native">Share…</button>
-    <button type="button" class="btn primary" id="meme-hard-png">⬇ Download PNG</button>
+    <button type="button" class="btn-soft" id="meme-desk-to-canvas" data-meme-action="desk-to-canvas">↓ Apply desk → canvas</button>
+    <button type="button" class="btn-soft" id="meme-desk-from-canvas" data-meme-action="canvas-to-desk">↑ Load canvas → desk</button>
+    <button type="button" class="btn-soft" id="meme-share-x" data-meme-action="share-x">𝕏 Share on X</button>
+    <button type="button" class="btn-soft" id="meme-share-fb" data-meme-action="share-fb">Facebook</button>
+    <button type="button" class="btn-soft" id="meme-share-native" data-meme-action="share-native">Share…</button>
+    <button type="button" class="btn primary" id="meme-hard-png" data-meme-action="download-png">⬇ Download PNG</button>
   </div>
 </div>
 
@@ -1978,6 +1976,220 @@ label.meme-field{display:none!important}
   });
 })(window, document);
 </script>
+
+<script id="notes-meme-studio-module">
+/*! Notes · Meme Studio self-contained module · download / share / desk · isolated */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_STUDIO_MODULE_V1__) return;
+  w.__NOTES_MEME_STUDIO_MODULE_V1__ = "20261208MEME3";
+
+  function $(id) { return d.getElementById(id); }
+  function status(msg) {
+    var el = $("meme-fetch-status");
+    if (el) el.textContent = msg || "";
+  }
+  function getCanvas() {
+    return $("meme-canvas") || d.querySelector("#meme-section canvas") || d.querySelector("#meme-stage canvas");
+  }
+  function redraw() {
+    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch (e) {}
+  }
+  function layersFromState() {
+    var s = w.memeState || {};
+    var top = s.top, mid = s.mid, bot = s.bottom;
+    if (top == null && $("meme-top-input")) top = $("meme-top-input").value;
+    if (mid == null && $("meme-mid-input")) mid = $("meme-mid-input").value;
+    if (bot == null && $("meme-bottom-input")) bot = $("meme-bottom-input").value;
+    var desk = $("meme-share-desk-text");
+    if ((!top && !mid && !bot) && desk && desk.value) {
+      var parts = desk.value.split(/\n/);
+      top = parts[0] || "";
+      mid = parts[1] || "";
+      bot = parts.slice(2).join("\n") || "";
+    }
+    return { top: top || "", mid: mid || "", bot: bot || "" };
+  }
+  function composeText() {
+    var L = layersFromState();
+    return [L.top, L.mid, L.bot].map(function (s) { return String(s || "").trim(); }).filter(Boolean).join("\n");
+  }
+  function forceAnchor(href, filename) {
+    var a = d.createElement("a");
+    a.href = href;
+    a.download = filename || ("clarity-meme-" + Date.now() + ".png");
+    a.rel = "noopener";
+    a.style.display = "none";
+    d.body.appendChild(a);
+    a.click();
+    setTimeout(function () { try { a.remove(); } catch (e) {} }, 2500);
+  }
+  function canvasToBlob(canvas) {
+    return new Promise(function (resolve, reject) {
+      try {
+        if (canvas.toBlob) {
+          canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error("empty blob")); }, "image/png");
+        } else {
+          var data = canvas.toDataURL("image/png");
+          var arr = data.split(",");
+          var bin = atob(arr[1]);
+          var u = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+          resolve(new Blob([u], { type: "image/png" }));
+        }
+      } catch (e) { reject(e); }
+    });
+  }
+
+  async function downloadPng() {
+    redraw();
+    var canvas = getCanvas();
+    if (!canvas) {
+      status("Canvas not ready");
+      alert("Meme canvas not ready");
+      return;
+    }
+    /* brief yield so draw finishes */
+    await new Promise(function (r) { setTimeout(r, 40); });
+    redraw();
+    var filename = "clarity-meme-" + Date.now() + ".png";
+    status("Preparing PNG…");
+    try {
+      var blob = await canvasToBlob(canvas);
+      var url = URL.createObjectURL(blob);
+      forceAnchor(url, filename);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 8000);
+      status("PNG download started");
+    } catch (e1) {
+      try {
+        forceAnchor(canvas.toDataURL("image/png"), filename);
+        status("PNG download started");
+      } catch (e2) {
+        status("Download failed");
+        alert("Could not export PNG");
+      }
+    }
+  }
+
+  async function shareNativeOrX() {
+    redraw();
+    await new Promise(function (r) { setTimeout(r, 40); });
+    redraw();
+    var canvas = getCanvas();
+    var text = composeText();
+    var site = "https://clarity-dawah.fyi";
+    try {
+      if (location.protocol.indexOf("http") === 0 && location.host) site = location.protocol + "//" + location.host;
+    } catch (e) {}
+    var shareText = (text ? text + "\n\n" : "") + site + " · educational only — not a fatwa";
+
+    if (!canvas) {
+      w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText.slice(0, 260)), "_blank", "noopener");
+      status("Opened X (no canvas)");
+      return;
+    }
+    try {
+      var blob = await canvasToBlob(canvas);
+      var file = new File([blob], "clarity-meme.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text: shareText, title: "Clarity Meme" });
+        status("Shared with image");
+        return;
+      }
+    } catch (e) {
+      /* fall through */
+    }
+    /* Desktop / blocked: download PNG then open X with text */
+    try { await downloadPng(); } catch (e2) {}
+    w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText.slice(0, 260)), "_blank", "noopener");
+    status("PNG downloaded · X opened — attach image if needed");
+  }
+
+  function shareFB() {
+    var text = composeText();
+    var page = "https://clarity-dawah.fyi/companion/";
+    try {
+      if (location.protocol.indexOf("http") === 0) page = location.protocol + "//" + location.host + (location.pathname || "/");
+    } catch (e) {}
+    var url = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(page) +
+      (text ? "&quote=" + encodeURIComponent(text.slice(0, 200)) : "");
+    w.open(url, "_blank", "noopener");
+    status("Opened Facebook · attach PNG from Download if needed");
+  }
+
+  function deskToCanvas() {
+    var desk = $("meme-share-desk-text");
+    if (!desk) return;
+    var lines = String(desk.value || "").split(/\n/);
+    var top = (lines[0] || "").trim();
+    var mid = (lines[1] || "").trim();
+    var bot = lines.slice(2).join("\n").trim();
+    w.memeState = w.memeState || {};
+    w.memeState.top = top;
+    w.memeState.mid = mid;
+    w.memeState.bottom = bot;
+    if ($("meme-top-input")) $("meme-top-input").value = top;
+    if ($("meme-mid-input")) $("meme-mid-input").value = mid;
+    if ($("meme-bottom-input")) $("meme-bottom-input").value = bot;
+    redraw();
+    status("Desk text applied to canvas");
+  }
+
+  function canvasToDesk() {
+    var L = layersFromState();
+    var desk = $("meme-share-desk-text");
+    if (!desk) return;
+    desk.value = [L.top, L.mid, L.bot].filter(Boolean).join("\n");
+    status("Canvas text loaded into desk");
+  }
+
+  function wire() {
+    var root = $("meme-section");
+    if (!root || root.__memeModWired) return;
+    root.__memeModWired = true;
+
+    /* Single download owner */
+    w.memeDownload = downloadPng;
+    w.memeHardDownload = downloadPng;
+
+    function bind(id, fn) {
+      var el = $(id);
+      if (!el || el.__memeMod) return;
+      el.__memeMod = true;
+      el.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        fn();
+      });
+    }
+    bind("meme-hard-png", function () { downloadPng(); });
+    bind("meme-share-x", function () { shareNativeOrX(); });
+    bind("meme-share-fb", function () { shareFB(); });
+    bind("meme-share-native", function () { shareNativeOrX(); });
+    bind("meme-desk-to-canvas", function () { deskToCanvas(); });
+    bind("meme-desk-from-canvas", function () { canvasToDesk(); });
+
+    /* Neutralize leftover Download PNG buttons inside meme-section (keep visual if any) */
+    root.querySelectorAll("button").forEach(function (b) {
+      var label = (b.textContent || "").replace(/\s+/g, " ").trim();
+      if (/Download PNG/i.test(label) && b.id !== "meme-hard-png") {
+        b.onclick = function (ev) {
+          if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+          downloadPng();
+        };
+      }
+    });
+  }
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(wire, 80); });
+  else setTimeout(wire, 80);
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = (ev && ev.detail && ev.detail.tab) || "";
+    if (!tab || tab === "notes") setTimeout(wire, 100);
+  });
+})(window, document);
+</script>
+
 
 <section class="cs-plaque" id="notes-doors" data-path-min="seeker">
   <h2 class="cs-plaque-title">Open elsewhere</h2>
