@@ -338,7 +338,7 @@
 
   function fetchSalahByCoords(lat, lon, label) {
     var url = "https://api.aladhan.com/v1/timings?latitude=" + lat +
-      "&longitude=" + lon + "&method=4";
+      "&longitude=" + lon + "&method=2";
     return fetch(url, { credentials: "omit" }).then(function (r) {
       if (!r.ok) throw new Error("geo");
       return r.json();
@@ -352,7 +352,7 @@
 
   function fetchSalahByCity(city, country) {
     var url = "https://api.aladhan.com/v1/timingsByCity?city=" +
-      encodeURIComponent(city) + "&country=" + encodeURIComponent(country || "") + "&method=4";
+      encodeURIComponent(city) + "&country=" + encodeURIComponent(country || "") + "&method=2";
     return fetch(url, { credentials: "omit" }).then(function (r) {
       if (!r.ok) throw new Error("city");
       return r.json();
@@ -365,13 +365,34 @@
   }
 
   function loadSalah() {
-    /* Location-first (as before) */
+    /* SALAH1 fix: do not fall back to Makkah and wipe IP/GPS city times.
+       Prefer saved GPS → IP → soft city. Makkah only if everything fails. */
+    var GPS_KEY = "clarity_banner_gps_v1";
+    function savedGps() {
+      try {
+        var o = JSON.parse(localStorage.getItem(GPS_KEY) || "null");
+        if (o && isFinite(+o.lat) && isFinite(+o.lon)) return { lat: +o.lat, lon: +o.lon };
+      } catch (e) {}
+      return null;
+    }
+    function ip() {
+      return fetch("https://ipwho.is/", { credentials: "omit" })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || j.success === false || j.latitude == null) throw new Error("ip");
+          var label = j.city || j.region || "IP area";
+          if (j.city && j.region) label = j.city;
+          return fetchSalahByCoords(j.latitude, j.longitude, label);
+        });
+    }
     function geo() {
       return new Promise(function (resolve, reject) {
         if (!navigator.geolocation) return reject(new Error("no geo"));
         navigator.geolocation.getCurrentPosition(function (pos) {
           var lat = pos.coords.latitude, lon = pos.coords.longitude;
-          /* reverse label soft */
+          try {
+            localStorage.setItem(GPS_KEY, JSON.stringify({ lat: lat, lon: lon, at: Date.now() }));
+          } catch (e) {}
           userLocLabel = "Near you";
           fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" +
             lat + "&longitude=" + lon + "&localityLanguage=en", { credentials: "omit" })
@@ -393,19 +414,26 @@
       });
     }
 
-    geo().catch(function () {
-      /* fallback Haramain if user denied location */
-      var p = place();
-      var city = p === "madinah" ? "Madinah" : "Makkah";
-      return fetchSalahByCity(city, "SA");
-    }).catch(function () {
-      return fetchSalahByCity("Mecca", "Saudi Arabia");
-    }).catch(function () {
-      renderSalah({
-        Fajr: "05:00", Sunrise: "06:20", Dhuhr: "12:20",
-        Asr: "15:40", Maghrib: "18:00", Isha: "19:30"
-      }, "Offline approx");
-    });
+    var g = savedGps();
+    var chain;
+    if (g) {
+      chain = fetchSalahByCoords(g.lat, g.lon, userLocLabel || "GPS · saved").catch(function () { return ip(); });
+    } else {
+      chain = ip();
+    }
+    chain
+      .catch(function () { return geo(); })
+      .catch(function () { return fetchSalahByCity("Edmonton", "Canada"); })
+      .catch(function () {
+        /* last resort only */
+        return fetchSalahByCity("Makkah", "SA");
+      })
+      .catch(function () {
+        renderSalah({
+          Fajr: "05:00", Sunrise: "06:20", Dhuhr: "12:20",
+          Asr: "15:40", Maghrib: "18:00", Isha: "19:30"
+        }, "Offline approx");
+      });
   }
 
   var HIJRI_MONTHS = [
@@ -607,7 +635,7 @@
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
   setTimeout(boot, 1000);
-  setTimeout(function () { loadSalah(); loadTemps(); }, 5000);
+  setTimeout(function () { loadTemps(); }, 5000); /* loadSalah once — avoid Makkah race */
 
   w.ClarityBannerOwner = {
     showStill: showStill,
