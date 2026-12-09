@@ -1,0 +1,26 @@
+{
+  "snapshot_id": "NOTES_WINDOW_BRIDGE_20261209",
+  "invoke": "BUILD_SEAL",
+  "captured_at": "2026-12-09T19:46:09.300658+00:00",
+  "root_causes": [
+    "mount-fortify wraps inline scripts in try{}/catch \u2192 function declarations become block-scoped \u2192 window.memeSetRatio undefined \u2192 onclick ReferenceError noise",
+    "shell-v1 re-executes only first 16 scripts \u2192 verse desk / fortify / guard at positions 17-20 never run under shell"
+  ],
+  "phased_repairs": [
+    "Phase1: append window exports at end of full-engine (same try scope)",
+    "Phase2: insert notes-meme-window-bridge-v1 immediately after full-engine (within first 16)",
+    "Phase3: event delegation for fetch/push/scenes/selects/sliders",
+    "Phase4: clarityVerseDesk on window + fetched display"
+  ],
+  "script_order_first16_includes_bridge": true,
+  "post_build_audit": {
+    "script_balance": [
+      21,
+      21
+    ],
+    "result": "GREEN",
+    "errors": []
+  },
+  "educational_only": true,
+  "not_a_fatwa": true
+}
