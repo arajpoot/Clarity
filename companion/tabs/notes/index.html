@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-REPAIR3">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-REPAIR4">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -5453,7 +5453,7 @@ window.memeGetCanvas=memeGetCanvas;
 (function(w,d){
   "use strict";
   if (w.__NOTES_MEME_REPAIR_V3__) return;
-  w.__NOTES_MEME_REPAIR_V3__ = "20261209R3";
+  w.__NOTES_MEME_REPAIR_V3__ = "20261209R4";
 
   var POOLS = {
     nature: [
@@ -5576,6 +5576,14 @@ window.memeGetCanvas=memeGetCanvas;
     line(s.bottom, s.bottomY||0.82, s.bottomSize);
   }
   w.memeDrawSafe = paint;
+  /* Prefer original draw when healthy; keep paint as fallback */
+  var _origDraw = typeof w.memeDraw === "function" ? w.memeDraw : null;
+  w.memeDraw = function(){
+    try {
+      if (_origDraw) { _origDraw(); return; }
+    } catch (e) {}
+    paint();
+  };
 
   function loadUrl(url, kind){
     var s = state();
@@ -5694,27 +5702,37 @@ window.memeGetCanvas=memeGetCanvas;
     }
   };
 
+  function bindFetchButtons(root){
+    if (!root) return;
+    root.querySelectorAll("button, [onclick], .meme-scene-chip, .nfc-chip").forEach(function(btn){
+      if (btn.__repairFetch) return;
+      var q = btn.getAttribute("data-wiki-q");
+      if (q) {
+        btn.__repairFetch = true;
+        btn.addEventListener("click", function(ev){ if(ev) ev.preventDefault(); wikiBg(q); });
+        return;
+      }
+      var oc = btn.getAttribute("onclick") || "";
+      var m = oc.match(/memeFetchBg\(['"](\w+)['"]\)/);
+      if (m) {
+        btn.__repairFetch = true;
+        btn.removeAttribute("onclick");
+        btn.addEventListener("click", function(ev){ if(ev) ev.preventDefault(); fetchBg(m[1]); });
+        return;
+      }
+      var lab = (btn.textContent || "").replace(/\s+/g, " ");
+      if (/\bBlank\b/i.test(lab) && /scene|bg|palette|chip/i.test(btn.className||"meme")) {
+        btn.__repairFetch = true;
+        btn.addEventListener("click", function(ev){ if(ev) ev.preventDefault(); fetchBg("blank"); });
+      }
+    });
+  }
   function bindRails(){
+    bindFetchButtons(d.getElementById("meme-bg-top-rail"));
+    bindFetchButtons(d.getElementById("meme-section"));
     var rail = d.getElementById("meme-bg-top-rail");
     if (rail && !rail.__repairBound) {
       rail.__repairBound = true;
-      rail.querySelectorAll("button, label").forEach(function(btn){
-        var q = btn.getAttribute("data-wiki-q");
-        if (q) {
-          btn.addEventListener("click", function(ev){ ev.preventDefault(); wikiBg(q); });
-          return;
-        }
-        var oc = btn.getAttribute("onclick") || "";
-        var m = oc.match(/memeFetchBg\(['"](\w+)['"]\)/);
-        if (m) {
-          btn.removeAttribute("onclick");
-          btn.addEventListener("click", function(ev){ ev.preventDefault(); fetchBg(m[1]); });
-        }
-        if (/Blank/i.test(btn.textContent||"")) {
-          btn.removeAttribute("onclick");
-          btn.addEventListener("click", function(ev){ ev.preventDefault(); fetchBg("blank"); });
-        }
-      });
     }
     /* Surprise me buttons */
     d.querySelectorAll("button").forEach(function(b){
@@ -5772,6 +5790,8 @@ window.memeGetCanvas=memeGetCanvas;
   aspect-ratio: auto !important;
   background: #0a1210 !important;
 }
+#meme-section button#meme-hard-png ~ button#meme-hard-png,
+#meme-section #meme-share-desks #meme-hard-png { /* keep size-row download primary */ }
 #meme-section #meme-canvas {
   min-height: 220px !important;
   background: #0a1210 !important;
