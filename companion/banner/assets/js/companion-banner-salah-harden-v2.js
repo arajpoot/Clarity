@@ -59,9 +59,10 @@
   }
 
   function setSourceLine(msg) {
+    /* Legal line lives only under center AV controls — never on salah plaque */
     var text = msg || "Schedule: Aladhan · ISNA (method 2) · educational only — not a fatwa";
     var s = $("salah-source");
-    if (s) { s.textContent = text; s.hidden = true; }
+    if (s) { s.textContent = ""; s.hidden = true; s.setAttribute("hidden", "hidden"); }
     var legal = $("banner-salah-legal");
     if (legal) legal.textContent = text;
   }
