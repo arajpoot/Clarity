@@ -1443,13 +1443,13 @@ label.meme-field{display:none!important}
 
     <div class="fd-row fd-verse-pills" style="flex-wrap:wrap;gap:.35rem;margin:.45rem 0 .25rem;align-items:center">
       <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;opacity:.8">Quick</span>
-      <button type="button" class="btn primary" id="fd-fetch-ayah" style="font-size:.78rem">📥 Fetch āyah</button>
-      <button type="button" class="btn-soft" id="fd-push-canvas" style="font-size:.78rem">🎨 Push to canvas</button>
-      <button type="button" class="btn-soft" id="fd-quick-255" data-ref="2:255" style="font-size:.76rem">2:255</button>
-      <button type="button" class="btn-soft" id="fd-quick-18-10" data-ref="18:10" style="font-size:.76rem">18:10</button>
-      <button type="button" class="btn-soft" id="fd-quick-36-60" data-ref="36:60" style="font-size:.76rem">36:60</button>
-      <button type="button" class="btn-soft" id="fd-quick-1-1" data-ref="1:1" style="font-size:.76rem">1:1</button>
-      <button type="button" class="btn-soft" id="fd-quick-112-1" data-ref="112:1" style="font-size:.76rem">112:1</button>
+      <button type="button" class="btn primary" id="fd-fetch-ayah" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.fetch()" style="font-size:.78rem">📥 Fetch āyah</button>
+      <button type="button" class="btn-soft" id="fd-push-canvas" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.push()" style="font-size:.78rem">🎨 Push to canvas</button>
+      <button type="button" class="btn-soft" id="fd-quick-255" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.quick('2:255')" data-ref="2:255" style="font-size:.76rem">2:255</button>
+      <button type="button" class="btn-soft" id="fd-quick-18-10" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.quick('18:10')" data-ref="18:10" style="font-size:.76rem">18:10</button>
+      <button type="button" class="btn-soft" id="fd-quick-36-60" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.quick('36:60')" data-ref="36:60" style="font-size:.76rem">36:60</button>
+      <button type="button" class="btn-soft" id="fd-quick-1-1" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.quick('1:1')" data-ref="1:1" style="font-size:.76rem">1:1</button>
+      <button type="button" class="btn-soft" id="fd-quick-112-1" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.quick('112:1')" data-ref="112:1" style="font-size:.76rem">112:1</button>
     </div>
 
     <div class="fd-row" style="flex-wrap:wrap;gap:.4rem;align-items:center">
@@ -1592,7 +1592,7 @@ label.meme-field{display:none!important}
     <div id="fd-v-en" style="font-size:.88rem;line-height:1.45;margin:.35rem 0;opacity:.95"></div>
     <p id="fd-v-cite" style="font-size:.75rem;color:#e8d5a3;margin:.25rem 0"></p>
     <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem">
-      <button type="button" class="btn primary" id="fd-push-canvas-2">Push to canvas</button>
+      <button type="button" class="btn primary" id="fd-push-canvas-2" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.push()">Push to canvas</button>
       <a class="btn-soft" id="fd-quran-link" href="https://quran.com" target="_blank" rel="noopener" style="text-decoration:none">Open on Qurʾān.com ↗</a>
       <button type="button" class="btn-soft" id="fd-share-x">Share on X</button>
       <button type="button" class="btn-soft" id="fd-share-fb">Share on Facebook</button>
@@ -1601,6 +1601,25 @@ label.meme-field{display:none!important}
     <p style="font-size:.72rem;margin:.4rem 0 0;opacity:.85">Educational only — not a fatwa · cite the reference when you share</p>
   </div>
 
+  </div>
+
+  
+  <div id="fd-fetched-display" data-notes-section="meme-fetched-display" data-upgrade-isolate="1" style="margin:.65rem 0 .85rem;padding:.7rem .8rem;border-radius:14px;border:1px solid rgba(201,162,39,.38);background:rgba(0,0,0,.2)">
+    <strong style="color:#e8d5a3;font-size:.88rem">Fetched content · display</strong>
+    <p style="font-size:.74rem;margin:.2rem 0 .4rem;opacity:.9">Arabic · translation · reference appear here after Fetch. Educational only — not a fatwa.</p>
+    <p id="fd-disp-status" style="font-size:.76rem;min-height:1.1rem;margin:0 0 .35rem;opacity:.9">Waiting for Fetch āyah…</p>
+    <p id="fd-disp-ref" style="font-size:.8rem;color:#e8d5a3;margin:.2rem 0"></p>
+    <div id="fd-disp-ar" dir="rtl" lang="ar" style="font-size:1.15rem;line-height:1.85;font-family:Amiri,'Scheherazade New',Georgia,serif;margin:.4rem 0;min-height:1.5rem"></div>
+    <div id="fd-disp-en" style="font-size:.9rem;line-height:1.5;margin:.35rem 0;opacity:.95"></div>
+    <p id="fd-disp-cite" style="font-size:.76rem;color:#e8d5a3;margin:.25rem 0"></p>
+    <div class="fd-row" style="flex-wrap:wrap;gap:.4rem;margin-top:.5rem;align-items:center">
+      <button type="button" class="btn primary" id="fd-disp-push" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.push()">🎨 Push to canvas</button>
+      <a class="btn-soft" id="fd-disp-quran" href="https://quran.com" target="_blank" rel="noopener" style="text-decoration:none">Qurʾān.com ↗</a>
+      <button type="button" class="btn-soft" id="fd-disp-x" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.shareX()">Share on X</button>
+      <button type="button" class="btn-soft" id="fd-disp-fb" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.shareFb()">Facebook</button>
+      <button type="button" class="btn-soft" id="fd-disp-copy" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.copy()">Copy text</button>
+    </div>
+    <p style="font-size:.72rem;margin:.45rem 0 0;opacity:.85">Educational only — not a fatwa · cite the reference when you share</p>
   </div>
 
   <div id="meme-fd-preview"><span style="opacity:.7">Load a source to place it on the canvas…</span></div>
@@ -5900,8 +5919,9 @@ window.memeGetCanvas=memeGetCanvas;
 })(window, document);
 </script>
 
+
 <script id="notes-meme-verse-desk-v1">
-/*! Verse desk SAFE · no throw · verify panel · soft push · educational only — not a fatwa */
+/*! Verse desk · global API · fetched display · soft push · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
   var lastPayload = null;
@@ -5911,8 +5931,10 @@ window.memeGetCanvas=memeGetCanvas;
   }
   function status(msg) {
     try {
-      var el = $("fd-ayah-status");
-      if (el) el.textContent = msg || "";
+      var a = $("fd-ayah-status");
+      var b = $("fd-disp-status");
+      if (a) a.textContent = msg || "";
+      if (b) b.textContent = msg || "";
     } catch (e) {}
   }
 
@@ -5958,46 +5980,53 @@ window.memeGetCanvas=memeGetCanvas;
     } catch (e) {}
   }
 
-  function showVerify(payload) {
+  function paintDisplay(payload) {
     try {
-      var box = $("fd-verse-verify");
-      if (!box || !payload) return;
-      box.hidden = false;
-      if ($("fd-v-ref")) $("fd-v-ref").textContent = "Reference · Qur\u02be\u0101n " + (payload.ref || "");
-      if ($("fd-v-ar")) $("fd-v-ar").textContent = payload.arabic || "";
-      if ($("fd-v-en")) $("fd-v-en").textContent = payload.translation || "";
-      if ($("fd-v-cite")) $("fd-v-cite").textContent = payload.citation || "";
-      var link = $("fd-quran-link");
+      if (!payload) return;
+      var box = $("fd-fetched-display");
+      if (box) box.style.display = "block";
+      if ($("fd-disp-ref")) $("fd-disp-ref").textContent = "Reference · Qur'an " + (payload.ref || "");
+      if ($("fd-disp-ar")) $("fd-disp-ar").textContent = payload.arabic || "";
+      if ($("fd-disp-en")) $("fd-disp-en").textContent = payload.translation || "";
+      if ($("fd-disp-cite")) $("fd-disp-cite").textContent = payload.citation || "";
+      var link = $("fd-disp-quran");
       if (link) {
         link.href = "https://quran.com/" + encodeURIComponent(payload.ref || "");
-        link.textContent = "Open on Qur\u02be\u0101n.com/" + (payload.ref || "") + " \u2197";
+        link.textContent = "Qur'an.com/" + (payload.ref || "") + " \u2197";
       }
+      /* also old verify panel if present */
+      var v = $("fd-verse-verify");
+      if (v) {
+        v.hidden = false;
+        if ($("fd-v-ref")) $("fd-v-ref").textContent = "Reference · Qur'an " + (payload.ref || "");
+        if ($("fd-v-ar")) $("fd-v-ar").textContent = payload.arabic || "";
+        if ($("fd-v-en")) $("fd-v-en").textContent = payload.translation || "";
+        if ($("fd-v-cite")) $("fd-v-cite").textContent = payload.citation || "";
+        var vl = $("fd-quran-link");
+        if (vl) {
+          vl.href = "https://quran.com/" + encodeURIComponent(payload.ref || "");
+        }
+      }
+      var prev = $("meme-fd-preview");
+      if (prev) prev.innerHTML = "<span style='opacity:.85'>Fetched content shown below · Push to place on canvas</span>";
     } catch (e) {}
   }
 
   function softRepaint() {
     try {
-      if (typeof w.memeSyncFromInputs === "function") {
-        w.memeSyncFromInputs();
-        return;
-      }
+      if (typeof w.memeSyncFromInputs === "function") { w.memeSyncFromInputs(); return; }
     } catch (e0) {}
     try {
-      if (typeof w.memeDraw === "function") {
-        w.memeDraw();
-        return;
-      }
+      if (typeof w.memeDraw === "function") { w.memeDraw(); return; }
     } catch (e1) {}
     try {
-      if (typeof w.memePaint === "function") {
-        w.memePaint();
-      }
+      if (typeof w.memePaint === "function") { w.memePaint(); }
     } catch (e2) {}
   }
 
-  function pushToCanvas(payload) {
+  function push() {
     try {
-      payload = payload || lastPayload;
+      var payload = lastPayload;
       if (!payload) { status("Fetch an ayah first"); return; }
       var top = $("meme-top-input");
       var mid = $("meme-mid-input");
@@ -6014,15 +6043,19 @@ window.memeGetCanvas=memeGetCanvas;
         }
       } catch (eS) {}
       softRepaint();
-      setTimeout(function () { try { softRepaint(); } catch (e) {} }, 100);
+      setTimeout(function () { try { softRepaint(); } catch (e) {} }, 120);
       status("Pushed to canvas · " + (payload.ref || ""));
+      var stage = $("meme-stage") || $("meme-canvas");
+      if (stage && stage.scrollIntoView) {
+        try { stage.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+      }
     } catch (e) {
-      status("Push soft-failed · text still in verify panel");
+      status("Push soft-failed · text is in display panel");
     }
   }
 
-  function shareText(payload) {
-    payload = payload || lastPayload;
+  function shareText() {
+    var payload = lastPayload;
     if (!payload) return "";
     return (
       (payload.arabic ? payload.arabic + "\n\n" : "") +
@@ -6031,6 +6064,36 @@ window.memeGetCanvas=memeGetCanvas;
       "\nhttps://quran.com/" + (payload.ref || "") +
       "\nclarity-dawah.fyi · educational only — not a fatwa"
     );
+  }
+
+  function shareX() {
+    try {
+      if (!lastPayload) { status("Fetch first"); return; }
+      w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
+    } catch (e) {}
+  }
+  function shareFb() {
+    try {
+      if (!lastPayload) { status("Fetch first"); return; }
+      w.open(
+        "https://www.facebook.com/sharer/sharer.php?u=" +
+          encodeURIComponent("https://quran.com/" + (lastPayload.ref || "")) +
+          "&quote=" + encodeURIComponent(shareText()),
+        "_blank",
+        "noopener"
+      );
+    } catch (e) {}
+  }
+  function copy() {
+    try {
+      if (!lastPayload) { status("Fetch first"); return; }
+      var t = shareText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () {
+          status("Copied · educational only — not a fatwa");
+        }).catch(function () { status("Copy manually from display"); });
+      } else status("Copy manually from display");
+    } catch (e) {}
   }
 
   function fetchAyah(fromRef) {
@@ -6077,8 +6140,8 @@ window.memeGetCanvas=memeGetCanvas;
               citation: "Qur'an " + info.ref + (enName ? " · " + enName : ""),
               ref: info.ref
             };
-            showVerify(lastPayload);
-            status("Loaded " + info.ref + " · verify below · then Push");
+            paintDisplay(lastPayload);
+            status("Loaded " + info.ref + " · see Fetched content · then Push");
           } catch (eInner) {
             status("Parse soft-failed");
           }
@@ -6091,49 +6154,34 @@ window.memeGetCanvas=memeGetCanvas;
     }
   }
 
-  function bindOne(id, fn) {
+  function quick(ref) {
     try {
-      var el = $(id);
-      if (!el || el._safeV) return;
-      el._safeV = true;
-      el.addEventListener("click", function (ev) {
-        try {
-          if (ev && ev.preventDefault) ev.preventDefault();
-          fn();
-        } catch (e) {
-          status("Action soft-failed");
-        }
-      });
-    } catch (e) {}
+      var refEl = $("fd-ref-input");
+      if (refEl) refEl.value = ref;
+      var parts = String(ref || "2:255").split(":");
+      if (parts.length === 2) writeRef(parts[0], parts[1]);
+      fetchAyah(true);
+    } catch (e) {
+      status("Quick ref soft-failed");
+    }
   }
 
+  w.clarityVerseDesk = {
+    fetch: function () { fetchAyah(false); },
+    fetchRef: function () { fetchAyah(true); },
+    push: push,
+    shareX: shareX,
+    shareFb: shareFb,
+    copy: copy,
+    quick: quick
+  };
+
   function bind() {
-
-  /* Quick reference pills */
-  try {
-    d.querySelectorAll("#fd-verse-num [data-ref]").forEach(function (btn) {
-      if (btn._safeV) return;
-      btn._safeV = true;
-      btn.addEventListener("click", function (ev) {
-        try {
-          if (ev && ev.preventDefault) ev.preventDefault();
-          var ref = btn.getAttribute("data-ref") || "2:255";
-          var refEl = $("fd-ref-input");
-          if (refEl) refEl.value = ref;
-          var parts = ref.split(":");
-          if (parts.length === 2) writeRef(parts[0], parts[1]);
-          fetchAyah(true);
-        } catch (e) { status("Quick ref soft-failed"); }
-      });
-    });
-  } catch (eQ) {}
-
     try {
-      if (!$("fd-surah") && !$("fd-verse-num")) return;
       syncAyahMax();
       var sel = $("fd-surah");
-      if (sel && !sel._safeV) {
-        sel._safeV = true;
+      if (sel && !sel._cvd) {
+        sel._cvd = true;
         sel.addEventListener("change", function () {
           try {
             syncAyahMax();
@@ -6142,43 +6190,9 @@ window.memeGetCanvas=memeGetCanvas;
           } catch (e) {}
         });
       }
-      
-      bindOne("fd-desk-fetch", function () {
-        var box = $("fd-verse-num");
-        if (box && box.scrollIntoView) try { box.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
-        status("Pick sūrah · āyah · Fetch");
-      });
-
-      bindOne("fd-fetch-ayah", function () { fetchAyah(false); });
-      bindOne("fd-push-canvas", function () { pushToCanvas(lastPayload); });
-      bindOne("fd-push-canvas-2", function () { pushToCanvas(lastPayload); });
-      bindOne("fd-ayah-ref", function () { fetchAyah(true); });
-      bindOne("fd-share-x", function () {
-        if (!lastPayload) { status("Fetch first"); return; }
-        w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText(lastPayload)), "_blank", "noopener");
-      });
-      bindOne("fd-share-fb", function () {
-        if (!lastPayload) { status("Fetch first"); return; }
-        w.open(
-          "https://www.facebook.com/sharer/sharer.php?u=" +
-            encodeURIComponent("https://quran.com/" + (lastPayload.ref || "")) +
-            "&quote=" + encodeURIComponent(shareText(lastPayload)),
-          "_blank",
-          "noopener"
-        );
-      });
-      bindOne("fd-share-copy", function () {
-        if (!lastPayload) { status("Fetch first"); return; }
-        var t = shareText(lastPayload);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(t).then(function () {
-            status("Copied · educational only — not a fatwa");
-          }).catch(function () { status("Copy manually from verify panel"); });
-        } else status("Copy manually from verify panel");
-      });
       var refInput = $("fd-ref-input");
-      if (refInput && !refInput._safeV) {
-        refInput._safeV = true;
+      if (refInput && !refInput._cvd) {
+        refInput._cvd = true;
         refInput.addEventListener("keydown", function (ev) {
           try {
             if (ev.key === "Enter") {
@@ -6188,9 +6202,17 @@ window.memeGetCanvas=memeGetCanvas;
           } catch (e) {}
         });
       }
-      if (sel && sel.options && sel.options.length) {
-        status("Ready · " + sel.options.length + " surahs · try 2:255");
+      var refBtn = $("fd-ayah-ref");
+      if (refBtn && !refBtn._cvd) {
+        refBtn._cvd = true;
+        refBtn.addEventListener("click", function (ev) {
+          try {
+            if (ev && ev.preventDefault) ev.preventDefault();
+            fetchAyah(true);
+          } catch (e) {}
+        });
       }
+      status("Ready · try Fetch ayah or 2:255");
     } catch (e) {}
   }
 
@@ -6199,10 +6221,7 @@ window.memeGetCanvas=memeGetCanvas;
     setTimeout(function () { try { bind(); } catch (e) {} }, 300);
     setTimeout(function () { try { bind(); } catch (e) {} }, 1000);
   }
-
-  try {
-    d.addEventListener("clarity:tab-mounted", boot);
-  } catch (e) {}
+  try { d.addEventListener("clarity:tab-mounted", boot); } catch (e) {}
   try {
     if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
     else boot();
