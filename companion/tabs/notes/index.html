@@ -3885,6 +3885,26 @@ try {
   }
 } catch (__wexp) {}
 
+
+
+/* PAINT LOCK · preserve core draw against later monkey-patches · educational only — not a fatwa */
+try {
+  if (typeof window !== "undefined") {
+    if (typeof memeDraw === "function") {
+      window.memeDraw = memeDraw;
+      window.__memeDrawCore = memeDraw;
+      window.__clarityMemeDraw = memeDraw;
+    }
+    if (typeof memeGetCanvas === "function") window.memeGetCanvas = memeGetCanvas;
+    if (typeof memeSyncFromInputs === "function") {
+      window.memeSyncFromInputs = memeSyncFromInputs;
+      window.__memeSyncCore = memeSyncFromInputs;
+    }
+    if (typeof memeFetchBg === "function") window.memeFetchBg = memeFetchBg;
+    if (typeof memeState !== "undefined") window.memeState = memeState;
+  }
+} catch (__plock) {}
+
 </script>
 <script id="notes-meme-window-bridge-v1">
 
@@ -3919,7 +3939,13 @@ try {
       }
     });
   }
-  function softRepaint() { call("memeSyncFromInputs"); call("memeDraw"); }
+  function softRepaint() {
+    call("memeSyncFromInputs");
+    try {
+      if (typeof w.__memeDrawCore === "function") { w.__memeDrawCore(); return; }
+    } catch (e0) {}
+    call("memeDraw");
+  }
   function paintDisplay(payload) {
     try {
       if (!payload) return;
@@ -4077,7 +4103,24 @@ try {
       } catch (e) {}
     }, true);
   }
-  ensureStubs(); setTimeout(ensureStubs, 400); setTimeout(ensureStubs, 1200);
+  ensureStubs();
+  function reassertPaint(){
+    try {
+      if (typeof w.__memeDrawCore === "function") {
+        var core = w.__memeDrawCore;
+        if (!w.memeDraw || !w.memeDraw.__lhHooked) {
+          w.memeDraw = function(){
+            try { w.__memeLineHeight = (w.memeState && w.memeState.lineHeight) || 1.25; } catch(e){}
+            return core.apply(this, arguments);
+          };
+          w.memeDraw.__lhHooked = true;
+        }
+      }
+    } catch(e){}
+  }
+  reassertPaint();
+  setTimeout(ensureStubs, 400); setTimeout(reassertPaint, 500);
+  setTimeout(ensureStubs, 1200); setTimeout(reassertPaint, 1300);
   status("Bridge v3 ready");
 })(window, document);
 
@@ -5286,17 +5329,27 @@ try {
      many draws use size*1.25 — monkey after ensure */
   var _draw = null;
   function hookDraw(){
-    if (typeof w.memeDraw !== "function") return;
-    if (w.memeDraw.__lhHooked) return;
-    _draw = w.memeDraw;
-    w.memeDraw = function(){
-      try {
-        var lh = (w.memeState && w.memeState.lineHeight) || 1.25;
-        w.__memeLineHeight = lh;
-      } catch(e){}
-      return _draw.apply(this, arguments);
-    };
-    w.memeDraw.__lhHooked = true;
+    try {
+      var core = w.__memeDrawCore || w.__clarityMemeDraw || w.memeDraw;
+      if (typeof core !== "function") return;
+      if (core.__lhHooked) { w.memeDraw = core; return; }
+      _draw = core;
+      var wrapped = function(){
+        try {
+          var lh = (w.memeState && w.memeState.lineHeight) || 1.25;
+          w.__memeLineHeight = lh;
+        } catch(e){}
+        try {
+          return _draw.apply(this, arguments);
+        } catch(e2) {
+          try { if (w.__memeDrawCore) return w.__memeDrawCore.apply(this, arguments); } catch(e3){}
+        }
+      };
+      wrapped.__lhHooked = true;
+      w.memeDraw = wrapped;
+      /* never lose core */
+      if (!w.__memeDrawCore) w.__memeDrawCore = _draw;
+    } catch(e){}
   }
 
   function wikiSearch(q){
