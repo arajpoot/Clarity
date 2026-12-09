@@ -1790,6 +1790,23 @@ label.meme-field{display:none!important}
       <button type="button" class="btn-soft" id="fd-push-canvas">Push to canvas</button>
     </div>
     <p id="fd-ayah-status" style="font-size:.74rem;min-height:1.1rem;margin:.35rem 0 0;opacity:.9"></p>
+
+  <div id="fd-verse-verify" class="fd-verse-verify" hidden style="margin-top:.5rem;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(42,157,110,.4);background:rgba(0,0,0,.22)">
+    <strong style="color:#c9e6d4;font-size:.84rem">Fetched · verify before share</strong>
+    <p id="fd-v-ref" style="margin:.25rem 0;font-size:.78rem;color:#e8d5a3"></p>
+    <div id="fd-v-ar" dir="rtl" lang="ar" style="font-size:1.12rem;line-height:1.8;font-family:Amiri,'Scheherazade New',serif;margin:.35rem 0"></div>
+    <div id="fd-v-en" style="font-size:.88rem;line-height:1.45;margin:.35rem 0;opacity:.95"></div>
+    <p id="fd-v-cite" style="font-size:.75rem;color:#e8d5a3;margin:.25rem 0"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem">
+      <button type="button" class="btn primary" id="fd-push-canvas-2">Push to canvas</button>
+      <a class="btn-soft" id="fd-quran-link" href="https://quran.com" target="_blank" rel="noopener" style="text-decoration:none">Open on Qurʾān.com ↗</a>
+      <button type="button" class="btn-soft" id="fd-share-x">Share on X</button>
+      <button type="button" class="btn-soft" id="fd-share-fb">Share on Facebook</button>
+      <button type="button" class="btn-soft" id="fd-share-copy">Copy text</button>
+    </div>
+    <p style="font-size:.72rem;margin:.4rem 0 0;opacity:.85">Educational only — not a fatwa · cite the reference when you share</p>
+  </div>
+
   </div>
 
   <div id="meme-fd-preview"><span style="opacity:.7">Load a source to place it on the canvas…</span></div>
@@ -5963,13 +5980,11 @@ window.memeGetCanvas=memeGetCanvas;
 
 
 
+
 <script id="notes-meme-verse-desk-v1">
-/*! Notes Meme verse desk · static surah options + alquran.cloud fetch · ref 2:255 · push canvas · educational only — not a fatwa */
+/*! Verse desk · verify panel · push→memeDraw · share · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  /* allow re-bind after shell mount; only skip double-binding handlers */
-  var BIND_KEY = "__NOTES_MEME_VERSE_BOUND__";
-
   var lastPayload = null;
 
   function $(id) { return d.getElementById(id); }
@@ -5979,8 +5994,7 @@ window.memeGetCanvas=memeGetCanvas;
   }
 
   function syncAyahMax() {
-    var sel = $("fd-surah");
-    var ay = $("fd-ayah");
+    var sel = $("fd-surah"), ay = $("fd-ayah");
     if (!sel || !ay) return;
     var opt = sel.options[sel.selectedIndex];
     if (!opt) return;
@@ -5992,8 +6006,8 @@ window.memeGetCanvas=memeGetCanvas;
   function readRef() {
     var refEl = $("fd-ref-input");
     var ref = (refEl && refEl.value || "").trim();
-    if (ref && /^\d{1,3}\s*[::]\s*\d{1,3}$/.test(ref)) {
-      var parts = ref.split(/\s*[::]\s*/);
+    if (ref && /^\d{1,3}\s*[::.\-]\s*\d{1,3}$/.test(ref)) {
+      var parts = ref.split(/\s*[::.\-]\s*/);
       return { surah: parts[0], ayah: parts[1], ref: parts[0] + ":" + parts[1] };
     }
     var s = ($("fd-surah") && $("fd-surah").value) || "2";
@@ -6001,10 +6015,8 @@ window.memeGetCanvas=memeGetCanvas;
     return { surah: s, ayah: a, ref: s + ":" + a };
   }
 
-  function writeRefToInputs(surah, ayah) {
-    var sel = $("fd-surah");
-    var ay = $("fd-ayah");
-    var refEl = $("fd-ref-input");
+  function writeRef(surah, ayah) {
+    var sel = $("fd-surah"), ay = $("fd-ayah"), refEl = $("fd-ref-input");
     if (sel) {
       for (var i = 0; i < sel.options.length; i++) {
         if (sel.options[i].value === String(surah)) { sel.selectedIndex = i; break; }
@@ -6013,6 +6025,25 @@ window.memeGetCanvas=memeGetCanvas;
     }
     if (ay) ay.value = String(ayah);
     if (refEl) refEl.value = surah + ":" + ayah;
+  }
+
+  function showVerify(payload) {
+    var box = $("fd-verse-verify");
+    if (!box || !payload) return;
+    box.hidden = false;
+    if ($("fd-v-ref")) $("fd-v-ref").textContent = "Reference · Qurʾān " + (payload.ref || "");
+    if ($("fd-v-ar")) $("fd-v-ar").textContent = payload.arabic || "";
+    if ($("fd-v-en")) $("fd-v-en").textContent = payload.translation || "";
+    if ($("fd-v-cite")) $("fd-v-cite").textContent = payload.citation || "";
+    var link = $("fd-quran-link");
+    if (link) {
+      link.href = "https://quran.com/" + encodeURIComponent(payload.ref || "");
+      link.textContent = "Open on Qurʾān.com/" + (payload.ref || "") + " ↗";
+    }
+    var prev = $("meme-fd-preview");
+    if (prev) {
+      prev.innerHTML = "<span style='opacity:.85'>Verified below · push to place on canvas</span>";
+    }
   }
 
   function autoTypography(arabic, english) {
@@ -6028,42 +6059,72 @@ window.memeGetCanvas=memeGetCanvas;
       w.memeState.midSize = midSize;
       w.memeState.bottomSize = bottomSize;
       w.memeState.fontSize = topSize;
-      if (!w.memeState.ratio) w.memeState.ratio = "16:9";
+      w.memeState.ratio = w.memeState.ratio || "16:9";
+    }
+    var font = $("meme-font");
+    if (font) {
+      for (var i = 0; i < font.options.length; i++) {
+        var t = (font.options[i].value + " " + font.options[i].text).toLowerCase();
+        if (t.indexOf("arab") >= 0 || t.indexOf("amiri") >= 0 || t.indexOf("scheher") >= 0) {
+          font.selectedIndex = i;
+          try {
+            if (typeof w.memeSetFont === "function") w.memeSetFont(font.value);
+          } catch (e) {}
+          break;
+        }
+      }
     }
   }
 
-  function showPreview(payload) {
-    var prev = $("meme-fd-preview");
-    if (!prev || !payload) return;
-    prev.innerHTML =
-      "<div style='font-size:.82rem'>" +
-      "<div dir='rtl' lang='ar' style='font-size:1.08rem;line-height:1.75;font-family:Amiri,Scheherazade New,serif'>" +
-      String(payload.arabic || "").replace(/</g, "&lt;") + "</div>" +
-      "<div style='margin-top:.4rem;line-height:1.45'>" + String(payload.translation || "").replace(/</g, "&lt;") + "</div>" +
-      "<div style='margin-top:.3rem;color:#e8d5a3;font-size:.75rem'>" + String(payload.citation || "").replace(/</g, "&lt;") +
-      " · <a href='https://quran.com/" + encodeURIComponent(payload.ref || "") + "' target='_blank' rel='noopener'>Qurʾān.com/" +
-      String(payload.ref || "").replace(/</g, "&lt;") + " ↗</a> · educational only — not a fatwa</div></div>";
+  function repaint() {
+    try { if (typeof w.memeSyncFromInputs === "function") { w.memeSyncFromInputs(); return; } } catch (e0) {}
+    try { if (typeof w.memeDraw === "function") { w.memeDraw(); return; } } catch (e1) {}
+    try { if (typeof w.memePaint === "function") { w.memePaint(); return; } } catch (e2) {}
+    /* last resort: trigger input event */
+    var top = $("meme-top-input");
+    if (top) {
+      try {
+        top.dispatchEvent(new Event("input", { bubbles: true }));
+      } catch (e3) {}
+    }
   }
 
   function pushToCanvas(payload) {
+    payload = payload || lastPayload;
     if (!payload) { status("Fetch an āyah first"); return; }
     var top = $("meme-top-input");
     var mid = $("meme-mid-input");
     var bot = $("meme-bottom-input");
     if (top) top.value = payload.arabic || "";
     if (mid) mid.value = payload.translation || "";
-    if (bot) bot.value = payload.citation || "";
+    if (bot) bot.value = payload.citation || ("Qurʾān " + (payload.ref || ""));
     if (w.memeState) {
       w.memeState.top = payload.arabic || "";
       w.memeState.mid = payload.translation || "";
-      w.memeState.bottom = payload.citation || "";
+      w.memeState.bottom = payload.citation || ("Qurʾān " + (payload.ref || ""));
     }
     autoTypography(payload.arabic, payload.translation);
-    try { if (typeof w.memeSyncFromInputs === "function") w.memeSyncFromInputs(); } catch (e1) {}
-    try { if (typeof w.memePaint === "function") w.memePaint(); } catch (e2) {}
-    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch (e3) {}
-    showPreview(payload);
-    status("On canvas · " + (payload.ref || "") + " · Islamic typography");
+    repaint();
+    setTimeout(repaint, 50);
+    setTimeout(repaint, 200);
+    status("Pushed to canvas · " + (payload.ref || ""));
+    /* scroll canvas into view */
+    var stage = $("meme-stage") || $("meme-canvas") || $("meme-section");
+    if (stage && stage.scrollIntoView) {
+      try { stage.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    }
+  }
+
+  function shareText(payload) {
+    payload = payload || lastPayload;
+    if (!payload) return "";
+    return (
+      (payload.arabic ? payload.arabic + "\n\n" : "") +
+      (payload.translation ? payload.translation + "\n" : "") +
+      (payload.citation || ("Qurʾān " + (payload.ref || ""))) +
+      "\nhttps://quran.com/" + (payload.ref || "") +
+      "\nclarity-dawah.fyi · educational only — not a fatwa"
+    );
   }
 
   function fetchAyah(fromRef) {
@@ -6073,7 +6134,7 @@ window.memeGetCanvas=memeGetCanvas;
       ref: null
     };
     if (!info.ref) info.ref = info.surah + ":" + info.ayah;
-    writeRefToInputs(info.surah, info.ayah);
+    writeRef(info.surah, info.ayah);
     var edition = ($("fd-edition") && $("fd-edition").value) || "en.sahih";
     status("Fetching " + info.ref + "…");
     var url = "https://api.alquran.cloud/v1/ayah/" + encodeURIComponent(info.ref) +
@@ -6085,7 +6146,7 @@ window.memeGetCanvas=memeGetCanvas;
       })
       .then(function (data) {
         if (!data || data.code !== 200 || !data.data) {
-          status("Āyah not found — check sūrah:āyah (e.g. 2:255)");
+          status("Āyah not found — check ref (e.g. 2:255)");
           return;
         }
         var rows = Array.isArray(data.data) ? data.data : [data.data];
@@ -6095,9 +6156,7 @@ window.memeGetCanvas=memeGetCanvas;
           var lang = (row.edition && row.edition.language) || "";
           if (id.indexOf("quran") === 0 || lang === "ar") arabic = row.text || arabic;
           else translation = row.text || translation;
-          try {
-            if (row.surah && row.surah.englishName) enName = row.surah.englishName;
-          } catch (e) {}
+          try { if (row.surah && row.surah.englishName) enName = row.surah.englishName; } catch (e) {}
         });
         if (!arabic && rows[0]) arabic = rows[0].text || "";
         if (!translation && rows[1]) translation = rows[1].text || "";
@@ -6107,11 +6166,11 @@ window.memeGetCanvas=memeGetCanvas;
           citation: "Qurʾān " + info.ref + (enName ? " · " + enName : ""),
           ref: info.ref
         };
-        showPreview(lastPayload);
-        status("Loaded " + info.ref + " · Push to canvas or open Qurʾān.com");
+        showVerify(lastPayload);
+        status("Loaded " + info.ref + " · verify below · then Push");
       })
-      .catch(function (err) {
-        status("Fetch failed — use Ref 2:255 or open Qurʾān.com/" + (info.ref || ""));
+      .catch(function () {
+        status("Fetch failed — check network or open Qurʾān.com/" + info.ref);
       });
   }
 
@@ -6119,64 +6178,85 @@ window.memeGetCanvas=memeGetCanvas;
     if (!$("fd-surah") && !$("fd-verse-num")) return;
     syncAyahMax();
     var sel = $("fd-surah");
-    if (sel && !sel._rfr) {
-      sel._rfr = true;
+    if (sel && !sel._vp) {
+      sel._vp = true;
       sel.addEventListener("change", function () {
         syncAyahMax();
-        var ay = $("fd-ayah");
-        var refEl = $("fd-ref-input");
+        var ay = $("fd-ayah"), refEl = $("fd-ref-input");
         if (refEl && ay) refEl.value = sel.value + ":" + (ay.value || "1");
       });
     }
     var ay = $("fd-ayah");
-    if (ay && !ay._rfr) {
-      ay._rfr = true;
+    if (ay && !ay._vp) {
+      ay._vp = true;
       ay.addEventListener("change", function () {
         var refEl = $("fd-ref-input");
         var s = ($("fd-surah") && $("fd-surah").value) || "2";
         if (refEl) refEl.value = s + ":" + ay.value;
       });
     }
-    var f = $("fd-fetch-ayah");
-    if (f && !f._rfr) {
-      f._rfr = true;
-      f.addEventListener("click", function () { fetchAyah(false); });
-    }
-    var p = $("fd-push-canvas");
-    if (p && !p._rfr) {
-      p._rfr = true;
-      p.addEventListener("click", function () { pushToCanvas(lastPayload); });
-    }
-    /* Āyah by ref button + ref field */
+    function onFetch(fromRef) { return function (ev) { if (ev) ev.preventDefault(); fetchAyah(fromRef); }; }
+    ["fd-fetch-ayah"].forEach(function (id) {
+      var el = $(id);
+      if (el && !el._vp) { el._vp = true; el.addEventListener("click", onFetch(false)); }
+    });
+    ["fd-push-canvas", "fd-push-canvas-2"].forEach(function (id) {
+      var el = $(id);
+      if (el && !el._vp) {
+        el._vp = true;
+        el.addEventListener("click", function (ev) {
+          if (ev) ev.preventDefault();
+          pushToCanvas(lastPayload);
+        });
+      }
+    });
     var refBtn = $("fd-ayah-ref");
-    if (refBtn && !refBtn._rfr) {
-      refBtn._rfr = true;
-      refBtn.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        fetchAyah(true);
-      });
+    if (refBtn && !refBtn._vp) {
+      refBtn._vp = true;
+      refBtn.addEventListener("click", onFetch(true));
     }
     var refInput = $("fd-ref-input");
-    if (refInput && !refInput._rfr) {
-      refInput._rfr = true;
+    if (refInput && !refInput._vp) {
+      refInput._vp = true;
       refInput.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter") { ev.preventDefault(); fetchAyah(true); }
       });
     }
-    /* show surah count for confidence */
-    if (sel && sel.options.length) {
-      status("Sūrah list ready · " + sel.options.length + " · try 2:255");
-    } else {
-      status("Sūrah list missing — hard refresh");
+    var sx = $("fd-share-x");
+    if (sx && !sx._vp) {
+      sx._vp = true;
+      sx.addEventListener("click", function () {
+        if (!lastPayload) { status("Fetch first"); return; }
+        w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText(lastPayload)), "_blank", "noopener");
+      });
     }
+    var sf = $("fd-share-fb");
+    if (sf && !sf._vp) {
+      sf._vp = true;
+      sf.addEventListener("click", function () {
+        if (!lastPayload) { status("Fetch first"); return; }
+        w.open(
+          "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://quran.com/" + (lastPayload.ref || "")) +
+          "&quote=" + encodeURIComponent(shareText(lastPayload)),
+          "_blank", "noopener"
+        );
+      });
+    }
+    var sc = $("fd-share-copy");
+    if (sc && !sc._vp) {
+      sc._vp = true;
+      sc.addEventListener("click", function () {
+        if (!lastPayload) { status("Fetch first"); return; }
+        var t = shareText(lastPayload);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(t).then(function () { status("Copied · educational only — not a fatwa"); });
+        } else status("Copy manually from verify panel");
+      });
+    }
+    if (sel && sel.options.length) status("Ready · " + sel.options.length + " sūrahs · try 2:255");
   }
 
-  function boot() {
-    bind();
-    setTimeout(bind, 200);
-    setTimeout(bind, 800);
-  }
-
+  function boot() { bind(); setTimeout(bind, 250); setTimeout(bind, 900); }
   d.addEventListener("clarity:tab-mounted", boot);
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
