@@ -1427,6 +1427,7 @@ label.meme-field{display:none!important}
     <button type="button" class="btn-soft" id="fd-cmd" onclick="window.memeFetchDesk&&window.memeFetchDesk.command()">📜 Command</button>
     <button type="button" class="btn-soft" id="fd-dua" onclick="window.notesOnlineFetch&&window.notesOnlineFetch.dua()">🤲 Short duʿāʾ</button>
     <button type="button" class="btn-soft" id="fd-name" onclick="window.notesOnlineFetch&&window.notesOnlineFetch.name()">✨ Divine Name</button>
+    <button type="button" class="btn-soft" id="fd-desk-fetch" style="font-size:.78rem">📥 Āyah number</button>
   </div>
   <div class="fd-row" style="margin-top:.35rem;align-items:center">
     <label for="fd-ref-input" style="font-size:.78rem;opacity:.9">Ref</label>
@@ -1439,6 +1440,18 @@ label.meme-field{display:none!important}
   <div class="fd-verse-num" id="fd-verse-num" data-notes-section="meme-verse-by-number" data-upgrade-isolate="1" style="margin-top:.55rem;padding:.55rem .65rem;border-radius:12px;border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.18)">
     <strong style="font-size:.86rem;color:#e8d5a3">Verse by number · free authentic API</strong>
     <p style="font-size:.75rem;margin:.2rem 0 .4rem;opacity:.9">alquran.cloud · Arabic + translation · push to canvas · Islamic typography auto-size. Educational only — not a fatwa.</p>
+
+    <div class="fd-row fd-verse-pills" style="flex-wrap:wrap;gap:.35rem;margin:.45rem 0 .25rem;align-items:center">
+      <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;opacity:.8">Quick</span>
+      <button type="button" class="btn primary" id="fd-fetch-ayah" style="font-size:.78rem">📥 Fetch āyah</button>
+      <button type="button" class="btn-soft" id="fd-push-canvas" style="font-size:.78rem">🎨 Push to canvas</button>
+      <button type="button" class="btn-soft" id="fd-quick-255" data-ref="2:255" style="font-size:.76rem">2:255</button>
+      <button type="button" class="btn-soft" id="fd-quick-18-10" data-ref="18:10" style="font-size:.76rem">18:10</button>
+      <button type="button" class="btn-soft" id="fd-quick-36-60" data-ref="36:60" style="font-size:.76rem">36:60</button>
+      <button type="button" class="btn-soft" id="fd-quick-1-1" data-ref="1:1" style="font-size:.76rem">1:1</button>
+      <button type="button" class="btn-soft" id="fd-quick-112-1" data-ref="112:1" style="font-size:.76rem">112:1</button>
+    </div>
+
     <div class="fd-row" style="flex-wrap:wrap;gap:.4rem;align-items:center">
       <label style="font-size:.76rem">Sūrah
         <select id="fd-surah" title="Sūrah number" style="max-width:12rem;padding:.3rem;border-radius:8px;border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea">
@@ -1569,10 +1582,7 @@ label.meme-field{display:none!important}
           <option value="en.hilali">Hilali &amp; Khan</option>
           <option value="ur.jalandhry">Urdu · Jalandhry</option>
         </select>
-      </label>
-      <button type="button" class="btn primary" id="fd-fetch-ayah">Fetch āyah</button>
-      <button type="button" class="btn-soft" id="fd-push-canvas">Push to canvas</button>
-    </div>
+      </label> </div>
     <p id="fd-ayah-status" style="font-size:.74rem;min-height:1.1rem;margin:.35rem 0 0;opacity:.9"></p>
 
   <div id="fd-verse-verify" class="fd-verse-verify" hidden style="margin-top:.5rem;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(42,157,110,.4);background:rgba(0,0,0,.22)">
@@ -6098,6 +6108,26 @@ window.memeGetCanvas=memeGetCanvas;
   }
 
   function bind() {
+
+  /* Quick reference pills */
+  try {
+    d.querySelectorAll("#fd-verse-num [data-ref]").forEach(function (btn) {
+      if (btn._safeV) return;
+      btn._safeV = true;
+      btn.addEventListener("click", function (ev) {
+        try {
+          if (ev && ev.preventDefault) ev.preventDefault();
+          var ref = btn.getAttribute("data-ref") || "2:255";
+          var refEl = $("fd-ref-input");
+          if (refEl) refEl.value = ref;
+          var parts = ref.split(":");
+          if (parts.length === 2) writeRef(parts[0], parts[1]);
+          fetchAyah(true);
+        } catch (e) { status("Quick ref soft-failed"); }
+      });
+    });
+  } catch (eQ) {}
+
     try {
       if (!$("fd-surah") && !$("fd-verse-num")) return;
       syncAyahMax();
@@ -6112,6 +6142,13 @@ window.memeGetCanvas=memeGetCanvas;
           } catch (e) {}
         });
       }
+      
+      bindOne("fd-desk-fetch", function () {
+        var box = $("fd-verse-num");
+        if (box && box.scrollIntoView) try { box.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+        status("Pick sūrah · āyah · Fetch");
+      });
+
       bindOne("fd-fetch-ayah", function () { fetchAyah(false); });
       bindOne("fd-push-canvas", function () { pushToCanvas(lastPayload); });
       bindOne("fd-push-canvas-2", function () { pushToCanvas(lastPayload); });
