@@ -1,0 +1,218 @@
+/*! banner-islamic-topo-v1 · companion banner only */
+:root {
+  --topo-gold: #d4b45a;
+  --topo-gold-dim: rgba(212, 180, 90, 0.35);
+  --topo-ink: #0c1410;
+  --topo-panel: rgba(8, 16, 14, 0.72);
+  --topo-line: rgba(212, 180, 90, 0.28);
+  --topo-next: rgba(120, 200, 160, 0.22);
+}
+
+/* Subtle geometric lattice behind overlay */
+.banner-overlay {
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(212,180,90,.08), transparent 55%),
+    linear-gradient(180deg, rgba(6,12,10,.15), rgba(6,12,10,.55));
+}
+
+.banner-overlay::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 11px, rgba(212,180,90,.12) 11px, rgba(212,180,90,.12) 12px),
+    repeating-linear-gradient(90deg, transparent, transparent 11px, rgba(212,180,90,.1) 11px, rgba(212,180,90,.1) 12px);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+}
+
+/* Plaques: carved frame */
+.side-plaque,
+.plaque.side-plaque {
+  position: relative;
+  border: 1px solid var(--topo-line) !important;
+  background:
+    linear-gradient(165deg, rgba(18,28,24,.88), rgba(8,14,12,.92)) !important;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.35) inset,
+    0 12px 28px rgba(0,0,0,.28);
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.side-plaque::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(212,180,90,.12);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* Crescent accent on Hijri head */
+.hijri-cal-section .plaque-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.hijri-cal-section .moon-emoji {
+  font-size: 1.15rem;
+  filter: drop-shadow(0 0 6px rgba(212,180,90,.45));
+}
+
+/* Hijri calendar grid enrichment */
+.hijri-cal-grid {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  gap: 0.15rem !important;
+  padding: 0.35rem 0.15rem 0.5rem !important;
+  background: rgba(0,0,0,.18);
+  border-radius: 12px;
+  border: 1px solid rgba(212,180,90,.14);
+}
+.hijri-cal-grid .hc-wd {
+  text-align: center;
+  font-size: 0.58rem !important;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: rgba(232, 213, 163, 0.75) !important;
+  padding: 0.2rem 0;
+}
+.hijri-cal-grid .hc-day {
+  text-align: center;
+  padding: 0.28rem 0 !important;
+  border-radius: 8px !important;
+  font-size: 0.72rem !important;
+  font-weight: 600;
+  color: rgba(245, 242, 232, 0.92);
+  transition: background .15s ease;
+}
+.hijri-cal-grid .hc-day.is-today {
+  background: linear-gradient(180deg, rgba(212,180,90,.55), rgba(180,140,50,.35)) !important;
+  color: #1a1408 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 0 1px rgba(255,230,160,.35);
+}
+.hijri-cal-grid .hc-day.is-friday {
+  color: #e8d5a3;
+}
+.hijri-cal-grid .hc-day.is-empty {
+  opacity: 0.25;
+}
+
+#hijri-cal-meta {
+  font-size: 0.78rem;
+  color: rgba(220, 210, 180, 0.9);
+  margin: 0.15rem 0 0.4rem;
+}
+
+/* Salah list enrichment */
+.salah-times-list {
+  list-style: none;
+  margin: 0.35rem 0;
+  padding: 0.25rem;
+  border-radius: 12px;
+  background: rgba(0,0,0,.2);
+  border: 1px solid rgba(212,180,90,.12);
+}
+.salah-times-list .salah-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.32rem 0.55rem;
+  border-radius: 8px;
+  margin: 0.1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+.salah-times-list .salah-row:last-child {
+  border-bottom: none;
+}
+.salah-times-list .salah-name {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: rgba(235, 228, 210, 0.95);
+  letter-spacing: 0.02em;
+}
+.salah-times-list .salah-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  color: rgba(200, 220, 210, 0.95);
+  font-weight: 600;
+}
+.salah-times-list .salah-row.is-next {
+  background: var(--topo-next) !important;
+  box-shadow: inset 3px 0 0 var(--topo-gold);
+}
+.salah-times-list .salah-row.is-next .salah-name,
+.salah-times-list .salah-row.is-next .salah-time {
+  color: #e8f8ee !important;
+}
+
+.salah-city {
+  font-size: 0.85rem !important;
+  color: #e8d5a3 !important;
+  font-weight: 700 !important;
+  margin: 0.15rem 0 0.25rem !important;
+}
+
+.next-prayer-plaque,
+.next-event-plaque {
+  margin-top: 0.45rem !important;
+  padding: 0.45rem 0.6rem !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(120, 200, 160, 0.28) !important;
+  background: linear-gradient(135deg, rgba(20,40,32,.9), rgba(12,24,20,.92)) !important;
+}
+.next-strip-label {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(180, 210, 195, 0.75);
+  margin-bottom: 0.15rem;
+}
+.np-name, .next-strip-main {
+  color: #9fd4b0 !important;
+  font-weight: 800 !important;
+}
+
+.salah-loc-refresh {
+  margin-top: 0.45rem;
+  width: 100%;
+  border-radius: 999px !important;
+  border: 1px solid rgba(212,180,90,.35) !important;
+  background: rgba(0,0,0,.28) !important;
+  color: #e8d5a3 !important;
+  padding: 0.4rem 0.75rem !important;
+  font-size: 0.78rem !important;
+  cursor: pointer;
+}
+.salah-loc-refresh:hover {
+  background: rgba(212,180,90,.12) !important;
+}
+
+.salah-allah {
+  font-family: Amiri, serif;
+  color: var(--topo-gold);
+  font-size: 1.1rem;
+  margin-inline-end: 0.25rem;
+}
+
+/* Eight-point star corner marks on center plaque */
+.banner-center {
+  position: relative;
+}
+.banner-center::before,
+.banner-center::after {
+  content: "✦";
+  position: absolute;
+  top: 0.45rem;
+  color: rgba(212,180,90,.35);
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+.banner-center::before { left: 0.55rem; }
+.banner-center::after { right: 0.55rem; }
