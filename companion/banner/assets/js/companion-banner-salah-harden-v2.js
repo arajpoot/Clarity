@@ -330,5 +330,26 @@
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
 
+  
+  /* Reclaim list if owner/other script overwrites with foreign city times */
+  var AUTHORITY_LOCK = true;
+  function reclaimIfStolen() {
+    if (!AUTHORITY_LOCK || !state.times || !state.label) return;
+    var ul = $("salah-times-list");
+    if (!ul) return;
+    var first = ul.querySelector(".salah-time");
+    if (!first) return;
+    var shown = (first.textContent || "").trim();
+    var expect = fmtTime12(state.times.Fajr);
+    /* If Fajr display diverges from our authority times, re-apply */
+    if (shown && expect && shown !== expect && shown !== "…" && shown !== "—") {
+      renderList(state.times);
+      setCityLabel(state.label);
+      paintNext();
+      setSourceLine("Aladhan · ISNA · " + state.label + " · locked · educational only — not a fatwa");
+    }
+  }
+  setInterval(reclaimIfStolen, 1500);
+
   w.ClarityBannerSalahV2 = { reload: load, paintNext: paintNext, state: state };
 })(window, document);
