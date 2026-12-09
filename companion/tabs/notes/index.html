@@ -1566,8 +1566,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       <div class="meme-dock-row" style="flex-wrap:wrap;gap:.4rem;align-items:center">
         <label style="font-size:.78rem;opacity:.9">Platform
           <select id="meme-platform" onchange="memeSetPlatform(this.value)" title="Media platform canvas">
-            <option value="16:9">YouTube / X · 16:9</option>
-            <option value="16:9">Wide desktop · 16:9</option>
+            <option value="16:9" selected>YouTube / X / Wide · 16:9</option>
             <option value="4:5">Instagram post · 4:5</option>
             <option value="1:1">Feed square · 1:1</option>
             <option value="9:16">Story / TikTok / Reels · 9:16</option>
@@ -1650,6 +1649,32 @@ label.meme-field{display:none!important}
     <input id="fd-ref-input" type="text" placeholder="e.g. 2:255 or 18:10" style="flex:1;min-width:8rem;max-width:14rem;padding:.35rem .5rem;border-radius:8px;border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea"/>
     <a class="btn-soft" href="https://quran.com" target="_blank" rel="noopener" style="text-decoration:none">Qurʾān.com ↗</a>
     <a class="btn-soft" href="https://sunnah.com" target="_blank" rel="noopener" style="text-decoration:none">Sunnah.com ↗</a>
+  </div>
+
+  
+  <div class="fd-verse-num" id="fd-verse-num" data-notes-section="meme-verse-by-number" data-upgrade-isolate="1" style="margin-top:.55rem;padding:.55rem .65rem;border-radius:12px;border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.18)">
+    <strong style="font-size:.86rem;color:#e8d5a3">Verse by number · free authentic API</strong>
+    <p style="font-size:.75rem;margin:.2rem 0 .4rem;opacity:.9">alquran.cloud · Arabic + translation · push to canvas · Islamic typography auto-size. Educational only — not a fatwa.</p>
+    <div class="fd-row" style="flex-wrap:wrap;gap:.4rem;align-items:center">
+      <label style="font-size:.76rem">Sūrah
+        <select id="fd-surah" title="Sūrah number" style="max-width:11rem;padding:.3rem;border-radius:8px;border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea"></select>
+      </label>
+      <label style="font-size:.76rem">Āyah
+        <input id="fd-ayah" type="number" min="1" max="286" value="255" style="width:4.2rem;padding:.3rem;border-radius:8px;border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea"/>
+      </label>
+      <label style="font-size:.76rem">Translation
+        <select id="fd-edition" style="max-width:12rem;padding:.3rem;border-radius:8px;border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea">
+          <option value="en.sahih">Sahih International</option>
+          <option value="en.pickthall">Pickthall</option>
+          <option value="en.yusufali">Yusuf Ali</option>
+          <option value="en.hilali">Hilali &amp; Khan</option>
+          <option value="ur.jalandhry">Urdu · Jalandhry</option>
+        </select>
+      </label>
+      <button type="button" class="btn primary" id="fd-fetch-ayah">Fetch āyah</button>
+      <button type="button" class="btn-soft" id="fd-push-canvas">Push to canvas</button>
+    </div>
+    <p id="fd-ayah-status" style="font-size:.74rem;min-height:1.1rem;margin:.35rem 0 0;opacity:.9"></p>
   </div>
 
   <div id="meme-fd-preview"><span style="opacity:.7">Load a source to place it on the canvas…</span></div>
@@ -5820,6 +5845,230 @@ window.memeGetCanvas=memeGetCanvas;
 
 
 </body>
+
+
+<script id="notes-meme-verse-desk-v1">
+/*! Notes Meme · verse-by-number (alquran.cloud) · single-flight BG · Islamic typography auto-size · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_VERSE_DESK__ === "20261209V1") return;
+  w.__NOTES_MEME_VERSE_DESK__ = "20261209V1";
+
+  var SURAHS = [
+    [1,"Al-Fātiḥah",7],[2,"Al-Baqarah",286],[3,"Āl ʿImrān",200],[4,"An-Nisāʾ",176],[5,"Al-Māʾidah",120],
+    [6,"Al-Anʿām",165],[7,"Al-Aʿrāf",206],[8,"Al-Anfāl",75],[9,"At-Tawbah",129],[10,"Yūnus",109],
+    [11,"Hūd",123],[12,"Yūsuf",111],[13,"Ar-Raʿd",43],[14,"Ibrāhīm",52],[15,"Al-Ḥijr",99],
+    [16,"An-Naḥl",128],[17,"Al-Isrāʾ",111],[18,"Al-Kahf",110],[19,"Maryam",98],[20,"Ṭā-Hā",135],
+    [21,"Al-Anbiyāʾ",112],[22,"Al-Ḥajj",78],[23,"Al-Muʾminūn",118],[24,"An-Nūr",64],[25,"Al-Furqān",77],
+    [26,"Ash-Shuʿarāʾ",227],[27,"An-Naml",93],[28,"Al-Qaṣaṣ",88],[29,"Al-ʿAnkabūt",69],[30,"Ar-Rūm",60],
+    [31,"Luqmān",34],[32,"As-Sajdah",30],[33,"Al-Aḥzāb",73],[34,"Sabaʾ",54],[35,"Fāṭir",45],
+    [36,"Yā-Sīn",83],[37,"Aṣ-Ṣāffāt",182],[38,"Ṣād",88],[39,"Az-Zumar",75],[40,"Ghāfir",85],
+    [41,"Fuṣṣilat",54],[42,"Ash-Shūrā",53],[43,"Az-Zukhruf",89],[44,"Ad-Dukhān",59],[45,"Al-Jāthiyah",37],
+    [46,"Al-Aḥqāf",35],[47,"Muḥammad",38],[48,"Al-Fatḥ",29],[49,"Al-Ḥujurāt",18],[50,"Qāf",45],
+    [51,"Adh-Dhāriyāt",60],[52,"Aṭ-Ṭūr",49],[53,"An-Najm",62],[54,"Al-Qamar",55],[55,"Ar-Raḥmān",78],
+    [56,"Al-Wāqiʿah",96],[57,"Al-Ḥadīd",29],[58,"Al-Mujādilah",22],[59,"Al-Ḥashr",24],[60,"Al-Mumtaḥanah",13],
+    [61,"Aṣ-Ṣaff",14],[62,"Al-Jumuʿah",11],[63,"Al-Munāfiqūn",11],[64,"At-Taghābun",18],[65,"Aṭ-Ṭalāq",12],
+    [66,"At-Taḥrīm",12],[67,"Al-Mulk",30],[68,"Al-Qalam",52],[69,"Al-Ḥāqqah",52],[70,"Al-Maʿārij",44],
+    [71,"Nūḥ",28],[72,"Al-Jinn",28],[73,"Al-Muzzammil",20],[74,"Al-Muddaththir",56],[75,"Al-Qiyāmah",40],
+    [76,"Al-Insān",31],[77,"Al-Mursalāt",50],[78,"An-Nabaʾ",40],[79,"An-Nāziʿāt",46],[80,"ʿAbasa",42],
+    [81,"At-Takwīr",29],[82,"Al-Infiṭār",19],[83,"Al-Muṭaffifīn",36],[84,"Al-Inshiqāq",25],[85,"Al-Burūj",22],
+    [86,"Aṭ-Ṭāriq",17],[87,"Al-Aʿlā",19],[88,"Al-Ghāshiyah",26],[89,"Al-Fajr",30],[90,"Al-Balad",20],
+    [91,"Ash-Shams",15],[92,"Al-Layl",21],[93,"Aḍ-Ḍuḥā",11],[94,"Ash-Sharḥ",8],[95,"At-Tīn",8],
+    [96,"Al-ʿAlaq",19],[97,"Al-Qadr",5],[98,"Al-Bayyinah",8],[99,"Az-Zalzalah",8],[100,"Al-ʿĀdiyāt",11],
+    [101,"Al-Qāriʿah",11],[102,"At-Takāthur",8],[103,"Al-ʿAṣr",3],[104,"Al-Humazah",9],[105,"Al-Fīl",5],
+    [106,"Quraysh",4],[107,"Al-Māʿūn",7],[108,"Al-Kawthar",3],[109,"Al-Kāfirūn",6],[110,"An-Naṣr",3],
+    [111,"Al-Masad",5],[112,"Al-Ikhlāṣ",4],[113,"Al-Falaq",5],[114,"An-Nās",6]
+  ];
+
+  var lastPayload = null;
+  var bgInflight = false;
+
+  function $(id) { return d.getElementById(id); }
+  function status(msg) {
+    var el = $("fd-ayah-status");
+    if (el) el.textContent = msg || "";
+  }
+
+  function fillSurahs() {
+    var sel = $("fd-surah");
+    if (!sel || sel.options.length > 5) return;
+    sel.innerHTML = "";
+    SURAHS.forEach(function (s) {
+      var o = d.createElement("option");
+      o.value = String(s[0]);
+      o.textContent = s[0] + " · " + s[1];
+      o.setAttribute("data-max", String(s[2]));
+      if (s[0] === 2) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", function () {
+      var opt = sel.options[sel.selectedIndex];
+      var max = parseInt(opt.getAttribute("data-max") || "286", 10);
+      var ay = $("fd-ayah");
+      if (ay) {
+        ay.max = max;
+        if (parseInt(ay.value, 10) > max) ay.value = "1";
+      }
+    });
+  }
+
+  function autoTypography(arabic, english) {
+    var len = (arabic || "").length + (english || "").length;
+    var topSize = 42, midSize = 28, bottomSize = 22;
+    if (len > 400) { topSize = 28; midSize = 20; bottomSize = 18; }
+    else if (len > 220) { topSize = 34; midSize = 24; bottomSize = 20; }
+    else if (len < 80) { topSize = 52; midSize = 32; bottomSize = 24; }
+    if (w.memeState) {
+      w.memeState.font = "arabic";
+      w.memeState.style = "outline";
+      w.memeState.topSize = topSize;
+      w.memeState.midSize = midSize;
+      w.memeState.bottomSize = bottomSize;
+      w.memeState.fontSize = topSize;
+      /* prefer 16:9 for verse cards */
+      if (!w.memeState.ratio) w.memeState.ratio = "16:9";
+    }
+    var fontSel = $("meme-font") || d.querySelector('select[onchange*="memeSetFont"]');
+    if (fontSel) {
+      try {
+        for (var i = 0; i < fontSel.options.length; i++) {
+          if (/arab|amiri|scheher|noto|islamic/i.test(fontSel.options[i].value + fontSel.options[i].text)) {
+            fontSel.selectedIndex = i;
+            break;
+          }
+        }
+      } catch (e) {}
+    }
+  }
+
+  function pushToCanvas(payload) {
+    if (!payload) { status("Fetch an āyah first"); return; }
+    var top = $("meme-top-input");
+    var mid = $("meme-mid-input");
+    var bot = $("meme-bottom-input");
+    if (top) top.value = payload.arabic || "";
+    if (mid) mid.value = payload.translation || "";
+    if (bot) bot.value = payload.citation || "";
+    if (w.memeState) {
+      w.memeState.top = payload.arabic || "";
+      w.memeState.mid = payload.translation || "";
+      w.memeState.bottom = payload.citation || "";
+    }
+    autoTypography(payload.arabic, payload.translation);
+    if (typeof w.memeSyncFromInputs === "function") {
+      try { w.memeSyncFromInputs(); } catch (e1) {}
+    }
+    if (typeof w.memePaint === "function") {
+      try { w.memePaint(); } catch (e2) {}
+    } else if (typeof w.memeDraw === "function") {
+      try { w.memeDraw(); } catch (e3) {}
+    }
+    var prev = $("meme-fd-preview");
+    if (prev) {
+      prev.innerHTML = "<div style='font-size:.82rem'><div dir='rtl' style='font-size:1.05rem;line-height:1.7'>" +
+        (payload.arabic || "").replace(/</g, "&lt;") + "</div><div style='margin-top:.35rem;opacity:.95'>" +
+        (payload.translation || "").replace(/</g, "&lt;") + "</div><div style='margin-top:.25rem;color:#e8d5a3;font-size:.75rem'>" +
+        (payload.citation || "").replace(/</g, "&lt;") + " · educational only — not a fatwa</div></div>";
+    }
+    status("Pushed to canvas · Islamic typography auto-size");
+  }
+
+  function fetchAyah() {
+    var surah = ($("fd-surah") && $("fd-surah").value) || "2";
+    var ayah = ($("fd-ayah") && $("fd-ayah").value) || "255";
+    var edition = ($("fd-edition") && $("fd-edition").value) || "en.sahih";
+    var ref = surah + ":" + ayah;
+    status("Fetching " + ref + "…");
+    var url = "https://api.alquran.cloud/v1/ayah/" + encodeURIComponent(ref) +
+      "/editions/quran-uthmani," + encodeURIComponent(edition);
+    fetch(url, { method: "GET", mode: "cors" })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || data.code !== 200 || !data.data) {
+          status("Could not load āyah — try again or use Qurʾān.com");
+          return;
+        }
+        var rows = Array.isArray(data.data) ? data.data : [data.data];
+        var arabic = "", translation = "";
+        rows.forEach(function (row) {
+          var id = (row.edition && row.edition.identifier) || "";
+          if (id.indexOf("quran") === 0 || (row.edition && row.edition.language === "ar")) {
+            arabic = row.text || arabic;
+          } else {
+            translation = row.text || translation;
+          }
+        });
+        if (!arabic && rows[0]) arabic = rows[0].text || "";
+        if (!translation && rows[1]) translation = rows[1].text || "";
+        var name = "";
+        try {
+          name = (rows[0].surah && rows[0].surah.englishName) || "";
+        } catch (e) {}
+        lastPayload = {
+          arabic: arabic,
+          translation: translation,
+          citation: "Qurʾān " + ref + (name ? " · " + name : "") + " · alquran.cloud",
+          ref: ref
+        };
+        status("Loaded " + ref + " · ready to push");
+        var prev = $("meme-fd-preview");
+        if (prev) {
+          prev.innerHTML = "<div style='font-size:.82rem'><div dir='rtl' style='font-size:1.05rem;line-height:1.7'>" +
+            arabic.replace(/</g, "&lt;") + "</div><div style='margin-top:.35rem'>" +
+            translation.replace(/</g, "&lt;") + "</div></div>";
+        }
+      })
+      .catch(function () {
+        status("Network error — check connection or open Qurʾān.com");
+      });
+  }
+
+  /* Single-flight wrapper for memeFetchBg — reduces scene-pill noise */
+  function armBgSingleFlight() {
+    if (w.__MEME_BG_SINGLE_FLIGHT__) return;
+    w.__MEME_BG_SINGLE_FLIGHT__ = true;
+    var prev = w.memeFetchBg;
+    if (typeof prev !== "function") return;
+    w.memeFetchBg = function (kind) {
+      if (bgInflight) {
+        var st = $("meme-fetch-status");
+        if (st) st.textContent = "Scene still loading…";
+        return;
+      }
+      bgInflight = true;
+      var st2 = $("meme-fetch-status");
+      if (st2) st2.textContent = "Loading scene…";
+      try {
+        var ret = prev.apply(this, arguments);
+        Promise.resolve(ret).then(function () {
+          bgInflight = false;
+        }).catch(function () {
+          bgInflight = false;
+        });
+      } catch (e) {
+        bgInflight = false;
+        try { prev.apply(this, arguments); } catch (e2) {}
+      }
+      setTimeout(function () { bgInflight = false; }, 4000);
+    };
+  }
+
+  function bind() {
+    if (!$("fd-verse-num")) return;
+    fillSurahs();
+    var f = $("fd-fetch-ayah");
+    var p = $("fd-push-canvas");
+    if (f && !f._v1) { f._v1 = true; f.addEventListener("click", fetchAyah); }
+    if (p && !p._v1) { p._v1 = true; p.addEventListener("click", function () { pushToCanvas(lastPayload); }); }
+    armBgSingleFlight();
+    setTimeout(armBgSingleFlight, 600);
+  }
+
+  d.addEventListener("clarity:tab-mounted", function () { setTimeout(bind, 120); setTimeout(bind, 500); });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})(window, document);
+</script>
 
 <script id="notes-meme-studio-fortify">
 /*! Notes Meme Studio FORTIFY · last-wins download · stable canvas · X+auto-scale */
