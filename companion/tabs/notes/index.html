@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR-TOPO2">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR-WIRE1">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -4829,7 +4829,7 @@ window.memeGetCanvas=memeGetCanvas;
 
 
 <!-- CASTLE: notes-local-directory BEGIN -->
-<section id="notes-local-directory" class="nd-shell nd-castle" data-module="notes-local-directory" data-isolated="1" data-path-min="seeker" data-enrichment="local-directory-v8-topo" data-notes-self-contained="1" data-notes-section="local-directory" aria-label="Local directory · masjid schools and halal">
+<section id="notes-local-directory" class="nd-shell nd-castle" data-module="notes-local-directory" data-isolated="1" data-path-min="seeker" data-enrichment="local-directory-v9-wire" data-notes-self-contained="1" data-notes-section="local-directory" aria-label="Local directory · masjid schools and halal">
   <div class="nd-head">
     <span class="nd-kicker">Notes · local directory</span>
     <h2>Near you · masjid, schools &amp; ḥalāl</h2>
@@ -5090,6 +5090,26 @@ window.memeGetCanvas=memeGetCanvas;
   color: #f0e6c8 !important;
   border:1px solid rgba(224,195,106,.35) !important;
 }
+#notes-local-directory .nd-chip,
+#notes-local-directory a.nd-chip,
+#notes-local-directory button.nd-chip{
+  font-size:.7rem;
+  font-weight:800;
+  color:#1a1408 !important;
+  background: linear-gradient(180deg, #f0e0b0, #c9a227);
+  border-radius:999px;
+  padding:.16rem .52rem;
+  text-decoration:none;
+  border:1px solid rgba(255,236,180,.35);
+  cursor:pointer;
+  display:inline-block;
+}
+#notes-local-directory button.nd-chip[data-unpin],
+#notes-local-directory .nd-chip.nd-unpin{
+  background: rgba(8,14,12,.75) !important;
+  color: #f0e6c8 !important;
+  border:1px solid rgba(224,195,106,.35) !important;
+}
 #notes-local-directory .nd-empty{
   font-size:.78rem;
   color: rgba(200,195,175,.65);
@@ -5104,34 +5124,50 @@ window.memeGetCanvas=memeGetCanvas;
 }
 </style>
 <script id="notes-directory-inline-js">
+/*! Notes local directory · IP + GPS · bank · V7 hardened wiring */
 (function(w,d){
   "use strict";
-  if(w.__NOTES_DIR_INLINE_V6__) return;
-  w.__NOTES_DIR_INLINE_V6__="20261208DIR6";
-  var RADIUS=25000;
-  var PIN_KEY="clarity_notes_pins_v1";
-  var LOC_KEY="clarity_notes_dir_v2";
-  var GPS_KEY="clarity_notes_gps_v1";
-  var BANK_KEY="clarity_notes_dir_bank_v1";
-  var OVERPASS=["https://overpass-api.de/api/interpreter","https://lz4.overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
-  var lastLoc=null;
-  function $(id){return d.getElementById(id)}
-  function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-  function status(msg,err){var el=$("nd-status");if(!el)return;el.textContent=msg||"";el.style.color=err?"#f0b4a0":"rgba(232,220,180,.9)"}
-  function setLoc(tx){var el=$("nd-loc-label");if(el)el.textContent=tx||""}
-  function setBankMeta(tx){var el=$("nd-bank-meta");if(el)el.textContent=tx||""}
-  function hav(a,b,c,e){var R=6371000,r=Math.PI/180,x=(c-a)*r,y=(e-b)*r,s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.atan2(Math.sqrt(s),Math.sqrt(1-s))}
-  function fmt(m){if(m==null||isNaN(m))return"";return m<1000?Math.round(m)+" m":(m/1000).toFixed(1)+" km"}
-  function num(v){var n=parseFloat(v);return isFinite(n)?n:null}
+  var VER = "20261209DIR7";
+  var RADIUS = 25000;
+  var PIN_KEY = "clarity_notes_pins_v1";
+  var GPS_KEY = "clarity_notes_gps_v1";
+  var BANK_KEY = "clarity_notes_dir_bank_v1";
+  var LOC_KEY = "clarity_notes_dir_v2";
+  var OVERPASS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://lz4.overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter"
+  ];
+  var lastLoc = null;
+  var searching = false;
 
-  /* Map links — mobile-hardened (geo + plain q=lat,lon) */
+  function $(id){ return d.getElementById(id); }
+  function esc(s){
+    return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function status(msg, err){
+    var el = $("nd-status");
+    if(!el) return;
+    el.textContent = msg || "";
+    el.style.color = err ? "#f0b4a0" : "rgba(232,220,180,.9)";
+  }
+  function setLoc(tx){ var el=$("nd-loc-label"); if(el) el.textContent = tx||""; }
+  function setBankMeta(tx){ var el=$("nd-bank-meta"); if(el) el.textContent = tx||""; }
+  function num(v){ var n=parseFloat(v); return isFinite(n)?n:null; }
+  function hav(a,b,c,e){
+    var R=6371000, r=Math.PI/180, x=(c-a)*r, y=(e-b)*r;
+    var s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);
+    return 2*R*Math.atan2(Math.sqrt(s),Math.sqrt(1-s));
+  }
+  function fmt(m){
+    if(m==null||isNaN(m)) return "";
+    return m<1000 ? Math.round(m)+" m" : (m/1000).toFixed(1)+" km";
+  }
+
   function mapsGoogle(lat,lon,name){
     lat=num(lat); lon=num(lon);
-    if(lat==null||lon==null){
-      return "https://www.google.com/maps/search/"+encodeURIComponent(name||"masjid");
-    }
-    /* Plain coordinate query works on mobile Edge / Chrome / in-app browsers */
-    return "https://maps.google.com/?q="+encodeURIComponent(lat+","+lon);
+    if(lat==null||lon==null) return "https://www.google.com/maps/search/"+encodeURIComponent(name||"masjid");
+    return "https://www.google.com/maps?q="+encodeURIComponent(lat+","+lon);
   }
   function mapsGoogleNamed(lat,lon,name){
     lat=num(lat); lon=num(lon);
@@ -5151,47 +5187,258 @@ window.memeGetCanvas=memeGetCanvas;
   }
   function mapsGoogleQuery(q,lat,lon){
     lat=num(lat); lon=num(lon);
-    if(lat!=null&&lon!=null) return "https://www.google.com/maps/search/"+encodeURIComponent(q)+"/@"+lat+","+lon+",12z";
-    return "https://www.google.com/maps/search/"+encodeURIComponent(q+" near me");
+    if(lat!=null&&lon!=null)
+      return "https://www.google.com/maps/search/"+encodeURIComponent(q||"masjid")+"/@"+lat+","+lon+",13z";
+    return "https://www.google.com/maps/search/"+encodeURIComponent(q||"masjid");
+  }
+  function actionLinks(lat,lon,name){
+    return '<a class="nd-chip" href="'+mapsGoogle(lat,lon,name)+'" target="_blank" rel="noopener noreferrer">Google</a>'+
+      '<a class="nd-chip" href="'+mapsGoogleNamed(lat,lon,name)+'" target="_blank" rel="noopener noreferrer">Maps pin</a>'+
+      '<a class="nd-chip" href="'+osmLink(lat,lon)+'" target="_blank" rel="noopener noreferrer">OSM</a>'+
+      '<a class="nd-chip" href="'+geoLink(lat,lon,name)+'">Device maps</a>';
   }
 
-  function loadPins(){
-    try{
-      return (JSON.parse(localStorage.getItem(PIN_KEY)||"[]")||[]).map(function(p){
-        return {name:p.name,lat:num(p.lat),lon:num(p.lon),cat:p.cat,note:p.note,at:p.at};
-      }).filter(function(p){return p.lat!=null&&p.lon!=null});
-    }catch(e){return []}
-  }
-  function savePins(arr){try{localStorage.setItem(PIN_KEY,JSON.stringify(arr.slice(0,40)))}catch(e){}}
   function loadStoredGps(){
-    try{var o=JSON.parse(localStorage.getItem(GPS_KEY)||"null");if(o&&num(o.lat)!=null&&num(o.lon)!=null)return{lat:num(o.lat),lon:num(o.lon),at:o.at||0}}catch(e){}
+    try{
+      var o=JSON.parse(localStorage.getItem(GPS_KEY)||"null");
+      if(o && num(o.lat)!=null && num(o.lon)!=null) return {lat:num(o.lat),lon:num(o.lon),at:o.at||0};
+    }catch(e){}
     return null;
   }
-  function saveStoredGps(lat,lon){try{localStorage.setItem(GPS_KEY,JSON.stringify({lat:num(lat),lon:num(lon),at:Date.now()}))}catch(e){}}
-
-  function loadBank(){
-    try{return JSON.parse(localStorage.getItem(BANK_KEY)||"null")}catch(e){return null}
+  function saveStoredGps(lat,lon){
+    try{ localStorage.setItem(GPS_KEY, JSON.stringify({lat:num(lat),lon:num(lon),at:Date.now()})); }catch(e){}
   }
-  function saveBank(payload){
-    try{localStorage.setItem(BANK_KEY,JSON.stringify(payload))}catch(e){}
-  }
-  function clearBank(){try{localStorage.removeItem(BANK_KEY)}catch(e){}}
+  function loadBank(){ try{return JSON.parse(localStorage.getItem(BANK_KEY)||"null")}catch(e){return null} }
+  function saveBank(payload){ try{localStorage.setItem(BANK_KEY,JSON.stringify(payload))}catch(e){} }
+  function clearBank(){ try{localStorage.removeItem(BANK_KEY)}catch(e){} }
+  function loadPins(){ try{return JSON.parse(localStorage.getItem(PIN_KEY)||"[]")||[]}catch(e){return []} }
+  function savePins(arr){ try{localStorage.setItem(PIN_KEY,JSON.stringify(arr||[]))}catch(e){} }
 
-  function actionLinks(lat,lon,name){
-    var g=mapsGoogle(lat,lon,name);
-    var g2=mapsGoogleNamed(lat,lon,name);
-    var o=osmLink(lat,lon);
-    var geo=geoLink(lat,lon,name);
-    return '<a class="nd-chip" href="'+g+'" target="_blank" rel="noopener noreferrer">Google</a>'+
-      '<a class="nd-chip" href="'+g2+'" target="_blank" rel="noopener noreferrer">Maps pin</a>'+
-      '<a class="nd-chip" href="'+o+'" target="_blank" rel="noopener noreferrer">OSM</a>'+
-      '<a class="nd-chip" href="'+geo+'">Device maps</a>';
+  function fetchTimeout(url, opts, ms){
+    var ctrl = typeof AbortController!=="undefined" ? new AbortController() : null;
+    var timer = setTimeout(function(){ try{ ctrl && ctrl.abort(); }catch(e){} }, ms||18000);
+    var o = Object.assign({}, opts||{});
+    if(ctrl) o.signal = ctrl.signal;
+    return fetch(url, o).then(function(r){ clearTimeout(timer); return r; }, function(e){ clearTimeout(timer); throw e; });
+  }
+
+  function q(lat,lon){
+    var r=RADIUS;
+    return "[out:json][timeout:22];("+
+      'node["amenity"="place_of_worship"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
+      'way["amenity"="place_of_worship"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
+      'relation["amenity"="place_of_worship"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
+      'node["building"="mosque"](around:'+r+","+lat+","+lon+");"+
+      'way["building"="mosque"](around:'+r+","+lat+","+lon+");"+
+      'node["amenity"="school"]["name"~"Islam|Muslim|Madras|Madrasa|Quran|Qur.an|Hifz|Tahfiz",i](around:'+r+","+lat+","+lon+");"+
+      'node["amenity"="school"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
+      'node["name"~"Madrasah|Madrasa|Islamic School|Darul",i](around:'+r+","+lat+","+lon+");"+
+      'node["shop"~"supermarket|convenience|butcher"]["name"~"[Hh]alal",i](around:'+r+","+lat+","+lon+");"+
+      'node["diet:halal"](around:'+r+","+lat+","+lon+");"+
+      'node["amenity"~"restaurant|fast_food|cafe"]["name"~"[Hh]alal",i](around:'+r+","+lat+","+lon+");"+
+      'node["amenity"~"restaurant|fast_food|cafe"]["diet:halal"](around:'+r+","+lat+","+lon+");"+
+      ");out center tags 80;";
+  }
+
+  function overpass(lat,lon){
+    var body="data="+encodeURIComponent(q(lat,lon)), i=0;
+    function next(){
+      if(i>=OVERPASS.length) return Promise.reject(new Error("overpass-all-failed"));
+      var url=OVERPASS[i++];
+      return fetchTimeout(url,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body},18000)
+        .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+        .then(function(j){ if(!j||!j.elements) throw new Error("bad json"); return j; })
+        .catch(function(){ return next(); });
+    }
+    return next();
+  }
+
+  function nominatimAround(lat,lon){
+    var dlt=0.22, dln=0.28;
+    var viewbox=(lon-dln)+","+(lat+dlt)+","+(lon+dln)+","+(lat-dlt);
+    var queries=["mosque","islamic school","madrasa","halal grocery","halal restaurant"];
+    return Promise.all(queries.map(function(qq){
+      var url="https://nominatim.openstreetmap.org/search?format=json&limit=12&q="+encodeURIComponent(qq)+"&viewbox="+encodeURIComponent(viewbox)+"&bounded=1";
+      return fetchTimeout(url,{
+        headers:{"Accept":"application/json","Accept-Language":"en"},
+        credentials:"omit"
+      },12000).then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; });
+    })).then(function(arrs){
+      var els=[];
+      arrs.forEach(function(arr,idx){
+        (arr||[]).forEach(function(x){
+          els.push({
+            lat:+x.lat, lon:+x.lon,
+            display_name:x.display_name,
+            tags:{name:(x.display_name||"").split(",")[0]},
+            type:queries[idx]
+          });
+        });
+      });
+      return {elements:els, source:"nominatim"};
+    });
+  }
+
+  function tags(el){ return el.tags||{}; }
+  function split(els,lat,lon){
+    var M=[],S=[],G=[],F=[],seen={};
+    (els||[]).forEach(function(el){
+      var t=tags(el);
+      var la=el.lat!=null?el.lat:(el.center&&el.center.lat);
+      var lo=el.lon!=null?el.lon:(el.center&&el.center.lon);
+      la=num(la); lo=num(lo); if(la==null||lo==null) return;
+      var name=t.name||t["name:en"]||t["name:ar"]||t.brand||(el.display_name?String(el.display_name).split(",")[0]:"Unnamed");
+      var key=(name+"|"+la.toFixed(4)+"|"+lo.toFixed(4)).toLowerCase();
+      if(seen[key]) return; seen[key]=1;
+      var item={
+        name:name, lat:la, lon:lo, dist:hav(lat,lon,la,lo),
+        address: t["addr:full"] || [t["addr:housenumber"],t["addr:street"],t["addr:city"]].filter(Boolean).join(", ") || el.display_name || "",
+        phone: t.phone||t["contact:phone"]||""
+      };
+      var type=(el.type||"").toLowerCase();
+      var shop=(t.shop||"");
+      var amenity=(t.amenity||"");
+      var religion=(t.religion||"");
+      var diet=t["diet:halal"];
+      var nm=(name||"").toLowerCase();
+      if(amenity==="place_of_worship"||t.building==="mosque"||religion==="muslim"&&amenity==="place_of_worship"){ M.push(item); return; }
+      if(/mosque|masjid|musalla/.test(nm)){ M.push(item); return; }
+      if(amenity==="school"||/madrasa|madrasah|islamic school|darul|hifz|tahfiz/.test(nm)||type.indexOf("school")>=0){ S.push(item); return; }
+      if(shop||/grocery|butcher|supermarket|meat|mart|bazar|bazaar/.test(nm)||type.indexOf("grocery")>=0){ G.push(item); return; }
+      if(amenity==="restaurant"||amenity==="fast_food"||amenity==="cafe"||diet||/halal|restaurant|food/.test(nm)||type.indexOf("restaurant")>=0){ F.push(item); return; }
+      /* default: if from nominatim mosque query already handled; else grocery-ish */
+      if(/halal/.test(nm)) F.push(item); else M.push(item);
+    });
+    function byDist(a,b){ return (a.dist||0)-(b.dist||0); }
+    M.sort(byDist); S.sort(byDist); G.sort(byDist); F.sort(byDist);
+    return {masjid:M.slice(0,20), schools:S.slice(0,20), grocery:G.slice(0,20), food:F.slice(0,20)};
+  }
+
+  function card(it,kind){
+    var lat=num(it.lat), lon=num(it.lon);
+    var dist=it.dist!=null?'<span class="nd-dist">'+fmt(it.dist)+"</span>":"";
+    var addr=it.address?'<p class="nd-addr">'+esc(it.address)+"</p>":"";
+    return '<article class="nd-card"><div class="nd-card-top"><strong class="nd-name">'+esc(it.name||"Unnamed")+"</strong> "+dist+"</div>"+addr+
+      '<div class="nd-actions">'+actionLinks(lat,lon,it.name)+
+      (it.phone?'<a class="nd-chip" href="tel:'+esc(it.phone)+'">'+esc(it.phone)+"</a>":"")+
+      '<button type="button" class="nd-chip nd-chip-pin" data-pin-name="'+esc(it.name)+'" data-pin-lat="'+lat+'" data-pin-lon="'+lon+'" data-pin-cat="'+esc(kind||"other")+'">Pin</button></div></article>';
+  }
+  function render(id,items,empty,kind){
+    var el=$(id); if(!el) return;
+    if(!items||!items.length){ el.innerHTML='<p class="nd-empty">'+esc(empty)+"</p>"; return; }
+    el.innerHTML=items.map(function(it){ return card(it,kind); }).join("");
+    el.querySelectorAll("[data-pin-lat]").forEach(function(btn){
+      btn.onclick=function(){
+        pinPlace({
+          name:btn.getAttribute("data-pin-name"),
+          lat:btn.getAttribute("data-pin-lat"),
+          lon:btn.getAttribute("data-pin-lon"),
+          cat:btn.getAttribute("data-pin-cat")
+        });
+      };
+    });
+  }
+  function paintParts(parts, fromBank){
+    render("nd-list-masjid", parts.masjid||[], "No masjid found nearby.", "masjid");
+    render("nd-list-schools", parts.schools||[], "No Islamic school / madrassah tags nearby.", "school");
+    render("nd-list-grocery", parts.grocery||[], "No ḥalāl grocery found nearby.", "grocery");
+    render("nd-list-food", parts.food||[], "No ḥalāl food found nearby.", "food");
+    var n=(parts.masjid||[]).length+(parts.schools||[]).length+(parts.grocery||[]).length+(parts.food||[]).length;
+    if(fromBank) status("Bank · "+n+" places on this device");
+  }
+  function applyResults(data,lat,lon,label){
+    var parts=split((data&&data.elements)||[], lat, lon);
+    paintParts(parts,false);
+    var n=(parts.masjid||[]).length+(parts.schools||[]).length+(parts.grocery||[]).length+(parts.food||[]).length;
+    status(n ? ("Found "+n+" places (~25 km) · banked on device") : "None in range — use category Maps");
+    saveBank({lat:lat,lon:lon,at:Date.now(),label:label||"",source:data.source||"overpass",parts:parts});
+    setBankMeta("Bank updated · "+new Date().toLocaleString());
+  }
+  function loadAt(lat,lon,label){
+    lat=num(lat); lon=num(lon);
+    if(lat==null||lon==null){ status("Invalid coordinates", true); return Promise.resolve(); }
+    if(searching) status("Searching…");
+    searching=true;
+    lastLoc={lat:lat,lon:lon};
+    setLoc((label||"Area")+" · "+lat.toFixed(4)+", "+lon.toFixed(4));
+    var a=$("nd-osm-browse"); if(a) a.href=osmLink(lat,lon);
+    status("Searching within ~25 km…");
+    try{ sessionStorage.setItem(LOC_KEY, JSON.stringify({lat:lat,lon:lon,at:Date.now()})); }catch(e){}
+    return overpass(lat,lon).then(function(data){
+      data.source="overpass";
+      applyResults(data,lat,lon,label);
+    }).catch(function(){
+      status("OSM busy — fallback search…");
+      return nominatimAround(lat,lon).then(function(data){
+        applyResults(data,lat,lon,label);
+      }).catch(function(){
+        status("Directory unavailable — showing bank if any", true);
+        showBank(true);
+      });
+    }).then(function(){ searching=false; }, function(){ searching=false; });
+  }
+
+  function showBank(asFallback){
+    var b=loadBank();
+    if(!b||!b.parts){ if(!asFallback) status("No bank yet — run a search", true); return false; }
+    lastLoc={lat:num(b.lat),lon:num(b.lon)};
+    if(lastLoc.lat!=null) setLoc((b.label||"Bank")+" · "+lastLoc.lat.toFixed(4)+", "+lastLoc.lon.toFixed(4));
+    paintParts(b.parts, true);
+    setBankMeta("From bank · "+(b.at?new Date(b.at).toLocaleString():"")+(b.source?" · "+b.source:""));
+    return true;
+  }
+
+  function parseIp(j){
+    if(!j) return null;
+    if(j.success===false) return null;
+    if(j.latitude!=null && j.longitude!=null)
+      return {lat:+j.latitude, lon:+j.longitude, label:[j.city,j.region||j.region_name,j.country].filter(Boolean).join(", ")};
+    if(j.lat!=null && j.lon!=null)
+      return {lat:+j.lat, lon:+j.lon, label:[j.city,j.region,j.country].filter(Boolean).join(", ")||"IP"};
+    if(j.loc){ var p=String(j.loc).split(","); return {lat:+p[0], lon:+p[1], label:j.city||"IP"}; }
+    return null;
+  }
+
+  function geoIp(){
+    status("Locating via IP…");
+    var endpoints=["https://ipwho.is/","https://get.geojs.io/v1/ip/geo.json","https://ipapi.co/json/"];
+    var i=0;
+    function tryOne(){
+      if(i>=endpoints.length){
+        status("IP failed — try GPS or Load bank", true);
+        showBank(true);
+        return Promise.resolve();
+      }
+      return fetchTimeout(endpoints[i++], {credentials:"omit", cache:"no-store"}, 10000)
+        .then(function(r){ if(!r.ok) throw new Error("bad"); return r.json(); })
+        .then(function(j){
+          var loc=parseIp(j);
+          if(!loc || isNaN(loc.lat) || isNaN(loc.lon)) throw new Error("bad");
+          return loadAt(loc.lat, loc.lon, "IP · "+(loc.label||"area"));
+        })
+        .catch(function(){ return tryOne(); });
+    }
+    return tryOne();
+  }
+
+  function geoGps(){
+    status("Requesting GPS · will refresh bank…");
+    if(!navigator.geolocation){ status("GPS unavailable — IP fallback", true); return geoIp(); }
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude, lon=pos.coords.longitude;
+      saveStoredGps(lat, lon);
+      clearBank();
+      loadAt(lat, lon, "GPS · bank refresh");
+    }, function(err){
+      status("GPS failed ("+(err&&err.code?err.code:"?")+") — IP fallback", true);
+      geoIp();
+    }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
   }
 
   function renderPins(){
-    var el=$("nd-list-pins"); if(!el)return;
+    var el=$("nd-list-pins"); if(!el) return;
     var pins=loadPins();
-    if(!pins.length){el.innerHTML='<p class="nd-empty">No pins yet.</p>';return}
+    if(!pins.length){ el.innerHTML='<p class="nd-empty">No pins yet.</p>'; return; }
     el.innerHTML=pins.map(function(p,i){
       return '<article class="nd-card"><div class="nd-card-top"><strong class="nd-name">'+esc(p.name)+'</strong></div>'+
         (p.note?'<p class="nd-addr">'+esc(p.note)+'</p>':'')+
@@ -5200,207 +5447,81 @@ window.memeGetCanvas=memeGetCanvas;
         '<button type="button" class="nd-chip" data-unpin="'+i+'">Unpin</button></div></article>';
     }).join("");
     el.querySelectorAll("[data-unpin]").forEach(function(btn){
-      btn.onclick=function(){var pins=loadPins();pins.splice(+btn.getAttribute("data-unpin"),1);savePins(pins);renderPins()};
+      btn.onclick=function(){
+        var pins=loadPins();
+        pins.splice(+btn.getAttribute("data-unpin"),1);
+        savePins(pins); renderPins();
+      };
     });
   }
   function pinPlace(p){
     var lat=num(p&&p.lat), lon=num(p&&p.lon);
-    if(lat==null||lon==null){status("Cannot pin — no coordinates",true);return}
+    if(lat==null||lon==null){ status("Cannot pin — no coordinates", true); return; }
     var pins=loadPins();
     var key=((p.name||"")+"|"+lat.toFixed(4)+"|"+lon.toFixed(4)).toLowerCase();
-    if(pins.some(function(x){return ((x.name||"")+"|"+Number(x.lat).toFixed(4)+"|"+Number(x.lon).toFixed(4)).toLowerCase()===key})){status("Already pinned");return}
+    if(pins.some(function(x){
+      return ((x.name||"")+"|"+Number(x.lat).toFixed(4)+"|"+Number(x.lon).toFixed(4)).toLowerCase()===key;
+    })){ status("Already pinned"); return; }
     pins.unshift({name:p.name||"Pin",lat:lat,lon:lon,cat:p.cat||"other",note:p.note||"",at:Date.now()});
-    savePins(pins);renderPins();status("Pinned: "+(p.name||"place"));
+    savePins(pins); renderPins(); status("Pinned: "+(p.name||"place"));
   }
-  function card(it,kind){
-    var lat=num(it.lat), lon=num(it.lon);
-    var dist=it.dist!=null?'<span class="nd-dist">'+fmt(it.dist)+"</span>":"";
-    var addr=it.address?'<p class="nd-addr">'+esc(it.address)+"</p>":"";
-    return '<article class="nd-card"><div class="nd-card-top"><strong class="nd-name">'+esc(it.name||"Unnamed")+"</strong>"+dist+"</div>"+addr+
-      '<div class="nd-actions">'+actionLinks(lat,lon,it.name)+
-      (it.phone?'<a class="nd-chip" href="tel:'+esc(it.phone)+'">'+esc(it.phone)+"</a>":"")+
-      '<button type="button" class="nd-chip nd-chip-pin" data-pin-name="'+esc(it.name)+'" data-pin-lat="'+lat+'" data-pin-lon="'+lon+'" data-pin-cat="'+esc(kind||"other")+'">Pin</button></div></article>';
-  }
-  function render(id,items,empty,kind){
-    var el=$(id);if(!el)return;
-    if(!items||!items.length){el.innerHTML='<p class="nd-empty">'+esc(empty)+"</p>";return}
-    el.innerHTML=items.map(function(it){return card(it,kind)}).join("");
-    el.querySelectorAll("[data-pin-lat]").forEach(function(btn){
-      btn.onclick=function(){pinPlace({name:btn.getAttribute("data-pin-name"),lat:btn.getAttribute("data-pin-lat"),lon:btn.getAttribute("data-pin-lon"),cat:btn.getAttribute("data-pin-cat")})};
-    });
-  }
-  function paintParts(parts, fromBank){
-    render("nd-list-masjid",parts.masjid||[],"No masjid found nearby.","masjid");
-    render("nd-list-schools",parts.schools||[],"No Islamic school / madrassah tags nearby.","school");
-    render("nd-list-grocery",parts.grocery||[],"No ḥalāl grocery found nearby.","grocery");
-    render("nd-list-food",parts.food||[],"No ḥalāl food found nearby.","food");
-    var n=(parts.masjid||[]).length+(parts.schools||[]).length+(parts.grocery||[]).length+(parts.food||[]).length;
-    if(fromBank) status("Bank · "+n+" places on this device");
-  }
-  function tags(el){return el.tags||{}}
-  function split(els,lat,lon){
-    var M=[],S=[],G=[],F=[],seen={};
-    (els||[]).forEach(function(el){
-      var t=tags(el),la=el.lat!=null?el.lat:(el.center&&el.center.lat),lo=el.lon!=null?el.lon:(el.center&&el.center.lon);
-      la=num(la); lo=num(lo); if(la==null||lo==null)return;
-      var name=t.name||t["name:en"]||t["name:ar"]||t.brand||(el.display_name?String(el.display_name).split(",")[0]:"Unnamed");
-      var key=(name+"|"+la.toFixed(4)).toLowerCase(); if(seen[key])return; seen[key]=1;
-      var item={name:name,lat:la,lon:lo,dist:hav(lat,lon,la,lo),address:t["addr:street"]?[t["addr:housenumber"],t["addr:street"],t["addr:city"]].filter(Boolean).join(", "):(el.display_name||""),phone:t.phone||t["contact:phone"]||""};
-      var blob=(name+" "+(el.type||"")+" "+(t.amenity||"")+" "+(t.building||"")+" "+JSON.stringify(t)).toLowerCase();
-      if(/madrasa|madrasah|madrassa|islamic school|darul|dar al|markaz.*school|muslim school|quran school|qur'an school|hifz school/.test(blob)||(t.amenity==="school"&&/islam|muslim|quran|qur/.test(blob))){
-        S.push(item); return;
-      }
-      if(t.building==="mosque"||(t.amenity==="place_of_worship"&&t.religion==="muslim")||/mosque|masjid/.test(blob)){M.push(item);return}
-      if(t.shop||/grocery|butcher|meat|supermarket/.test(blob)){G.push(item);return}
-      F.push(item);
-    });
-    function s(a){return a.sort(function(x,y){return x.dist-y.dist})}
-    return{masjid:s(M).slice(0,15),schools:s(S).slice(0,15),grocery:s(G).slice(0,15),food:s(F).slice(0,18)};
-  }
-  function q(lat,lon){
-    var r=RADIUS;
-    return "[out:json][timeout:22];("+
-      'node["amenity"="place_of_worship"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
-      'way["amenity"="place_of_worship"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
-      'node["building"="mosque"](around:'+r+","+lat+","+lon+");"+
-      'node["amenity"="school"]["name"~"Islam|Muslim|Madras|Madrasa|Quran|Qur.an|Hifz|Tahfiz",i](around:'+r+","+lat+","+lon+");"+
-      'node["amenity"="school"]["religion"="muslim"](around:'+r+","+lat+","+lon+");"+
-      'node["name"~"Madrasah|Madrasa|Islamic School|Darul",i](around:'+r+","+lat+","+lon+");"+
-      'node["shop"~"supermarket|convenience|butcher"]["name"~"[Hh]alal",i](around:'+r+","+lat+","+lon+");"+
-      'node["amenity"~"restaurant|fast_food|cafe"]["name"~"[Hh]alal",i](around:'+r+","+lat+","+lon+");"+
-      'node["amenity"~"restaurant|fast_food|cafe"]["diet:halal"](around:'+r+","+lat+","+lon+");"+
-      ");out center tags 60;";
-  }
-  function fetchTimeout(url, opts, ms){
-    var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
-    var timer=setTimeout(function(){try{ctrl&&ctrl.abort()}catch(e){}}, ms||18000);
-    var o=Object.assign({}, opts||{}); if(ctrl) o.signal=ctrl.signal;
-    return fetch(url,o).then(function(r){clearTimeout(timer);return r},function(e){clearTimeout(timer);throw e});
-  }
-  function overpass(lat,lon){
-    var body="data="+encodeURIComponent(q(lat,lon)), i=0;
-    function next(){
-      if(i>=OVERPASS.length) return Promise.reject(new Error("overpass-all-failed"));
-      var url=OVERPASS[i++];
-      return fetchTimeout(url,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body},16000)
-        .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
-        .then(function(j){if(!j||!j.elements)throw new Error("bad json");return j})
-        .catch(function(){return next()});
-    }
-    return next();
-  }
-  function nominatimAround(lat,lon){
-    var dlt=0.22, dln=0.28;
-    var viewbox=(lon-dln)+","+(lat+dlt)+","+(lon+dln)+","+(lat-dlt);
-    var queries=["mosque","islamic school","madrasa","halal grocery","halal restaurant"];
-    return Promise.all(queries.map(function(qq){
-      var url="https://nominatim.openstreetmap.org/search?format=json&limit=10&q="+encodeURIComponent(qq)+"&viewbox="+viewbox+"&bounded=1";
-      return fetchTimeout(url,{headers:{"Accept":"application/json"}},12000).then(function(r){return r.ok?r.json():[]}).catch(function(){return []});
-    })).then(function(arrs){
-      var els=[];
-      arrs.forEach(function(arr,idx){(arr||[]).forEach(function(x){els.push({lat:+x.lat,lon:+x.lon,display_name:x.display_name,tags:{name:(x.display_name||"").split(",")[0]},type:queries[idx]})})});
-      return {elements:els,source:"nominatim"};
-    });
-  }
-  function applyResults(data,lat,lon,label){
-    var parts=split(data.elements||[],lat,lon);
-    paintParts(parts,false);
-    var n=parts.masjid.length+parts.schools.length+parts.grocery.length+parts.food.length;
-    status((data.source==="nominatim"?"Fallback · ":"")+(n?"Found "+n+" places (~25 km) · banked on device":"None in range — use category Maps"));
-    saveBank({lat:lat,lon:lon,at:Date.now(),label:label||"",source:data.source||"overpass",parts:parts});
-    setBankMeta("Bank updated · "+new Date().toLocaleString());
-  }
-  function loadAt(lat,lon,label){
-    lat=num(lat); lon=num(lon);
-    if(lat==null||lon==null){status("Invalid coordinates",true);return Promise.resolve()}
-    lastLoc={lat:lat,lon:lon};
-    setLoc(label+" · "+lat.toFixed(4)+", "+lon.toFixed(4));
-    var a=$("nd-osm-browse"); if(a) a.href=osmLink(lat,lon);
-    status("Searching within ~25 km…");
-    return overpass(lat,lon).then(function(data){
-      applyResults(data,lat,lon,label);
-      try{sessionStorage.setItem(LOC_KEY,JSON.stringify({lat:lat,lon:lon,at:Date.now()}))}catch(e){}
-    }).catch(function(){
-      status("OSM busy — fallback search…");
-      return nominatimAround(lat,lon).then(function(data){applyResults(data,lat,lon,label)}).catch(function(){
-        status("Directory unavailable — showing bank if any", true);
-        showBank(true);
-      });
-    });
-  }
-  function showBank(asFallback){
-    var b=loadBank();
-    if(!b||!b.parts){if(!asFallback)status("No bank yet — run a search",true);return false}
-    lastLoc={lat:num(b.lat),lon:num(b.lon)};
-    if(lastLoc.lat!=null) setLoc((b.label||"Bank")+" · "+lastLoc.lat.toFixed(4)+", "+lastLoc.lon.toFixed(4));
-    paintParts(b.parts,true);
-    setBankMeta("From bank · "+(b.at?new Date(b.at).toLocaleString():"")+(b.source?" · "+b.source:""));
-    return true;
-  }
-  function parseIp(j){
-    if(!j)return null;
-    if(j.success&&j.latitude!=null)return{lat:+j.latitude,lon:+j.longitude,label:[j.city,j.region,j.country].filter(Boolean).join(", ")};
-    if(j.latitude!=null&&j.longitude!=null)return{lat:+j.latitude,lon:+j.longitude,label:[j.city,j.region,j.country].filter(Boolean).join(", ")||"IP"};
-    if(j.loc){var p=String(j.loc).split(",");return{lat:+p[0],lon:+p[1],label:j.city||"IP"}}
-    return null;
-  }
-  function geoIp(){
-    status("Locating via IP…");
-    var endpoints=["https://ipwho.is/","https://get.geojs.io/v1/ip/geo.json","https://ipapi.co/json/"], i=0;
-    function tryOne(){
-      if(i>=endpoints.length){status("IP failed — try GPS",true);showBank(true);return Promise.resolve()}
-      return fetchTimeout(endpoints[i++],{credentials:"omit",cache:"no-store"},10000)
-        .then(function(r){if(!r.ok)throw new Error("bad");return r.json()})
-        .then(function(j){var loc=parseIp(j);if(!loc||isNaN(loc.lat))throw new Error("bad");return loadAt(loc.lat,loc.lon,"IP · "+(loc.label||"area"))})
-        .catch(function(){return tryOne()});
-    }
-    return tryOne();
-  }
-  function geoGps(){
-    status("Requesting GPS · will refresh bank…");
-    if(!navigator.geolocation){status("GPS unavailable — IP fallback",true);return geoIp()}
-    navigator.geolocation.getCurrentPosition(function(pos){
-      saveStoredGps(pos.coords.latitude, pos.coords.longitude);
-      clearBank(); /* force fresh bank on GPS refresh */
-      loadAt(pos.coords.latitude, pos.coords.longitude, "GPS · bank refresh");
-    },function(){status("GPS failed — IP fallback",true);geoIp()},{enableHighAccuracy:true,timeout:12000,maximumAge:0});
-  }
+
   function bootLocate(){
-    /* Instant bank paint, then live search from saved GPS or IP */
     showBank(false);
     var g=loadStoredGps();
-    if(g){status("Updating from saved GPS…");return loadAt(g.lat,g.lon,"GPS · saved")}
+    if(g){ status("Updating from saved GPS…"); return loadAt(g.lat, g.lon, "GPS · saved"); }
     return geoIp();
   }
+
   function bind(){
     var root=$("notes-local-directory");
-    if(!root||root.__nd6)return; root.__nd6=true;
-    if($("nd-btn-ip"))$("nd-btn-ip").onclick=function(){geoIp()};
-    if($("nd-btn-gps"))$("nd-btn-gps").onclick=function(){geoGps()};
-    if($("nd-btn-refresh"))$("nd-btn-refresh").onclick=function(){
-      if(lastLoc) return loadAt(lastLoc.lat,lastLoc.lon,"Refresh");
-      var g=loadStoredGps(); if(g) return loadAt(g.lat,g.lon,"Refresh · saved GPS");
+    if(!root) return;
+    /* Always re-wire buttons (tab remount safe) */
+    if($("nd-btn-ip")) $("nd-btn-ip").onclick = function(){ geoIp(); };
+    if($("nd-btn-gps")) $("nd-btn-gps").onclick = function(){ geoGps(); };
+    if($("nd-btn-refresh")) $("nd-btn-refresh").onclick = function(){
+      if(lastLoc) return loadAt(lastLoc.lat, lastLoc.lon, "Refresh");
+      var g=loadStoredGps(); if(g) return loadAt(g.lat, g.lon, "Refresh · saved GPS");
       geoIp();
     };
-    if($("nd-btn-bank"))$("nd-btn-bank").onclick=function(){if(!showBank(false))status("No bank yet",true)};
+    if($("nd-btn-bank")) $("nd-btn-bank").onclick = function(){ if(!showBank(false)) status("No bank yet", true); };
     var row=$("nd-cat-row");
     if(row) row.querySelectorAll(".nd-cat[data-q]").forEach(function(btn){
-      btn.onclick=function(){w.open(mapsGoogleQuery(btn.getAttribute("data-q"), lastLoc&&lastLoc.lat, lastLoc&&lastLoc.lon),"_blank","noopener")};
+      btn.onclick=function(){
+        w.open(mapsGoogleQuery(btn.getAttribute("data-q"), lastLoc&&lastLoc.lat, lastLoc&&lastLoc.lon), "_blank", "noopener");
+      };
     });
-    if($("nd-pin-save"))$("nd-pin-save").onclick=function(){
+    if($("nd-pin-save")) $("nd-pin-save").onclick=function(){
       var name=($("nd-pin-name")&&$("nd-pin-name").value||"").trim();
-      if(!name){status("Enter a name",true);return}
+      if(!name){ status("Enter a name", true); return; }
       var loc=lastLoc||loadStoredGps();
-      if(!loc){status("Locate GPS/IP first",true);return}
-      pinPlace({name:name,lat:loc.lat,lon:loc.lon,cat:($("nd-pin-cat")&&$("nd-pin-cat").value)||"other",note:($("nd-pin-note")&&$("nd-pin-note").value)||""});
+      if(!loc){ status("Locate GPS/IP first", true); return; }
+      pinPlace({
+        name:name, lat:loc.lat, lon:loc.lon,
+        cat:($("nd-pin-cat")&&$("nd-pin-cat").value)||"other",
+        note:($("nd-pin-note")&&$("nd-pin-note").value)||""
+      });
     };
     renderPins();
-    setTimeout(bootLocate,250);
+    if(!root.__ndBooted){
+      root.__ndBooted = VER;
+      setTimeout(bootLocate, 200);
+    }
   }
-  d.addEventListener("clarity:tab-mounted",function(ev){var t=(ev&&ev.detail&&ev.detail.tab)||"";if(!t||t==="notes")setTimeout(bind,80)});
-  if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",function(){setTimeout(bind,50)});
-  else setTimeout(bind,50);
-})(window,document);
+
+  function boot(){ setTimeout(bind, 40); }
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var tab=(ev&&ev.detail&&ev.detail.tab)||"";
+    if(!tab || tab==="notes") setTimeout(function(){
+      var root=$("notes-local-directory");
+      if(root) root.__ndBooted = null; /* allow locate again on remount */
+      bind();
+    }, 80);
+  });
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  w.ClarityNotesDirectory = { reload: bootLocate, geoIp: geoIp, geoGps: geoGps, ver: VER };
+})(window, document);
 </script>
 <!-- CASTLE: notes-local-directory END -->
 
