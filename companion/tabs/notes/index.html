@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR-TOPO1">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR-TOPO2">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -4828,7 +4828,8 @@ window.memeGetCanvas=memeGetCanvas;
 
 
 
-<section id="notes-local-directory" class="nd-shell" data-path-min="seeker" data-enrichment="local-directory-v7-topo" data-notes-self-contained="1">
+<!-- CASTLE: notes-local-directory BEGIN -->
+<section id="notes-local-directory" class="nd-shell nd-castle" data-module="notes-local-directory" data-isolated="1" data-path-min="seeker" data-enrichment="local-directory-v8-topo" data-notes-self-contained="1" data-notes-section="local-directory" aria-label="Local directory · masjid schools and halal">
   <div class="nd-head">
     <span class="nd-kicker">Notes · local directory</span>
     <h2>Near you · masjid, schools &amp; ḥalāl</h2>
@@ -4878,74 +4879,88 @@ window.memeGetCanvas=memeGetCanvas;
   <p class="nd-disc">OSM · Nominatim fallback · bank &amp; pins on-device only · not a fatwa / not ḥalāl or school accreditation.</p>
 </section>
 <style id="notes-directory-inline-css">
-/* Notes · local directory · Islamic topography (banner-aligned) */
+/* Notes · local directory · isolated castle · readable gold/green palette */
+#notes-local-directory.nd-castle,
 #notes-local-directory{
-  position:relative;
-  margin:1rem 0 1.5rem;
-  padding:1rem 1.05rem 1.15rem;
-  border-radius:18px;
-  border:1px solid rgba(212,180,90,.38);
-  background:
-    linear-gradient(165deg, rgba(22,36,30,.94), rgba(8,14,12,.97));
+  --nd-bg0: #0a1210;
+  --nd-bg1: #12201c;
+  --nd-gold: #e0c36a;
+  --nd-gold-deep: #c9a227;
+  --nd-ink: #f5f0e4;
+  --nd-muted: rgba(220, 210, 185, 0.88);
+  --nd-line: rgba(224, 195, 106, 0.42);
+  --nd-line-soft: rgba(224, 195, 106, 0.2);
+  --nd-card: linear-gradient(160deg, rgba(18, 32, 28, 0.96), rgba(8, 14, 12, 0.98));
+  position: relative;
+  isolation: isolate;
+  margin: 1.1rem 0 1.6rem;
+  padding: 1.05rem 1.05rem 1.2rem;
+  border-radius: 18px;
+  border: 1px solid var(--nd-line);
+  background: linear-gradient(165deg, rgba(16, 30, 26, 0.98), rgba(6, 12, 10, 0.99));
   box-shadow:
-    0 0 0 1px rgba(0,0,0,.35) inset,
-    0 1px 0 rgba(255,255,255,.06) inset,
-    0 12px 28px rgba(0,0,0,.28);
-  overflow:hidden;
-  color:#e8f0ec;
+    0 0 0 1px rgba(0,0,0,.45) inset,
+    0 1px 0 rgba(255,255,255,.05) inset,
+    0 14px 32px rgba(0,0,0,.35);
+  overflow: hidden;
+  color: var(--nd-ink);
 }
 #notes-local-directory::before{
   content:"";
   pointer-events:none;
   position:absolute;
   inset:0;
-  opacity:.14;
+  opacity:.16;
+  z-index:0;
   background-image:
-    repeating-linear-gradient(45deg, transparent 0 9px, rgba(212,180,90,.1) 9px 10px),
-    repeating-linear-gradient(-45deg, transparent 0 9px, rgba(212,180,90,.08) 9px 10px);
-  mask-image:radial-gradient(ellipse 75% 70% at 50% 30%, #000 25%, transparent 78%);
-  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 30%, #000 25%, transparent 78%);
+    repeating-linear-gradient(45deg, transparent 0 10px, rgba(224,195,106,.11) 10px 11px),
+    repeating-linear-gradient(-45deg, transparent 0 10px, rgba(224,195,106,.08) 10px 11px);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 20%, transparent 75%);
 }
 #notes-local-directory::after{
   content:"";
   pointer-events:none;
   position:absolute;
   inset:5px;
-  border:1px solid rgba(212,180,90,.14);
-  border-radius:14px;
+  z-index:0;
+  border: 1px solid rgba(224,195,106,.16);
+  border-radius: 14px;
 }
-#notes-local-directory > *{ position:relative; z-index:1; }
+#notes-local-directory > *{ position: relative; z-index: 1; }
 
 #notes-local-directory .nd-kicker{
   display:inline-block;
-  padding:.15rem .6rem;
+  padding:.18rem .65rem;
   border-radius:999px;
   font-size:.68rem;
   font-weight:800;
   letter-spacing:.08em;
   text-transform:uppercase;
-  background:linear-gradient(180deg,#e8d5a3,#c9a227);
-  color:#1a1408;
-  border:1px solid rgba(255,230,160,.35);
+  background: linear-gradient(180deg, #f0e0b0, #c9a227);
+  color: #1a1408;
+  border: 1px solid rgba(255,236,180,.45);
+  box-shadow: 0 1px 0 rgba(255,255,255,.2) inset;
 }
 #notes-local-directory h2{
-  margin:.4rem 0 .25rem;
-  font-size:1.12rem;
-  color:#f3ead0;
-  letter-spacing:.01em;
+  margin:.45rem 0 .3rem;
+  font-size:1.14rem;
+  font-weight:800;
+  color: #f7efd8;
 }
 #notes-local-directory .nd-lead{
   font-size:.86rem;
-  color:rgba(220,210,180,.92);
-  line-height:1.45;
+  color: var(--nd-muted);
+  line-height:1.48;
   margin:0 0 .55rem;
 }
+#notes-local-directory .nd-lead strong{ color: var(--nd-gold); font-weight:800; }
 #notes-local-directory .nd-subh{
-  margin:.85rem 0 .4rem;
-  font-size:.88rem;
+  margin:.75rem 0 .4rem;
+  font-size:.9rem;
   font-weight:800;
-  color:#e8d5a3;
-  letter-spacing:.04em;
+  color: var(--nd-gold);
+  letter-spacing:.03em;
 }
 
 #notes-local-directory .nd-toolbar,
@@ -4957,53 +4972,52 @@ window.memeGetCanvas=memeGetCanvas;
 }
 #notes-local-directory .nd-btn,
 #notes-local-directory .nd-cat{
-  border:1px solid rgba(212,180,90,.32);
-  background:rgba(0,0,0,.32);
-  color:#f0e6c8;
+  border:1px solid rgba(224,195,106,.38);
+  background: rgba(8,14,12,.72);
+  color: #f3ead0;
   border-radius:999px;
-  padding:.35rem .75rem;
+  padding:.4rem .8rem;
   font-size:.78rem;
-  font-weight:600;
+  font-weight:700;
   cursor:pointer;
   text-decoration:none;
-  transition:background .15s ease, border-color .15s ease;
 }
 #notes-local-directory .nd-btn:hover,
 #notes-local-directory .nd-cat:hover{
-  background:rgba(212,180,90,.12);
-  border-color:rgba(212,180,90,.5);
+  background: rgba(224,195,106,.14);
+  border-color: rgba(224,195,106,.55);
+  color:#fff8e8;
 }
 #notes-local-directory .nd-btn-primary{
-  background:linear-gradient(180deg, rgba(212,180,90,.85), rgba(160,120,40,.9));
-  border-color:rgba(255,220,140,.45);
-  color:#1a1408;
+  background: linear-gradient(180deg, #e8d5a3, #b8922a);
+  border-color: rgba(255,230,160,.5);
+  color: #1a1408;
   font-weight:800;
 }
 #notes-local-directory #nd-loc-label,
 #notes-local-directory #nd-status,
 #notes-local-directory #nd-bank-meta{
   font-size:.78rem;
-  margin:.2rem 0;
-  color:rgba(220,210,180,.9);
+  margin:.22rem 0;
+  color: var(--nd-muted);
 }
 
 #notes-local-directory .nd-online,
 #notes-local-directory .nd-pins,
 #notes-local-directory .nd-cols > .nd-col,
-#notes-local-directory .nd-bank-panel{
-  background:rgba(0,0,0,.22);
-  border:1px solid rgba(212,180,90,.16);
-  border-radius:14px;
-  padding:.55rem .65rem .7rem;
-  box-shadow:0 0 0 1px rgba(0,0,0,.2) inset;
+#notes-local-directory .nd-bank-panel,
+#notes-local-directory .nd-col{
+  background: rgba(0,0,0,.28);
+  border: 1px solid var(--nd-line-soft);
+  border-radius: 14px;
+  padding: .6rem .7rem .75rem;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.25) inset;
 }
-#notes-local-directory .nd-online{ margin:.35rem 0 .55rem; }
-#notes-local-directory .nd-pins{ margin:.55rem 0; }
 
 #notes-local-directory .nd-pin-form{
   display:grid;
   gap:.4rem;
-  margin:.4rem 0 .6rem;
+  margin:.4rem 0 .55rem;
 }
 @media(min-width:720px){
   #notes-local-directory .nd-pin-form{ grid-template-columns:1.4fr .9fr 1.2fr auto; }
@@ -5011,73 +5025,82 @@ window.memeGetCanvas=memeGetCanvas;
 #notes-local-directory .nd-pin-form input,
 #notes-local-directory .nd-pin-form select{
   border-radius:10px;
-  border:1px solid rgba(212,180,90,.28);
-  background:rgba(0,0,0,.38);
-  color:#f0ece0;
-  padding:.4rem .55rem;
+  border:1px solid rgba(224,195,106,.3);
+  background: rgba(6,12,10,.85);
+  color: #f5f0e4;
+  padding:.42rem .55rem;
   font-size:.84rem;
 }
+#notes-local-directory .nd-pin-form input::placeholder{ color: rgba(200,190,160,.45); }
 
-#notes-local-directory .nd-cols{ display:grid; gap:.65rem; margin-top:.35rem; }
+#notes-local-directory .nd-cols{ display:grid; gap:.65rem; margin-top:.4rem; }
 @media(min-width:720px){ #notes-local-directory .nd-cols-4{ grid-template-columns:1fr 1fr; } }
 @media(min-width:1100px){ #notes-local-directory .nd-cols-4{ grid-template-columns:1fr 1fr 1fr 1fr; } }
 
 #notes-local-directory .nd-col-title{
-  font-size:.8rem;
+  font-size:.82rem;
   font-weight:800;
-  color:#e8d5a3;
-  margin:0 0 .35rem;
-  padding-bottom:.25rem;
-  border-bottom:1px solid rgba(212,180,90,.2);
-  letter-spacing:.03em;
+  color: var(--nd-gold);
+  margin:0 0 .4rem;
+  padding-bottom:.28rem;
+  border-bottom:1px solid var(--nd-line-soft);
 }
-#notes-local-directory .nd-list{ display:flex; flex-direction:column; gap:.4rem; }
+#notes-local-directory .nd-list{ display:flex; flex-direction:column; gap:.45rem; }
 #notes-local-directory .nd-card{
   border-radius:12px;
-  border:1px solid rgba(212,180,90,.22);
-  background:linear-gradient(160deg, rgba(18,28,24,.88), rgba(8,14,12,.92));
-  padding:.5rem .6rem;
-  box-shadow:0 1px 0 rgba(255,255,255,.04) inset;
+  border:1px solid rgba(224,195,106,.28);
+  background: var(--nd-card);
+  padding:.55rem .65rem;
+  box-shadow: 0 1px 0 rgba(255,255,255,.04) inset;
 }
 #notes-local-directory .nd-card strong{
   display:block;
-  font-size:.86rem;
-  color:#f3ead0;
-  margin-bottom:.15rem;
+  font-size:.88rem;
+  color:#f7efd8;
+  margin-bottom:.12rem;
 }
-#notes-local-directory .nd-card .nd-meta{
-  font-size:.72rem;
-  color:rgba(200,210,200,.85);
-  line-height:1.35;
+#notes-local-directory .nd-card .nd-meta,
+#notes-local-directory .nd-card .nd-addr,
+#notes-local-directory .nd-card p{
+  font-size:.74rem;
+  color: rgba(210, 205, 190, 0.9);
+  line-height:1.4;
 }
-#notes-local-directory .nd-card .nd-links{
+#notes-local-directory .nd-card .nd-links,
+#notes-local-directory .nd-card .nd-actions{
   display:flex; flex-wrap:wrap; gap:.3rem;
-  margin-top:.35rem;
+  margin-top:.4rem;
 }
-#notes-local-directory .nd-card a{
+#notes-local-directory .nd-card a,
+#notes-local-directory .nd-card button.nd-link-btn{
   font-size:.7rem;
-  font-weight:700;
-  color:#1a1408;
-  background:linear-gradient(180deg,#e8d5a3,#c9a227);
+  font-weight:800;
+  color:#1a1408 !important;
+  background: linear-gradient(180deg, #f0e0b0, #c9a227);
   border-radius:999px;
-  padding:.15rem .5rem;
+  padding:.16rem .52rem;
   text-decoration:none;
-  border:1px solid rgba(255,230,160,.3);
+  border:1px solid rgba(255,236,180,.35);
+  cursor:pointer;
 }
-#notes-local-directory .nd-card a:hover{ filter:brightness(1.06); }
+#notes-local-directory .nd-card a:hover{ filter:brightness(1.05); }
+#notes-local-directory .nd-card .nd-btn-unpin,
+#notes-local-directory .nd-card button.nd-unpin{
+  background: rgba(8,14,12,.75) !important;
+  color: #f0e6c8 !important;
+  border:1px solid rgba(224,195,106,.35) !important;
+}
 #notes-local-directory .nd-empty{
   font-size:.78rem;
-  color:rgba(200,195,180,.7);
+  color: rgba(200,195,175,.65);
   padding:.35rem 0;
 }
-
 #notes-local-directory .nd-disclaimer,
 #notes-local-directory .nd-foot{
-  margin-top:.75rem;
+  margin-top:.8rem;
   font-size:.72rem;
-  color:rgba(200,190,160,.8);
+  color: rgba(200,190,160,.78);
   text-align:center;
-  letter-spacing:.02em;
 }
 </style>
 <script id="notes-directory-inline-js">
@@ -5379,6 +5402,7 @@ window.memeGetCanvas=memeGetCanvas;
   else setTimeout(bind,50);
 })(window,document);
 </script>
+<!-- CASTLE: notes-local-directory END -->
 
 
 
