@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-RRRA1">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-HK2">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -1259,6 +1259,29 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 <!-- CASTLE: notes-meme-studio BEGIN -->
 <section id="meme-section" class="cs-plaque meme-atelier-live" data-module="notes-meme-studio" data-isolated="1" data-path-min="seeker" data-notes-section="meme-studio" data-upgrade-isolate="1" aria-label="Meme Studio">
 
+<style id="notes-meme-hk-rails-css">
+#meme-section .meme-bg-top-rail{
+  display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;
+  margin:0 0 .55rem;padding:.45rem .55rem;
+  border-radius:12px;border:1px solid rgba(224,195,106,.28);
+  background:rgba(0,0,0,.28);
+}
+#meme-section .meme-bg-top-rail .meme-scene-chip,
+#meme-section .meme-bg-top-rail button{
+  font-size:.72rem;font-weight:700;border-radius:999px;
+  border:1px solid rgba(224,195,106,.35);
+  background:rgba(8,14,12,.75);color:#f0e6c8;
+  padding:.28rem .55rem;cursor:pointer;
+}
+#meme-section .meme-line-sizes{
+  padding:.4rem .5rem;border-radius:12px;
+  border:1px solid rgba(224,195,106,.22);
+  background:rgba(0,0,0,.2);
+}
+#meme-section .meme-line-sizes input[type=range]{ vertical-align:middle; max-width:7rem; }
+</style>
+
+
 <style id="notes-meme-studio-stable-css">
 /* Fortified Meme Studio — scroll-stable canvas · isolated */
 #meme-section[data-module="notes-meme-studio"] .meme-stage-wrap,
@@ -1463,6 +1486,25 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       <button type="button" class="meme-scene-chip" onclick="memeFetchBg('dynamic')">🎬 Dynamic <span class="meme-use-count" id="meme-cnt-dynamic">0</span></button>
       <button type="button" class="meme-scene-chip" onclick="memeShowBlankPalette()">⬛ Blank</button>
       <label class="meme-scene-chip meme-upload-chip">📁 Upload<input type="file" id="meme-file" accept="image/*" hidden onchange="memeOnUpload(event)"></label>
+    </div>
+
+    
+    <div class="meme-bg-top-rail" id="meme-bg-top-rail" aria-label="Background fetch above canvas">
+      <span class="meme-rail-label" style="font-size:.72rem;font-weight:800;color:#e8d5a3;letter-spacing:.04em">BG · online</span>
+      <button type="button" class="meme-scene-chip" onclick="memeFetchBg&&memeFetchBg('nature')">🌿 Nature</button>
+      <button type="button" class="meme-scene-chip" onclick="memeFetchBg&&memeFetchBg('flowers')">🌸 Flowers</button>
+      <button type="button" class="meme-scene-chip" onclick="memeFetchBg&&memeFetchBg('holy')">🕌 Holy</button>
+      <button type="button" class="meme-scene-chip" onclick="memeFetchBg&&memeFetchBg('spirit')">✨ Spiritual</button>
+      <button type="button" class="meme-scene-chip" onclick="memeFetchBg&&memeFetchBg('night')">🌙 Night</button>
+      <button type="button" class="meme-scene-chip" onclick="memeFetchBg&&memeFetchBg('water')">💧 Water</button>
+      <button type="button" class="meme-scene-chip" onclick="memeShowBlankPalette&&memeShowBlankPalette()">⬛ Blank</button>
+      <button type="button" class="meme-scene-chip" data-wiki-q="mosque architecture">🕌 Wiki mosques</button>
+      <button type="button" class="meme-scene-chip" data-wiki-q="Islamic geometric pattern">✦ Wiki geometry</button>
+      <button type="button" class="meme-scene-chip" data-wiki-q="nature landscape mountains">🏔 Wiki landscape</button>
+      <button type="button" class="meme-scene-chip" data-wiki-q="Kaaba Masjid al-Haram">🕋 Wiki Ḥaramayn</button>
+      <button type="button" class="meme-scene-chip" data-wiki-q="Arabic calligraphy manuscript">📜 Wiki manuscript</button>
+      <button type="button" class="meme-scene-chip" data-wiki-q="starry night sky milky way">🌌 Wiki night sky</button>
+      <label class="meme-scene-chip meme-upload-chip">📁 Upload<input type="file" id="meme-file-top" accept="image/*" hidden onchange="memeOnUpload&&memeOnUpload(event)"></label>
     </div>
 
     <div class="meme-stage-wrap" id="meme-stage-wrap">
@@ -1785,6 +1827,22 @@ label.meme-field{display:none!important}
         <button type="button" class="btn primary" id="meme-hard-png" data-meme-action="download-png" onclick="(window.memeDownload||window.ClarityNotesMemeDownload||function(){})()">⬇ Download PNG</button>
       </div>
       <!-- size row: outline · line gap · download -->
+
+      
+    <div class="meme-dock-row meme-line-sizes" id="meme-line-sizes" style="flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0">
+      <span style="font-size:.72rem;font-weight:800;color:#e8d5a3">Line size</span>
+      <label class="meme-size-label" style="font-size:.75rem">Top <span id="meme-size-top-val">42</span>
+        <input type="range" id="meme-size-top" min="14" max="96" value="42" oninput="memeOnLineSize('top',this.value)">
+      </label>
+      <label class="meme-size-label" style="font-size:.75rem">Middle <span id="meme-size-mid-val">42</span>
+        <input type="range" id="meme-size-mid" min="14" max="96" value="42" oninput="memeOnLineSize('mid',this.value)">
+      </label>
+      <label class="meme-size-label" style="font-size:.75rem">Bottom <span id="meme-size-bottom-val">36</span>
+        <input type="range" id="meme-size-bottom" min="14" max="96" value="36" oninput="memeOnLineSize('bottom',this.value)">
+      </label>
+      <button type="button" class="btn-soft" onclick="memeScaleAllSizes&&memeScaleAllSizes(1.1)" title="Grow all lines">A+</button>
+      <button type="button" class="btn-soft" onclick="memeScaleAllSizes&&memeScaleAllSizes(0.9)" title="Shrink all lines">A−</button>
+    </div>
 
       <p class="meme-wm-note" style="font-size:.75rem;color:var(--text-muted)">Watermark is baked into every PNG. <a href="https://clarity-dawah.fyi/" target="_blank" rel="noopener">Open site ↗</a></p>
 <!-- share moved to end of meme studio -->
@@ -2562,6 +2620,11 @@ function memeAutoScaleText(){
   } catch (e) {}
 }
 window.memeAutoScaleText = memeAutoScaleText;
+window.memeOnLineSize = memeOnLineSize;
+window.memeScaleAllSizes = typeof memeScaleAllSizes==="function"?memeScaleAllSizes:window.memeScaleAllSizes;
+window.memeFetchBg = typeof memeFetchBg==="function"?memeFetchBg:window.memeFetchBg;
+window.memeShowBlankPalette = typeof memeShowBlankPalette==="function"?memeShowBlankPalette:window.memeShowBlankPalette;
+window.memeOnUpload = typeof memeOnUpload==="function"?memeOnUpload:window.memeOnUpload;
 window.memeOnSize = typeof memeOnSize==="function"?memeOnSize:window.memeOnSize;
 (function(){
   function bootRatio(){
@@ -5255,7 +5318,7 @@ window.memeGetCanvas=memeGetCanvas;
 (function(w,d){
   "use strict";
   if (w.__NOTES_MEME_RRRA_BRIDGE__) return;
-  w.__NOTES_MEME_RRRA_BRIDGE__ = "20261209R1";
+  w.__NOTES_MEME_RRRA_BRIDGE__ = "20261209HK2";
 
   function ensureGlobals(){
     if (typeof memeAutoScaleText === "function") w.memeAutoScaleText = memeAutoScaleText;
@@ -5265,6 +5328,9 @@ window.memeGetCanvas=memeGetCanvas;
     if (typeof memeSetPlatform === "function") w.memeSetPlatform = memeSetPlatform;
     if (typeof memeSetRatio === "function") w.memeSetRatio = memeSetRatio;
     if (typeof memeCanvasScale === "function") w.memeCanvasScale = memeCanvasScale;
+    if (typeof memeOnLineSize === "function") w.memeOnLineSize = memeOnLineSize;
+    if (typeof memeScaleAllSizes === "function") w.memeScaleAllSizes = memeScaleAllSizes;
+    if (typeof memeFetchBg === "function") w.memeFetchBg = memeFetchBg;
     if (typeof memeDownload === "function") w.memeDownload = memeDownload;
     if (w.ClarityNotesMemeDownload && !w.memeDownload) w.memeDownload = w.ClarityNotesMemeDownload;
   }
@@ -5328,28 +5394,28 @@ window.memeGetCanvas=memeGetCanvas;
     }
   }
 
-  function bindWiki(){
-    var rail = d.getElementById("nfc-wiki-rail");
-    if (!rail || rail.__bound) return;
-    rail.__bound = true;
-    rail.querySelectorAll("[data-wiki-q]").forEach(function(btn){
+  
+  function bindWikiRail(root){
+    if(!root||root.__wikiBound) return;
+    root.__wikiBound = true;
+    root.querySelectorAll("[data-wiki-q]").forEach(function(btn){
       btn.addEventListener("click", function(){
         var q = btn.getAttribute("data-wiki-q") || "mosque";
         btn.disabled = true;
         var prev = btn.textContent;
         btn.textContent = "…";
         wikiSearch(q).then(function(urls){
-          btn.disabled = false;
-          btn.textContent = prev;
-          if (!urls.length) { alert("No Wikimedia stills for this query — try another."); return; }
-          var url = urls[Math.floor(Math.random()*urls.length)];
-          applyBgUrl(url);
-        }).catch(function(){
-          btn.disabled = false;
-          btn.textContent = prev;
-        });
+          btn.disabled = false; btn.textContent = prev;
+          if(!urls.length) return;
+          applyBgUrl(urls[Math.floor(Math.random()*urls.length)]);
+        }).catch(function(){ btn.disabled=false; btn.textContent=prev; });
       });
     });
+  }
+
+  function bindWiki(){
+    bindWikiRail(d.getElementById("meme-bg-top-rail"));
+    bindWikiRail(d.getElementById("nfc-wiki-rail"));
   }
 
   function bindDownload(){
