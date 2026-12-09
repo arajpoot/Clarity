@@ -59,8 +59,11 @@
   }
 
   function setSourceLine(msg) {
+    var text = msg || "Schedule: Aladhan · ISNA (method 2) · educational only — not a fatwa";
     var s = $("salah-source");
-    if (s) s.textContent = msg || "Schedule: Aladhan · educational only — not a fatwa";
+    if (s) { s.textContent = text; s.hidden = true; }
+    var legal = $("banner-salah-legal");
+    if (legal) legal.textContent = text;
   }
 
   function renderList(times) {
