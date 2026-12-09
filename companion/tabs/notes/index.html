@@ -737,222 +737,6 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 </script>
 
 
-<script id="notes-flashcards-flip-pkg-v1">
-/*! Flip package export · standalone HTML (true CSS 3D flip) + Anki TSV · educational only — not a fatwa
- * Formats researched: CSS 3D flip single-file (GitHub/CSS-only cards), Anki TSV import (no WASM needed).
- * Forums/hosts that allow .html attachment or static hosting can mount the flip package.
- */
-(function (w, d) {
-  "use strict";
-  if (w.__NOTES_FLASH_FLIP_PKG__ === "20261207FP1") return;
-  w.__NOTES_FLASH_FLIP_PKG__ = "20261207FP1";
-
-  function status(msg) {
-    var el = d.getElementById("nfc-share-status");
-    if (el) el.textContent = msg || "";
-  }
-
-  function getDeck() {
-    /* Prefer live DECK if canvas script exposed; else parse from known structure via progress */
-    if (w.__NFC_DECK_EXPORT__) return w.__NFC_DECK_EXPORT__;
-    return null;
-  }
-
-  /* Hook into canvas module deck by re-reading from DOM is limited; embed fallback copy */
-  var FALLBACK = null;
-
-  function currentItemFromDom() {
-    var q = (d.getElementById("nfc-q") || {}).textContent || "";
-    var ans = (d.getElementById("nfc-ans") || {}).textContent || "";
-    var guide = (d.getElementById("nfc-guide") || {}).textContent || "";
-    var ref = (d.getElementById("nfc-ref") || {}).textContent || "";
-    var topic = (d.getElementById("nfc-topic") || {}).textContent || "Guidance";
-    var opts = [];
-    d.querySelectorAll("#nfc-opts li").forEach(function (li) { opts.push(li.textContent); });
-    return { q: q, opts: opts, a: Math.max(0, opts.indexOf(ans)), topic: topic, guide: guide, ref: ref, ans: ans };
-  }
-
-  function escapeHtml(s) {
-    return String(s || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function oneCardHtml(item) {
-    var optsHtml = (item.opts || []).map(function (o) {
-      return "<li>" + escapeHtml(o) + "</li>";
-    }).join("");
-    var ans = item.ans || (item.opts && item.opts[item.a]) || "";
-    return [
-      "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"/>",
-      "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>",
-      "<title>Clarity flip card · educational only</title>",
-      "<style>",
-      "body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;",
-      "font-family:system-ui,sans-serif;background:#0b1f1a;color:#e8f0ea;padding:1rem;}",
-      ".wrap{width:min(100%,420px);}",
-      ".hint{font-size:.8rem;opacity:.85;margin-bottom:.6rem;text-align:center}",
-      ".card{perspective:1200px;}",
-      ".inner{position:relative;width:100%;aspect-ratio:16/9;transform-style:preserve-3d;",
-      "transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer;border-radius:16px;}",
-      ".inner.is-flipped{transform:rotateY(180deg)}",
-      ".face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;",
-      "border-radius:16px;padding:1rem;border:1px solid rgba(201,162,39,.45);",
-      "background:linear-gradient(165deg,#12302a,#0a1812);box-shadow:0 12px 40px rgba(0,0,0,.4);overflow:auto}",
-      ".back{transform:rotateY(180deg);border-color:rgba(42,157,110,.5)}",
-      ".tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;",
-      "color:#e8d5a3;border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:.12rem .45rem}",
-      ".q{font-size:1.05rem;font-weight:700;color:#f5edd8;margin:.45rem 0}",
-      "ul{margin:0;padding-left:1.1rem;font-size:.88rem}",
-      ".ans{font-size:1.1rem;font-weight:700;color:#f0f6f2;margin:.35rem 0}",
-      ".guide{font-size:.9rem;line-height:1.45;opacity:.95}",
-      ".ref{font-size:.78rem;color:#e8d5a3;margin-top:.5rem}",
-      ".wm{font-size:.72rem;opacity:.75;margin-top:1rem;text-align:center}",
-      "</style></head><body>",
-      "<div class=\"wrap\">",
-      "<p class=\"hint\">Tap the card to flip · educational only — not a fatwa</p>",
-      "<div class=\"card\"><div class=\"inner\" id=\"inner\">",
-      "<div class=\"face front\"><span class=\"tag\">" + escapeHtml(item.topic || "Guidance") + "</span>",
-      "<p class=\"q\">" + escapeHtml(item.q) + "</p><ul>" + optsHtml + "</ul></div>",
-      "<div class=\"face back\"><span class=\"tag\">Guidance</span>",
-      "<p class=\"ans\">" + escapeHtml(ans) + "</p>",
-      "<p class=\"guide\">" + escapeHtml(item.guide || "") + "</p>",
-      "<p class=\"ref\">" + escapeHtml(item.ref || "Educational only — not a fatwa") + "</p></div>",
-      "</div></div>",
-      "<p class=\"wm\">clarity-dawah.fyi · educational only — not a fatwa</p>",
-      "</div>",
-      "<script>(function(){var el=document.getElementById('inner');",
-      "function flip(){el.classList.toggle('is-flipped');}",
-      "el.addEventListener('click',flip);",
-      "document.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();}});",
-      "})();<\/script>",
-      "</body></html>"
-    ].join("");
-  }
-
-  function deckHtml(items) {
-    var cards = items.map(function (item, i) {
-      var opts = (item.opts || []).map(function (o) { return "<li>" + escapeHtml(o) + "</li>"; }).join("");
-      var ans = item.ans || (item.opts && item.opts[item.a]) || "";
-      return (
-        "<article class=\"card\" data-i=\"" + i + "\">" +
-        "<div class=\"inner\"><div class=\"face front\">" +
-        "<span class=\"tag\">" + escapeHtml(item.topic || "") + "</span>" +
-        "<p class=\"q\">" + escapeHtml(item.q) + "</p><ul>" + opts + "</ul></div>" +
-        "<div class=\"face back\"><span class=\"tag\">Guidance</span>" +
-        "<p class=\"ans\">" + escapeHtml(ans) + "</p>" +
-        "<p class=\"guide\">" + escapeHtml(item.guide || "") + "</p>" +
-        "<p class=\"ref\">" + escapeHtml(item.ref || "") + "</p></div></div></article>"
-      );
-    }).join("\n");
-    return [
-      "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"/>",
-      "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>",
-      "<title>Clarity Horizon deck · flip package</title>",
-      "<style>",
-      "body{margin:0;font-family:system-ui,sans-serif;background:#0b1f1a;color:#e8f0ea;padding:1rem}",
-      "h1{font-size:1.1rem;color:#e8d5a3;text-align:center}",
-      ".bar{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:.75rem 0}",
-      "button{padding:.4rem .7rem;border-radius:999px;border:1px solid rgba(201,162,39,.4);background:#12302a;color:#e8f0ea}",
-      ".stage{max-width:420px;margin:0 auto}",
-      ".card{display:none;perspective:1200px}",
-      ".card.on{display:block}",
-      ".inner{position:relative;width:100%;aspect-ratio:16/9;transform-style:preserve-3d;",
-      "transition:transform .55s ease;cursor:pointer;border-radius:16px}",
-      ".inner.is-flipped{transform:rotateY(180deg)}",
-      ".face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:1rem;",
-      "border:1px solid rgba(201,162,39,.45);background:linear-gradient(165deg,#12302a,#0a1812);overflow:auto}",
-      ".back{transform:rotateY(180deg)}",
-      ".tag{font-size:.7rem;color:#e8d5a3;text-transform:uppercase}",
-      ".q,.ans{font-weight:700;margin:.4rem 0}",
-      ".wm{text-align:center;font-size:.75rem;opacity:.8;margin-top:1rem}",
-      "</style></head><body>",
-      "<h1>Horizon guidance deck</h1>",
-      "<p class=\"wm\">Tap card to flip · educational only — not a fatwa</p>",
-      "<div class=\"bar\">",
-      "<button type=\"button\" id=\"prev\">← Prev</button>",
-      "<button type=\"button\" id=\"flip\">Flip</button>",
-      "<button type=\"button\" id=\"next\">Next →</button>",
-      "</div>",
-      "<div class=\"stage\" id=\"stage\">" + cards + "</div>",
-      "<p class=\"wm\">clarity-dawah.fyi · educational only — not a fatwa</p>",
-      "<script>(function(){",
-      "var cards=[].slice.call(document.querySelectorAll('.card'));var i=0;",
-      "function show(){cards.forEach(function(c,n){c.classList.toggle('on',n===i);",
-      "var inn=c.querySelector('.inner');if(inn)inn.classList.remove('is-flipped');});}",
-      "function flip(){var c=cards[i];if(!c)return;c.querySelector('.inner').classList.toggle('is-flipped');}",
-      "document.getElementById('next').onclick=function(){i=(i+1)%cards.length;show();};",
-      "document.getElementById('prev').onclick=function(){i=(i-1+cards.length)%cards.length;show();};",
-      "document.getElementById('flip').onclick=flip;",
-      "document.getElementById('stage').addEventListener('click',function(e){",
-      "if(e.target.closest('.inner'))flip();});",
-      "show();",
-      "})();<\/script></body></html>"
-    ].join("");
-  }
-
-  function downloadBlob(filename, text, mime) {
-    var blob = new Blob([text], { type: mime || "text/html;charset=utf-8" });
-    var a = d.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
-  }
-
-  function downloadOneHtml() {
-    var item = currentItemFromDom();
-    if (!item.q) { status("No card loaded"); return; }
-    downloadBlob("clarity-flip-card.html", oneCardHtml(item), "text/html;charset=utf-8");
-    status("Flip HTML downloaded · open in browser to flip");
-  }
-
-  function downloadDeckHtml() {
-    /* Try to use DECK from canvas scope via repeated questions in engine - fallback single + note */
-    var items = w.__NFC_EXPORT_DECK__;
-    if (!items || !items.length) {
-      items = [currentItemFromDom()];
-      status("Deck export: current card only (full deck when available)");
-    }
-    downloadBlob("clarity-horizon-deck-flip.html", deckHtml(items), "text/html;charset=utf-8");
-    status("Deck Flip HTML ready · open offline to flip through cards");
-  }
-
-  function downloadTsv() {
-    var items = w.__NFC_EXPORT_DECK__;
-    if (!items || !items.length) items = [currentItemFromDom()];
-    var lines = ["#separator:tab", "#html:false", "#notetype:Basic", "#deck:Clarity Horizon"];
-    items.forEach(function (it) {
-      var front = (it.q || "").replace(/\t/g, " ").replace(/\n/g, " ");
-      var back = ((it.guide || it.ans || (it.opts && it.opts[it.a]) || "") + " | " + (it.ref || "educational only — not a fatwa"))
-        .replace(/\t/g, " ").replace(/\n/g, " ");
-      lines.push(front + "\t" + back);
-    });
-    downloadBlob("clarity-horizon-anki.tsv", lines.join("\n"), "text/tab-separated-values;charset=utf-8");
-    status("Anki TSV · File → Import in Anki");
-  }
-
-  function exposeDeck() {
-    /* Mirror DECK if notes canvas defined it on window later */
-  }
-
-  function bind() {
-    var b1 = d.getElementById("nfc-download-html");
-    var b2 = d.getElementById("nfc-download-deck");
-    var b3 = d.getElementById("nfc-download-tsv");
-    if (b1 && !b1._fp) { b1._fp = true; b1.addEventListener("click", downloadOneHtml); }
-    if (b2 && !b2._fp) { b2._fp = true; b2.addEventListener("click", downloadDeckHtml); }
-    if (b3 && !b3._fp) { b3._fp = true; b3.addEventListener("click", downloadTsv); }
-  }
-
-  d.addEventListener("clarity:tab-mounted", function () { setTimeout(bind, 100); setTimeout(bind, 500); });
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", bind);
-  else bind();
-})(window, document);
-</script>
-
 </article><article class="rpa-card" data-path-track="new_muslim"><h3>② New Muslim · Establish pillars</h3><ol><li>Gentle craft</li><li>No pressure</li></ol></article><article class="rpa-card" data-path-track="practicing"><h3>③ Daily Muslim · Consistency</h3><ol><li>Meme studio</li><li>Deed visuals</li></ol></article><article class="rpa-card" data-path-track="dai"><h3>④ Aspiring Daʿī · Transmit light</h3><ol><li>Export with adab</li><li>Watermark · sources</li></ol></article></div>
 </section>
 
@@ -5981,137 +5765,249 @@ window.memeGetCanvas=memeGetCanvas;
 
 
 
+
+
+<script id="notes-flashcards-flip-pkg-v1">
+/*! Flip package SAFE · no embedded script tags · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_FLASH_FLIP_PKG__ === "20261209SAFE") return;
+  w.__NOTES_FLASH_FLIP_PKG__ = "20261209SAFE";
+
+  function status(msg) {
+    var el = d.getElementById("nfc-share-status");
+    if (el) el.textContent = msg || "";
+  }
+
+  function currentItemFromDom() {
+    var q = (d.getElementById("nfc-q") || {}).textContent || "";
+    var ans = (d.getElementById("nfc-ans") || {}).textContent || "";
+    var guide = (d.getElementById("nfc-guide") || {}).textContent || "";
+    var ref = (d.getElementById("nfc-ref") || {}).textContent || "";
+    var topic = (d.getElementById("nfc-topic") || {}).textContent || "Guidance";
+    var opts = [];
+    d.querySelectorAll("#nfc-opts li").forEach(function (li) { opts.push(li.textContent); });
+    return { q: q, opts: opts, ans: ans, guide: guide, ref: ref, topic: topic };
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function oneCardHtml(item) {
+    var opts = (item.opts || []).map(function (o) { return "<li>" + escapeHtml(o) + "</li>"; }).join("");
+    /* CSS-only flip via checkbox — no script tags in export (keeps Notes HTML parser safe) */
+    return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"/>" +
+      "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>" +
+      "<title>Clarity flip card</title><style>" +
+      "body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;" +
+      "font-family:system-ui,sans-serif;background:#0b1f1a;color:#e8f0ea;padding:1rem}" +
+      ".wrap{width:min(100%,420px)}.hint{font-size:.8rem;opacity:.85;text-align:center;margin-bottom:.6rem}" +
+      "input{position:absolute;opacity:0;pointer-events:none}" +
+      "label{display:block;perspective:1200px;cursor:pointer}" +
+      ".inner{position:relative;width:100%;aspect-ratio:16/9;transform-style:preserve-3d;" +
+      "transition:transform .55s ease;border-radius:16px}" +
+      "input:checked + label .inner{transform:rotateY(180deg)}" +
+      ".face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:1rem;" +
+      "border:1px solid rgba(201,162,39,.45);background:linear-gradient(165deg,#12302a,#0a1812);overflow:auto}" +
+      ".back{transform:rotateY(180deg)}.tag{font-size:.7rem;color:#e8d5a3;text-transform:uppercase}" +
+      ".q{font-weight:700;margin:.45rem 0}.wm{text-align:center;font-size:.72rem;opacity:.75;margin-top:1rem}" +
+      "</style></head><body><div class=\"wrap\"><p class=\"hint\">Tap card to flip · educational only — not a fatwa</p>" +
+      "<input type=\"checkbox\" id=\"flip\"/><label for=\"flip\"><div class=\"inner\">" +
+      "<div class=\"face\"><span class=\"tag\">" + escapeHtml(item.topic || "Guidance") + "</span>" +
+      "<p class=\"q\">" + escapeHtml(item.q) + "</p><ul>" + opts + "</ul></div>" +
+      "<div class=\"face back\"><span class=\"tag\">Guidance</span>" +
+      "<p class=\"q\">" + escapeHtml(item.ans || "") + "</p>" +
+      "<p>" + escapeHtml(item.guide || "") + "</p>" +
+      "<p style=\"color:#e8d5a3;font-size:.8rem\">" + escapeHtml(item.ref || "") + "</p></div>" +
+      "</div></label><p class=\"wm\">clarity-dawah.fyi · educational only — not a fatwa</p></div></body></html>";
+  }
+
+  function downloadBlob(filename, text, mime) {
+    try {
+      var blob = new Blob([text], { type: mime || "text/html;charset=utf-8" });
+      var a = d.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(a.href); } catch (e) {} }, 1500);
+    } catch (e) {
+      status("Download blocked");
+    }
+  }
+
+  function downloadOneHtml() {
+    var item = currentItemFromDom();
+    if (!item.q) { status("No card loaded"); return; }
+    downloadBlob("clarity-flip-card.html", oneCardHtml(item));
+    status("Flip HTML downloaded · CSS-only flip · open in browser");
+  }
+
+  function downloadDeckHtml() {
+    var items = w.__NFC_EXPORT_DECK__;
+    if (!items || !items.length) items = [currentItemFromDom()];
+    var parts = items.map(function (it, i) {
+      return "<hr/><h2>Card " + (i + 1) + "</h2>" + oneCardHtml(it);
+    });
+    var html = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"/><title>Clarity deck</title></head><body>" +
+      parts.join("\n") + "<p style=\"text-align:center\">educational only — not a fatwa</p></body></html>";
+    downloadBlob("clarity-horizon-deck.html", html);
+    status("Deck HTML ready");
+  }
+
+  function downloadTsv() {
+    var items = w.__NFC_EXPORT_DECK__;
+    if (!items || !items.length) items = [currentItemFromDom()];
+    var lines = ["#separator:tab", "#html:false", "#notetype:Basic", "#deck:Clarity Horizon"];
+    items.forEach(function (it) {
+      var front = (it.q || "").replace(/\t/g, " ").replace(/\n/g, " ");
+      var back = ((it.guide || it.ans || "") + " | " + (it.ref || "educational only — not a fatwa"))
+        .replace(/\t/g, " ").replace(/\n/g, " ");
+      lines.push(front + "\t" + back);
+    });
+    downloadBlob("clarity-horizon-anki.tsv", lines.join("\n"), "text/tab-separated-values;charset=utf-8");
+    status("Anki TSV ready");
+  }
+
+  function bind() {
+    try {
+      var b1 = d.getElementById("nfc-download-html");
+      var b2 = d.getElementById("nfc-download-deck");
+      var b3 = d.getElementById("nfc-download-tsv");
+      if (b1 && !b1._safe) { b1._safe = true; b1.addEventListener("click", downloadOneHtml); }
+      if (b2 && !b2._safe) { b2._safe = true; b2.addEventListener("click", downloadDeckHtml); }
+      if (b3 && !b3._safe) { b3._safe = true; b3.addEventListener("click", downloadTsv); }
+    } catch (e) {}
+  }
+
+  d.addEventListener("clarity:tab-mounted", function () { setTimeout(bind, 100); setTimeout(bind, 500); });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})(window, document);
+</script>
+
 <script id="notes-meme-verse-desk-v1">
-/*! Verse desk · verify panel · push→memeDraw · share · educational only — not a fatwa */
+/*! Verse desk SAFE · no throw · verify panel · soft push · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
   var lastPayload = null;
 
-  function $(id) { return d.getElementById(id); }
+  function $(id) {
+    try { return d.getElementById(id); } catch (e) { return null; }
+  }
   function status(msg) {
-    var el = $("fd-ayah-status");
-    if (el) el.textContent = msg || "";
+    try {
+      var el = $("fd-ayah-status");
+      if (el) el.textContent = msg || "";
+    } catch (e) {}
   }
 
   function syncAyahMax() {
-    var sel = $("fd-surah"), ay = $("fd-ayah");
-    if (!sel || !ay) return;
-    var opt = sel.options[sel.selectedIndex];
-    if (!opt) return;
-    var max = parseInt(opt.getAttribute("data-max") || "286", 10);
-    ay.max = max;
-    if (parseInt(ay.value, 10) > max) ay.value = "1";
+    try {
+      var sel = $("fd-surah"), ay = $("fd-ayah");
+      if (!sel || !ay) return;
+      var opt = sel.options[sel.selectedIndex];
+      if (!opt) return;
+      var max = parseInt(opt.getAttribute("data-max") || "286", 10);
+      ay.max = max;
+      if (parseInt(ay.value, 10) > max) ay.value = "1";
+    } catch (e) {}
   }
 
   function readRef() {
-    var refEl = $("fd-ref-input");
-    var ref = (refEl && refEl.value || "").trim();
-    if (ref && /^\d{1,3}\s*[::.\-]\s*\d{1,3}$/.test(ref)) {
-      var parts = ref.split(/\s*[::.\-]\s*/);
-      return { surah: parts[0], ayah: parts[1], ref: parts[0] + ":" + parts[1] };
+    try {
+      var refEl = $("fd-ref-input");
+      var ref = (refEl && refEl.value || "").trim();
+      if (ref && /^\d{1,3}\s*[::.\-]\s*\d{1,3}$/.test(ref)) {
+        var parts = ref.split(/\s*[::.\-]\s*/);
+        return { surah: parts[0], ayah: parts[1], ref: parts[0] + ":" + parts[1] };
+      }
+      var s = ($("fd-surah") && $("fd-surah").value) || "2";
+      var a = ($("fd-ayah") && $("fd-ayah").value) || "1";
+      return { surah: s, ayah: a, ref: s + ":" + a };
+    } catch (e) {
+      return { surah: "2", ayah: "255", ref: "2:255" };
     }
-    var s = ($("fd-surah") && $("fd-surah").value) || "2";
-    var a = ($("fd-ayah") && $("fd-ayah").value) || "1";
-    return { surah: s, ayah: a, ref: s + ":" + a };
   }
 
   function writeRef(surah, ayah) {
-    var sel = $("fd-surah"), ay = $("fd-ayah"), refEl = $("fd-ref-input");
-    if (sel) {
-      for (var i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value === String(surah)) { sel.selectedIndex = i; break; }
+    try {
+      var sel = $("fd-surah"), ay = $("fd-ayah"), refEl = $("fd-ref-input");
+      if (sel) {
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === String(surah)) { sel.selectedIndex = i; break; }
+        }
+        syncAyahMax();
       }
-      syncAyahMax();
-    }
-    if (ay) ay.value = String(ayah);
-    if (refEl) refEl.value = surah + ":" + ayah;
+      if (ay) ay.value = String(ayah);
+      if (refEl) refEl.value = surah + ":" + ayah;
+    } catch (e) {}
   }
 
   function showVerify(payload) {
-    var box = $("fd-verse-verify");
-    if (!box || !payload) return;
-    box.hidden = false;
-    if ($("fd-v-ref")) $("fd-v-ref").textContent = "Reference · Qurʾān " + (payload.ref || "");
-    if ($("fd-v-ar")) $("fd-v-ar").textContent = payload.arabic || "";
-    if ($("fd-v-en")) $("fd-v-en").textContent = payload.translation || "";
-    if ($("fd-v-cite")) $("fd-v-cite").textContent = payload.citation || "";
-    var link = $("fd-quran-link");
-    if (link) {
-      link.href = "https://quran.com/" + encodeURIComponent(payload.ref || "");
-      link.textContent = "Open on Qurʾān.com/" + (payload.ref || "") + " ↗";
-    }
-    var prev = $("meme-fd-preview");
-    if (prev) {
-      prev.innerHTML = "<span style='opacity:.85'>Verified below · push to place on canvas</span>";
-    }
-  }
-
-  function autoTypography(arabic, english) {
-    var len = (arabic || "").length + (english || "").length;
-    var topSize = 42, midSize = 28, bottomSize = 22;
-    if (len > 400) { topSize = 28; midSize = 20; bottomSize = 18; }
-    else if (len > 220) { topSize = 34; midSize = 24; bottomSize = 20; }
-    else if (len < 80) { topSize = 52; midSize = 32; bottomSize = 24; }
-    if (w.memeState) {
-      w.memeState.font = "arabic";
-      w.memeState.style = "outline";
-      w.memeState.topSize = topSize;
-      w.memeState.midSize = midSize;
-      w.memeState.bottomSize = bottomSize;
-      w.memeState.fontSize = topSize;
-      w.memeState.ratio = w.memeState.ratio || "16:9";
-    }
-    var font = $("meme-font");
-    if (font) {
-      for (var i = 0; i < font.options.length; i++) {
-        var t = (font.options[i].value + " " + font.options[i].text).toLowerCase();
-        if (t.indexOf("arab") >= 0 || t.indexOf("amiri") >= 0 || t.indexOf("scheher") >= 0) {
-          font.selectedIndex = i;
-          try {
-            if (typeof w.memeSetFont === "function") w.memeSetFont(font.value);
-          } catch (e) {}
-          break;
-        }
+    try {
+      var box = $("fd-verse-verify");
+      if (!box || !payload) return;
+      box.hidden = false;
+      if ($("fd-v-ref")) $("fd-v-ref").textContent = "Reference · Qur\u02be\u0101n " + (payload.ref || "");
+      if ($("fd-v-ar")) $("fd-v-ar").textContent = payload.arabic || "";
+      if ($("fd-v-en")) $("fd-v-en").textContent = payload.translation || "";
+      if ($("fd-v-cite")) $("fd-v-cite").textContent = payload.citation || "";
+      var link = $("fd-quran-link");
+      if (link) {
+        link.href = "https://quran.com/" + encodeURIComponent(payload.ref || "");
+        link.textContent = "Open on Qur\u02be\u0101n.com/" + (payload.ref || "") + " \u2197";
       }
-    }
+    } catch (e) {}
   }
 
-  function repaint() {
-    try { if (typeof w.memeSyncFromInputs === "function") { w.memeSyncFromInputs(); return; } } catch (e0) {}
-    try { if (typeof w.memeDraw === "function") { w.memeDraw(); return; } } catch (e1) {}
-    try { if (typeof w.memePaint === "function") { w.memePaint(); return; } } catch (e2) {}
-    /* last resort: trigger input event */
-    var top = $("meme-top-input");
-    if (top) {
-      try {
-        top.dispatchEvent(new Event("input", { bubbles: true }));
-      } catch (e3) {}
-    }
+  function softRepaint() {
+    try {
+      if (typeof w.memeSyncFromInputs === "function") {
+        w.memeSyncFromInputs();
+        return;
+      }
+    } catch (e0) {}
+    try {
+      if (typeof w.memeDraw === "function") {
+        w.memeDraw();
+        return;
+      }
+    } catch (e1) {}
+    try {
+      if (typeof w.memePaint === "function") {
+        w.memePaint();
+      }
+    } catch (e2) {}
   }
 
   function pushToCanvas(payload) {
-    payload = payload || lastPayload;
-    if (!payload) { status("Fetch an āyah first"); return; }
-    var top = $("meme-top-input");
-    var mid = $("meme-mid-input");
-    var bot = $("meme-bottom-input");
-    if (top) top.value = payload.arabic || "";
-    if (mid) mid.value = payload.translation || "";
-    if (bot) bot.value = payload.citation || ("Qurʾān " + (payload.ref || ""));
-    if (w.memeState) {
-      w.memeState.top = payload.arabic || "";
-      w.memeState.mid = payload.translation || "";
-      w.memeState.bottom = payload.citation || ("Qurʾān " + (payload.ref || ""));
-    }
-    autoTypography(payload.arabic, payload.translation);
-    repaint();
-    setTimeout(repaint, 50);
-    setTimeout(repaint, 200);
-    status("Pushed to canvas · " + (payload.ref || ""));
-    /* scroll canvas into view */
-    var stage = $("meme-stage") || $("meme-canvas") || $("meme-section");
-    if (stage && stage.scrollIntoView) {
-      try { stage.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    try {
+      payload = payload || lastPayload;
+      if (!payload) { status("Fetch an ayah first"); return; }
+      var top = $("meme-top-input");
+      var mid = $("meme-mid-input");
+      var bot = $("meme-bottom-input");
+      if (top) top.value = payload.arabic || "";
+      if (mid) mid.value = payload.translation || "";
+      if (bot) bot.value = payload.citation || ("Qur'an " + (payload.ref || ""));
+      try {
+        if (w.memeState) {
+          w.memeState.top = payload.arabic || "";
+          w.memeState.mid = payload.translation || "";
+          w.memeState.bottom = payload.citation || "";
+          w.memeState.font = "arabic";
+        }
+      } catch (eS) {}
+      softRepaint();
+      setTimeout(function () { try { softRepaint(); } catch (e) {} }, 100);
+      status("Pushed to canvas · " + (payload.ref || ""));
+    } catch (e) {
+      status("Push soft-failed · text still in verify panel");
     }
   }
 
@@ -6121,145 +6017,161 @@ window.memeGetCanvas=memeGetCanvas;
     return (
       (payload.arabic ? payload.arabic + "\n\n" : "") +
       (payload.translation ? payload.translation + "\n" : "") +
-      (payload.citation || ("Qurʾān " + (payload.ref || ""))) +
+      (payload.citation || ("Qur'an " + (payload.ref || ""))) +
       "\nhttps://quran.com/" + (payload.ref || "") +
       "\nclarity-dawah.fyi · educational only — not a fatwa"
     );
   }
 
   function fetchAyah(fromRef) {
-    var info = fromRef ? readRef() : {
-      surah: ($("fd-surah") && $("fd-surah").value) || "2",
-      ayah: ($("fd-ayah") && $("fd-ayah").value) || "1",
-      ref: null
-    };
-    if (!info.ref) info.ref = info.surah + ":" + info.ayah;
-    writeRef(info.surah, info.ayah);
-    var edition = ($("fd-edition") && $("fd-edition").value) || "en.sahih";
-    status("Fetching " + info.ref + "…");
-    var url = "https://api.alquran.cloud/v1/ayah/" + encodeURIComponent(info.ref) +
-      "/editions/quran-uthmani," + encodeURIComponent(edition);
-    fetch(url, { method: "GET", mode: "cors" })
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(function (data) {
-        if (!data || data.code !== 200 || !data.data) {
-          status("Āyah not found — check ref (e.g. 2:255)");
-          return;
-        }
-        var rows = Array.isArray(data.data) ? data.data : [data.data];
-        var arabic = "", translation = "", enName = "";
-        rows.forEach(function (row) {
-          var id = (row.edition && row.edition.identifier) || "";
-          var lang = (row.edition && row.edition.language) || "";
-          if (id.indexOf("quran") === 0 || lang === "ar") arabic = row.text || arabic;
-          else translation = row.text || translation;
-          try { if (row.surah && row.surah.englishName) enName = row.surah.englishName; } catch (e) {}
+    try {
+      var info = fromRef ? readRef() : {
+        surah: ($("fd-surah") && $("fd-surah").value) || "2",
+        ayah: ($("fd-ayah") && $("fd-ayah").value) || "1",
+        ref: null
+      };
+      if (!info.ref) info.ref = info.surah + ":" + info.ayah;
+      writeRef(info.surah, info.ayah);
+      var edition = ($("fd-edition") && $("fd-edition").value) || "en.sahih";
+      status("Fetching " + info.ref + "\u2026");
+      var url = "https://api.alquran.cloud/v1/ayah/" + encodeURIComponent(info.ref) +
+        "/editions/quran-uthmani," + encodeURIComponent(edition);
+      fetch(url, { method: "GET", mode: "cors" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          try {
+            if (!data || data.code !== 200 || !data.data) {
+              status("Ayah not found — check ref (e.g. 2:255)");
+              return;
+            }
+            var rows = Array.isArray(data.data) ? data.data : [data.data];
+            var arabic = "", translation = "", enName = "";
+            for (var i = 0; i < rows.length; i++) {
+              var row = rows[i] || {};
+              var id = (row.edition && row.edition.identifier) || "";
+              var lang = (row.edition && row.edition.language) || "";
+              if (id.indexOf("quran") === 0 || lang === "ar") arabic = row.text || arabic;
+              else translation = row.text || translation;
+              try {
+                if (row.surah && row.surah.englishName) enName = row.surah.englishName;
+              } catch (eN) {}
+            }
+            if (!arabic && rows[0]) arabic = rows[0].text || "";
+            if (!translation && rows[1]) translation = rows[1].text || "";
+            lastPayload = {
+              arabic: arabic,
+              translation: translation,
+              citation: "Qur'an " + info.ref + (enName ? " · " + enName : ""),
+              ref: info.ref
+            };
+            showVerify(lastPayload);
+            status("Loaded " + info.ref + " · verify below · then Push");
+          } catch (eInner) {
+            status("Parse soft-failed");
+          }
+        })
+        .catch(function () {
+          status("Fetch failed — open quran.com/" + info.ref);
         });
-        if (!arabic && rows[0]) arabic = rows[0].text || "";
-        if (!translation && rows[1]) translation = rows[1].text || "";
-        lastPayload = {
-          arabic: arabic,
-          translation: translation,
-          citation: "Qurʾān " + info.ref + (enName ? " · " + enName : ""),
-          ref: info.ref
-        };
-        showVerify(lastPayload);
-        status("Loaded " + info.ref + " · verify below · then Push");
-      })
-      .catch(function () {
-        status("Fetch failed — check network or open Qurʾān.com/" + info.ref);
+    } catch (e) {
+      status("Fetch soft-failed");
+    }
+  }
+
+  function bindOne(id, fn) {
+    try {
+      var el = $(id);
+      if (!el || el._safeV) return;
+      el._safeV = true;
+      el.addEventListener("click", function (ev) {
+        try {
+          if (ev && ev.preventDefault) ev.preventDefault();
+          fn();
+        } catch (e) {
+          status("Action soft-failed");
+        }
       });
+    } catch (e) {}
   }
 
   function bind() {
-    if (!$("fd-surah") && !$("fd-verse-num")) return;
-    syncAyahMax();
-    var sel = $("fd-surah");
-    if (sel && !sel._vp) {
-      sel._vp = true;
-      sel.addEventListener("change", function () {
-        syncAyahMax();
-        var ay = $("fd-ayah"), refEl = $("fd-ref-input");
-        if (refEl && ay) refEl.value = sel.value + ":" + (ay.value || "1");
-      });
-    }
-    var ay = $("fd-ayah");
-    if (ay && !ay._vp) {
-      ay._vp = true;
-      ay.addEventListener("change", function () {
-        var refEl = $("fd-ref-input");
-        var s = ($("fd-surah") && $("fd-surah").value) || "2";
-        if (refEl) refEl.value = s + ":" + ay.value;
-      });
-    }
-    function onFetch(fromRef) { return function (ev) { if (ev) ev.preventDefault(); fetchAyah(fromRef); }; }
-    ["fd-fetch-ayah"].forEach(function (id) {
-      var el = $(id);
-      if (el && !el._vp) { el._vp = true; el.addEventListener("click", onFetch(false)); }
-    });
-    ["fd-push-canvas", "fd-push-canvas-2"].forEach(function (id) {
-      var el = $(id);
-      if (el && !el._vp) {
-        el._vp = true;
-        el.addEventListener("click", function (ev) {
-          if (ev) ev.preventDefault();
-          pushToCanvas(lastPayload);
+    try {
+      if (!$("fd-surah") && !$("fd-verse-num")) return;
+      syncAyahMax();
+      var sel = $("fd-surah");
+      if (sel && !sel._safeV) {
+        sel._safeV = true;
+        sel.addEventListener("change", function () {
+          try {
+            syncAyahMax();
+            var ay = $("fd-ayah"), refEl = $("fd-ref-input");
+            if (refEl && ay) refEl.value = sel.value + ":" + (ay.value || "1");
+          } catch (e) {}
         });
       }
-    });
-    var refBtn = $("fd-ayah-ref");
-    if (refBtn && !refBtn._vp) {
-      refBtn._vp = true;
-      refBtn.addEventListener("click", onFetch(true));
-    }
-    var refInput = $("fd-ref-input");
-    if (refInput && !refInput._vp) {
-      refInput._vp = true;
-      refInput.addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter") { ev.preventDefault(); fetchAyah(true); }
-      });
-    }
-    var sx = $("fd-share-x");
-    if (sx && !sx._vp) {
-      sx._vp = true;
-      sx.addEventListener("click", function () {
+      bindOne("fd-fetch-ayah", function () { fetchAyah(false); });
+      bindOne("fd-push-canvas", function () { pushToCanvas(lastPayload); });
+      bindOne("fd-push-canvas-2", function () { pushToCanvas(lastPayload); });
+      bindOne("fd-ayah-ref", function () { fetchAyah(true); });
+      bindOne("fd-share-x", function () {
         if (!lastPayload) { status("Fetch first"); return; }
         w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText(lastPayload)), "_blank", "noopener");
       });
-    }
-    var sf = $("fd-share-fb");
-    if (sf && !sf._vp) {
-      sf._vp = true;
-      sf.addEventListener("click", function () {
+      bindOne("fd-share-fb", function () {
         if (!lastPayload) { status("Fetch first"); return; }
         w.open(
-          "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://quran.com/" + (lastPayload.ref || "")) +
-          "&quote=" + encodeURIComponent(shareText(lastPayload)),
-          "_blank", "noopener"
+          "https://www.facebook.com/sharer/sharer.php?u=" +
+            encodeURIComponent("https://quran.com/" + (lastPayload.ref || "")) +
+            "&quote=" + encodeURIComponent(shareText(lastPayload)),
+          "_blank",
+          "noopener"
         );
       });
-    }
-    var sc = $("fd-share-copy");
-    if (sc && !sc._vp) {
-      sc._vp = true;
-      sc.addEventListener("click", function () {
+      bindOne("fd-share-copy", function () {
         if (!lastPayload) { status("Fetch first"); return; }
         var t = shareText(lastPayload);
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(t).then(function () { status("Copied · educational only — not a fatwa"); });
+          navigator.clipboard.writeText(t).then(function () {
+            status("Copied · educational only — not a fatwa");
+          }).catch(function () { status("Copy manually from verify panel"); });
         } else status("Copy manually from verify panel");
       });
-    }
-    if (sel && sel.options.length) status("Ready · " + sel.options.length + " sūrahs · try 2:255");
+      var refInput = $("fd-ref-input");
+      if (refInput && !refInput._safeV) {
+        refInput._safeV = true;
+        refInput.addEventListener("keydown", function (ev) {
+          try {
+            if (ev.key === "Enter") {
+              ev.preventDefault();
+              fetchAyah(true);
+            }
+          } catch (e) {}
+        });
+      }
+      if (sel && sel.options && sel.options.length) {
+        status("Ready · " + sel.options.length + " surahs · try 2:255");
+      }
+    } catch (e) {}
   }
 
-  function boot() { bind(); setTimeout(bind, 250); setTimeout(bind, 900); }
-  d.addEventListener("clarity:tab-mounted", boot);
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
-  else boot();
+  function boot() {
+    try { bind(); } catch (e) {}
+    setTimeout(function () { try { bind(); } catch (e) {} }, 300);
+    setTimeout(function () { try { bind(); } catch (e) {} }, 1000);
+  }
+
+  try {
+    d.addEventListener("clarity:tab-mounted", boot);
+  } catch (e) {}
+  try {
+    if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+    else boot();
+  } catch (e) {
+    try { boot(); } catch (e2) {}
+  }
 })(window, document);
 </script>
 
