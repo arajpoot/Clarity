@@ -1,0 +1,12 @@
+{
+  "seal": "BUILD_SEAL",
+  "build": "CM-NOTES-DIR-BANK1",
+  "status": "GREEN",
+  "phases": [
+    "P1: clearBank is no-op — never wipe before GPS/IP search",
+    "P2: saveBank refuses empty parts — keeps previous bank",
+    "P3: soft boot paints bank first; network refresh only if bank missing/stale (>6h)",
+    "P4: dual localStorage bank + backup + sessionStorage mirror"
+  ],
+  "root_cause": "geoGps clearBank() + applyResults saving empty sets offloaded UI; remount always re-searched and could blank lists"
+}
