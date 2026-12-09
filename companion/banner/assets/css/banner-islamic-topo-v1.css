@@ -308,3 +308,138 @@
   flex-direction: column;
   max-height: none !important;
 }
+
+
+/* === LAYOUT2: equal side plaques · kill padding under Hijri === */
+html, body {
+  height: 100% !important;
+  min-height: min(56vh, 440px);
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.banner {
+  height: 100% !important;
+  min-height: min(56vh, 440px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+.banner-media {
+  position: absolute !important;
+  inset: 0 !important;
+}
+.banner-overlay.banner-overlay-sym,
+.banner-overlay {
+  position: relative !important;
+  z-index: 2 !important;
+  flex: 1 1 auto !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) !important;
+  grid-template-rows: 1fr !important;
+  align-items: stretch !important;
+  gap: 0.45rem !important;
+  padding: 0.4rem 0.45rem !important;
+  box-sizing: border-box !important;
+  min-height: 100% !important;
+  height: 100% !important;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(212,180,90,.08), transparent 55%),
+    linear-gradient(180deg, rgba(6,12,10,.12), rgba(6,12,10,.5));
+}
+.banner-overlay > .side-plaque,
+.banner-overlay > .hijri-cal-section,
+.banner-overlay > .salah-times-section {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  align-self: stretch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  padding: 0.4rem 0.45rem 0.4rem !important;
+  margin: 0 !important;
+}
+.banner-overlay > .banner-center {
+  height: 100% !important;
+  min-height: 0 !important;
+  align-self: stretch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+
+/* Hijri: compact, no dead space under grid/temps */
+.hijri-cal-section {
+  padding-bottom: 0.35rem !important;
+}
+.hijri-cal-section .moon-plaque {
+  margin: 0 0 0.25rem !important;
+  padding: 0.3rem 0.4rem !important;
+  flex: 0 0 auto;
+}
+.hijri-cal-section #hijri-cal-meta {
+  margin: 0 0 0.15rem !important;
+  padding: 0 !important;
+  flex: 0 0 auto;
+}
+.hijri-cal-section .hijri-cal-grid {
+  flex: 0 0 auto !important;
+  margin: 0 0 0.15rem !important;
+  padding: 0.15rem 0.08rem !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.hijri-cal-section .hijri-temps {
+  flex: 0 0 auto !important;
+  margin: 0.1rem 0 0.15rem !important;
+  padding: 0 !important;
+}
+.hijri-cal-section .next-event-plaque,
+.hijri-cal-section #hijri-next-event {
+  flex: 0 0 auto !important;
+  margin: 0.15rem 0 0 !important;
+  margin-top: auto !important; /* pin to bottom of equal-height plaque */
+  padding: 0.35rem 0.45rem !important;
+}
+
+/* Salah: match structure — list grows, next strip at bottom */
+.salah-times-section .salah-times-list {
+  flex: 1 1 auto !important;
+  margin: 0.2rem 0 !important;
+  overflow: auto !important;
+}
+.salah-times-section .next-prayer-plaque {
+  margin-top: auto !important;
+  flex: 0 0 auto !important;
+}
+.salah-times-section .azan-row,
+.salah-times-section .salah-loc-refresh,
+.salah-times-section .salah-source {
+  flex: 0 0 auto !important;
+  margin-top: 0.25rem !important;
+}
+
+/* Kill extra spacer rules from older CSS */
+.hijri-cal-section .hijri-cal-grid {
+  max-height: none !important;
+}
+@media (min-width: 900px) {
+  .hijri-cal-section .hijri-cal-grid { max-height: none !important; }
+}
+
+@media (max-width: 800px) {
+  .banner-overlay.banner-overlay-sym,
+  .banner-overlay {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto auto auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .banner-overlay > .side-plaque,
+  .banner-overlay > .hijri-cal-section,
+  .banner-overlay > .salah-times-section,
+  .banner-overlay > .banner-center {
+    height: auto !important;
+  }
+}
