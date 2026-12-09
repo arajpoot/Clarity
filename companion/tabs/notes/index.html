@@ -3844,48 +3844,61 @@ window.memeGetCanvas=memeGetCanvas;
 })();
 
 
-/* WINDOW BRIDGE · mount-fortify wraps scripts in try{} so bare function decls stay block-scoped.
-   Export every control the UI onclicks need onto window. Educational only — not a fatwa. */
-(function (g) {
-  try {
-    var names = [
-      "memeState","memeSetRatio","memeSetPlatform","memeSetGrade","memeSetFont","memeSetStyle",
-      "memeApplyPreset","memeOnSize","memeOnOutline","memeCanvasScale","memeAutoScaleText",
-      "memeSyncFromInputs","memeDraw","memePaint","memeFetchBg","memeSurpriseMe","memeSharePng",
-      "memeCopyPng","memeShowBlankPalette","memeNightQuote","memeOnUpload","memeSetBlankColor",
-      "memePositionBoxes","memeReset","memeGetCanvas","memeUrduMorningGreeting","memeUrduEveningGreeting",
-      "memeUrduSalamGreeting","memeFetchUrduDua","memeApplyUrduDua","memeFetchUrduNature"
-    ];
-    names.forEach(function (n) {
-      try {
-        var v = eval(n);
-        if (typeof v !== "undefined") g[n] = v;
-      } catch (e) {}
-    });
-  } catch (e0) {}
-})(typeof window !== "undefined" ? window : this);
+
+
+/* DIRECT WINDOW EXPORT · same try{} scope as function decls (mount-fortify)
+ * DO NOT wrap in IIFE — inner scopes cannot see block-scoped function names.
+ * Educational only — not a fatwa. */
+try {
+  if (typeof window !== "undefined") {
+    if (typeof memeState !== "undefined") window.memeState = memeState;
+    if (typeof memeSetRatio === "function") window.memeSetRatio = memeSetRatio;
+    if (typeof memeSetPlatform === "function") window.memeSetPlatform = memeSetPlatform;
+    if (typeof memeSetGrade === "function") window.memeSetGrade = memeSetGrade;
+    if (typeof memeSetFont === "function") window.memeSetFont = memeSetFont;
+    if (typeof memeSetStyle === "function") window.memeSetStyle = memeSetStyle;
+    if (typeof memeApplyPreset === "function") window.memeApplyPreset = memeApplyPreset;
+    if (typeof memeOnSize === "function") window.memeOnSize = memeOnSize;
+    if (typeof memeOnOutline === "function") window.memeOnOutline = memeOnOutline;
+    if (typeof memeCanvasScale === "function") window.memeCanvasScale = memeCanvasScale;
+    if (typeof memeAutoScaleText === "function") window.memeAutoScaleText = memeAutoScaleText;
+    if (typeof memeSyncFromInputs === "function") window.memeSyncFromInputs = memeSyncFromInputs;
+    if (typeof memeDraw === "function") window.memeDraw = memeDraw;
+    if (typeof memePaint === "function") window.memePaint = memePaint;
+    if (typeof memeFetchBg === "function") window.memeFetchBg = memeFetchBg;
+    if (typeof memeSurpriseMe === "function") window.memeSurpriseMe = memeSurpriseMe;
+    if (typeof memeSharePng === "function") window.memeSharePng = memeSharePng;
+    if (typeof memeCopyPng === "function") window.memeCopyPng = memeCopyPng;
+    if (typeof memeShowBlankPalette === "function") window.memeShowBlankPalette = memeShowBlankPalette;
+    if (typeof memeNightQuote === "function") window.memeNightQuote = memeNightQuote;
+    if (typeof memeOnUpload === "function") window.memeOnUpload = memeOnUpload;
+    if (typeof memeSetBlankColor === "function") window.memeSetBlankColor = memeSetBlankColor;
+    if (typeof memePositionBoxes === "function") window.memePositionBoxes = memePositionBoxes;
+    if (typeof memeReset === "function") window.memeReset = memeReset;
+    if (typeof memeGetCanvas === "function") window.memeGetCanvas = memeGetCanvas;
+    if (typeof memeUrduMorningGreeting === "function") window.memeUrduMorningGreeting = memeUrduMorningGreeting;
+    if (typeof memeUrduEveningGreeting === "function") window.memeUrduEveningGreeting = memeUrduEveningGreeting;
+    if (typeof memeUrduSalamGreeting === "function") window.memeUrduSalamGreeting = memeUrduSalamGreeting;
+    if (typeof memeFetchUrduDua === "function") window.memeFetchUrduDua = memeFetchUrduDua;
+    if (typeof memeApplyUrduDua === "function") window.memeApplyUrduDua = memeApplyUrduDua;
+    if (typeof memeFetchUrduNature === "function") window.memeFetchUrduNature = memeFetchUrduNature;
+  }
+} catch (__wexp) {}
 
 </script>
-
 <script id="notes-meme-window-bridge-v1">
-/*! Notes meme window bridge · works under mount-fortify try{} · educational only — not a fatwa */
+
+/*! Notes meme window bridge v3 · direct window APIs + delegation · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__NOTES_MEME_WINDOW_BRIDGE__ === "20261209B2") return;
-  w.__NOTES_MEME_WINDOW_BRIDGE__ = "20261209B2";
-
+  if (w.__NOTES_MEME_WINDOW_BRIDGE__ === "20261209B3") return;
+  w.__NOTES_MEME_WINDOW_BRIDGE__ = "20261209B3";
   var lastPayload = null;
-
-  w.clarityVerseDesk = w.clarityVerseDesk || {};
-
-  function $(id) {
-    try { return d.getElementById(id); } catch (e) { return null; }
-  }
+  function $(id) { try { return d.getElementById(id); } catch (e) { return null; } }
   function status(msg) {
     try {
-      ["fd-ayah-status", "fd-disp-status"].forEach(function (id) {
-        var el = $(id);
-        if (el) el.textContent = msg || "";
+      ["fd-ayah-status", "fd-disp-status", "meme-fetch-status"].forEach(function (id) {
+        var el = $(id); if (el) el.textContent = msg || "";
       });
     } catch (e) {}
   }
@@ -3894,35 +3907,19 @@ window.memeGetCanvas=memeGetCanvas;
     try {
       var fn = w[name];
       if (typeof fn === "function") return fn.apply(w, args);
-    } catch (e) {
-      try {
-        var st = $("meme-fetch-status");
-        if (st) st.textContent = "Control soft-failed";
-      } catch (e2) {}
-    }
+    } catch (e) { try { status(name + " soft-failed"); } catch (e2) {} }
   }
-
-  /* Ensure stubs so onclick never ReferenceErrors */
-  [
-    "memeSetRatio","memeSetPlatform","memeSetGrade","memeSetFont","memeSetStyle",
-    "memeApplyPreset","memeOnSize","memeOnOutline","memeCanvasScale","memeAutoScaleText",
-    "memeSyncFromInputs","memeDraw","memeFetchBg","memeSurpriseMe","memeSharePng","memeCopyPng",
-    "memeShowBlankPalette","memeNightQuote","memeOnUpload","memeSetBlankColor"
-  ].forEach(function (n) {
-    if (typeof w[n] !== "function") {
-      w[n] = function () {
-        try {
-          status(n + " not ready · hard refresh");
-        } catch (e) {}
-      };
-    }
-  });
-
-  function softRepaint() {
-    call("memeSyncFromInputs");
-    call("memeDraw");
+  function ensureStubs() {
+    ["memeSetRatio","memeSetPlatform","memeSetGrade","memeSetFont","memeSetStyle",
+     "memeApplyPreset","memeOnSize","memeOnOutline","memeCanvasScale","memeAutoScaleText",
+     "memeSyncFromInputs","memeDraw","memeFetchBg","memeSurpriseMe","memeSharePng","memeCopyPng",
+     "memeShowBlankPalette","memeNightQuote","memeOnUpload","memeSetBlankColor"].forEach(function (n) {
+      if (typeof w[n] !== "function") {
+        w[n] = function () { try { status(n + " loading..."); } catch (e) {} };
+      }
+    });
   }
-
+  function softRepaint() { call("memeSyncFromInputs"); call("memeDraw"); }
   function paintDisplay(payload) {
     try {
       if (!payload) return;
@@ -3933,13 +3930,11 @@ window.memeGetCanvas=memeGetCanvas;
       var link = $("fd-disp-quran");
       if (link) {
         link.href = "https://quran.com/" + encodeURIComponent(payload.ref || "");
-        link.textContent = "Qur'an.com/" + (payload.ref || "") + " \u2197";
+        link.textContent = "Qur'an.com/" + (payload.ref || "");
       }
-      var v = $("fd-verse-verify");
-      if (v) v.hidden = false;
+      var v = $("fd-verse-verify"); if (v) v.hidden = false;
     } catch (e) {}
   }
-
   function push() {
     try {
       if (!lastPayload) { status("Fetch an ayah first"); return; }
@@ -3954,25 +3949,17 @@ window.memeGetCanvas=memeGetCanvas;
           w.memeState.bottom = lastPayload.citation || "";
         }
       } catch (eS) {}
-      softRepaint();
-      setTimeout(softRepaint, 100);
+      softRepaint(); setTimeout(softRepaint, 80); setTimeout(softRepaint, 250);
       status("Pushed to canvas · " + (lastPayload.ref || ""));
-    } catch (e) {
-      status("Push soft-failed");
-    }
+    } catch (e) { status("Push soft-failed"); }
   }
-
   function shareText() {
     if (!lastPayload) return "";
-    return (
-      (lastPayload.arabic ? lastPayload.arabic + "\n\n" : "") +
+    return (lastPayload.arabic ? lastPayload.arabic + "\n\n" : "") +
       (lastPayload.translation ? lastPayload.translation + "\n" : "") +
-      (lastPayload.citation || "") +
-      "\nhttps://quran.com/" + (lastPayload.ref || "") +
-      "\nclarity-dawah.fyi · educational only — not a fatwa"
-    );
+      (lastPayload.citation || "") + "\nhttps://quran.com/" + (lastPayload.ref || "") +
+      "\nclarity-dawah.fyi · educational only — not a fatwa";
   }
-
   function fetchAyah(fromRef) {
     try {
       var ref = "2:255";
@@ -3980,8 +3967,7 @@ window.memeGetCanvas=memeGetCanvas;
         var refEl = $("fd-ref-input");
         var raw = (refEl && refEl.value || "").trim();
         if (raw && /^\d{1,3}\s*[::.\-]\s*\d{1,3}$/.test(raw)) {
-          var p = raw.split(/\s*[::.\-]\s*/);
-          ref = p[0] + ":" + p[1];
+          var p = raw.split(/\s*[::.\-]\s*/); ref = p[0] + ":" + p[1];
         }
       } else {
         var s = ($("fd-surah") && $("fd-surah").value) || "2";
@@ -3990,19 +3976,13 @@ window.memeGetCanvas=memeGetCanvas;
       }
       if ($("fd-ref-input")) $("fd-ref-input").value = ref;
       var edition = ($("fd-edition") && $("fd-edition").value) || "en.sahih";
-      status("Fetching " + ref + "\u2026");
+      status("Fetching " + ref + "...");
       var url = "https://api.alquran.cloud/v1/ayah/" + encodeURIComponent(ref) +
         "/editions/quran-uthmani," + encodeURIComponent(edition);
       fetch(url, { method: "GET", mode: "cors" })
-        .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (data) {
-          if (!data || data.code !== 200 || !data.data) {
-            status("Ayah not found");
-            return;
-          }
+          if (!data || data.code !== 200 || !data.data) { status("Ayah not found"); return; }
           var rows = Array.isArray(data.data) ? data.data : [data.data];
           var arabic = "", translation = "", enName = "";
           rows.forEach(function (row) {
@@ -4010,142 +3990,99 @@ window.memeGetCanvas=memeGetCanvas;
             var lang = (row.edition && row.edition.language) || "";
             if (id.indexOf("quran") === 0 || lang === "ar") arabic = row.text || arabic;
             else translation = row.text || translation;
-            try {
-              if (row.surah && row.surah.englishName) enName = row.surah.englishName;
-            } catch (e) {}
+            try { if (row.surah && row.surah.englishName) enName = row.surah.englishName; } catch (e) {}
           });
           if (!arabic && rows[0]) arabic = rows[0].text || "";
           if (!translation && rows[1]) translation = rows[1].text || "";
-          lastPayload = {
-            arabic: arabic,
-            translation: translation,
-            citation: "Qur'an " + ref + (enName ? " · " + enName : ""),
-            ref: ref
-          };
+          lastPayload = { arabic: arabic, translation: translation,
+            citation: "Qur'an " + ref + (enName ? " · " + enName : ""), ref: ref };
           paintDisplay(lastPayload);
           status("Loaded " + ref + " · Push when ready");
         })
-        .catch(function () {
-          status("Fetch failed · open quran.com/" + ref);
-        });
-    } catch (e) {
-      status("Fetch soft-failed");
-    }
+        .catch(function () { status("Fetch failed · open quran.com/" + ref); });
+    } catch (e) { status("Fetch soft-failed"); }
   }
-
-  w.clarityVerseDesk.fetch = function () { fetchAyah(false); };
-  w.clarityVerseDesk.fetchRef = function () { fetchAyah(true); };
-  w.clarityVerseDesk.push = push;
-  w.clarityVerseDesk.shareX = function () {
-    if (!lastPayload) { status("Fetch first"); return; }
-    w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
-  };
-  w.clarityVerseDesk.shareFb = function () {
-    if (!lastPayload) { status("Fetch first"); return; }
-    w.open(
-      "https://www.facebook.com/sharer/sharer.php?u=" +
+  w.clarityVerseDesk = {
+    fetch: function () { fetchAyah(false); },
+    fetchRef: function () { fetchAyah(true); },
+    push: push,
+    shareX: function () {
+      if (!lastPayload) { status("Fetch first"); return; }
+      w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
+    },
+    shareFb: function () {
+      if (!lastPayload) { status("Fetch first"); return; }
+      w.open("https://www.facebook.com/sharer/sharer.php?u=" +
         encodeURIComponent("https://quran.com/" + (lastPayload.ref || "")) +
-        "&quote=" + encodeURIComponent(shareText()),
-      "_blank",
-      "noopener"
-    );
-  };
-  w.clarityVerseDesk.copy = function () {
-    if (!lastPayload) { status("Fetch first"); return; }
-    var t = shareText();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(function () {
-        status("Copied · educational only — not a fatwa");
-      }).catch(function () { status("Copy manually"); });
+        "&quote=" + encodeURIComponent(shareText()), "_blank", "noopener");
+    },
+    copy: function () {
+      if (!lastPayload) { status("Fetch first"); return; }
+      var t = shareText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function () {
+          status("Copied · educational only — not a fatwa");
+        }).catch(function () { status("Copy manually"); });
+      }
+    },
+    quick: function (ref) {
+      if ($("fd-ref-input")) $("fd-ref-input").value = ref;
+      fetchAyah(true);
     }
   };
-  w.clarityVerseDesk.quick = function (ref) {
-    if ($("fd-ref-input")) $("fd-ref-input").value = ref;
-    fetchAyah(true);
-  };
-
-  /* Event delegation: works even if inline onclick is broken */
-  if (!w.__NOTES_MEME_DELEGATE__) {
-    w.__NOTES_MEME_DELEGATE__ = true;
-    d.addEventListener(
-      "click",
-      function (ev) {
-        try {
-          var t = ev.target;
-          if (!t) return;
-          var btn = t.closest ? t.closest("button, a, [data-ref]") : t;
-          if (!btn) return;
-          var id = btn.id || "";
-          if (id === "fd-fetch-ayah" || id === "fd-desk-fetch") {
-            ev.preventDefault();
-            fetchAyah(false);
-          } else if (id === "fd-push-canvas" || id === "fd-push-canvas-2" || id === "fd-disp-push") {
-            ev.preventDefault();
-            push();
-          } else if (id === "fd-ayah-ref") {
-            ev.preventDefault();
-            fetchAyah(true);
-          } else if (id === "fd-disp-x" || id === "fd-share-x") {
-            ev.preventDefault();
-            w.clarityVerseDesk.shareX();
-          } else if (id === "fd-disp-fb" || id === "fd-share-fb") {
-            ev.preventDefault();
-            w.clarityVerseDesk.shareFb();
-          } else if (id === "fd-disp-copy" || id === "fd-share-copy") {
-            ev.preventDefault();
-            w.clarityVerseDesk.copy();
-          } else if (btn.getAttribute && btn.getAttribute("data-ref")) {
-            ev.preventDefault();
-            w.clarityVerseDesk.quick(btn.getAttribute("data-ref"));
-          } else if (btn.getAttribute && btn.getAttribute("onclick") && /memeFetchBg/.test(btn.getAttribute("onclick"))) {
-            /* scene chips: call window.memeFetchBg if available */
-            var m = btn.getAttribute("onclick").match(/memeFetchBg\(['\"]([^'\"]+)['\"]\)/);
-            if (m) {
-              ev.preventDefault();
-              call("memeFetchBg", m[1]);
-            }
-          }
-        } catch (e) {}
-      },
-      true
-    );
-
-    d.addEventListener(
-      "change",
-      function (ev) {
-        try {
-          var t = ev.target;
-          if (!t || !t.id) return;
-          var id = t.id;
-          if (id === "meme-platform") call("memeSetPlatform", t.value);
-          else if (id === "meme-ratio") call("memeSetRatio", t.value);
-          else if (id === "meme-grade") call("memeSetGrade", t.value);
-          else if (id === "meme-font") call("memeSetFont", t.value);
-          else if (id === "meme-style") call("memeSetStyle", t.value);
-          else if (id === "meme-preset") call("memeApplyPreset", t.value);
-        } catch (e) {}
-      },
-      true
-    );
-
-    d.addEventListener(
-      "input",
-      function (ev) {
-        try {
-          var t = ev.target;
-          if (!t || !t.id) return;
-          if (t.id === "meme-size") call("memeOnSize", t.value);
-          else if (t.id === "meme-outline") call("memeOnOutline", t.value);
-          else if (t.id === "meme-canvas-scale") call("memeCanvasScale", t.value);
-        } catch (e) {}
-      },
-      true
-    );
+  if (!w.__NOTES_MEME_DELEGATE_V3__) {
+    w.__NOTES_MEME_DELEGATE_V3__ = true;
+    d.addEventListener("click", function (ev) {
+      try {
+        var t = ev.target; if (!t) return;
+        var btn = t.closest ? t.closest("button, a, [data-ref]") : t; if (!btn) return;
+        var id = btn.id || "";
+        var oc = btn.getAttribute && (btn.getAttribute("onclick") || "") || "";
+        if (id === "fd-fetch-ayah" || id === "fd-desk-fetch") { ev.preventDefault(); fetchAyah(false); }
+        else if (id === "fd-push-canvas" || id === "fd-push-canvas-2" || id === "fd-disp-push") { ev.preventDefault(); push(); }
+        else if (id === "fd-ayah-ref") { ev.preventDefault(); fetchAyah(true); }
+        else if (id === "fd-disp-x" || id === "fd-share-x") { ev.preventDefault(); w.clarityVerseDesk.shareX(); }
+        else if (id === "fd-disp-fb" || id === "fd-share-fb") { ev.preventDefault(); w.clarityVerseDesk.shareFb(); }
+        else if (id === "fd-disp-copy" || id === "fd-share-copy") { ev.preventDefault(); w.clarityVerseDesk.copy(); }
+        else if (btn.getAttribute && btn.getAttribute("data-ref")) { ev.preventDefault(); w.clarityVerseDesk.quick(btn.getAttribute("data-ref")); }
+        else if (id === "meme-btn-surprise" || oc.indexOf("memeSurpriseMe") >= 0) { call("memeSurpriseMe"); }
+        else if (oc.indexOf("memeFetchBg") >= 0) {
+          var m = oc.match(/memeFetchBg\(['"]([^'"]+)['"]\)/);
+          if (m) { ev.preventDefault(); call("memeFetchBg", m[1]); }
+        } else if (oc.indexOf("memeNightQuote") >= 0) { call("memeNightQuote"); }
+        else if (oc.indexOf("memeSharePng") >= 0) { call("memeSharePng"); }
+        else if (oc.indexOf("memeCopyPng") >= 0) { call("memeCopyPng"); }
+        else if (oc.indexOf("memeAutoScaleText") >= 0) { call("memeAutoScaleText"); }
+        else if (oc.indexOf("memeShowBlankPalette") >= 0) { call("memeShowBlankPalette"); }
+      } catch (e) {}
+    }, true);
+    d.addEventListener("change", function (ev) {
+      try {
+        var t = ev.target; if (!t || !t.id) return;
+        var id = t.id, v = t.value;
+        if (id === "meme-platform") call("memeSetPlatform", v);
+        else if (id === "meme-ratio") call("memeSetRatio", v);
+        else if (id === "meme-grade") call("memeSetGrade", v);
+        else if (id === "meme-font") call("memeSetFont", v);
+        else if (id === "meme-style") call("memeSetStyle", v);
+        else if (id === "meme-preset") call("memeApplyPreset", v);
+      } catch (e) {}
+    }, true);
+    d.addEventListener("input", function (ev) {
+      try {
+        var t = ev.target; if (!t || !t.id) return;
+        if (t.id === "meme-size") call("memeOnSize", t.value);
+        else if (t.id === "meme-outline") call("memeOnOutline", t.value);
+        else if (t.id === "meme-canvas-scale") call("memeCanvasScale", t.value);
+      } catch (e) {}
+    }, true);
   }
-
-  status("Bridge ready · try Fetch or scene pills");
+  ensureStubs(); setTimeout(ensureStubs, 400); setTimeout(ensureStubs, 1200);
+  status("Bridge v3 ready");
 })(window, document);
+
 </script>
+
 
 <script id="notes-meme-bg-repair-v1">
 /*! Notes Meme BG repair v1 — hardened scene chips · blank fallback · status
