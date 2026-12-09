@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR-HIST1">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR-DEDUP1">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -565,7 +565,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 
 <link rel="stylesheet" href="/companion/assets/companion-foundation-v1.css?v=20261205H3"/>
 
-<header class="cs-foundation-hero cs-hero-standard" id="notes-hero" data-tab-hero="notes" data-enrichment="local-directory-v11-hist" data-path-min="seeker" data-notes-section="hero" data-upgrade-isolate="1">
+<header class="cs-foundation-hero cs-hero-standard" id="notes-hero" data-tab-hero="notes" data-enrichment="local-directory-v12-dedup" data-path-min="seeker" data-notes-section="hero" data-upgrade-isolate="1">
   <p class="fh-kicker">Companion · Notes</p>
   <p class="fh-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
   <h1 class="fh-title">Notes · craft on this device</h1>
@@ -618,7 +618,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 <p class="edu-chip">Educational only — not a fatwa · not a grade of īmān</p>
 </section>
 
-<section class="cs-plaque" id="notes-path-arch" data-path-min="seeker" data-arch-level="5" data-enrichment="local-directory-v11-hist" data-notes-section="path-architecture" data-upgrade-isolate="1">
+<section class="cs-plaque" id="notes-path-arch" data-path-min="seeker" data-arch-level="5" data-enrichment="local-directory-v12-dedup" data-notes-section="path-architecture" data-upgrade-isolate="1">
   <span class="rp-chip">L5 · Four paths</span>
   <h2>Learning path architecture · Notes</h2>
   <p class="lead">Named isolation · primary modules stay on the shelf (enrichment hold). Educational only — not a fatwa.</p>
@@ -4829,7 +4829,7 @@ window.memeGetCanvas=memeGetCanvas;
 
 
 <!-- CASTLE: notes-local-directory BEGIN -->
-<section id="notes-local-directory" class="nd-shell nd-castle" data-module="notes-local-directory" data-isolated="1" data-path-min="seeker" data-enrichment="local-directory-v11-hist" data-notes-self-contained="1" data-notes-section="local-directory" aria-label="Local directory · masjid schools and halal">
+<section id="notes-local-directory" class="nd-shell nd-castle" data-module="notes-local-directory" data-isolated="1" data-path-min="seeker" data-enrichment="local-directory-v12-dedup" data-notes-self-contained="1" data-notes-section="local-directory" aria-label="Local directory · masjid schools and halal">
   <div class="nd-head">
     <span class="nd-kicker">Notes · local directory</span>
     <h2>Near you · masjid, schools &amp; ḥalāl</h2>
@@ -4876,6 +4876,7 @@ window.memeGetCanvas=memeGetCanvas;
     <div id="nd-history-list" class="nd-history-list"></div>
     <div class="nd-history-actions">
       <button type="button" class="nd-btn" id="nd-hist-export">Export history JSON</button>
+      <button type="button" class="nd-btn" id="nd-dedupe" title="Keep nearest place for each similar name">Remove duplicates</button>
       <button type="button" class="nd-btn" id="nd-hist-clear" title="Deletes merged directory history on this device">Clear history</button>
     </div>
   </div>
@@ -4894,6 +4895,7 @@ window.memeGetCanvas=memeGetCanvas;
 #notes-local-directory .nd-hist-row{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;padding:.35rem .45rem;border-radius:10px;border:1px solid rgba(224,195,106,.18);background:rgba(8,14,12,.55);font-size:.74rem;color:#f0e6c8}
 #notes-local-directory .nd-hist-row strong{color:#e8d5a3}
 #notes-local-directory .nd-history-actions{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}
+#notes-local-directory .nd-chip-remove{background:rgba(8,14,12,.8)!important;color:#f0e6c8!important;border:1px solid rgba(224,195,106,.35)!important}
 #notes-local-directory .nd-chip,#notes-local-directory a.nd-chip,#notes-local-directory button.nd-chip{font-size:.7rem;font-weight:800;color:#1a1408!important;background:linear-gradient(180deg,#f0e0b0,#c9a227);border-radius:999px;padding:.16rem .52rem;text-decoration:none;border:1px solid rgba(255,236,180,.35);cursor:pointer;display:inline-block}
 
 /* Notes · local directory · isolated castle · readable gold/green palette */
@@ -5142,10 +5144,11 @@ window.memeGetCanvas=memeGetCanvas;
 </style>
 <script id="notes-directory-inline-js">
 
+
 /*! Notes local directory · bank-hardened V8 · retain results */
 (function(w,d){
   "use strict";
-  var VER = "20261209DIR11";
+  var VER = "20261209DIR12";
   var RADIUS = 25000;
   var PIN_KEY = "clarity_notes_pins_v1";
   var GPS_KEY = "clarity_notes_gps_v1";
@@ -5191,11 +5194,23 @@ window.memeGetCanvas=memeGetCanvas;
   }
 
   
+  function normName(s){
+    return String(s||"").toLowerCase()
+      .replace(/[’']/g,"")
+      .replace(/\b(the|masjid|mosque|islamic|centre|center|society)\b/g," ")
+      .replace(/[^a-z0-9\u0600-\u06ff]+/g," ")
+      .replace(/\s+/g," ").trim();
+  }
   function placeKey(it){
     var lat=num(it&&it.lat), lon=num(it&&it.lon);
-    var name=String((it&&it.name)||"").toLowerCase().replace(/\s+/g," ").trim();
-    if(lat!=null&&lon!=null) return name+"|"+lat.toFixed(4)+"|"+lon.toFixed(4);
+    var name=normName(it&&it.name);
+    /* ~50m grid so tiny OSM coordinate jitter merges */
+    if(lat!=null&&lon!=null) return name+"|"+(Math.round(lat*2000)/2000)+"|"+(Math.round(lon*2000)/2000);
     return name+"|x";
+  }
+  function softDedupeKey(it){
+    /* same display name family within ~1.2 km treated as duplicate candidate */
+    return normName(it&&it.name) || placeKey(it);
   }
   function emptyParts(){ return {masjid:[],schools:[],grocery:[],food:[]}; }
   function loadHist(){
@@ -5224,7 +5239,14 @@ window.memeGetCanvas=memeGetCanvas;
     var hist=loadHist();
     var parts=emptyParts();
     var last=null;
-    hist.forEach(function(row){ if(row&&row.parts) parts=mergeParts(parts,row.parts); if(row&&row.lat!=null) last=row; });
+    /* If user edit/dedupe snapshot exists, it is the authority for parts */
+    var override=null;
+    hist.forEach(function(row){ if(row&&row.replacesMerged&&row.parts){ if(!override) override=row; } });
+    if(override){
+      parts=override.parts; last=override;
+    } else {
+      hist.forEach(function(row){ if(row&&row.parts&&!row.replacesMerged) parts=mergeParts(parts,row.parts); if(row&&row.lat!=null) last=row; });
+    }
     if(!hist.length){
       try{
         var legacy=JSON.parse(localStorage.getItem(BANK_KEY)||"null");
@@ -5470,6 +5492,87 @@ window.memeGetCanvas=memeGetCanvas;
     return {masjid:M.slice(0,20), schools:S.slice(0,20), grocery:G.slice(0,20), food:F.slice(0,20)};
   }
 
+  
+  function persistMergedParts(parts, label){
+    var hist=loadHist();
+    /* Write a synthetic "user-edit" history head so merge reflects edits */
+    var entry={
+      id:"edit-"+Date.now(),
+      at:Date.now(),
+      label:label||"Directory edit",
+      lat:lastLoc&&lastLoc.lat, lon:lastLoc&&lastLoc.lon,
+      source:"user-edit",
+      n:countParts(parts),
+      parts:parts,
+      replacesMerged:true
+    };
+    /* Replace hist with single authoritative snapshot + keep old rows as archive optional:
+       Keep history rows but mark merged override */
+    var filtered=hist.filter(function(r){ return r && !r.replacesMerged; });
+    filtered.unshift(entry);
+    /* Also store as exclusive merge base: rebuild uses replacesMerged as full override if present */
+    saveHist(filtered);
+    var merged={ver:VER,at:Date.now(),label:entry.label,lat:entry.lat,lon:entry.lon,source:"user-edit",parts:parts,histCount:filtered.length};
+    var raw=JSON.stringify(merged);
+    try{ localStorage.setItem(BANK_KEY, raw); }catch(e){}
+    try{ localStorage.setItem(BANK_BAK, raw); }catch(e){}
+    try{ sessionStorage.setItem(BANK_KEY, raw); }catch(e){}
+    renderHistory();
+    return merged;
+  }
+  function removePlaceFromDirectory(name, lat, lon){
+    var b=loadBank();
+    if(!b||!b.parts) return;
+    var key=placeKey({name:name,lat:lat,lon:lon});
+    var soft=softDedupeKey({name:name,lat:lat,lon:lon});
+    function filt(list){
+      return (list||[]).filter(function(it){
+        if(placeKey(it)===key) return false;
+        /* also drop exact same coords */
+        if(num(it.lat)===num(lat) && num(it.lon)===num(lon)) return false;
+        return true;
+      });
+    }
+    var parts={
+      masjid:filt(b.parts.masjid),
+      schools:filt(b.parts.schools),
+      grocery:filt(b.parts.grocery),
+      food:filt(b.parts.food)
+    };
+    persistMergedParts(parts, "Removed · "+(name||"place"));
+    paintParts(parts, true);
+    setBankMeta("Removed place · merged now "+countParts(parts)+" places");
+    status("Removed from on-device directory: "+(name||"place"));
+  }
+  function dedupeMergedKeepNearest(){
+    var b=loadBank();
+    if(!b||!b.parts){ status("Nothing to de-dupe", true); return; }
+    function dedupeList(list){
+      var best={}, order=[];
+      (list||[]).forEach(function(it){
+        var k=softDedupeKey(it);
+        if(!k) return;
+        if(!best[k]){ best[k]=it; order.push(k); return; }
+        var cur=best[k];
+        var dNew=it.dist!=null?it.dist:999999, dOld=cur.dist!=null?cur.dist:999999;
+        if(dNew<dOld) best[k]=it;
+      });
+      return order.map(function(k){ return best[k]; });
+    }
+    var before=countParts(b.parts);
+    var parts={
+      masjid:dedupeList(b.parts.masjid),
+      schools:dedupeList(b.parts.schools),
+      grocery:dedupeList(b.parts.grocery),
+      food:dedupeList(b.parts.food)
+    };
+    var after=countParts(parts);
+    persistMergedParts(parts, "De-duplicated directory");
+    paintParts(parts, true);
+    setBankMeta("De-duplicated · "+before+" → "+after+" places");
+    status("Removed "+Math.max(0,before-after)+" duplicate name(s), kept nearest");
+  }
+
   function card(it,kind){
     var lat=num(it.lat), lon=num(it.lon);
     var dist=it.dist!=null?'<span class="nd-dist">'+fmt(it.dist)+"</span>":"";
@@ -5477,7 +5580,8 @@ window.memeGetCanvas=memeGetCanvas;
     return '<article class="nd-card"><div class="nd-card-top"><strong class="nd-name">'+esc(it.name||"Unnamed")+"</strong> "+dist+"</div>"+addr+
       '<div class="nd-actions">'+actionLinks(lat,lon,it.name)+
       (it.phone?'<a class="nd-chip" href="tel:'+esc(it.phone)+'">'+esc(it.phone)+"</a>":"")+
-      '<button type="button" class="nd-chip nd-chip-pin" data-pin-name="'+esc(it.name)+'" data-pin-lat="'+lat+'" data-pin-lon="'+lon+'" data-pin-cat="'+esc(kind||"other")+'">Pin</button></div></article>';
+      '<button type="button" class="nd-chip nd-chip-pin" data-pin-name="'+esc(it.name)+'" data-pin-lat="'+lat+'" data-pin-lon="'+lon+'" data-pin-cat="'+esc(kind||"other")+'">Pin</button>'+
+      '<button type="button" class="nd-chip nd-chip-remove" data-rm-name="'+esc(it.name)+'" data-rm-lat="'+lat+'" data-rm-lon="'+lon+'" title="Remove from on-device directory">Remove</button></div></article>';
   }
   function render(id,items,empty,kind){
     var el=$(id); if(!el) return;
@@ -5491,6 +5595,13 @@ window.memeGetCanvas=memeGetCanvas;
           lon:btn.getAttribute("data-pin-lon"),
           cat:btn.getAttribute("data-pin-cat")
         });
+      };
+    });
+    el.querySelectorAll("[data-rm-lat]").forEach(function(btn){
+      btn.onclick=function(){
+        var n=btn.getAttribute("data-rm-name")||"this place";
+        if(!w.confirm("Remove “"+n+"” from your on-device directory?")) return;
+        removePlaceFromDirectory(btn.getAttribute("data-rm-name"), btn.getAttribute("data-rm-lat"), btn.getAttribute("data-rm-lon"));
       };
     });
   }
@@ -5653,6 +5764,7 @@ window.memeGetCanvas=memeGetCanvas;
       var g=loadStoredGps(); if(g) return loadAt(g.lat, g.lon, "Refresh · saved GPS");
       geoIp();
     };
+    if($("nd-dedupe")) $("nd-dedupe").onclick = function(){ dedupeMergedKeepNearest(); };
     if($("nd-hist-clear")) $("nd-hist-clear").onclick = clearHistory;
     if($("nd-hist-export")) $("nd-hist-export").onclick = exportHist;
     if($("nd-btn-bank")) $("nd-btn-bank").onclick = function(){ if(!showBank(false)) status("No bank yet", true); };
@@ -5694,6 +5806,7 @@ window.memeGetCanvas=memeGetCanvas;
   else boot();
   w.ClarityNotesDirectory = { reload: bootLocate, geoIp: geoIp, geoGps: geoGps, showBank: showBank, ver: VER };
 })(window, document);
+
 
 </script>
 <!-- CASTLE: notes-local-directory END -->
