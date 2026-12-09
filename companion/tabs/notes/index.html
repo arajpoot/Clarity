@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR-WIRE1">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR-BANK1">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -4829,7 +4829,7 @@ window.memeGetCanvas=memeGetCanvas;
 
 
 <!-- CASTLE: notes-local-directory BEGIN -->
-<section id="notes-local-directory" class="nd-shell nd-castle" data-module="notes-local-directory" data-isolated="1" data-path-min="seeker" data-enrichment="local-directory-v9-wire" data-notes-self-contained="1" data-notes-section="local-directory" aria-label="Local directory · masjid schools and halal">
+<section id="notes-local-directory" class="nd-shell nd-castle" data-module="notes-local-directory" data-isolated="1" data-path-min="seeker" data-enrichment="local-directory-v10-bank" data-notes-self-contained="1" data-notes-section="local-directory" aria-label="Local directory · masjid schools and halal">
   <div class="nd-head">
     <span class="nd-kicker">Notes · local directory</span>
     <h2>Near you · masjid, schools &amp; ḥalāl</h2>
@@ -5124,15 +5124,17 @@ window.memeGetCanvas=memeGetCanvas;
 }
 </style>
 <script id="notes-directory-inline-js">
-/*! Notes local directory · IP + GPS · bank · V7 hardened wiring */
+/*! Notes local directory · bank-hardened V8 · retain results */
 (function(w,d){
   "use strict";
-  var VER = "20261209DIR7";
+  var VER = "20261209DIR8";
   var RADIUS = 25000;
   var PIN_KEY = "clarity_notes_pins_v1";
   var GPS_KEY = "clarity_notes_gps_v1";
   var BANK_KEY = "clarity_notes_dir_bank_v1";
+  var BANK_BAK = "clarity_notes_dir_bank_bak_v1";
   var LOC_KEY = "clarity_notes_dir_v2";
+  var STALE_MS = 6 * 60 * 60 * 1000; /* soft refresh if older than 6h */
   var OVERPASS = [
     "https://overpass-api.de/api/interpreter",
     "https://lz4.overpass-api.de/api/interpreter",
@@ -5162,6 +5164,10 @@ window.memeGetCanvas=memeGetCanvas;
   function fmt(m){
     if(m==null||isNaN(m)) return "";
     return m<1000 ? Math.round(m)+" m" : (m/1000).toFixed(1)+" km";
+  }
+  function countParts(parts){
+    if(!parts) return 0;
+    return (parts.masjid||[]).length+(parts.schools||[]).length+(parts.grocery||[]).length+(parts.food||[]).length;
   }
 
   function mapsGoogle(lat,lon,name){
@@ -5208,9 +5214,46 @@ window.memeGetCanvas=memeGetCanvas;
   function saveStoredGps(lat,lon){
     try{ localStorage.setItem(GPS_KEY, JSON.stringify({lat:num(lat),lon:num(lon),at:Date.now()})); }catch(e){}
   }
-  function loadBank(){ try{return JSON.parse(localStorage.getItem(BANK_KEY)||"null")}catch(e){return null} }
-  function saveBank(payload){ try{localStorage.setItem(BANK_KEY,JSON.stringify(payload))}catch(e){} }
-  function clearBank(){ try{localStorage.removeItem(BANK_KEY)}catch(e){} }
+
+  /* Phase 2–4: hardened bank load/save — never wipe on empty */
+  function validateBank(b){
+    if(!b || typeof b!=="object") return null;
+    if(!b.parts || typeof b.parts!=="object") return null;
+    if(countParts(b.parts)<1 && !(b.lat!=null)) return null;
+    return b;
+  }
+  function loadBank(){
+    try{
+      var b = validateBank(JSON.parse(localStorage.getItem(BANK_KEY)||"null"));
+      if(b) return b;
+    }catch(e){}
+    try{
+      var bak = validateBank(JSON.parse(localStorage.getItem(BANK_BAK)||"null"));
+      if(bak){
+        try{ localStorage.setItem(BANK_KEY, JSON.stringify(bak)); }catch(e2){}
+        return bak;
+      }
+    }catch(e){}
+    try{
+      var s = validateBank(JSON.parse(sessionStorage.getItem(BANK_KEY)||"null"));
+      if(s) return s;
+    }catch(e){}
+    return null;
+  }
+  function saveBank(payload){
+    if(!payload || !payload.parts) return false;
+    if(countParts(payload.parts)<1) return false; /* Phase 2: do not overwrite with empty */
+    payload.ver = VER;
+    payload.at = payload.at || Date.now();
+    var raw = JSON.stringify(payload);
+    try{ localStorage.setItem(BANK_KEY, raw); }catch(e){}
+    try{ localStorage.setItem(BANK_BAK, raw); }catch(e){}
+    try{ sessionStorage.setItem(BANK_KEY, raw); }catch(e){}
+    return true;
+  }
+  /* Phase 1: never clear bank before a successful paint */
+  function clearBank(){ /* retained no-op for API compat — bank only replaced on successful saveBank */ }
+
   function loadPins(){ try{return JSON.parse(localStorage.getItem(PIN_KEY)||"[]")||[]}catch(e){return []} }
   function savePins(arr){ try{localStorage.setItem(PIN_KEY,JSON.stringify(arr||[]))}catch(e){} }
 
@@ -5259,20 +5302,13 @@ window.memeGetCanvas=memeGetCanvas;
     var queries=["mosque","islamic school","madrasa","halal grocery","halal restaurant"];
     return Promise.all(queries.map(function(qq){
       var url="https://nominatim.openstreetmap.org/search?format=json&limit=12&q="+encodeURIComponent(qq)+"&viewbox="+encodeURIComponent(viewbox)+"&bounded=1";
-      return fetchTimeout(url,{
-        headers:{"Accept":"application/json","Accept-Language":"en"},
-        credentials:"omit"
-      },12000).then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; });
+      return fetchTimeout(url,{headers:{"Accept":"application/json","Accept-Language":"en"},credentials:"omit"},12000)
+        .then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; });
     })).then(function(arrs){
       var els=[];
       arrs.forEach(function(arr,idx){
         (arr||[]).forEach(function(x){
-          els.push({
-            lat:+x.lat, lon:+x.lon,
-            display_name:x.display_name,
-            tags:{name:(x.display_name||"").split(",")[0]},
-            type:queries[idx]
-          });
+          els.push({lat:+x.lat,lon:+x.lon,display_name:x.display_name,tags:{name:(x.display_name||"").split(",")[0]},type:queries[idx]});
         });
       });
       return {elements:els, source:"nominatim"};
@@ -5301,12 +5337,11 @@ window.memeGetCanvas=memeGetCanvas;
       var religion=(t.religion||"");
       var diet=t["diet:halal"];
       var nm=(name||"").toLowerCase();
-      if(amenity==="place_of_worship"||t.building==="mosque"||religion==="muslim"&&amenity==="place_of_worship"){ M.push(item); return; }
+      if(amenity==="place_of_worship"||t.building==="mosque"||(religion==="muslim"&&amenity==="place_of_worship")){ M.push(item); return; }
       if(/mosque|masjid|musalla/.test(nm)){ M.push(item); return; }
       if(amenity==="school"||/madrasa|madrasah|islamic school|darul|hifz|tahfiz/.test(nm)||type.indexOf("school")>=0){ S.push(item); return; }
       if(shop||/grocery|butcher|supermarket|meat|mart|bazar|bazaar/.test(nm)||type.indexOf("grocery")>=0){ G.push(item); return; }
       if(amenity==="restaurant"||amenity==="fast_food"||amenity==="cafe"||diet||/halal|restaurant|food/.test(nm)||type.indexOf("restaurant")>=0){ F.push(item); return; }
-      /* default: if from nominatim mosque query already handled; else grocery-ish */
       if(/halal/.test(nm)) F.push(item); else M.push(item);
     });
     function byDist(a,b){ return (a.dist||0)-(b.dist||0); }
@@ -5343,26 +5378,31 @@ window.memeGetCanvas=memeGetCanvas;
     render("nd-list-schools", parts.schools||[], "No Islamic school / madrassah tags nearby.", "school");
     render("nd-list-grocery", parts.grocery||[], "No ḥalāl grocery found nearby.", "grocery");
     render("nd-list-food", parts.food||[], "No ḥalāl food found nearby.", "food");
-    var n=(parts.masjid||[]).length+(parts.schools||[]).length+(parts.grocery||[]).length+(parts.food||[]).length;
-    if(fromBank) status("Bank · "+n+" places on this device");
+    var n=countParts(parts);
+    if(fromBank) status("Bank · "+n+" places retained on this device");
   }
   function applyResults(data,lat,lon,label){
     var parts=split((data&&data.elements)||[], lat, lon);
+    var n=countParts(parts);
+    if(n<1){
+      /* Keep previous UI + bank */
+      status("No new places in range — keeping banked results", true);
+      showBank(true);
+      return;
+    }
     paintParts(parts,false);
-    var n=(parts.masjid||[]).length+(parts.schools||[]).length+(parts.grocery||[]).length+(parts.food||[]).length;
-    status(n ? ("Found "+n+" places (~25 km) · banked on device") : "None in range — use category Maps");
-    saveBank({lat:lat,lon:lon,at:Date.now(),label:label||"",source:data.source||"overpass",parts:parts});
-    setBankMeta("Bank updated · "+new Date().toLocaleString());
+    status("Found "+n+" places (~25 km) · banked on device");
+    saveBank({lat:lat,lon:lon,at:Date.now(),label:label||"",source:(data&&data.source)||"overpass",parts:parts});
+    setBankMeta("Bank updated · "+new Date().toLocaleString()+" · "+n+" places");
   }
   function loadAt(lat,lon,label){
     lat=num(lat); lon=num(lon);
     if(lat==null||lon==null){ status("Invalid coordinates", true); return Promise.resolve(); }
-    if(searching) status("Searching…");
     searching=true;
     lastLoc={lat:lat,lon:lon};
     setLoc((label||"Area")+" · "+lat.toFixed(4)+", "+lon.toFixed(4));
     var a=$("nd-osm-browse"); if(a) a.href=osmLink(lat,lon);
-    status("Searching within ~25 km…");
+    status("Searching within ~25 km… (bank kept until new results)");
     try{ sessionStorage.setItem(LOC_KEY, JSON.stringify({lat:lat,lon:lon,at:Date.now()})); }catch(e){}
     return overpass(lat,lon).then(function(data){
       data.source="overpass";
@@ -5372,7 +5412,7 @@ window.memeGetCanvas=memeGetCanvas;
       return nominatimAround(lat,lon).then(function(data){
         applyResults(data,lat,lon,label);
       }).catch(function(){
-        status("Directory unavailable — showing bank if any", true);
+        status("Search failed — showing banked results", true);
         showBank(true);
       });
     }).then(function(){ searching=false; }, function(){ searching=false; });
@@ -5384,7 +5424,7 @@ window.memeGetCanvas=memeGetCanvas;
     lastLoc={lat:num(b.lat),lon:num(b.lon)};
     if(lastLoc.lat!=null) setLoc((b.label||"Bank")+" · "+lastLoc.lat.toFixed(4)+", "+lastLoc.lon.toFixed(4));
     paintParts(b.parts, true);
-    setBankMeta("From bank · "+(b.at?new Date(b.at).toLocaleString():"")+(b.source?" · "+b.source:""));
+    setBankMeta("From bank · "+(b.at?new Date(b.at).toLocaleString():"")+(b.source?" · "+b.source:"")+" · "+countParts(b.parts)+" places");
     return true;
   }
 
@@ -5405,7 +5445,7 @@ window.memeGetCanvas=memeGetCanvas;
     var i=0;
     function tryOne(){
       if(i>=endpoints.length){
-        status("IP failed — try GPS or Load bank", true);
+        status("IP failed — showing bank if any", true);
         showBank(true);
         return Promise.resolve();
       }
@@ -5422,13 +5462,13 @@ window.memeGetCanvas=memeGetCanvas;
   }
 
   function geoGps(){
-    status("Requesting GPS · will refresh bank…");
+    status("Requesting GPS… bank kept until new results land");
     if(!navigator.geolocation){ status("GPS unavailable — IP fallback", true); return geoIp(); }
     navigator.geolocation.getCurrentPosition(function(pos){
       var lat=pos.coords.latitude, lon=pos.coords.longitude;
       saveStoredGps(lat, lon);
-      clearBank();
-      loadAt(lat, lon, "GPS · bank refresh");
+      /* Phase 1: do NOT clearBank here */
+      loadAt(lat, lon, "GPS · refresh");
     }, function(err){
       status("GPS failed ("+(err&&err.code?err.code:"?")+") — IP fallback", true);
       geoIp();
@@ -5466,17 +5506,23 @@ window.memeGetCanvas=memeGetCanvas;
     savePins(pins); renderPins(); status("Pinned: "+(p.name||"place"));
   }
 
+  /* Phase 3: soft boot — always paint bank first; refresh only if stale or missing */
   function bootLocate(){
-    showBank(false);
-    var g=loadStoredGps();
-    if(g){ status("Updating from saved GPS…"); return loadAt(g.lat, g.lon, "GPS · saved"); }
+    var had = showBank(false);
+    var g = loadStoredGps();
+    var b = loadBank();
+    var age = b && b.at ? (Date.now() - b.at) : Infinity;
+    if(had && age < STALE_MS){
+      status("Bank ready · "+countParts(b.parts)+" places retained (tap Refresh to update)");
+      return Promise.resolve();
+    }
+    if(g){ status(had ? "Refreshing from saved GPS…" : "Loading from saved GPS…"); return loadAt(g.lat, g.lon, "GPS · saved"); }
     return geoIp();
   }
 
-  function bind(){
+  function bind(forceBoot){
     var root=$("notes-local-directory");
     if(!root) return;
-    /* Always re-wire buttons (tab remount safe) */
     if($("nd-btn-ip")) $("nd-btn-ip").onclick = function(){ geoIp(); };
     if($("nd-btn-gps")) $("nd-btn-gps").onclick = function(){ geoGps(); };
     if($("nd-btn-refresh")) $("nd-btn-refresh").onclick = function(){
@@ -5503,24 +5549,25 @@ window.memeGetCanvas=memeGetCanvas;
       });
     };
     renderPins();
-    if(!root.__ndBooted){
+    /* Always restore bank paint immediately on bind */
+    showBank(true);
+    if(forceBoot || !root.__ndBooted){
       root.__ndBooted = VER;
-      setTimeout(bootLocate, 200);
+      setTimeout(bootLocate, 180);
     }
   }
 
-  function boot(){ setTimeout(bind, 40); }
+  function boot(){ setTimeout(function(){ bind(true); }, 40); }
   d.addEventListener("clarity:tab-mounted", function(ev){
     var tab=(ev&&ev.detail&&ev.detail.tab)||"";
     if(!tab || tab==="notes") setTimeout(function(){
-      var root=$("notes-local-directory");
-      if(root) root.__ndBooted = null; /* allow locate again on remount */
-      bind();
+      /* Remount: paint bank first; soft refresh only if stale */
+      bind(true);
     }, 80);
   });
   if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  w.ClarityNotesDirectory = { reload: bootLocate, geoIp: geoIp, geoGps: geoGps, ver: VER };
+  w.ClarityNotesDirectory = { reload: bootLocate, geoIp: geoIp, geoGps: geoGps, showBank: showBank, ver: VER };
 })(window, document);
 </script>
 <!-- CASTLE: notes-local-directory END -->
