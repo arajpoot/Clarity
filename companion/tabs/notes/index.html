@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR-BANK1">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-DIR-HIST1">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -565,7 +565,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 
 <link rel="stylesheet" href="/companion/assets/companion-foundation-v1.css?v=20261205H3"/>
 
-<header class="cs-foundation-hero cs-hero-standard" id="notes-hero" data-tab-hero="notes" data-enrichment="hero-harmony-v4" data-path-min="seeker" data-notes-section="hero" data-upgrade-isolate="1">
+<header class="cs-foundation-hero cs-hero-standard" id="notes-hero" data-tab-hero="notes" data-enrichment="local-directory-v11-hist" data-path-min="seeker" data-notes-section="hero" data-upgrade-isolate="1">
   <p class="fh-kicker">Companion · Notes</p>
   <p class="fh-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
   <h1 class="fh-title">Notes · craft on this device</h1>
@@ -618,7 +618,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 <p class="edu-chip">Educational only — not a fatwa · not a grade of īmān</p>
 </section>
 
-<section class="cs-plaque" id="notes-path-arch" data-path-min="seeker" data-arch-level="5" data-enrichment="path-arch-v1" data-notes-section="path-architecture" data-upgrade-isolate="1">
+<section class="cs-plaque" id="notes-path-arch" data-path-min="seeker" data-arch-level="5" data-enrichment="local-directory-v11-hist" data-notes-section="path-architecture" data-upgrade-isolate="1">
   <span class="rp-chip">L5 · Four paths</span>
   <h2>Learning path architecture · Notes</h2>
   <p class="lead">Named isolation · primary modules stay on the shelf (enrichment hold). Educational only — not a fatwa.</p>
@@ -4829,7 +4829,7 @@ window.memeGetCanvas=memeGetCanvas;
 
 
 <!-- CASTLE: notes-local-directory BEGIN -->
-<section id="notes-local-directory" class="nd-shell nd-castle" data-module="notes-local-directory" data-isolated="1" data-path-min="seeker" data-enrichment="local-directory-v10-bank" data-notes-self-contained="1" data-notes-section="local-directory" aria-label="Local directory · masjid schools and halal">
+<section id="notes-local-directory" class="nd-shell nd-castle" data-module="notes-local-directory" data-isolated="1" data-path-min="seeker" data-enrichment="local-directory-v11-hist" data-notes-self-contained="1" data-notes-section="local-directory" aria-label="Local directory · masjid schools and halal">
   <div class="nd-head">
     <span class="nd-kicker">Notes · local directory</span>
     <h2>Near you · masjid, schools &amp; ḥalāl</h2>
@@ -4870,6 +4870,15 @@ window.memeGetCanvas=memeGetCanvas;
     <div class="nd-list" id="nd-list-pins"><p class="nd-empty">No pins yet.</p></div>
   </div>
   <p class="nd-bank-meta" id="nd-bank-meta"></p>
+  <div id="nd-history-wrap" class="nd-history-wrap" data-nd-history="1">
+    <h3 class="nd-subh">On-device directory history</h3>
+    <p id="nd-history-meta" class="nd-history-meta">Searches merge into one local directory. Nothing is uploaded.</p>
+    <div id="nd-history-list" class="nd-history-list"></div>
+    <div class="nd-history-actions">
+      <button type="button" class="nd-btn" id="nd-hist-export">Export history JSON</button>
+      <button type="button" class="nd-btn" id="nd-hist-clear" title="Deletes merged directory history on this device">Clear history</button>
+    </div>
+  </div>
   <div class="nd-cols nd-cols-4">
     <div class="nd-col"><h3>🕌 Masjid</h3><div class="nd-list" id="nd-list-masjid"><p class="nd-empty">Waiting…</p></div></div>
     <div class="nd-col"><h3>📚 Islamic schools</h3><div class="nd-list" id="nd-list-schools"><p class="nd-empty">Waiting…</p></div></div>
@@ -4879,6 +4888,14 @@ window.memeGetCanvas=memeGetCanvas;
   <p class="nd-disc">OSM · Nominatim fallback · bank &amp; pins on-device only · not a fatwa / not ḥalāl or school accreditation.</p>
 </section>
 <style id="notes-directory-inline-css">
+#notes-local-directory .nd-history-wrap{margin:.65rem 0 .75rem;padding:.55rem .65rem .7rem;border-radius:14px;border:1px solid rgba(224,195,106,.22);background:rgba(0,0,0,.28)}
+#notes-local-directory .nd-history-meta{font-size:.75rem;color:rgba(220,210,180,.88);margin:.15rem 0 .4rem}
+#notes-local-directory .nd-history-list{display:flex;flex-direction:column;gap:.35rem;max-height:9rem;overflow:auto}
+#notes-local-directory .nd-hist-row{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;padding:.35rem .45rem;border-radius:10px;border:1px solid rgba(224,195,106,.18);background:rgba(8,14,12,.55);font-size:.74rem;color:#f0e6c8}
+#notes-local-directory .nd-hist-row strong{color:#e8d5a3}
+#notes-local-directory .nd-history-actions{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}
+#notes-local-directory .nd-chip,#notes-local-directory a.nd-chip,#notes-local-directory button.nd-chip{font-size:.7rem;font-weight:800;color:#1a1408!important;background:linear-gradient(180deg,#f0e0b0,#c9a227);border-radius:999px;padding:.16rem .52rem;text-decoration:none;border:1px solid rgba(255,236,180,.35);cursor:pointer;display:inline-block}
+
 /* Notes · local directory · isolated castle · readable gold/green palette */
 #notes-local-directory.nd-castle,
 #notes-local-directory{
@@ -5124,15 +5141,18 @@ window.memeGetCanvas=memeGetCanvas;
 }
 </style>
 <script id="notes-directory-inline-js">
+
 /*! Notes local directory · bank-hardened V8 · retain results */
 (function(w,d){
   "use strict";
-  var VER = "20261209DIR8";
+  var VER = "20261209DIR11";
   var RADIUS = 25000;
   var PIN_KEY = "clarity_notes_pins_v1";
   var GPS_KEY = "clarity_notes_gps_v1";
   var BANK_KEY = "clarity_notes_dir_bank_v1";
   var BANK_BAK = "clarity_notes_dir_bank_bak_v1";
+  var HIST_KEY = "clarity_notes_dir_hist_v1";
+  var HIST_BAK = "clarity_notes_dir_hist_bak_v1";
   var LOC_KEY = "clarity_notes_dir_v2";
   var STALE_MS = 6 * 60 * 60 * 1000; /* soft refresh if older than 6h */
   var OVERPASS = [
@@ -5168,6 +5188,119 @@ window.memeGetCanvas=memeGetCanvas;
   function countParts(parts){
     if(!parts) return 0;
     return (parts.masjid||[]).length+(parts.schools||[]).length+(parts.grocery||[]).length+(parts.food||[]).length;
+  }
+
+  
+  function placeKey(it){
+    var lat=num(it&&it.lat), lon=num(it&&it.lon);
+    var name=String((it&&it.name)||"").toLowerCase().replace(/\s+/g," ").trim();
+    if(lat!=null&&lon!=null) return name+"|"+lat.toFixed(4)+"|"+lon.toFixed(4);
+    return name+"|x";
+  }
+  function emptyParts(){ return {masjid:[],schools:[],grocery:[],food:[]}; }
+  function loadHist(){
+    try{ var h=JSON.parse(localStorage.getItem(HIST_KEY)||"null"); if(Array.isArray(h)) return h; }catch(e){}
+    try{ var b=JSON.parse(localStorage.getItem(HIST_BAK)||"null"); if(Array.isArray(b)) return b; }catch(e){}
+    return [];
+  }
+  function saveHist(arr){
+    arr=(arr||[]).slice(0,40);
+    var raw=JSON.stringify(arr);
+    try{ localStorage.setItem(HIST_KEY, raw); }catch(e){}
+    try{ localStorage.setItem(HIST_BAK, raw); }catch(e){}
+  }
+  function mergeItemLists(a,b){
+    var out=[], seen={};
+    function add(list){ (list||[]).forEach(function(it){ var k=placeKey(it); if(seen[k]) return; seen[k]=1; out.push(it); }); }
+    add(a); add(b);
+    out.sort(function(x,y){ return (x.dist||999999)-(y.dist||999999); });
+    return out.slice(0,40);
+  }
+  function mergeParts(A,B){
+    A=A||emptyParts(); B=B||emptyParts();
+    return {masjid:mergeItemLists(A.masjid,B.masjid), schools:mergeItemLists(A.schools,B.schools), grocery:mergeItemLists(A.grocery,B.grocery), food:mergeItemLists(A.food,B.food)};
+  }
+  function rebuildMergedFromHist(){
+    var hist=loadHist();
+    var parts=emptyParts();
+    var last=null;
+    hist.forEach(function(row){ if(row&&row.parts) parts=mergeParts(parts,row.parts); if(row&&row.lat!=null) last=row; });
+    if(!hist.length){
+      try{
+        var legacy=JSON.parse(localStorage.getItem(BANK_KEY)||"null");
+        if(legacy&&legacy.parts&&countParts(legacy.parts)>0){
+          hist=[{id:"legacy-"+Date.now(), at:legacy.at||Date.now(), label:legacy.label||"Legacy bank", lat:legacy.lat, lon:legacy.lon, source:legacy.source||"legacy", n:countParts(legacy.parts), parts:legacy.parts}];
+          saveHist(hist); parts=legacy.parts; last=hist[0];
+        }
+      }catch(e){}
+    }
+    var merged={ver:VER, at:Date.now(), label:last&&last.label?("Merged · "+last.label):"Merged directory", lat:last&&last.lat, lon:last&&last.lon, source:"history-merge", parts:parts, histCount:hist.length};
+    if(countParts(parts)>0){
+      var raw=JSON.stringify(merged);
+      try{ localStorage.setItem(BANK_KEY, raw); }catch(e){}
+      try{ localStorage.setItem(BANK_BAK, raw); }catch(e){}
+      try{ sessionStorage.setItem(BANK_KEY, raw); }catch(e){}
+    }
+    return merged;
+  }
+  function pushHistory(entry){
+    if(!entry||!entry.parts||countParts(entry.parts)<1) return;
+    var hist=loadHist();
+    entry.id=entry.id||("h-"+Date.now()+"-"+Math.random().toString(36).slice(2,7));
+    entry.at=entry.at||Date.now();
+    entry.n=countParts(entry.parts);
+    hist.unshift(entry);
+    var seen={};
+    hist=hist.filter(function(row){ var k=(row.label||"")+"|"+Math.round((row.at||0)/60000)+"|"+(row.n||0); if(seen[k]) return false; seen[k]=1; return true; });
+    saveHist(hist); rebuildMergedFromHist(); renderHistory();
+  }
+  function deleteHistoryId(id){
+    saveHist(loadHist().filter(function(r){ return r && r.id!==id; }));
+    rebuildMergedFromHist(); renderHistory(); showBank(true);
+    status("History entry removed · directory re-merged");
+  }
+  function clearHistory(){
+    if(!w.confirm("Clear on-device directory history? Pins are kept.")) return;
+    try{ localStorage.removeItem(HIST_KEY); }catch(e){}
+    try{ localStorage.removeItem(HIST_BAK); }catch(e){}
+    try{ localStorage.removeItem(BANK_KEY); }catch(e){}
+    try{ localStorage.removeItem(BANK_BAK); }catch(e){}
+    try{ sessionStorage.removeItem(BANK_KEY); }catch(e){}
+    renderHistory(); paintParts(emptyParts(), false);
+    setBankMeta("History cleared on this device"); status("Directory history cleared");
+  }
+  function renderHistory(){
+    var el=$("nd-history-list"); if(!el) return;
+    var hist=loadHist();
+    var meta=$("nd-history-meta");
+    if(meta) meta.textContent=hist.length?(hist.length+" saved search"+(hist.length>1?"es":"")+" · merged on device"):"No saved searches yet — run IP/GPS search.";
+    if(!hist.length){ el.innerHTML='<p class="nd-empty">No history rows.</p>'; return; }
+    el.innerHTML=hist.slice(0,20).map(function(row){
+      var when=row.at?new Date(row.at).toLocaleString():"";
+      return '<div class="nd-hist-row"><strong>'+esc(row.label||"Search")+'</strong><span>'+esc(String(row.n||0))+' places</span><span>'+esc(when)+'</span>'+
+        '<button type="button" class="nd-btn" data-hist-view="'+esc(row.id)+'">View</button>'+
+        '<button type="button" class="nd-btn" data-hist-del="'+esc(row.id)+'">Delete</button></div>';
+    }).join("");
+    el.querySelectorAll("[data-hist-del]").forEach(function(btn){ btn.onclick=function(){ deleteHistoryId(btn.getAttribute("data-hist-del")); }; });
+    el.querySelectorAll("[data-hist-view]").forEach(function(btn){
+      btn.onclick=function(){
+        var id=btn.getAttribute("data-hist-view");
+        var row=loadHist().filter(function(r){return r.id===id;})[0];
+        if(!row||!row.parts) return;
+        if(row.lat!=null) lastLoc={lat:num(row.lat),lon:num(row.lon)};
+        paintParts(row.parts, true);
+        status("Viewing history snapshot · "+(row.n||0)+" places");
+      };
+    });
+  }
+  function exportHist(){
+    var payload={ver:VER, exportedAt:Date.now(), history:loadHist(), merged:rebuildMergedFromHist(), pins:loadPins()};
+    var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+    var url=URL.createObjectURL(blob);
+    var a=d.createElement("a"); a.href=url; a.download="clarity-directory-history.json";
+    d.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ a.remove(); URL.revokeObjectURL(url);}catch(e){} }, 1500);
+    status("History export started");
   }
 
   function mapsGoogle(lat,lon,name){
@@ -5223,21 +5356,9 @@ window.memeGetCanvas=memeGetCanvas;
     return b;
   }
   function loadBank(){
-    try{
-      var b = validateBank(JSON.parse(localStorage.getItem(BANK_KEY)||"null"));
-      if(b) return b;
-    }catch(e){}
-    try{
-      var bak = validateBank(JSON.parse(localStorage.getItem(BANK_BAK)||"null"));
-      if(bak){
-        try{ localStorage.setItem(BANK_KEY, JSON.stringify(bak)); }catch(e2){}
-        return bak;
-      }
-    }catch(e){}
-    try{
-      var s = validateBank(JSON.parse(sessionStorage.getItem(BANK_KEY)||"null"));
-      if(s) return s;
-    }catch(e){}
+    var m=rebuildMergedFromHist();
+    if(m&&countParts(m.parts)>0) return m;
+    try{ var b=JSON.parse(localStorage.getItem(BANK_KEY)||"null"); if(b&&b.parts&&countParts(b.parts)>0) return b; }catch(e){}
     return null;
   }
   function saveBank(payload){
@@ -5385,15 +5506,15 @@ window.memeGetCanvas=memeGetCanvas;
     var parts=split((data&&data.elements)||[], lat, lon);
     var n=countParts(parts);
     if(n<1){
-      /* Keep previous UI + bank */
-      status("No new places in range — keeping banked results", true);
+      status("No new places this run — keeping history & merged directory", true);
       showBank(true);
       return;
     }
-    paintParts(parts,false);
-    status("Found "+n+" places (~25 km) · banked on device");
-    saveBank({lat:lat,lon:lon,at:Date.now(),label:label||"",source:(data&&data.source)||"overpass",parts:parts});
-    setBankMeta("Bank updated · "+new Date().toLocaleString()+" · "+n+" places");
+    pushHistory({label:label||"Search", lat:lat, lon:lon, source:(data&&data.source)||"overpass", parts:parts});
+    var merged=rebuildMergedFromHist();
+    paintParts(merged.parts, false);
+    status("Added "+n+" from this search · merged directory now "+countParts(merged.parts)+" places");
+    setBankMeta("Merged directory · "+countParts(merged.parts)+" places · "+loadHist().length+" history rows · "+new Date().toLocaleString());
   }
   function loadAt(lat,lon,label){
     lat=num(lat); lon=num(lon);
@@ -5402,7 +5523,7 @@ window.memeGetCanvas=memeGetCanvas;
     lastLoc={lat:lat,lon:lon};
     setLoc((label||"Area")+" · "+lat.toFixed(4)+", "+lon.toFixed(4));
     var a=$("nd-osm-browse"); if(a) a.href=osmLink(lat,lon);
-    status("Searching within ~25 km… (bank kept until new results)");
+    status("Searching within ~25 km… (history retained)");
     try{ sessionStorage.setItem(LOC_KEY, JSON.stringify({lat:lat,lon:lon,at:Date.now()})); }catch(e){}
     return overpass(lat,lon).then(function(data){
       data.source="overpass";
@@ -5419,6 +5540,7 @@ window.memeGetCanvas=memeGetCanvas;
   }
 
   function showBank(asFallback){
+    try{ renderHistory(); }catch(e){}
     var b=loadBank();
     if(!b||!b.parts){ if(!asFallback) status("No bank yet — run a search", true); return false; }
     lastLoc={lat:num(b.lat),lon:num(b.lon)};
@@ -5462,7 +5584,7 @@ window.memeGetCanvas=memeGetCanvas;
   }
 
   function geoGps(){
-    status("Requesting GPS… bank kept until new results land");
+    status("Requesting GPS… history retained land");
     if(!navigator.geolocation){ status("GPS unavailable — IP fallback", true); return geoIp(); }
     navigator.geolocation.getCurrentPosition(function(pos){
       var lat=pos.coords.latitude, lon=pos.coords.longitude;
@@ -5491,6 +5613,7 @@ window.memeGetCanvas=memeGetCanvas;
         var pins=loadPins();
         pins.splice(+btn.getAttribute("data-unpin"),1);
         savePins(pins); renderPins();
+    try{ renderHistory(); }catch(e){}
       };
     });
   }
@@ -5530,6 +5653,8 @@ window.memeGetCanvas=memeGetCanvas;
       var g=loadStoredGps(); if(g) return loadAt(g.lat, g.lon, "Refresh · saved GPS");
       geoIp();
     };
+    if($("nd-hist-clear")) $("nd-hist-clear").onclick = clearHistory;
+    if($("nd-hist-export")) $("nd-hist-export").onclick = exportHist;
     if($("nd-btn-bank")) $("nd-btn-bank").onclick = function(){ if(!showBank(false)) status("No bank yet", true); };
     var row=$("nd-cat-row");
     if(row) row.querySelectorAll(".nd-cat[data-q]").forEach(function(btn){
@@ -5569,6 +5694,7 @@ window.memeGetCanvas=memeGetCanvas;
   else boot();
   w.ClarityNotesDirectory = { reload: bootLocate, geoIp: geoIp, geoGps: geoGps, showBank: showBank, ver: VER };
 })(window, document);
+
 </script>
 <!-- CASTLE: notes-local-directory END -->
 
