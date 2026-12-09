@@ -1,0 +1,12 @@
+{
+  "seal": "BUILD_SEAL",
+  "build": "CM-BANNER-SALAH2",
+  "status": "GREEN",
+  "root_cause": "Owner loadSalah() at boot + setTimeout 5s fell back to Makkah/Madinah when GPS denied, overwriting IP city timings. City label could stick from harden while list times came from owner Makkah fetch.",
+  "fix": [
+    "Owner loadSalah: saved GPS → IP → geo → Edmonton → Makkah last resort only",
+    "Removed delayed loadSalah at 5s (temps only)",
+    "Method aligned to ISNA method=2",
+    "Harden v2 reclaimIfStolen re-applies authority times if list diverges"
+  ]
+}
