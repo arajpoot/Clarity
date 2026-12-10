@@ -4121,6 +4121,27 @@ try {
   reassertPaint();
   setTimeout(ensureStubs, 400); setTimeout(reassertPaint, 500);
   setTimeout(ensureStubs, 1200); setTimeout(reassertPaint, 1300);
+  
+  /* RESTORE_PAINT_CORE */
+  function restorePaintCore() {
+    try {
+      var core = w.__memeDrawCore || w.__clarityMemeDraw;
+      if (typeof core === "function") {
+        w.memeDraw = core;
+      }
+    } catch (e) {}
+  }
+  restorePaintCore();
+  setTimeout(restorePaintCore, 300);
+  setTimeout(restorePaintCore, 1000);
+  setTimeout(restorePaintCore, 2500);
+  try {
+    d.addEventListener("clarity:tab-mounted", function () {
+      setTimeout(restorePaintCore, 50);
+      setTimeout(restorePaintCore, 400);
+    });
+  } catch (e) {}
+
   status("Bridge v3 ready");
 })(window, document);
 
@@ -5327,29 +5348,13 @@ try {
 
   /* Patch draw to use lineHeight if original reads fixed lh - soft: set on state only;
      many draws use size*1.25 — monkey after ensure */
-  var _draw = null;
   function hookDraw(){
+    /* DISABLED: never replace memeDraw — only restore core if lost */
     try {
-      var core = w.__memeDrawCore || w.__clarityMemeDraw || w.memeDraw;
-      if (typeof core !== "function") return;
-      if (core.__lhHooked) { w.memeDraw = core; return; }
-      _draw = core;
-      var wrapped = function(){
-        try {
-          var lh = (w.memeState && w.memeState.lineHeight) || 1.25;
-          w.__memeLineHeight = lh;
-        } catch(e){}
-        try {
-          return _draw.apply(this, arguments);
-        } catch(e2) {
-          try { if (w.__memeDrawCore) return w.__memeDrawCore.apply(this, arguments); } catch(e3){}
-        }
-      };
-      wrapped.__lhHooked = true;
-      w.memeDraw = wrapped;
-      /* never lose core */
-      if (!w.__memeDrawCore) w.__memeDrawCore = _draw;
-    } catch(e){}
+      if (typeof w.__memeDrawCore === "function") {
+        w.memeDraw = w.__memeDrawCore;
+      }
+    } catch (e) {}
   }
 
   function wikiSearch(q){
