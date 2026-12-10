@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-CLARITY-MEME-MODEL1">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-CLARITY-MEME-MODEL2">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -8167,32 +8167,22 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 
 
 <script id="notes-clarity-meme-model-v1">
-/*! ClarityMeme model layer · event policy · sealed API · Proxy state + rAF paint
- * App-wide pattern prototype. Does NOT strip core engine. Educational only — not a fatwa.
- * BUILD_SEAL · CM-NOTES-CLARITY-MEME-MODEL1
+/*! ClarityMeme model v2 · hardened foundation · app-wide template
+ * (1) Event policy matrix  (2) Sealed ClarityMeme API  (3) Proxy state + rAF paint
+ * Non-destructive. Educational only — not a fatwa.
+ * BUILD_SEAL · CM-NOTES-CLARITY-MEME-MODEL2
  */
 (function (w, d) {
   "use strict";
-  var VER = "20261210MODEL1";
-  if (w.__CLARITY_MEME_MODEL__ === VER) return;
+  var VER = "20261210MODEL2";
   w.__CLARITY_MEME_MODEL__ = VER;
 
-  /* ============================================================
-   * (1) EVENT POLICY MATRIX — whole #meme-section
-   * ============================================================
-   * classify(target) → policy key
-   * policies:
-   *   form   — select/input/textarea/label in options rail → never capture-stop
-   *   action — BG chips, Surprise, scene pills → capture + single-flight owner
-   *   urdu   — urdu section buttons → bubble ok, no section-level steal if sealed
-   *   nav    — ignore (let browser work)
-   *   default— ignore at section capture
-   */
+  /* ---------- (1) Policy matrix ---------- */
   var POLICY = {
     form:   { captureHandle: false, stop: false, prevent: false },
     action: { captureHandle: true,  stop: true,  prevent: true  },
     urdu:   { captureHandle: true,  stop: true,  prevent: true  },
-    export: { captureHandle: true,  stop: true,  prevent: false },
+    export: { captureHandle: true,  stop: false, prevent: false },
     ignore: { captureHandle: false, stop: false, prevent: false }
   };
 
@@ -8200,7 +8190,10 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
     if (!el || !el.closest) return "ignore";
     if (el.closest("#meme-format-dock, #meme-line-sizes, [data-meme-rail='options'], [data-notes-section='meme-options-rail']"))
       return "form";
-    if (el.closest("select, option, input, textarea, label"))
+    if (el.closest("select, option, input, textarea"))
+      return "form";
+    /* label only form if for control / inside dock */
+    if (el.closest("label") && el.closest("#meme-format-dock, #meme-line-sizes, .meme-dock-row"))
       return "form";
     if (el.closest("#meme-export-actions, #meme-hard-png, #meme-hard-png-export"))
       return "export";
@@ -8208,16 +8201,12 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
       return "urdu";
     if (el.closest("#meme-btn-surprise, #meme-bg-top-rail, .meme-scene-rail, .meme-scene-chip, .nfc-chip, [data-wiki-q], [data-nfc-bg]"))
       return "action";
-    if (el.closest("button.meme-scene-chip, button.btn-soft, button.btn-secondary, button.btn")) {
-      /* toolbar / source desk inside meme-section */
-      if (el.closest("#meme-section")) return "action";
-    }
+    if (el.closest("#meme-section button"))
+      return "action";
     return "ignore";
   }
 
-  /* ============================================================
-   * (3) Proxy memeState + single rAF paint
-   * ============================================================ */
+  /* ---------- (3) Proxy + rAF ---------- */
   var paintScheduled = false;
   var paintFromProxy = true;
 
@@ -8228,9 +8217,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
     var raf = w.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
     raf(function () {
       paintScheduled = false;
-      try {
-        if (typeof w.memeDraw === "function") w.memeDraw();
-      } catch (e) {}
+      try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch (e) {}
     });
   }
 
@@ -8241,7 +8228,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
     } catch (e) {}
     if (!raw) {
       raw = {
-        vignette: 0.28, ratio: "16:9", grade: "none", img: null,
+        ratio: "16:9", grade: "none", img: null,
         top: "", mid: "", bottom: "",
         fontSize: 36, topSize: 36, midSize: 36, bottomSize: 30, outline: 4,
         topY: 0.16, midY: 0.48, bottomY: 0.80, style: "outline"
@@ -8251,107 +8238,76 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 
     var proxy = new Proxy(raw, {
       set: function (target, key, value) {
+        if (key === "__isClarityProxy") return true;
         if (target[key] === value) return true;
         target[key] = value;
-        if (key !== "__isClarityProxy") schedulePaint();
+        schedulePaint();
         return true;
       },
       get: function (target, key) {
         if (key === "__isClarityProxy") return true;
-        return target[key];
+        var v = target[key];
+        return typeof v === "function" ? v.bind(target) : v;
       }
     });
-
-    try {
-      w.memeState = proxy;
-    } catch (e) {
-      try {
-        Object.defineProperty(w, "memeState", {
-          configurable: true,
-          enumerable: true,
-          get: function () { return proxy; },
-          set: function (v) {
-            if (v && typeof v === "object" && !v.__isClarityProxy) {
-              Object.keys(v).forEach(function (k) { proxy[k] = v[k]; });
-            }
-          }
-        });
-      } catch (e2) {}
-    }
+    try { w.memeState = proxy; } catch (e) {}
     return proxy;
   }
 
-  /* ============================================================
-   * (2) Sealed public API — ClarityMeme
-   * ============================================================ */
-  function apiPaint(immediate) {
-    if (immediate) {
-      paintScheduled = false;
-      try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch (e) {}
-      return;
-    }
-    schedulePaint();
-  }
-
-  function apiSurprise() {
+  /* ---------- helpers ---------- */
+  function call(name) {
+    var args = [].slice.call(arguments, 1);
     try {
-      if (typeof w.memeSurpriseMe === "function") return w.memeSurpriseMe();
+      var fn = w[name];
+      if (typeof fn === "function") return fn.apply(w, args);
     } catch (e) {}
+    return null;
   }
 
-  function apiFetchBg(kind) {
-    try {
-      if (typeof w.memeFetchBg === "function") return w.memeFetchBg(kind);
-      if (w.ClarityMemeBgEngine && typeof w.ClarityMemeBgEngine.fetchKind === "function")
-        return w.ClarityMemeBgEngine.fetchKind(kind);
-    } catch (e) {}
+  function take(ev, pol) {
+    if (pol.prevent && ev.preventDefault) ev.preventDefault();
+    if (pol.stop && ev.stopPropagation) ev.stopPropagation();
+    /* Prefer stopPropagation over stopImmediate so options-rail / seal can coexist */
   }
 
-  function apiWiki(q) {
-    try {
-      if (typeof w.memeWikiBg === "function") return w.memeWikiBg(q);
-      if (w.ClarityMemeBgEngine && typeof w.ClarityMemeBgEngine.fetchWiki === "function")
-        return w.ClarityMemeBgEngine.fetchWiki(q);
-    } catch (e) {}
-  }
-
-  function apiSetRatio(r) {
-    try {
-      if (typeof w.memeSetRatio === "function") w.memeSetRatio(r);
-      else {
-        var s = ensureStateProxy();
-        s.ratio = r || "16:9";
-      }
-    } catch (e) {}
-  }
-
-  function apiSetPlatform(v) {
-    try {
-      if (typeof w.memeSetPlatform === "function") w.memeSetPlatform(v);
-      else apiSetRatio(v);
-    } catch (e) {}
-  }
-
+  /* ---------- (2) Sealed API ---------- */
   var ClarityMeme = {
     ver: VER,
     policy: POLICY,
     classify: classify,
-    paint: apiPaint,
-    surprise: apiSurprise,
-    fetchBg: apiFetchBg,
-    wiki: apiWiki,
-    setRatio: apiSetRatio,
-    setPlatform: apiSetPlatform,
+    paint: function (immediate) {
+      if (immediate) {
+        paintScheduled = false;
+        try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch (e) {}
+        return;
+      }
+      schedulePaint();
+    },
+    surprise: function () { return call("memeSurpriseMe"); },
+    fetchBg: function (kind) {
+      if (typeof w.memeFetchBg === "function") return w.memeFetchBg(kind);
+      if (w.ClarityMemeBgEngine && w.ClarityMemeBgEngine.fetchKind)
+        return w.ClarityMemeBgEngine.fetchKind(kind);
+    },
+    wiki: function (q) {
+      if (typeof w.memeWikiBg === "function") return w.memeWikiBg(q);
+      if (w.ClarityMemeBgEngine && w.ClarityMemeBgEngine.fetchWiki)
+        return w.ClarityMemeBgEngine.fetchWiki(q);
+    },
+    setRatio: function (r) {
+      if (typeof w.memeSetRatio === "function") w.memeSetRatio(r);
+      else ensureStateProxy().ratio = r || "16:9";
+    },
+    setPlatform: function (v) {
+      if (typeof w.memeSetPlatform === "function") w.memeSetPlatform(v);
+      else ClarityMeme.setRatio(v);
+    },
     schedulePaint: schedulePaint,
     get state() { return ensureStateProxy(); },
-    /** Pause proxy auto-paint during bulk assigns */
     batch: function (fn) {
       paintFromProxy = false;
       try { fn(ensureStateProxy()); }
-      finally {
-        paintFromProxy = true;
-        schedulePaint();
-      }
+      finally { paintFromProxy = true; schedulePaint(); }
     }
   };
 
@@ -8360,107 +8316,155 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
       configurable: true,
       enumerable: true,
       get: function () { return ClarityMeme; },
-      set: function () { /* sealed */ }
+      set: function () {}
     });
-  } catch (e) {
-    w.ClarityMeme = ClarityMeme;
-  }
+  } catch (e) { w.ClarityMeme = ClarityMeme; }
 
-  /* ============================================================
-   * Section-level event dispatcher (policy-aware)
-   * ============================================================ */
+  /* ---------- Foundation export for next tabs ---------- */
+  w.ClarityTabModel = {
+    ver: VER,
+    createPolicy: function (map) { return map || POLICY; },
+    createStateProxy: function (raw, onChange) {
+      raw = raw || {};
+      if (raw.__isClarityProxy) return raw;
+      return new Proxy(raw, {
+        set: function (t, k, v) {
+          if (t[k] === v) return true;
+          t[k] = v;
+          if (typeof onChange === "function") onChange(k, v, t);
+          return true;
+        },
+        get: function (t, k) {
+          if (k === "__isClarityProxy") return true;
+          return t[k];
+        }
+      });
+    },
+    raf: function (fn) {
+      var scheduled = false;
+      return function () {
+        if (scheduled) return;
+        scheduled = true;
+        var raf = w.requestAnimationFrame || function (cb) { setTimeout(cb, 16); };
+        raf(function () { scheduled = false; try { fn(); } catch (e) {} });
+      };
+    },
+    sealApi: function (name, api) {
+      try {
+        Object.defineProperty(w, name, {
+          configurable: true, enumerable: true,
+          get: function () { return api; },
+          set: function () {}
+        });
+      } catch (e) { w[name] = api; }
+      return api;
+    },
+    bindRoot: function (rootSel, classifier, handler, useCapture) {
+      var root = typeof rootSel === "string" ? d.querySelector(rootSel) : rootSel;
+      if (!root || root.__clarityTabBound) return root;
+      root.__clarityTabBound = true;
+      root.addEventListener("click", function (ev) {
+        if (!ev.target || !root.contains(ev.target)) return;
+        var kind = classifier(ev.target);
+        handler(ev, kind);
+      }, useCapture !== false);
+      return root;
+    }
+  };
+
+  /* ---------- Policy-aware dispatcher ---------- */
   function onSectionCapture(ev) {
     var root = d.getElementById("meme-section");
     if (!root || !ev.target || !root.contains(ev.target)) return;
 
     var kind = classify(ev.target);
     var pol = POLICY[kind] || POLICY.ignore;
-    if (!pol.captureHandle) return; /* form/ignore: let native + options-rail own it */
+    if (!pol.captureHandle) return;
 
     var btn = ev.target.closest
       ? ev.target.closest("button, .meme-scene-chip, .nfc-chip, [data-wiki-q], [data-nfc-bg], a")
       : null;
     if (!btn) return;
 
+    var lab = (btn.textContent || "").replace(/\s+/g, " ").trim();
+
     /* Surprise */
-    if (btn.id === "meme-btn-surprise" || /Surprise me/i.test(btn.textContent || "")) {
-      if (pol.prevent && ev.preventDefault) ev.preventDefault();
-      if (pol.stop && ev.stopPropagation) ev.stopPropagation();
-      if (pol.stop && ev.stopImmediatePropagation) ev.stopImmediatePropagation();
-      apiSurprise();
+    if (btn.id === "meme-btn-surprise" || /Surprise me/i.test(lab)) {
+      take(ev, pol);
+      ClarityMeme.surprise();
+      return;
+    }
+
+    /* Urdu / night quote — never treat as BG "night" */
+    if (kind === "urdu" || /Night quote/i.test(lab) || /صبح بخیر|شب بخیر|سلام/.test(lab)) {
+      take(ev, pol);
+      if (/Night quote/i.test(lab)) { call("memeNightQuote"); return; }
+      if (/صبح بخیر/.test(lab)) { call("memeUrduMorningGreeting"); return; }
+      if (/شب بخیر/.test(lab)) { call("memeUrduEveningGreeting"); return; }
+      if (/^سلام$/.test(lab) || /Salam/i.test(lab)) { call("memeUrduSalamGreeting"); return; }
+      if (/Next du/i.test(lab)) { call("memeFetchUrduDua"); return; }
+      if (/Apply du/i.test(lab)) { call("memeApplyUrduDua"); return; }
       return;
     }
 
     var wq = btn.getAttribute("data-wiki-q");
-    if (wq) {
-      if (pol.prevent) ev.preventDefault();
-      if (pol.stop) { ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); }
-      apiWiki(wq);
-      return;
-    }
+    if (wq) { take(ev, pol); ClarityMeme.wiki(wq); return; }
+
     var nfc = btn.getAttribute("data-nfc-bg");
     if (nfc) {
-      if (pol.prevent) ev.preventDefault();
-      if (pol.stop) { ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); }
-      apiFetchBg(nfc === "spirit" ? "spirit" : nfc);
-      return;
-    }
-    var oc = btn.getAttribute("onclick") || "";
-    var m = oc.match(/memeFetchBg\(\s*['"]([\w]+)['"]\s*\)/);
-    if (m) {
-      if (pol.prevent) ev.preventDefault();
-      if (pol.stop) { ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); }
-      apiFetchBg(m[1]);
+      take(ev, pol);
+      ClarityMeme.fetchBg(nfc === "spirit" ? "spirit" : nfc);
       return;
     }
 
-    var lab = (btn.textContent || "").replace(/\s+/g, " ").trim();
-    var kindMap = [
-      [/\bNature\b/i, "nature"], [/\bFlowers\b/i, "flowers"], [/\bHoly\b/i, "holy"],
-      [/Spiritual/i, "spirit"], [/\bNight\b/i, "night"], [/\bWater\b/i, "water"],
-      [/Dynamic/i, "dynamic"], [/\bBlank\b/i, "blank"]
-    ];
+    var oc = btn.getAttribute("onclick") || "";
+    var m = oc.match(/memeFetchBg\(\s*['"]([\w]+)['"]\s*\)/);
+    if (m) { take(ev, pol); ClarityMeme.fetchBg(m[1]); return; }
+    if (/memeShowBlankPalette/.test(oc)) { take(ev, pol); ClarityMeme.fetchBg("blank"); return; }
+
+    /* Wiki labels */
     if (/Wiki/i.test(lab)) {
-      if (/mosques/i.test(lab)) { if (pol.stop) { ev.preventDefault(); ev.stopPropagation(); } apiWiki("mosque architecture"); return; }
-      if (/geometry/i.test(lab)) { if (pol.stop) { ev.preventDefault(); ev.stopPropagation(); } apiWiki("Islamic geometric pattern"); return; }
-      if (/landscape/i.test(lab)) { if (pol.stop) { ev.preventDefault(); ev.stopPropagation(); } apiWiki("nature landscape mountains"); return; }
-      if (/Ḥaramayn|Haramayn/i.test(lab)) { if (pol.stop) { ev.preventDefault(); ev.stopPropagation(); } apiWiki("Kaaba Masjid al-Haram"); return; }
-      if (/manuscript/i.test(lab)) { if (pol.stop) { ev.preventDefault(); ev.stopPropagation(); } apiWiki("Arabic calligraphy manuscript"); return; }
-      if (/night/i.test(lab)) { if (pol.stop) { ev.preventDefault(); ev.stopPropagation(); } apiWiki("starry night sky milky way"); return; }
+      take(ev, pol);
+      if (/mosques/i.test(lab)) ClarityMeme.wiki("mosque architecture");
+      else if (/geometry/i.test(lab)) ClarityMeme.wiki("Islamic geometric pattern");
+      else if (/landscape/i.test(lab)) ClarityMeme.wiki("nature landscape mountains");
+      else if (/Ḥaramayn|Haramayn/i.test(lab)) ClarityMeme.wiki("Kaaba Masjid al-Haram");
+      else if (/manuscript/i.test(lab)) ClarityMeme.wiki("Arabic calligraphy manuscript");
+      else if (/night/i.test(lab)) ClarityMeme.wiki("starry night sky milky way");
+      return;
     }
-    for (var i = 0; i < kindMap.length; i++) {
-      if (kindMap[i][0].test(lab) && !/Wiki|quote/i.test(lab)) {
-        if (pol.prevent) ev.preventDefault();
-        if (pol.stop) { ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); }
-        apiFetchBg(kindMap[i][1]);
-        return;
-      }
-    }
+
+    /* BG scene labels — exclude "Night quote" already handled */
+    if (/\bNature\b/i.test(lab)) { take(ev, pol); ClarityMeme.fetchBg("nature"); return; }
+    if (/Flowers/i.test(lab)) { take(ev, pol); ClarityMeme.fetchBg("flowers"); return; }
+    if (/\bHoly\b/i.test(lab)) { take(ev, pol); ClarityMeme.fetchBg("holy"); return; }
+    if (/Spiritual/i.test(lab)) { take(ev, pol); ClarityMeme.fetchBg("spirit"); return; }
+    if (/\bNight\b/i.test(lab) && !/quote/i.test(lab)) { take(ev, pol); ClarityMeme.fetchBg("night"); return; }
+    if (/Water/i.test(lab)) { take(ev, pol); ClarityMeme.fetchBg("water"); return; }
+    if (/Dynamic/i.test(lab)) { take(ev, pol); ClarityMeme.fetchBg("dynamic"); return; }
+    if (/\bBlank\b/i.test(lab)) { take(ev, pol); ClarityMeme.fetchBg("blank"); return; }
   }
 
   function boot() {
     ensureStateProxy();
     var root = d.getElementById("meme-section");
-    if (root && !root.__clarityMemePolicy) {
-      root.__clarityMemePolicy = true;
+    if (root && !root.__clarityMemePolicyV2) {
+      root.__clarityMemePolicyV2 = true;
       root.addEventListener("click", onSectionCapture, true);
     }
     try {
       var st = d.getElementById("meme-bg-engine-status");
-      if (st && !st.dataset.model) {
-        st.dataset.model = "1";
-        st.textContent = (st.textContent ? st.textContent + " · " : "") + "ClarityMeme " + VER;
-      }
+      if (st) st.textContent = "ClarityMeme " + VER + " · policy+proxy";
     } catch (e) {}
   }
 
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  setTimeout(boot, 300);
-  setTimeout(boot, 1200);
+  setTimeout(boot, 350);
+  setTimeout(boot, 1400);
   d.addEventListener("clarity:tab-mounted", function (ev) {
     var tab = (ev.detail && ev.detail.tab) || "";
-    if (!tab || tab === "notes") setTimeout(boot, 80);
+    if (!tab || tab === "notes") setTimeout(boot, 90);
   });
 })(window, document);
 </script>
