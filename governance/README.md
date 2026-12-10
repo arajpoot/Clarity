@@ -1,33 +1,29 @@
-# Clarity · `/docs/governance/`
+# Clarity Governance
 
-Standalone **governance contract** page. Does not touch Companion, Yawm, University, Amānah, or Craft.
+**Contract id:** `GOV-20261210`  
+**Canonical:** https://clarity-dawah.fyi/docs/governance/  
+**Machine-readable:** [GOVERNANCE.json](./GOVERNANCE.json)
 
-## Deploy (Cloudflare Pages / static host)
+## Binding
 
-Upload this folder as:
+Every upgrade and deploy is governed by this contract and must pass **BUILD_SEAL**.
+
+Room apps may be stricter; they may not be weaker.
+
+## Invoke
 
 ```
-docs/governance/index.html
+BUILD_SEAL
 ```
 
-Final URL: `https://clarity-dawah.fyi/docs/governance/`
+or: *Bismillāh · Build Seal*
 
-## Optional: link from docs hub
+## Script model (§M1)
 
-In `/docs/index.html` (docs orientation only — not a room app), add one list item:
+Reference: Companion Notes `ClarityMeme` / `ClarityTabModel`.
 
-```html
-<li><a href="/docs/governance/">Governance contract</a> — submission rules, sources, privacy, room boundaries</li>
-```
+1. Event policy matrix (`form` | `action` | `ignore`)
+2. Sealed public API
+3. Proxy state + single rAF paint
 
-## Optional: SEO discovery
-
-In `/docs/seo/` list, add:
-
-```html
-<li><a href="/docs/governance/">Governance contract</a></li>
-```
-
-## Purge
-
-After upload, purge Cloudflare cache for `/docs/*` and hard-refresh.
+Educational only — not a fatwa.
