@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-QUIET3">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-OPT-RAIL1">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -1514,7 +1514,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     </div>
 
     <!-- Format + text dock -->
-    <div class="meme-dock" id="meme-format-dock">
+    <div class="meme-dock" id="meme-format-dock" data-notes-section="meme-options-rail" data-upgrade-isolate="1" data-meme-rail="options">
       <div class="meme-dock-row" style="flex-wrap:wrap;gap:.4rem;align-items:center">
         <label style="font-size:.78rem;opacity:.9">Platform
           <select id="meme-platform" onchange="memeSetPlatform(this.value)" title="Media platform canvas">
@@ -1810,7 +1810,7 @@ label.meme-field{display:none!important}
       <!-- size row: outline · line gap · download -->
 
       
-    <div class="meme-dock-row meme-line-sizes" id="meme-line-sizes" style="flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0">
+    <div class="meme-dock-row meme-line-sizes" id="meme-line-sizes" data-notes-section="meme-line-sizes" data-upgrade-isolate="1" style="flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0">
       <span style="font-size:.72rem;font-weight:800;color:#e8d5a3">Line size</span>
       <label class="meme-size-label" style="font-size:.75rem">Top <span id="meme-size-top-val">42</span>
         <input type="range" id="meme-size-top" min="14" max="96" value="42" oninput="memeOnLineSize('top',this.value)">
@@ -8653,8 +8653,17 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
   function onClick(ev) {
     var root = d.getElementById("meme-section");
     if (!root) return;
-    var btn = ev.target && ev.target.closest &&
-      ev.target.closest("button, .meme-scene-chip, .nfc-chip, [data-wiki-q], [data-nfc-bg]");
+    var tgt = ev.target;
+    /* NEVER intercept options rail / form controls — same isolation as verse desk */
+    if (tgt && tgt.closest) {
+      if (tgt.closest("#meme-format-dock, #meme-line-sizes, #meme-export-actions, [data-meme-rail=\"options\"], select, option, input, textarea, label.meme-size-label, .meme-dock-row select, .meme-dock-row input")) {
+        return;
+      }
+      var tag = (tgt.tagName || "").toUpperCase();
+      if (tag === "SELECT" || tag === "OPTION" || tag === "INPUT" || tag === "TEXTAREA") return;
+    }
+    var btn = tgt && tgt.closest &&
+      tgt.closest("button, .meme-scene-chip, .nfc-chip, [data-wiki-q], [data-nfc-bg]");
     if (!btn || !root.contains(btn)) return;
     if (btn.tagName === "SELECT" || btn.tagName === "INPUT") return;
 
@@ -8725,121 +8734,240 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 </style>
 
 <script id="notes-meme-options-rail-v1">
-/*! Options rail + Urdu exports · safe wrappers · BUILD_SEAL QUIET3 */
+/*! Meme options rail · isolated · fortified · no capture interference · BUILD_SEAL */
 (function (w, d) {
   "use strict";
-  if (w.__NOTES_MEME_OPTIONS_RAIL_V1__) return;
-  w.__NOTES_MEME_OPTIONS_RAIL_V1__ = "20261210Q3";
+  w.__NOTES_MEME_OPTIONS_RAIL_V1__ = "20261210Q4";
 
   function paint() {
     try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch (e) {}
   }
 
-  function exportFns() {
-    var names = [
-      "memeSetPlatform", "memeSetRatio", "memeSetGrade", "memeSetStyle", "memeSetFont",
-      "memeOnSize", "memeOnOutline", "memeOnLineHeight", "memeOnLineSize",
-      "memeAutoScaleText", "memeCanvasScale", "memeScaleAllSizes",
-      "memeUrduMorningGreeting", "memeUrduEveningGreeting", "memeUrduSalamGreeting",
-      "memeNightQuote", "memeFetchUrduDua", "memeApplyUrduDua",
-      "memeSharePng", "memeCopyPng", "memeDownload", "memeFetchBg", "memeSurpriseMe"
-    ];
-    names.forEach(function (n) {
+  function pickFn() {
+    var names = [].slice.call(arguments);
+    for (var i = 0; i < names.length; i++) {
+      var n = names[i];
+      if (typeof w[n] === "function") return w[n];
       try {
-        if (typeof w[n] !== "function") {
-          var g = null;
-          try { g = eval("typeof " + n + "!=='undefined'?" + n + ":null"); } catch (e) { g = null; }
-          if (typeof g === "function") w[n] = g;
+        if (typeof w[n] !== "function" && typeof eval === "function") {
+          /* avoid eval — use window only */
         }
       } catch (e) {}
+    }
+    return null;
+  }
+
+  function exportKnown() {
+    var map = {
+      memeSetPlatform: true, memeSetRatio: true, memeSetGrade: true,
+      memeSetStyle: true, memeSetFont: true, memeOnSize: true, memeOnOutline: true,
+      memeOnLineHeight: true, memeOnLineSize: true, memeAutoScaleText: true,
+      memeCanvasScale: true, memeScaleAllSizes: true, memeDraw: true
+    };
+    Object.keys(map).forEach(function (n) {
+      try {
+        if (typeof w[n] !== "function" && typeof this[n] === "function") w[n] = this[n];
+      } catch (e) {}
     });
+    /* full-engine functions are global in classic scripts */
+    try { if (typeof memeSetPlatform === "function") w.memeSetPlatform = memeSetPlatform; } catch (e) {}
+    try { if (typeof memeSetRatio === "function") w.memeSetRatio = memeSetRatio; } catch (e) {}
+    try { if (typeof memeSetGrade === "function") w.memeSetGrade = memeSetGrade; } catch (e) {}
+    try { if (typeof memeSetStyle === "function") w.memeSetStyle = memeSetStyle; } catch (e) {}
+    try { if (typeof memeSetFont === "function") w.memeSetFont = memeSetFont; } catch (e) {}
+    try { if (typeof memeOnSize === "function") w.memeOnSize = memeOnSize; } catch (e) {}
+    try { if (typeof memeOnOutline === "function") w.memeOnOutline = memeOnOutline; } catch (e) {}
+    try { if (typeof memeOnLineHeight === "function") w.memeOnLineHeight = memeOnLineHeight; } catch (e) {}
+    try { if (typeof memeOnLineSize === "function") w.memeOnLineSize = memeOnLineSize; } catch (e) {}
+    try { if (typeof memeAutoScaleText === "function") w.memeAutoScaleText = memeAutoScaleText; } catch (e) {}
+    try { if (typeof memeCanvasScale === "function") w.memeCanvasScale = memeCanvasScale; } catch (e) {}
+    try { if (typeof memeScaleAllSizes === "function") w.memeScaleAllSizes = memeScaleAllSizes; } catch (e) {}
   }
 
-  function safeWrap(name) {
-    var orig = w[name];
-    if (typeof orig !== "function" || orig.__safeWrapped) return;
-    w[name] = function () {
-      try {
-        return orig.apply(this, arguments);
-      } catch (e) {
+  function safeCall(fn, arg) {
+    if (typeof fn !== "function") return;
+    try { fn(arg); } catch (e) { try { paint(); } catch (e2) {} }
+  }
+
+  function bindDock() {
+    var dock = d.getElementById("meme-format-dock");
+    if (!dock) return;
+
+    /* Stop parent capture handlers from seeing dock events */
+    function stopNoise(ev) {
+      if (ev.stopPropagation) ev.stopPropagation();
+      /* do NOT stopImmediatePropagation on the dock itself for change events */
+    }
+    if (!dock.__railNoiseStop) {
+      dock.__railNoiseStop = true;
+      ["mousedown", "mouseup", "touchstart", "touchend", "click"].forEach(function (type) {
+        dock.addEventListener(type, function (ev) {
+          /* allow default select behavior; only stop bubble to meme-section capture siblings after us */
+          if (ev.stopPropagation) ev.stopPropagation();
+        }, true);
+      });
+    }
+
+    function wireSelect(id, apply) {
+      var el = d.getElementById(id);
+      if (!el || el.__railHard) return;
+      el.__railHard = true;
+      /* remove brittle inline onchange interference by owning the handler */
+      el.onchange = null;
+      el.addEventListener("change", function (ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        exportKnown();
+        try {
+          apply(el.value);
+        } catch (e) {}
         try { paint(); } catch (e2) {}
-        return null;
-      }
-    };
-    w[name].__safeWrapped = true;
-  }
+      });
+      /* mobile: focus should open native picker */
+      el.addEventListener("mousedown", function (ev) {
+        if (ev.stopPropagation) ev.stopPropagation();
+      }, true);
+      el.addEventListener("click", function (ev) {
+        if (ev.stopPropagation) ev.stopPropagation();
+      }, true);
+    }
 
-  function bindSelect(id, fnName) {
-    var el = d.getElementById(id);
-    if (!el) return;
-    el.onchange = function () {
-      try {
-        exportFns();
-        var fn = w[fnName];
-        if (typeof fn === "function") fn(el.value);
-        paint();
-      } catch (e) {
+    wireSelect("meme-platform", function (v) {
+      exportKnown();
+      if (typeof w.memeSetPlatform === "function") w.memeSetPlatform(v);
+      else if (typeof w.memeSetRatio === "function") w.memeSetRatio(v);
+      else {
+        w.memeState = w.memeState || {};
+        w.memeState.ratio = v;
+      }
+    });
+    wireSelect("meme-ratio", function (v) {
+      exportKnown();
+      if (typeof w.memeSetRatio === "function") w.memeSetRatio(v);
+      else {
+        w.memeState = w.memeState || {};
+        w.memeState.ratio = v;
+      }
+    });
+    wireSelect("meme-grade", function (v) {
+      exportKnown();
+      if (typeof w.memeSetGrade === "function") w.memeSetGrade(v);
+      else { w.memeState = w.memeState || {}; w.memeState.grade = v; }
+    });
+    wireSelect("meme-style", function (v) {
+      exportKnown();
+      if (typeof w.memeSetStyle === "function") w.memeSetStyle(v);
+      else { w.memeState = w.memeState || {}; w.memeState.style = v; }
+    });
+    wireSelect("meme-font", function (v) {
+      exportKnown();
+      if (typeof w.memeSetFont === "function") w.memeSetFont(v);
+      else { w.memeState = w.memeState || {}; w.memeState.font = v; }
+    });
+
+    function wireRange(id, apply) {
+      var el = d.getElementById(id);
+      if (!el || el.__railHard) return;
+      el.__railHard = true;
+      el.oninput = null;
+      el.addEventListener("input", function (ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        exportKnown();
+        try { apply(el.value); } catch (e) {}
         try { paint(); } catch (e2) {}
+      });
+      el.addEventListener("click", function (ev) {
+        if (ev.stopPropagation) ev.stopPropagation();
+      }, true);
+    }
+
+    wireRange("meme-size", function (v) {
+      if (typeof w.memeOnSize === "function") w.memeOnSize(v);
+      else {
+        w.memeState = w.memeState || {};
+        var n = parseInt(v, 10) || 36;
+        w.memeState.fontSize = n; w.memeState.topSize = n; w.memeState.midSize = n; w.memeState.bottomSize = n;
       }
-    };
-  }
-
-  function bindRange(id, fnName) {
-    var el = d.getElementById(id);
-    if (!el) return;
-    el.oninput = function () {
-      try {
-        exportFns();
-        var fn = w[fnName];
-        if (typeof fn === "function") fn(el.value);
-        paint();
-      } catch (e) {
-        try { paint(); } catch (e2) {}
-      }
-    };
-  }
-
-  function boot() {
-    exportFns();
-    ["memeSetPlatform", "memeSetRatio", "memeSetGrade", "memeSetStyle", "memeSetFont",
-     "memeOnSize", "memeOnOutline", "memeUrduMorningGreeting", "memeNightQuote",
-     "memeSharePng", "memeCopyPng"].forEach(safeWrap);
-
-    bindSelect("meme-platform", "memeSetPlatform");
-    bindSelect("meme-ratio", "memeSetRatio");
-    bindSelect("meme-grade", "memeSetGrade");
-    bindSelect("meme-style", "memeSetStyle");
-    bindSelect("meme-font", "memeSetFont");
-    bindRange("meme-size", "memeOnSize");
-    bindRange("meme-outline", "memeOnOutline");
-    bindRange("meme-line-height", "memeOnLineHeight");
-    bindRange("meme-canvas-scale", "memeCanvasScale");
+    });
+    wireRange("meme-outline", function (v) {
+      if (typeof w.memeOnOutline === "function") w.memeOnOutline(v);
+      else { w.memeState = w.memeState || {}; w.memeState.outline = parseInt(v, 10) || 4; }
+    });
+    wireRange("meme-line-height", function (v) {
+      if (typeof w.memeOnLineHeight === "function") w.memeOnLineHeight(v);
+    });
+    wireRange("meme-canvas-scale", function (v) {
+      if (typeof w.memeCanvasScale === "function") w.memeCanvasScale(v);
+    });
 
     ["top", "mid", "bottom"].forEach(function (which) {
       var el = d.getElementById("meme-size-" + which);
-      if (!el) return;
-      el.oninput = function () {
+      if (!el || el.__railHard) return;
+      el.__railHard = true;
+      el.addEventListener("input", function (ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        exportKnown();
         try {
-          exportFns();
           if (typeof w.memeOnLineSize === "function") w.memeOnLineSize(which, el.value);
           else {
             w.memeState = w.memeState || {};
             w.memeState[which + "Size"] = parseInt(el.value, 10) || 36;
-            paint();
           }
+          paint();
         } catch (e) { paint(); }
-      };
+      });
     });
+
+    var auto = d.getElementById("meme-autoscale-btn");
+    if (auto && !auto.__railHard) {
+      auto.__railHard = true;
+      auto.addEventListener("click", function (ev) {
+        if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+        exportKnown();
+        try {
+          if (typeof w.memeAutoScaleText === "function") w.memeAutoScaleText();
+          paint();
+        } catch (e) {}
+      });
+    }
   }
 
+  function boot() {
+    exportKnown();
+    bindDock();
+  }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  setTimeout(boot, 300);
-  setTimeout(boot, 1200);
+  setTimeout(boot, 200);
+  setTimeout(boot, 900);
   d.addEventListener("clarity:tab-mounted", function (ev) {
     var tab = (ev.detail && ev.detail.tab) || "";
-    if (!tab || tab === "notes") setTimeout(boot, 100);
+    if (!tab || tab === "notes") setTimeout(boot, 80);
   });
 })(window, document);
 </script>
+<style id="notes-meme-options-rail-css">
+/* Isolated options rail — tappable selects (verse-desk style isolation) */
+#meme-format-dock[data-notes-section="meme-options-rail"],
+#meme-line-sizes {
+  position: relative !important;
+  z-index: 40 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  isolation: isolate;
+}
+#meme-format-dock select,
+#meme-format-dock input,
+#meme-format-dock button,
+#meme-line-sizes input,
+#meme-line-sizes button {
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  position: relative;
+  z-index: 41;
+}
+#meme-format-dock select {
+  min-height: 2.1rem;
+  max-width: 100%;
+}
+</style>
 
