@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-QUIET2">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-QUIET3">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -1465,10 +1465,6 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <!-- Primary actions -->
   <div class="meme-toolbar meme-toolbar-primary">
     <button type="button" id="meme-btn-surprise" onclick="try{event.preventDefault();window.memeSurpriseMe&&window.memeSurpriseMe()}catch(e){}" title="Auto-generate">✨ Surprise me</button>
-    <button type="button" class="btn-soft" onclick="memeUrduMorningGreeting()" title="Subah Bakhair">🌸 صبح بخیر</button>
-    <button type="button" class="btn-soft" onclick="memeNightQuote()">🌙 Night quote</button>
-    <button type="button" class="btn-secondary" onclick="memeSharePng()">📤 Share</button>
-    <button type="button" class="btn-secondary" onclick="memeCopyPng()">📋 Copy</button>
   </div>
 
   <div class="meme-workbench">
@@ -1829,6 +1825,13 @@ label.meme-field{display:none!important}
       <button type="button" class="btn-soft" onclick="memeScaleAllSizes&&memeScaleAllSizes(0.9)" title="Shrink all lines">A−</button>
     </div>
 
+      
+    <div class="meme-dock-row" id="meme-export-actions" style="flex-wrap:wrap;gap:.4rem;margin:.35rem 0">
+      <button type="button" class="btn-secondary" onclick="try{window.memeSharePng?memeSharePng():null}catch(e){}">📤 Share</button>
+      <button type="button" class="btn-secondary" onclick="try{window.memeCopyPng?memeCopyPng():null}catch(e){}">📋 Copy</button>
+      <button type="button" class="btn primary" id="meme-hard-png-export" onclick="try{var f=window.memeDownload||window.ClarityNotesMemeDownload;if(f)f();else document.getElementById('meme-hard-png')&&document.getElementById('meme-hard-png').click()}catch(e){}">⬇ Download PNG</button>
+    </div>
+
       <p class="meme-wm-note" style="font-size:.75rem;color:var(--text-muted)">Watermark is baked into every PNG. <a href="https://clarity-dawah.fyi/" target="_blank" rel="noopener">Open site ↗</a></p>
 <!-- share moved to end of meme studio -->
 
@@ -1837,14 +1840,16 @@ label.meme-field{display:none!important}
   </div>
 
   <!-- Urdu greetings -->
-  <div class="meme-urdu-block" data-notes-section="urdu-rail" data-upgrade-isolate="1" style="margin-top:.75rem;padding-top:.65rem;border-top:1px solid var(--border)">
+  <div class="meme-urdu-block" id="meme-urdu-section" data-notes-section="urdu-rail" data-upgrade-isolate="1" style="margin-top:.75rem;padding-top:.65rem;border-top:1px solid var(--border)">
     <h3 style="margin:0 0 .35rem;font-size:1rem;color:var(--accent)">🌸 Urdu greetings &amp; duʿā</h3>
+    <p style="margin:0 0 .4rem;font-size:.78rem;opacity:.85">Morning / evening greetings, night quote, and Urdu duʿā — applied to the canvas above.</p>
     <div class="meme-cat-strip" style="display:flex;flex-wrap:wrap;gap:.35rem;margin:.35rem 0">
-      <button type="button" class="btn-soft" style="font-weight:700" onclick="memeUrduMorningGreeting()">صبح بخیر</button>
-      <button type="button" class="btn-secondary" onclick="memeUrduEveningGreeting()">شب بخیر</button>
-      <button type="button" class="btn-secondary" onclick="memeUrduSalamGreeting()">سلام</button>
-      <button type="button" class="btn-secondary" id="meme-urdu-fetch-btn" onclick="memeFetchUrduDua()">✨ Next duʿā</button>
-      <button type="button" class="btn-secondary" onclick="memeApplyUrduDua()">Apply duʿā</button>
+      <button type="button" class="btn-soft" style="font-weight:700" onclick="try{window.memeUrduMorningGreeting?memeUrduMorningGreeting():null}catch(e){}">🌸 صبح بخیر</button>
+      <button type="button" class="btn-secondary" onclick="try{window.memeUrduEveningGreeting?memeUrduEveningGreeting():null}catch(e){}">🌙 شب بخیر</button>
+      <button type="button" class="btn-secondary" onclick="try{window.memeUrduSalamGreeting?memeUrduSalamGreeting():null}catch(e){}">سلام</button>
+      <button type="button" class="btn-soft" onclick="try{window.memeNightQuote?memeNightQuote():null}catch(e){}">🌙 Night quote</button>
+      <button type="button" class="btn-secondary" id="meme-urdu-fetch-btn" onclick="try{window.memeFetchUrduDua?memeFetchUrduDua():null}catch(e){}">✨ Next duʿā</button>
+      <button type="button" class="btn-secondary" onclick="try{window.memeApplyUrduDua?memeApplyUrduDua():null}catch(e){}">Apply duʿā</button>
       <button type="button" class="btn-secondary" onclick="memeApplyUrduDua(true)">Duʿā + nature</button>
     </div>
     <div class="meme-urdu-preview" id="meme-urdu-preview"><div class="meme-urdu-empty">Tap صبح بخیر or Next duʿā.</div></div>
@@ -8718,4 +8723,123 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 #meme-bg-engine-status{font-size:.72rem;color:rgba(232,220,180,.88);margin:.2rem 0 .35rem}
 #meme-section #meme-canvas{min-height:200px}
 </style>
+
+<script id="notes-meme-options-rail-v1">
+/*! Options rail + Urdu exports · safe wrappers · BUILD_SEAL QUIET3 */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_OPTIONS_RAIL_V1__) return;
+  w.__NOTES_MEME_OPTIONS_RAIL_V1__ = "20261210Q3";
+
+  function paint() {
+    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch (e) {}
+  }
+
+  function exportFns() {
+    var names = [
+      "memeSetPlatform", "memeSetRatio", "memeSetGrade", "memeSetStyle", "memeSetFont",
+      "memeOnSize", "memeOnOutline", "memeOnLineHeight", "memeOnLineSize",
+      "memeAutoScaleText", "memeCanvasScale", "memeScaleAllSizes",
+      "memeUrduMorningGreeting", "memeUrduEveningGreeting", "memeUrduSalamGreeting",
+      "memeNightQuote", "memeFetchUrduDua", "memeApplyUrduDua",
+      "memeSharePng", "memeCopyPng", "memeDownload", "memeFetchBg", "memeSurpriseMe"
+    ];
+    names.forEach(function (n) {
+      try {
+        if (typeof w[n] !== "function") {
+          var g = null;
+          try { g = eval("typeof " + n + "!=='undefined'?" + n + ":null"); } catch (e) { g = null; }
+          if (typeof g === "function") w[n] = g;
+        }
+      } catch (e) {}
+    });
+  }
+
+  function safeWrap(name) {
+    var orig = w[name];
+    if (typeof orig !== "function" || orig.__safeWrapped) return;
+    w[name] = function () {
+      try {
+        return orig.apply(this, arguments);
+      } catch (e) {
+        try { paint(); } catch (e2) {}
+        return null;
+      }
+    };
+    w[name].__safeWrapped = true;
+  }
+
+  function bindSelect(id, fnName) {
+    var el = d.getElementById(id);
+    if (!el) return;
+    el.onchange = function () {
+      try {
+        exportFns();
+        var fn = w[fnName];
+        if (typeof fn === "function") fn(el.value);
+        paint();
+      } catch (e) {
+        try { paint(); } catch (e2) {}
+      }
+    };
+  }
+
+  function bindRange(id, fnName) {
+    var el = d.getElementById(id);
+    if (!el) return;
+    el.oninput = function () {
+      try {
+        exportFns();
+        var fn = w[fnName];
+        if (typeof fn === "function") fn(el.value);
+        paint();
+      } catch (e) {
+        try { paint(); } catch (e2) {}
+      }
+    };
+  }
+
+  function boot() {
+    exportFns();
+    ["memeSetPlatform", "memeSetRatio", "memeSetGrade", "memeSetStyle", "memeSetFont",
+     "memeOnSize", "memeOnOutline", "memeUrduMorningGreeting", "memeNightQuote",
+     "memeSharePng", "memeCopyPng"].forEach(safeWrap);
+
+    bindSelect("meme-platform", "memeSetPlatform");
+    bindSelect("meme-ratio", "memeSetRatio");
+    bindSelect("meme-grade", "memeSetGrade");
+    bindSelect("meme-style", "memeSetStyle");
+    bindSelect("meme-font", "memeSetFont");
+    bindRange("meme-size", "memeOnSize");
+    bindRange("meme-outline", "memeOnOutline");
+    bindRange("meme-line-height", "memeOnLineHeight");
+    bindRange("meme-canvas-scale", "memeCanvasScale");
+
+    ["top", "mid", "bottom"].forEach(function (which) {
+      var el = d.getElementById("meme-size-" + which);
+      if (!el) return;
+      el.oninput = function () {
+        try {
+          exportFns();
+          if (typeof w.memeOnLineSize === "function") w.memeOnLineSize(which, el.value);
+          else {
+            w.memeState = w.memeState || {};
+            w.memeState[which + "Size"] = parseInt(el.value, 10) || 36;
+            paint();
+          }
+        } catch (e) { paint(); }
+      };
+    });
+  }
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  setTimeout(boot, 300);
+  setTimeout(boot, 1200);
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = (ev.detail && ev.detail.tab) || "";
+    if (!tab || tab === "notes") setTimeout(boot, 100);
+  });
+})(window, document);
+</script>
 
