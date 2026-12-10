@@ -1610,19 +1610,16 @@ label.meme-field{display:none!important}
   </div>
 
   
-  <div 
-<style id="notes-ayah-desk-clean-css">
+  <style id="notes-ayah-desk-clean-css">
 #fd-verse-unit .edu-chip,
 #meme-section .edu-chip,
 #fd-verse-unit .fh-disc,
 #meme-source-desk-static .disc,
 #meme-section p.disc:not(#notes-tab-edu-footer){display:none!important}
-/* hide injected educational-source placeholders if any */
 #fd-verse-unit [data-edu-source],
 #meme-section .edu-source-panel{display:none!important}
 #fd-ref-input{font-size:.95rem!important;min-height:2.2rem}
 </style>
-
 <div id="fd-verse-unit" data-notes-section="ayah-desk" data-module="ayah-desk" aria-label="Ayah desk verse by number" data-upgrade-isolate="1" style="margin:.75rem 0 .9rem;padding:.75rem .85rem;border-radius:14px;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.22)">
     <strong style="font-size:.92rem;color:#e8d5a3">Āyah desk · verse by number</strong>
     <p style="font-size:.75rem;margin:.25rem 0 .5rem;opacity:.9">Qurʾān.com-style ref or sūrah / āyah · alquran.cloud · push to canvas.</p>
@@ -4271,7 +4268,7 @@ try {
         }
       }
       if (ay) ay.value = String(ayah);
-      if (refEl) { refEl.value = surah + ":" + ayah; try { localStorage.setItem("clarity.ayahDesk.ref", surah + ":" + ayah); } catch (eLS) {} }
+      if (refEl) { refEl.value = surah + ":" + ayah; try { if (window.__claritySaveAyahRef) window.__claritySaveAyahRef(surah + ":" + ayah); else localStorage.setItem("clarity.ayahDesk.ref", surah + ":" + ayah); } catch (eLS) {} }
     } catch (e) {}
   }
 
@@ -4879,56 +4876,62 @@ try {
 </script>
 
 <script id="notes-ayah-ref-stick-v1">
-/*! Ayah ref field stick · localStorage · educational only — not a fatwa */
+/*! Ayah ref stick v2 · value persists · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__NOTES_AYAH_REF_STICK__ === "1") return;
-  w.__NOTES_AYAH_REF_STICK__ = "1";
+  if (w.__NOTES_AYAH_REF_STICK__ === "2") return;
+  w.__NOTES_AYAH_REF_STICK__ = "2";
   var KEY = "clarity.ayahDesk.ref";
-  function $(id) { return d.getElementById(id); }
-  function load() {
+  function el() { return d.getElementById("fd-ref-input"); }
+  function save(v) {
     try {
-      var el = $("fd-ref-input");
-      if (!el) return;
-      var saved = localStorage.getItem(KEY);
-      if (saved && !el.value) el.value = saved;
-      else if (el.value) localStorage.setItem(KEY, el.value.trim());
-    } catch (e) {}
-  }
-  function save() {
-    try {
-      var el = $("fd-ref-input");
-      if (!el) return;
-      var v = (el.value || "").trim();
+      v = String(v || "").trim();
       if (v) localStorage.setItem(KEY, v);
     } catch (e) {}
   }
-  function bind() {
-    var el = $("fd-ref-input");
-    if (!el || el.__refStick) return;
-    el.__refStick = true;
-    el.addEventListener("input", save);
-    el.addEventListener("change", save);
-    el.addEventListener("blur", save);
-    /* prevent other handlers from wiping while typing */
-    el.addEventListener("keydown", function (ev) {
-      ev.stopPropagation();
-    });
+  function readSaved() {
+    try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; }
   }
-  load();
+  function apply(v) {
+    var input = el();
+    if (!input || !v) return;
+    if (input.value !== v) input.value = v;
+  }
+  function bind() {
+    var input = el();
+    if (!input) return;
+    if (!input.__stickV2) {
+      input.__stickV2 = true;
+      ["input", "change", "blur", "keyup"].forEach(function (ev) {
+        input.addEventListener(ev, function () { save(input.value); });
+      });
+      /* stop parent capture from treating typing as desk click */
+      input.addEventListener("keydown", function (ev) {
+        ev.stopPropagation();
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          save(input.value);
+          try {
+            if (w.clarityVerseDesk && typeof w.clarityVerseDesk.fetchRef === "function")
+              w.clarityVerseDesk.fetchRef();
+          } catch (e) {}
+        }
+      });
+      input.addEventListener("click", function (ev) { ev.stopPropagation(); });
+      input.addEventListener("focus", function (ev) { ev.stopPropagation(); });
+    }
+    var saved = readSaved();
+    if (saved) apply(saved);
+  }
   bind();
-  setTimeout(function () { load(); bind(); }, 400);
-  setTimeout(function () { load(); bind(); }, 1200);
+  [100, 400, 1000, 2000].forEach(function (t) { setTimeout(bind, t); });
   try {
     d.addEventListener("clarity:tab-mounted", function () {
-      setTimeout(function () { load(); bind(); }, 80);
+      [50, 300, 800].forEach(function (t) { setTimeout(bind, t); });
     });
   } catch (e) {}
-  /* when writeRef updates, also persist */
-  var _set = Object.getOwnPropertyDescriptor(w, "clarityVerseDesk");
-  try {
-    var origWrite = null;
-  } catch (e) {}
+  /* expose for fortify writeRef */
+  w.__claritySaveAyahRef = save;
 })(window, document);
 </script>
 
