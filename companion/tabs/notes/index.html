@@ -1612,8 +1612,8 @@ label.meme-field{display:none!important}
   </div>
 
   
-  <div id="fd-verse-unit" data-notes-section="meme-verse-unit" data-upgrade-isolate="1" style="margin:.75rem 0 .9rem;padding:.75rem .85rem;border-radius:14px;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.22)">
-    <strong style="font-size:.9rem;color:#e8d5a3">Verse by number · fetch &amp; display</strong>
+  <div id="fd-verse-unit" data-notes-section="ayah-desk" data-module="ayah-desk" aria-label="Ayah desk verse by number" data-upgrade-isolate="1" style="margin:.75rem 0 .9rem;padding:.75rem .85rem;border-radius:14px;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.22)">
+    <strong style="font-size:.92rem;color:#e8d5a3">Āyah desk · verse by number</strong>
     <p style="font-size:.75rem;margin:.25rem 0 .5rem;opacity:.9">Qurʾān.com-style ref or sūrah / āyah · alquran.cloud · push to canvas. Educational only — not a fatwa.</p>
     <div class="fd-row" style="flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.45rem">
       <label for="fd-ref-input" style="font-size:.78rem;opacity:.9">Ref</label>
@@ -4610,6 +4610,264 @@ try {
 })(window, document);
 
 </script>
+
+<script id="notes-verse-unit-fortify-v1">
+/*! Ayah desk fortify · isolated pill wiring + paint hold · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_AYAH_DESK_FORTIFY__ === "20261209V1") return;
+  w.__NOTES_AYAH_DESK_FORTIFY__ = "20261209V1";
+
+  var lastPayload = null;
+  var holdTimer = null;
+
+  function $(id) { try { return d.getElementById(id); } catch (e) { return null; } }
+  function unit() { return $("fd-verse-unit"); }
+  function status(msg) {
+    try {
+      ["fd-ayah-status", "fd-disp-status", "meme-fetch-status"].forEach(function (id) {
+        var el = $(id); if (el) el.textContent = msg || "";
+      });
+    } catch (e) {}
+  }
+  function ensureState() {
+    w.memeState = w.memeState || {};
+    return w.memeState;
+  }
+  function corePaint() {
+    try {
+      var core = w.__memeDrawCore || w.__clarityMemeDraw;
+      if (typeof core === "function") { core(); return; }
+      if (typeof w.memeDraw === "function") w.memeDraw();
+    } catch (e) {}
+  }
+  function restoreLayers() {
+    try {
+      var v = w.__clarityVersePaint || lastPayload;
+      if (!v) return;
+      var st = ensureState();
+      if (v.arabic) st.top = v.arabic;
+      if (v.translation) st.mid = v.translation;
+      if (v.citation) st.bottom = v.citation;
+      st.font = "arabic";
+      var top = $("meme-top-input"), mid = $("meme-mid-input"), bot = $("meme-bottom-input");
+      if (top && v.arabic) top.value = v.arabic;
+      if (mid && v.translation) mid.value = v.translation;
+      if (bot && v.citation) bot.value = v.citation;
+    } catch (e) {}
+  }
+  function holdPaint(ms) {
+    restoreLayers();
+    corePaint();
+    [80, 200, 500, 1000, 2000].forEach(function (t) {
+      setTimeout(function () { restoreLayers(); corePaint(); }, t);
+    });
+    if (holdTimer) clearInterval(holdTimer);
+    var until = Date.now() + (ms || 4500);
+    holdTimer = setInterval(function () {
+      restoreLayers();
+      corePaint();
+      if (Date.now() > until) { clearInterval(holdTimer); holdTimer = null; }
+    }, 450);
+  }
+  function parseRef(raw) {
+    raw = String(raw || "").trim();
+    var m = raw.match(/^(\d{1,3})\s*[::.\-]\s*(\d{1,3})/);
+    return m ? { surah: m[1], ayah: m[2], ref: m[1] + ":" + m[2] } : null;
+  }
+  function syncAyahMax() {
+    try {
+      var sel = $("fd-surah"), ay = $("fd-ayah");
+      if (!sel || !ay) return;
+      var opt = sel.options[sel.selectedIndex];
+      var max = parseInt((opt && opt.getAttribute("data-max")) || "286", 10);
+      ay.max = max;
+      if (parseInt(ay.value, 10) > max) ay.value = "1";
+    } catch (e) {}
+  }
+  function writeRef(surah, ayah) {
+    try {
+      var sel = $("fd-surah"), ay = $("fd-ayah"), refEl = $("fd-ref-input");
+      if (sel) {
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === String(surah)) { sel.selectedIndex = i; break; }
+        }
+        syncAyahMax();
+      }
+      if (ay) ay.value = String(ayah);
+      if (refEl) refEl.value = surah + ":" + ayah;
+    } catch (e) {}
+  }
+  function readRef(preferField) {
+    if (preferField) {
+      var p = parseRef($("fd-ref-input") && $("fd-ref-input").value);
+      if (p) return p;
+    }
+    var s = ($("fd-surah") && $("fd-surah").value) || "2";
+    var a = ($("fd-ayah") && $("fd-ayah").value) || "255";
+    return { surah: s, ayah: a, ref: s + ":" + a };
+  }
+  function paintDisplay(payload) {
+    try {
+      if ($("fd-disp-ref")) $("fd-disp-ref").textContent = "Reference · Qur'an " + (payload.ref || "");
+      if ($("fd-disp-ar")) $("fd-disp-ar").textContent = payload.arabic || "";
+      if ($("fd-disp-en")) $("fd-disp-en").textContent = payload.translation || "";
+      if ($("fd-disp-cite")) $("fd-disp-cite").textContent = payload.citation || "";
+      var link = $("fd-disp-quran");
+      if (link) {
+        link.href = "https://quran.com/" + encodeURIComponent(payload.ref || "");
+        link.textContent = "Qur'an.com/" + (payload.ref || "");
+      }
+    } catch (e) {}
+  }
+  function commit(payload) {
+    lastPayload = payload;
+    w.__clarityVersePaint = payload;
+    var st = ensureState();
+    st.top = payload.arabic || "";
+    st.mid = payload.translation || "";
+    st.bottom = payload.citation || "";
+    st.font = "arabic";
+    var top = $("meme-top-input"), mid = $("meme-mid-input"), bot = $("meme-bottom-input");
+    if (top) top.value = st.top;
+    if (mid) mid.value = st.mid;
+    if (bot) bot.value = st.bottom;
+    paintDisplay(payload);
+  }
+  function fetchAyah(fromRef) {
+    try {
+      var info = readRef(!!fromRef);
+      writeRef(info.surah, info.ayah);
+      var edition = ($("fd-edition") && $("fd-edition").value) || "en.sahih";
+      status("Fetching " + info.ref + "…");
+      var url = "https://api.alquran.cloud/v1/ayah/" + encodeURIComponent(info.ref) +
+        "/editions/quran-uthmani," + encodeURIComponent(edition);
+      fetch(url, { method: "GET", mode: "cors" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          if (!data || data.code !== 200 || !data.data) {
+            status("Ayah not found — try 2:255");
+            return;
+          }
+          var rows = Array.isArray(data.data) ? data.data : [data.data];
+          var arabic = "", translation = "", enName = "";
+          rows.forEach(function (row) {
+            var id = (row.edition && row.edition.identifier) || "";
+            var lang = (row.edition && row.edition.language) || "";
+            if (id.indexOf("quran") === 0 || lang === "ar") arabic = row.text || arabic;
+            else translation = row.text || translation;
+            try { if (row.surah && row.surah.englishName) enName = row.surah.englishName; } catch (e) {}
+          });
+          if (!arabic && rows[0]) arabic = rows[0].text || "";
+          if (!translation && rows[1]) translation = rows[1].text || "";
+          var payload = {
+            arabic: arabic,
+            translation: translation,
+            citation: "Qur'an " + info.ref + (enName ? " · " + enName : ""),
+            ref: info.ref
+          };
+          commit(payload);
+          holdPaint(5000);
+          status("Loaded " + info.ref + " · on canvas");
+        })
+        .catch(function () { status("Fetch failed — check ref"); });
+    } catch (e) { status("Fetch soft-failed"); }
+  }
+  function push() {
+    if (!lastPayload && w.__clarityVersePaint) lastPayload = w.__clarityVersePaint;
+    if (!lastPayload) { status("Fetch an ayah first"); return; }
+    commit(lastPayload);
+    holdPaint(5000);
+    status("Pushed · " + (lastPayload.ref || ""));
+  }
+  function quick(ref) {
+    var p = parseRef(ref);
+    if (p) writeRef(p.surah, p.ayah);
+    else if ($("fd-ref-input")) $("fd-ref-input").value = ref;
+    fetchAyah(true);
+  }
+  function shareText() {
+    if (!lastPayload) return "";
+    return (lastPayload.arabic ? lastPayload.arabic + "\n\n" : "") +
+      (lastPayload.translation ? lastPayload.translation + "\n" : "") +
+      (lastPayload.citation || "") + "\nhttps://quran.com/" + (lastPayload.ref || "") +
+      "\nclarity-dawah.fyi · educational only — not a fatwa";
+  }
+
+  /* Own desk API — wins for this unit */
+  w.clarityVerseDesk = {
+    fetch: function () { fetchAyah(false); },
+    fetchRef: function () { fetchAyah(true); },
+    push: push,
+    quick: quick,
+    shareX: function () {
+      if (!lastPayload) { status("Fetch first"); return; }
+      w.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
+    },
+    shareFb: function () {
+      if (!lastPayload) return;
+      w.open("https://www.facebook.com/sharer/sharer.php?u=" +
+        encodeURIComponent("https://quran.com/" + (lastPayload.ref || "")), "_blank", "noopener");
+    },
+    copy: function () {
+      if (!lastPayload) return;
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(shareText()).then(function () { status("Copied"); });
+    }
+  };
+
+  if (!w.__AYAH_DESK_BOUND__) {
+    w.__AYAH_DESK_BOUND__ = true;
+    d.addEventListener("click", function (ev) {
+      try {
+        var t = ev.target; if (!t) return;
+        var btn = t.closest ? t.closest("button, a, [data-ref]") : t; if (!btn) return;
+        var root = unit();
+        if (!root || !root.contains(btn)) return;
+        var id = btn.id || "";
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (id === "fd-fetch-ayah") fetchAyah(false);
+        else if (id === "fd-ref-go") fetchAyah(true);
+        else if (id === "fd-push-canvas" || id === "fd-disp-push") push();
+        else if (btn.getAttribute("data-ref")) quick(btn.getAttribute("data-ref"));
+        else if (id === "fd-disp-x") w.clarityVerseDesk.shareX();
+        else if (id === "fd-disp-fb") w.clarityVerseDesk.shareFb();
+        else if (id === "fd-disp-copy") w.clarityVerseDesk.copy();
+      } catch (e) {}
+    }, true);
+
+    d.addEventListener("keydown", function (ev) {
+      try {
+        if (ev.key !== "Enter") return;
+        var t = ev.target; if (!t) return;
+        var root = unit();
+        if (!root || !root.contains(t)) return;
+        if (t.id === "fd-ref-input") { ev.preventDefault(); fetchAyah(true); }
+        else if (t.id === "fd-ayah") { ev.preventDefault(); fetchAyah(false); }
+      } catch (e) {}
+    }, true);
+
+    d.addEventListener("change", function (ev) {
+      try {
+        var t = ev.target;
+        if (t && t.id === "fd-surah") {
+          syncAyahMax();
+          var ay = $("fd-ayah"), ref = $("fd-ref-input");
+          if (ref && ay) ref.value = t.value + ":" + (ay.value || "1");
+        }
+      } catch (e) {}
+    }, true);
+  }
+
+  syncAyahMax();
+  status("Ayah desk ready");
+})(window, document);
+</script>
+
 
 
 
