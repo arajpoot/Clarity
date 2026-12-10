@@ -1555,7 +1555,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
           <option value="impact">Impact</option>
           <option value="serif">Serif</option>
           <option value="arabic">Naskh (Scheherazade)</option>
-          <option value="naskh">Naskh bold (Amiri)</option>
+          <option value="naskh" selected>Naskh bold (Amiri)</option>
           <option value="ruqaa">Ruqʿah (Aref Ruqaa)</option>
           <option value="thuluth">Thuluth-style (Lateef)</option>
           <option value="diwani">Diwani soft (Cairo)</option>
@@ -2427,7 +2427,7 @@ var memeGreetIdx = 0;
 <script id="notes-meme-full-engine">
 
 /* Full Meme Studio from Clarity monolith · PNG download hardened · educational only */
-var memeState={vignette:0.28,ratio:'16:9',grade:'none',img:null,top:'',mid:'',bottom:'',fontSize:42,topSize:42,midSize:42,bottomSize:36,outline:4,font:'impact',style:'outline',topY:0.08,midY:0.48,bottomY:0.88,dragging:null,blankColor1:'#0f4c3a',blankColor2:'#1a2a22'};function memeFontStack(font, isArabic){
+var memeState={vignette:0.28,ratio:'16:9',grade:'none',img:null,top:'',mid:'',bottom:'',fontSize:42,topSize:42,midSize:42,bottomSize:36,outline:4,font:'naskh',style:'outline',topY:0.08,midY:0.48,bottomY:0.88,dragging:null,blankColor1:'#0f4c3a',blankColor2:'#1a2a22'};function memeFontStack(font, isArabic){
   var f = font || 'arabic';
   if(f==='impact') return 'Impact, Haettenschweiler, Arial Black, sans-serif';
   if(f==='sans') return 'Inter, system-ui, sans-serif';
@@ -2737,7 +2737,7 @@ function memeApplyUrduDua(withNature){if(!memeCurrentUrduDua){memePickLocalUrduD
     if(typeof memeSetRatio==='function')memeSetRatio('9:16');
     memePositionBoxes&&memePositionBoxes();memeDraw();return;
   }
-if(!name)return;const topEl=document.getElementById('meme-top-input');const midEl=document.getElementById('meme-mid-input');const botEl=document.getElementById('meme-bottom-input');if(name==='classic'){memeState.topY=0.1;memeState.midY=0.48;memeState.bottomY=0.9;memeState.fontSize=42;if(topEl&&!topEl.value)topEl.value='REMEMBER DEATH';if(midEl&&!midEl.value)midEl.value='SEND LIGHT AHEAD';if(botEl&&!botEl.value)botEl.value='FURNISH YOUR GRAVE';}else if(name==='top-heavy'){memeState.topY=0.12;memeState.midY=0.42;memeState.bottomY=0.82;memeState.fontSize=44;if(topEl&&!topEl.value)topEl.value='ONE GOOD DEED TODAY';if(midEl&&!midEl.value)midEl.value='ISTIGHFAR · SALAWAT';if(botEl&&!botEl.value)botEl.value='LIGHT FOR THE GRAVE';}else if(name==='bottom-heavy'){memeState.topY=0.12;memeState.midY=0.5;memeState.bottomY=0.86;memeState.fontSize=40;if(topEl&&!topEl.value)topEl.value='ASTAGHFIRULLAH';if(midEl&&!midEl.value)midEl.value='EVERY DAY';if(botEl&&!botEl.value)botEl.value='SEND IT AHEAD';}else if(name==='center'){memeState.topY=0.28;memeState.midY=0.5;memeState.bottomY=0.72;memeState.fontSize=38;if(topEl&&!topEl.value)topEl.value='SABR';if(midEl&&!midEl.value)midEl.value='SHUKR';if(botEl&&!botEl.value)botEl.value='TAQWA';}else if(name==='minimal'){memeState.topY=0.18;memeState.midY=0.5;memeState.bottomY=0.82;memeState.fontSize=34;memeState.font='serif';memeState.style='soft';if(topEl&&!topEl.value)topEl.value='Remember death';if(midEl&&!midEl.value)midEl.value='Furnish your grave';if(botEl&&!botEl.value)botEl.value='with light';}else if(name==='poster'){memeState.topY=0.14;memeState.midY=0.48;memeState.bottomY=0.86;memeState.fontSize=48;memeState.font='impact';memeState.style='outline';if(topEl&&!topEl.value)topEl.value='ASTAGHFIRULLAH';if(midEl&&!midEl.value)midEl.value='SEND IT AHEAD';if(botEl&&!botEl.value)botEl.value='LIGHT FOR THE GRAVE';}const sizeEl=document.getElementById('meme-size');if(sizeEl){sizeEl.value=memeState.fontSize;memeOnSize(memeState.fontSize);}const fontEl=document.getElementById('meme-font');if(fontEl)fontEl.value=memeState.font;const styleEl=document.getElementById('meme-style');if(styleEl)styleEl.value=memeState.style;memePositionBoxes();memeSyncFromInputs();const sel=document.getElementById('meme-preset');if(sel)sel.value='';}function memePositionBoxes(){const map=[['meme-box-top',memeState.topY],['meme-box-mid',memeState.midY],['meme-box-bottom',memeState.bottomY]];map.forEach(function(pair){const box=document.getElementById(pair[0]);if(!box)return;box.style.top=(pair[1]*100)+'%';box.style.bottom='auto';box.style.transform='translate(-50%, -50%)';});}function memeReset(){memeState.img=null;memeState.top='';memeState.mid='';memeState.bottom='';memeState.fontSize=42;memeState.topSize=42;memeState.midSize=42;memeState.bottomSize=36;memeState.outline=4;memeState.topY=0.08;memeState.midY=0.48;memeState.bottomY=0.88;const topEl=document.getElementById('meme-top-input');const midEl=document.getElementById('meme-mid-input');const botEl=document.getElementById('meme-bottom-input');if(topEl)topEl.value='';if(midEl)midEl.value='';if(botEl)botEl.value='';const sizeEl=document.getElementById('meme-size');const outEl=document.getElementById('meme-outline');if(sizeEl){sizeEl.value=42;memeOnSize(42);}else{memeOnSize(42);}if(outEl){outEl.value=4;memeOnOutline(4);}const sample=document.getElementById('meme-sample');if(sample)sample.value='';memePositionBoxes();memeDraw();}function memeIsInAppBrowser(){
+if(!name)return;const topEl=document.getElementById('meme-top-input');const midEl=document.getElementById('meme-mid-input');const botEl=document.getElementById('meme-bottom-input');if(name==='classic'){memeState.topY=0.1;memeState.midY=0.48;memeState.bottomY=0.9;memeState.fontSize=42;if(topEl&&!topEl.value)topEl.value='REMEMBER DEATH';if(midEl&&!midEl.value)midEl.value='SEND LIGHT AHEAD';if(botEl&&!botEl.value)botEl.value='FURNISH YOUR GRAVE';}else if(name==='top-heavy'){memeState.topY=0.12;memeState.midY=0.42;memeState.bottomY=0.82;memeState.fontSize=44;if(topEl&&!topEl.value)topEl.value='ONE GOOD DEED TODAY';if(midEl&&!midEl.value)midEl.value='ISTIGHFAR · SALAWAT';if(botEl&&!botEl.value)botEl.value='LIGHT FOR THE GRAVE';}else if(name==='bottom-heavy'){memeState.topY=0.12;memeState.midY=0.5;memeState.bottomY=0.86;memeState.fontSize=40;if(topEl&&!topEl.value)topEl.value='ASTAGHFIRULLAH';if(midEl&&!midEl.value)midEl.value='EVERY DAY';if(botEl&&!botEl.value)botEl.value='SEND IT AHEAD';}else if(name==='center'){memeState.topY=0.28;memeState.midY=0.5;memeState.bottomY=0.72;memeState.fontSize=38;if(topEl&&!topEl.value)topEl.value='SABR';if(midEl&&!midEl.value)midEl.value='SHUKR';if(botEl&&!botEl.value)botEl.value='TAQWA';}else if(name==='minimal'){memeState.topY=0.18;memeState.midY=0.5;memeState.bottomY=0.82;memeState.fontSize=34;memeState.font='serif';memeState.style='soft';if(topEl&&!topEl.value)topEl.value='Remember death';if(midEl&&!midEl.value)midEl.value='Furnish your grave';if(botEl&&!botEl.value)botEl.value='with light';}else if(name==='poster'){memeState.topY=0.14;memeState.midY=0.48;memeState.bottomY=0.86;memeState.fontSize=48;memeState.font='naskh';memeState.style='outline';if(topEl&&!topEl.value)topEl.value='ASTAGHFIRULLAH';if(midEl&&!midEl.value)midEl.value='SEND IT AHEAD';if(botEl&&!botEl.value)botEl.value='LIGHT FOR THE GRAVE';}const sizeEl=document.getElementById('meme-size');if(sizeEl){sizeEl.value=memeState.fontSize;memeOnSize(memeState.fontSize);}const fontEl=document.getElementById('meme-font');if(fontEl)fontEl.value=memeState.font;const styleEl=document.getElementById('meme-style');if(styleEl)styleEl.value=memeState.style;memePositionBoxes();memeSyncFromInputs();const sel=document.getElementById('meme-preset');if(sel)sel.value='';}function memePositionBoxes(){const map=[['meme-box-top',memeState.topY],['meme-box-mid',memeState.midY],['meme-box-bottom',memeState.bottomY]];map.forEach(function(pair){const box=document.getElementById(pair[0]);if(!box)return;box.style.top=(pair[1]*100)+'%';box.style.bottom='auto';box.style.transform='translate(-50%, -50%)';});}function memeReset(){memeState.img=null;memeState.top='';memeState.mid='';memeState.bottom='';memeState.fontSize=42;memeState.topSize=42;memeState.midSize=42;memeState.bottomSize=36;memeState.outline=4;memeState.topY=0.08;memeState.midY=0.48;memeState.bottomY=0.88;const topEl=document.getElementById('meme-top-input');const midEl=document.getElementById('meme-mid-input');const botEl=document.getElementById('meme-bottom-input');if(topEl)topEl.value='';if(midEl)midEl.value='';if(botEl)botEl.value='';const sizeEl=document.getElementById('meme-size');const outEl=document.getElementById('meme-outline');if(sizeEl){sizeEl.value=42;memeOnSize(42);}else{memeOnSize(42);}if(outEl){outEl.value=4;memeOnOutline(4);}const sample=document.getElementById('meme-sample');if(sample)sample.value='';memePositionBoxes();memeDraw();}function memeIsInAppBrowser(){
   var ua=(navigator.userAgent||'').toLowerCase();
   return /twitter|x\.com|fbav|fban|instagram|line\//i.test(ua) ||
     (/iphone|ipad|ipod|android/i.test(ua) && !/safari/i.test(ua) && /applewebkit/i.test(ua) && /crios|fxios|edgios|opios|linkedin|tiktok/i.test(ua));
@@ -4294,7 +4294,7 @@ try {
     st.top = payload.arabic || "";
     st.mid = payload.translation || "";
     st.bottom = payload.citation || "";
-    st.font = "arabic";
+    st.font = "naskh";
     var top = $("meme-top-input"), mid = $("meme-mid-input"), bot = $("meme-bottom-input");
     if (top) top.value = st.top;
     if (mid) mid.value = st.mid;
@@ -4618,6 +4618,214 @@ try {
 
 </script>
 
+<script id="notes-meme-controls-fortify-v1">
+/*! Below-canvas controls fortify · Naskh default · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_CONTROLS_FORTIFY__ === "20261209C1") return;
+  w.__NOTES_MEME_CONTROLS_FORTIFY__ = "20261209C1";
+
+  function $(id) { try { return d.getElementById(id); } catch (e) { return null; } }
+  function st() {
+    w.memeState = w.memeState || {};
+    return w.memeState;
+  }
+  function paint() {
+    try {
+      if (typeof w.__memeDrawCore === "function") { w.__memeDrawCore(); return; }
+      if (typeof w.memeDraw === "function") w.memeDraw();
+    } catch (e) {}
+  }
+
+  /* Ensure setters exist on window even if engine scoped under shell */
+  function ensureSetters() {
+    if (typeof w.memeSetRatio !== "function") {
+      w.memeSetRatio = function (v) {
+        st().ratio = v || "16:9";
+        var r = $("meme-ratio"); if (r) r.value = st().ratio;
+        try { if (typeof w.memeApplyRatio === "function") w.memeApplyRatio(st().ratio); } catch (e) {}
+        paint();
+      };
+    }
+    if (typeof w.memeSetPlatform !== "function") {
+      w.memeSetPlatform = function (v) {
+        v = v || "16:9";
+        var r = $("meme-ratio"); if (r) r.value = v;
+        w.memeSetRatio(v);
+      };
+    }
+    if (typeof w.memeSetGrade !== "function") {
+      w.memeSetGrade = function (v) { st().grade = v || "none"; paint(); };
+    }
+    if (typeof w.memeSetFont !== "function") {
+      w.memeSetFont = function (v) { st().font = v || "naskh"; paint(); };
+    }
+    if (typeof w.memeSetStyle !== "function") {
+      w.memeSetStyle = function (v) {
+        st().style = v || "outline";
+        if (v === "none") st().outline = 0;
+        else if (v === "outline" && (st().outline || 0) < 2) st().outline = 4;
+        var outEl = $("meme-outline"); if (outEl) outEl.value = st().outline || 0;
+        var lab = $("meme-outline-val"); if (lab) lab.textContent = String(st().outline || 0);
+        paint();
+      };
+    }
+    if (typeof w.memeAutoScale !== "function") {
+      w.memeAutoScale = function () {
+        try {
+          st().autoScale = true;
+          paint();
+        } catch (e) {}
+      };
+    }
+    /* re-export known engine fns if present as bare names after mount */
+    try {
+      if (typeof memeSetRatio === "function") w.memeSetRatio = memeSetRatio;
+    } catch (e) {}
+    try {
+      if (typeof memeSetFont === "function") w.memeSetFont = memeSetFont;
+    } catch (e) {}
+    try {
+      if (typeof memeSetGrade === "function") w.memeSetGrade = memeSetGrade;
+    } catch (e) {}
+    try {
+      if (typeof memeSetStyle === "function") w.memeSetStyle = memeSetStyle;
+    } catch (e) {}
+    try {
+      if (typeof memeSetPlatform === "function") w.memeSetPlatform = memeSetPlatform;
+    } catch (e) {}
+    try {
+      if (typeof memeAutoScale === "function") w.memeAutoScale = memeAutoScale;
+    } catch (e) {}
+  }
+
+  function applyControl(el) {
+    if (!el || !el.id) return false;
+    var id = el.id;
+    var val = el.type === "checkbox" ? el.checked : el.value;
+    ensureSetters();
+    try {
+      if (id === "meme-platform") { w.memeSetPlatform(val); return true; }
+      if (id === "meme-ratio") { w.memeSetRatio(val); return true; }
+      if (id === "meme-grade") { w.memeSetGrade(val); return true; }
+      if (id === "meme-font") { w.memeSetFont(val); return true; }
+      if (id === "meme-style") { w.memeSetStyle(val); return true; }
+      if (id === "meme-size" || id === "meme-font-size") {
+        var n = parseInt(val, 10) || 36;
+        st().fontSize = n;
+        var lab = $("meme-size-val"); if (lab) lab.textContent = String(n);
+        paint();
+        return true;
+      }
+      if (id === "meme-outline") {
+        st().outline = parseInt(val, 10) || 0;
+        var ol = $("meme-outline-val"); if (ol) ol.textContent = String(st().outline);
+        paint();
+        return true;
+      }
+      if (id === "meme-line-gap" || id === "meme-lineheight" || id === "meme-line-height") {
+        st().lineHeight = parseFloat(val) || 1.25;
+        w.__memeLineHeight = st().lineHeight;
+        var lg = $("meme-line-gap-val") || $("meme-lineheight-val");
+        if (lg) lg.textContent = String(st().lineHeight);
+        paint();
+        return true;
+      }
+      if (id === "meme-zoom" || id === "meme-canvas-zoom") {
+        st().zoom = parseInt(val, 10) || 100;
+        var zlab = $("meme-zoom-val"); if (zlab) zlab.textContent = st().zoom + "%";
+        try {
+          var canvas = $("meme-canvas");
+          if (canvas && canvas.parentElement) {
+            canvas.style.transform = "scale(" + (st().zoom / 100) + ")";
+            canvas.style.transformOrigin = "center top";
+          }
+        } catch (e) {}
+        return true;
+      }
+      if (id === "meme-size-top" || id === "meme-size-mid" || id === "meme-size-bottom") {
+        var key = id.replace("meme-size-", "") + "Size";
+        st()[key] = parseInt(val, 10) || 36;
+        var lab2 = $(id + "-val"); if (lab2) lab2.textContent = String(st()[key]);
+        paint();
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  if (!w.__NOTES_MEME_CTRL_DEL__) {
+    w.__NOTES_MEME_CTRL_DEL__ = true;
+    d.addEventListener("change", function (ev) {
+      try {
+        var t = ev.target;
+        if (!t) return;
+        var root = $("meme-section");
+        if (root && root.contains(t)) applyControl(t);
+      } catch (e) {}
+    }, true);
+    d.addEventListener("input", function (ev) {
+      try {
+        var t = ev.target;
+        if (!t || (t.type !== "range" && t.type !== "number")) return;
+        var root = $("meme-section");
+        if (root && root.contains(t)) applyControl(t);
+      } catch (e) {}
+    }, true);
+    d.addEventListener("click", function (ev) {
+      try {
+        var t = ev.target;
+        if (!t) return;
+        var btn = t.closest ? t.closest("button") : t;
+        if (!btn) return;
+        var root = $("meme-section");
+        if (!root || !root.contains(btn)) return;
+        var lab = (btn.textContent || "").replace(/\s+/g, " ").trim();
+        var id = btn.id || "";
+        if (id === "meme-auto-scale" || /Auto-scale/i.test(lab)) {
+          ev.preventDefault();
+          ensureSetters();
+          if (typeof w.memeAutoScale === "function") w.memeAutoScale();
+          else paint();
+        }
+        if (id === "meme-size-up" || lab === "A+") {
+          st().fontSize = Math.min(72, (st().fontSize || 36) + 2);
+          paint();
+        }
+        if (id === "meme-size-down" || lab === "A-") {
+          st().fontSize = Math.max(14, (st().fontSize || 36) - 2);
+          paint();
+        }
+      } catch (e) {}
+    }, true);
+  }
+
+  function bootNaskh() {
+    ensureSetters();
+    var s = st();
+    if (!s.font || s.font === "impact" || s.font === "arabic") s.font = "naskh";
+    var fe = $("meme-font");
+    if (fe) {
+      try { fe.value = "naskh"; } catch (e) {}
+    }
+    /* when verse commits Arabic, prefer naskh */
+    try {
+      if (w.__clarityVersePaint && (!s.font || s.font === "impact")) s.font = "naskh";
+    } catch (e) {}
+  }
+
+  bootNaskh();
+  [200, 800, 2000].forEach(function (t) { setTimeout(bootNaskh, t); });
+  try {
+    d.addEventListener("clarity:tab-mounted", function () {
+      setTimeout(bootNaskh, 100);
+      setTimeout(ensureSetters, 200);
+    });
+  } catch (e) {}
+})(window, document);
+</script>
+
+
 <script id="notes-verse-unit-fortify-v1">
 /*! Ayah desk fortify · isolated pill wiring + paint hold · educational only — not a fatwa */
 (function (w, d) {
@@ -4656,7 +4864,7 @@ try {
       if (v.arabic) st.top = v.arabic;
       if (v.translation) st.mid = v.translation;
       if (v.citation) st.bottom = v.citation;
-      st.font = "arabic";
+      st.font = "naskh";
       var top = $("meme-top-input"), mid = $("meme-mid-input"), bot = $("meme-bottom-input");
       if (top && v.arabic) top.value = v.arabic;
       if (mid && v.translation) mid.value = v.translation;
@@ -4734,7 +4942,7 @@ try {
     st.top = payload.arabic || "";
     st.mid = payload.translation || "";
     st.bottom = payload.citation || "";
-    st.font = "arabic";
+    st.font = "naskh";
     var top = $("meme-top-input"), mid = $("meme-mid-input"), bot = $("meme-bottom-input");
     if (top) top.value = st.top;
     if (mid) mid.value = st.mid;
