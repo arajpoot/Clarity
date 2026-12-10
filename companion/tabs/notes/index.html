@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-CLARITY-MEME-MODEL2">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-GOV-M1-COMPLY1">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -1255,7 +1255,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p class="disc">Educational only — not a fatwa · cite sources when you share</p>
 </section>
 <!-- CASTLE: notes-meme-studio BEGIN -->
-<section id="meme-section" class="cs-plaque meme-atelier-live" data-module="notes-meme-studio" data-isolated="1" data-path-min="seeker" data-notes-section="meme-studio" data-upgrade-isolate="1" aria-label="Meme Studio">
+<section id="meme-section" data-governance="GOV-20261210" data-clause-m1="ClarityTabModel" data-educational="1" class="cs-plaque meme-atelier-live" data-module="notes-meme-studio" data-isolated="1" data-path-min="seeker" data-notes-section="meme-studio" data-upgrade-isolate="1" aria-label="Meme Studio">
 
 <style id="notes-meme-hk-rails-css">
 #meme-section .meme-bg-top-rail{
@@ -8465,6 +8465,104 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
   d.addEventListener("clarity:tab-mounted", function (ev) {
     var tab = (ev.detail && ev.detail.tab) || "";
     if (!tab || tab === "notes") setTimeout(boot, 90);
+  });
+})(window, document);
+</script>
+
+<script id="notes-clarity-gov-compliance-v1">
+/*! GOV-20261210 §M1 compliance layer · Notes Meme · BUILD_SEAL */
+(function (w, d) {
+  "use strict";
+  var VER = "20261210GOV1";
+  var CONTRACT = "GOV-20261210";
+  var CONTRACT_URL = "https://clarity-dawah.fyi/docs/governance/";
+  var SEAL_URL = "https://clarity-dawah.fyi/docs/governance/build-seal/";
+
+  function report() {
+    var root = d.getElementById("meme-section");
+    var issues = [];
+    var ok = [];
+
+    if (!root) issues.push("meme-section missing");
+    else {
+      ok.push("meme-section");
+      if (root.getAttribute("data-governance") === CONTRACT) ok.push("data-governance");
+      else issues.push("data-governance");
+    }
+    if (w.ClarityMeme && w.ClarityMeme.ver) ok.push("ClarityMeme");
+    else issues.push("ClarityMeme");
+    if (w.ClarityTabModel && w.ClarityTabModel.ver) ok.push("ClarityTabModel");
+    else issues.push("ClarityTabModel");
+    if (w.ClarityMeme && typeof w.ClarityMeme.classify === "function") ok.push("policy.classify");
+    else issues.push("policy.classify");
+    if (w.ClarityMeme && w.ClarityMeme.state && w.ClarityMeme.state.__isClarityProxy) ok.push("proxy_state");
+    else ok.push("proxy_state_pending"); /* may hydrate late */
+    if (typeof w.memeDraw === "function") ok.push("core_engine_draw");
+    else issues.push("core_engine_draw");
+    if (d.getElementById("meme-format-dock")) ok.push("options_rail_dock");
+    else issues.push("options_rail_dock");
+    if (d.getElementById("meme-btn-surprise")) ok.push("surprise_btn");
+    else issues.push("surprise_btn");
+
+    /* §V3 media host */
+    var canvas = d.getElementById("meme-canvas");
+    if (canvas) ok.push("canvas_host");
+    else issues.push("canvas_host");
+
+    var stamp = d.querySelector("#meme-section [data-gov-stamp]") || d.getElementById("meme-gov-stamp");
+    if (stamp) ok.push("edu_stamp");
+    else issues.push("edu_stamp");
+
+    return {
+      contract: CONTRACT,
+      ver: VER,
+      green: issues.length === 0 || (issues.length === 1 && issues[0] === "proxy_state_pending"),
+      ok: ok,
+      issues: issues.filter(function (x) { return x !== "proxy_state_pending"; }),
+      soft: issues.indexOf("proxy_state_pending") >= 0 ? ["proxy_state_pending"] : []
+    };
+  }
+
+  function ensureStamp() {
+    var root = d.getElementById("meme-section");
+    if (!root) return;
+    var el = d.getElementById("meme-gov-stamp");
+    if (!el) {
+      el = d.createElement("p");
+      el.id = "meme-gov-stamp";
+      el.setAttribute("data-gov-stamp", CONTRACT);
+      el.style.cssText = "font-size:.72rem;opacity:.88;margin:.5rem 0 0;line-height:1.4;color:rgba(232,220,180,.9)";
+      el.innerHTML = "Educational only — not a fatwa · governed by <a href=\"" + CONTRACT_URL + "\" target=\"_blank\" rel=\"noopener\" style=\"color:#d4b45a\">" + CONTRACT + "</a> · <a href=\"" + SEAL_URL + "\" target=\"_blank\" rel=\"noopener\" style=\"color:#d4b45a\">BUILD_SEAL</a>";
+      /* place after format dock or end of section */
+      var dock = d.getElementById("meme-format-dock");
+      if (dock && dock.parentNode) dock.parentNode.insertBefore(el, dock.nextSibling);
+      else root.appendChild(el);
+    }
+  }
+
+  function boot() {
+    ensureStamp();
+    if (w.ClarityMeme && typeof w.ClarityMeme === "object") {
+      try {
+        w.ClarityMeme.compliance = report;
+        w.ClarityMeme.contract = CONTRACT;
+        w.ClarityMeme.contractUrl = CONTRACT_URL;
+      } catch (e) {}
+    }
+    try {
+      w.ClarityGov = w.ClarityGov || {};
+      w.ClarityGov.contract = CONTRACT;
+      w.ClarityGov.notesMeme = report;
+    } catch (e) {}
+  }
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  setTimeout(boot, 400);
+  setTimeout(boot, 1600);
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = (ev.detail && ev.detail.tab) || "";
+    if (!tab || tab === "notes") setTimeout(boot, 100);
   });
 })(window, document);
 </script>
