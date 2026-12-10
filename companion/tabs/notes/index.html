@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-OPT-RAIL1">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-SEAL2">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -1464,7 +1464,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 <div class="meme-studio meme-atelier-skin meme-studio-compact">
   <!-- Primary actions -->
   <div class="meme-toolbar meme-toolbar-primary">
-    <button type="button" id="meme-btn-surprise" onclick="try{event.preventDefault();window.memeSurpriseMe&&window.memeSurpriseMe()}catch(e){}" title="Auto-generate">✨ Surprise me</button>
+    <button type="button" id="meme-btn-surprise" data-sealed="1" onclick="try{event.preventDefault();window.memeSurpriseMe&&window.memeSurpriseMe()}catch(e){}" title="Auto-generate">✨ Surprise me</button>
   </div>
 
   <div class="meme-workbench">
@@ -5153,869 +5153,16 @@ try {
 
 
 <script id="notes-meme-bg-repair-v1">
-/*! Notes Meme BG repair v1 — hardened scene chips · blank fallback · status
- * Educational only — not a fatwa. Confined to Notes tab.
- */
-(function (w, d) {
-  "use strict";
-  if (w.__NOTES_MEME_BG_REPAIR_V1__) return;
-  w.__NOTES_MEME_BG_REPAIR_V1__ = true;
-
-  function $(id) { return d.getElementById(id); }
-  function status(msg) {
-    var el = $("meme-fetch-status");
-    if (!el) {
-      var host = $("meme-section") || d.querySelector(".meme-atelier-live");
-      if (host) {
-        el = d.createElement("p");
-        el.id = "meme-fetch-status";
-        el.className = "panel-note";
-        el.setAttribute("aria-live", "polite");
-        el.style.cssText = "font-size:.82rem;min-height:1.2em;margin:.35rem 0;color:var(--gold,#c9a227)";
-        host.appendChild(el);
-      }
-    }
-    if (el) el.textContent = msg || "";
-  }
-
-  function ensurePools() {
-    if (!w.MEME_BG_POOLS) w.MEME_BG_POOLS = {};
-    var P = w.MEME_BG_POOLS;
-    // alias common mismatches
-    if (P.flower && !P.flowers) P.flowers = P.flower;
-    if (P.flowers && !P.flower) P.flower = P.flowers;
-    ["nature","flowers","holy","spirit","night","water","dynamic"].forEach(function (k) {
-      if (!Array.isArray(P[k])) P[k] = [];
-    });
-  }
-
-  function blankFallback(kind) {
-    status((kind || "scene") + " image blocked — blank gradient");
-    if (typeof w.memeSetBlankColor === "function") {
-      var pairs = [
-        ["#0f4c3a", "#1a2a22"],
-        ["#1a2830", "#0c1410"],
-        ["#0d2137", "#1a3a4a"],
-        ["#2c4a3a", "#0a1812"]
-      ];
-      var p = pairs[Math.floor(Math.random() * pairs.length)];
-      try { w.memeSetBlankColor(p[0], p[1]); } catch (e) {}
-      return;
-    }
-    if (typeof w.memeShowBlankPalette === "function") {
-      try { w.memeShowBlankPalette(); } catch (e2) {}
-    }
-    if (w.memeState) {
-      w.memeState.img = null;
-      if (typeof w.memeDraw === "function") try { w.memeDraw(); } catch (e3) {}
-    }
-  }
-
-  function loadUrl(url, kind) {
-    if (!url) { blankFallback(kind); return; }
-    status("Loading " + (kind || "scene") + "…");
-    var img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = function () {
-      try {
-        if (!w.memeState) w.memeState = {};
-        w.memeState.img = img;
-        if (typeof w.memeDraw === "function") w.memeDraw();
-        else if (typeof w.memePaint === "function") w.memePaint();
-        if (typeof w.memeBumpUse === "function") w.memeBumpUse(kind);
-        status("Background ready · " + (kind || "scene"));
-      } catch (e) {
-        status("Draw error — try Blank");
-      }
-    };
-    img.onerror = function () {
-      // retry without cache-buster once
-      if (url.indexOf("cb=") >= 0) {
-        blankFallback(kind);
-        return;
-      }
-      var u2 = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
-      var img2 = new Image();
-      img2.crossOrigin = "anonymous";
-      img2.onload = img.onload;
-      img2.onerror = function () { blankFallback(kind); };
-      img2.src = u2;
-    };
-    img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
-  }
-
-  // Authoritative fetch — last writer wins after inline engine
-  w.memeFetchBg = function (kind) {
-    ensurePools();
-    kind = String(kind || "nature").toLowerCase();
-    if (kind === "flower") kind = "flowers";
-    if (kind === "blank" || kind === "gradient") {
-      blankFallback("blank");
-      status("Blank palette");
-      return;
-    }
-    var pool = w.MEME_BG_POOLS[kind];
-    if (!pool || !pool.length) {
-      status("No pool for " + kind + " — blank");
-      blankFallback(kind);
-      return;
-    }
-    if (!w.memeBgIdx) w.memeBgIdx = {};
-    if (typeof w.memeBgIdx[kind] !== "number") w.memeBgIdx[kind] = -1;
-    w.memeBgIdx[kind] = (w.memeBgIdx[kind] + 1) % pool.length;
-    var base = pool[w.memeBgIdx[kind]];
-    w.memeLastBgKind = kind;
-    loadUrl(base, kind);
-  };
-
-  function tagChips() {
-    var map = {
-      nature: "meme-nature-btn",
-      flowers: "meme-flowers-btn",
-      holy: "meme-holy-btn",
-      spirit: "meme-spirit-btn",
-      night: "meme-night-btn",
-      water: "meme-water-btn",
-      dynamic: "meme-dynamicbg-btn"
-    };
-    d.querySelectorAll("button.meme-scene-chip, button[onclick*='memeFetchBg']").forEach(function (btn) {
-      var oc = btn.getAttribute("onclick") || "";
-      var m = oc.match(/memeFetchBg\(['\"](\w+)['\"]\)/);
-      if (!m) return;
-      var kind = m[1] === "flower" ? "flowers" : m[1];
-      if (map[kind] && !btn.id) btn.id = map[kind];
-      // ensure click works even if inline onclick stripped by CSP later
-      if (!btn._bgRepair) {
-        btn._bgRepair = true;
-        btn.addEventListener("click", function (ev) {
-          // let inline run too; repair is same function
-          try { w.memeFetchBg(kind); } catch (e) {}
-        });
-      }
-    });
-  }
-
-  function boot() {
-    ensurePools();
-    tagChips();
-    status("Scene chips ready · educational scenery");
-  }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
-  else boot();
-  setTimeout(boot, 400);
-  setTimeout(boot, 1500);
-})(window, document);
+/* soft-noop freeloader notes-meme-bg-repair-v1 — deduped QUIET-SEAL; logic moved to fortify controller */
 </script>
 <script id="notes-meme-richness-v1">
-/*! Notes Meme richness v1 — pools + watermark bake + verse&scene
- * Ported spirit from Craft A0/A-full · confined to Notes tab
- * Educational only — not a fatwa
- */
-(function(w,d){
-  "use strict";
-  if (w.__NOTES_MEME_RICH_V1__) return;
-  w.__NOTES_MEME_RICH_V1__ = true;
-
-  var EXTRA = {
-    holy: ["https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/The_Kaaba_during_Hajj.jpg/1280px-The_Kaaba_during_Hajj.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Al-Masjid_an-Nabawi.jpg/1280px-Al-Masjid_an-Nabawi.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Green_Dome_and_Prophet%27s_Mosque.jpg/1280px-Green_Dome_and_Prophet%27s_Mosque.jpg", "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Masjid_al-Haram_in_Makkah.jpg/1280px-Masjid_al-Haram_in_Makkah.jpg"],
-    nature: ["https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80", "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=80"]
-  };
-  var DEFAULT_WM = "clarity-dawah.fyi · educational only";
-
-  function $(id){ return d.getElementById(id); }
-  function status(msg){
-    var el = $("meme-fetch-status");
-    if (el) el.textContent = msg || "";
-  }
-
-  function enrichPools(){
-    if (!w.MEME_BG_POOLS) w.MEME_BG_POOLS = {};
-    Object.keys(EXTRA).forEach(function(k){
-      if (!Array.isArray(w.MEME_BG_POOLS[k])) w.MEME_BG_POOLS[k] = [];
-      EXTRA[k].forEach(function(u){
-        if (u && w.MEME_BG_POOLS[k].indexOf(u) < 0) w.MEME_BG_POOLS[k].push(u);
-      });
-    });
-  }
-
-  function ensureWmUi(){
-    if ($("meme-opt-watermark")) return;
-    var dl = null;
-    d.querySelectorAll("button").forEach(function(b){
-      var t = (b.textContent||"");
-      if (t.indexOf("Download PNG") >= 0 || t.indexOf("⬇") >= 0) dl = b;
-    });
-    var host = dl && dl.parentElement;
-    if (!host) host = $("meme-section");
-    if (!host) return;
-    var wrap = d.createElement("div");
-    wrap.id = "meme-wm-rich-wrap";
-    wrap.style.cssText = "margin:.45rem 0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center";
-    wrap.innerHTML =
-      '<label style="font-size:.8rem;display:inline-flex;align-items:center;gap:.3rem">' +
-      '<input type="checkbox" id="meme-opt-watermark" checked /> Watermark on export</label>' +
-      '<input type="text" id="meme-wm-text" value="'+DEFAULT_WM+'" ' +
-      'style="flex:1;min-width:12rem;max-width:28rem;font-size:.78rem;padding:.3rem .45rem;border-radius:8px;border:1px solid rgba(201,162,39,.35)" />';
-    host.appendChild(wrap);
-  }
-
-  function bakeWm(source){
-    var c = d.createElement("canvas");
-    c.width = source.width; c.height = source.height;
-    var ctx = c.getContext("2d");
-    ctx.drawImage(source, 0, 0);
-    var on = !$("meme-opt-watermark") || $("meme-opt-watermark").checked;
-    if (!on) return c;
-    var text = ($("meme-wm-text") && $("meme-wm-text").value.trim()) || DEFAULT_WM;
-    var pad = Math.max(10, Math.round(c.height * 0.02));
-    var fontSize = Math.max(12, Math.round(c.width * 0.016));
-    var barH = fontSize + pad * 1.5;
-    ctx.fillStyle = "rgba(8,28,22,0.48)";
-    ctx.fillRect(0, c.height - barH, c.width, barH);
-    ctx.strokeStyle = "rgba(184,146,42,0.55)";
-    ctx.beginPath();
-    ctx.moveTo(c.width*0.18, c.height - barH);
-    ctx.lineTo(c.width*0.82, c.height - barH);
-    ctx.stroke();
-    ctx.font = "600 " + fontSize + "px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "rgba(246,241,231,0.92)";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "bottom";
-    ctx.fillText(text, c.width/2, c.height - pad*0.8);
-    return c;
-  }
-
-  function canvas(){
-    return $("meme-canvas") || d.querySelector("#meme-stage canvas") || d.querySelector("canvas");
-  }
-
-  // Rich download wraps existing
-  var _prevDownload = w.memeDownload;
-  w.memeDownload = function(){
-    var src = canvas();
-    if (!src){ status("Canvas not ready"); return; }
-    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch(e){}
-    status("Exporting PNG…");
-    try {
-      var baked = bakeWm(src);
-      var filename = "clarity-meme-" + Date.now() + ".png";
-      function save(blob){
-        var url = URL.createObjectURL(blob);
-        var a = d.createElement("a");
-        a.href = url; a.download = filename;
-        d.body.appendChild(a); a.click();
-        setTimeout(function(){ try{ URL.revokeObjectURL(url); a.remove(); }catch(e){} }, 1500);
-        status("PNG saved · watermark " + (($("meme-opt-watermark")||{}).checked !== false ? "on" : "off"));
-      }
-      if (baked.toBlob) {
-        baked.toBlob(function(b){ if (b) save(b); else fallback(); }, "image/png");
-      } else fallback();
-      function fallback(){
-        var a = d.createElement("a");
-        a.href = baked.toDataURL("image/png"); a.download = filename; a.click();
-        status("PNG saved (fallback)");
-      }
-    } catch (err) {
-      if (typeof _prevDownload === "function") try { _prevDownload(); } catch(e2){}
-      status("Export issue — try Blank scene then download");
-    }
-  };
-
-  // Surprise: verse bank line + random scene (Craft full-surprise spirit)
-  w.memeRichSurprise = function(){
-    enrichPools();
-    var cats = ["nature","holy","spirit","night","water"].filter(function(k){
-      return w.MEME_BG_POOLS[k] && w.MEME_BG_POOLS[k].length;
-    });
-    var kind = cats[Math.floor(Math.random()*cats.length)] || "nature";
-    if (typeof w.memeFetchBg === "function") w.memeFetchBg(kind);
-    // try wire verse
-    if (typeof w.memeWireVerse === "function") try { w.memeWireVerse(); } catch(e){}
-    else {
-      var btn = $("meme-btn-surprise") || d.querySelector("[id*='surprise']");
-      if (btn) try { btn.click(); } catch(e2){}
-    }
-    status("Surprise · " + kind + " scene + message");
-  };
-
-  function injectSurpriseBtn(){
-    if ($("meme-rich-surprise")) return;
-    var row = d.querySelector(".meme-scene-chip") && d.querySelector(".meme-scene-chip").parentElement;
-    var host = row || $("meme-section");
-    if (!host) return;
-    var b = d.createElement("button");
-    b.type = "button";
-    b.id = "meme-rich-surprise";
-    b.className = "meme-scene-chip";
-    b.textContent = "✨ Verse + scene";
-    b.style.borderColor = "rgba(201,162,39,.55)";
-    b.addEventListener("click", function(){ w.memeRichSurprise(); });
-    host.appendChild(b);
-  }
-
-  function boot(){
-    enrichPools();
-    ensureWmUi();
-    injectSurpriseBtn();
-    // rebind download buttons
-    d.querySelectorAll("button").forEach(function(btn){
-      var t = (btn.textContent||"");
-      if (t.indexOf("Download PNG") >= 0 || (t.indexOf("⬇")>=0 && t.toLowerCase().indexOf("png")>=0)) {
-        if (!btn._richDl) {
-          btn._richDl = true;
-          btn.addEventListener("click", function(ev){
-            ev.preventDefault();
-            w.memeDownload();
-          }, true);
-        }
-      }
-    });
-    status("Richness ready · pools + watermark export");
-  }
-
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
-  else boot();
-  setTimeout(boot, 500);
-  setTimeout(boot, 1800);
-})(window, document);
+/* soft-noop freeloader notes-meme-richness-v1 — deduped QUIET-SEAL; logic moved to fortify controller */
 </script>
 <script id="notes-meme-fix-v2">
-/*! Notes meme fix v2 — greeting ≠ āyah ref · hard PNG · X/Facebook desks
- * Educational only — not a fatwa
- */
-(function(w,d){
-  "use strict";
-  if (w.__NOTES_MEME_FIX_V2__) return;
-  w.__NOTES_MEME_FIX_V2__ = true;
-
-  function $(id){ return d.getElementById(id); }
-  function status(msg){
-    var el = $("meme-fetch-status");
-    if (el) el.textContent = msg || "";
-  }
-  function canvas(){
-    return $("meme-canvas") || d.querySelector("#meme-stage canvas") || d.querySelector("canvas");
-  }
-  function layers(){
-    return {
-      top: ($("meme-top-input")&&$("meme-top-input").value) || (w.memeState&&w.memeState.top) || "",
-      mid: ($("meme-mid-input")&&$("meme-mid-input").value) || (w.memeState&&w.memeState.mid) || "",
-      bot: ($("meme-bottom-input")&&$("meme-bottom-input").value) || (w.memeState&&w.memeState.bottom) || ""
-    };
-  }
-  function isScriptureRef(s){
-    s = String(s||"").trim();
-    return /^Qur[’']an\s+\d+/i.test(s) || /^\d+:\d+/.test(s) ||
-      /Bukhari|Muslim|Tirmidhi|Abu Dawud|Nasai|Ibn Majah/i.test(s);
-  }
-
-  /** Strip false Qur'an/hadith ref lines from greeting bottoms */
-  function sanitizeGreetingLayers(){
-    if (!w.memeState) return;
-    var kind = w.memeState._contentKind || "";
-    var L = layers();
-    // If greeting mode or bottom is only a scripture ref while top/mid are Urdu greetings
-    var urduHeavy = /[\u0600-\u06FF]/.test(L.top+L.mid) && /صبح|شب|سلام|اسلام|آمین|بخیر/.test(L.top+L.mid+L.bot);
-    if (kind === "greeting" || urduHeavy) {
-      var parts = String(L.bot||"").split(/\n+/).filter(function(line){
-        return line.trim() && !isScriptureRef(line);
-      });
-      var bot = parts.join("\n");
-      w.memeState.bottom = bot;
-      w.memeState.ref = "";
-      w.memeState._contentKind = "greeting";
-      if ($("meme-bottom-input")) $("meme-bottom-input").value = bot;
-      try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch(e){}
-    }
-  }
-
-  // Hook greeting apply
-  var _apply = w.memeApplyGreetingToCanvas;
-  if (typeof _apply === "function") {
-    w.memeApplyGreetingToCanvas = function(d, withFlowers){
-      if (w.memeState) { w.memeState._contentKind = "greeting"; w.memeState.ref = ""; }
-      _apply(d, withFlowers);
-      setTimeout(sanitizeGreetingLayers, 0);
-      setTimeout(sanitizeGreetingLayers, 100);
-    };
-  }
-
-  // Also intercept common greeting buttons
-  d.addEventListener("click", function(ev){
-    var t = ev.target;
-    if (!t || !t.closest) return;
-    var btn = t.closest("button");
-    if (!btn) return;
-    var label = (btn.textContent||"");
-    if (/صبح بخیر|Night quote|سلام|Next du|Apply du|Duʿā \+ nature|greet/i.test(label)) {
-      if (w.memeState) { w.memeState._contentKind = "greeting"; w.memeState.ref = ""; }
-      setTimeout(sanitizeGreetingLayers, 50);
-      setTimeout(sanitizeGreetingLayers, 200);
-    }
-    if (/Verse|Command|Hadith|Asmā|online|bank/i.test(label) && !/greeting|صبح|Night quote/i.test(label)) {
-      if (w.memeState) w.memeState._contentKind = "verse";
-    }
-  }, true);
-
-  function bakeWm(source){
-    var c = d.createElement("canvas");
-    c.width = source.width; c.height = source.height;
-    var ctx = c.getContext("2d");
-    ctx.drawImage(source, 0, 0);
-    var on = !$("meme-opt-watermark") || $("meme-opt-watermark").checked;
-    if (!on) return c;
-    var text = ($("meme-wm-text") && $("meme-wm-text").value.trim()) || "clarity-dawah.fyi · educational only";
-    var pad = Math.max(10, Math.round(c.height * 0.02));
-    var fontSize = Math.max(12, Math.round(c.width * 0.016));
-    var barH = fontSize + pad * 1.5;
-    ctx.fillStyle = "rgba(8,28,22,0.48)";
-    ctx.fillRect(0, c.height - barH, c.width, barH);
-    ctx.font = "600 " + fontSize + "px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "rgba(246,241,231,0.92)";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "bottom";
-    ctx.fillText(text, c.width/2, c.height - pad*0.8);
-    return c;
-  }
-
-  function hardDownload(){
-    sanitizeGreetingLayers();
-    var src = canvas();
-    if (!src){ status("Canvas not ready"); alert("Canvas not ready"); return; }
-    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch(e){}
-    status("Preparing PNG…");
-    try {
-      var baked = bakeWm(src);
-      var filename = "clarity-meme-" + Date.now() + ".png";
-      function viaAnchor(href){
-        var a = d.createElement("a");
-        a.href = href; a.download = filename;
-        a.style.display = "none";
-        d.body.appendChild(a); a.click();
-        setTimeout(function(){ try{ a.remove(); }catch(e){} }, 2000);
-        status("PNG download started");
-      }
-      if (baked.toBlob) {
-        baked.toBlob(function(blob){
-          if (!blob){ viaAnchor(baked.toDataURL("image/png")); return; }
-          try {
-            var url = URL.createObjectURL(blob);
-            viaAnchor(url);
-            setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 3000);
-          } catch(e2) {
-            viaAnchor(baked.toDataURL("image/png"));
-          }
-        }, "image/png");
-      } else {
-        viaAnchor(baked.toDataURL("image/png"));
-      }
-    } catch (err) {
-      status("Download blocked — try Blank background (untainted) then PNG");
-      try {
-        if (typeof w.memeDownload === "function") w.memeDownload();
-      } catch(e3){}
-    }
-  }
-
-  /* neutralized late memeHardDownload=hardDownload */
-  /* neutralized late memeDownload=hardDownload */
-
-  function composeShareText(){
-    sanitizeGreetingLayers();
-    var L = layers();
-    var lines = [L.top, L.mid, L.bot].map(function(s){ return String(s||"").trim(); }).filter(Boolean);
-    // never present greeting as Qur'an
-    lines = lines.filter(function(line, idx){
-      if (w.memeState && w.memeState._contentKind === "greeting" && isScriptureRef(line)) return false;
-      return true;
-    });
-    lines.push("— via clarity-dawah.fyi · educational only, not a fatwa");
-    return lines.join("\n");
-  }
-
-  function blobPng(cb){
-    var src = canvas();
-    if (!src){ cb(null); return; }
-    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch(e){}
-    try {
-      var baked = bakeWm(src);
-      if (baked.toBlob) baked.toBlob(function(b){ cb(b); }, "image/png");
-      else cb(null);
-    } catch(e){ cb(null); }
-  }
-
-  function shareX(){
-    var text = composeShareText();
-    var url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text.slice(0, 240));
-    w.open(url, "_blank", "noopener");
-    status("Opened X share · paste image from Download PNG if needed");
-  }
-
-  function shareFB(){
-    var text = composeShareText();
-    // Facebook: sharer uses URL; quote limited — open sharer to site + copy text
-    var page = "https://clarity-dawah.fyi/companion/";
-    var url = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(page) +
-      "&quote=" + encodeURIComponent(text.slice(0, 500));
-    w.open(url, "_blank", "noopener");
-    status("Opened Facebook share · download PNG to attach image in post");
-    try {
-      if (w.navigator.clipboard && w.navigator.clipboard.writeText)
-        w.navigator.clipboard.writeText(text);
-    } catch(e){}
-  }
-
-  function shareNative(){
-    var text = composeShareText();
-    blobPng(function(blob){
-      if (w.navigator.share) {
-        var data = { text: text, title: "Clarity meme" };
-        if (blob && w.navigator.canShare) {
-          try {
-            var file = new File([blob], "clarity-meme.png", { type: "image/png" });
-            if (w.navigator.canShare({ files: [file] })) {
-              data.files = [file];
-            }
-          } catch(e){}
-        }
-        w.navigator.share(data).then(function(){ status("Shared"); }).catch(function(){ status("Share cancelled"); });
-      } else {
-        shareX();
-      }
-    });
-  }
-
-  /** Desk: apply compose text → canvas layers (control display without re-upload) */
-  function applyDeskToCanvas(){
-    var box = $("meme-share-desk-text");
-    if (!box) return;
-    var raw = String(box.value||"").trim();
-    if (!raw){ status("Desk empty — write text first"); return; }
-    var parts = raw.split(/\n+/).filter(Boolean);
-    var top = parts[0] || "";
-    var mid = parts[1] || "";
-    var bot = parts.slice(2).join("\n");
-    // if user pasted a Qur'an ref alone as bot ok only when kind verse
-    if (w.memeState) {
-      w.memeState._contentKind = isScriptureRef(bot) && !/[\u0600-\u06FF]/.test(top+mid) ? "verse" : "desk";
-      if (w.memeState._contentKind === "desk") w.memeState.ref = "";
-    }
-    if ($("meme-top-input")) $("meme-top-input").value = top;
-    if ($("meme-mid-input")) $("meme-mid-input").value = mid;
-    if ($("meme-bottom-input")) $("meme-bottom-input").value = bot;
-    if (w.memeState) {
-      w.memeState.top = top; w.memeState.mid = mid; w.memeState.bottom = bot;
-    }
-    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch(e){}
-    status("Desk text applied to canvas");
-  }
-
-  function injectDesks(){
-    var host = $("meme-section");
-    if (!host) return;
-    if ($("meme-share-desks")) {
-      if ($("meme-share-desks").__wired) return;
-    } else {
-    var desk = d.createElement("div");
-    desk.id = "meme-share-desks";
-    desk.style.cssText = "margin:.75rem 0;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.22)";
-    desk.innerHTML =
-      '<strong style="color:#e8d5a3;font-size:.9rem">Share desks · X · Facebook</strong>' +
-      '<p style="font-size:.78rem;margin:.25rem 0 .45rem;opacity:.9">Compose text for canvas or share. Greetings are never labeled as Qurʾān. Educational only — not a fatwa.</p>' +
-      '<textarea id="meme-share-desk-text" rows="3" placeholder="Line 1 = top · Line 2 = middle · more = bottom" ' +
-      'style="width:100%;max-width:100%;box-sizing:border-box;font-size:.85rem;padding:.45rem;border-radius:8px;border:1px solid rgba(201,162,39,.3);background:rgba(255,253,248,.06);color:inherit"></textarea>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem">' +
-      '<button type="button" class="btn-soft" id="meme-desk-to-canvas">↓ Apply desk → canvas</button>' +
-      '<button type="button" class="btn-soft" id="meme-desk-from-canvas">↑ Load canvas → desk</button>' +
-      '<button type="button" class="btn-soft" id="meme-share-x">𝕏 Share on X</button>' +
-      '<button type="button" class="btn-soft" id="meme-share-fb">Facebook</button>' +
-      '<button type="button" class="btn-soft" id="meme-share-native">Share…</button>' +
-      '<button type="button" class="btn primary" id="meme-hard-png-dup3">⬇ Download PNG</button>' +
-      '</div>';
-    // insert after watermark wrap or before urdu section
-    var wm = $("meme-wm-rich-wrap");
-    if (wm && wm.parentNode) wm.parentNode.insertBefore(desk, wm.nextSibling);
-    else host.appendChild(desk);
-    }
-
-    if ($("meme-share-desks").__wired) return;
-    $("meme-share-desks").__wired = true;
-    if ($("meme-desk-to-canvas")) $("meme-desk-to-canvas").onclick = applyDeskToCanvas;
-    $("meme-desk-from-canvas").onclick = function(){
-      var L = layers();
-      $("meme-share-desk-text").value = [L.top,L.mid,L.bot].filter(Boolean).join("\n");
-      status("Canvas text loaded into desk");
-    };
-    $("meme-share-x").onclick = shareX;
-    $("meme-share-fb").onclick = shareFB;
-    $("meme-share-native").onclick = shareNative;
-    $("meme-hard-png").onclick = hardDownload;
-  }
-
-  function rebindDownloadPills(){
-    d.querySelectorAll("button").forEach(function(b){
-      var t = b.textContent || "";
-      if (/Download PNG/i.test(t) || (t.indexOf("⬇")>=0 && /png/i.test(t))) {
-        b.onclick = function(ev){ if(ev) ev.preventDefault(); hardDownload(); };
-      }
-    });
-  }
-
-  function boot(){
-    injectDesks();
-    rebindDownloadPills();
-    sanitizeGreetingLayers();
-    status("Meme fix v2 · greeting refs cleared · PNG · share desks");
-  }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
-  else boot();
-  setTimeout(boot, 400);
-  setTimeout(boot, 1600);
-})(window, document);
+/* soft-noop freeloader notes-meme-fix-v2 — deduped QUIET-SEAL; logic moved to fortify controller */
 </script>
 <script id="notes-meme-wire-v1">
-/* Meme wire v2 — single pill row · hardened PNG · no Journey tab */
-(function(w,d){
-  "use strict";
-  /* allow re-bind after mount but never duplicate pills */
-  w.__NOTES_MEME_WIRE_V1__="20261203W2";
-
-  var VERSE_BANK=[
-    {ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",en:"In the name of Allah, the Entirely Merciful, the Especially Merciful.",ref:"Qur’an 1:1"},
-    {ar:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",en:"Indeed, with hardship comes ease.",ref:"Qur’an 94:6"},
-    {ar:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",en:"Unquestionably, by the remembrance of Allah hearts are assured.",ref:"Qur’an 13:28"},
-    {ar:"وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ",en:"And We have not sent you, [O Muhammad], except as a mercy to the worlds.",ref:"Qur’an 21:107"},
-    {ar:"فَاذْكُرُونِي أَذْكُرْكُمْ",en:"So remember Me; I will remember you.",ref:"Qur’an 2:152"},
-    {ar:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",en:"Allah does not charge a soul except [with that within] its capacity.",ref:"Qur’an 2:286"},
-    {ar:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",en:"Indeed, Allah is with the patient.",ref:"Qur’an 2:153"},
-    {ar:"وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ",en:"And cooperate in righteousness and piety.",ref:"Qur’an 5:2"}
-  ];
-  var HADITH_BANK=[
-    {ar:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",en:"Actions are but by intention.",ref:"Bukhārī 1 · Muslim 1907 · ṣaḥīḥ"},
-    {ar:"مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",en:"Whoever believes in Allah and the Last Day should speak good or remain silent.",ref:"Bukhārī 6018 · Muslim 47 · ṣaḥīḥ"},
-    {ar:"لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",en:"None of you truly believes until he loves for his brother what he loves for himself.",ref:"Bukhārī 13 · Muslim 45 · ṣaḥīḥ"},
-    {ar:"الطُّهُورُ شَطْرُ الْإِيمَانِ",en:"Purity is half of faith.",ref:"Muslim 223 · ṣaḥīḥ"},
-    {ar:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",en:"The best of you are those who learn the Qur’an and teach it.",ref:"Bukhārī 5027 · ṣaḥīḥ"}
-  ];
-  var CMD_BANK=[
-    {ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ",en:"O you who have believed, fear Allah.",ref:"Qur’an 59:18"},
-    {ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ",en:"O you who have believed, seek help through patience and prayer.",ref:"Qur’an 2:153"},
-    {ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا آمِنُوا بِاللَّهِ وَرَسُولِهِ",en:"O you who have believed, believe in Allah and His Messenger.",ref:"Qur’an 4:136"},
-    {ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا ارْكَعُوا وَاسْجُدُوا",en:"O you who have believed, bow and prostrate.",ref:"Qur’an 22:77"}
-  ];
-  var NAME_BANK=[
-    {ar:"الرَّحْمَٰنُ",en:"Ar-Raḥmān — The Entirely Merciful",ref:"Asmāʾ"},
-    {ar:"الرَّحِيمُ",en:"Ar-Raḥīm — The Especially Merciful",ref:"Asmāʾ"},
-    {ar:"الْغَفُورُ",en:"Al-Ghafūr — The Continually Forgiving",ref:"Asmāʾ"},
-    {ar:"الْوَدُودُ",en:"Al-Wadūd — The Loving",ref:"Asmāʾ"}
-  ];
-  var vi=0,hi=0,ci=0,ni=0;
-
-  function $(id){ return d.getElementById(id); }
-  function setLayers(top, mid, bot){
-    var t=$("meme-top-input"), m=$("meme-mid-input"), b=$("meme-bottom-input");
-    if(t) t.value=top||"";
-    if(m) m.value=mid||"";
-    if(b) b.value=bot||"";
-    try{
-      if(w.memeState){
-        w.memeState.top=top||""; w.memeState.mid=mid||""; w.memeState.bottom=bot||"";
-        w.memeState.topY=0.11; w.memeState.midY=0.46; w.memeState.bottomY=0.82;
-      }
-      if(typeof w.memeSyncFromInputs==="function") w.memeSyncFromInputs();
-      if(typeof w.memePositionBoxes==="function") w.memePositionBoxes();
-      if(typeof w.memeDraw==="function") w.memeDraw();
-    }catch(e){}
-  }
-  function applyVerse(v){ if(v){ if(w.memeState) w.memeState._contentKind="verse"; setLayers(v.ar||"", v.en||"", v.ref||""); } }
-
-  async function fetchRandomAyah(){
-    try{
-      var n=Math.floor(Math.random()*6236)+1;
-      var res=await fetch("https://api.alquran.cloud/v1/ayah/"+n+"/editions/quran-uthmani,en.sahih");
-      if(!res.ok) throw new Error("net");
-      var data=await res.json();
-      var ed=(data.data&&data.data.editions)||[];
-      var ar="", en="", ref="";
-      if(Array.isArray(ed)){
-        ed.forEach(function(x){
-          if(x.edition&&/uthmani/i.test(x.edition.identifier||"")) ar=x.text||ar;
-          if(x.edition&&/sahih/i.test(x.edition.identifier||"")) en=x.text||en;
-          if(x.surah&&x.numberInSurah) ref="Qur’an "+x.surah.number+":"+x.numberInSurah;
-        });
-      }
-      if(!ar&&!en) throw new Error("empty");
-      return {ar:ar,en:en,ref:ref||("Ayah "+n)};
-    }catch(e){
-      return VERSE_BANK[(vi++)%VERSE_BANK.length];
-    }
-  }
-
-  async function fillVerse(){
-    var btn=$("meme-wire-verse-online");
-    if(btn){ btn.disabled=true; btn.textContent="…"; }
-    try{ applyVerse(await fetchRandomAyah()); }
-    finally{ if(btn){ btn.disabled=false; btn.textContent="📖 Verse online"; } }
-  }
-  function fillBank(){ applyVerse(VERSE_BANK[(vi++)%VERSE_BANK.length]); }
-  function fillHadith(){
-    var h=HADITH_BANK[(hi++)%HADITH_BANK.length];
-    setLayers(h.ar,h.en,h.ref+" · educational only");
-  }
-  function fillCmd(){ var c=CMD_BANK[(ci++)%CMD_BANK.length]; setLayers(c.ar,c.en,c.ref); }
-  function fillAsma(){ var n=NAME_BANK[(ni++)%NAME_BANK.length]; setLayers(n.ar,n.en,n.ref); }
-
-  w.memeFillFromJourneyVerse=function(){ return fillVerse(); };
-  w.memeFillFromCommand=function(){ fillCmd(); };
-  w.memeFillVerseOnline=fillVerse;
-  w.memeFillHadith=fillHadith;
-  w.memeFillAsma=fillAsma;
-  w.memeFillBankVerse=fillBank;
-
-  /* ===== HARD PNG DOWNLOAD ===== */
-  function canvasEl(){
-    return $("meme-canvas") || d.querySelector("#meme-section canvas") || d.querySelector("canvas#meme-canvas");
-  }
-  function forceDownload(href, name){
-    var a=d.createElement("a");
-    a.setAttribute("href", href);
-    a.setAttribute("download", name||("clarity-meme-"+Date.now()+".png"));
-    a.style.position="fixed"; a.style.left="-9999px";
-    d.body.appendChild(a);
-    a.click();
-    setTimeout(function(){ try{ d.body.removeChild(a); }catch(e){} }, 2000);
-  }
-  function hardDownload(){
-    var canvas=canvasEl();
-    if(!canvas){ try{ alert("Canvas not ready"); }catch(e){} return; }
-    try{ if(typeof w.memeDraw==="function") w.memeDraw(); }catch(e){}
-    var filename="clarity-meme-"+Date.now()+".png";
-    /* 1) toBlob + object URL */
-    try{
-      if(typeof canvas.toBlob==="function"){
-        canvas.toBlob(function(blob){
-          if(!blob){
-            try{ forceDownload(canvas.toDataURL("image/png"), filename); }catch(e){}
-            return;
-          }
-          try{
-            var url=URL.createObjectURL(blob);
-            forceDownload(url, filename);
-            setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 8000);
-          }catch(e){
-            try{ forceDownload(canvas.toDataURL("image/png"), filename); }catch(e2){}
-          }
-        }, "image/png");
-        return;
-      }
-    }catch(e){}
-    /* 2) dataURL */
-    try{ forceDownload(canvas.toDataURL("image/png"), filename); return; }catch(e){}
-    try{ alert("Download blocked in this browser. Try Share or another browser."); }catch(e){}
-  }
-  async function hardShare(){
-    var canvas=canvasEl(); if(!canvas) return;
-    try{ if(typeof w.memeDraw==="function") w.memeDraw(); }catch(e){}
-    var filename="clarity-meme-"+Date.now()+".png";
-    try{
-      var blob=await new Promise(function(res,rej){
-        if(!canvas.toBlob) return rej();
-        canvas.toBlob(function(b){ b?res(b):rej(); }, "image/png");
-      });
-      var file=null;
-      try{ file=new File([blob], filename, {type:"image/png"}); }catch(e){}
-      if(navigator.share && file && navigator.canShare && navigator.canShare({files:[file]})){
-        await navigator.share({files:[file], title:"Clarity meme", text:"clarity-dawah.fyi"});
-        return;
-      }
-      var url=URL.createObjectURL(blob);
-      forceDownload(url, filename);
-      setTimeout(function(){ try{ URL.revokeObjectURL(url);}catch(e){} }, 8000);
-    }catch(e){ hardDownload(); }
-  }
-  /* neutralized late memeDownload=hardDownload */
-  w.memeSharePng=hardShare;
-  w.memeCopyPng=function(){
-    var canvas=canvasEl(); if(!canvas) return;
-    try{ if(typeof w.memeDraw==="function") w.memeDraw(); }catch(e){}
-    if(canvas.toBlob && navigator.clipboard && w.ClipboardItem){
-      canvas.toBlob(async function(blob){
-        try{
-          await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
-        }catch(e){ hardDownload(); }
-      }, "image/png");
-    } else hardDownload();
-  };
-
-  function purgeDupPills(){
-    var all=d.querySelectorAll("[data-meme-wire-pills]");
-    if(all.length<=1) return;
-    for(var i=1;i<all.length;i++){
-      try{ all[i].parentNode.removeChild(all[i]); }catch(e){}
-    }
-  }
-
-  function injectPillsOnce(){
-    purgeDupPills();
-    if(d.querySelector("[data-meme-wire-pills]")) return;
-    var host=null;
-    /* prefer parent of Journey/Command/Reset row */
-    d.querySelectorAll("#meme-section button").forEach(function(b){
-      var t=(b.textContent||"").replace(/\s+/g," ").trim();
-      if(/Journey verse|^📖 Verse$|Command|Reset/i.test(t) && b.parentNode){
-        host=b.parentNode;
-      }
-    });
-    if(!host) host=d.querySelector("#meme-section");
-    if(!host) return;
-    var wrap=d.createElement("div");
-    wrap.setAttribute("data-meme-wire-pills","1");
-    wrap.style.cssText="display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 .2rem;";
-    wrap.innerHTML=
-      '<button type="button" class="btn-secondary" id="meme-wire-verse-online">📖 Verse online</button>'+
-      '<button type="button" class="btn-secondary" id="meme-wire-verse-bank">📖 Verse bank</button>'+
-      '<button type="button" class="btn-secondary" id="meme-wire-hadith">📜 Ḥadīth</button>'+
-      '<button type="button" class="btn-secondary" id="meme-wire-asma">✨ Asmāʾ</button>'+
-      '<button type="button" class="btn-secondary" id="meme-wire-cmd">📜 Command</button>';
-    host.appendChild(wrap);
-    wrap.addEventListener("click", function(ev){
-      var b=ev.target&&ev.target.closest("button");
-      if(!b) return;
-      if(b.id==="meme-wire-verse-online") fillVerse();
-      else if(b.id==="meme-wire-verse-bank") fillBank();
-      else if(b.id==="meme-wire-hadith") fillHadith();
-      else if(b.id==="meme-wire-asma") fillAsma();
-      else if(b.id==="meme-wire-cmd") fillCmd();
-    });
-    /* relabel Journey → Verse (uses online fill) */
-    d.querySelectorAll("#meme-section button").forEach(function(b){
-      var t=(b.textContent||"").trim();
-      if(/Journey verse/i.test(t)){
-        b.textContent="📖 Verse";
-        b.onclick=function(ev){ ev.preventDefault(); fillVerse(); };
-      }
-    });
-    /* hard-bind Download / Share / Copy toolbars */
-    d.querySelectorAll("#meme-section button").forEach(function(b){
-      var t=(b.textContent||"").replace(/\s+/g," ").trim();
-      if(/Download PNG/i.test(t)) b.onclick=function(ev){ ev.preventDefault(); hardDownload(); };
-      if(/^Share$/i.test(t) || /📤\\s*Share/i.test(t)) b.onclick=function(ev){ ev.preventDefault(); hardShare(); };
-      if(/^Copy$/i.test(t)) b.onclick=function(ev){ ev.preventDefault(); w.memeCopyPng(); };
-    });
-  }
-
-  function boot(){
-    injectPillsOnce();
-    purgeDupPills();
-  }
-  boot();
-  setTimeout(boot, 200);
-  setTimeout(boot, 800);
-  d.addEventListener("clarity:tab-mounted", function(ev){
-    var t=(ev.detail&&ev.detail.tab)||"";
-    if(!t||t==="notes") setTimeout(boot, 100);
-  });
-})(window, document);
+/* soft-noop freeloader notes-meme-wire-v1 — deduped QUIET-SEAL; logic moved to fortify controller */
 </script>
 
 
@@ -6266,52 +5413,7 @@ try {
 </script>
 
 <script id="notes-section-fortify-v1">
-/*! Notes section fortify · named islands · educational only */
-(function (w, d) {
-  "use strict";
-  if (w.__NOTES_SECTION_FORTIFY_V1__ === "20261207N1") return;
-  w.__NOTES_SECTION_FORTIFY_V1__ = "20261207N1";
-
-  function tagOrphans() {
-    var root = d.getElementById("cs-mount") || d;
-    var article = root.querySelector("[data-cs-tab-body]") || root;
-    /* name major h2 blocks for future surgical upgrades */
-    article.querySelectorAll("h2").forEach(function (h2, i) {
-      var host = h2.closest("section, .cs-plaque, .card, [data-rrra]") || h2.parentElement;
-      if (!host || host.getAttribute("data-notes-section")) return;
-      var t = (h2.textContent || "").trim().toLowerCase();
-      var name = "block-" + i;
-      if (t.indexOf("meme") >= 0) name = "meme-studio";
-      else if (t.indexOf("hajj") >= 0) name = "hajj-checklist";
-      else if (t.indexOf("legacy") >= 0 || t.indexOf("wasiyy") >= 0) name = "legacy-wasiyyah";
-      else if (t.indexOf("deed") >= 0) name = "deeds-ledger";
-      else if (t.indexOf("path") >= 0) name = "path-architecture";
-      else if (t.indexOf("study") >= 0 || t.indexOf("presence") >= 0) name = "deep-shelf";
-      host.setAttribute("data-notes-section", name);
-      host.setAttribute("data-upgrade-isolate", "1");
-    });
-  }
-
-  function show() {
-    tagOrphans();
-    var root = d.getElementById("cs-mount") || d;
-    root.querySelectorAll("[data-notes-section], .cs-foundation-hero, #meme-section").forEach(function (el) {
-      try {
-        el.style.removeProperty("display");
-        el.removeAttribute("hidden");
-        el.style.visibility = "visible";
-        el.style.opacity = "1";
-      } catch (e) {}
-    });
-  }
-
-  d.addEventListener("clarity:tab-mounted", function () {
-    setTimeout(show, 40);
-    setTimeout(show, 200);
-  });
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", show);
-  else show();
-})(window, document);
+/* soft-noop freeloader notes-section-fortify-v1 — deduped QUIET-SEAL; logic moved to fortify controller */
 </script>
 
 
@@ -7949,86 +7051,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 
 
 <script id="notes-meme-controls-guard-v1">
-/*! Soft-guard below-canvas menus · no throw to tab · BUILD_SEAL · educational only — not a fatwa */
-(function (w) {
-  "use strict";
-  if (w.__NOTES_MEME_CTRL_GUARD__ === "20261209G1") return;
-  w.__NOTES_MEME_CTRL_GUARD__ = "20261209G1";
-
-  var NAMES = [
-    "memeSetPlatform", "memeSetRatio", "memeSetGrade", "memeSetFont", "memeSetStyle",
-    "memeApplyPreset", "memeOnSize", "memeOnOutline", "memeCanvasScale", "memeAutoScaleText",
-    "memeSyncFromInputs", "memeDraw", "memePaint", "memeFetchBg", "memeSurpriseMe",
-    "memeSharePng", "memeCopyPng", "memeShowBlankPalette", "memeNightQuote",
-    "memeOnUpload", "memeSetBlankColor", "memePositionBoxes", "memeReset",
-    "memeUrduMorningGreeting", "memeUrduEveningGreeting", "memeUrduSalamGreeting",
-    "memeFetchUrduDua", "memeApplyUrduDua", "memeFetchUrduNature"
-  ];
-
-  function wrap(name) {
-    try {
-      var fn = w[name];
-      if (typeof fn !== "function") return;
-      if (fn.__softGuarded) return;
-      var safe = function () {
-        try {
-          return fn.apply(this, arguments);
-        } catch (err) {
-          try {
-            var st = document.getElementById("meme-fetch-status");
-            if (st) st.textContent = "Control soft-failed · try again";
-          } catch (e2) {}
-          return undefined;
-        }
-      };
-      safe.__softGuarded = true;
-      safe.__orig = fn;
-      w[name] = safe;
-    } catch (e) {}
-  }
-
-  function arm() {
-    NAMES.forEach(wrap);
-    /* single-flight scene fetch */
-    try {
-      if (typeof w.memeFetchBg === "function" && !w.__MEME_BG_FLIGHT__) {
-        w.__MEME_BG_FLIGHT__ = false;
-        var prev = w.memeFetchBg.__orig || w.memeFetchBg;
-        w.memeFetchBg = function (kind) {
-          if (w.__MEME_BG_FLIGHT__) {
-            try {
-              var st = document.getElementById("meme-fetch-status");
-              if (st) st.textContent = "Scene loading…";
-            } catch (e) {}
-            return;
-          }
-          w.__MEME_BG_FLIGHT__ = true;
-          try {
-            var ret = prev.apply(this, arguments);
-            Promise.resolve(ret).finally(function () {
-              w.__MEME_BG_FLIGHT__ = false;
-            });
-          } catch (e) {
-            w.__MEME_BG_FLIGHT__ = false;
-          }
-          setTimeout(function () { w.__MEME_BG_FLIGHT__ = false; }, 4500);
-        };
-        w.memeFetchBg.__softGuarded = true;
-      }
-    } catch (e3) {}
-  }
-
-  arm();
-  setTimeout(arm, 200);
-  setTimeout(arm, 800);
-  setTimeout(arm, 2000);
-  try {
-    document.addEventListener("clarity:tab-mounted", function () {
-      setTimeout(arm, 100);
-      setTimeout(arm, 600);
-    });
-  } catch (e) {}
-})(window);
+/* soft-noop freeloader notes-meme-controls-guard-v1 — deduped QUIET-SEAL; logic moved to fortify controller */
 </script>
 
 <script id="notes-meme-studio-fortify">
@@ -8710,12 +7733,13 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
     }
     bindOptionsRail();
     var btn = d.getElementById("meme-btn-surprise");
-    if (btn) {
+    if (btn && btn.getAttribute("data-sealed") !== "1") {
       btn.onclick = function (ev) {
-        if (ev) { ev.preventDefault(); ev.stopPropagation(); }
-        surpriseSafe();
+        if (ev) { try { ev.preventDefault(); } catch (e) {} }
+        try { surpriseSafe(); } catch (e2) {}
       };
     }
+    /* if data-sealed=1, surprise-seal owns the button */
     status("Quiet v2 · " + VER);
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
@@ -8800,12 +7824,10 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
     }
     if (!dock.__railNoiseStop) {
       dock.__railNoiseStop = true;
-      ["mousedown", "mouseup", "touchstart", "touchend", "click"].forEach(function (type) {
-        dock.addEventListener(type, function (ev) {
-          /* allow default select behavior; only stop bubble to meme-section capture siblings after us */
-          if (ev.stopPropagation) ev.stopPropagation();
-        }, true);
-      });
+      /* Bubble phase only — NEVER capture mousedown/click (blocks native <select> on mobile) */
+      dock.addEventListener("change", function (ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+      }, false);
     }
 
     function wireSelect(id, apply) {
@@ -8823,12 +7845,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
         try { paint(); } catch (e2) {}
       });
       /* mobile: focus should open native picker */
-      el.addEventListener("mousedown", function (ev) {
-        if (ev.stopPropagation) ev.stopPropagation();
-      }, true);
-      el.addEventListener("click", function (ev) {
-        if (ev.stopPropagation) ev.stopPropagation();
-      }, true);
+
     }
 
     wireSelect("meme-platform", function (v) {
@@ -8875,9 +7892,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
         try { apply(el.value); } catch (e) {}
         try { paint(); } catch (e2) {}
       });
-      el.addEventListener("click", function (ev) {
-        if (ev.stopPropagation) ev.stopPropagation();
-      }, true);
+
     }
 
     wireRange("meme-size", function (v) {
@@ -8971,3 +7986,181 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 }
 </style>
 
+<script id="notes-meme-surprise-seal-v1">
+/*! Surprise + fetch seal v2 · calm boots · no select interference · BUILD_SEAL */
+(function (w, d) {
+  "use strict";
+  var VER = "20261210SEAL2";
+  w.__NOTES_MEME_SURPRISE_SEAL__ = VER;
+
+  var running = false;
+  var flight = 0;
+  var cursor = {};
+  var POOLS = {
+    nature: [
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1280&q=80"
+    ],
+    holy: [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Kaaba_Masjid_Haraam_Makkah.jpg/1280px-Kaaba_Masjid_Haraam_Makkah.jpg",
+      "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1280&q=80"
+    ],
+    spirit: ["https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1280&q=80"],
+    night: ["https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1280&q=80"],
+    water: ["https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1280&q=80"],
+    flowers: ["https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1280&q=80"],
+    dynamic: ["https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1280&q=80"]
+  };
+  try {
+    if (typeof MEME_BG_POOLS === "object" && MEME_BG_POOLS) {
+      Object.keys(MEME_BG_POOLS).forEach(function (k) {
+        if (MEME_BG_POOLS[k] && MEME_BG_POOLS[k].length) POOLS[k] = MEME_BG_POOLS[k].slice(0, 6);
+      });
+    }
+  } catch (e) {}
+
+  function state() {
+    w.memeState = w.memeState || {};
+    var s = w.memeState;
+    if (!s.fontSize || s.fontSize < 16) s.fontSize = 36;
+    if (!s.topSize || s.topSize < 14) s.topSize = 36;
+    if (!s.midSize || s.midSize < 14) s.midSize = 36;
+    if (!s.bottomSize || s.bottomSize < 12) s.bottomSize = 30;
+    return s;
+  }
+
+  function paint() {
+    try { if (typeof w.memeDraw === "function") w.memeDraw(); } catch (e) {}
+  }
+
+  function loadImage(url) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      var done = false;
+      var to = setTimeout(function () { if (!done) { done = true; reject(new Error("t")); } }, 10000);
+      img.onload = function () { if (done) return; done = true; clearTimeout(to); resolve(img); };
+      img.onerror = function () { if (done) return; done = true; clearTimeout(to); reject(new Error("e")); };
+      img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
+    });
+  }
+
+  function nextUrl(kind) {
+    var pool = POOLS[kind] || POOLS.nature;
+    if (!pool || !pool.length) return null;
+    cursor[kind] = ((cursor[kind] || 0) + 1) % pool.length;
+    return pool[cursor[kind]];
+  }
+
+  function fetchKind(kind) {
+    kind = String(kind || "nature").toLowerCase().replace(/\s+/g, "");
+    if (kind === "spiritual") kind = "spirit";
+    if (kind === "blank") {
+      var s0 = state();
+      s0.img = null;
+      s0.blankColor1 = "#0f4c3a";
+      s0.blankColor2 = "#1a2a22";
+      paint();
+      return Promise.resolve();
+    }
+    var id = ++flight;
+    var url = nextUrl(kind);
+    if (!url) return Promise.resolve();
+    return loadImage(url).then(function (img) {
+      if (id !== flight) return;
+      var s = state();
+      s.img = img;
+      s.bgKind = kind;
+      paint();
+    }).catch(function () {
+      if (id !== flight) return;
+      var url2 = nextUrl(kind);
+      if (!url2) return;
+      return loadImage(url2).then(function (img) {
+        if (id !== flight) return;
+        state().img = img;
+        paint();
+      }).catch(function () {});
+    });
+  }
+
+  function surpriseSealed() {
+    if (running) return;
+    running = true;
+    try {
+      var s = state();
+      s.fontSize = 36; s.topSize = 36; s.midSize = 36; s.bottomSize = 30; s.outline = 4;
+      s.topY = 0.16; s.midY = 0.48; s.bottomY = 0.80; s.ratio = "16:9";
+      var packs = [
+        { top: "If I die tonight…", mid: "What light have I sent ahead?", bottom: "— Clarity · educational only" },
+        { top: "Indeed, with hardship comes ease.", mid: "إِنَّ مَعَ الْعُسْرِ يُسْرًا", bottom: "Qur’an 94:6" },
+        { top: "Speak good — or remain silent", mid: "Whoever believes in Allah and the Last Day", bottom: "Bukhārī · Muslim · ṣaḥīḥ" },
+        { top: "Hasbiyallāhu wa niʿmal-wakīl", mid: "Allah is sufficient for us", bottom: "Qur’an 3:173" }
+      ];
+      var p = packs[Math.floor(Math.random() * packs.length)];
+      s.top = p.top; s.mid = p.mid; s.bottom = p.bottom;
+      try {
+        var ti = d.getElementById("meme-top-input"); if (ti) ti.value = p.top;
+        var mi = d.getElementById("meme-mid-input"); if (mi) mi.value = p.mid;
+        var bi = d.getElementById("meme-bottom-input"); if (bi) bi.value = p.bottom;
+        var re = d.getElementById("meme-ratio"); if (re) re.value = "16:9";
+        var pe = d.getElementById("meme-platform"); if (pe) pe.value = "16:9";
+      } catch (e1) {}
+      try { if (typeof w.memeSetRatio === "function") w.memeSetRatio("16:9"); } catch (e2) {}
+      paint();
+      fetchKind(["nature", "holy", "spirit", "night", "water"][Math.floor(Math.random() * 5)]);
+    } catch (err) {
+      try { paint(); } catch (e3) {}
+    } finally {
+      setTimeout(function () { running = false; }, 700);
+    }
+  }
+  surpriseSealed.__isQuietSurprise = true;
+
+  function lock(name, fn) {
+    try {
+      Object.defineProperty(w, name, {
+        configurable: true,
+        enumerable: true,
+        get: function () { return fn; },
+        set: function (v) {
+          if (typeof v === "function" && v !== fn && !v.__isQuietSurprise) {
+            w["__soft_" + name] = v;
+          }
+        }
+      });
+    } catch (e) {
+      w[name] = fn;
+    }
+  }
+
+  function bindBtn() {
+    var btn = d.getElementById("meme-btn-surprise");
+    if (!btn) return;
+    btn.setAttribute("data-sealed", "1");
+    btn.onclick = function (ev) {
+      if (ev) {
+        try { ev.preventDefault(); ev.stopPropagation(); } catch (e) {}
+      }
+      try { surpriseSealed(); } catch (e) {}
+      return false;
+    };
+  }
+
+  function boot() {
+    lock("memeSurpriseMe", surpriseSealed);
+    lock("memeFetchBg", function (k) { return fetchKind(k); });
+    bindBtn();
+  }
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  /* calm: two delayed re-locks only */
+  setTimeout(boot, 400);
+  setTimeout(boot, 2000);
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = (ev.detail && ev.detail.tab) || "";
+    if (!tab || tab === "notes") setTimeout(boot, 100);
+  });
+})(window, document);
+</script>
