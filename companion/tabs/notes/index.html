@@ -1601,7 +1601,7 @@ label.meme-field{display:none!important}
     <button type="button" class="btn-soft" id="fd-cmd" onclick="window.memeFetchDesk&&window.memeFetchDesk.command()">📜 Command</button>
     <button type="button" class="btn-soft" id="fd-dua" onclick="window.notesOnlineFetch&&window.notesOnlineFetch.dua()">🤲 Short duʿāʾ</button>
     <button type="button" class="btn-soft" id="fd-name" onclick="window.notesOnlineFetch&&window.notesOnlineFetch.name()">✨ Divine Name</button>
-    <button type="button" class="btn-soft" id="fd-desk-fetch" style="font-size:.78rem">📥 Āyah number</button>
+    <button type="button" class="btn-soft" id="fd-desk-fetch" style="font-size:.78rem" onclick="var u=document.getElementById('fd-verse-unit');if(u)u.scrollIntoView({behavior:'smooth',block:'center'});">Ayah number</button>
   </div>
   <div class="fd-row" id="fd-rrra-row" style="margin-top:.35rem" aria-label="RRRA source pills">
     <span style="font-size:.72rem;opacity:.85;width:100%">RRRA · quick fetch</span>
@@ -1611,33 +1611,19 @@ label.meme-field{display:none!important}
     <button type="button" class="btn-soft" id="fd-rrra-action" onclick="window.memeFetchDesk&&window.memeFetchDesk.command()">▶ Action · command</button>
   </div>
 
-  <div class="fd-row" style="margin-top:.35rem;align-items:center">
-    <label for="fd-ref-input" style="font-size:.78rem;opacity:.9">Ref</label>
-    <input id="fd-ref-input" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="e.g. 2:255" title="Sūrah:Āyah — Qurʾān.com style (2:255)" style="flex:1;min-width:10rem;max-width:16rem;padding:.4rem .55rem;border-radius:8px;border:1px solid rgba(201,162,39,.45);background:#0f1c16;color:#e8f0ea;font-size:.9rem"/>
-    <button type="button" class="btn primary" id="fd-ref-go" style="font-size:.78rem">Fetch ref</button>
-    <a class="btn-soft" href="https://quran.com" target="_blank" rel="noopener" style="text-decoration:none">Qurʾān.com ↗</a>
-    <a class="btn-soft" href="https://sunnah.com" target="_blank" rel="noopener" style="text-decoration:none">Sunnah.com ↗</a>
-  </div>
-
   
-  <div class="fd-verse-num" id="fd-verse-num" data-notes-section="meme-verse-by-number" data-upgrade-isolate="1" style="margin-top:.55rem;padding:.55rem .65rem;border-radius:12px;border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.18)">
-    <strong style="font-size:.86rem;color:#e8d5a3">Verse by number · free authentic API</strong>
-    <p style="font-size:.75rem;margin:.2rem 0 .4rem;opacity:.9">alquran.cloud · Arabic + translation · push to canvas · Islamic typography auto-size. Educational only — not a fatwa.</p>
-
-    <div class="fd-row fd-verse-pills" style="flex-wrap:wrap;gap:.35rem;margin:.45rem 0 .25rem;align-items:center">
-      <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;opacity:.8">Quick</span>
-      <button type="button" class="btn primary" id="fd-fetch-ayah" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.fetch()" style="font-size:.78rem">📥 Fetch āyah</button>
-      <button type="button" class="btn-soft" id="fd-push-canvas" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.push()" style="font-size:.78rem">🎨 Push to canvas</button>
-      <button type="button" class="btn-soft" id="fd-quick-255" data-ref="2:255" style="font-size:.76rem">2:255</button>
-      <button type="button" class="btn-soft" id="fd-quick-18-10" data-ref="18:10" style="font-size:.76rem">18:10</button>
-      <button type="button" class="btn-soft" id="fd-quick-36-60" data-ref="36:60" style="font-size:.76rem">36:60</button>
-      <button type="button" class="btn-soft" id="fd-quick-1-1" data-ref="1:1" style="font-size:.76rem">1:1</button>
-      <button type="button" class="btn-soft" id="fd-quick-112-1" data-ref="112:1" style="font-size:.76rem">112:1</button>
+  <div id="fd-verse-unit" data-notes-section="meme-verse-unit" data-upgrade-isolate="1" style="margin:.75rem 0 .9rem;padding:.75rem .85rem;border-radius:14px;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.22)">
+    <strong style="font-size:.9rem;color:#e8d5a3">Verse by number · fetch &amp; display</strong>
+    <p style="font-size:.75rem;margin:.25rem 0 .5rem;opacity:.9">Qurʾān.com-style ref or sūrah / āyah · alquran.cloud · push to canvas. Educational only — not a fatwa.</p>
+    <div class="fd-row" style="flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.45rem">
+      <label for="fd-ref-input" style="font-size:.78rem;opacity:.9">Ref</label>
+      <input id="fd-ref-input" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="e.g. 2:255" title="Sūrah:Āyah" style="flex:1;min-width:9rem;max-width:14rem;padding:.4rem .55rem;border-radius:8px;border:1px solid rgba(201,162,39,.45);background:#0f1c16;color:#e8f0ea;font-size:.9rem"/>
+      <button type="button" class="btn primary" id="fd-ref-go" style="font-size:.78rem">Fetch ref</button>
+      <a class="btn-soft" href="https://quran.com" target="_blank" rel="noopener" style="text-decoration:none">Qurʾān.com ↗</a>
     </div>
-
-    <div class="fd-row" style="flex-wrap:wrap;gap:.4rem;align-items:center">
+    <div class="fd-row" style="flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.4rem">
       <label style="font-size:.76rem">Sūrah
-        <select id="fd-surah" title="Sūrah number" style="max-width:12rem;padding:.3rem;border-radius:8px;border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea">
+        <select id="fd-surah" style="max-width:12rem;padding:.3rem;border-radius:8px;border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea">
 <option value="1" data-max="7">1 · Al-Fātiḥah</option>
 <option value="2" data-max="286" selected>2 · Al-Baqarah</option>
 <option value="3" data-max="200">3 · Āl ʿImrān</option>
@@ -1758,51 +1744,41 @@ label.meme-field{display:none!important}
         <input id="fd-ayah" type="number" min="1" max="286" value="255" style="width:4.2rem;padding:.3rem;border-radius:8px;border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea"/>
       </label>
       <label style="font-size:.76rem">Translation
-        <select id="fd-edition" style="max-width:12rem;padding:.3rem;border-radius:8px;border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea">
+        <select id="fd-edition" style="max-width:11rem;padding:.3rem;border-radius:8px;border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea">
           <option value="en.sahih">Sahih International</option>
           <option value="en.pickthall">Pickthall</option>
           <option value="en.yusufali">Yusuf Ali</option>
           <option value="en.hilali">Hilali &amp; Khan</option>
           <option value="ur.jalandhry">Urdu · Jalandhry</option>
         </select>
-      </label> </div>
-    <p id="fd-ayah-status" style="font-size:.74rem;min-height:1.1rem;margin:.35rem 0 0;opacity:.9"></p>
-
-  <div id="fd-verse-verify" class="fd-verse-verify" hidden style="margin-top:.5rem;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(42,157,110,.4);background:rgba(0,0,0,.22)">
-    <strong style="color:#c9e6d4;font-size:.84rem">Fetched · verify before share</strong>
-    <p id="fd-v-ref" style="margin:.25rem 0;font-size:.78rem;color:#e8d5a3"></p>
-    <div id="fd-v-ar" dir="rtl" lang="ar" style="font-size:1.12rem;line-height:1.8;font-family:Amiri,'Scheherazade New',serif;margin:.35rem 0"></div>
-    <div id="fd-v-en" style="font-size:.88rem;line-height:1.45;margin:.35rem 0;opacity:.95"></div>
-    <p id="fd-v-cite" style="font-size:.75rem;color:#e8d5a3;margin:.25rem 0"></p>
-    <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem">
-      <button type="button" class="btn primary" id="fd-push-canvas-2">Push to canvas</button>
-      <a class="btn-soft" id="fd-quran-link" href="https://quran.com" target="_blank" rel="noopener" style="text-decoration:none">Open on Qurʾān.com ↗</a>
-      <button type="button" class="btn-soft" id="fd-share-x">Share on X</button>
-      <button type="button" class="btn-soft" id="fd-share-fb">Share on Facebook</button>
-      <button type="button" class="btn-soft" id="fd-share-copy">Copy text</button>
+      </label>
     </div>
-    <p style="font-size:.72rem;margin:.4rem 0 0;opacity:.85">Educational only — not a fatwa · cite the reference when you share</p>
-  </div>
-
-  </div>
-
-  
-  <div id="fd-fetched-display" data-notes-section="meme-fetched-display" data-upgrade-isolate="1" style="margin:.65rem 0 .85rem;padding:.7rem .8rem;border-radius:14px;border:1px solid rgba(201,162,39,.38);background:rgba(0,0,0,.2)">
-    <strong style="color:#e8d5a3;font-size:.88rem">Fetched content · display</strong>
-    <p style="font-size:.74rem;margin:.2rem 0 .4rem;opacity:.9">Arabic · translation · reference appear here after Fetch. Educational only — not a fatwa.</p>
-    <p id="fd-disp-status" style="font-size:.76rem;min-height:1.1rem;margin:0 0 .35rem;opacity:.9">Waiting for Fetch āyah…</p>
-    <p id="fd-disp-ref" style="font-size:.8rem;color:#e8d5a3;margin:.2rem 0"></p>
-    <div id="fd-disp-ar" dir="rtl" lang="ar" style="font-size:1.15rem;line-height:1.85;font-family:Amiri,'Scheherazade New',Georgia,serif;margin:.4rem 0;min-height:1.5rem"></div>
-    <div id="fd-disp-en" style="font-size:.9rem;line-height:1.5;margin:.35rem 0;opacity:.95"></div>
-    <p id="fd-disp-cite" style="font-size:.76rem;color:#e8d5a3;margin:.25rem 0"></p>
-    <div class="fd-row" style="flex-wrap:wrap;gap:.4rem;margin-top:.5rem;align-items:center">
-      <button type="button" class="btn primary" id="fd-disp-push" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.push()">🎨 Push to canvas</button>
-      <a class="btn-soft" id="fd-disp-quran" href="https://quran.com" target="_blank" rel="noopener" style="text-decoration:none">Qurʾān.com ↗</a>
-      <button type="button" class="btn-soft" id="fd-disp-x" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.shareX()">Share on X</button>
-      <button type="button" class="btn-soft" id="fd-disp-fb" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.shareFb()">Facebook</button>
-      <button type="button" class="btn-soft" id="fd-disp-copy" onclick="window.clarityVerseDesk&&window.clarityVerseDesk.copy()">Copy text</button>
+    <div class="fd-row" style="flex-wrap:wrap;gap:.35rem;margin:.35rem 0 .5rem;align-items:center">
+      <button type="button" class="btn primary" id="fd-fetch-ayah" style="font-size:.78rem">Fetch ayah</button>
+      <button type="button" class="btn-soft" id="fd-push-canvas" style="font-size:.78rem">Push to canvas</button>
+      <button type="button" class="btn-soft" data-ref="2:255" id="fd-quick-255" style="font-size:.76rem">2:255</button>
+      <button type="button" class="btn-soft" data-ref="18:10" id="fd-quick-18-10" style="font-size:.76rem">18:10</button>
+      <button type="button" class="btn-soft" data-ref="36:60" id="fd-quick-36-60" style="font-size:.76rem">36:60</button>
+      <button type="button" class="btn-soft" data-ref="1:1" id="fd-quick-1-1" style="font-size:.76rem">1:1</button>
+      <button type="button" class="btn-soft" data-ref="112:1" id="fd-quick-112-1" style="font-size:.76rem">112:1</button>
     </div>
-    <p style="font-size:.72rem;margin:.45rem 0 0;opacity:.85">Educational only — not a fatwa · cite the reference when you share</p>
+    <p id="fd-ayah-status" style="font-size:.74rem;min-height:1.1rem;margin:0 0 .25rem;opacity:.9"></p>
+    <p id="fd-disp-status" style="font-size:.74rem;min-height:1.05rem;margin:0 0 .35rem;opacity:.9">Waiting for Fetch…</p>
+    <div id="fd-fetched-display" style="margin-top:.3rem;padding:.55rem .65rem;border-radius:12px;border:1px solid rgba(42,157,110,.35);background:rgba(0,0,0,.18)">
+      <strong style="color:#c9e6d4;font-size:.82rem">Fetched · verify before share</strong>
+      <p id="fd-disp-ref" style="font-size:.8rem;color:#e8d5a3;margin:.25rem 0"></p>
+      <div id="fd-disp-ar" dir="rtl" lang="ar" style="font-size:1.12rem;line-height:1.85;font-family:Amiri,'Scheherazade New',Georgia,serif;margin:.35rem 0;min-height:1.4rem"></div>
+      <div id="fd-disp-en" style="font-size:.88rem;line-height:1.5;margin:.3rem 0;opacity:.95"></div>
+      <p id="fd-disp-cite" style="font-size:.76rem;color:#e8d5a3;margin:.25rem 0"></p>
+      <div class="fd-row" style="flex-wrap:wrap;gap:.4rem;margin-top:.4rem;align-items:center">
+        <button type="button" class="btn primary" id="fd-disp-push">Push to canvas</button>
+        <a class="btn-soft" id="fd-disp-quran" href="https://quran.com" target="_blank" rel="noopener" style="text-decoration:none">Quran.com</a>
+        <button type="button" class="btn-soft" id="fd-disp-x">Share on X</button>
+        <button type="button" class="btn-soft" id="fd-disp-fb">Facebook</button>
+        <button type="button" class="btn-soft" id="fd-disp-copy">Copy text</button>
+      </div>
+      <p style="font-size:.72rem;margin:.4rem 0 0;opacity:.85">Educational only — not a fatwa · cite the reference when you share</p>
+    </div>
   </div>
 
   <div id="meme-fd-preview"><span style="opacity:.7">Load a source to place it on the canvas…</span></div>
