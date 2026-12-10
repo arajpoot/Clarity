@@ -4146,6 +4146,190 @@ try {
 })(window, document);
 
 </script>
+<script id="notes-meme-actions-seal-v1">
+/*! Notes meme actions seal · Surprise Arabic · Wiki BG · Download PNG · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_ACTIONS_SEAL__ === "20261209A1") return;
+  w.__NOTES_MEME_ACTIONS_SEAL__ = "20261209A1";
+
+  function $(id) { try { return d.getElementById(id); } catch (e) { return null; } }
+  function status(msg) {
+    try {
+      ["meme-fetch-status", "fd-disp-status", "fd-ayah-status"].forEach(function (id) {
+        var el = $(id);
+        if (el) el.textContent = msg || "";
+      });
+    } catch (e) {}
+  }
+  function paint() {
+    try {
+      if (typeof w.__memeDrawCore === "function") { w.__memeDrawCore(); return; }
+      if (typeof w.memeDraw === "function") w.memeDraw();
+    } catch (e) {}
+  }
+  function syncInputs() {
+    try { if (typeof w.memeSyncFromInputs === "function") w.memeSyncFromInputs(); } catch (e) {}
+  }
+  function getCanvas() {
+    try { if (typeof w.memeGetCanvas === "function") return w.memeGetCanvas(); } catch (e) {}
+    return $("meme-canvas");
+  }
+  function ensureState() {
+    w.memeState = w.memeState || {};
+    return w.memeState;
+  }
+
+  var ARABIC_PACKS = [
+    { ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+      en: "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+      cite: "Qur'an 2:201" },
+    { ar: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+      en: "Allah — there is no deity except Him, the Ever-Living, the Sustainer of existence.",
+      cite: "Qur'an 2:255" },
+    { ar: "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+      en: "Indeed, with hardship comes ease.",
+      cite: "Qur'an 94:6" },
+    { ar: "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",
+      en: "So remember Me; I will remember you. And be grateful to Me and do not deny Me.",
+      cite: "Qur'an 2:152" },
+    { ar: "وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا",
+      en: "And whoever fears Allah — He will make for him a way out.",
+      cite: "Qur'an 65:2" },
+    { ar: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+      en: "Unquestionably, by the remembrance of Allah hearts are assured.",
+      cite: "Qur'an 13:28" }
+  ];
+
+  function surpriseArabic() {
+    try {
+      var st = ensureState();
+      var pack = ARABIC_PACKS[Math.floor(Math.random() * ARABIC_PACKS.length)];
+      st.top = pack.ar; st.mid = pack.en; st.bottom = pack.cite;
+      st.font = "arabic"; st.style = st.style || "gold";
+      st.outline = Math.max(3, st.outline || 4);
+      var top = $("meme-top-input"), mid = $("meme-mid-input"), bot = $("meme-bottom-input");
+      if (top) top.value = pack.ar;
+      if (mid) mid.value = pack.en;
+      if (bot) bot.value = pack.cite;
+      var fe = $("meme-font"); if (fe) try { fe.value = "arabic"; } catch (e) {}
+      try {
+        if (typeof w.memeFetchBg === "function")
+          w.memeFetchBg(["nature", "water", "night", "holy"][Math.floor(Math.random() * 4)]);
+      } catch (e2) {}
+      syncInputs(); paint(); setTimeout(paint, 100); setTimeout(paint, 400);
+      status("Surprise · " + pack.cite + " · educational only — not a fatwa");
+    } catch (e) { status("Surprise soft-failed"); }
+  }
+
+  function wikiSearch(q) {
+    var url = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=" +
+      encodeURIComponent(q) + "&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url&iiurlwidth=1280&format=json&origin=*";
+    return fetch(url, { credentials: "omit", mode: "cors" })
+      .then(function (r) { if (!r.ok) throw new Error("wiki " + r.status); return r.json(); })
+      .then(function (j) {
+        var pages = (j && j.query && j.query.pages) || {};
+        var urls = [];
+        Object.keys(pages).forEach(function (k) {
+          var ii = pages[k].imageinfo && pages[k].imageinfo[0];
+          if (ii && (ii.thumburl || ii.url)) urls.push(ii.thumburl || ii.url);
+        });
+        return urls;
+      });
+  }
+
+  function applyBgUrl(url) {
+    if (!url) return;
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function () {
+      try {
+        ensureState().img = img; paint(); setTimeout(paint, 80);
+        status("Background ready");
+      } catch (e) {}
+    };
+    img.onerror = function () { status("Background blocked · try another Wiki pill"); };
+    img.src = url;
+  }
+
+  function wikiBg(q) {
+    status("Wiki fetch…");
+    wikiSearch(q || "mosque")
+      .then(function (urls) {
+        if (!urls.length) { status("No Wiki image · try another"); return; }
+        applyBgUrl(urls[Math.floor(Math.random() * urls.length)]);
+      })
+      .catch(function () { status("Wiki fetch failed · network or CORS"); });
+  }
+
+  function downloadPng() {
+    try {
+      paint();
+      var canvas = getCanvas();
+      if (!canvas) { status("Canvas not ready"); return; }
+      setTimeout(function () {
+        try {
+          paint();
+          var filename = "clarity-meme-" + Date.now() + ".png";
+          function viaDataUrl() {
+            var a = d.createElement("a");
+            a.href = canvas.toDataURL("image/png");
+            a.download = filename;
+            d.body.appendChild(a); a.click(); a.remove();
+            status("Downloaded · " + filename);
+          }
+          if (canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              if (!blob) { try { viaDataUrl(); } catch (e2) { status("Download blocked"); } return; }
+              var url = URL.createObjectURL(blob);
+              var a = d.createElement("a");
+              a.href = url; a.download = filename;
+              d.body.appendChild(a); a.click();
+              setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e3) {} }, 1500);
+              status("Downloaded · " + filename);
+            }, "image/png");
+          } else viaDataUrl();
+        } catch (e) { status("Download soft-failed"); }
+      }, 60);
+    } catch (e) { status("Download soft-failed"); }
+  }
+
+  w.memeSurpriseMe = surpriseArabic;
+  w.memeDownload = downloadPng;
+  w.memeHardDownload = downloadPng;
+  w.clarityMemeWikiBg = wikiBg;
+  w.clarityMemeDownloadPng = downloadPng;
+
+  if (!w.__NOTES_MEME_ACTIONS_DEL__) {
+    w.__NOTES_MEME_ACTIONS_DEL__ = true;
+    d.addEventListener("click", function (ev) {
+      try {
+        var t = ev.target; if (!t) return;
+        var btn = t.closest ? t.closest("button, a, [data-wiki-q]") : t; if (!btn) return;
+        var id = btn.id || "";
+        var lab = (btn.textContent || "").replace(/\s+/g, " ").trim();
+        var oc = (btn.getAttribute && btn.getAttribute("onclick")) || "";
+        if (id === "meme-surprise" || /Surprise me/i.test(lab) || oc.indexOf("memeSurpriseMe") >= 0) {
+          ev.preventDefault(); ev.stopPropagation(); surpriseArabic(); return;
+        }
+        if (btn.getAttribute && btn.getAttribute("data-wiki-q")) {
+          ev.preventDefault(); ev.stopPropagation(); wikiBg(btn.getAttribute("data-wiki-q")); return;
+        }
+        if (id === "meme-hard-png" || id === "meme-download-png" || /Download PNG/i.test(lab) ||
+            oc.indexOf("downloadPng") >= 0 || oc.indexOf("memeDownload") >= 0) {
+          var root = $("meme-section");
+          if (root && root.contains(btn)) {
+            ev.preventDefault(); ev.stopPropagation(); downloadPng();
+          }
+        }
+      } catch (e) {}
+    }, true);
+  }
+  status("Actions seal ready");
+})(window, document);
+
+</script>
+
 
 
 <script id="notes-meme-bg-repair-v1">
