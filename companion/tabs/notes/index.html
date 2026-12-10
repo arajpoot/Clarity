@@ -1824,7 +1824,7 @@ label.meme-field{display:none!important}
         <label class="meme-size-label" style="font-size:.78rem">Line gap <span id="meme-line-val">1.25</span>
           <input type="range" id="meme-line-height" min="100" max="180" value="125" oninput="memeOnLineHeight(this.value)" title="Line spacing %">
         </label>
-        <button type="button" class="btn primary" id="meme-hard-png" data-meme-action="download-png" onclick="(window.memeDownload||window.ClarityNotesMemeDownload||function(){})()">⬇ Download PNG</button>
+        <button type="button" class="btn primary" id="meme-hard-png" data-meme-action="download-png" onclick="event.preventDefault();(window.clarityMemeDownloadPng||window.memeDownload||function(){})();return false;">⬇ Download PNG</button>
       </div>
       <!-- size row: outline · line gap · download -->
 
@@ -1883,7 +1883,7 @@ label.meme-field{display:none!important}
     <button type="button" class="btn-soft" id="meme-share-x" data-meme-action="share-x">𝕏 Share on X</button>
     <button type="button" class="btn-soft" id="meme-share-fb" data-meme-action="share-fb">Facebook</button>
     <button type="button" class="btn-soft" id="meme-share-native" data-meme-action="share-native">Share…</button>
-    <button type="button" class="btn primary" id="meme-hard-png" data-meme-action="download-png">⬇ Download PNG</button>
+    <button type="button" class="btn primary" id="meme-hard-png-dup2" data-meme-action="download-png">⬇ Download PNG</button>
   </div>
 </div>
 
@@ -4147,19 +4147,25 @@ try {
 
 </script>
 <script id="notes-meme-actions-seal-v1">
-/*! Notes meme actions seal · Surprise Arabic · Wiki BG · Download PNG · educational only — not a fatwa */
+/*! Notes meme actions seal v2 · PNG harden · quiet BG · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__NOTES_MEME_ACTIONS_SEAL__ === "20261209A1") return;
-  w.__NOTES_MEME_ACTIONS_SEAL__ = "20261209A1";
+  if (w.__NOTES_MEME_ACTIONS_SEAL__ === "20261209A2") return;
+  w.__NOTES_MEME_ACTIONS_SEAL__ = "20261209A2";
+
+  var bgFlight = false;
+  var dlFlight = false;
 
   function $(id) { try { return d.getElementById(id); } catch (e) { return null; } }
-  function status(msg) {
+  function status(msg, quiet) {
     try {
-      ["meme-fetch-status", "fd-disp-status", "fd-ayah-status"].forEach(function (id) {
-        var el = $(id);
-        if (el) el.textContent = msg || "";
-      });
+      var el = $("meme-fetch-status");
+      if (el) el.textContent = msg || "";
+      if (!quiet) {
+        ["fd-disp-status", "fd-ayah-status"].forEach(function (id) {
+          var x = $(id); if (x && msg) x.textContent = msg;
+        });
+      }
     } catch (e) {}
   }
   function paint() {
@@ -4167,9 +4173,6 @@ try {
       if (typeof w.__memeDrawCore === "function") { w.__memeDrawCore(); return; }
       if (typeof w.memeDraw === "function") w.memeDraw();
     } catch (e) {}
-  }
-  function syncInputs() {
-    try { if (typeof w.memeSyncFromInputs === "function") w.memeSyncFromInputs(); } catch (e) {}
   }
   function getCanvas() {
     try { if (typeof w.memeGetCanvas === "function") return w.memeGetCanvas(); } catch (e) {}
@@ -4215,11 +4218,34 @@ try {
       var fe = $("meme-font"); if (fe) try { fe.value = "arabic"; } catch (e) {}
       try {
         if (typeof w.memeFetchBg === "function")
-          w.memeFetchBg(["nature", "water", "night", "holy"][Math.floor(Math.random() * 4)]);
+          quietFetchBg(["nature", "water", "night", "holy"][Math.floor(Math.random() * 4)]);
       } catch (e2) {}
-      syncInputs(); paint(); setTimeout(paint, 100); setTimeout(paint, 400);
-      status("Surprise · " + pack.cite + " · educational only — not a fatwa");
-    } catch (e) { status("Surprise soft-failed"); }
+      try { if (typeof w.memeSyncFromInputs === "function") w.memeSyncFromInputs(); } catch (e3) {}
+      paint(); setTimeout(paint, 120); setTimeout(paint, 400);
+      status("Surprise · " + pack.cite, true);
+    } catch (e) { status("Surprise soft-failed", true); }
+  }
+
+  /* Quiet single-flight BG */
+  function quietFetchBg(kind) {
+    if (bgFlight) { status("Scene loading…", true); return; }
+    bgFlight = true;
+    status("Scene…", true);
+    try {
+      if (typeof w.memeFetchBg === "function") {
+        var ret = w.memeFetchBg(kind);
+        Promise.resolve(ret).finally(function () {
+          bgFlight = false;
+          status("Background ready · " + (kind || ""), true);
+        });
+      } else {
+        bgFlight = false;
+      }
+    } catch (e) {
+      bgFlight = false;
+      status("Scene soft-failed", true);
+    }
+    setTimeout(function () { bgFlight = false; }, 5000);
   }
 
   function wikiSearch(q) {
@@ -4240,58 +4266,113 @@ try {
 
   function applyBgUrl(url) {
     if (!url) return;
+    if (bgFlight) return;
+    bgFlight = true;
+    status("Scene…", true);
     var img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = function () {
       try {
-        ensureState().img = img; paint(); setTimeout(paint, 80);
-        status("Background ready");
+        ensureState().img = img;
+        paint();
+        setTimeout(paint, 80);
+        status("Background ready", true);
       } catch (e) {}
+      bgFlight = false;
     };
-    img.onerror = function () { status("Background blocked · try another Wiki pill"); };
+    img.onerror = function () {
+      bgFlight = false;
+      status("Try another scene", true);
+    };
     img.src = url;
+    setTimeout(function () { bgFlight = false; }, 6000);
   }
 
   function wikiBg(q) {
-    status("Wiki fetch…");
+    if (bgFlight) { status("Scene loading…", true); return; }
+    status("Wiki…", true);
+    bgFlight = true;
     wikiSearch(q || "mosque")
       .then(function (urls) {
-        if (!urls.length) { status("No Wiki image · try another"); return; }
+        bgFlight = false;
+        if (!urls.length) { status("No image · try another", true); return; }
         applyBgUrl(urls[Math.floor(Math.random() * urls.length)]);
       })
-      .catch(function () { status("Wiki fetch failed · network or CORS"); });
+      .catch(function () {
+        bgFlight = false;
+        status("Wiki soft-failed", true);
+      });
+  }
+
+  /* Hardened PNG download */
+  function forceAnchorDownload(href, filename) {
+    var a = d.createElement("a");
+    a.href = href;
+    a.download = filename;
+    a.rel = "noopener";
+    a.style.display = "none";
+    d.body.appendChild(a);
+    a.click();
+    setTimeout(function () { try { a.remove(); } catch (e) {} }, 800);
   }
 
   function downloadPng() {
+    if (dlFlight) { status("Preparing PNG…", true); return; }
+    dlFlight = true;
+    status("Preparing PNG…", true);
     try {
       paint();
       var canvas = getCanvas();
-      if (!canvas) { status("Canvas not ready"); return; }
+      if (!canvas || !canvas.width) {
+        dlFlight = false;
+        status("Canvas not ready", true);
+        return;
+      }
       setTimeout(function () {
         try {
           paint();
           var filename = "clarity-meme-" + Date.now() + ".png";
-          function viaDataUrl() {
-            var a = d.createElement("a");
-            a.href = canvas.toDataURL("image/png");
-            a.download = filename;
-            d.body.appendChild(a); a.click(); a.remove();
-            status("Downloaded · " + filename);
-          }
-          if (canvas.toBlob) {
+          var done = function (ok) {
+            dlFlight = false;
+            status(ok ? ("Saved · " + filename) : "Download blocked · long-press canvas", true);
+          };
+          if (typeof canvas.toBlob === "function") {
             canvas.toBlob(function (blob) {
-              if (!blob) { try { viaDataUrl(); } catch (e2) { status("Download blocked"); } return; }
-              var url = URL.createObjectURL(blob);
-              var a = d.createElement("a");
-              a.href = url; a.download = filename;
-              d.body.appendChild(a); a.click();
-              setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e3) {} }, 1500);
-              status("Downloaded · " + filename);
-            }, "image/png");
-          } else viaDataUrl();
-        } catch (e) { status("Download soft-failed"); }
-      }, 60);
-    } catch (e) { status("Download soft-failed"); }
+              if (!blob) {
+                try {
+                  forceAnchorDownload(canvas.toDataURL("image/png"), filename);
+                  done(true);
+                } catch (e) { done(false); }
+                return;
+              }
+              try {
+                var url = URL.createObjectURL(blob);
+                forceAnchorDownload(url, filename);
+                setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+                done(true);
+              } catch (e2) {
+                try {
+                  forceAnchorDownload(canvas.toDataURL("image/png"), filename);
+                  done(true);
+                } catch (e3) { done(false); }
+              }
+            }, "image/png", 0.95);
+          } else {
+            try {
+              forceAnchorDownload(canvas.toDataURL("image/png"), filename);
+              done(true);
+            } catch (e) { done(false); }
+          }
+        } catch (e) {
+          dlFlight = false;
+          status("Download soft-failed", true);
+        }
+      }, 80);
+    } catch (e) {
+      dlFlight = false;
+      status("Download soft-failed", true);
+    }
+    setTimeout(function () { dlFlight = false; }, 8000);
   }
 
   w.memeSurpriseMe = surpriseArabic;
@@ -4300,8 +4381,34 @@ try {
   w.clarityMemeWikiBg = wikiBg;
   w.clarityMemeDownloadPng = downloadPng;
 
-  if (!w.__NOTES_MEME_ACTIONS_DEL__) {
-    w.__NOTES_MEME_ACTIONS_DEL__ = true;
+  /* Wrap original memeFetchBg once for quiet single-flight */
+  try {
+    if (typeof w.memeFetchBg === "function" && !w.memeFetchBg.__quietWrapped) {
+      var _fb = w.memeFetchBg;
+      w.memeFetchBg = function (kind) {
+        if (bgFlight) { status("Scene loading…", true); return; }
+        bgFlight = true;
+        status("Scene…", true);
+        try {
+          var ret = _fb.apply(this, arguments);
+          Promise.resolve(ret).finally(function () {
+            bgFlight = false;
+            status("Background ready", true);
+          });
+          setTimeout(function () { bgFlight = false; }, 5000);
+          return ret;
+        } catch (e) {
+          bgFlight = false;
+          status("Scene soft-failed", true);
+        }
+      };
+      w.memeFetchBg.__quietWrapped = true;
+      w.memeFetchBg.__orig = _fb;
+    }
+  } catch (e) {}
+
+  if (!w.__NOTES_MEME_ACTIONS_DEL_V2__) {
+    w.__NOTES_MEME_ACTIONS_DEL_V2__ = true;
     d.addEventListener("click", function (ev) {
       try {
         var t = ev.target; if (!t) return;
@@ -4309,15 +4416,29 @@ try {
         var id = btn.id || "";
         var lab = (btn.textContent || "").replace(/\s+/g, " ").trim();
         var oc = (btn.getAttribute && btn.getAttribute("onclick")) || "";
+        var root = $("meme-section");
+
         if (id === "meme-surprise" || /Surprise me/i.test(lab) || oc.indexOf("memeSurpriseMe") >= 0) {
-          ev.preventDefault(); ev.stopPropagation(); surpriseArabic(); return;
+          if (root && root.contains(btn)) {
+            ev.preventDefault(); ev.stopPropagation(); surpriseArabic();
+          }
+          return;
         }
         if (btn.getAttribute && btn.getAttribute("data-wiki-q")) {
           ev.preventDefault(); ev.stopPropagation(); wikiBg(btn.getAttribute("data-wiki-q")); return;
         }
-        if (id === "meme-hard-png" || id === "meme-download-png" || /Download PNG/i.test(lab) ||
-            oc.indexOf("downloadPng") >= 0 || oc.indexOf("memeDownload") >= 0) {
-          var root = $("meme-section");
+        /* scene chips memeFetchBg('nature') etc */
+        if (oc.indexOf("memeFetchBg") >= 0) {
+          var m = oc.match(/memeFetchBg\(['"]([^'"]+)['"]\)/);
+          if (m) {
+            ev.preventDefault(); ev.stopPropagation();
+            quietFetchBg(m[1]);
+          }
+          return;
+        }
+        if (id === "meme-hard-png" || id === "meme-download-png" || id.indexOf("meme-hard-png") === 0 ||
+            (/Download PNG/i.test(lab) && root && root.contains(btn)) ||
+            (oc.indexOf("memeDownload") >= 0 && root && root.contains(btn))) {
           if (root && root.contains(btn)) {
             ev.preventDefault(); ev.stopPropagation(); downloadPng();
           }
@@ -4325,7 +4446,8 @@ try {
       } catch (e) {}
     }, true);
   }
-  status("Actions seal ready");
+
+  status("Actions seal v2 ready", true);
 })(window, document);
 
 </script>
@@ -4910,7 +5032,7 @@ try {
       '<button type="button" class="btn-soft" id="meme-share-x">𝕏 Share on X</button>' +
       '<button type="button" class="btn-soft" id="meme-share-fb">Facebook</button>' +
       '<button type="button" class="btn-soft" id="meme-share-native">Share…</button>' +
-      '<button type="button" class="btn primary" id="meme-hard-png">⬇ Download PNG</button>' +
+      '<button type="button" class="btn primary" id="meme-hard-png-dup3">⬇ Download PNG</button>' +
       '</div>';
     // insert after watermark wrap or before urdu section
     var wm = $("meme-wm-rich-wrap");
