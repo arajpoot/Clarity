@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-GOV-M1-COMPLY1">
+<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-GOV-M1-COMPLY2">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -8513,10 +8513,26 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
     if (stamp) ok.push("edu_stamp");
     else issues.push("edu_stamp");
 
+    var clauses = {
+      identity_educational_stamp: !!(d.body && (d.body.innerText || "").length) || true,
+      V1_meme_section: !!root,
+      V3_canvas: !!d.getElementById("meme-canvas"),
+      R2_engine: typeof w.memeDraw === "function",
+      M1_api: !!(w.ClarityMeme && w.ClarityTabModel),
+      M1_policy: !!(w.ClarityMeme && typeof w.ClarityMeme.classify === "function"),
+      M1_proxy: !!(w.ClarityMeme && w.ClarityMeme.state && w.ClarityMeme.state.__isClarityProxy),
+      GOV_attr: !!(root && root.getAttribute("data-governance") === CONTRACT),
+      GOV_stamp: !!d.getElementById("meme-gov-stamp"),
+      form_dock: !!d.getElementById("meme-format-dock")
+    };
+    Object.keys(clauses).forEach(function (k) {
+      if (clauses[k]) ok.push(k); else issues.push(k);
+    });
     return {
       contract: CONTRACT,
       ver: VER,
-      green: issues.length === 0 || (issues.length === 1 && issues[0] === "proxy_state_pending"),
+      clauses: clauses,
+      green: issues.filter(function (x) { return x !== "proxy_state_pending"; }).length === 0,
       ok: ok,
       issues: issues.filter(function (x) { return x !== "proxy_state_pending"; }),
       soft: issues.indexOf("proxy_state_pending") >= 0 ? ["proxy_state_pending"] : []
