@@ -1701,7 +1701,7 @@ label.meme-field{display:none!important}
         <label class="meme-size-label" style="font-size:.78rem">Line gap <span id="meme-line-val">1.25</span>
           <input type="range" id="meme-line-height" min="100" max="180" value="125" oninput="window.memeOnLineHeight&&window.memeOnLineHeight(this.value)" title="Line spacing %">
         </label>
-        <button type="button" class="btn primary" id="meme-hard-png" data-meme-action="download-png" onclick="event.preventDefault();(window.clarityMemeDownloadPng||window.memeDownload||function(){})();return false;">⬇ Download PNG</button>
+        <button type="button" class="btn primary" id="meme-hard-png" data-meme-action="download-png" onclick="event.preventDefault();event.stopPropagation();try{window.clarityMemeDownloadPng&&window.clarityMemeDownloadPng();}catch(e){}return false;">⬇ Download PNG</button>
       </div>
       <!-- size row: outline · line gap · download -->
 
@@ -1725,7 +1725,7 @@ label.meme-field{display:none!important}
     <div class="meme-dock-row" id="meme-export-actions" style="flex-wrap:wrap;gap:.4rem;margin:.35rem 0">
       <button type="button" class="btn-secondary" onclick="try{window.memeSharePng?memeSharePng():null}catch(e){}">📤 Share</button>
       <button type="button" class="btn-secondary" onclick="try{window.memeCopyPng?memeCopyPng():null}catch(e){}">📋 Copy</button>
-      <button type="button" class="btn primary" id="meme-hard-png-export" onclick="try{var f=window.memeDownload||window.ClarityNotesMemeDownload;if(f)f();else document.getElementById('meme-hard-png')&&document.getElementById('meme-hard-png').click()}catch(e){}">⬇ Download PNG</button>
+      <button type="button" class="btn primary" id="meme-hard-png-export" data-meme-action="download-png" onclick="event.preventDefault();try{window.clarityMemeDownloadPng&&window.clarityMemeDownloadPng();}catch(e){}return false;">⬇ Download PNG</button>
     </div>
 
       <p class="meme-wm-note" style="font-size:.75rem;color:var(--text-muted)">Watermark is baked into every PNG. <a href="https://clarity-dawah.fyi/" target="_blank" rel="noopener">Open site ↗</a></p>
@@ -4085,6 +4085,325 @@ try {
   } catch (e) {}
 })(window, document);
 </script>
+
+<script id="notes-meme-below-canvas-seal-v1">
+/*! Below-canvas only · Download PNG + Platform/Ratio/Font/Grade/Style/size/outline · does NOT touch upper BG pills · GOV-20261210 · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_BELOW_SEAL__ === "20261210B3") return;
+  w.__NOTES_MEME_BELOW_SEAL__ = "20261210B3";
+
+  var dlFlight = false;
+  var RATIO_MAP = {
+    "16:9": [960, 540], "4:5": [720, 900], "1:1": [720, 720],
+    "9:16": [720, 1280], "4:3": [720, 540]
+  };
+  var AR_CSS = {
+    "16:9": "16/9", "4:5": "4/5", "1:1": "1/1", "9:16": "9/16", "4:3": "4/3"
+  };
+
+  function $(id) { try { return d.getElementById(id); } catch (e) { return null; } }
+  function status(msg) {
+    try {
+      var el = $("meme-fetch-status");
+      if (el) el.textContent = msg || "";
+    } catch (e) {}
+  }
+  function engineState() {
+    try {
+      if (typeof memeState === "object" && memeState) {
+        w.memeState = memeState;
+        return memeState;
+      }
+    } catch (e) {}
+    w.memeState = w.memeState || {};
+    return w.memeState;
+  }
+  function paint() {
+    try {
+      if (typeof w.__memeDrawCore === "function") { w.__memeDrawCore(); return; }
+      if (typeof w.memeDraw === "function") w.memeDraw();
+    } catch (e) {}
+  }
+  function getCanvas() {
+    try {
+      if (typeof w.memeGetCanvas === "function") {
+        var c = w.memeGetCanvas();
+        if (c) return c;
+      }
+    } catch (e) {}
+    return $("meme-canvas");
+  }
+
+  /* —— Platform / ratio —— */
+  function setRatio(r) {
+    try {
+      r = r || "16:9";
+      if (!RATIO_MAP[r]) r = "16:9";
+      var s = engineState();
+      s.ratio = r;
+      var stage = $("meme-stage");
+      if (stage) try { stage.style.aspectRatio = AR_CSS[r] || "16/9"; } catch (e) {}
+      var canvas = getCanvas();
+      if (canvas) {
+        var dim = RATIO_MAP[r];
+        canvas.width = dim[0];
+        canvas.height = dim[1];
+      }
+      try { var re = $("meme-ratio"); if (re) re.value = r; } catch (e) {}
+      try { var pe = $("meme-platform"); if (pe) pe.value = r; } catch (e) {}
+      try {
+        if (typeof w.memePositionBoxes === "function") w.memePositionBoxes();
+      } catch (e) {}
+      paint();
+      setTimeout(paint, 40);
+    } catch (e) {
+      status("Ratio soft-failed");
+    }
+  }
+  function setPlatform(v) { setRatio(v || "16:9"); }
+  function setFont(v) {
+    try {
+      engineState().font = v || "naskh";
+      var fe = $("meme-font"); if (fe) try { fe.value = engineState().font; } catch (e) {}
+      paint();
+    } catch (e) {}
+  }
+  function setGrade(v) { try { engineState().grade = v || "none"; paint(); } catch (e) {} }
+  function setStyle(v) {
+    try {
+      var s = engineState();
+      s.style = v || "outline";
+      if (v === "none") s.outline = 0;
+      else if (v === "outline" && (s.outline || 0) < 2) s.outline = 4;
+      var outEl = $("meme-outline"); if (outEl) outEl.value = s.outline || 0;
+      var lab = $("meme-outline-val"); if (lab) lab.textContent = String(s.outline || 0);
+      paint();
+    } catch (e) {}
+  }
+  function setSize(n) {
+    try {
+      n = parseInt(n, 10) || 36;
+      var s = engineState();
+      s.fontSize = n;
+      var lab = $("meme-size-val"); if (lab) lab.textContent = String(n);
+      paint();
+    } catch (e) {}
+  }
+  function setOutline(n) {
+    try {
+      n = parseInt(n, 10); if (isNaN(n)) n = 4;
+      engineState().outline = n;
+      var lab = $("meme-outline-val"); if (lab) lab.textContent = String(n);
+      paint();
+    } catch (e) {}
+  }
+  function setLineHeight(v) {
+    try {
+      var n = parseFloat(v);
+      if (n > 50) n = n / 100;
+      if (!n || n < 0.8) n = 1.25;
+      engineState().lineHeight = n;
+      w.__memeLineHeight = n;
+      var lab = $("meme-line-val"); if (lab) lab.textContent = String(n);
+      paint();
+    } catch (e) {}
+  }
+
+  /* —— Safe Download PNG (no alert storms, no tab navigation) —— */
+  function forceDownload(href, filename) {
+    var a = d.createElement("a");
+    a.href = href;
+    a.download = filename;
+    a.rel = "noopener";
+    /* do NOT set target=_blank — that can break in-app / mobile tab */
+    a.style.display = "none";
+    d.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { a.remove(); } catch (e) {}
+    }, 1200);
+  }
+
+  function safeDownloadPng() {
+    if (dlFlight) {
+      status("Preparing PNG…");
+      return;
+    }
+    dlFlight = true;
+    status("Preparing PNG…");
+    try {
+      paint();
+      var canvas = getCanvas();
+      if (!canvas || !canvas.width) {
+        dlFlight = false;
+        status("Canvas not ready");
+        return;
+      }
+      setTimeout(function () {
+        try {
+          paint();
+          var filename = "clarity-meme-" + Date.now() + ".png";
+          function done(ok, extra) {
+            dlFlight = false;
+            status(ok ? ("Saved · " + filename + (extra || "")) : "PNG blocked — long-press canvas");
+          }
+          function viaData() {
+            try {
+              forceDownload(canvas.toDataURL("image/png"), filename);
+              done(true);
+            } catch (e) {
+              done(false);
+            }
+          }
+          if (typeof canvas.toBlob === "function") {
+            canvas.toBlob(function (blob) {
+              if (!blob) { viaData(); return; }
+              try {
+                /* Prefer share sheet on mobile when available */
+                var file = null;
+                try { file = new File([blob], filename, { type: "image/png" }); } catch (eF) {}
+                if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                  navigator.share({
+                    files: [file],
+                    title: "Clarity meme",
+                    text: "clarity-dawah.fyi · educational only — not a fatwa"
+                  }).then(function () { done(true, " · shared"); })
+                    .catch(function () {
+                      try {
+                        var url = URL.createObjectURL(blob);
+                        forceDownload(url, filename);
+                        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+                        done(true);
+                      } catch (e2) { viaData(); }
+                    });
+                  return;
+                }
+              } catch (eS) {}
+              try {
+                var url2 = URL.createObjectURL(blob);
+                forceDownload(url2, filename);
+                setTimeout(function () { try { URL.revokeObjectURL(url2); } catch (e) {} }, 2000);
+                done(true);
+              } catch (e3) {
+                viaData();
+              }
+            }, "image/png", 0.92);
+          } else {
+            viaData();
+          }
+        } catch (e) {
+          dlFlight = false;
+          status("Download soft-failed");
+        }
+      }, 80);
+    } catch (e) {
+      dlFlight = false;
+      status("Download soft-failed");
+    }
+    setTimeout(function () { dlFlight = false; }, 10000);
+  }
+
+  /* Own window APIs for below-canvas (overrides fragile duplicates) */
+  w.memeSetRatio = setRatio;
+  w.memeSetPlatform = setPlatform;
+  w.memeSetFont = setFont;
+  w.memeSetGrade = setGrade;
+  w.memeSetStyle = setStyle;
+  w.memeOnSize = setSize;
+  w.memeOnOutline = setOutline;
+  w.memeOnLineHeight = setLineHeight;
+  w.memeDownload = safeDownloadPng;
+  w.memeHardDownload = safeDownloadPng;
+  w.clarityMemeDownloadPng = safeDownloadPng;
+
+  if (!w.__NOTES_MEME_BELOW_DEL__) {
+    w.__NOTES_MEME_BELOW_DEL__ = true;
+    d.addEventListener("change", function (ev) {
+      try {
+        var t = ev.target; if (!t || !t.id) return;
+        var root = $("meme-section");
+        if (!root || !root.contains(t)) return;
+        /* Do not intercept upper-rail-only widgets if any share ids — these ids are below canvas */
+        if (t.id === "meme-platform") setPlatform(t.value);
+        else if (t.id === "meme-ratio") setRatio(t.value);
+        else if (t.id === "meme-font") setFont(t.value);
+        else if (t.id === "meme-grade") setGrade(t.value);
+        else if (t.id === "meme-style") setStyle(t.value);
+      } catch (e) {}
+    }, true);
+
+    d.addEventListener("input", function (ev) {
+      try {
+        var t = ev.target; if (!t || !t.id) return;
+        var root = $("meme-section");
+        if (!root || !root.contains(t)) return;
+        if (t.id === "meme-size" || t.id === "meme-font-size") setSize(t.value);
+        else if (t.id === "meme-outline") setOutline(t.value);
+        else if (t.id === "meme-line-height" || t.id === "meme-line-gap") setLineHeight(t.value);
+        else if (t.id === "meme-size-top") {
+          engineState().topSize = parseInt(t.value, 10) || 36; paint();
+        } else if (t.id === "meme-size-mid") {
+          engineState().midSize = parseInt(t.value, 10) || 36; paint();
+        } else if (t.id === "meme-size-bottom") {
+          engineState().bottomSize = parseInt(t.value, 10) || 36; paint();
+        } else if (t.id === "meme-zoom" || t.id === "meme-canvas-zoom") {
+          var z = parseInt(t.value, 10) || 100;
+          var c = getCanvas();
+          if (c) {
+            c.style.transform = "scale(" + (z / 100) + ")";
+            c.style.transformOrigin = "center top";
+          }
+        }
+      } catch (e) {}
+    }, true);
+
+    d.addEventListener("click", function (ev) {
+      try {
+        var t = ev.target; if (!t) return;
+        var btn = t.closest ? t.closest("button") : t;
+        if (!btn) return;
+        var root = $("meme-section");
+        if (!root || !root.contains(btn)) return;
+        var id = btn.id || "";
+        var lab = (btn.textContent || "").replace(/\s+/g, " ").trim();
+        var oc = (btn.getAttribute("onclick") || "");
+
+        /* Download PNG only — below canvas */
+        if (
+          id === "meme-hard-png" ||
+          id === "meme-hard-png-export" ||
+          id.indexOf("meme-hard-png") === 0 ||
+          (/Download PNG/i.test(lab) && root.contains(btn)) ||
+          /clarityMemeDownloadPng|memeDownload|memeHardDownload/i.test(oc)
+        ) {
+          /* exclude nfc flashcard downloads */
+          if (id.indexOf("nfc-") === 0) return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          safeDownloadPng();
+          return;
+        }
+        if (id === "meme-autoscale-btn" || /Auto-scale/i.test(lab)) {
+          ev.preventDefault();
+          try {
+            if (typeof w.memeAutoScaleText === "function") w.memeAutoScaleText();
+            else if (typeof w.memeAutoScale === "function") w.memeAutoScale();
+            else paint();
+          } catch (e) { paint(); }
+        } else if (lab === "A+" || id === "meme-size-up") {
+          setSize(Math.min(72, (engineState().fontSize || 36) + 2));
+        } else if (lab === "A-" || id === "meme-size-down") {
+          setSize(Math.max(14, (engineState().fontSize || 36) - 2));
+        }
+      } catch (e) {
+        /* never throw out of click */
+      }
+    }, true);
+  }
+})(window, document);
+</script>
+
 
 
 
