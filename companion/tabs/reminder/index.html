@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1" data-tab-build="CM-REMINDER-GOV-M1-1" data-governance="GOV-20261210">
+<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1" data-tab-build="CM-REMINDER-VIS-FORTIFY1" data-governance="GOV-20261210">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -4957,6 +4957,9 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
       path_desk: !!d.getElementById("rp-path-desk"),
       peak_engine: typeof w.ClarityReminderPeakR3 === "object" || !!d.getElementById("reminder-r3j"),
       educational_stamp: !!d.getElementById("reminder-gov-stamp"),
+      vis_fortify: !!w.__REMINDER_VIS_FORTIFY__,
+      arkan: !!d.getElementById("rp-arkan-islam"),
+      pillars_deep: !!d.getElementById("rp-pillar-deep"),
       sections_ok: d.querySelectorAll("section").length > 0
     };
     var issues = [];
@@ -5035,4 +5038,164 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
   });
 })(window, document);
 </script>
+
+<script id="reminder-visibility-fortify-v1">
+/*! Reminder visibility fortify · GOV §V1–V4 · BUILD_SEAL
+ * Ensures hierarchy plaques and desks are seeable — does not strip engines.
+ * Educational only — not a fatwa.
+ */
+(function (w, d) {
+  "use strict";
+  var VER = "20261211REM-VIS1";
+  if (w.__REMINDER_VIS_FORTIFY__ === VER) return;
+  w.__REMINDER_VIS_FORTIFY__ = VER;
+
+  function show(el) {
+    if (!el || !el.style) return;
+    try {
+      el.style.removeProperty("display");
+      el.style.setProperty("display", "block", "important");
+      el.style.setProperty("visibility", "visible", "important");
+      el.style.setProperty("opacity", "1", "important");
+      el.style.removeProperty("max-height");
+      el.style.removeProperty("height");
+      el.removeAttribute("hidden");
+      el.removeAttribute("aria-hidden");
+      el.classList.remove("cpp-path-hidden", "is-path-locked", "rp-hidden");
+    } catch (e) {}
+  }
+
+  function showFlex(el) {
+    if (!el) return;
+    show(el);
+    try { el.style.setProperty("display", "flex", "important"); } catch (e) {}
+  }
+
+  function fortify() {
+    var root = d.getElementById("rp-root") || d.querySelector("[data-cs-tab-body]") || d;
+    if (!root) return;
+
+    /* §V1 — all curriculum plaques visible (path lock off / educational access) */
+    root.querySelectorAll("section.cs-plaque, section[id^='rp-'], #tafseer-studio-card, #fiqh-quiz-card, #reminder-flip-recall").forEach(show);
+
+    /* Path desk: show shell + active/first panel */
+    var desk = d.getElementById("rp-path-desk");
+    if (desk) {
+      show(desk);
+      var panels = desk.querySelectorAll(".pd-panel");
+      var anyOpen = false;
+      panels.forEach(function (p) {
+        if (p.classList.contains("is-active") || p.classList.contains("active") || p.getAttribute("data-open") === "1") {
+          show(p); anyOpen = true;
+        }
+      });
+      if (!anyOpen && panels.length) {
+        panels.forEach(function (p, i) {
+          if (i === 0) show(p);
+          else {
+            try {
+              p.style.setProperty("display", "none", "important");
+            } catch (e) {}
+          }
+        });
+      }
+      desk.querySelectorAll(".pd-tabs, .pd-tab, .pd-nav, [role='tablist']").forEach(showFlex);
+    }
+
+    /* Five pillars: show card grid / cards */
+    var arkan = d.getElementById("rp-arkan-islam");
+    if (arkan) {
+      show(arkan);
+      var cards = arkan.querySelectorAll(".pillar-card");
+      if (cards.length) {
+        cards.forEach(function (c) {
+          try {
+            c.style.removeProperty("display");
+            c.style.setProperty("display", "block", "important");
+            c.style.setProperty("visibility", "visible", "important");
+            c.removeAttribute("hidden");
+          } catch (e) {}
+        });
+      }
+      arkan.querySelectorAll(".pillar-grid, .arkan-grid, .rp-grid").forEach(showFlex);
+    }
+
+    /* Pillar deep desks */
+    var deep = d.getElementById("rp-pillar-deep");
+    if (deep) {
+      show(deep);
+      deep.querySelectorAll(".pd-desk, .pillar-desk, .desk-card").forEach(function (c) {
+        try {
+          c.style.removeProperty("display");
+          c.style.setProperty("display", "block", "important");
+          c.style.setProperty("visibility", "visible", "important");
+          c.removeAttribute("hidden");
+        } catch (e) {}
+      });
+    }
+
+    /* Nested content that path-vis may have collapsed */
+    root.querySelectorAll(".cpp-path-hidden").forEach(function (el) {
+      el.classList.remove("cpp-path-hidden");
+      show(el);
+    });
+
+    /* Ladder toc always visible */
+    var toc = d.getElementById("rp-ladder-toc");
+    if (toc) show(toc);
+
+    /* Deep shelf + map */
+    root.querySelectorAll(".cs-deep-shelf, #rp-map, .cs-foundation-hero").forEach(show);
+
+    try {
+      if (w.ClarityReminder && w.ClarityReminder.state) {
+        w.ClarityReminder.state.visFortify = VER;
+      }
+    } catch (e) {}
+  }
+
+  function boot() {
+    fortify();
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  [100, 400, 1000, 2200].forEach(function (ms) { setTimeout(boot, ms); });
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = (ev.detail && ev.detail.tab) || "";
+    if (!tab || tab === "reminder") {
+      setTimeout(boot, 50);
+      setTimeout(boot, 400);
+    }
+  });
+  /* after peak paint */
+  d.addEventListener("clarity:reminder-paint", function () { setTimeout(fortify, 30); });
+})(window, document);
+</script>
+<style id="reminder-visibility-fortify-css">
+/* §V1 — plaques stay dimensional when present */
+#rp-root section.cs-plaque,
+#rp-root section[id^="rp-"],
+#tafseer-studio-card,
+#fiqh-quiz-card,
+#reminder-flip-recall {
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 2.5rem;
+}
+#rp-root .cpp-path-hidden {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#rp-arkan-islam .pillar-card,
+#rp-pillar-deep .pd-desk {
+  display: block !important;
+  visibility: visible !important;
+}
+#rp-path-desk .pd-panel.is-active,
+#rp-path-desk .pd-panel.active,
+#rp-path-desk .pd-panel:first-of-type {
+  display: block !important;
+}
+</style>
 
