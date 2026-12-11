@@ -1,0 +1,51 @@
+{
+  "snapshot_id": "NOTES_MEME_REPAIR_20261210",
+  "invoke": "BUILD_SEAL",
+  "contract": "GOV-20261210",
+  "scope": "companion/tabs/notes/index.html \u00b7 meme studio only",
+  "captured_at": "2026-12-11T03:41:36.908727+00:00",
+  "errors_found": [
+    "E1 Scene pills: bare onclick memeFetchBg fails under shell \u2014 afterNatureImg=false",
+    "E2 Platform change does not update ratio/canvas (9:16 stayed 1:1)",
+    "E3 window.__memeDrawCore missing \u2014 no paint lock",
+    "E4 Surprise leaves font=arabic not naskh",
+    "E5 Educational only repeated 13x in Notes mount text",
+    "E6 29 bare meme* handlers without window. prefix"
+  ],
+  "phases": {
+    "A": "Scene/wiki/bg pills \u2014 capture delegation + window.memeFetchBg prefix",
+    "B": "Platform/ratio chain + __memeDrawCore lock/guard",
+    "C": "Naskh default for Arabic/verse paint",
+    "D": "Trim edu-chip spam in #meme-section (footer remains)",
+    "E": "BUILD_SEAL node + balance audits"
+  },
+  "post_build_audit": {
+    "script_balance": [
+      16,
+      16
+    ],
+    "repair_slot": 4,
+    "result": "GREEN",
+    "errors": []
+  },
+  "untouched": [
+    "other Notes sections logic preserved",
+    "other Companion tabs",
+    "other rooms"
+  ],
+  "educational_only": true,
+  "not_a_fatwa": true,
+  "live_sim_package": {
+    "at": "2026-12-11T03:50:22.258217+00:00",
+    "standalone_pass": true,
+    "cycles": [
+      "nature/water/holy bg ok",
+      "platform 9:16 ok",
+      "surprise+naskh ok",
+      "verse 36:60 ok",
+      "png toBlob ok",
+      "wiki wired in R1b"
+    ],
+    "note": "Live site not yet deployed with repair; package sim green"
+  }
+}
