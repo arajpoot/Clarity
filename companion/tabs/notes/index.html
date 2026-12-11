@@ -1411,99 +1411,108 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 
     <!-- Format + text dock -->
     <style id="notes-meme-dock-compact-css">
-/* §C1 scoped · under-canvas only · educational only — not a fatwa */
+/* §C1 · compact Islamic topography control rail · educational only — not a fatwa */
 #meme-section{contain:layout style}
 #meme-format-dock{
   width:100%;max-width:100%;box-sizing:border-box;
-  margin:.4rem 0 .3rem;padding:.45rem .55rem;border-radius:12px;
-  border:1px solid rgba(201,162,39,.3);background:rgba(0,0,0,.18);
+  margin:.35rem 0 .25rem;padding:.4rem .5rem;border-radius:12px;
+  border:1px solid rgba(201,162,39,.38);
+  background:linear-gradient(180deg,rgba(20,36,28,.92),rgba(8,16,12,.88));
   contain:layout style
 }
-#meme-format-dock .meme-dock-row{
-  display:flex;flex-wrap:wrap;gap:.35rem .4rem;align-items:center;width:100%
+#meme-format-dock .meme-dock-row,
+#meme-format-dock .plat-rail{
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+  gap:.3rem .35rem!important;align-items:center!important;width:100%!important
 }
 #meme-format-dock label{
-  font-size:.68rem;opacity:.9;display:inline-flex;flex-direction:column;gap:.12rem;
-  flex:1 1 7.5rem;min-width:6.5rem;max-width:12rem
+  display:inline-flex!important;flex-direction:row!important;align-items:center!important;
+  gap:.25rem!important;margin:0!important;padding:0!important;
+  flex:0 0 auto!important;min-width:0!important;max-width:none!important;
+  font-size:.65rem!important;opacity:.95;color:#e8d5a3;
+  font-family:Georgia,"Times New Roman",serif
 }
-#meme-format-dock select{
-  width:100%;padding:.28rem .35rem;border-radius:7px;font-size:.75rem;
-  border:1px solid rgba(201,162,39,.32);background:#0f1c16;color:#e8f0ea;
-  box-sizing:border-box
+#meme-format-dock select,
+#meme-format-dock .plat-rail select{
+  display:inline-block!important;width:auto!important;min-width:5.2rem!important;
+  max-width:9.5rem!important;flex:0 0 auto!important;
+  padding:.22rem .35rem!important;border-radius:999px!important;
+  font-size:.7rem!important;line-height:1.2!important;
+  border:1px solid rgba(201,162,39,.45)!important;
+  background:#0c1812!important;color:#f3e6c0!important;
+  box-sizing:border-box!important;
+  font-family:Georgia,"Times New Roman",serif
+}
+#meme-format-dock select:focus{
+  outline:1px solid rgba(201,162,39,.7);outline-offset:1px
 }
 #meme-tools-dock{
   width:100%;max-width:100%;box-sizing:border-box;
-  margin:.25rem 0;padding:.4rem .55rem;border-radius:10px;
-  border:1px solid rgba(201,162,39,.2);background:rgba(0,0,0,.12)
+  margin:.2rem 0;padding:.35rem .5rem;border-radius:10px;
+  border:1px solid rgba(201,162,39,.22);background:rgba(0,0,0,.14)
 }
 #meme-tools-dock .meme-dock-row{
-  display:flex;flex-wrap:wrap;gap:.35rem .55rem;align-items:center
+  display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center
 }
 #meme-tools-dock label{
-  font-size:.68rem;display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap
+  font-size:.65rem;display:inline-flex;align-items:center;gap:.2rem;white-space:nowrap;
+  color:#dcc99a;font-family:Georgia,"Times New Roman",serif
 }
-#meme-tools-dock input[type=range]{width:6.5rem;max-width:32vw;vertical-align:middle}
-#meme-tools-dock .btn-soft,#meme-tools-dock button.btn-soft{
-  padding:.25rem .5rem;font-size:.72rem;border-radius:8px
-}
+#meme-tools-dock input[type=range]{width:5.8rem;max-width:28vw}
 #meme-export-actions{
-  display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;
-  margin:.3rem 0 .2rem;width:100%;box-sizing:border-box
+  display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.25rem 0 .15rem;width:100%
 }
-#meme-export-actions .btn{padding:.35rem .7rem;font-size:.78rem}
-#meme-export-actions .btn.primary{min-width:7.5rem}
-.meme-wm-note{font-size:.68rem;opacity:.8;margin:.15rem 0 .35rem}
-#meme-section .meme-studio,
-#meme-section .meme-workbench,
-#meme-section .meme-dock{width:100%;max-width:100%;box-sizing:border-box}
+#meme-export-actions .btn{padding:.3rem .6rem;font-size:.74rem}
+.meme-wm-note{font-size:.65rem;opacity:.8;margin:.1rem 0 .3rem}
+#meme-section .meme-studio,#meme-section .meme-workbench,#meme-section .meme-dock{
+  width:100%;max-width:100%;box-sizing:border-box
+}
 </style>
 <div class="meme-dock" id="meme-format-dock" data-notes-section="meme-options-rail" data-upgrade-isolate="1" data-meme-rail="options" data-css-c1="1">
-      <div class="meme-dock-row" style="flex-wrap:wrap;gap:.4rem;align-items:center">
-        <label style="font-size:.78rem;opacity:.9">Platform
-          <select id="meme-platform" onchange="window.clarityMemeControlEngine?window.clarityMemeControlEngine.setPlatform(this.value):(window.memeSetPlatform&&window.memeSetPlatform(this.value))" title="Media platform canvas">
-            <option value="16:9" selected>16:9 Wide</option>
-            <option value="4:5">4:5 Post</option>
-            <option value="1:1">1:1 Square</option>
-            <option value="9:16">9:16 Story</option>
-            <option value="4:3">4:3</option>
-          </select>
-        </label>
-        <select id="meme-ratio" onchange="window.clarityMemeControlEngine?window.clarityMemeControlEngine.setRatio(this.value):(window.memeSetRatio&&window.memeSetRatio(this.value))" title="Canvas ratio">
-          <option value="16:9" selected>16:9 wide</option>
-          <option value="4:5">4:5 post</option>
-          <option value="1:1">1:1 square</option>
-          <option value="9:16">9:16 story</option>
-          <option value="4:3">4:3 classic</option>
+      <div class="meme-dock-row plat-rail" role="group" aria-label="Canvas format">
+        <select id="meme-platform" title="Platform" onchange="window.clarityMemeControlEngine&&window.clarityMemeControlEngine.setPlatform(this.value)">
+          <option value="16:9" selected>16:9 Wide</option>
+          <option value="4:5">4:5 Post</option>
+          <option value="1:1">1:1 Square</option>
+          <option value="9:16">9:16 Story</option>
+          <option value="4:3">4:3</option>
         </select>
-        <select id="meme-grade" onchange="window.clarityMemeControlEngine?window.clarityMemeControlEngine.setGrade(this.value):(window.memeSetGrade&&window.memeSetGrade(this.value))" title="Grade">
-          <option value="none">Grade: none</option>
-          <option value="warm">Warm dusk</option>
-          <option value="night">Night garden</option>
+        <select id="meme-ratio" title="Ratio" onchange="window.clarityMemeControlEngine&&window.clarityMemeControlEngine.setRatio(this.value)">
+          <option value="16:9" selected>16:9</option>
+          <option value="4:5">4:5</option>
+          <option value="1:1">1:1</option>
+          <option value="9:16">9:16</option>
+          <option value="4:3">4:3</option>
+        </select>
+        <select id="meme-grade" title="Grade" onchange="window.clarityMemeControlEngine&&window.clarityMemeControlEngine.setGrade(this.value)">
+          <option value="none">Grade</option>
+          <option value="warm">Warm</option>
+          <option value="night">Night</option>
           <option value="parchment">Parchment</option>
           <option value="mist">Mist</option>
         </select>
-        <select id="meme-preset" onchange="memeApplyPreset(this.value)" title="Layout">
-          <option value="">Layout…</option>
-          <option value="classic">Classic 3-line</option>
-          <option value="story-stack">Story stack</option>
+        <select id="meme-preset" title="Layout" onchange="window.memeApplyPreset&&window.memeApplyPreset(this.value)">
+          <option value="">Layout</option>
+          <option value="classic">Classic</option>
+          <option value="story-stack">Story</option>
           <option value="top-heavy">Top heavy</option>
-          <option value="center">Centered</option>
+          <option value="center">Center</option>
           <option value="poster">Poster</option>
         </select>
-        <select id="meme-font" onchange="window.clarityMemeControlEngine?window.clarityMemeControlEngine.setFont(this.value):(window.memeSetFont&&window.memeSetFont(this.value))" title="Font">
-          <option value="impact">Impact</option>
+        <select id="meme-font" title="Font" onchange="window.clarityMemeControlEngine&&window.clarityMemeControlEngine.setFont(this.value)">
+          <option value="naskh" selected>Naskh</option>
+          <option value="arabic">Scheherazade</option>
+          <option value="ruqaa">Ruqʿah</option>
+          <option value="thuluth">Thuluth</option>
+          <option value="diwani">Diwani</option>
           <option value="serif">Serif</option>
-          <option value="arabic">Naskh (Scheherazade)</option>
-          <option value="naskh" selected>Naskh bold (Amiri)</option>
-          <option value="ruqaa">Ruqʿah (Aref Ruqaa)</option>
-          <option value="thuluth">Thuluth-style (Lateef)</option>
-          <option value="diwani">Diwani soft (Cairo)</option>
+          <option value="impact">Impact</option>
           <option value="sans">Sans</option>
         </select>
-        <select id="meme-style" onchange="window.clarityMemeControlEngine?window.clarityMemeControlEngine.setStyle(this.value):(window.memeSetStyle&&window.memeSetStyle(this.value))" title="Style">
-          <option value="outline">White + outline</option>
-          <option value="soft">Soft shadow</option>
-          <option value="gold">Gold</option>
+        <select id="meme-style" title="Style" onchange="window.clarityMemeControlEngine&&window.clarityMemeControlEngine.setStyle(this.value)">
+          <option value="outline">Outline</option>
+          <option value="gold" selected>Gold</option>
+          <option value="soft">Soft</option>
           <option value="glass">Glass</option>
           <option value="ink">Ink</option>
         </select>
@@ -4206,6 +4215,122 @@ try {
   } catch (e) {}
 })(window, document);
 </script>
+
+<script id="notes-meme-verse-arabic-top-v1">
+/*! Verse Arabic always top line · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_VERSE_ARABIC_TOP__ === "1") return;
+  w.__NOTES_VERSE_ARABIC_TOP__ = "1";
+
+  function st() {
+    try {
+      if (typeof memeState === "object" && memeState) {
+        w.memeState = memeState;
+        return memeState;
+      }
+    } catch (e) {}
+    w.memeState = w.memeState || {};
+    return w.memeState;
+  }
+  function paint() {
+    try {
+      if (w.clarityMemeControlEngine && w.clarityMemeControlEngine.paint) w.clarityMemeControlEngine.paint();
+      else if (typeof w.__memeDrawCore === "function") w.__memeDrawCore();
+      else if (typeof w.memeDraw === "function") w.memeDraw();
+    } catch (e) {}
+  }
+  function looksArabic(s) {
+    return /[\u0600-\u06FF]/.test(String(s || ""));
+  }
+  function applyArabicTop(arabic, translation, citation) {
+    var s = st();
+    arabic = String(arabic || "").trim();
+    translation = String(translation || "").trim();
+    citation = String(citation || "").trim();
+    if (arabic) {
+      s.top = arabic;
+      s.mid = translation || s.mid || "";
+      if (citation) s.bottom = citation;
+      s.font = s.font && s.font !== "impact" ? s.font : "naskh";
+    } else if (translation && looksArabic(s.top) === false) {
+      /* keep any existing arabic on top */
+      s.mid = translation;
+      if (citation) s.bottom = citation;
+    }
+    try {
+      var top = d.getElementById("meme-top-input");
+      var mid = d.getElementById("meme-mid-input");
+      var bot = d.getElementById("meme-bottom-input");
+      if (top && arabic) top.value = arabic;
+      if (mid && translation) mid.value = translation;
+      if (bot && citation) bot.value = citation;
+    } catch (e) {}
+    if (arabic || translation) {
+      w.__clarityVersePaint = {
+        arabic: s.top || arabic,
+        translation: s.mid || translation,
+        citation: s.bottom || citation
+      };
+    }
+    paint();
+    setTimeout(paint, 50);
+  }
+  w.clarityMemeArabicTop = applyArabicTop;
+
+  /* Hook verse desk push/fetch if present */
+  function wrapDesk() {
+    try {
+      var desk = w.clarityVerseDesk;
+      if (!desk || desk.__arabicTopWrapped) return;
+      desk.__arabicTopWrapped = true;
+      var origPush = desk.push;
+      if (typeof origPush === "function") {
+        desk.push = function () {
+          try {
+            var ar = (d.getElementById("fd-disp-ar") || {}).textContent || "";
+            var en = (d.getElementById("fd-disp-en") || {}).textContent || "";
+            var cite = (d.getElementById("fd-disp-cite") || {}).textContent ||
+              (d.getElementById("fd-disp-ref") || {}).textContent || "";
+            if (ar && /[\u0600-\u06FF]/.test(ar)) applyArabicTop(ar, en, cite);
+          } catch (e) {}
+          return origPush.apply(this, arguments);
+        };
+      }
+    } catch (e) {}
+  }
+  wrapDesk();
+  [300, 1000, 2500].forEach(function (t) { setTimeout(wrapDesk, t); });
+
+  /* After paint, if mid has Arabic and top does not, swap */
+  function enforce() {
+    try {
+      var s = st();
+      if (looksArabic(s.mid) && !looksArabic(s.top)) {
+        var tmp = s.top;
+        s.top = s.mid;
+        s.mid = tmp || s.mid;
+        paint();
+      }
+      if (w.__clarityVersePaint && w.__clarityVersePaint.arabic) {
+        if (!looksArabic(s.top)) {
+          s.top = w.__clarityVersePaint.arabic;
+          if (w.__clarityVersePaint.translation) s.mid = w.__clarityVersePaint.translation;
+          if (w.__clarityVersePaint.citation) s.bottom = w.__clarityVersePaint.citation;
+          paint();
+        }
+      }
+    } catch (e) {}
+  }
+  setInterval(function () {
+    try {
+      if (w.__clarityVersePaint && w.__clarityVersePaint.arabic) enforce();
+    } catch (e) {}
+  }, 2000);
+  d.addEventListener("click", function () { setTimeout(enforce, 100); }, true);
+})(window, document);
+</script>
+
 
 <script id="notes-meme-hadith-ref-v1">
 /*! Hadith reference on canvas · educational only — not a fatwa */
@@ -7235,6 +7360,50 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
   } catch (e) {
     w.__CLARITY_C1_CSS_AUDIT__ = { ok: false, error: String(e) };
   }
+})(window, document);
+</script>
+
+
+<script id="notes-meme-platform-unblock-v1">
+/*! Obliterate platform blockers · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_PLATFORM_UNBLOCK__ === "1") return;
+  w.__NOTES_PLATFORM_UNBLOCK__ = "1";
+  function arm() {
+    try {
+      var eng = w.clarityMemeControlEngine;
+      if (!eng || typeof eng.setPlatform !== "function") return;
+      w.memeSetPlatform = eng.setPlatform;
+      w.memeSetRatio = eng.setRatio;
+      ["meme-platform", "meme-ratio", "meme-font", "meme-grade", "meme-style"].forEach(function (id) {
+        var el = d.getElementById(id);
+        if (!el || el.__platUnblock) return;
+        el.__platUnblock = true;
+        el.addEventListener("change", function (ev) {
+          try {
+            ev.stopPropagation();
+            if (id === "meme-platform") eng.setPlatform(el.value);
+            else if (id === "meme-ratio") eng.setRatio(el.value);
+            else if (id === "meme-font") eng.setFont(el.value);
+            else if (id === "meme-grade") eng.setGrade(el.value);
+            else if (id === "meme-style") eng.setStyle(el.value);
+          } catch (e) {}
+        }, true);
+        el.addEventListener("click", function (ev) { ev.stopPropagation(); }, true);
+        el.addEventListener("mousedown", function (ev) { ev.stopPropagation(); }, true);
+        el.addEventListener("touchstart", function (ev) { ev.stopPropagation(); }, { capture: true, passive: true });
+      });
+    } catch (e) {}
+  }
+  arm();
+  [200, 800, 2000, 4000].forEach(function (t) { setTimeout(arm, t); });
+  try {
+    d.addEventListener("clarity:tab-mounted", function () {
+      setTimeout(arm, 100);
+      setTimeout(arm, 600);
+    });
+  } catch (e) {}
 })(window, document);
 </script>
 
