@@ -1,565 +1,590 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-clarity-room="port">
+<html data-companion-foundation-seal="v1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="clarity-build" content="PORTSMOKE-20261118"/>
-<title>Clarity — Furnish Your Grave · Port</title>
-<meta name="description" content="Castle of Clarity — Yawm at the heart · five rooms. Educational only — not a fatwa."/>
-<link rel="canonical" href="https://clarity-dawah.fyi/"/>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:wght@500;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/port-castle-v2.css?v=20261118PORTSMOKE"/>
-<link rel="stylesheet" href="/assets/port-door-registry-v1.css?v=20261118PORTSMOKE"/>
-<link rel="stylesheet" href="/assets/port-how-castle-v1.css?v=20261118PORTSMOKE"/>
-<link rel="stylesheet" href="/assets/port-banner-enrich-v1.css?v=20261118PORTSMOKE"/>
-<link rel="stylesheet" href="/assets/port-polish-v1.css?v=20261118PORTSMOKE"/>
-<link rel="stylesheet" href="/assets/port-classic-plaques-v1.css?v=20261118PORTSMOKE"/>
-<link rel="stylesheet" href="/assets/port-visit-notes-v1.css?v=20261118PORTSMOKE"/>
+<title>Clarity Companion · Shell</title>
 
-<style>
-/* PORTREVAMP · full-width · Yawm center pillar · video below verse/ḥadīth */
-*, *::before, *::after { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0; width: 100%;
-  background: #071410; color: #e8efe9;
-  font-family: Quicksand, system-ui, sans-serif;
-}
-.port-sky-ambient {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 90% 50% at 50% -10%, rgba(232,213,163,.1), transparent 55%),
-    radial-gradient(ellipse 40% 30% at 12% 45%, rgba(30,125,94,.16), transparent 50%);
-}
-.port-wrap { position: relative; z-index: 1; width: 100%; max-width: 100vw; overflow-x: hidden; }
+<meta name="description" content="Companion shell — banner, path, tabs. Educational only — not a fatwa."/>
+<meta name="companion-engine-allowlist" content="v1-20261116F1"/>
 
-/* —— Full-width banner —— */
-header.port-banner {
-  width: 100%;
-  min-height: auto;
-  margin: 0; padding: 1.25rem 1rem 1.5rem;
-  border-radius: 0;
-  border-bottom: 1px solid rgba(212,180,90,.4);
-  background:
-    linear-gradient(180deg, rgba(5,18,14,.55), rgba(7,20,16,.92)),
-    #0a1210;
-  position: relative;
-}
-.port-tools {
-  position: absolute; top: 0.65rem; right: 0.75rem;
-  display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end;
-}
-.port-chip {
-  font-size: 0.68rem; padding: 0.28rem 0.55rem; border-radius: 999px;
-  border: 1px solid rgba(212,180,90,.35); background: rgba(0,0,0,.35); color: inherit; cursor: pointer;
-}
-.port-chip.online { border-color: rgba(61,158,111,.55); }
-.port-banner-inner { width: 100%; max-width: 56rem; margin: 0 auto; text-align: center; padding-top: 0.5rem; }
-.port-kicker-row {
-  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; margin: 0 0 0.35rem;
-}
-.port-title {
-  font-family: "EB Garamond", Georgia, serif;
-  font-size: clamp(1.85rem, 5.5vw, 2.6rem); font-weight: 700; margin: 0; color: #e8d48a; line-height: 1.15;
-}
-.port-title span { color: #d4b45a; }
-.port-subhead { font-size: 0.92rem; opacity: 0.9; margin: 0.4rem auto 0; max-width: 36rem; }
-.port-ar { margin: 0.65rem 0 0; font-size: 1.25rem; color: #e8d48a; font-family: Amiri, serif; }
-.port-pill-row {
-  display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 0.85rem 0 0;
-}
-.port-pill-row span {
-  font-size: 0.72rem; padding: 0.28rem 0.65rem; border-radius: 999px;
-  border: 1px solid rgba(212,180,90,.35); background: rgba(15,76,58,.3);
-}
 
-/* —— Full-width nav —— */
-nav.port-room-nav {
-  width: 100%; display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center;
-  padding: 0.85rem 1rem; border-bottom: 1px solid rgba(212,180,90,.15);
-  background: rgba(0,0,0,.2);
-}
-nav.port-room-nav a {
-  text-decoration: none; color: inherit; font-size: 0.82rem; font-weight: 700;
-  padding: 0.4rem 0.9rem; border-radius: 999px;
-  border: 1px solid rgba(212,180,90,.3); background: rgba(0,0,0,.25);
-}
-nav.port-room-nav a.is-here, nav.port-room-nav a:hover {
-  background: #1e7d5e; border-color: transparent; color: #fff;
-}
 
-.port-disclaimer {
-  width: 100%; max-width: 48rem; margin: 0.75rem auto; padding: 0 1rem;
-  font-size: 0.82rem; opacity: 0.88; text-align: center;
-}
 
-/* —— Full-width sections —— */
-.full-bleed {
-  width: 100%; padding: 1rem clamp(0.75rem, 3vw, 2rem);
-}
-.full-bleed-inner { width: 100%; max-width: 72rem; margin: 0 auto; }
 
-.cs-ssr-card {
-  border: 1px solid rgba(201,162,39,.32); border-radius: 14px;
-  padding: 1rem 1.15rem; margin-bottom: 0.85rem; background: rgba(12,28,22,.94);
-}
-.cs-ssr-arabic {
-  font-size: 1.3rem; line-height: 1.85; text-align: right; margin: 0.5rem 0;
-  font-family: Amiri, serif;
-}
-.cs-ssr-meta { font-size: 0.84rem; opacity: 0.85; }
-.cs-ssr-meta a { color: inherit; }
-.cs-ssr-tip { font-size: 0.9rem; line-height: 1.45; opacity: 0.9; margin-top: 0.45rem; }
 
-/* —— Intro video BELOW verse/ḥadīth —— */
-.castle-intro-card {
-  width: 100%; border-radius: 16px; border: 1px solid rgba(212,180,90,.28);
-  background: rgba(12,28,22,.94); padding: 1rem 1.15rem; margin: 0.5rem 0 1.25rem;
-}
-.castle-intro-card h2 { margin: 0 0 0.35rem; color: #e8d48a; font-size: 1.15rem; }
-.port-intro-video-wrap {
-  position: relative; border-radius: 14px; overflow: hidden;
-  background: #0a1210; margin: 0.75rem 0; border: 1px solid rgba(212,180,90,.25);
-  width: 100%;
-}
-.port-intro-video-wrap video {
-  width: 100%; display: block; max-height: min(52vw, 420px); object-fit: cover; background: #0a1210;
-}
-.port-intro-meta {
-  display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
-  margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.9;
-}
-.edu-chip {
-  background: rgba(30,125,94,.45); padding: 0.25rem 0.55rem; border-radius: 999px;
-  font-size: 0.72rem; font-weight: 700;
-}
 
-/* —— How castle —— */
-.phc-card {
-  border: 1px solid rgba(212,180,90,.28); border-radius: 16px; padding: 1rem 1.15rem;
-  background: rgba(12,28,22,.92); width: 100%;
-}
-.phc-steps {
-  list-style: none; padding: 0; margin: 0.75rem 0 0;
-  display: grid; gap: 0.55rem; grid-template-columns: repeat(3, 1fr);
-}
-@media (max-width: 720px) {
-  .phc-steps { grid-template-columns: 1fr; }
-}
-.phc-step {
-  border: 1px solid rgba(212,180,90,.2); border-radius: 12px; padding: 0.7rem;
-}
-.phc-num {
-  display: inline-flex; width: 1.5rem; height: 1.5rem; align-items: center; justify-content: center;
-  border-radius: 50%; background: rgba(30,125,94,.5); font-size: 0.75rem; font-weight: 800;
-}
 
-/* —— Castle grid: Yawm center pillar —— */
-.castle-heading { text-align: center; margin: 1.25rem 0 0.35rem; }
-.castle-heading h2 {
-  font-family: "EB Garamond", Georgia, serif; font-size: clamp(1.35rem, 3.5vw, 1.75rem);
-  color: #e8d48a; margin: 0;
-}
-.castle-heading p { margin: 0.25rem 0 0; font-size: 0.88rem; opacity: 0.88; }
 
-.sym-grid-castle {
-  width: 100%;
-  display: grid;
-  gap: 0.85rem;
-  /* 3 columns: side · Yawm center · side */
-  grid-template-columns: 1fr 1.15fr 1fr;
-  grid-template-areas:
-    "companion yawm amana"
-    "campus yawm craft";
-  align-items: stretch;
-  margin: 1rem 0 1.5rem;
-}
-@media (max-width: 900px) {
-  .sym-grid-castle {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "yawm yawm"
-      "companion amana"
-      "campus craft";
-  }
-}
-@media (max-width: 560px) {
-  .sym-grid-castle {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "yawm"
-      "companion"
-      "amana"
-      "campus"
-      "craft";
-  }
-}
-.tower-companion { grid-area: companion; }
-.tower-yawm { grid-area: yawm; }
-.tower-amana { grid-area: amana; }
-.tower-campus { grid-area: campus; }
-.tower-craft { grid-area: craft; }
 
-article.tower {
-  border-radius: 14px; border: 1px solid rgba(212,180,90,.28);
-  background: rgba(8,22,18,.96); padding: 0.95rem 1rem;
-  display: flex; flex-direction: column; gap: 0.35rem; min-height: 100%;
-}
-article.tower.tower-yawm {
-  border-color: rgba(212,180,90,.55);
-  background:
-    linear-gradient(165deg, rgba(30,125,94,.22), rgba(8,22,18,.98));
-  box-shadow: 0 0 0 1px rgba(212,180,90,.12), 0 12px 40px rgba(0,0,0,.35);
-}
-article.tower.tower-yawm h3::after {
-  content: " · heart of the castle";
-  font-size: 0.72rem; font-weight: 600; opacity: 0.75;
-}
-article.tower h3 { margin: 0; color: #e8d48a; font-size: 1.05rem; }
-article.tower .role { font-size: 0.82rem; opacity: 0.85; margin: 0; }
-article.tower ul { margin: 0.25rem 0; padding-left: 1.1rem; font-size: 0.84rem; opacity: 0.92; }
-article.tower .tower-actions {
-  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.55rem;
-}
-article.tower a.enter, article.tower button.room-tour-pill {
-  font-size: 0.78rem; font-weight: 700; padding: 0.38rem 0.8rem; border-radius: 999px;
-  border: 1px solid rgba(212,180,90,.35); cursor: pointer; text-decoration: none; color: #fff;
-  background: #1e7d5e; font-family: inherit;
-}
-article.tower button.room-tour-pill { background: rgba(15,76,58,.55); color: inherit; }
-.entered-chip, .door-registry-stamp {
-  font-size: 0.72rem; opacity: 0.75; border: 1px solid rgba(255,255,255,.12);
-  border-radius: 8px; padding: 0.25rem 0.45rem; margin-top: 0.25rem;
-}
 
-/* Modal */
-.room-tour-modal {
-  position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.72);
-  display: flex; align-items: center; justify-content: center; padding: 1rem;
-}
-.room-tour-modal[hidden] { display: none !important; }
-.room-tour-dialog {
-  width: min(100%, 520px); background: #0c1c16; border-radius: 16px;
-  border: 1px solid rgba(212,180,90,.35); padding: 1rem;
-}
-.room-tour-dialog video { width: 100%; border-radius: 10px; background: #000; }
-.room-tour-dialog h2 { margin: 0 0 0.5rem; color: #e8d48a; font-size: 1.05rem; }
-#room-tour-close {
-  margin-top: 0.65rem; border-radius: 999px; border: 1px solid rgba(212,180,90,.35);
-  background: #1e7d5e; color: #fff; font-weight: 700; padding: 0.4rem 0.9rem; cursor: pointer;
-}
-#room-tour-missing { font-size: 0.85rem; opacity: 0.9; margin: 0.35rem 0; }
 
-.port-foot {
-  width: 100%; text-align: center; padding: 1.5rem 1rem 2.5rem;
-  font-size: 0.85rem; opacity: 0.9; border-top: 1px solid rgba(212,180,90,.12);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/assets/css/nuros-icons-v3.css?v=companion-ux"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-surface-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-rrra-quiet-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-ux-restore-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-rail-glory-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-rail-icons-v2.css?v=20261125ROLLBACK"/>
+<meta name="clarity-build" content="CM01-ACTION-PATH-TAB"/>
+<link rel="stylesheet" href="/companion/assets/companion-meme-host-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-nav-polish-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-yt-collapse-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-shariah-ui-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-phase4-enrich-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-archive3-enrich-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/clarity-embed-fold-v1.css?v=20261125ROLLBACK"/>
+
+<link rel="stylesheet" href="/companion/assets/css/cs-tab-theme-v1.css?v=20261125ROLLBACK" data-cs-tab-theme="1"/>
+
+<link rel="stylesheet" href="/companion/assets/companion-g12-ladder.css?v=20261125G12"/>
+<link rel="stylesheet" href="/companion/assets/companion-banner-policy-g3.css?v=20261125G24"/>
+<link rel="stylesheet" href="/companion/assets/companion-glory-seal-g5.css?v=20261125G5"/>
+<style id="companion-visual-one">
+#meme-stage,.meme-stage{display:block!important;width:100%!important;min-height:220px!important}
+#meme-canvas{display:block!important;width:100%!important;min-height:200px!important;background:#0b1220}
+.cs-tab-hero{display:block!important;padding:.85rem 1rem;margin:0 0 .65rem;border:1px solid rgba(212,180,90,.35);border-radius:14px;background:rgba(0,0,0,.28)}
+.cs-tab-hero .cs-tab-title{margin:0;font-size:1.35rem;color:#f7f0dd}
+.cs-tab-hero .cs-tab-sub{margin:.25rem 0 0;color:rgba(247,240,221,.85);font-size:.92rem}
+.cs-ladder-g2{display:block!important;margin:.5rem 0;padding:.65rem .9rem;border:1px solid rgba(212,180,90,.45);border-radius:14px;background:rgba(42,107,74,.28);color:#f7f0dd}
+#cs-mount .rrra-hub-summary,#cs-mount .clarity-gate-switcher{display:none!important}
+#cs-mount{padding-bottom:5.75rem}
+@media(max-width:720px){.hijri-calendar,[data-hijri-calendar],.cs-calendar{max-height:0!important;overflow:hidden!important;opacity:0!important;margin:0!important;padding:0!important;border:0!important}}
+</style>
+<link rel="stylesheet" href="/companion/assets/companion-reflection-media.css?v=20261125RR1"/>
+<link rel="stylesheet" href="/companion/assets/companion-visibility-foundation-v1.css?v=20261125NV1"/>
+<link rel="stylesheet" href="/companion/assets/companion-hold-fix-v1.css?v=20261125HF1"/>
+<link rel="stylesheet" href="/companion/assets/companion-meme-owner-v1.css?v=20261125MO1"/>
+<link rel="stylesheet" href="/companion/assets/companion-reflection-hold2.css?v=20261125RH2"/>
+<link rel="stylesheet" href="/companion/assets/companion-reflection-deep-hold.css?v=20261125DL1"/>
+<link rel="stylesheet" href="/companion/assets/companion-reflection-order-v1.css?v=20261125ORD1"/>
+<link rel="stylesheet" href="/companion/assets/companion-good-kid-v1.css?v=20261125GK1"/>
+  <link rel="stylesheet" href="/companion/assets/companion-p4-tab-glory-v1.css?v=20261126P4"/>
+  <link rel="stylesheet" href="/companion/assets/archive3/clarity-companion-surface-v2.css?v=20261126P4"/>
+  <link rel="stylesheet" href="/companion/assets/archive3/clarity-companion-surface-v2.css?v=20261126P6U"/>
+  <link rel="stylesheet" href="/companion/assets/archive3/clarity-companion-guide-v1.css?v=20261126P6U"/>
+  <link rel="stylesheet" href="/companion/assets/archive3/clarity-companion-mahtaab-v1.css?v=20261126P6U"/>
+  <link rel="stylesheet" href="/companion/assets/archive3/companion-doors-mobile-v1.css?v=20261126P6U"/>
+  <link rel="stylesheet" href="/companion/assets/companion-archive3-chrome-hydrate-v1.css?v=20261126P6U"/>
+  <link rel="stylesheet" href="/companion/assets/companion-archive3-chrome-hydrate-v2.css?v=20261126SOAK"/>
+  <!-- COMPANION-FOUNDATION-SEAL-v1 · binding · see /companion/FOUNDATION_SEAL.json + docs/COMPANION_FOUNDATION_SEAL.md -->
+
+<style id="cs-top-chrome-r3i">
+.cs-top-chrome{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .75rem;
+  padding:.45rem .75rem;margin:0;border-bottom:1px solid rgba(201,162,39,.35);
+  background:linear-gradient(180deg,rgba(12,28,22,.98),rgba(8,16,12,.96));
+  position:sticky;top:0;z-index:80;
+}
+.cs-top-brand{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#f0e6c8;flex-shrink:0}
+.cs-top-mark{
+  width:2rem;height:2rem;border-radius:10px;display:grid;place-items:center;
+  font-family:Amiri,serif;font-size:1.15rem;font-weight:700;
+  background:linear-gradient(165deg,#2a9d6e,#145a40);border:1px solid rgba(201,162,39,.5);color:#fff9e8;
+}
+.cs-top-brand-text{display:flex;flex-direction:column;line-height:1.15}
+.cs-top-brand-text strong{font-size:.95rem}
+.cs-top-brand-text small{font-size:.65rem;color:rgba(200,218,208,.85);font-weight:600}
+.cs-room-nav-inline{
+  display:flex;flex-wrap:wrap;gap:.25rem;align-items:center;justify-content:center;flex:1;
+  background:transparent;border:0;padding:0;margin:0;
+}
+.cs-room-nav-inline a{
+  text-decoration:none;color:#dce8e0;font-size:.78rem;font-weight:750;
+  padding:.28rem .55rem;border-radius:999px;border:1px solid transparent;
+}
+.cs-room-nav-inline a.is-here,.cs-room-nav-inline a[aria-current="page"]{
+  border-color:rgba(201,162,39,.55);background:rgba(42,157,110,.28);color:#f5edd8;
+}
+.cs-theme-pills{display:flex;gap:.25rem;flex-shrink:0}
+.cs-theme-pill{
+  appearance:none;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.28);
+  color:#e8f0ea;border-radius:999px;padding:.28rem .55rem;font-size:.72rem;font-weight:750;cursor:pointer;
+}
+.cs-theme-pill.is-on{background:rgba(42,157,110,.4);border-color:rgba(212,184,74,.65);color:#fff9e8}
+.cs-top-seal{text-align:center;font-size:.68rem;color:rgba(168,181,173,.9);margin:.25rem 0 .35rem}
+/* light theme */
+html[data-theme="light"] body,html[data-theme="light"] .cs-top-chrome{
+  background:#f7f3e8;color:#1a241c;
+}
+html[data-theme="light"] .cs-top-chrome{border-bottom-color:rgba(120,100,40,.35);background:linear-gradient(180deg,#fffcf5,#f3ecdd)}
+html[data-theme="light"] .cs-top-brand{color:#3d3418}
+html[data-theme="light"] .cs-room-nav-inline a{color:#2a332c}
+html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
+@media(max-width:720px){
+  .cs-top-chrome{padding:.35rem .5rem}
+  .cs-top-brand-text small{display:none}
+  .cs-room-nav-inline a{font-size:.72rem;padding:.22rem .4rem}
 }
 </style>
 
-  <!-- Clarity brand icons · enriched H7 -->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
-  <link rel="icon" href="/favicon.svg" sizes="any"/>
-  <link rel="apple-touch-icon" href="/favicon.svg"/>
-  <link rel="mask-icon" href="/favicon.svg" color="#0d1f17"/>
-  <meta name="theme-color" content="#0d1f17"/>
-  <meta name="msapplication-TileColor" content="#0d1f17"/>
-  <meta property="og:site_name" content="Clarity Dawah"/>
-  <meta property="og:title" content="Clarity Companion · on-device learning"/>
-  <meta property="og:description" content="Educational companion — Commands, Names, Seerah, craft. Not a fatwa."/>
-  <meta property="og:image" content="https://clarity-dawah.fyi/favicon.svg"/>
-  <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="Clarity Companion"/>
-  <meta name="twitter:image" content="https://clarity-dawah.fyi/favicon.svg"/>
+
+<style id="cs-top-chrome-r3j-mobile">
+/* R3J: force horizontal compact chrome on mobile (was stacking vertically) */
+.cs-top-chrome{
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:0.35rem !important;
+  padding:0.4rem 0.55rem !important;
+  overflow-x:auto !important;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.cs-top-chrome::-webkit-scrollbar{display:none}
+.cs-top-brand{flex-shrink:0 !important}
+.cs-top-brand-text small{display:none !important}
+.cs-room-nav-inline{
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  overflow-x:auto !important;
+  gap:0.2rem !important;
+  flex:1 1 auto !important;
+  justify-content:flex-start !important;
+  min-width:0 !important;
+}
+.cs-room-nav-inline a{
+  flex-shrink:0 !important;
+  white-space:nowrap !important;
+  font-size:0.7rem !important;
+  padding:0.28rem 0.5rem !important;
+}
+.cs-theme-pills{flex-shrink:0 !important; gap:0.15rem !important}
+.cs-theme-pill{font-size:0.65rem !important; padding:0.25rem 0.45rem !important}
+@media(min-width:900px){
+  .cs-top-chrome{flex-wrap:wrap !important; overflow-x:visible !important}
+  .cs-room-nav-inline{justify-content:center !important; overflow-x:visible !important}
+  .cs-top-brand-text small{display:block !important}
+}
+</style>
+
+<link rel="stylesheet" href="/companion/assets/companion-path-progress-v1.css?v=20261130P0P3RRRA"/>
+
+<!-- Companion A–D SAFE · path curriculum preserved -->
+<script src="/companion/assets/companion-boot-v2.js?v=20261201SAFE"></script>
+<script src="/companion/assets/companion-phase05-orchestrator-v1.js?v=20261201SOS"></script>
+<script src="/companion/assets/companion-spine-dedupe-v1.js?v=20261201SAFE"></script>
+<script src="/companion/assets/companion-core-path-fix-v1.js?v=20261201SAFE"></script>
+<script src="/companion/assets/companion-phase-d-craft-isolation-v1.js?v=20261201SOS"></script>
+
+<script src="/companion/assets/companion-shell-v1.js?v=20261201F2"></script>
+<script src="/companion/assets/companion-mount-fortify-v1.js?v=20261201F2"></script>
+
+<!-- Companion foundation fortify F2 · auto-wired · no manual edit -->
+<script src="/companion/assets/companion-foundation-fortify-v1.js?v=20261201F2"></script>
+<script src="/companion/assets/companion-baseline-fortify-v1.js?v=20261202B1"></script>
+<link rel="stylesheet" href="/companion/assets/companion-theme-scope-v1.css?v=20261202HK2"/>
+<script src="/companion/assets/companion-housekeep-v2.js?v=20261202HK2"></script>
+
+<script src="/companion/assets/companion-tab-sandbox-v1.js?v=20261201F2"></script>
+
+
 
 </head>
-<body>
-<div class="port-sky-ambient" aria-hidden="true"></div>
-<div class="port-wrap">
 
-  <!-- FULL WIDTH BANNER -->
-  <header class="port-banner" role="banner">
-    <div class="port-tools">
-      <span class="port-chip online" id="cp-net-chip">Online</span>
-      <span class="port-chip" id="cp-sw-chip">PWA ready</span>
-      <button type="button" class="port-chip" id="cp-theme" aria-label="Toggle theme">Theme</button>
-    </div>
-    <div class="port-banner-inner">
-      <p class="port-kicker-row">Clarity · Local-first · Five rooms</p>
-      <h1 class="port-title">Furnish Your <span>Grave</span></h1>
-      <p class="port-subhead">Daily practice · private amānah · ordered learning — educational companion only</p>
-      <p class="port-ar arabic" lang="ar" dir="rtl">فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ</p>
-      <div class="port-pill-row" aria-label="Stance">
-        <span>Local-first</span>
-        <span>On this device</span>
-        <span>Not a fatwa</span>
-        <span>Verify with Qur’an, Sunnah, scholar</span>
-      </div>
-    </div>
-  </header>
+<script>
+/* SOS recovery: if mount empty after 3s, force reminder fetch once */
+(function(w,d){
+  function recover(){
+    try{
+      var m=d.getElementById("cs-mount");
+      if(!m) return;
+      var empty=!m.textContent||m.textContent.replace(/\s+/g,"").length<40;
+      if(!empty) return;
+      if(m.getAttribute("data-sos-recover")) return;
+      m.setAttribute("data-sos-recover","1");
+      m.innerHTML='<p class="cs-mount-status">Restoring Companion…</p>';
+      fetch("/companion/tabs/reminder/",{credentials:"same-origin"}).then(function(r){return r.text()}).then(function(html){
+        var doc=new DOMParser().parseFromString(html,"text/html");
+        var body=doc.querySelector("[data-cs-tab-body], article, main, body");
+        if(body){ m.innerHTML=body.innerHTML; try{ d.dispatchEvent(new CustomEvent("clarity:tab-mounted",{detail:{tab:"reminder"}})); }catch(e){} }
+      }).catch(function(){ m.innerHTML='<p>Open <a href="/companion/tabs/reminder/">Reminder</a> directly.</p>'; });
+    }catch(e){}
+  }
+  w.addEventListener("load", function(){ setTimeout(recover, 2800); });
+})(window,document);
+</script>
 
-  <!-- FULL WIDTH NAV -->
-  <nav class="port-room-nav" aria-label="Clarity rooms">
-    <a href="/" class="is-here" aria-current="page">Port</a>
-    <a href="/companion/">Companion</a>
+<body class="cs-shariah-quiet" data-shariah-ui="1" data-cs-tab="reminder">
+<!-- R3I unified top chrome: logo · rooms · Day/Night/Auto -->
+<header class="cs-top-chrome" id="cs-top-chrome" role="banner">
+  <a class="cs-top-brand" href="/" title="Clarity · Port">
+    <span class="cs-top-mark" aria-hidden="true">ن</span>
+    <span class="cs-top-brand-text"><strong>Clarity</strong><small>NurOS · on-device</small></span>
+  </a>
+  <nav class="cs-room-nav cs-room-nav-inline" aria-label="Clarity rooms">
+    <a href="/">Port</a>
+    <a href="/companion/" class="is-here" aria-current="page">Companion</a>
     <a href="/daily/">Yawm</a>
-    <a href="/campus/">Campus</a>
+    <a href="/campus/">University</a>
     <a href="/amana/">Amānah</a>
     <a href="/craft/">Craft</a>
   </nav>
-  <p class="port-trust-line">Five doors · One castle · Private where it must be</p>
-
-  <p class="port-disclaimer">Educational only — not a fatwa, not legal advice. Verify with Quran.com, Sunnah.com, and a local scholar. Private data stays on this device unless you export it.</p>
-
-  <!-- 1 · VERSE + ḤADĪTH FIRST -->
-  <section class="full-bleed" aria-label="Today’s command and saying">
-    <div class="full-bleed-inner">
-      <article class="cs-ssr-card" aria-label="Command verse">
-        <h2 style="margin:0;color:#e8d48a;font-size:1rem">✦ Command</h2>
-        <p class="cs-ssr-arabic" lang="ar" dir="rtl">يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ</p>
-        <p>O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.</p>
-        <p class="cs-ssr-meta">Qur’an 2:153 · <a href="https://quran.com/2/153" target="_blank" rel="noopener">quran.com/2/153</a></p>
-        <p class="cs-ssr-tip">One way to act — not a ruling: pause before the next task and make a short duʿāʾ for ṣabr.</p>
-      </article>
-      <article class="cs-ssr-card" aria-label="Prophetic saying">
-        <h2 style="margin:0;color:#e8d48a;font-size:1rem">🕊 Saying of the Prophet ﷺ</h2>
-        <p>None of you truly believes until he loves for his brother what he loves for himself.</p>
-        <p class="cs-ssr-meta">Ṣaḥīḥ · Bukhārī 13 · Muslim 45 · <a href="https://sunnah.com/bukhari:13" target="_blank" rel="noopener">sunnah.com/bukhari:13</a></p>
-        <p class="cs-ssr-tip">One way to act — not a ruling: today choose one person and intend good for them as you would for yourself.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- 2 · INTRO VIDEO BELOW verse/ḥadīth -->
-  <section class="full-bleed" id="castle-intro" data-castle-intro="1">
-    <div class="full-bleed-inner">
-      <div class="castle-intro-card">
-        <h2>Castle introduction</h2>
-        <p style="margin:0;font-size:0.9rem;opacity:0.9">A short overview of Clarity’s five rooms. Room-specific tours sit on each card — tap <strong>▶ Tour</strong> when you want one.</p>
-        <div class="port-intro-video-wrap">
-          <video id="port-intro-video" controls playsinline preload="metadata" aria-label="Clarity castle introduction">
-            <source src="/assets/media/tours/clarity-port-intro-v1.mp4" type="video/mp4"/>
-            Your browser does not play this video.
-          </video>
-        </div>
-        <div class="port-intro-meta">
-          <span class="edu-chip">Educational only — not a fatwa</span>
-          <span>Bismillah · Assalamu alaikum</span>
-        </div>
-        <p style="font-size:0.85rem;opacity:0.88;margin:0.5rem 0 0">Then open any room with Enter, or watch that room’s Tour.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 · HOW THE CASTLE WORKS -->
-  <section class="full-bleed">
-    <div class="full-bleed-inner">
-      <div class="phc-card" id="port-how-castle" data-port-owned="how-castle-v1">
-        <h2 style="text-align:center;color:#e8d48a;margin:0">How the castle works</h2>
-        <p style="text-align:center;font-size:0.85rem;opacity:0.85;margin:0.35rem 0 0">Three quiet steps · no enrollment · no fatwa desk</p>
-        <ol class="phc-steps">
-          <li class="phc-step">
-            <span class="phc-num">1</span>
-            <h3 style="margin:0.3rem 0;font-size:0.95rem">Arrive</h3>
-            <p style="margin:0;font-size:0.82rem;opacity:0.9">Educational companion only. Private data stays on this device unless you export it.</p>
-          </li>
-          <li class="phc-step">
-            <span class="phc-num">2</span>
-            <h3 style="margin:0.3rem 0;font-size:0.95rem">Choose a door</h3>
-            <p style="margin:0;font-size:0.82rem;opacity:0.9">Each room has one job. <strong>Yawm</strong> is today’s portion — the heart of the castle.</p>
-          </li>
-          <li class="phc-step">
-            <span class="phc-num">3</span>
-            <h3 style="margin:0.3rem 0;font-size:0.95rem">Verify</h3>
-            <p style="margin:0;font-size:0.82rem;opacity:0.9">For real rulings return to the Qur’an, the Sunnah, and a teacher you trust.</p>
-          </li>
-        </ol>
-        <p style="text-align:center;font-size:0.78rem;opacity:0.8;margin:0.65rem 0 0">Educational only — not a fatwa · not legal advice</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 · ROOMS · Yawm center pillar -->
-  <section class="full-bleed" id="castle-main">
-    <div class="full-bleed-inner">
-      <div class="castle-heading">
-        <h2>The Castle of Clarity</h2>
-        <p>Wings for learning &amp; craft · <strong>Yawm</strong> keep for today’s portion · Phase A offline foundation</p>
-      </div>
-
-      <div class="sym-grid-castle" role="list">
-        <article class="tower tower-companion" data-room="companion" role="listitem">
-          <h3>✦ Companion</h3>
-          <p class="role">Reminder · path · tools</p>
-          <ul>
-            <li>Commands &amp; daily verse</li>
-            <li>Hadith &amp; Prophet’s names ﷺ</li>
-            <li>Reality · Reflection · Action</li>
-            <li>Ḥajj · quiz · media desk</li>
-          </ul>
-          <div class="entered-chip door-registry-stamp" data-entered="companion">Not yet entered</div>
-          <div class="tower-actions">
-            <a class="enter" href="/companion/">Enter Companion</a>
-            <button type="button" class="room-tour-pill" data-room="companion" data-tour="companion" data-tour-src="/assets/media/tours/companion-tour.mp4" data-src="/assets/media/tours/companion-tour.mp4">▶ Tour</button>
-          </div>
-        </article>
-
-        <article class="tower tower-yawm" data-room="yawm" role="listitem">
-          <h3>☾ Yawm · Keep</h3>
-          <p class="role">Today’s portion · heart of the castle</p>
-          <ul>
-            <li>Sūrat al-ʿAṣr</li>
-            <li>Continuing deeds (Muslim 1631)</li>
-            <li>Farḍ checklist · small deed</li>
-            <li>Offline-first daily loop</li>
-          </ul>
-          <div class="entered-chip door-registry-stamp" data-entered="yawm">Not yet entered</div>
-          <div class="tower-actions">
-            <a class="enter" href="/daily/">Enter Yawm</a>
-            <button type="button" class="room-tour-pill" data-room="yawm" data-tour="yawm" data-tour-src="/assets/media/tours/yawm-tour.mp4" data-src="/assets/media/tours/yawm-tour.mp4">▶ Tour</button>
-          </div>
-        </article>
-
-        <article class="tower tower-amana" data-room="amana" role="listitem">
-          <h3>🔐 Amānah</h3>
-          <p class="role">Trust · legacy desk</p>
-          <ul>
-            <li>Desk notes (no unlock)</li>
-            <li>Optional vault chambers</li>
-            <li>Dayn · heirs · wasiyyah</li>
-            <li>You hold the passphrase</li>
-          </ul>
-          <div class="entered-chip door-registry-stamp" data-entered="amana">Not yet entered</div>
-          <div class="tower-actions">
-            <a class="enter" href="/amana/">Enter Amānah</a>
-            <button type="button" class="room-tour-pill" data-room="amana" data-tour="amana" data-tour-src="/assets/media/tours/amana-tour.mp4" data-src="/assets/media/tours/amana-tour.mp4">▶ Tour</button>
-          </div>
-        </article>
-
-        <article class="tower tower-campus" data-room="campus" role="listitem">
-          <h3>◉ University</h3>
-          <p class="role">Ordered path</p>
-          <ul>
-            <li>Curriculum tracks</li>
-            <li>Structured lessons</li>
-            <li>On-device progress</li>
-            <li>Not a physical university</li>
-          </ul>
-          <div class="entered-chip door-registry-stamp" data-entered="campus">Not yet entered</div>
-          <div class="tower-actions">
-            <a class="enter" href="/campus/">Enter Campus</a>
-            <button type="button" class="room-tour-pill" data-room="campus" data-tour="campus" data-tour-src="/assets/media/tours/campus-tour.mp4" data-src="/assets/media/tours/campus-tour.mp4">▶ Tour</button>
-          </div>
-        </article>
-
-        <article class="tower tower-craft" data-room="craft" role="listitem">
-          <h3>✒️ Craft</h3>
-          <p class="role">Workbenches only</p>
-          <ul>
-            <li>Meme studio · Tajweed · Calligraphy</li>
-            <li>Quiz · Notes</li>
-            <li>Dawah Vocational Institute</li>
-          </ul>
-          <div class="entered-chip door-registry-stamp" data-entered="craft">Not yet entered</div>
-          <div class="tower-actions">
-            <a class="enter" href="/craft/">Enter Craft</a>
-            <button type="button" class="room-tour-pill" data-room="craft" data-tour="craft" data-tour-src="/assets/media/tours/craft-tour.mp4" data-src="/assets/media/tours/craft-tour.mp4">▶ Tour</button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- SSR Visit notes + Write to Clarity (hydrated by JS) -->
-  <section class="full-bleed" aria-label="Port notes and feedback">
-    <div class="full-bleed-inner">
-      <section id="port-visit-notes" class="port-visit-notes" data-port-owned="visit-notes-v1">
-        <div class="pvn-card">
-          <header class="pvn-head">
-            <div class="pvn-titles">
-              <h2 class="pvn-title">Visit notes</h2>
-              <p class="pvn-sub">Optional · on this device · <strong>not Amānah</strong></p>
-            </div>
-            <button type="button" class="pvn-toggle" aria-expanded="false" aria-controls="pvn-body">Open</button>
-          </header>
-          <div id="pvn-body" class="pvn-body" hidden>
-            <p class="pvn-stamp">Educational only — not a fatwa · not a will · formal trusts live in Amānah</p>
-            <label class="pvn-label" for="pvn-input">Note on this visit</label>
-            <textarea id="pvn-input" class="pvn-input" maxlength="800" rows="3" placeholder="e.g. Return to Yawm after Maghrib · start tree outline later"></textarea>
-            <div class="pvn-meta"><span id="pvn-count">0 / 800</span></div>
-            <div class="pvn-actions">
-              <button type="button" class="pvn-save">Save with timestamp</button>
-              <button type="button" class="pvn-clear-all">Clear all</button>
-            </div>
-            <ul id="pvn-list" class="pvn-list" aria-label="Saved visit notes"></ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="port-write-clarity" class="port-write-clarity" data-port-owned="write-to-clarity-v1">
-        <div class="pwc-card">
-          <header class="pwc-head">
-            <div>
-              <h2 class="pwc-title">Write to Clarity</h2>
-              <p class="pwc-sub">Suggestions · questions · gentle reports · <strong>not a fatwa desk</strong></p>
-            </div>
-            <button type="button" class="pwc-toggle" aria-expanded="false" aria-controls="pwc-body">Open</button>
-          </header>
-          <div id="pwc-body" class="pwc-body" hidden>
-            <p class="pwc-stamp">Educational only — not a fatwa · not legal advice · verify with a teacher you trust</p>
-            <div class="pwc-chips" role="group" aria-label="Message type">
-              <button type="button" class="pwc-chip active" data-pwc-type="suggestion">Suggestion</button>
-              <button type="button" class="pwc-chip" data-pwc-type="question">Question</button>
-              <button type="button" class="pwc-chip" data-pwc-type="bug">Bug / glitch</button>
-              <button type="button" class="pwc-chip" data-pwc-type="barakah">Barakah note</button>
-            </div>
-            <label class="pwc-label" for="pwc-input">Your note</label>
-            <textarea id="pwc-input" class="pwc-input" rows="4" maxlength="2000" placeholder="Write briefly — what helped, what to improve, or a question about the app (not a personal ruling)."></textarea>
-            <div class="pwc-meta"><span id="pwc-count">0 / 2000</span></div>
-            <div class="pwc-actions">
-              <button type="button" class="pwc-send" id="pwc-send">Send to Clarity</button>
-              <button type="button" class="pwc-copy" id="pwc-copy">Copy</button>
-              <button type="button" class="pwc-mail" id="pwc-mail">Mail app</button>
-            </div>
-            <p class="pwc-status" id="pwc-status" role="status" aria-live="polite"></p>
-          </div>
-        </div>
-      </section>
-    </div>
-  </section>
-
-  <div id="room-tour-modal" class="room-tour-modal" hidden>
-    <div class="room-tour-dialog" role="dialog" aria-modal="true" aria-labelledby="room-tour-title">
-      <h2 id="room-tour-title">Room tour</h2>
-      <video id="room-tour-video" controls playsinline></video>
-      <p id="room-tour-missing" hidden>Tour video not available on this device.</p>
-      <button type="button" id="room-tour-close">Close</button>
-    </div>
+  <div class="cs-theme-pills" role="group" aria-label="Color theme">
+    <button type="button" class="cs-theme-pill" data-cs-theme="light" title="Day">Day</button>
+    <button type="button" class="cs-theme-pill" data-cs-theme="dark" title="Night">Night</button>
+    <button type="button" class="cs-theme-pill" data-cs-theme="system" title="System">Auto</button>
   </div>
+</header>
+<p class="crn-seal cs-top-seal">Five rooms · educational only · not a fatwa</p>
 
-  <footer class="port-foot">
-    <p>Phase A · <a href="#castle-main" style="color:#e8d48a">castle-wide governance</a> · enrichment held for all rooms</p>
-    <div class="port-foot-links">
-      <a href="/companion/">Companion</a>
-      <a href="/daily/">Yawm</a>
-      <a href="/campus/">Campus</a>
-      <a href="/amana/">Amānah</a>
-      <a href="/craft/">Craft</a>
-    </div>
-    <p class="port-disclaimer">Sources: <a href="https://quran.com" target="_blank" rel="noopener" style="color:#e8d48a">Quran.com</a> · <a href="https://sunnah.com" target="_blank" rel="noopener" style="color:#e8d48a">Sunnah.com</a></p>
-    <p class="port-disclaimer">Five rooms · educational only · not a fatwa · Prefer a local teacher for rulings.</p>
-  </footer>
+
+<section class="companion-banner-shell" id="companion-banner-shell" aria-label="Companion banner">
+  <iframe
+    id="companion-banner-frame"
+    class="companion-banner-frame"
+    title="Clarity companion banner — Hijrī, ṣalāh, Ḥaramain"
+    src="/companion/banner/"
+    loading="eager"
+    referrerpolicy="no-referrer-when-downgrade"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen; geolocation"
+  ></iframe>
+</section>
+
+<section class="cs-path" aria-label="Learning path">
+  <h2>Path to furnish the grave</h2>
+  <p>Four doors. One aim: send light ahead — not a fatwa path.</p>
+  <div class="cs-path-grid" role="group" aria-label="Learning paths">
+    <button type="button" data-cs-path="seeker" class="cs-path-tile">
+      <span class="cs-path-ico" aria-hidden="true">✦</span>
+      <strong>Seeker · Wake the heart</strong>
+      <span class="cs-path-desc">Remember death. Send small light ahead. No overwhelm.</span>
+      <span class="cs-path-tags">Soul audit · Short reminders · Seerah spark</span>
+    </button>
+    <button type="button" data-cs-path="new_muslim" class="cs-path-tile">
+      <span class="cs-path-ico" aria-hidden="true">▣</span>
+      <strong>New Muslim · Establish pillars</strong>
+      <span class="cs-path-desc">Wudu, salah, short surahs, clear belief — stability first.</span>
+      <span class="cs-path-tags">Prayer · Purification · Basic fiqh · Gentle path</span>
+    </button>
+    <button type="button" data-cs-path="practicing" class="cs-path-tile">
+      <span class="cs-path-ico" aria-hidden="true">▤</span>
+      <strong>Daily Muslim · Craft &amp; consistency</strong>
+      <span class="cs-path-desc">Habits that outlive you: Qurʾān craft, character, weekly review.</span>
+      <span class="cs-path-tags">Tajweed · Calligraphy · Deed ledger · Seerah mirror</span>
+    </button>
+    <button type="button" data-cs-path="dai" class="cs-path-tile">
+      <span class="cs-path-ico" aria-hidden="true">▲</span>
+      <strong>Aspiring Daʿī · Transmit light</strong>
+      <span class="cs-path-desc">Teach with adab. Guard sources. Leave beneficial knowledge.</span>
+      <span class="cs-path-tags">Dawah tools · Critical study · Family legacy</span>
+    </button>
+  </div>
+</section>
+
+<section class="cs-focus" aria-label="Streamlined focus">
+  <div class="cs-focus-plaque">
+    <p class="cs-focus-kicker">Streamlined focus</p>
+    <p class="cs-focus-path" id="cs-focus-path">Seeker · reminder</p>
+    <p class="cs-focus-msg" id="cs-focus-msg">One sincere step is enough today.</p>
+    <p class="cs-focus-disc">Educational only — not a fatwa. Prefer a local teacher for rulings.</p>
+  </div>
+</section>
+
+
+<main id="cs-mount" aria-live="polite">
+  <p class="cs-mount-status" id="cs-mount-status">Loading Companion…</p>
+</main>
+
+<div id="cs-tab-adhkar" class="cs-tab-adhkar is-on" role="status" aria-live="polite">
+  <p class="cs-tab-adhkar-kicker" id="cs-tab-adhkar-kicker">Adhkār · reminder</p>
+  <p class="cs-tab-adhkar-ar" id="cs-tab-adhkar-ar" dir="rtl" lang="ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+  <p class="cs-tab-adhkar-en" id="cs-tab-adhkar-en">Glory be to Allah and His is the praise.</p>
+  <p class="cs-tab-adhkar-ref" id="cs-tab-adhkar-ref">Bukhari &amp; Muslim — educational wording</p>
 </div>
 
-<script src="/assets/port-castle-v2.js?v=20261118PORTSMOKE" defer></script>
-<script src="/assets/port-door-registry-v1.js?v=20261118PORTSMOKE" defer></script>
-<script src="/assets/port-how-castle-v1.js?v=20261118PORTSMOKE" defer></script>
-<script src="/assets/port-room-tours-fortify-v1.js?v=20261118PORTSMOKE" defer></script>
-<!-- Repair last: data-room wiring + multi-path fallback + intro fallback -->
-<script src="/assets/port-room-tours-repair-v1.js?v=20261118PORTSMOKE" defer></script>
+<nav class="cs-door cs-door-glory" id="clarity-door-rail" aria-label="Companion tabs">
+  <button type="button" data-rail-tab="reminder" class="cs-door-btn is-active" aria-current="page">
+    <span class="dr-ico" aria-hidden="true">✦</span><span class="dr-label">Reminder</span>
+  </button>
+  <button type="button" data-rail-tab="reality" class="cs-door-btn">
+    <span class="dr-ico" aria-hidden="true">◉</span><span class="dr-label">Reality</span>
+  </button>
+  <button type="button" data-rail-tab="reflection" class="cs-door-btn">
+    <span class="dr-ico" aria-hidden="true">☾</span><span class="dr-label">Reflection</span>
+  </button>
+  <button type="button" data-rail-tab="action" class="cs-door-btn">
+    <span class="dr-ico" aria-hidden="true">▶</span><span class="dr-label">Action</span>
+  </button>
+  <button type="button" data-rail-tab="notes" class="cs-door-btn">
+    <span class="dr-ico" aria-hidden="true">✎</span><span class="dr-label">Notes</span>
+  </button>
+  <button type="button" data-rail-tab="about" class="cs-door-btn">
+    <span class="dr-ico" aria-hidden="true">ℹ</span><span class="dr-label">About</span>
+  </button>
+</nav>
 
-<script src="/assets/port-visit-notes-v1.js?v=20261118PORTSMOKE" defer></script>
-<script src="/assets/port-write-to-clarity-v1.js?v=20261118PORTSMOKE" defer></script>
-<script src="/assets/port-polish-modal-v1.js?v=20261118PORTSMOKE" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- G24 critical path then deferred enrichment -->
+<script src="/companion/assets/companion-tab-integrity-v1.js?v=20261201SAFE"></script>
+<script src="/companion/assets/companion-path-phase4-v1.js?v=20261201SAFE"></script>
+<script src="/companion/assets/companion-phase-b-noise-diet-v1.js?v=20261201SAFE"></script>
+<script src="/companion/assets/companion-phase-c-path-visibility-v1.js?v=20261201SOS"></script>
+<script src="/companion/assets/companion-smoke-phase5-v1.js?v=20261201SAFE"></script>
+
+<script src="/companion/assets/companion-path-governance-seeker-default-v1.js?v=20261130P0P3RRRA"></script>
+<script src="/companion/assets/companion-path-progress-v1.js?v=20261130P0P3RRRA"></script>
+<script src="/companion/assets/companion-path-visibility-v1.js?v=20261201ACT"></script>
+<script src="/companion/assets/companion-path-governance-shell-v1.js?v=20261201SOFT"></script>
+<script src="/companion/assets/companion-pathway-bridge-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-tab-engines-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-about-mount-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-path-curriculum-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-lazy-engines-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-polish-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-integrity-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-root-safe-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-tweet-desk-restore-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-phase4-enrich-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-nav-polish-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-yt-collapse-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-shariah-ui-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-ux-restore-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-g12-quiz-about-governance-v1.js?v=20261126Q5" defer></script>
+<script src="/companion/assets/companion-siq-mount-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-siq-iq-enrich-v1.js?v=20261126Q3F2" defer></script>
+<link rel="stylesheet" href="/companion/assets/companion-siq-quest-v1.css?v=20261126Q3F2"/>
+<script src="/companion/assets/companion-siq-quest-v1.js?v=20261126Q4F" defer></script>
+<link rel="stylesheet" href="/companion/assets/companion-siq-rank-v1.css?v=20261126Q4F"/>
+<script src="/companion/assets/companion-siq-rank-v1.js?v=20261126Q4F" defer></script>
+<link rel="stylesheet" href="/companion/assets/companion-siq-quest-plus-v1.css?v=20261126PLUS"/>
+<script src="/companion/assets/companion-siq-quest-plus-v1.js?v=20261126PLUS" defer></script>
+<script src="/companion/assets/clarity-embed-fold-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/archive3/clarity-companion-mahtaab-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-archive3-enrich-boot-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/js/cs-tab-theme-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-shell-diet-g4.js?v=20261125G24"></script>
+
+<script src="/companion/assets/companion-glory-seal-g5.js?v=20261125G5"></script>
+
+<script src="/companion/assets/companion-visual-wire-v1.js?v=20261125VF1"></script>
+
+
+<script src="/companion/assets/companion-visibility-foundation-v1.js?v=20261125NV1"></script>
+
+<script src="/companion/assets/companion-hold-fix-v1.js?v=20261125HF1"></script>
+
+
+<script src="/companion/assets/companion-reflection-hold2.js?v=20261125RH2"></script>
+
+<script src="/companion/assets/companion-reflection-deep-hold.js?v=20261125DL1"></script>
+
+<script src="/companion/assets/companion-reflection-order-v1.js?v=20261125ORD1"></script>
+
+<script src="/companion/assets/companion-good-kid-v1.js?v=20261125GK1"></script>
+<!-- P1 Bismillah: meme dual spine removed from shell; SoT /companion/meme/ · enrichment: migrated:shell→companion/meme (linked) -->
+  <script src="/companion/assets/companion-p4-tab-glory-v1.js?v=20261126P4" defer></script>
+  <script src="/companion/assets/companion-reflection-quiet-v1.js?v=20261126Q3" defer></script>
+  <script src="/companion/assets/archive3/clarity-companion-guide-v1.js?v=20261126P6U" defer></script>
+  <script src="/companion/assets/archive3/clarity-companion-mahtaab-v1.js?v=20261126P6U" defer></script>
+  <script src="/companion/assets/companion-archive3-chrome-hydrate-v1.js?v=20261126P6U" defer></script>
+  <script src="/companion/assets/companion-archive3-chrome-hydrate-v2.js?v=20261126SOAK" defer></script>
+
+
+<script src="/companion/assets/companion-reminder-soak-v1.js?v=20261130R3I"></script>
+
+<script id="cs-theme-r3i">
+(function(w,d){
+  if(w.__CS_THEME_R3I__) return; w.__CS_THEME_R3I__=true;
+  var KEY="clarity_cs_theme_v1";
+  function apply(t){
+    t=t||"dark";
+    if(t==="system"){
+      var dark=w.matchMedia&&w.matchMedia("(prefers-color-scheme: dark)").matches;
+      d.documentElement.setAttribute("data-theme", dark?"dark":"light");
+    } else {
+      d.documentElement.setAttribute("data-theme", t);
+    }
+    d.querySelectorAll("[data-cs-theme]").forEach(function(b){
+      b.classList.toggle("is-on", b.getAttribute("data-cs-theme")===t);
+    });
+    try{ localStorage.setItem(KEY,t);}catch(e){}
+  }
+  function boot(){
+    var saved="dark";
+    try{ saved=localStorage.getItem(KEY)||"dark"; }catch(e){}
+    apply(saved);
+    d.addEventListener("click", function(ev){
+      var b=ev.target.closest&&ev.target.closest("[data-cs-theme]");
+      if(!b) return;
+      apply(b.getAttribute("data-cs-theme"));
+    });
+  }
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot); else boot();
+})(window,document);
+</script>
+
+
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="/companion/assets/companion-asma-deep-v1.css?v=20261202ASMA7"/>
+<script src="/companion/assets/companion-asma-shell-v1.js?v=20261202ASMA7"></script>
+
+
+<link rel="stylesheet" href="/companion/assets/companion-prophet-name-v1.css?v=20261202PN1"/>
+<script src="/companion/assets/companion-prophet-name-v1.js?v=20261202PN1"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="/companion/assets/companion-notes-meme-callig-v1.css?v=20261202MC1"/>
+<script src="/companion/assets/companion-notes-meme-callig-v1.js?v=20261202MC1"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="/companion/assets/companion-reminder-seerah-enrich-v1.css?v=20261204S1"/>
+<script src="/companion/assets/companion-reminder-seerah-enrich-v1.js?v=20261204S1"></script>
 
 </body>
 </html>
