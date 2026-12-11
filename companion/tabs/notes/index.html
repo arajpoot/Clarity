@@ -1410,7 +1410,38 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     </div>
 
     <!-- Format + text dock -->
-    <div class="meme-dock" id="meme-format-dock" data-notes-section="meme-options-rail" data-upgrade-isolate="1" data-meme-rail="options">
+    <div class="meme-dock" 
+<style id="notes-meme-dock-sleek-css">
+#meme-format-dock{
+  margin:.55rem 0 .35rem;padding:.65rem .75rem;border-radius:14px;
+  border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.2)
+}
+#meme-format-dock .meme-dock-row{
+  display:grid;gap:.45rem .5rem;align-items:center;
+  grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))
+}
+#meme-format-dock label{font-size:.76rem;opacity:.92;display:flex;flex-direction:column;gap:.2rem}
+#meme-format-dock select{
+  width:100%;padding:.35rem .45rem;border-radius:8px;font-size:.8rem;
+  border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea
+}
+#meme-tools-dock{
+  margin:.35rem 0;padding:.55rem .7rem;border-radius:12px;
+  border:1px solid rgba(201,162,39,.22);background:rgba(0,0,0,.14)
+}
+#meme-tools-dock .meme-dock-row{
+  display:flex;flex-wrap:wrap;gap:.55rem .75rem;align-items:center
+}
+#meme-tools-dock label{font-size:.74rem;display:inline-flex;align-items:center;gap:.35rem}
+#meme-tools-dock input[type=range]{width:7.5rem;max-width:28vw}
+#meme-export-actions{
+  display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.45rem 0 .25rem
+}
+#meme-export-actions .btn.primary{min-width:8.5rem}
+.meme-wm-note{font-size:.72rem;opacity:.8;margin:.2rem 0 .5rem}
+</style>
+
+<div id="meme-format-dock" data-notes-section="meme-options-rail" data-upgrade-isolate="1" data-meme-rail="options">
       <div class="meme-dock-row" style="flex-wrap:wrap;gap:.4rem;align-items:center">
         <label style="font-size:.78rem;opacity:.9">Platform
           <select id="meme-platform" onchange="window.clarityMemeControlEngine?window.clarityMemeControlEngine.setPlatform(this.value):(window.memeSetPlatform&&window.memeSetPlatform(this.value))" title="Media platform canvas">
@@ -1688,7 +1719,8 @@ label.meme-field{display:none!important}
 <textarea id="meme-mid-input" rows="1" aria-hidden="true" tabindex="-1" oninput="memeSyncFromInputs()"></textarea>
 <textarea id="meme-bottom-input" rows="1" aria-hidden="true" tabindex="-1" oninput="memeSyncFromInputs()"></textarea>
 
-      <div class="meme-dock-row">
+      <div id="meme-tools-dock" data-notes-section="meme-tools">
+<div class="meme-dock-row">
         <label class="meme-size-label">Text size <span id="meme-size-val">36</span>
           <input type="range" id="meme-size" min="14" max="72" value="36" oninput="window.memeOnSize&&window.memeOnSize(this.value)" title="Text scale">
         </label>
@@ -1701,7 +1733,6 @@ label.meme-field{display:none!important}
         <label class="meme-size-label" style="font-size:.78rem">Line gap <span id="meme-line-val">1.25</span>
           <input type="range" id="meme-line-height" min="100" max="180" value="125" oninput="window.memeOnLineHeight&&window.memeOnLineHeight(this.value)" title="Line spacing %">
         </label>
-        <button type="button" class="btn primary" id="meme-hard-png" data-meme-action="download-png" onclick="event.preventDefault();event.stopPropagation();try{(window.clarityMemeDownloadPng||window.memeDownload||function(){})();}catch(e){}return false;">⬇ Download PNG</button>
       </div>
       <!-- size row: outline · line gap · download -->
 
@@ -1722,10 +1753,11 @@ label.meme-field{display:none!important}
     </div>
 
       
-    <div class="meme-dock-row" id="meme-export-actions" style="flex-wrap:wrap;gap:.4rem;margin:.35rem 0">
+    <div class="meme-dock-row" </div><!-- /meme-tools-dock -->
+id="meme-export-actions" style="flex-wrap:wrap;gap:.4rem;margin:.35rem 0">
       <button type="button" class="btn-secondary" onclick="try{window.memeSharePng?memeSharePng():null}catch(e){}">📤 Share</button>
       <button type="button" class="btn-secondary" onclick="try{window.memeCopyPng?memeCopyPng():null}catch(e){}">📋 Copy</button>
-      <button type="button" class="btn primary" id="meme-hard-png-export" data-meme-action="download-png" onclick="event.preventDefault();try{window.clarityMemeDownloadPng&&window.clarityMemeDownloadPng();}catch(e){}return false;">⬇ Download PNG</button>
+      <button type="button" class="btn primary" id="meme-hard-png" data-meme-action="download-png" onclick="event.preventDefault();try{window.clarityMemeDownloadPng&&window.clarityMemeDownloadPng();}catch(e){}return false;">⬇ Download PNG</button>
     </div>
 
       <p class="meme-wm-note" style="font-size:.75rem;color:var(--text-muted)">Watermark is baked into every PNG. <a href="https://clarity-dawah.fyi/" target="_blank" rel="noopener">Open site ↗</a></p>
@@ -1769,7 +1801,6 @@ label.meme-field{display:none!important}
     <button type="button" class="btn-soft" id="meme-share-x" data-meme-action="share-x">𝕏 Share on X</button>
     <button type="button" class="btn-soft" id="meme-share-fb" data-meme-action="share-fb">Facebook</button>
     <button type="button" class="btn-soft" id="meme-share-native" data-meme-action="share-native">Share…</button>
-    <button type="button" class="btn primary" id="meme-hard-png-dup2" data-meme-action="download-png">⬇ Download PNG</button>
   </div>
 </div>
 
@@ -4200,6 +4231,101 @@ try {
   } catch (e) {}
 })(window, document);
 </script>
+
+<script id="notes-meme-hadith-ref-v1">
+/*! Hadith reference on canvas · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_HADITH_REF__ === "1") return;
+  w.__NOTES_MEME_HADITH_REF__ = "1";
+
+  /* Common educational short refs (not a grading of authenticity) */
+  var MAP = [
+    { re: /destroyer of pleasures/i, ref: "Jāmiʿ al-Tirmidhī 2307 · educational citation" },
+    { re: /actions are (but )?by intention/i, ref: "Ṣaḥīḥ al-Bukhārī 1 · Ṣaḥīḥ Muslim 1907" },
+    { re: /none of you (truly )?believes until/i, ref: "Ṣaḥīḥ al-Bukhārī 13 · Ṣaḥīḥ Muslim 45" },
+    { re: /make things easy/i, ref: "Ṣaḥīḥ al-Bukhārī 69" },
+    { re: /religion is naseehah|sincere counsel/i, ref: "Ṣaḥīḥ Muslim 55" },
+    { re: /part of a person.s (good )?islam/i, ref: "Sunan Ibn Mājah 3976 · educational" },
+    { re: /tie (your|the) camel/i, ref: "Sunan al-Tirmidhī 2517 · educational" },
+    { re: /smile/i, ref: "Jāmiʿ al-Tirmidhī 1956 · educational" }
+  ];
+
+  function st() {
+    try {
+      if (typeof memeState === "object" && memeState) { w.memeState = memeState; return memeState; }
+    } catch (e) {}
+    w.memeState = w.memeState || {};
+    return w.memeState;
+  }
+  function paint() {
+    try {
+      if (w.clarityMemeControlEngine && w.clarityMemeControlEngine.paint) w.clarityMemeControlEngine.paint();
+      else if (typeof w.__memeDrawCore === "function") w.__memeDrawCore();
+      else if (typeof w.memeDraw === "function") w.memeDraw();
+    } catch (e) {}
+  }
+
+  function enhance() {
+    try {
+      var s = st();
+      var top = String(s.top || "");
+      var mid = String(s.mid || "");
+      var bot = String(s.bottom || "");
+      var blob = (top + " " + mid + " " + bot).trim();
+      if (!blob) return;
+      var looksHadith = /hadith|ḥadīth|hadees|HADITH/i.test(bot) || /hadith|ḥadīth/i.test(blob);
+      if (!looksHadith && !/destroyer of pleasures/i.test(blob)) return;
+
+      /* already has a collection-style number? */
+      if (/\b(bukhārī|bukhari|muslim|tirmidhī|tirmidhi|abū dāwūd|abu dawud|nasā.?ī|ibn mājah)\b/i.test(bot) && /\d{1,5}/.test(bot))
+        return;
+
+      var found = null;
+      for (var i = 0; i < MAP.length; i++) {
+        if (MAP[i].re.test(blob)) { found = MAP[i].ref; break; }
+      }
+      if (!found) {
+        /* generic educational stamp when painted as Hadith without number */
+        found = "Hadith · verify collection number with a teacher";
+      }
+      if (/^[\s—\-–]*HADITH[\s—\-–]*$/i.test(bot) || /^[\s—\-–]*ḥadīth[\s—\-–]*$/i.test(bot) || !bot) {
+        s.bottom = "— " + found;
+      } else if (!/tirmidh|bukhār|muslim|ibn mājah|abū dāw|nasā/i.test(bot)) {
+        s.bottom = bot.replace(/[—\-–]?\s*HADITH\s*$/i, "").trim();
+        if (s.bottom) s.bottom += " · " + found;
+        else s.bottom = "— " + found;
+      }
+      var botEl = d.getElementById("meme-bottom-input");
+      if (botEl) botEl.value = s.bottom;
+      paint();
+    } catch (e) {}
+  }
+
+  w.clarityMemeEnhanceHadithRef = enhance;
+
+  /* After surprise / draw pulses */
+  var _draw = w.memeDraw;
+  if (typeof _draw === "function" && !_draw.__hadithWrap) {
+    try {
+      var wrapped = function () {
+        var r = _draw.apply(this, arguments);
+        try { setTimeout(enhance, 30); } catch (e) {}
+        return r;
+      };
+      wrapped.__hadithWrap = true;
+      /* only wrap if not locked as non-configurable */
+      try { w.memeDraw = wrapped; } catch (e2) {}
+    } catch (e) {}
+  }
+
+  ["click", "change"].forEach(function (ev) {
+    d.addEventListener(ev, function () { setTimeout(enhance, 200); }, true);
+  });
+  setTimeout(enhance, 800);
+})(window, document);
+</script>
+
 
 
 <script id="notes-verse-unit-fortify-v1">
@@ -7117,7 +7243,40 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 })(window, document);
 </script>
 
-<script id="notes-clarity-gov-compliance-v1">
+<script 
+<script id="notes-meme-platform-harden-v1">
+/*! Platform harden · re-bind control engine after late rails · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_PLATFORM_HARDEN__ === "1") return;
+  w.__NOTES_PLATFORM_HARDEN__ = "1";
+  function rebind() {
+    try {
+      var eng = w.clarityMemeControlEngine;
+      if (!eng) return;
+      if (typeof eng.setPlatform === "function") {
+        try {
+          Object.defineProperty(w, "memeSetPlatform", { configurable: true, writable: true, value: eng.setPlatform });
+          Object.defineProperty(w, "memeSetRatio", { configurable: true, writable: true, value: eng.setRatio });
+        } catch (e) {
+          w.memeSetPlatform = eng.setPlatform;
+          w.memeSetRatio = eng.setRatio;
+        }
+      }
+    } catch (e) {}
+  }
+  rebind();
+  [500, 1500, 3000].forEach(function (t) { setTimeout(rebind, t); });
+  try {
+    d.addEventListener("clarity:tab-mounted", function () {
+      setTimeout(rebind, 100);
+      setTimeout(rebind, 800);
+    });
+  } catch (e) {}
+})(window, document);
+</script>
+
+id="notes-clarity-gov-compliance-v1">
 /*! GOV-20261210 §M1 compliance layer · Notes Meme · BUILD_SEAL */
 (function (w, d) {
   "use strict";
