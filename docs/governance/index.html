@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clarity · Governance contract</title>
-  <meta name="description" content="Binding Clarity governance GOV-20261210: submission, sources, privacy, visibility, foundation, Build Seal, upgrade preserve, ClarityTabModel. Educational only — not a fatwa.">
+  <meta name="description" content="Binding Clarity governance GOV-20261211: submission, sources, privacy, visibility, foundation, Build Seal, upgrade preserve, ClarityTabModel. Educational only — not a fatwa.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://clarity-dawah.fyi/docs/governance/">
   <style>
@@ -76,8 +76,8 @@
     </nav>
 
     
-    <aside class="bind-banner" role="note" data-governance-bind="GOV-20261210">
-      <strong>Binding clause · GOV-20261210</strong> —
+    <aside class="bind-banner" role="note" data-governance-bind="GOV-20261211">
+      <strong>Binding clause · GOV-20261211</strong> —
       Every upgrade in this castle is governed by the
       <a href="/docs/governance/">Governance contract</a>
       and must pass <a href="/docs/governance/build-seal/"><code>BUILD_SEAL</code></a>.
@@ -86,7 +86,7 @@
     </aside>
 
 
-    <p class="stamp">Educational only — not a fatwa · full contract · GOV-20261210</p>
+    <p class="stamp">Educational only — not a fatwa · full contract · GOV-20261211</p>
     <h1>Governance contract</h1>
     <p class="lede">
       Binding rules for the Clarity castle. This is a <strong>discovery document</strong> —
@@ -190,6 +190,20 @@
       <li>Audit gate mapped to this contract</li>
     </ul>
 
+    
+    <h2 id="css-inject">8b. CSS inject containment (§C1)</h2>
+    <div class="key">CSS_INJECT · C1</div>
+    <p>Binding for every room HTML upgrade that adds or moves styles. Prevents stylesheet source from painting as visible text and keeps dock CSS scoped.</p>
+    <ul>
+      <li><strong>Complete fragments only.</strong> Never splice <code>&lt;style&gt;</code> into an opening tag. Valid: full <code>&lt;style id="…"&gt;…&lt;/style&gt;</code> then a full element, or replace the whole element.</li>
+      <li><strong>Scoped selectors.</strong> Prefer <code>#section-root</code> / <code>#dock-id</code> over bare <code>label</code>, <code>select</code>, <code>button</code>.</li>
+      <li><strong>Optional CSS containment.</strong> <code>contain: layout style</code> on workbench roots when reflow must not thrash the shell.</li>
+      <li><strong>BUILD_SEAL audit.</strong> Fail if selector text (e.g. <code>#meme-format-dock{</code>) appears outside a style element; require balanced <code>&lt;style&gt;</code> tags.</li>
+      <li><strong>Width discipline.</strong> Full-width docks use <code>width:100%; max-width:100%; box-sizing:border-box</code> under the section root.</li>
+    </ul>
+    <p class="rule">Machine-readable: <code>clauses.css_inject</code> in <a href="/docs/governance/GOVERNANCE.json">GOVERNANCE.json</a>. Educational only — not a fatwa.</p>
+
+
     <h2 id="upgrades">9. Upgrade &amp; preserve rules</h2>
     <p class="rule"><strong>Binding for Port lobby and every room</strong> — Companion, Yawm, University, Amānah, Craft. A deploy to one door must not erase another.</p>
     <ul>
@@ -243,7 +257,7 @@
       <li>This page consolidates policy. Room apps keep their own code and nav.</li>
       <li>Stricter room rules are allowed; weaker ones are not.</li>
       <li>If a feature cannot name its source, keep private data local, or preserve foundation modules, it does not ship under Clarity’s name.</li>
-      <li><strong>Contract id <code>GOV-20261210</code></strong> supersedes prior governance stamps for upgrade binding. Historical pages remain discoverable.</li>
+      <li><strong>Contract id <code>GOV-20261211</code></strong> supersedes prior governance stamps for upgrade binding. Historical pages remain discoverable.</li>
     </ul>
 
     
@@ -259,7 +273,7 @@
         <a href="/">Port lobby</a>
       </nav>
       <p>Educational only — not a fatwa · not legal advice · not a court document.</p>
-      <p>Build: <code>GOV-20261210</code> · binding upgrades · ClarityTabModel · visibility · richness · foundation.</p>
+      <p>Build: <code>GOV-20261211</code> · binding upgrades · ClarityTabModel · visibility · richness · foundation.</p>
     </div>
 
   </div>
