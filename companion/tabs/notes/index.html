@@ -1360,7 +1360,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 <div class="meme-studio meme-atelier-skin meme-studio-compact">
   <!-- Primary actions -->
   <div class="meme-toolbar meme-toolbar-primary">
-    <button type="button" id="meme-btn-surprise" data-sealed="1" onclick="try{event.preventDefault();window.memeSurpriseMe&&window.memeSurpriseMe()}catch(e){}" title="Auto-generate">✨ Surprise me</button>
+    <button type="button" id="meme-btn-surprise" data-sealed="1" onclick="event.preventDefault();(window.clarityMemeSurpriseMe||window.memeSurpriseMe||function(){})();return false;" title="Auto-generate">✨ Surprise me</button>
   </div>
 
   <div class="meme-workbench">
@@ -7402,6 +7402,287 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
     d.addEventListener("clarity:tab-mounted", function () {
       setTimeout(arm, 100);
       setTimeout(arm, 600);
+    });
+  } catch (e) {}
+})(window, document);
+</script>
+
+
+<script id="notes-meme-surprise-arabic-nuke-v1">
+/*! Surprise + RRRA: Arabic top · hadith refs · platform double-nuke · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_SURPRISE_ARABIC_NUKE__ === "2") return;
+  w.__NOTES_SURPRISE_ARABIC_NUKE__ = "2";
+
+  /* Educational packs — Arabic on top when Qur'an/du'a; numbered hadith refs when applicable */
+  var PACKS = [
+    {
+      top: "وَٱخْفِضْ لَهُمَا جَنَاحَ ٱلذُّلِّ مِنَ ٱلرَّحْمَةِ",
+      mid: "Lower the wing of mercy to your parents — even if it is hard",
+      bottom: "Qur'an 17:24",
+      font: "naskh"
+    },
+    {
+      top: "رَبَّنَا آتِنَا فِي ٱلدُّنْيَا حَسَنَةً وَفِي ٱلْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ",
+      mid: "Our Lord, give us good in this world and the Hereafter, and protect us from the Fire",
+      bottom: "Qur'an 2:201",
+      font: "naskh"
+    },
+    {
+      top: "حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ",
+      mid: "Allah is sufficient for us, and He is the best Disposer of affairs",
+      bottom: "Qur'an 3:173",
+      font: "naskh"
+    },
+    {
+      top: "ٱللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ٱلْحَيُّ ٱلْقَيُّومُ",
+      mid: "Allah — there is no deity except Him, the Ever-Living, the Sustainer",
+      bottom: "Qur'an 2:255",
+      font: "naskh"
+    },
+    {
+      top: "أَكْثِرُوا ذِكْرَ هَاذِمِ ٱللَّذَّاتِ",
+      mid: "Remember often the destroyer of pleasures (death) — then do one sincere deed",
+      bottom: "Jāmiʿ al-Tirmidhī 2307 · educational citation",
+      font: "naskh"
+    },
+    {
+      top: "مَنْ كَانَ يُؤْمِنُ بِٱللَّهِ وَٱلْيَوْمِ ٱلْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+      mid: "Whoever believes in Allah and the Last Day — speak good or remain silent",
+      bottom: "Ṣaḥīḥ al-Bukhārī 6018 · Ṣaḥīḥ Muslim 47",
+      font: "naskh"
+    },
+    {
+      top: "إِنَّمَا ٱلْأَعْمَالُ بِٱلنِّيَّاتِ",
+      mid: "Actions are only by intentions",
+      bottom: "Ṣaḥīḥ al-Bukhārī 1 · Ṣaḥīḥ Muslim 1907",
+      font: "naskh"
+    },
+    {
+      top: "أَحَبُّ ٱلْأَعْمَالِ إِلَى ٱللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",
+      mid: "The most beloved deeds to Allah are those done consistently, even if small",
+      bottom: "Ṣaḥīḥ al-Bukhārī 6464 · Ṣaḥīḥ Muslim 783B · educational citation",
+      font: "naskh"
+    },
+    {
+      top: "If I die tonight…",
+      mid: "What light have I sent ahead?",
+      bottom: "— Clarity · educational reflection",
+      font: "serif"
+    },
+    {
+      top: "The grave is a long stay",
+      mid: "Send light before you arrive",
+      bottom: "Qur'an · Sunnah · educational",
+      font: "serif"
+    }
+  ];
+
+  function st() {
+    try {
+      if (typeof memeState === "object" && memeState) {
+        w.memeState = memeState;
+        return memeState;
+      }
+    } catch (e) {}
+    w.memeState = w.memeState || {};
+    return w.memeState;
+  }
+  function paint() {
+    try {
+      if (w.clarityMemeControlEngine && w.clarityMemeControlEngine.paint) w.clarityMemeControlEngine.paint();
+      else if (typeof w.__memeDrawCore === "function") w.__memeDrawCore();
+      else if (typeof w.memeDraw === "function") w.memeDraw();
+    } catch (e) {}
+  }
+  function looksArabic(s) {
+    return /[\u0600-\u06FF]/.test(String(s || ""));
+  }
+  function applyPack(pick) {
+    var s = st();
+    s.top = pick.top || "";
+    s.mid = pick.mid || "";
+    s.bottom = pick.bottom || "";
+    if (looksArabic(s.top)) s.font = pick.font || "naskh";
+    else if (pick.font) s.font = pick.font;
+    try {
+      var top = d.getElementById("meme-top-input");
+      var mid = d.getElementById("meme-mid-input");
+      var bot = d.getElementById("meme-bottom-input");
+      if (top) top.value = s.top;
+      if (mid) mid.value = s.mid;
+      if (bot) bot.value = s.bottom;
+      var fe = d.getElementById("meme-font");
+      if (fe && s.font) try { fe.value = s.font; } catch (e) {}
+    } catch (e) {}
+    if (looksArabic(s.top)) {
+      w.__clarityVersePaint = {
+        arabic: s.top,
+        translation: s.mid,
+        citation: s.bottom
+      };
+    }
+    try {
+      if (w.clarityMemeControlEngine && w.clarityMemeControlEngine.setFont)
+        w.clarityMemeControlEngine.setFont(s.font || "naskh");
+    } catch (e) {}
+    paint();
+    setTimeout(paint, 40);
+    setTimeout(paint, 160);
+  }
+
+  function surpriseHard() {
+    try {
+      var eng = w.clarityMemeControlEngine;
+      var ratios = ["16:9", "4:5", "1:1", "9:16", "4:3"];
+      var grades = ["none", "warm", "night", "parchment", "mist"];
+      var styles = ["gold", "outline", "soft", "glass", "ink"];
+      var r = ratios[Math.floor(Math.random() * ratios.length)];
+      var g = grades[Math.floor(Math.random() * grades.length)];
+      var sty = styles[Math.floor(Math.random() * styles.length)];
+      if (eng) {
+        try { eng.setPlatform(r); } catch (e) {}
+        try { eng.setGrade(g); } catch (e) {}
+        try { eng.setStyle(sty); } catch (e) {}
+      } else {
+        var s = st();
+        s.ratio = r; s.grade = g; s.style = sty;
+      }
+      var pick = PACKS[Math.floor(Math.random() * PACKS.length)];
+      applyPack(pick);
+      /* optional BG nudge */
+      try {
+        if (Math.random() > 0.35 && typeof w.clarityMemeFetchBg === "function") {
+          var kinds = ["nature", "water", "holy", "spirit", "night"];
+          w.clarityMemeFetchBg(kinds[Math.floor(Math.random() * kinds.length)]);
+        }
+      } catch (e) {}
+    } catch (e) {
+      try { console.warn("surpriseHard", e); } catch (e2) {}
+    }
+  }
+
+  /* Own the surprise API (double-nuke later overwrites) */
+  function claimSurprise() {
+    w.clarityMemeSurpriseMe = surpriseHard;
+    try {
+      Object.defineProperty(w, "memeSurpriseMe", {
+        configurable: false,
+        enumerable: true,
+        writable: false,
+        value: surpriseHard
+      });
+    } catch (e) {
+      try {
+        Object.defineProperty(w, "memeSurpriseMe", {
+          configurable: true,
+          get: function () { return surpriseHard; },
+          set: function () {}
+        });
+      } catch (e2) {
+        w.memeSurpriseMe = surpriseHard;
+      }
+    }
+    w.clarityMemeSurpriseMe = surpriseHard;
+  }
+  claimSurprise();
+
+  /* RRRA pills — force Arabic top when content is Quranic */
+  function enhanceBottomHadith() {
+    try {
+      var s = st();
+      var bot = String(s.bottom || "");
+      var blob = (s.top || "") + " " + (s.mid || "") + " " + bot;
+      if (/destroyer of pleasures/i.test(blob) && !/tirmidh|2307/i.test(bot)) {
+        s.bottom = "Jāmiʿ al-Tirmidhī 2307 · educational citation";
+        paint();
+      } else if (/speak good|remain silent/i.test(blob) && !/bukhārī|bukhari|6018/i.test(bot)) {
+        s.bottom = "Ṣaḥīḥ al-Bukhārī 6018 · Ṣaḥīḥ Muslim 47";
+        paint();
+      } else if (/actions are (only )?by intention/i.test(blob) && !/\b1\b/.test(bot)) {
+        s.bottom = "Ṣaḥīḥ al-Bukhārī 1 · Ṣaḥīḥ Muslim 1907";
+        paint();
+      } else if (/^[\s—\-–]*HADITH[\s—\-–]*$/i.test(bot) || bot === "— Hadith") {
+        s.bottom = "Hadith · verify collection number with a teacher";
+        paint();
+      }
+    } catch (e) {}
+  }
+
+  /* Platform double-nuke */
+  function nukePlatform() {
+    try {
+      var eng = w.clarityMemeControlEngine;
+      if (!eng) return;
+      w.memeSetPlatform = eng.setPlatform;
+      w.memeSetRatio = eng.setRatio;
+      w.memeSetFont = eng.setFont;
+      w.memeSetGrade = eng.setGrade;
+      w.memeSetStyle = eng.setStyle;
+      ["meme-platform", "meme-ratio", "meme-font", "meme-grade", "meme-style", "meme-preset"].forEach(function (id) {
+        var el = d.getElementById(id);
+        if (!el) return;
+        if (!el.__nuke2) {
+          el.__nuke2 = true;
+          ["pointerdown", "mousedown", "touchstart", "click", "change"].forEach(function (type) {
+            el.addEventListener(type, function (ev) {
+              try { ev.stopPropagation(); } catch (e) {}
+            }, true);
+          });
+          el.addEventListener("change", function () {
+            try {
+              if (id === "meme-platform") eng.setPlatform(el.value);
+              else if (id === "meme-ratio") eng.setRatio(el.value);
+              else if (id === "meme-font") eng.setFont(el.value);
+              else if (id === "meme-grade") eng.setGrade(el.value);
+              else if (id === "meme-style") eng.setStyle(el.value);
+              else if (id === "meme-preset" && typeof w.memeApplyPreset === "function") w.memeApplyPreset(el.value);
+            } catch (e) {}
+          }, true);
+        }
+        try {
+          el.style.pointerEvents = "auto";
+          el.disabled = false;
+        } catch (e) {}
+      });
+      /* hide any duplicate legacy control rows if present */
+      d.querySelectorAll("#meme-section select[id='meme-platform']").forEach(function (el, idx) {
+        if (idx > 0) try { el.setAttribute("data-legacy-dup", "1"); el.style.display = "none"; } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
+  claimSurprise();
+  nukePlatform();
+  [100, 400, 1000, 2500, 5000].forEach(function (t) {
+    setTimeout(function () {
+      claimSurprise();
+      nukePlatform();
+    }, t);
+  });
+
+  d.addEventListener("click", function (ev) {
+    try {
+      var t = ev.target;
+      if (!t) return;
+      var btn = t.closest ? t.closest("button") : t;
+      if (!btn) return;
+      var lab = (btn.textContent || "").replace(/\s+/g, " ").trim();
+      if (/Surprise me/i.test(lab) || btn.id === "meme-surprise-btn") {
+        ev.preventDefault();
+        ev.stopPropagation();
+        surpriseHard();
+      }
+      setTimeout(enhanceBottomHadith, 120);
+    } catch (e) {}
+  }, true);
+
+  try {
+    d.addEventListener("clarity:tab-mounted", function () {
+      setTimeout(claimSurprise, 80);
+      setTimeout(nukePlatform, 120);
+      setTimeout(nukePlatform, 800);
     });
   } catch (e) {}
 })(window, document);
