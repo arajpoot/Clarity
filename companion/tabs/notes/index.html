@@ -1144,6 +1144,13 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p class="disc">Educational only — not a fatwa · cite sources when you share</p>
 </section>
 <!-- CASTLE: notes-meme-studio BEGIN -->
+
+<style id="notes-meme-disclaimer-trim-css">
+/* GOV-20261210 richness · one honest stamp · trim chip spam in meme only */
+#meme-section .edu-chip{display:none!important}
+#meme-section p.disc:not(#notes-tab-edu-footer){display:none!important}
+#meme-section .meme-enrich-banner p{opacity:.92}
+</style>
 <section id="meme-section" data-governance="GOV-20261210" data-clause-m1="ClarityTabModel" data-educational="1" class="cs-plaque meme-atelier-live" data-module="notes-meme-studio" data-isolated="1" data-path-min="seeker" data-notes-section="meme-studio" data-upgrade-isolate="1" aria-label="Meme Studio">
 
 <style id="notes-meme-hk-rails-css">
@@ -1360,14 +1367,14 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <!-- Scene rail around preview -->
     <div class="meme-scene-rail" aria-label="Scene backgrounds">
       <span class="meme-rail-label">Scenes</span>
-      <button type="button" class="meme-scene-chip" onclick="memeFetchBg('nature')">🌿 Nature <span class="meme-use-count" id="meme-cnt-nature">0</span></button>
-      <button type="button" class="meme-scene-chip" onclick="memeFetchBg('flowers')">🌸 Flowers <span class="meme-use-count" id="meme-cnt-flowers">0</span></button>
-      <button type="button" class="meme-scene-chip" onclick="memeFetchBg('holy')">🕌 Holy <span class="meme-use-count" id="meme-cnt-holy">0</span></button>
-      <button type="button" class="meme-scene-chip" onclick="memeFetchBg('spirit')">✨ Spiritual <span class="meme-use-count" id="meme-cnt-spirit">0</span></button>
-      <button type="button" class="meme-scene-chip" onclick="memeFetchBg('night')">🌙 Night <span class="meme-use-count" id="meme-cnt-night">0</span></button>
-      <button type="button" class="meme-scene-chip" onclick="memeFetchBg('water')">💧 Water <span class="meme-use-count" id="meme-cnt-water">0</span></button>
-      <button type="button" class="meme-scene-chip" onclick="memeFetchBg('dynamic')">🎬 Dynamic <span class="meme-use-count" id="meme-cnt-dynamic">0</span></button>
-      <button type="button" class="meme-scene-chip" onclick="memeShowBlankPalette()">⬛ Blank</button>
+      <button type="button" class="meme-scene-chip" onclick="window.memeFetchBg&&window.memeFetchBg('nature')">🌿 Nature <span class="meme-use-count" id="meme-cnt-nature">0</span></button>
+      <button type="button" class="meme-scene-chip" onclick="window.memeFetchBg&&window.memeFetchBg('flowers')">🌸 Flowers <span class="meme-use-count" id="meme-cnt-flowers">0</span></button>
+      <button type="button" class="meme-scene-chip" onclick="window.memeFetchBg&&window.memeFetchBg('holy')">🕌 Holy <span class="meme-use-count" id="meme-cnt-holy">0</span></button>
+      <button type="button" class="meme-scene-chip" onclick="window.memeFetchBg&&window.memeFetchBg('spirit')">✨ Spiritual <span class="meme-use-count" id="meme-cnt-spirit">0</span></button>
+      <button type="button" class="meme-scene-chip" onclick="window.memeFetchBg&&window.memeFetchBg('night')">🌙 Night <span class="meme-use-count" id="meme-cnt-night">0</span></button>
+      <button type="button" class="meme-scene-chip" onclick="window.memeFetchBg&&window.memeFetchBg('water')">💧 Water <span class="meme-use-count" id="meme-cnt-water">0</span></button>
+      <button type="button" class="meme-scene-chip" onclick="window.memeFetchBg&&window.memeFetchBg('dynamic')">🎬 Dynamic <span class="meme-use-count" id="meme-cnt-dynamic">0</span></button>
+      <button type="button" class="meme-scene-chip" onclick="window.memeShowBlankPalette&&window.memeShowBlankPalette()">⬛ Blank</button>
       <label class="meme-scene-chip meme-upload-chip">📁 Upload<input type="file" id="meme-file" accept="image/*" hidden onchange="memeOnUpload(event)"></label>
     </div>
 
@@ -3247,6 +3254,292 @@ try {
 } catch (__plock) {}
 
 </script>
+
+<script id="notes-meme-repair-20261210">
+/*! Notes Meme repair · GOV-20261210 · BUILD_SEAL · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_REPAIR__ === "20261210R1") return;
+  w.__NOTES_MEME_REPAIR__ = "20261210R1";
+
+  function $(id) { try { return d.getElementById(id); } catch (e) { return null; } }
+  function st() { w.memeState = w.memeState || {}; return w.memeState; }
+
+  /* —— Phase A/B: capture real draw as core —— */
+  function captureCore() {
+    try {
+      var c = w.__memeDrawCore;
+      if (typeof c === "function" && !c.__isGuard) return c;
+      if (typeof w.memeDraw === "function" && !w.memeDraw.__isGuard) {
+        w.__memeDrawCore = w.memeDraw;
+        w.__clarityMemeDraw = w.memeDraw;
+        return w.memeDraw;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function paint() {
+    try {
+      var core = captureCore() || w.memeDraw;
+      if (typeof core === "function") core();
+    } catch (e) {}
+  }
+  function guardDraw() {
+    try {
+      var core = captureCore();
+      if (typeof core !== "function") return;
+      if (w.memeDraw && w.memeDraw.__isGuard && w.memeDraw.__core === core) return;
+      var g = function () {
+        try {
+          if (w.__clarityVersePaint) {
+            var v = w.__clarityVersePaint, s = st();
+            if (v.arabic) s.top = v.arabic;
+            if (v.translation) s.mid = v.translation;
+            if (v.citation) s.bottom = v.citation;
+            if (!s.font || s.font === "impact") s.font = "naskh";
+          }
+          return core.apply(this, arguments);
+        } catch (e) {
+          try { return core.apply(this, arguments); } catch (e2) {}
+        }
+      };
+      g.__isGuard = true;
+      g.__core = core;
+      w.memeDraw = g;
+      w.__memeDrawCore = core;
+    } catch (e) {}
+  }
+
+  /* —— Export bare engine fns to window —— */
+  function exportEngine() {
+    var names = [
+      "memeDraw","memeFetchBg","memeShowBlankPalette","memeOnUpload","memeOnOutline",
+      "memeSetRatio","memeSetPlatform","memeSetGrade","memeSetFont","memeSetStyle",
+      "memeSurpriseMe","memeSharePng","memeCopyPng","memeDownload","memeAutoScale",
+      "memeSyncFromInputs","memeGetCanvas","memePositionBoxes","memeFitCanvasToStage"
+    ];
+    names.forEach(function (n) {
+      try {
+        if (typeof w[n] !== "function") {
+          /* try global bare (may throw in strict) */
+          try {
+            var fn = (0, eval)(n);
+            if (typeof fn === "function") w[n] = fn;
+          } catch (e1) {}
+        }
+      } catch (e) {}
+    });
+    captureCore();
+    guardDraw();
+  }
+
+  /* —— Phase A: scene / wiki / bg —— */
+  var bgFlight = false;
+  function doFetchBg(kind) {
+    if (bgFlight) return;
+    bgFlight = true;
+    try {
+      exportEngine();
+      if (typeof w.memeFetchBg === "function") w.memeFetchBg(kind);
+      else if (typeof w.memeShowBlankPalette === "function" && kind === "blank") w.memeShowBlankPalette();
+    } catch (e) {}
+    setTimeout(function () { bgFlight = false; paint(); }, 1200);
+    setTimeout(function () { bgFlight = false; }, 5000);
+  }
+
+  /* —— Phase B: platform / ratio —— */
+  function setPlatform(v) {
+    v = v || "16:9";
+    st().ratio = v;
+    var r = $("meme-ratio"); if (r) try { r.value = v; } catch (e) {}
+    var p = $("meme-platform"); if (p) try { p.value = v; } catch (e) {}
+    exportEngine();
+    try {
+      if (typeof w.memeSetRatio === "function") w.memeSetRatio(v);
+      else if (typeof w.memeSetPlatform === "function") w.memeSetPlatform(v);
+      else paint();
+    } catch (e) { paint(); }
+  }
+  function setFont(v) {
+    v = v || "naskh";
+    st().font = v;
+    var fe = $("meme-font"); if (fe) try { fe.value = v; } catch (e) {}
+    exportEngine();
+    try {
+      if (typeof w.memeSetFont === "function") w.memeSetFont(v);
+      else paint();
+    } catch (e) { paint(); }
+  }
+
+  /* —— Phase C: naskh default —— */
+  function preferNaskh() {
+    var s = st();
+    if (!s.font || s.font === "impact" || s.font === "arabic") s.font = "naskh";
+    var fe = $("meme-font");
+    if (fe && (fe.value === "impact" || fe.value === "arabic" || !fe.value)) {
+      try { fe.value = "naskh"; } catch (e) {}
+    }
+  }
+
+  /* —— Event delegation (wins over bare onclick) —— */
+  if (!w.__NOTES_MEME_REPAIR_DEL__) {
+    w.__NOTES_MEME_REPAIR_DEL__ = true;
+    d.addEventListener("click", function (ev) {
+      try {
+        var t = ev.target; if (!t) return;
+        var btn = t.closest ? t.closest("button, [data-wiki-q], label") : t;
+        if (!btn) return;
+        var root = $("meme-section");
+        if (!root || !root.contains(btn)) return;
+        var oc = (btn.getAttribute && (btn.getAttribute("onclick") || "")) || "";
+        var id = btn.id || "";
+        var lab = (btn.textContent || "").replace(/\s+/g, " ").trim();
+
+        /* Scene chips */
+        var m = oc.match(/memeFetchBg\(['"]([^'"]+)['"]\)/);
+        if (m) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          doFetchBg(m[1]);
+          return;
+        }
+        if (/memeShowBlankPalette/.test(oc) || (id && id.indexOf("blank") >= 0 && /Blank/i.test(lab))) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          doFetchBg("blank");
+          return;
+        }
+        /* Surprise */
+        if (id === "meme-btn-surprise" || /Surprise me/i.test(lab) || /memeSurpriseMe/.test(oc)) {
+          /* let seal run but force naskh after */
+          setTimeout(function () {
+            preferNaskh();
+            if (st().font !== "naskh") setFont("naskh");
+            else paint();
+          }, 200);
+        }
+        /* Download */
+        if (id === "meme-hard-png" || /Download PNG/i.test(lab)) {
+          /* keep existing handlers; ensure paint first */
+          try { paint(); } catch (e) {}
+        }
+      } catch (e) {}
+    }, true);
+
+    d.addEventListener("change", function (ev) {
+      try {
+        var t = ev.target; if (!t || !t.id) return;
+        var root = $("meme-section");
+        if (!root || !root.contains(t)) return;
+        exportEngine();
+        if (t.id === "meme-platform") { setPlatform(t.value); return; }
+        if (t.id === "meme-ratio") {
+          st().ratio = t.value;
+          try { if (typeof w.memeSetRatio === "function") w.memeSetRatio(t.value); else paint(); } catch (e) { paint(); }
+          return;
+        }
+        if (t.id === "meme-font") { setFont(t.value); return; }
+        if (t.id === "meme-grade") {
+          st().grade = t.value;
+          try { if (typeof w.memeSetGrade === "function") w.memeSetGrade(t.value); else paint(); } catch (e) { paint(); }
+          return;
+        }
+        if (t.id === "meme-style") {
+          st().style = t.value;
+          try { if (typeof w.memeSetStyle === "function") w.memeSetStyle(t.value); else paint(); } catch (e) { paint(); }
+          return;
+        }
+      } catch (e) {}
+    }, true);
+
+    d.addEventListener("input", function (ev) {
+      try {
+        var t = ev.target; if (!t || !t.id) return;
+        var root = $("meme-section");
+        if (!root || !root.contains(t)) return;
+        if (t.type !== "range" && t.type !== "number") return;
+        exportEngine();
+        var s = st();
+        if (t.id === "meme-size" || t.id === "meme-font-size") {
+          s.fontSize = parseInt(t.value, 10) || 36;
+          paint();
+        } else if (t.id === "meme-outline") {
+          s.outline = parseInt(t.value, 10) || 0;
+          paint();
+        } else if (t.id.indexOf("meme-size-") === 0) {
+          var key = t.id.replace("meme-size-", "") + "Size";
+          s[key] = parseInt(t.value, 10) || 36;
+          paint();
+        }
+      } catch (e) {}
+    }, true);
+  }
+
+  
+  /* Wiki Commons BG */
+  function wikiSearch(q) {
+    var url = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=" +
+      encodeURIComponent(q || "mosque") +
+      "&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url&iiurlwidth=1280&format=json&origin=*";
+    return fetch(url, { credentials: "omit", mode: "cors" })
+      .then(function (r) { if (!r.ok) throw new Error("wiki"); return r.json(); })
+      .then(function (j) {
+        var pages = (j && j.query && j.query.pages) || {}, urls = [];
+        Object.keys(pages).forEach(function (k) {
+          var ii = pages[k].imageinfo && pages[k].imageinfo[0];
+          if (ii && (ii.thumburl || ii.url)) urls.push(ii.thumburl || ii.url);
+        });
+        return urls;
+      });
+  }
+  function applyBgUrl(url) {
+    if (!url) return;
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function () {
+      try {
+        st().img = img;
+        paint();
+        setTimeout(paint, 80);
+      } catch (e) {}
+    };
+    img.src = url;
+  }
+  function wikiBg(q) {
+    wikiSearch(q).then(function (urls) {
+      if (!urls.length) return;
+      applyBgUrl(urls[Math.floor(Math.random() * urls.length)]);
+    }).catch(function () {});
+  }
+  w.clarityMemeWikiBg = wikiBg;
+
+  /* public hooks */
+  w.__clarityMemeDoFetchBg = doFetchBg;
+  w.__clarityMemeSetPlatform = setPlatform;
+  w.__clarityMemePreferNaskh = preferNaskh;
+  w.memeHardDownload = function () {
+    try { paint(); } catch (e) {}
+    try {
+      if (typeof w.memeDownload === "function") return w.memeDownload();
+      if (typeof w.memeSharePng === "function") return w.memeSharePng();
+    } catch (e2) {}
+  };
+
+  exportEngine();
+  preferNaskh();
+  guardDraw();
+  [150, 600, 1500, 3000].forEach(function (t) {
+    setTimeout(function () { exportEngine(); preferNaskh(); guardDraw(); }, t);
+  });
+  try {
+    d.addEventListener("clarity:tab-mounted", function () {
+      setTimeout(function () { exportEngine(); preferNaskh(); guardDraw(); }, 80);
+      setTimeout(function () { exportEngine(); guardDraw(); }, 500);
+    });
+  } catch (e) {}
+})(window, document);
+</script>
+
 
 
 
