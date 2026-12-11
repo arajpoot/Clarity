@@ -1410,51 +1410,62 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     </div>
 
     <!-- Format + text dock -->
-    <style id="notes-meme-dock-sleek-css">
+    <style id="notes-meme-dock-compact-css">
+/* §C1 scoped · under-canvas only · educational only — not a fatwa */
+#meme-section{contain:layout style}
 #meme-format-dock{
-  margin:.55rem 0 .45rem;padding:.7rem .85rem;border-radius:14px;
-  border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.2);
-  width:100%;max-width:100%;box-sizing:border-box
+  width:100%;max-width:100%;box-sizing:border-box;
+  margin:.4rem 0 .3rem;padding:.45rem .55rem;border-radius:12px;
+  border:1px solid rgba(201,162,39,.3);background:rgba(0,0,0,.18);
+  contain:layout style
 }
 #meme-format-dock .meme-dock-row{
-  display:grid;gap:.5rem .6rem;align-items:end;
-  grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
-  width:100%
+  display:flex;flex-wrap:wrap;gap:.35rem .4rem;align-items:center;width:100%
 }
-#meme-format-dock label{font-size:.76rem;opacity:.92;display:flex;flex-direction:column;gap:.25rem;width:100%}
+#meme-format-dock label{
+  font-size:.68rem;opacity:.9;display:inline-flex;flex-direction:column;gap:.12rem;
+  flex:1 1 7.5rem;min-width:6.5rem;max-width:12rem
+}
 #meme-format-dock select{
-  width:100%;min-width:0;padding:.4rem .5rem;border-radius:8px;font-size:.82rem;
-  border:1px solid rgba(201,162,39,.35);background:#0f1c16;color:#e8f0ea;box-sizing:border-box
+  width:100%;padding:.28rem .35rem;border-radius:7px;font-size:.75rem;
+  border:1px solid rgba(201,162,39,.32);background:#0f1c16;color:#e8f0ea;
+  box-sizing:border-box
 }
 #meme-tools-dock{
-  margin:.4rem 0;padding:.6rem .85rem;border-radius:12px;
-  border:1px solid rgba(201,162,39,.22);background:rgba(0,0,0,.14);
-  width:100%;max-width:100%;box-sizing:border-box
+  width:100%;max-width:100%;box-sizing:border-box;
+  margin:.25rem 0;padding:.4rem .55rem;border-radius:10px;
+  border:1px solid rgba(201,162,39,.2);background:rgba(0,0,0,.12)
 }
 #meme-tools-dock .meme-dock-row{
-  display:flex;flex-wrap:wrap;gap:.55rem .9rem;align-items:center;width:100%
+  display:flex;flex-wrap:wrap;gap:.35rem .55rem;align-items:center
 }
-#meme-tools-dock label{font-size:.74rem;display:inline-flex;align-items:center;gap:.35rem}
-#meme-tools-dock input[type=range]{width:8.5rem;max-width:40vw}
+#meme-tools-dock label{
+  font-size:.68rem;display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap
+}
+#meme-tools-dock input[type=range]{width:6.5rem;max-width:32vw;vertical-align:middle}
+#meme-tools-dock .btn-soft,#meme-tools-dock button.btn-soft{
+  padding:.25rem .5rem;font-size:.72rem;border-radius:8px
+}
 #meme-export-actions{
-  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;
-  margin:.45rem 0 .3rem;width:100%;box-sizing:border-box
+  display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;
+  margin:.3rem 0 .2rem;width:100%;box-sizing:border-box
 }
-#meme-export-actions .btn.primary{min-width:8.5rem}
-.meme-wm-note{font-size:.72rem;opacity:.8;margin:.2rem 0 .5rem}
+#meme-export-actions .btn{padding:.35rem .7rem;font-size:.78rem}
+#meme-export-actions .btn.primary{min-width:7.5rem}
+.meme-wm-note{font-size:.68rem;opacity:.8;margin:.15rem 0 .35rem}
 #meme-section .meme-studio,
 #meme-section .meme-workbench,
 #meme-section .meme-dock{width:100%;max-width:100%;box-sizing:border-box}
 </style>
-<div class="meme-dock" id="meme-format-dock" data-notes-section="meme-options-rail" data-upgrade-isolate="1" data-meme-rail="options">
+<div class="meme-dock" id="meme-format-dock" data-notes-section="meme-options-rail" data-upgrade-isolate="1" data-meme-rail="options" data-css-c1="1">
       <div class="meme-dock-row" style="flex-wrap:wrap;gap:.4rem;align-items:center">
         <label style="font-size:.78rem;opacity:.9">Platform
           <select id="meme-platform" onchange="window.clarityMemeControlEngine?window.clarityMemeControlEngine.setPlatform(this.value):(window.memeSetPlatform&&window.memeSetPlatform(this.value))" title="Media platform canvas">
-            <option value="16:9" selected>YouTube / X / Wide · 16:9</option>
-            <option value="4:5">Instagram post · 4:5</option>
-            <option value="1:1">Feed square · 1:1</option>
-            <option value="9:16">Story / TikTok / Reels · 9:16</option>
-            <option value="4:3">Classic · 4:3</option>
+            <option value="16:9" selected>16:9 Wide</option>
+            <option value="4:5">4:5 Post</option>
+            <option value="1:1">1:1 Square</option>
+            <option value="9:16">9:16 Story</option>
+            <option value="4:3">4:3</option>
           </select>
         </label>
         <select id="meme-ratio" onchange="window.clarityMemeControlEngine?window.clarityMemeControlEngine.setRatio(this.value):(window.memeSetRatio&&window.memeSetRatio(this.value))" title="Canvas ratio">
@@ -3868,14 +3879,13 @@ try {
   status("BG pills ready");
 })(window, document);
 </script>
-<script id="notes-meme-control-engine-v2">
-/*! Meme Control Engine v2 · under-canvas Platform/Ratio/Font/Grade/Style/size/outline/zoom/download
- *  Single owner · shell-safe · does not touch upper BG pills
- *  GOV-20261210 · educational only — not a fatwa */
+
+<script id="notes-meme-control-engine-v3">
+/*! Meme Control Engine v3 · under-canvas · §C1 CSS companion · GOV-20261211 · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__NOTES_MEME_CONTROL_ENGINE__ === "20261211V2") return;
-  w.__NOTES_MEME_CONTROL_ENGINE__ = "20261211V2";
+  if (w.__NOTES_MEME_CONTROL_ENGINE__ === "20261211V3") return;
+  w.__NOTES_MEME_CONTROL_ENGINE__ = "20261211V3";
 
   var RATIO = {
     "16:9": { w: 960, h: 540, css: "16/9" },
@@ -3907,29 +3917,20 @@ try {
         if (c) return c;
       }
     } catch (e) {}
-    try {
-      if (typeof memeGetCanvas === "function") {
-        var c2 = memeGetCanvas();
-        if (c2) return c2;
-      }
-    } catch (e2) {}
     return $("meme-canvas");
   }
   function paint() {
     try {
       if (typeof w.__memeDrawCore === "function") { w.__memeDrawCore(); return; }
-      if (typeof w.memeDraw === "function") { w.memeDraw(); return; }
-      try { if (typeof memeDraw === "function") memeDraw(); } catch (e3) {}
+      if (typeof w.memeDraw === "function") w.memeDraw();
     } catch (e) {}
   }
   function boxes() {
     try {
       if (typeof w.memePositionBoxes === "function") w.memePositionBoxes();
-      else if (typeof memePositionBoxes === "function") memePositionBoxes();
     } catch (e) {}
   }
 
-  /* ——— Public control API ——— */
   function setRatio(r) {
     r = String(r || "16:9");
     if (!RATIO[r]) r = "16:9";
@@ -3941,11 +3942,9 @@ try {
       if (stage) stage.style.aspectRatio = dim.css;
     } catch (e) {}
     var c = canvas();
-    if (c) {
-      if (c.width !== dim.w || c.height !== dim.h) {
-        c.width = dim.w;
-        c.height = dim.h;
-      }
+    if (c && (c.width !== dim.w || c.height !== dim.h)) {
+      c.width = dim.w;
+      c.height = dim.h;
     }
     try {
       var re = $("meme-ratio"); if (re && re.value !== r) re.value = r;
@@ -3953,15 +3952,13 @@ try {
     } catch (e) {}
     boxes();
     paint();
-    setTimeout(paint, 30);
-    setTimeout(paint, 120);
+    setTimeout(paint, 40);
     return r;
   }
   function setPlatform(v) { return setRatio(v || "16:9"); }
   function setFont(v) {
-    var s = st();
-    s.font = v || "naskh";
-    try { var fe = $("meme-font"); if (fe) fe.value = s.font; } catch (e) {}
+    st().font = v || "naskh";
+    try { var fe = $("meme-font"); if (fe) fe.value = st().font; } catch (e) {}
     paint();
   }
   function setGrade(v) { st().grade = v || "none"; paint(); }
@@ -4005,7 +4002,10 @@ try {
       c.style.transform = "scale(" + (z / 100) + ")";
       c.style.transformOrigin = "center top";
     }
-    try { var zl = $("meme-zoom-val"); if (zl) zl.textContent = z + "%"; } catch (e) {}
+    try {
+      var zl = $("meme-zoom-val") || $("meme-canvas-scale-val");
+      if (zl) zl.textContent = z + "%";
+    } catch (e) {}
   }
   function autoScale() {
     try {
@@ -4014,16 +4014,11 @@ try {
       else paint();
     } catch (e) { paint(); }
   }
-
   function forceDownload(href, name) {
     var a = d.createElement("a");
-    a.href = href;
-    a.download = name;
-    a.rel = "noopener";
-    a.style.display = "none";
-    d.body.appendChild(a);
-    a.click();
-    setTimeout(function () { try { a.remove(); } catch (e) {} }, 1500);
+    a.href = href; a.download = name; a.rel = "noopener"; a.style.display = "none";
+    d.body.appendChild(a); a.click();
+    setTimeout(function () { try { a.remove(); } catch (e) {} }, 1200);
   }
   function downloadPng() {
     if (dlLock) { status("Preparing PNG…"); return; }
@@ -4032,11 +4027,7 @@ try {
     try {
       paint();
       var c = canvas();
-      if (!c || !c.width) {
-        dlLock = false;
-        status("Canvas not ready");
-        return;
-      }
+      if (!c || !c.width) { dlLock = false; status("Canvas not ready"); return; }
       setTimeout(function () {
         try {
           paint();
@@ -4057,60 +4048,46 @@ try {
               try { file = new File([blob], filename, { type: "image/png" }); } catch (eF) {}
               if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
                 navigator.share({
-                  files: [file],
-                  title: "Clarity meme",
+                  files: [file], title: "Clarity meme",
                   text: "clarity-dawah.fyi · educational only — not a fatwa"
-                }).then(function () { done(true); })
-                  .catch(function () {
-                    try {
-                      var u = URL.createObjectURL(blob);
-                      forceDownload(u, filename);
-                      setTimeout(function () { try { URL.revokeObjectURL(u); } catch (e) {} }, 2500);
-                      done(true);
-                    } catch (e2) { viaData(); }
-                  });
+                }).then(function () { done(true); }).catch(function () {
+                  try {
+                    var u = URL.createObjectURL(blob);
+                    forceDownload(u, filename);
+                    setTimeout(function () { try { URL.revokeObjectURL(u); } catch (e) {} }, 2000);
+                    done(true);
+                  } catch (e2) { viaData(); }
+                });
                 return;
               }
               var u2 = URL.createObjectURL(blob);
               forceDownload(u2, filename);
-              setTimeout(function () { try { URL.revokeObjectURL(u2); } catch (e) {} }, 2500);
+              setTimeout(function () { try { URL.revokeObjectURL(u2); } catch (e) {} }, 2000);
               done(true);
             } catch (e) { viaData(); }
           }, "image/png", 0.92);
-        } catch (e) {
-          dlLock = false;
-          status("Download soft-failed");
-        }
-      }, 60);
-    } catch (e) {
-      dlLock = false;
-      status("Download soft-failed");
-    }
+        } catch (e) { dlLock = false; status("Download soft-failed"); }
+      }, 50);
+    } catch (e) { dlLock = false; status("Download soft-failed"); }
     setTimeout(function () { dlLock = false; }, 12000);
   }
 
-  /* Lock public API so later scripts cannot soft-break platform pills */
   function lock(name, fn) {
     try {
-      Object.defineProperty(w, name, {
-        configurable: false,
-        enumerable: true,
-        writable: false,
-        value: fn
-      });
+      Object.defineProperty(w, name, { configurable: false, enumerable: true, writable: false, value: fn });
       return;
     } catch (e) {}
     try {
       Object.defineProperty(w, name, {
-        configurable: true,
-        enumerable: true,
+        configurable: true, enumerable: true,
         get: function () { return fn; },
-        set: function () { /* swallow hostile overwrite */ }
+        set: function () {}
       });
       return;
     } catch (e2) {}
     w[name] = fn;
   }
+
   lock("memeSetRatio", setRatio);
   lock("memeSetPlatform", setPlatform);
   lock("memeSetFont", setFont);
@@ -4122,8 +4099,9 @@ try {
   lock("memeDownload", downloadPng);
   lock("clarityMemeDownloadPng", downloadPng);
   lock("memeHardDownload", downloadPng);
+
   w.clarityMemeControlEngine = {
-    version: "20261211V2",
+    version: "20261211V3",
     setRatio: setRatio,
     setPlatform: setPlatform,
     setFont: setFont,
@@ -4131,13 +4109,14 @@ try {
     setStyle: setStyle,
     setSize: setSize,
     setOutline: setOutline,
+    setLineHeight: setLineHeight,
+    setZoom: setZoom,
     downloadPng: downloadPng,
     paint: paint
   };
 
-  /* Event wiring — under-canvas only (ids owned by control rail) */
-  if (!w.__NOTES_MEME_CTRL_ENGINE_DEL__) {
-    w.__NOTES_MEME_CTRL_ENGINE_DEL__ = true;
+  if (!w.__NOTES_MEME_CTRL_V3_DEL__) {
+    w.__NOTES_MEME_CTRL_V3_DEL__ = true;
     d.addEventListener("change", function (ev) {
       try {
         var t = ev.target; if (!t || !t.id) return;
@@ -4164,14 +4143,11 @@ try {
           case "meme-line-height":
           case "meme-line-gap": setLineHeight(t.value); break;
           case "meme-zoom":
-          case "meme-canvas-zoom": setZoom(t.value); break;
-          case "meme-size-top":
-            st().topSize = parseInt(t.value, 10) || 36; paint(); break;
-          case "meme-size-mid":
-          case "meme-size-middle":
-            st().midSize = parseInt(t.value, 10) || 36; paint(); break;
-          case "meme-size-bottom":
-            st().bottomSize = parseInt(t.value, 10) || 36; paint(); break;
+          case "meme-canvas-zoom":
+          case "meme-canvas-scale": setZoom(t.value); break;
+          case "meme-size-top": st().topSize = parseInt(t.value, 10) || 36; paint(); break;
+          case "meme-size-mid": st().midSize = parseInt(t.value, 10) || 36; paint(); break;
+          case "meme-size-bottom": st().bottomSize = parseInt(t.value, 10) || 36; paint(); break;
         }
       } catch (e) {}
     }, true);
@@ -4184,12 +4160,8 @@ try {
         if (!root || !root.contains(btn)) return;
         var id = btn.id || "";
         var lab = (btn.textContent || "").replace(/\s+/g, " ").trim();
-        if (id.indexOf("nfc-") === 0) return; /* flashcards untouched */
-        if (
-          id === "meme-hard-png" || id === "meme-hard-png-export" ||
-          id.indexOf("meme-hard-png") === 0 ||
-          (/Download PNG/i.test(lab) && !/Card PNG/i.test(lab))
-        ) {
+        if (id.indexOf("nfc-") === 0) return;
+        if (id === "meme-hard-png" || id.indexOf("meme-hard-png") === 0 || (/Download PNG/i.test(lab) && !/Card PNG/i.test(lab))) {
           ev.preventDefault();
           ev.stopPropagation();
           downloadPng();
@@ -4207,31 +4179,29 @@ try {
     }, true);
   }
 
-  /* Sync selects to state once */
   function boot() {
     try {
       var s = st();
       if (!s.ratio) s.ratio = "16:9";
       if (!s.font || s.font === "impact") s.font = "naskh";
-      var pe = $("meme-platform"); if (pe && pe.value) setRatio(pe.value);
-      else setRatio(s.ratio || "16:9");
+      var pe = $("meme-platform");
+      if (pe && pe.value) setRatio(pe.value);
     } catch (e) {}
   }
   boot();
-  [300, 1000, 2500].forEach(function (t) {
+  [400, 1200].forEach(function (t) {
     setTimeout(function () {
-      /* re-lock in case a late script overwrote without defineProperty support */
       lock("memeSetPlatform", setPlatform);
       lock("memeSetRatio", setRatio);
     }, t);
   });
   try {
     d.addEventListener("clarity:tab-mounted", function () {
-      setTimeout(boot, 100);
+      setTimeout(boot, 80);
       setTimeout(function () {
         lock("memeSetPlatform", setPlatform);
         lock("memeSetRatio", setRatio);
-      }, 400);
+      }, 500);
     });
   } catch (e) {}
 })(window, document);
@@ -7249,35 +7219,22 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 </script>
 
 <script 
-<script id="notes-meme-platform-harden-v1">
-/*! Platform harden · re-bind control engine after late rails · educational only — not a fatwa */
+
+<script id="notes-css-c1-audit-v1">
+/*! §C1 runtime soft audit · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__NOTES_PLATFORM_HARDEN__ === "1") return;
-  w.__NOTES_PLATFORM_HARDEN__ = "1";
-  function rebind() {
-    try {
-      var eng = w.clarityMemeControlEngine;
-      if (!eng) return;
-      if (typeof eng.setPlatform === "function") {
-        try {
-          Object.defineProperty(w, "memeSetPlatform", { configurable: true, writable: true, value: eng.setPlatform });
-          Object.defineProperty(w, "memeSetRatio", { configurable: true, writable: true, value: eng.setRatio });
-        } catch (e) {
-          w.memeSetPlatform = eng.setPlatform;
-          w.memeSetRatio = eng.setRatio;
-        }
-      }
-    } catch (e) {}
-  }
-  rebind();
-  [500, 1500, 3000].forEach(function (t) { setTimeout(rebind, t); });
   try {
-    d.addEventListener("clarity:tab-mounted", function () {
-      setTimeout(rebind, 100);
-      setTimeout(rebind, 800);
-    });
-  } catch (e) {}
+    var text = (d.body && d.body.innerText) || "";
+    w.__CLARITY_C1_CSS_AUDIT__ = {
+      contract: "GOV-20261211",
+      clause: "C1",
+      visibleDockCss: /#meme-format-dock\s*\{/.test(text),
+      ok: !/#meme-format-dock\s*\{/.test(text)
+    };
+  } catch (e) {
+    w.__CLARITY_C1_CSS_AUDIT__ = { ok: false, error: String(e) };
+  }
 })(window, document);
 </script>
 
