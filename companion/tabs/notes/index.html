@@ -1413,7 +1413,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <div class="meme-dock" id="meme-format-dock" data-notes-section="meme-options-rail" data-upgrade-isolate="1" data-meme-rail="options">
       <div class="meme-dock-row" style="flex-wrap:wrap;gap:.4rem;align-items:center">
         <label style="font-size:.78rem;opacity:.9">Platform
-          <select id="meme-platform" onchange="memeSetPlatform(this.value)" title="Media platform canvas">
+          <select id="meme-platform" onchange="window.memeSetPlatform&&window.memeSetPlatform(this.value)" title="Media platform canvas">
             <option value="16:9" selected>YouTube / X / Wide · 16:9</option>
             <option value="4:5">Instagram post · 4:5</option>
             <option value="1:1">Feed square · 1:1</option>
@@ -1421,14 +1421,14 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
             <option value="4:3">Classic · 4:3</option>
           </select>
         </label>
-        <select id="meme-ratio" onchange="memeSetRatio(this.value)" title="Canvas ratio">
+        <select id="meme-ratio" onchange="window.memeSetRatio&&window.memeSetRatio(this.value)" title="Canvas ratio">
           <option value="16:9" selected>16:9 wide</option>
           <option value="4:5">4:5 post</option>
           <option value="1:1">1:1 square</option>
           <option value="9:16">9:16 story</option>
           <option value="4:3">4:3 classic</option>
         </select>
-        <select id="meme-grade" onchange="memeSetGrade(this.value)" title="Grade">
+        <select id="meme-grade" onchange="window.memeSetGrade&&window.memeSetGrade(this.value)" title="Grade">
           <option value="none">Grade: none</option>
           <option value="warm">Warm dusk</option>
           <option value="night">Night garden</option>
@@ -1443,7 +1443,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
           <option value="center">Centered</option>
           <option value="poster">Poster</option>
         </select>
-        <select id="meme-font" onchange="memeSetFont(this.value)" title="Font">
+        <select id="meme-font" onchange="window.memeSetFont&&window.memeSetFont(this.value)" title="Font">
           <option value="impact">Impact</option>
           <option value="serif">Serif</option>
           <option value="arabic">Naskh (Scheherazade)</option>
@@ -1453,7 +1453,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
           <option value="diwani">Diwani soft (Cairo)</option>
           <option value="sans">Sans</option>
         </select>
-        <select id="meme-style" onchange="memeSetStyle(this.value)" title="Style">
+        <select id="meme-style" onchange="window.memeSetStyle&&window.memeSetStyle(this.value)" title="Style">
           <option value="outline">White + outline</option>
           <option value="soft">Soft shadow</option>
           <option value="gold">Gold</option>
@@ -1690,16 +1690,16 @@ label.meme-field{display:none!important}
 
       <div class="meme-dock-row">
         <label class="meme-size-label">Text size <span id="meme-size-val">36</span>
-          <input type="range" id="meme-size" min="14" max="72" value="36" oninput="memeOnSize(this.value)" title="Text scale">
+          <input type="range" id="meme-size" min="14" max="72" value="36" oninput="window.memeOnSize&&window.memeOnSize(this.value)" title="Text scale">
         </label>
-        <button type="button" class="btn-soft" id="meme-autoscale-btn" onclick="memeAutoScaleText()" title="Fit text to canvas">Auto-scale text</button>
+        <button type="button" class="btn-soft" id="meme-autoscale-btn" onclick="window.memeAutoScaleText&&window.memeAutoScaleText()" title="Fit text to canvas">Auto-scale text</button>
         <label class="meme-size-label" style="font-size:.78rem">Canvas zoom
           <input type="range" id="meme-canvas-scale" min="50" max="120" value="100" oninput="memeCanvasScale(this.value)" title="Preview scale %">
           <span id="meme-canvas-scale-val">100%</span>
         </label>
-        <label>Outline <span id="meme-outline-val">4</span><input type="range" id="meme-outline" min="0" max="12" value="4" oninput="memeOnOutline(this.value)"></label>
+        <label>Outline <span id="meme-outline-val">4</span><input type="range" id="meme-outline" min="0" max="12" value="4" oninput="window.memeOnOutline&&window.memeOnOutline(this.value)"></label>
         <label class="meme-size-label" style="font-size:.78rem">Line gap <span id="meme-line-val">1.25</span>
-          <input type="range" id="meme-line-height" min="100" max="180" value="125" oninput="memeOnLineHeight(this.value)" title="Line spacing %">
+          <input type="range" id="meme-line-height" min="100" max="180" value="125" oninput="window.memeOnLineHeight&&window.memeOnLineHeight(this.value)" title="Line spacing %">
         </label>
         <button type="button" class="btn primary" id="meme-hard-png" data-meme-action="download-png" onclick="event.preventDefault();(window.clarityMemeDownloadPng||window.memeDownload||function(){})();return false;">⬇ Download PNG</button>
       </div>
@@ -3832,6 +3832,260 @@ try {
   status("BG pills ready");
 })(window, document);
 </script>
+
+<script id="notes-meme-controls-seal-v1">
+/*! Under-canvas controls seal · Platform Ratio Font Grade Style size outline · GOV-20261210 · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__NOTES_MEME_CONTROLS_SEAL__ === "20261210C2") return;
+  w.__NOTES_MEME_CONTROLS_SEAL__ = "20261210C2";
+
+  var RATIO_MAP = {
+    "16:9": [960, 540],
+    "4:5": [720, 900],
+    "1:1": [720, 720],
+    "9:16": [720, 1280],
+    "4:3": [720, 540]
+  };
+  var AR_CSS = {
+    "16:9": "16/9",
+    "4:5": "4/5",
+    "1:1": "1/1",
+    "9:16": "9/16",
+    "4:3": "4/3"
+  };
+
+  function $(id) { try { return d.getElementById(id); } catch (e) { return null; } }
+
+  function engineState() {
+    try {
+      if (typeof memeState === "object" && memeState) {
+        w.memeState = memeState;
+        return memeState;
+      }
+    } catch (e) {}
+    w.memeState = w.memeState || {};
+    return w.memeState;
+  }
+
+  function paint() {
+    try {
+      if (typeof w.__memeDrawCore === "function") { w.__memeDrawCore(); return; }
+      if (typeof w.memeDraw === "function") w.memeDraw();
+      else {
+        try { if (typeof memeDraw === "function") memeDraw(); } catch (e2) {}
+      }
+    } catch (e) {}
+  }
+
+  function getCanvas() {
+    try {
+      if (typeof w.memeGetCanvas === "function") return w.memeGetCanvas();
+    } catch (e) {}
+    try {
+      if (typeof memeGetCanvas === "function") return memeGetCanvas();
+    } catch (e2) {}
+    return $("meme-canvas");
+  }
+
+  function setRatio(r) {
+    r = r || "16:9";
+    if (!RATIO_MAP[r]) r = "16:9";
+    var s = engineState();
+    s.ratio = r;
+    try {
+      var stage = $("meme-stage");
+      if (stage) stage.style.aspectRatio = AR_CSS[r] || "16/9";
+    } catch (e) {}
+    var canvas = getCanvas();
+    if (canvas) {
+      var dim = RATIO_MAP[r];
+      canvas.width = dim[0];
+      canvas.height = dim[1];
+    }
+    var re = $("meme-ratio"); if (re) try { re.value = r; } catch (e) {}
+    var pe = $("meme-platform"); if (pe) try { pe.value = r; } catch (e) {}
+    try {
+      if (typeof w.memePositionBoxes === "function") w.memePositionBoxes();
+      else if (typeof memePositionBoxes === "function") memePositionBoxes();
+    } catch (e) {}
+    /* Prefer engine setter if it still works, else our paint */
+    try {
+      if (typeof w.memeSetRatio === "function" && w.memeSetRatio !== setRatio) {
+        /* avoid recursion if we already assigned */
+      }
+    } catch (e) {}
+    paint();
+    setTimeout(paint, 50);
+  }
+
+  function setPlatform(v) {
+    setRatio(v || "16:9");
+  }
+
+  function setFont(v) {
+    var s = engineState();
+    s.font = v || "naskh";
+    var fe = $("meme-font"); if (fe) try { fe.value = s.font; } catch (e) {}
+    paint();
+  }
+
+  function setGrade(v) {
+    engineState().grade = v || "none";
+    paint();
+  }
+
+  function setStyle(v) {
+    var s = engineState();
+    s.style = v || "outline";
+    if (v === "none") s.outline = 0;
+    else if (v === "outline" && (s.outline || 0) < 2) s.outline = 4;
+    var outEl = $("meme-outline");
+    if (outEl) outEl.value = s.outline || 0;
+    var lab = $("meme-outline-val");
+    if (lab) lab.textContent = String(s.outline || 0);
+    paint();
+  }
+
+  function setSize(n) {
+    n = parseInt(n, 10) || 36;
+    var s = engineState();
+    s.fontSize = n;
+    s.topSize = s.topSize || n;
+    s.midSize = s.midSize || n;
+    var lab = $("meme-size-val");
+    if (lab) lab.textContent = String(n);
+    paint();
+  }
+
+  function setOutline(n) {
+    n = parseInt(n, 10);
+    if (isNaN(n)) n = 4;
+    engineState().outline = n;
+    var lab = $("meme-outline-val");
+    if (lab) lab.textContent = String(n);
+    paint();
+  }
+
+  function setLineHeight(v) {
+    var n = parseFloat(v);
+    if (n > 50) n = n / 100; /* range 100-180 → 1.0-1.8 */
+    if (!n || n < 0.8) n = 1.25;
+    var s = engineState();
+    s.lineHeight = n;
+    w.__memeLineHeight = n;
+    var lab = $("meme-line-val");
+    if (lab) lab.textContent = String(n);
+    paint();
+  }
+
+  function setLineSize(which, n) {
+    n = parseInt(n, 10) || 36;
+    var s = engineState();
+    if (which === "top") s.topSize = n;
+    else if (which === "mid" || which === "middle") s.midSize = n;
+    else if (which === "bottom") s.bottomSize = n;
+    var lab = $("meme-size-" + which + "-val");
+    if (lab) lab.textContent = String(n);
+    paint();
+  }
+
+  function autoScale() {
+    try {
+      if (typeof w.memeAutoScale === "function") w.memeAutoScale();
+      else if (typeof w.memeAutoScaleText === "function") w.memeAutoScaleText();
+      else if (typeof memeAutoScaleText === "function") memeAutoScaleText();
+      else paint();
+    } catch (e) { paint(); }
+  }
+
+  /* Public API — own implementations so shell bare-names are not required */
+  w.memeSetRatio = setRatio;
+  w.memeSetPlatform = setPlatform;
+  w.memeSetFont = setFont;
+  w.memeSetGrade = setGrade;
+  w.memeSetStyle = setStyle;
+  w.memeOnSize = setSize;
+  w.memeOnOutline = setOutline;
+  w.memeOnLineHeight = setLineHeight;
+  w.clarityMemeSetRatio = setRatio;
+  w.clarityMemeSetPlatform = setPlatform;
+  w.clarityMemeSetFont = setFont;
+
+  if (!w.__NOTES_MEME_CTRL_SEAL_DEL__) {
+    w.__NOTES_MEME_CTRL_SEAL_DEL__ = true;
+    d.addEventListener("change", function (ev) {
+      try {
+        var t = ev.target; if (!t || !t.id) return;
+        var root = $("meme-section");
+        if (!root || !root.contains(t)) return;
+        var id = t.id, val = t.value;
+        if (id === "meme-platform") { setPlatform(val); return; }
+        if (id === "meme-ratio") { setRatio(val); return; }
+        if (id === "meme-font") { setFont(val); return; }
+        if (id === "meme-grade") { setGrade(val); return; }
+        if (id === "meme-style") { setStyle(val); return; }
+      } catch (e) {}
+    }, true);
+
+    d.addEventListener("input", function (ev) {
+      try {
+        var t = ev.target; if (!t || !t.id) return;
+        var root = $("meme-section");
+        if (!root || !root.contains(t)) return;
+        var id = t.id, val = t.value;
+        if (id === "meme-size" || id === "meme-font-size") { setSize(val); return; }
+        if (id === "meme-outline") { setOutline(val); return; }
+        if (id === "meme-line-height" || id === "meme-line-gap") { setLineHeight(val); return; }
+        if (id === "meme-size-top") { setLineSize("top", val); return; }
+        if (id === "meme-size-mid" || id === "meme-size-middle") { setLineSize("mid", val); return; }
+        if (id === "meme-size-bottom") { setLineSize("bottom", val); return; }
+        if (id === "meme-zoom" || id === "meme-canvas-zoom") {
+          var z = parseInt(val, 10) || 100;
+          engineState().zoom = z;
+          var c = getCanvas();
+          if (c) {
+            c.style.transform = "scale(" + (z / 100) + ")";
+            c.style.transformOrigin = "center top";
+          }
+          var zl = $("meme-zoom-val"); if (zl) zl.textContent = z + "%";
+        }
+      } catch (e) {}
+    }, true);
+
+    d.addEventListener("click", function (ev) {
+      try {
+        var t = ev.target; if (!t) return;
+        var btn = t.closest ? t.closest("button") : t;
+        if (!btn) return;
+        var root = $("meme-section");
+        if (!root || !root.contains(btn)) return;
+        var id = btn.id || "";
+        var lab = (btn.textContent || "").replace(/\s+/g, " ").trim();
+        if (id === "meme-autoscale-btn" || /Auto-scale/i.test(lab)) {
+          ev.preventDefault();
+          autoScale();
+        } else if (lab === "A+" || id === "meme-size-up") {
+          var s = engineState();
+          setSize(Math.min(72, (s.fontSize || 36) + 2));
+        } else if (lab === "A-" || id === "meme-size-down") {
+          var s2 = engineState();
+          setSize(Math.max(14, (s2.fontSize || 36) - 2));
+        }
+      } catch (e) {}
+    }, true);
+  }
+
+  /* Harden inline onchange to window path is optional; delegation already covers */
+
+  try {
+    d.addEventListener("clarity:tab-mounted", function () {
+      setTimeout(paint, 100);
+    });
+  } catch (e) {}
+})(window, document);
+</script>
+
 
 
 
