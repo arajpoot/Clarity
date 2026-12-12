@@ -1,0 +1,17 @@
+{
+  "seal": "BUILD_SEAL",
+  "build": "CM-REMINDER-ARTICLE-FIX1",
+  "status": "GREEN",
+  "root_cause": "Nested <article> inside [data-cs-tab-body] closed the outer article early in HTML5 DOMParser; shell mounts only tab-body.innerHTML → only Path desk survived.",
+  "fix": "Convert inner articles (pd-panel, pillar-card, pd-desk, rps-card, …) to <div>; keep one outer <article data-cs-tab-body>.",
+  "sandbox_proof": {
+    "shellSimSectionsInTabBody": 20,
+    "arkanInTabBody": true,
+    "commands": true,
+    "names": true,
+    "pillars": 5,
+    "screenshot": "Five Pillars · Shahadah visible"
+  },
+  "size_note": "~282KB — structure fix, not script balloon",
+  "scope": "reminder tab only"
+}
