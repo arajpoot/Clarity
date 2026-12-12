@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-shell-build="CM-COMPANION-SHELL-S1-RAIL-GLORY1" data-shell-model="S1-skeleton" data-governance="GOV-20261211" data-companion-foundation-seal="v1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-shell-build="CM-COMPANION-SHELL-S1-PHASED1" data-shell-model="S1-skeleton" data-governance="GOV-20261211" data-companion-foundation-seal="v1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -13,7 +13,9 @@
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-surface-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-rrra-quiet-v1.css?v=20261125ROLLBACK"/>
-
+<link rel="stylesheet" href="/companion/assets/companion-ux-restore-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-rail-glory-v1.css?v=20261125ROLLBACK"/>
+<link rel="stylesheet" href="/companion/assets/companion-rail-icons-v2.css?v=20261125ROLLBACK"/>
 <meta name="clarity-build" content="CM01-ACTION-PATH-TAB"/>
 
 <link rel="stylesheet" href="/companion/assets/companion-nav-polish-v1.css?v=20261125ROLLBACK"/>
@@ -291,68 +293,47 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 .cs-top-chrome .cs-room-nav-inline a { color: #e8f0ea !important; }
 </style>
 
-
-<style id="cs-s1-rail-glory-css">
-/* §S1 · door rail · map pill · adhkār · chrome strip · educational only — not a fatwa */
+<style id="cs-s1-phase5-chrome">
+/* Phase 5 · self-contained rail + adhkār (no external glory CSS required) · educational only — not a fatwa */
+#cs-tab-adhkar.cs-tab-adhkar, #cs-tab-adhkar{
+  position:fixed !important; left:.5rem !important; right:.5rem !important;
+  bottom:calc(4.5rem + env(safe-area-inset-bottom,0px)) !important; z-index:58 !important;
+  display:flex !important; flex-direction:row !important; align-items:center !important;
+  justify-content:space-between !important; gap:.75rem !important;
+  padding:.55rem .85rem !important; border-radius:14px !important;
+  border:1px solid rgba(201,162,39,.45) !important;
+  background:linear-gradient(105deg,rgba(10,32,24,.97),rgba(8,18,28,.97)) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.35) !important; color:#e8f0ea !important;
+  opacity:1 !important; visibility:visible !important; pointer-events:auto !important;
+}
+#cs-tab-adhkar .cs-tab-adhkar-kicker{margin:0;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c9a227}
+#cs-tab-adhkar .cs-tab-adhkar-en{margin:.2rem 0 0;font-size:.8rem;color:#d5e0d8}
+#cs-tab-adhkar .cs-tab-adhkar-ref{margin:.12rem 0 0;font-size:.65rem;color:rgba(201,162,39,.85)}
+#cs-tab-adhkar .cs-tab-adhkar-ar{margin:0;font-size:1.12rem;color:#f5ecd4;font-family:Amiri,serif;text-align:right}
 #clarity-door-rail.cs-door{
-  position:fixed;left:0;right:0;bottom:0;z-index:60;
-  display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;justify-content:space-around;
-  gap:.2rem;padding:.4rem .3rem calc(.4rem + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(180deg,rgba(8,18,14,.94),rgba(3,10,8,.99));
-  border-top:1px solid rgba(201,162,39,.38);box-shadow:0 -8px 28px rgba(0,0,0,.4);
-  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  position:fixed !important; left:0 !important; right:0 !important; bottom:0 !important; z-index:60 !important;
+  display:flex !important; flex-direction:row !important; gap:.2rem !important;
+  padding:.35rem .3rem calc(.35rem + env(safe-area-inset-bottom,0px)) !important;
+  background:linear-gradient(180deg,rgba(8,18,14,.96),rgba(3,10,8,.99)) !important;
+  border-top:1px solid rgba(201,162,39,.4) !important;
 }
 #clarity-door-rail .cs-door-btn{
-  flex:1 1 0;min-width:3.2rem;max-width:5.8rem;appearance:none;
-  border:1px solid rgba(201,162,39,.25);border-radius:16px;
-  background:rgba(12,28,22,.8);color:#dce8e0;
-  padding:.32rem .2rem .38rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;
-  cursor:pointer;font:inherit;position:relative;transition:background .2s,border-color .2s,transform .15s,box-shadow .2s;
+  flex:1 1 0; min-width:3rem; appearance:none; border:1px solid rgba(201,162,39,.3);
+  border-radius:16px; background:rgba(12,28,22,.85); color:#dce8e0;
+  padding:.32rem .15rem; display:flex; flex-direction:column; align-items:center; gap:.1rem;
+  cursor:pointer; font:inherit;
 }
-#clarity-door-rail .cs-door-btn .dr-ico{font-size:1.05rem;line-height:1}
-#clarity-door-rail .cs-door-btn .dr-stack{display:flex;align-items:center;gap:.15rem}
-#clarity-door-rail .cs-door-btn .dr-map{font-size:.85rem;opacity:.9}
-#clarity-door-rail .cs-door-btn .dr-label{font-size:.58rem;font-weight:780;letter-spacing:.02em;text-align:center;line-height:1.15}
-#clarity-door-rail .cs-door-btn .dr-map-lab{display:inline;font-weight:800;opacity:.95}
+#clarity-door-rail .cs-door-btn .dr-label{font-size:.55rem;font-weight:780;text-align:center}
+#clarity-door-rail .cs-door-btn .dr-icons{display:flex;gap:.12rem;align-items:center}
 #clarity-door-rail .cs-door-btn.is-active{
-  background:linear-gradient(165deg, color-mix(in srgb, var(--door-accent,#1f8f5f) 55%, #0a1812), rgba(6,14,11,.95));
-  border-color:color-mix(in srgb, var(--door-accent,#c9a227) 75%, transparent);
-  color:#fff9e8;transform:translateY(-3px);
-  box-shadow:0 0 0 1px color-mix(in srgb, var(--door-accent,#c9a227) 40%, transparent), 0 6px 16px rgba(0,0,0,.35);
+  background:linear-gradient(165deg,rgba(31,143,95,.75),rgba(6,14,11,.95));
+  border-color:rgba(201,162,39,.75); color:#fff9e8; transform:translateY(-2px);
 }
-/* Adhkār bubble over active pill */
-.cs-tab-adhkar{
-  position:fixed;z-index:72;width:min(11.5rem,46vw);
-  padding:.45rem .55rem .5rem;border-radius:14px;
-  border:1px solid rgba(201,162,39,.5);
-  background:linear-gradient(160deg,rgba(18,48,36,.97),rgba(8,20,14,.99));
-  box-shadow:0 10px 28px rgba(0,0,0,.45);color:#e8f0ea;
-  opacity:0;pointer-events:none;transform:translateY(8px) scale(.96);
-  transition:opacity .22s ease, transform .22s ease;
-}
-.cs-tab-adhkar.is-on{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
-.cs-tab-adhkar-kicker{margin:0;font-size:.62rem;color:#c9a227;font-weight:780;letter-spacing:.04em}
-.cs-tab-adhkar-ar{margin:.2rem 0 0;font-size:1.05rem;line-height:1.45;color:#f5ecd4;font-family:Amiri,serif}
-.cs-tab-adhkar-en{margin:.15rem 0 0;font-size:.72rem;color:#c5d4cb;line-height:1.35}
-/* Chrome strip above rail */
-.cs-chrome-strip{
-  position:fixed;left:.4rem;right:.4rem;bottom:calc(3.85rem + env(safe-area-inset-bottom,0px));
-  z-index:55;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.3rem;
-  pointer-events:none;
-}
-.cs-strip-cell{
-  pointer-events:auto;padding:.35rem .45rem;border-radius:12px;
-  border:1px solid rgba(201,162,39,.28);
-  background:rgba(6,14,11,.88);backdrop-filter:blur(8px);
-  color:#d5e0d8;min-height:2.4rem;
-}
-.cs-strip-k{display:block;font-size:.58rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#c9a227}
-.cs-strip-v{display:block;font-size:.7rem;margin-top:.12rem;line-height:1.25;color:#e8f0ea}
-#cs-mount, main, .cs-main, body.cs-shariah-quiet{padding-bottom:7.2rem !important}
-@media(max-width:380px){
-  .cs-chrome-strip{grid-template-columns:1fr 1fr;bottom:calc(4.1rem + env(safe-area-inset-bottom,0px))}
-  .cs-strip-cell[data-strip="meme"]{display:none}
-}
+#clarity-door-rail .cs-door-btn[data-rail-tab="reality"].is-active{background:linear-gradient(165deg,rgba(201,162,39,.55),rgba(6,14,11,.95))}
+#clarity-door-rail .cs-door-btn[data-rail-tab="reflection"].is-active{background:linear-gradient(165deg,rgba(42,157,110,.55),rgba(6,14,11,.95))}
+#clarity-door-rail .cs-door-btn[data-rail-tab="action"].is-active{background:linear-gradient(165deg,rgba(61,126,201,.55),rgba(6,14,11,.95))}
+#clarity-door-rail .cs-door-btn[data-rail-tab="notes"].is-active{background:linear-gradient(165deg,rgba(91,127,212,.55),rgba(6,14,11,.95))}
+#cs-mount, main{padding-bottom:8.5rem !important}
 </style>
 
 </head>
@@ -486,43 +467,24 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
   <p class="cs-tab-adhkar-ref" id="cs-tab-adhkar-ref">Bukhari &amp; Muslim — educational wording</p>
 </div>
 
-
-<div id="cs-chrome-strip" class="cs-chrome-strip" aria-label="On-device path and adhkār">
-  <div class="cs-strip-cell" data-strip="path">
-    <span class="cs-strip-k">Path</span>
-    <span class="cs-strip-v" id="cs-strip-path">Seeker · on this device</span>
-  </div>
-  <div class="cs-strip-cell" data-strip="adhkar">
-    <span class="cs-strip-k">Tab · Adhkār</span>
-    <span class="cs-strip-v" id="cs-strip-tab">Reminder</span>
-  </div>
-  <div class="cs-strip-cell" data-strip="meme">
-    <span class="cs-strip-k">Meme</span>
-    <span class="cs-strip-v" id="cs-strip-meme">Idle · open Notes or Craft</span>
-  </div>
-</div>
-
 <nav class="cs-door cs-door-glory" id="clarity-door-rail" aria-label="Companion tabs">
-  <button type="button" data-rail-tab="reminder" class="cs-door-btn is-active" aria-current="page" style="--door-accent:#1f8f5f">
-    <span class="dr-stack" aria-hidden="true">
-      <span class="dr-ico dr-map">🗺</span>
-      <span class="dr-ico">✦</span>
-    </span>
-    <span class="dr-label"><span class="dr-map-lab">Map</span> Reminder</span>
+  <button type="button" data-rail-tab="reminder" class="cs-door-btn is-active" aria-current="page">
+    <span class="dr-icons" aria-hidden="true"><span class="dr-map">🗺️</span><span class="dr-star">✦</span></span>
+    <span class="dr-label">Map Reminder</span>
   </button>
-  <button type="button" data-rail-tab="reality" class="cs-door-btn" style="--door-accent:#c9a227">
+  <button type="button" data-rail-tab="reality" class="cs-door-btn">
     <span class="dr-ico" aria-hidden="true">◉</span><span class="dr-label">Reality</span>
   </button>
-  <button type="button" data-rail-tab="reflection" class="cs-door-btn" style="--door-accent:#2a9d6e">
+  <button type="button" data-rail-tab="reflection" class="cs-door-btn">
     <span class="dr-ico" aria-hidden="true">☾</span><span class="dr-label">Reflection</span>
   </button>
-  <button type="button" data-rail-tab="action" class="cs-door-btn" style="--door-accent:#3d7ec9">
+  <button type="button" data-rail-tab="action" class="cs-door-btn">
     <span class="dr-ico" aria-hidden="true">▶</span><span class="dr-label">Action</span>
   </button>
-  <button type="button" data-rail-tab="notes" class="cs-door-btn" style="--door-accent:#5b7fd4">
+  <button type="button" data-rail-tab="notes" class="cs-door-btn">
     <span class="dr-ico" aria-hidden="true">✎</span><span class="dr-label">Notes</span>
   </button>
-  <button type="button" data-rail-tab="about" class="cs-door-btn" style="--door-accent:#6b8a7a">
+  <button type="button" data-rail-tab="about" class="cs-door-btn">
     <span class="dr-ico" aria-hidden="true">ℹ</span><span class="dr-label">About</span>
   </button>
 </nav>
@@ -576,322 +538,13 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 })(window,document);
 </script>
 
-<script id="rp-reminder-shell-runtime-v5">
-(function(w,d){
-  if (w.__RP_REMINDER_SHELL_RUNTIME__ === "20261205R5") return;
-  w.__RP_REMINDER_SHELL_RUNTIME__ = "20261205R5";
-  function scrub(){
-    var keep = d.getElementById("quiz-seeker-advance");
-    var quiz = d.getElementById("fiqh-quiz-card");
-    if (!quiz) return;
-    quiz.querySelectorAll(".quiz-seeker-card").forEach(function(el){
-      if (keep && el !== keep) { try { el.remove(); } catch(e){ el.style.display="none"; } }
-    });
-    quiz.querySelectorAll("div").forEach(function(el){
-      if (keep && (el === keep || keep.contains(el))) return;
-      var t = (el.textContent || "").replace(/\s+/g, " ");
-      if (/Beginning the practice path/.test(t) && /next Student at 15/.test(t) && !el.querySelector(".qsa-stage")) {
-        try { el.remove(); } catch(e){ el.style.display="none"; }
-      }
-    });
-  }
-  function run(){ try { scrub(); } catch(e){} }
-  [0,100,400,1000,2500].forEach(function(ms){ setTimeout(run, ms); });
-  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(run, 50); setTimeout(run, 400); });
-  var mount = d.getElementById("cs-mount");
-  if (mount && w.MutationObserver) {
-    var t; new MutationObserver(function(){ clearTimeout(t); t = setTimeout(run, 40); }).observe(mount,{childList:true,subtree:true});
-  }
-})(window, document);
-</script>
+<!-- phase3 removed rp-reminder-shell-runtime -->
 
-<script id="cs-path-harden-v1">
-/*! Path harden v1 · isolate tiles · restore rite links · educational only — not a fatwa */
-(function(w,d){
-  "use strict";
-  if (w.__CS_PATH_HARDEN_V1__ === "20261205PH1") return;
-  w.__CS_PATH_HARDEN_V1__ = "20261205PH1";
+<!-- phase3 removed cs-path-harden -->
 
-  var RITE_HREF = {
-    new_muslim: "https://clarity-dawah.fyi/craft/quiz/?from=path&rite=seeker",
-    practicing: "https://clarity-dawah.fyi/craft/tajweed/?from=path&rite=basic",
-    dai: "https://clarity-dawah.fyi/craft/meme/?from=path&rite=dai"
-  };
-  var RITE_FALLBACK = {
-    new_muslim: "https://clarity-dawah.fyi/companion/?tab=reminder&focus=quiz&from=path&rite=seeker",
-    practicing: "https://clarity-dawah.fyi/companion/?tab=reminder&focus=tajweed&from=path",
-    dai: "https://clarity-dawah.fyi/companion/?tab=notes&from=path"
-  };
+<!-- phase3 removed cs-path-hk -->
 
-  function fixRiteLinks(){
-    var actions = d.getElementById("cpp-actions");
-    if (!actions) return;
-    actions.querySelectorAll("a.cpp-btn").forEach(function(a){
-      var href = a.getAttribute("href") || "";
-      // Absolute craft URLs
-      if (href.indexOf("/craft/quiz") === 0) a.setAttribute("href", RITE_HREF.new_muslim);
-      if (href.indexOf("/craft/tajweed") === 0) a.setAttribute("href", RITE_HREF.practicing);
-      if (href.indexOf("/craft/meme") === 0) a.setAttribute("href", RITE_HREF.dai);
-      a.setAttribute("target", "_self");
-      a.setAttribute("rel", "noopener");
-      // Ensure click is not swallowed: navigate explicitly on click
-      if (!a.__pathHardNav) {
-        a.__pathHardNav = true;
-        a.addEventListener("click", function(ev){
-          var url = a.getAttribute("href");
-          if (!url) return;
-          // Allow default; if something cancels, force navigate
-          setTimeout(function(){
-            if (d.visibilityState === "visible" && location.href.indexOf("/craft/") < 0) {
-              try { w.location.assign(url); } catch(e) { w.location.href = url; }
-            }
-          }, 100);
-        }, true);
-      }
-    });
-    // Add fallback open if missing
-    if (!actions.querySelector("[data-path-fallback-quiz]") && actions.querySelector("a.cpp-btn")) {
-      var fb = d.createElement("a");
-      fb.className = "cpp-btn soft";
-      fb.setAttribute("data-path-fallback-quiz", "1");
-      fb.href = RITE_FALLBACK.new_muslim;
-      fb.textContent = "Open quiz via Companion (fallback)";
-      actions.appendChild(fb);
-    }
-  }
-
-  function isolateTiles(){
-    d.querySelectorAll("[data-cs-path].cs-path-tile").forEach(function(btn){
-      btn.style.pointerEvents = "auto";
-      if (!btn.__pathHardClick) {
-        btn.__pathHardClick = true;
-        btn.addEventListener("click", function(ev){
-          // Stop other capture handlers from double-firing setStage after soft lock message
-          var locked = btn.getAttribute("data-path-locked") === "1";
-          if (locked) {
-            ev.stopPropagation();
-            // Let progress handler run first in bubble? We are bubble-ish — use capture false
-            // Show panel message only: trigger progress setStage via API
-            try {
-              if (w.ClarityPathProgress && w.ClarityPathProgress.setStage) {
-                w.ClarityPathProgress.setStage(btn.getAttribute("data-cs-path"));
-              }
-            } catch(e){}
-            fixRiteLinks();
-          }
-        }, false);
-      }
-    });
-  }
-
-  function run(){
-    try { isolateTiles(); } catch(e){}
-    try { fixRiteLinks(); } catch(e){}
-  }
-
-  [0, 100, 400, 1000, 2000].forEach(function(ms){ setTimeout(run, ms); });
-  d.addEventListener("clarity:path-stage", function(){ setTimeout(run, 30); });
-  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(run, 50); });
-  d.addEventListener("click", function(ev){
-    var t = ev.target && ev.target.closest && ev.target.closest("[data-cs-path], #cpp-actions");
-    if (t) setTimeout(run, 40);
-  }, true);
-  var host = d.querySelector(".cs-path-grid");
-  if (host && w.MutationObserver) {
-    new MutationObserver(function(){ setTimeout(run, 30); }).observe(host.parentElement || host, { childList: true, subtree: true });
-  }
-})(window, document);
-</script>
-
-<script id="cs-path-hk-v1">
-/*! Path housekeeping · relocate progress into rail card · fix rite links · educational only */
-(function (w, d) {
-  "use strict";
-  if (w.__CS_PATH_HK_V1__ === "20261205H5") return;
-  w.__CS_PATH_HK_V1__ = "20261205H5";
-
-  var RITE = {
-    quiz: "https://clarity-dawah.fyi/craft/quiz/?from=path&rite=seeker",
-    tajweed: "https://clarity-dawah.fyi/craft/tajweed/?from=path&rite=basic",
-    meme: "https://clarity-dawah.fyi/craft/meme/?from=path&rite=dai",
-    fallback: "https://clarity-dawah.fyi/companion/?tab=reminder&focus=quiz&from=path&rite=seeker"
-  };
-
-  function relocateProgress() {
-    var panel = d.getElementById("cs-path-progress-p0");
-    var host = d.getElementById("cs-path-progress-host");
-    var rail = d.getElementById("cs-path-rail-card");
-    if (!panel) return;
-    if (host && panel.parentNode !== host) {
-      host.appendChild(panel);
-    } else if (rail && host && !host.contains(panel) && panel.parentNode !== rail) {
-      host.appendChild(panel);
-    }
-  }
-
-  function fixRiteLinks() {
-    var actions = d.getElementById("cpp-actions");
-    if (!actions) return;
-    actions.querySelectorAll("a.cpp-btn").forEach(function (a) {
-      var href = a.getAttribute("href") || "";
-      if (/\/craft\/quiz/i.test(href)) a.setAttribute("href", RITE.quiz);
-      if (/\/craft\/tajweed/i.test(href)) a.setAttribute("href", RITE.tajweed);
-      if (/\/craft\/meme/i.test(href)) a.setAttribute("href", RITE.meme);
-      a.setAttribute("target", "_self");
-      a.style.pointerEvents = "auto";
-      if (!a.__hkNav) {
-        a.__hkNav = true;
-        a.addEventListener(
-          "click",
-          function (ev) {
-            var url = a.getAttribute("href");
-            if (!url) return;
-            /* stop path tile handlers from eating the click */
-            ev.stopPropagation();
-            /* allow default; force if blocked */
-            setTimeout(function () {
-              if (d.visibilityState === "visible" && String(w.location.href).indexOf("/craft/") < 0) {
-                try {
-                  w.location.assign(url);
-                } catch (e) {
-                  w.location.href = url;
-                }
-              }
-            }, 120);
-          },
-          true
-        );
-      }
-    });
-    if (!actions.querySelector("[data-path-fallback-quiz]") && actions.querySelector("a.cpp-btn")) {
-      var fb = d.createElement("a");
-      fb.className = "cpp-btn soft";
-      fb.setAttribute("data-path-fallback-quiz", "1");
-      fb.href = RITE.fallback;
-      fb.textContent = "Open quiz via Companion (fallback)";
-      actions.appendChild(fb);
-    }
-  }
-
-  function run() {
-    try {
-      relocateProgress();
-    } catch (e) {}
-    try {
-      fixRiteLinks();
-    } catch (e2) {}
-  }
-
-  [0, 80, 250, 600, 1500].forEach(function (ms) {
-    setTimeout(run, ms);
-  });
-  d.addEventListener("clarity:path-stage", function () {
-    setTimeout(run, 40);
-  });
-  d.addEventListener("clarity:tab-mounted", function () {
-    setTimeout(run, 40);
-  });
-  d.addEventListener(
-    "click",
-    function (ev) {
-      var t = ev.target && ev.target.closest && ev.target.closest("#cpp-actions, [data-cs-path], #cs-path-progress-p0");
-      if (t) setTimeout(run, 50);
-    },
-    true
-  );
-  var grid = d.querySelector(".cs-path-grid");
-  if (grid && grid.parentNode && w.MutationObserver) {
-    new MutationObserver(function () {
-      setTimeout(run, 30);
-    }).observe(grid.parentNode, { childList: true, subtree: true });
-  }
-})(window, document);
-</script>
-
-<script id="cs-quiz-rite-restore-v1">
-/*! Ensure path progress panel + quiz rite always work · educational only */
-(function (w, d) {
-  "use strict";
-  if (w.__CS_QUIZ_RITE_V1__ === "20261205H6") return;
-  w.__CS_QUIZ_RITE_V1__ = "20261205H6";
-
-  var QUIZ = "https://clarity-dawah.fyi/craft/quiz/?from=path&rite=seeker";
-
-  function ensurePanel() {
-    var host = d.getElementById("cs-path-progress-host");
-    var panel = d.getElementById("cs-path-progress-p0");
-    if (!panel && host) {
-      host.innerHTML =
-        '<section id="cs-path-progress-p0" class="cs-path-progress-p0" aria-label="Learning path progress">' +
-        '<div class="cpp-plaque">' +
-        '<p class="cpp-kicker">Learning path · on this device</p>' +
-        '<p class="cpp-stage" id="cpp-stage-label">Current: Seeker · Wake the heart</p>' +
-        '<p class="cpp-msg" id="cpp-msg">Complete a short seeker quiz session, then return to Companion.</p>' +
-        '<div class="cpp-actions" id="cpp-actions">' +
-        '<a class="cpp-btn" id="cpp-rite-quiz" href="' + QUIZ + '">Preview rite · Craft · Quiz (seeker bank)</a>' +
-        '<button type="button" class="cpp-btn soft" id="cpp-unlock-all">Study without path lock</button>' +
-        '</div>' +
-        '<p class="cpp-disc">Educational path only — not a fatwa · not a grade of īmān.</p>' +
-        '</div></section>';
-      panel = d.getElementById("cs-path-progress-p0");
-    }
-    if (panel && host && panel.parentNode !== host) {
-      try { host.appendChild(panel); } catch (e) {}
-    }
-    /* unhide */
-    [host, panel, d.getElementById("cs-path-rail-card")].forEach(function (el) {
-      if (!el) return;
-      el.style.setProperty("display", "block", "important");
-      el.style.setProperty("visibility", "visible", "important");
-      el.style.setProperty("opacity", "1", "important");
-    });
-  }
-
-  function wireQuiz() {
-    var actions = d.getElementById("cpp-actions");
-    if (!actions) return;
-    var a = d.getElementById("cpp-rite-quiz") || actions.querySelector('a.cpp-btn');
-    if (!a) {
-      a = d.createElement("a");
-      a.className = "cpp-btn";
-      a.id = "cpp-rite-quiz";
-      a.textContent = "Preview rite · Craft · Quiz (seeker bank)";
-      actions.insertBefore(a, actions.firstChild);
-    }
-    a.setAttribute("href", QUIZ);
-    a.setAttribute("target", "_self");
-    a.style.pointerEvents = "auto";
-    if (!a.__riteWired) {
-      a.__riteWired = true;
-      a.addEventListener(
-        "click",
-        function (ev) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          w.location.href = QUIZ;
-        },
-        true
-      );
-    }
-  }
-
-  function run() {
-    ensurePanel();
-    wireQuiz();
-  }
-
-  [0, 100, 400, 1000, 2500].forEach(function (ms) {
-    setTimeout(run, ms);
-  });
-  d.addEventListener("DOMContentLoaded", run);
-  d.addEventListener("clarity:path-stage", function () {
-    setTimeout(run, 50);
-  });
-  d.addEventListener("clarity:tab-mounted", function () {
-    setTimeout(run, 50);
-  });
-})(window, document);
-</script>
+<!-- phase3 removed cs-quiz-rite-restore -->
 
 <script id="cs-room-nav-wire-v1">
 /*! Wire top room strip · educational only — not a fatwa */
@@ -966,93 +619,63 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 
 <script src="/companion/assets/companion-yt-embed-engine-v1.js?v=20261206AF" defer></script>
 
-
-<script id="cs-s1-rail-glory-js">
-/*! §S1 door rail · Map on Reminder · per-tab adhkār · chrome strip · educational only — not a fatwa */
+<script id="cs-s1-phase5-chrome-js">
 (function(w,d){
   "use strict";
-  if(w.__CS_S1_RAIL_GLORY__==="1") return; w.__CS_S1_RAIL_GLORY__="1";
-  var ZIKR={
-    reminder:{k:"Dhikr · remember",ar:"سُبْحَانَ اللَّهِ",en:"Glory be to Allah"},
-    reality:{k:"Dhikr · reality",ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",en:"Allah is sufficient for us"},
-    reflection:{k:"Dhikr · reflection",ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى",en:"O Allah, I ask You for guidance"},
-    action:{k:"Dhikr · action",ar:"اللَّهُمَّ بَارِكْ لِي فِيمَا أَعْطَيْتَ",en:"O Allah, bless what You gave"},
-    notes:{k:"Adhkār · Notes",ar:"رَبِّ زِدْنِي عِلْمًا",en:"My Lord, increase me in knowledge"},
-    about:{k:"Dhikr · about",ar:"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",en:"All praise is for Allah"}
+  if(w.__CS_S1_P5__==="1") return; w.__CS_S1_P5__="1";
+  var Z={
+    reminder:{k:"Adhkār · reminder",ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",en:"Glory be to Allah and His is the praise.",ref:"Bukhari & Muslim — educational wording"},
+    reality:{k:"Adhkār · reality",ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",en:"Allah is sufficient for us, and He is the best Disposer of affairs.",ref:"Qur’an 3:173 — educational wording"},
+    reflection:{k:"Adhkār · reflection",ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى",en:"O Allah, I ask You for guidance.",ref:"Muslim — educational wording"},
+    action:{k:"Adhkār · action",ar:"اللَّهُمَّ بَارِكْ لِي فِيمَا أَعْطَيْتَ",en:"O Allah, bless me in what You have given.",ref:"Sunnah — educational wording"},
+    notes:{k:"Adhkār · notes",ar:"رَبِّ زِدْنِي عِلْمًا",en:"My Lord, increase me in knowledge.",ref:"Qur’an 20:114 — educational wording"},
+    about:{k:"Adhkār · about",ar:"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",en:"All praise is for Allah, Lord of the worlds.",ref:"Qur’an 1:2 — educational wording"}
   };
-  function $(id){return d.getElementById(id)}
-  function setActive(tab){
+  function paint(tab){
+    var z=Z[tab]||Z.reminder, c=d.getElementById("cs-tab-adhkar");
+    if(c){ c.classList.add("is-on"); c.removeAttribute("hidden"); c.style.setProperty("display","flex","important"); }
+    function t(id,v){ var el=d.getElementById(id); if(el) el.textContent=v; }
+    t("cs-tab-adhkar-kicker",z.k); t("cs-tab-adhkar-ar",z.ar); t("cs-tab-adhkar-en",z.en); t("cs-tab-adhkar-ref",z.ref);
     d.querySelectorAll("#clarity-door-rail .cs-door-btn").forEach(function(b){
       var on=b.getAttribute("data-rail-tab")===tab;
       b.classList.toggle("is-active",on);
       if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
     });
-    try{d.body.setAttribute("data-cs-tab",tab)}catch(e){}
-    var st=$("cs-strip-tab"); if(st) st.textContent=tab.charAt(0).toUpperCase()+tab.slice(1);
-  }
-  function placeCard(tab){
-    var card=$("cs-tab-adhkar"), btn=d.querySelector('#clarity-door-rail [data-rail-tab="'+tab+'"]');
-    var z=ZIKR[tab]||ZIKR.reminder;
-    if(!card) return;
-    var k=$("cs-tab-adhkar-kicker"), ar=$("cs-tab-adhkar-ar"), en=$("cs-tab-adhkar-en");
-    if(k) k.textContent=z.k; if(ar) ar.textContent=z.ar; if(en) en.textContent=z.en;
-    card.classList.add("is-on");
-    if(!btn) return;
-    var r=btn.getBoundingClientRect(), cw=card.offsetWidth||160;
-    var left=Math.max(6, Math.min(r.left+r.width/2-cw/2, w.innerWidth-cw-6));
-    var top=r.top-(card.offsetHeight||80)-8;
-    card.style.left=left+"px"; card.style.top=Math.max(6,top)+"px"; card.style.bottom="auto";
   }
   function go(tab){
-    setActive(tab); placeCard(tab);
-    try{ if(w.ClarityShell&&w.ClarityShell.openTab){ w.ClarityShell.openTab(tab); return; } }catch(e){}
+    paint(tab);
+    try{ if(w.ClarityShell&&w.ClarityShell.openTab){w.ClarityShell.openTab(tab);return;} }catch(e){}
     try{
-      var u=new URL(w.location.href);
-      u.searchParams.set("tab",tab);
+      var u=new URL(w.location.href); u.searchParams.set("tab",tab);
       if(w.history&&w.history.pushState){
         w.history.pushState({tab:tab},"",u.toString());
         d.dispatchEvent(new CustomEvent("clarity:tab-request",{detail:{tab:tab}}));
         d.dispatchEvent(new CustomEvent("clarity:tab-mounted",{detail:{tab:tab}}));
       } else w.location.href="/companion/?tab="+encodeURIComponent(tab);
-    }catch(e2){ w.location.href="/companion/?tab="+encodeURIComponent(tab); }
-  }
-  function pathLabel(){
-    try{
-      var raw=localStorage.getItem("clarity_path_stage_v1")||localStorage.getItem("clarity_path_progress_v1");
-      if(!raw) return "Seeker · on this device";
-      var o=JSON.parse(raw);
-      return (o.stage||o.last||"Seeker")+" · on this device";
-    }catch(e){ return "Seeker · on this device"; }
+    }catch(e){ w.location.href="/companion/?tab="+encodeURIComponent(tab); }
   }
   function boot(){
-    var rail=$("clarity-door-rail");
-    if(rail&&!rail.__s1g){
-      rail.__s1g=1;
+    var rail=d.getElementById("clarity-door-rail");
+    if(rail&&!rail.__p5){
+      rail.__p5=1;
       rail.addEventListener("click",function(ev){
         var b=ev.target&&ev.target.closest&&ev.target.closest("[data-rail-tab]");
         if(!b) return; ev.preventDefault(); go(b.getAttribute("data-rail-tab"));
       });
     }
-    var tab=(new URLSearchParams(w.location.search).get("tab"))||"reminder";
-    setActive(tab); placeCard(tab);
-    var p=$("cs-strip-path"); if(p) p.textContent=pathLabel();
+    paint((new URLSearchParams(w.location.search).get("tab"))||"reminder");
   }
   if(d.readyState==="loading") d.addEventListener("DOMContentLoaded",boot); else boot();
-  d.addEventListener("clarity:tab-mounted",function(ev){
-    var t=(ev.detail&&ev.detail.tab)||"";
-    if(t){ setActive(t); placeCard(t); }
-  });
-  w.addEventListener("resize",function(){
-    var t=d.body&&d.body.getAttribute("data-cs-tab"); if(t) placeCard(t);
-  });
+  d.addEventListener("clarity:tab-mounted",function(ev){ var t=ev.detail&&ev.detail.tab; if(t) paint(t); });
+  setTimeout(boot,400);
 })(window,document);
 </script>
 
-
 <script id="clarity-shell-democracy-v1">
-(function(w){if(w.__CLARITY_DEMOCRACY__)return;w.__CLARITY_DEMOCRACY__="S1-D1";
-w.ClarityShellPowers=Object.freeze({tier:1,powers:Object.freeze(["route","mount","runAllScripts","dispatchMounted","chrome"])});
-w.ClarityTabPowers=Object.freeze({tier:2,powers:Object.freeze(["curriculum","drawers","engines","memeStudio","quiz","localStorage","fetchEducational"])});
+(function(w){
+  if(w.__CLARITY_DEMOCRACY__) return; w.__CLARITY_DEMOCRACY__="S1-P6";
+  w.ClarityShellPowers=Object.freeze({tier:1,powers:Object.freeze(["route","mount","runAllScripts","dispatchMounted","chrome"])});
+  w.ClarityTabPowers=Object.freeze({tier:2,powers:Object.freeze(["curriculum","drawers","engines","memeStudio","quiz","localStorage","fetchEducational"])});
 })(window);
 </script>
 
