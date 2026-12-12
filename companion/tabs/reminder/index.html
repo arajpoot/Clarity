@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1" data-tab-build="CM-REMINDER-ARTICLE-FIX1" data-governance="GOV-20261210">
+<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1" data-tab-build="CM-REMINDER-SHELL-FINAL1" data-governance="GOV-20261210">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -5039,131 +5039,66 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 })(window, document);
 </script>
 
-<script id="reminder-visibility-fortify-v1">
-/*! Reminder VIS3 · static HTML open + runtime untangle · GOV §V1 · BUILD_SEAL */
-(function (w, d) {
-  "use strict";
-  var VER = "20261211REM-VIS3";
-  w.__REMINDER_VIS_FORTIFY__ = VER;
-
-  function openAll() {
-    var root = d.getElementById("rp-root") || d.body;
-    if (!root) return;
-
-    root.querySelectorAll("section.cs-plaque, section[id^='rp-'], #tafseer-studio-card, #fiqh-quiz-card, #reminder-flip-recall, .cs-deep-shelf").forEach(function (el) {
-      el.removeAttribute("hidden");
-      el.classList.remove("cpp-path-hidden");
-      el.style.setProperty("display", "block", "important");
-      el.style.setProperty("visibility", "visible", "important");
-      el.style.setProperty("opacity", "1", "important");
-    });
-
-    var desk = d.getElementById("rp-path-desk");
-    if (desk) {
-      var panels = desk.querySelectorAll(".pd-panel");
-      if (!desk.querySelector(".pd-panel.is-open") && panels[0]) panels[0].classList.add("is-open");
-      panels.forEach(function (p) {
-        if (p.classList.contains("is-open")) {
-          p.removeAttribute("hidden");
-          p.style.setProperty("display", "block", "important");
-        }
-      });
-    }
-
-    d.querySelectorAll("#rp-arkan-islam .pillar-card").forEach(function (c) {
-      c.classList.add("is-open");
-      c.removeAttribute("hidden");
-      c.style.setProperty("display", "block", "important");
-      c.style.setProperty("visibility", "visible", "important");
-    });
-    d.querySelectorAll("#rp-pillar-deep .pd-desk").forEach(function (c) {
-      c.classList.add("is-open");
-      c.removeAttribute("hidden");
-      c.style.setProperty("display", "block", "important");
-    });
-
-    ["rp-commands","rp-names","rp-verse","rp-samina","rp-spark","rp-pname","rp-seerah-block","rp-seerah-timeline-card","rp-seerah-family","rp-prophet-block","rp-char","rp-deepen","rp-craft","rp-sources","fiqh-quiz-card","reminder-flip-recall","tafseer-studio-card"].forEach(function (id) {
-      var el = d.getElementById(id);
-      if (!el) return;
-      el.removeAttribute("hidden");
-      el.style.setProperty("display", "block", "important");
-      el.style.setProperty("visibility", "visible", "important");
-    });
-  }
-
-  function boot() { openAll(); }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
-  else boot();
-  [0, 100, 400, 1200, 2800, 5000].forEach(function (ms) { setTimeout(boot, ms); });
-  d.addEventListener("clarity:tab-mounted", function (ev) {
-    var tab = (ev.detail && ev.detail.tab) || "";
-    if (!tab || tab === "reminder") [0, 200, 800].forEach(function (ms) { setTimeout(boot, ms); });
-  });
-})(window, document);
-</script>
-<style id="reminder-visibility-fortify-css">
+<style id="reminder-shell-topo-seal-v1">
+#rp-root, article[data-cs-tab-body] { display:block!important; visibility:visible!important; }
 #rp-root section.cs-plaque, #rp-root section[id^="rp-"],
+article[data-cs-tab-body] section.cs-plaque, article[data-cs-tab-body] section[id^="rp-"],
 #tafseer-studio-card, #fiqh-quiz-card, #reminder-flip-recall {
-  display: block !important; visibility: visible !important; opacity: 1 !important; min-height: 3rem;
+  display:block!important; visibility:visible!important; opacity:1!important; min-height:2.75rem; margin:.65rem 0 .85rem;
 }
-#rp-arkan-islam .pillar-card, #rp-arkan-islam .pillar-card.is-open,
-#rp-pillar-deep .pd-desk, #rp-pillar-deep .pd-desk.is-open {
-  display: block !important; visibility: visible !important; opacity: 1 !important;
+#rp-root .pillar-card, #rp-root .pd-desk,
+article[data-cs-tab-body] .pillar-card, article[data-cs-tab-body] .pd-desk {
+  display:block!important; visibility:visible!important;
 }
-#rp-arkan-islam .pillar-card[hidden], #rp-pillar-deep .pd-desk[hidden] {
-  display: block !important;
+#rp-path-desk .pd-panel.is-open { display:block!important; }
+#rp-ladder-toc {
+  border:1.5px solid rgba(201,162,39,.42); border-radius:16px;
+  background: radial-gradient(ellipse at 15% 0%, rgba(201,162,39,.1), transparent 50%),
+    linear-gradient(165deg, rgba(10,24,18,.96), rgba(5,12,9,.99));
 }
-#rp-path-desk .pd-panel.is-open { display: block !important; }
 </style>
-
-<script id="reminder-section-hydrate-v1">
-/*! HYDRATE2 · getElementById from full doc · GOV §V1 · BUILD_SEAL */
-(function (w, d) {
-  "use strict";
-  var VER = "20261211REM-HYDRATE2";
-  w.__REMINDER_SECTION_HYDRATE__ = VER;
-  var NEED = ["rp-arkan-islam","rp-pillar-deep","rp-commands","rp-names","rp-verse","rp-samina","rp-spark","rp-pname","tafseer-studio-card","rp-seerah-block","rp-seerah-timeline-card","rp-seerah-family","rp-prophet-block","rp-char","fiqh-quiz-card","reminder-flip-recall","rp-deepen","rp-craft","rp-sources"];
-  function openVisible(root) {
-    if (!root) return;
-    root.querySelectorAll("section[id], #tafseer-studio-card, #fiqh-quiz-card, #reminder-flip-recall").forEach(function (el) {
-      el.removeAttribute("hidden");
-      el.style.setProperty("display", "block", "important");
-      el.style.setProperty("visibility", "visible", "important");
-    });
-    root.querySelectorAll(".pillar-card, .pd-desk").forEach(function (c) {
-      c.classList.add("is-open");
-      c.removeAttribute("hidden");
-      c.style.setProperty("display", "block", "important");
-    });
-  }
-  function hydrate() {
-    var miss = NEED.filter(function (id) { return !d.getElementById(id); });
-    if (!miss.length) { openVisible(d.getElementById("rp-root")); return Promise.resolve({ added: 0 }); }
-    return fetch("/companion/tabs/reminder/?h=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { return r.text(); })
-      .then(function (html) {
-        var doc = new DOMParser().parseFromString(html, "text/html");
-        var root = d.getElementById("rp-root");
-        var added = 0;
-        if (!root) return { added: 0 };
-        NEED.forEach(function (id) {
-          if (d.getElementById(id)) return;
-          var src = doc.getElementById(id);
-          if (!src) return;
-          try { root.appendChild(d.importNode(src, true)); added++; }
-          catch (e) { try { root.insertAdjacentHTML("beforeend", src.outerHTML); added++; } catch (e2) {} }
-        });
-        openVisible(root);
-        return { added: added, missBefore: miss.length, missAfter: NEED.filter(function (id) { return !d.getElementById(id); }).length, ver: VER };
-      });
-  }
-  function boot() { hydrate().then(function (res) { w.__REMINDER_HYDRATE_RESULT__ = res; }); }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot); else boot();
-  [300, 1000, 2000].forEach(function (ms) { setTimeout(boot, ms); });
-  d.addEventListener("clarity:tab-mounted", function (ev) {
-    var tab = (ev.detail && ev.detail.tab) || "";
-    if (!tab || tab === "reminder") setTimeout(boot, 150);
+<script id="reminder-shell-proof-v1">
+(function(w,d){
+"use strict";
+var VER="20261211REM-SHELL1";
+var NEED=["rp-arkan-islam","rp-pillar-deep","rp-commands","rp-names","rp-verse","rp-samina","rp-spark","rp-pname","tafseer-studio-card","rp-seerah-block","rp-seerah-timeline-card","rp-seerah-family","rp-prophet-block","rp-char","fiqh-quiz-card","reminder-flip-recall","rp-deepen","rp-craft","rp-sources"];
+function openAll(root){
+  if(!root)return;
+  root.querySelectorAll("section[id], #tafseer-studio-card, #fiqh-quiz-card, #reminder-flip-recall").forEach(function(el){
+    el.removeAttribute("hidden");
+    el.style.setProperty("display","block","important");
+    el.style.setProperty("visibility","visible","important");
   });
-})(window, document);
+  root.querySelectorAll(".pillar-card, .pd-desk").forEach(function(c){
+    c.classList.add("is-open"); c.removeAttribute("hidden");
+    c.style.setProperty("display","block","important");
+  });
+}
+function run(){
+  var root=d.getElementById("rp-root")||d.querySelector("article[data-cs-tab-body]");
+  openAll(root||d);
+  var miss=NEED.filter(function(id){return !d.getElementById(id);});
+  if(!miss.length){ w.__REMINDER_SHELL_PROOF__={ver:VER,ok:true,miss:0}; return; }
+  fetch("/companion/tabs/reminder/?shell="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(html){
+    var doc=new DOMParser().parseFromString(html,"text/html");
+    var host=d.getElementById("rp-root")||d.querySelector("article[data-cs-tab-body]")||d.body;
+    var added=0;
+    miss.forEach(function(id){
+      if(d.getElementById(id))return;
+      var src=doc.getElementById(id); if(!src)return;
+      try{ host.appendChild(d.importNode(src,true)); added++; }
+      catch(e){ try{ host.insertAdjacentHTML("beforeend",src.outerHTML); added++; }catch(e2){} }
+    });
+    openAll(host);
+    w.__REMINDER_SHELL_PROOF__={ver:VER,ok:true,added:added,missBefore:miss.length};
+  }).catch(function(e){ w.__REMINDER_SHELL_PROOF__={ver:VER,ok:false,error:String(e)}; });
+}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",run); else run();
+[200,800,1800].forEach(function(ms){setTimeout(run,ms);});
+d.addEventListener("clarity:tab-mounted",function(ev){
+  var tab=(ev.detail&&ev.detail.tab)||"";
+  if(!tab||tab==="reminder")setTimeout(run,120);
+});
+})(window,document);
 </script>
 
