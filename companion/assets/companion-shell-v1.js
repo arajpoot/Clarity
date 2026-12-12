@@ -1,4 +1,4 @@
-/* Clarity companion-shell · GOV-20261210 · BUILD_SEAL · skeleton mount — educational only, not a fatwa */
+/* Clarity companion-shell · GOV-20261210 · BUILD_SEAL · skeleton mount · educational only — not a fatwa */
 /*! companion-shell-v1 · Phase A script re-exec + persist 20261207V1
  * Dual persist: ?tab= + #hash + session + localStorage
  * Refresh / pageshow restores active tab (not forced to reminder)
