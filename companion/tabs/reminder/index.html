@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1" data-tab-build="CM-REMINDER-SHELL-FINAL1" data-governance="GOV-20261210">
+<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1" data-tab-build="CM-REMINDER-DRAWER-SHELL1" data-governance="GOV-20261210">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -1379,6 +1379,94 @@ section.cs-plaque[id^="rp-"] h2,
   w.clarityPathDesk = { open: open };
 })(window, document);
 </script>
+
+<script id="reminder-drawer-delegate-v1">
+/*! Shell-safe drawer delegation · path desk + pillars + deep desks · GOV §V1 */
+(function (w, d) {
+  "use strict";
+  if (w.__RP_DRAWER_DELEGATE__ === "1") return;
+  w.__RP_DRAWER_DELEGATE__ = "1";
+
+  function openPath(name) {
+    var root = d.getElementById("rp-path-desk");
+    if (!root) return;
+    root.querySelectorAll("[data-pd-panel]").forEach(function (p) {
+      var on = p.getAttribute("data-pd-panel") === name;
+      p.classList.toggle("is-open", on);
+      if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
+    });
+    root.querySelectorAll("[data-pd]").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-pd") === name ? "true" : "false");
+    });
+  }
+
+  function openPillar(name) {
+    var root = d.getElementById("rp-arkan-islam");
+    if (!root) return;
+    root.querySelectorAll(".pillar-card").forEach(function (card) {
+      var on = card.getAttribute("data-pillar-section") === name;
+      card.classList.toggle("is-open", on);
+      if (on) card.removeAttribute("hidden"); else card.setAttribute("hidden", "");
+    });
+    root.querySelectorAll("[data-pillar]").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-pillar") === name ? "true" : "false");
+    });
+  }
+
+  function openDeep(name) {
+    var root = d.getElementById("rp-pillar-deep");
+    if (!root) return;
+    root.querySelectorAll(".pd-desk").forEach(function (desk) {
+      var on = (desk.getAttribute("data-pd-desk") || desk.id || "") === name ||
+        (desk.id === "pd-" + name);
+      desk.classList.toggle("is-open", on);
+      if (on) desk.removeAttribute("hidden"); else desk.setAttribute("hidden", "");
+    });
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var pd = t.closest("[data-pd]");
+    if (pd && pd.getAttribute("data-pd") && !pd.getAttribute("data-pd-panel")) {
+      openPath(pd.getAttribute("data-pd"));
+      return;
+    }
+    var pillar = t.closest("[data-pillar]");
+    if (pillar && pillar.getAttribute("data-pillar")) {
+      openPillar(pillar.getAttribute("data-pillar"));
+      return;
+    }
+    var deep = t.closest("[data-pd-desk], [data-deep-desk]");
+    if (deep) {
+      openDeep(deep.getAttribute("data-pd-desk") || deep.getAttribute("data-deep-desk") || deep.id);
+      return;
+    }
+  }
+
+  function boot() {
+    var root = d.getElementById("rp-root") || d.querySelector("article[data-cs-tab-body]") || d;
+    if (root && !root.__drawerDel) {
+      root.__drawerDel = true;
+      root.addEventListener("click", onClick, false);
+    }
+    /* ensure one drawer open per group */
+    var desk = d.getElementById("rp-path-desk");
+    if (desk && !desk.querySelector(".pd-panel.is-open")) openPath("overview");
+    var arkan = d.getElementById("rp-arkan-islam");
+    if (arkan && !arkan.querySelector(".pillar-card.is-open")) openPillar("shahadah");
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  setTimeout(boot, 100);
+  setTimeout(boot, 600);
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = (ev.detail && ev.detail.tab) || "";
+    if (!tab || tab === "reminder") setTimeout(boot, 80);
+  });
+})(window, document);
+</script>
+
 
 
 
@@ -5040,17 +5128,21 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 </script>
 
 <style id="reminder-shell-topo-seal-v1">
+/* Sections visible; drawers toggle via .is-open · GOV §V1 */
 #rp-root, article[data-cs-tab-body] { display:block!important; visibility:visible!important; }
 #rp-root section.cs-plaque, #rp-root section[id^="rp-"],
 article[data-cs-tab-body] section.cs-plaque, article[data-cs-tab-body] section[id^="rp-"],
 #tafseer-studio-card, #fiqh-quiz-card, #reminder-flip-recall {
-  display:block!important; visibility:visible!important; opacity:1!important; min-height:2.75rem; margin:.65rem 0 .85rem;
+  display:block!important; visibility:visible!important; opacity:1!important; min-height:2.5rem;
 }
-#rp-root .pillar-card, #rp-root .pd-desk,
-article[data-cs-tab-body] .pillar-card, article[data-cs-tab-body] .pd-desk {
-  display:block!important; visibility:visible!important;
-}
-#rp-path-desk .pd-panel.is-open { display:block!important; }
+/* Path desk drawers */
+#rp-path-desk .pd-panel { display:none; }
+#rp-path-desk .pd-panel.is-open { display:block!important; visibility:visible!important; }
+/* Pillar drawers: closed hide, open show — unless [data-garden="all"] */
+#rp-arkan-islam .pillar-card { display:none; }
+#rp-arkan-islam .pillar-card.is-open { display:block!important; visibility:visible!important; }
+#rp-pillar-deep .pd-desk { display:none; }
+#rp-pillar-deep .pd-desk.is-open { display:block!important; visibility:visible!important; }
 #rp-ladder-toc {
   border:1.5px solid rgba(201,162,39,.42); border-radius:16px;
   background: radial-gradient(ellipse at 15% 0%, rgba(201,162,39,.1), transparent 50%),
