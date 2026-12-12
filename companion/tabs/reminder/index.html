@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1" data-tab-build="CM-REMINDER-OA-SHELL1" data-governance="GOV-20261210">
+<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1" data-tab-build="CM-REMINDER-SEERAH-LAYOUT1" data-governance="GOV-20261210">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -607,6 +607,61 @@ section.cs-plaque{margin-bottom:.65rem}
 <script src="/companion/assets/tafseer-studio-v1.js?v=20261130R3R" defer></script>
 <script src="/companion/assets/tafseer-studio-owner-v1.js?v=20261130R3R" defer></script>
 <script src="/companion/assets/companion-asma-enrich-v1.js?v=20261201ASMA3" defer></script>
+
+
+<style id="rp-seerah-tl-layout-fix-v1">
+/* Keep expanded text inside each milestone row — not above Path desk */
+#rp-seerah-timeline{
+  display:flex;
+  flex-direction:column;
+  gap:.35rem;
+  contain:layout style;
+}
+#rp-seerah-timeline .seerah-tl-item{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  border:1px solid rgba(120,140,130,.35);
+  border-radius:12px;
+  margin:0;
+  overflow:hidden;
+  background:rgba(0,0,0,.22);
+  position:relative;
+}
+#rp-seerah-timeline .seerah-tl-head{
+  width:100%;
+  display:grid;
+  grid-template-columns:5.5rem minmax(0,1fr) auto;
+  gap:.4rem;
+  align-items:center;
+  text-align:start;
+  padding:.55rem .7rem;
+  border:0;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+  font:inherit;
+}
+#rp-seerah-timeline .seerah-tl-body{
+  display:none;
+  padding:.15rem .7rem .7rem;
+  color:#d5e0d8;
+  font-size:.84rem;
+  line-height:1.5;
+  border-top:1px solid rgba(201,162,39,.15);
+  order:2;
+}
+#rp-seerah-timeline .seerah-tl-body:not([hidden]),
+#rp-seerah-timeline .seerah-tl-item.is-open .seerah-tl-body{
+  display:block !important;
+}
+#rp-seerah-timeline .seerah-tl-body[hidden]{
+  display:none !important;
+}
+#rp-seerah-timeline-card{
+  contain:layout;
+}
+</style>
 
 </head>
 <body class="cs-rich-tab" data-cs-tab="reminder" data-peak-inline="1">
@@ -4337,9 +4392,15 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     var body = $("rp-tl-body-" + i);
     var tog = $("rp-tl-tog-" + i);
     if (!body) return;
+    var item = body.closest ? body.closest(".seerah-tl-item") : body.parentNode;
     var open = body.hasAttribute("hidden");
-    if (open) body.removeAttribute("hidden");
-    else body.setAttribute("hidden", "");
+    if (open) {
+      body.removeAttribute("hidden");
+      if (item) item.classList.add("is-open");
+    } else {
+      body.setAttribute("hidden", "");
+      if (item) item.classList.remove("is-open");
+    }
     if (tog) tog.textContent = open ? "Show less ▴" : "Show more ▾";
   }
 
@@ -4349,7 +4410,11 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     for (var i = 0; i < SEERAH_TIMELINE.length; i++) {
       var body = $("rp-tl-body-" + i);
       var tog = $("rp-tl-tog-" + i);
-      if (body) body.removeAttribute("hidden");
+      if (body) {
+        body.removeAttribute("hidden");
+        var it = body.closest ? body.closest(".seerah-tl-item") : body.parentNode;
+        if (it) it.classList.add("is-open");
+      }
       if (tog) tog.textContent = "Show less ▴";
     }
   }
