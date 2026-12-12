@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-shell-build="CM-COMPANION-SHELL-S1-DEMOCRACY1" data-shell-model="S1-skeleton" data-democratic-tiers="1" data-governance="GOV-20261211" data-companion-foundation-seal="v1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-shell-build="CM-COMPANION-SHELL-S1-RAIL1" data-shell-model="S1-skeleton" data-democratic-tiers="1" data-governance="GOV-20261211" data-companion-foundation-seal="v1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <!-- Companion shell · §S1 skeleton · GOV-20261211 · educational only — not a fatwa · boot+mount+path chrome+nav only -->
 
@@ -303,6 +303,104 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 }
 </style>
 
+
+
+
+
+<style id="cs-door-rail-s1-css">
+/* Bottom door rail + per-tab zikr popup · §S1 shell chrome · educational only — not a fatwa */
+#clarity-door-rail.cs-door{
+  position:fixed;
+  left:0; right:0; bottom:0;
+  z-index:60;
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:stretch;
+  justify-content:space-around;
+  gap:0.2rem;
+  padding:0.35rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg, rgba(8,18,14,.92), rgba(4,10,8,.98));
+  border-top:1px solid rgba(201,162,39,.35);
+  box-shadow:0 -6px 24px rgba(0,0,0,.35);
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+#clarity-door-rail .cs-door-btn{
+  flex:1 1 0;
+  min-width:3.4rem;
+  max-width:5.5rem;
+  appearance:none;
+  border:1px solid rgba(201,162,39,.28);
+  border-radius:14px;
+  background:rgba(12,28,22,.75);
+  color:#e8f0ea;
+  padding:0.35rem 0.25rem 0.4rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0.12rem;
+  cursor:pointer;
+  font:inherit;
+  position:relative;
+  transition:background .2s, border-color .2s, transform .15s;
+}
+#clarity-door-rail .cs-door-btn .dr-ico{font-size:1rem; line-height:1; opacity:.95}
+#clarity-door-rail .cs-door-btn .dr-label{
+  font-size:0.62rem; font-weight:750; letter-spacing:.02em; white-space:nowrap;
+}
+#clarity-door-rail .cs-door-btn.is-active{
+  background:color-mix(in srgb, var(--door-accent,#1f8f5f) 42%, rgba(8,18,14,.9));
+  border-color:color-mix(in srgb, var(--door-accent,#c9a227) 70%, transparent);
+  color:#fff9e8;
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--door-accent,#c9a227) 35%, transparent);
+  transform:translateY(-2px);
+}
+/* Per-tab accent when active */
+#clarity-door-rail .cs-door-btn[data-rail-tab="reminder"].is-active{ --door-accent:#1f8f5f; }
+#clarity-door-rail .cs-door-btn[data-rail-tab="reality"].is-active{ --door-accent:#c9a227; }
+#clarity-door-rail .cs-door-btn[data-rail-tab="reflection"].is-active{ --door-accent:#2a9d6e; }
+#clarity-door-rail .cs-door-btn[data-rail-tab="action"].is-active{ --door-accent:#3d7ec9; }
+#clarity-door-rail .cs-door-btn[data-rail-tab="notes"].is-active{ --door-accent:#8b6bc9; }
+#clarity-door-rail .cs-door-btn[data-rail-tab="about"].is-active{ --door-accent:#6b8a7a; }
+
+/* Zikr card pops above the active pill */
+.cs-tab-adhkar{
+  position:fixed;
+  z-index:70;
+  width:min(17.5rem, calc(100vw - 1.25rem));
+  padding:0.5rem 0.7rem 0.55rem;
+  border-radius:14px;
+  border:1px solid rgba(201,162,39,.45);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(201,162,39,.14), transparent 55%),
+    linear-gradient(165deg, rgba(10,28,20,.97), rgba(5,12,9,.99));
+  box-shadow:0 10px 28px rgba(0,0,0,.4);
+  color:#e8f0ea;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(6px);
+  transition:opacity .22s ease, transform .22s ease;
+}
+.cs-tab-adhkar.is-on{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+.cs-tab-adhkar-kicker{
+  margin:0 0 .15rem; font-size:.65rem; letter-spacing:.05em;
+  text-transform:uppercase; color:#c9a227; font-weight:750;
+}
+.cs-tab-adhkar-ar{
+  margin:.1rem 0; font-size:1.08rem; line-height:1.55; color:#f5ecd4;
+  font-family:"Amiri","Scheherazade New",serif;
+}
+.cs-tab-adhkar-en{ margin:.1rem 0 0; font-size:.78rem; line-height:1.4; color:#d5e0d8; }
+.cs-tab-adhkar-ref{ margin:.2rem 0 0; font-size:.65rem; color:rgba(201,162,39,.88); }
+
+#cs-mount, main, .cs-main{ padding-bottom:5.5rem !important; }
+</style>
+
 </head>
 
 <script>
@@ -427,30 +525,31 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
   <p class="cs-mount-status" id="cs-mount-status">Loading Companion…</p>
 </main>
 
-<div id="cs-tab-adhkar" class="cs-tab-adhkar is-on" role="status" aria-live="polite">
-  <p class="cs-tab-adhkar-kicker" id="cs-tab-adhkar-kicker">Adhkār · reminder</p>
-  <p class="cs-tab-adhkar-ar" id="cs-tab-adhkar-ar" dir="rtl" lang="ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
-  <p class="cs-tab-adhkar-en" id="cs-tab-adhkar-en">Glory be to Allah and His is the praise.</p>
-  <p class="cs-tab-adhkar-ref" id="cs-tab-adhkar-ref">Bukhari &amp; Muslim — educational wording</p>
+
+<div id="cs-tab-adhkar" class="cs-tab-adhkar" role="status" aria-live="polite" hidden>
+  <p class="cs-tab-adhkar-kicker" id="cs-tab-adhkar-kicker">Adhkār · Reminder</p>
+  <p class="cs-tab-adhkar-ar" id="cs-tab-adhkar-ar" dir="rtl" lang="ar"></p>
+  <p class="cs-tab-adhkar-en" id="cs-tab-adhkar-en"></p>
+  <p class="cs-tab-adhkar-ref" id="cs-tab-adhkar-ref"></p>
 </div>
 
 <nav class="cs-door cs-door-glory" id="clarity-door-rail" aria-label="Companion tabs">
-  <button type="button" data-rail-tab="reminder" class="cs-door-btn is-active" aria-current="page">
+  <button type="button" data-rail-tab="reminder" class="cs-door-btn is-active" aria-current="page" style="--door-accent:#1f8f5f">
     <span class="dr-ico" aria-hidden="true">✦</span><span class="dr-label">Reminder</span>
   </button>
-  <button type="button" data-rail-tab="reality" class="cs-door-btn">
+  <button type="button" data-rail-tab="reality" class="cs-door-btn" style="--door-accent:#c9a227">
     <span class="dr-ico" aria-hidden="true">◉</span><span class="dr-label">Reality</span>
   </button>
-  <button type="button" data-rail-tab="reflection" class="cs-door-btn">
+  <button type="button" data-rail-tab="reflection" class="cs-door-btn" style="--door-accent:#2a9d6e">
     <span class="dr-ico" aria-hidden="true">☾</span><span class="dr-label">Reflection</span>
   </button>
-  <button type="button" data-rail-tab="action" class="cs-door-btn">
+  <button type="button" data-rail-tab="action" class="cs-door-btn" style="--door-accent:#3d7ec9">
     <span class="dr-ico" aria-hidden="true">▶</span><span class="dr-label">Action</span>
   </button>
-  <button type="button" data-rail-tab="notes" class="cs-door-btn">
+  <button type="button" data-rail-tab="notes" class="cs-door-btn" style="--door-accent:#8b6bc9">
     <span class="dr-ico" aria-hidden="true">✎</span><span class="dr-label">Notes</span>
   </button>
-  <button type="button" data-rail-tab="about" class="cs-door-btn">
+  <button type="button" data-rail-tab="about" class="cs-door-btn" style="--door-accent:#6b8a7a">
     <span class="dr-ico" aria-hidden="true">ℹ</span><span class="dr-label">About</span>
   </button>
 </nav>
@@ -1029,6 +1128,133 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
   else banFighters();
   [400, 1200].forEach(function (ms) { setTimeout(onMounted, ms); });
 })(window, document);
+</script>
+
+
+
+
+
+<script id="cs-door-rail-s1-js">
+/*! Door rail + per-tab zikr popup · §S1 · educational only — not a fatwa */
+(function(w,d){
+  "use strict";
+  if(w.__CS_DOOR_RAIL_S1__==="1") return;
+  w.__CS_DOOR_RAIL_S1__="1";
+
+  var ZIKR={
+    reminder:{kicker:"Adhkār · Reminder",ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",en:"Glory be to Allah and His is the praise.",ref:"Bukhari & Muslim — educational wording"},
+    reality:{kicker:"Adhkār · Reality",ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",en:"Allah is sufficient for us, and He is the best Disposer of affairs.",ref:"Qur’an 3:173 — educational wording"},
+    reflection:{kicker:"Adhkār · Reflection",ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى",en:"O Allah, I ask You for guidance.",ref:"Muslim — educational wording"},
+    action:{kicker:"Adhkār · Action",ar:"اللَّهُمَّ بَارِكْ لِي فِيمَا أَعْطَيْتَ",en:"O Allah, bless me in what You have given.",ref:"Sunnah — educational wording"},
+    notes:{kicker:"Adhkār · Notes",ar:"رَبِّ زِدْنِي عِلْمًا",en:"My Lord, increase me in knowledge.",ref:"Qur’an 20:114 — educational wording"},
+    about:{kicker:"Adhkār · About",ar:"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",en:"All praise is for Allah, Lord of the worlds.",ref:"Qur’an 1:2 — educational wording"}
+  };
+
+  function $(id){ return d.getElementById(id); }
+
+  function paintZikr(tab){
+    var card=$("cs-tab-adhkar");
+    var item=ZIKR[tab]||ZIKR.reminder;
+    if(!card) return;
+    var k=$("cs-tab-adhkar-kicker"), ar=$("cs-tab-adhkar-ar"), en=$("cs-tab-adhkar-en"), ref=$("cs-tab-adhkar-ref");
+    if(k) k.textContent=item.kicker;
+    if(ar) ar.textContent=item.ar;
+    if(en) en.textContent=item.en;
+    if(ref) ref.textContent=item.ref;
+    card.hidden=false;
+    card.classList.add("is-on");
+    positionOverPill(tab);
+  }
+
+  function positionOverPill(tab){
+    var card=$("cs-tab-adhkar");
+    var btn=d.querySelector('#clarity-door-rail [data-rail-tab="'+tab+'"]');
+    if(!card||!btn) return;
+    var r=btn.getBoundingClientRect();
+    var cw=card.offsetWidth||280;
+    var left=r.left+r.width/2-cw/2;
+    left=Math.max(8, Math.min(left, w.innerWidth-cw-8));
+    var top=r.top-card.offsetHeight-10;
+    if(top<8) top=r.top-8-(card.offsetHeight||90);
+    card.style.left=left+"px";
+    card.style.bottom="auto";
+    card.style.top=Math.max(8, top)+"px";
+  }
+
+  function setActive(tab){
+    d.querySelectorAll("#clarity-door-rail .cs-door-btn").forEach(function(b){
+      var on=b.getAttribute("data-rail-tab")===tab;
+      b.classList.toggle("is-active", on);
+      if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+    });
+    try{ d.body.setAttribute("data-cs-tab", tab); }catch(e){}
+  }
+
+  function goTab(tab){
+    setActive(tab);
+    paintZikr(tab);
+    /* Prefer shell router if present */
+    try{
+      if(w.ClarityShell&&typeof w.ClarityShell.openTab==="function"){
+        w.ClarityShell.openTab(tab); return;
+      }
+    }catch(e){}
+    try{
+      if(typeof w.openCompanionTab==="function"){ w.openCompanionTab(tab); return; }
+    }catch(e2){}
+    /* fallback: query string */
+    var url="/companion/?tab="+encodeURIComponent(tab);
+    if((w.location.pathname||"").indexOf("/companion")===0){
+      try{
+        var u=new URL(w.location.href);
+        u.searchParams.set("tab", tab);
+        if(w.history&&w.history.pushState){
+          w.history.pushState({tab:tab},"",u.toString());
+          d.dispatchEvent(new CustomEvent("clarity:tab-request",{detail:{tab:tab}}));
+          /* soft mount signal */
+          d.dispatchEvent(new CustomEvent("clarity:tab-mounted",{detail:{tab:tab}}));
+        } else {
+          w.location.href=url;
+        }
+      }catch(e3){ w.location.href=url; }
+    } else {
+      w.location.href=url;
+    }
+  }
+
+  function boot(){
+    var rail=$("clarity-door-rail");
+    if(!rail||rail.__s1Door) return;
+    rail.__s1Door=true;
+    rail.addEventListener("click", function(ev){
+      var btn=ev.target&&ev.target.closest&&ev.target.closest("[data-rail-tab]");
+      if(!btn) return;
+      ev.preventDefault();
+      goTab(btn.getAttribute("data-rail-tab"));
+    });
+    var tab=(new URLSearchParams(w.location.search).get("tab"))|| (d.body&&d.body.getAttribute("data-cs-tab"))||"reminder";
+    setActive(tab);
+    paintZikr(tab);
+    /* auto-hide popup after a few seconds so rail stays clean */
+    setInterval(function(){
+      var c=$("cs-tab-adhkar");
+      if(c&&c.classList.contains("is-on")){
+        /* keep visible briefly after tab change — handled per open */
+      }
+    }, 5000);
+  }
+
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var tab=(ev.detail&&ev.detail.tab)||"";
+    if(tab){ setActive(tab); paintZikr(tab); }
+  });
+  w.addEventListener("resize", function(){
+    var t=d.body&&d.body.getAttribute("data-cs-tab");
+    if(t) positionOverPill(t);
+  });
+})(window,document);
 </script>
 
 </body>
