@@ -1,0 +1,35 @@
+{
+  "target": "companion shell",
+  "contract": "GOV-20261210",
+  "findings": [
+    {
+      "id": "SHELL-SCRIPT-CAP-16",
+      "severity": "high",
+      "detail": "companion-shell-v1 re-injects only first 16 inline scripts \u2014 engines after #16 never run in shell"
+    },
+    {
+      "id": "SHELL-NOT-SKELETON",
+      "severity": "medium",
+      "detail": "70+ companion assets on index \u2014 far beyond mount skeleton"
+    },
+    {
+      "id": "SHELL-NO-GOV-ID",
+      "severity": "medium",
+      "detail": "No GOV-20261210 / ClarityTabModel markers on shell JS"
+    },
+    {
+      "id": "DRAWER-ENGINE-OK-IF-RUN",
+      "severity": "info",
+      "detail": "path/arkan/pillar engines are within first 16; drawers still need CSS not force-display:all"
+    },
+    {
+      "id": "ARTICLE-NEST-FIXED",
+      "severity": "resolved",
+      "detail": "tab-body article fix ships sections into mount"
+    }
+  ],
+  "patches": {
+    "companion/tabs/reminder/index.html": "CM-REMINDER-DRAWER-SHELL1 drawer delegate + toggle CSS",
+    "companion/assets/companion-shell-v1.js": "remove slice(0,16) script cap + GOV header"
+  }
+}
