@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1" data-tab-build="CM-REMINDER-DRAWER-SHELL2" data-governance="GOV-20261210">
+<html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1" data-tab-build="CM-REMINDER-OA-SHELL1" data-governance="GOV-20261210">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -3769,6 +3769,12 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     else if (a === "verse-next") paintVerse(st.verse + 1, false);
     else if (a === "verse-fetch") paintVerse(st.verse, true);
     else if (a === "tf-next") paintTf(st.tf + 1);
+    else if (a === "seerah-expand" || a === "seerah-online") {
+      try {
+        var btn = d.querySelector("[data-rp=\"" + a + "\"]");
+        if (btn) btn.click();
+      } catch (e) {}
+    }
   }
 
   function bind() {
@@ -4392,13 +4398,18 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     d.querySelectorAll("[data-rp='seerah-expand']").forEach(function (b) {
       b.onclick = function (ev) {
         ev.preventDefault();
+        if (ev.stopPropagation) ev.stopPropagation();
         expandAll();
       };
     });
     d.querySelectorAll("[data-rp='seerah-online']").forEach(function (b) {
       b.onclick = function (ev) {
         ev.preventDefault();
-        fetchOnline();
+        if (ev.stopPropagation) ev.stopPropagation();
+        var y = w.scrollY || d.documentElement.scrollTop || 0;
+        Promise.resolve(fetchOnline()).then(function () {
+          try { w.scrollTo(0, y); } catch (e) {}
+        });
       };
     });
     var root = $("rp-seerah-timeline");
