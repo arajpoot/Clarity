@@ -1,3 +1,4 @@
+/* Clarity companion-shell · GOV-20261210 · BUILD_SEAL · skeleton mount — educational only, not a fatwa */
 /*! companion-shell-v1 · Phase A script re-exec + persist 20261207V1
  * Dual persist: ?tab= + #hash + session + localStorage
  * Refresh / pageshow restores active tab (not forced to reminder)
@@ -238,7 +239,7 @@
         mount.innerHTML = "";
         mount.appendChild(wrap);
         /* re-inject executable scripts into mount root */
-        scriptPayloads.slice(0, 16).forEach(function (p) {
+        scriptPayloads.forEach(function (p) {
           if (!p.src && !(p.text && p.text.trim())) return;
           /* drop duplicate engine ids already on shell page */
           if (p.id && d.getElementById(p.id) && p.id.indexOf("companion-yt-embed-engine") >= 0) {
