@@ -1,3 +1,4 @@
+/* Clarity companion-shell · GOV-20261211 §S1 skeleton · BUILD_SEAL · educational only — not a fatwa */
 /* Clarity companion-shell · GOV-20261210 · BUILD_SEAL · skeleton mount · educational only — not a fatwa */
 /*! companion-shell-v1 · Phase A script re-exec + persist 20261207V1
  * Dual persist: ?tab= + #hash + session + localStorage
@@ -364,3 +365,96 @@
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
 })(window, document);
+
+/* === §S1 Democratic isolation net · GOV-20261211 · BUILD_SEAL === */
+(function (w, d) {
+  "use strict";
+  if (w.__CLARITY_S1_ISOLATION__ === "1") return;
+  w.__CLARITY_S1_ISOLATION__ = "1";
+
+  /** Two-tier power map — shell must not expand beyond this */
+  w.ClarityShellPowers = Object.freeze({
+    tier: 1,
+    role: "skeleton",
+    may: Object.freeze(["route", "mount", "runAllScripts", "dispatchMounted", "chrome"]),
+    mustNot: Object.freeze([
+      "stripTabSections",
+      "capTabScripts",
+      "ownTabCurriculum",
+      "captureTabDrawers",
+      "injectTabFortifiers"
+    ]),
+    contract: "GOV-20261211",
+    clause: "S1"
+  });
+
+  w.ClarityTabPowers = Object.freeze({
+    tier: 2,
+    role: "curriculum",
+    may: Object.freeze([
+      "sections", "drawers", "engines", "memeStudio", "quiz", "calligraphy",
+      "localStorage", "fetchEducational"
+    ]),
+    contract: "GOV-20261211"
+  });
+
+  function markIsolation() {
+    var mount = d.getElementById("cs-mount");
+    if (mount) {
+      mount.setAttribute("data-shell-tier", "1");
+      mount.setAttribute("data-s1", "1");
+    }
+    var body = mount && mount.querySelector("[data-cs-tab-body], [data-cs-mounted]");
+    if (body) {
+      body.setAttribute("data-tab-tier", "2");
+      body.setAttribute("data-upgrade-isolate", "1");
+    }
+    /* Notes meme / craft islands — do not touch from shell */
+    ["meme-section", "notes-local-directory", "rp-root", "fiqh-quiz-card"].forEach(function (id) {
+      var el = d.getElementById(id);
+      if (el) {
+        el.setAttribute("data-tab-owned", "1");
+        el.setAttribute("data-shell-hands-off", "1");
+      }
+    });
+  }
+
+  /** Ban residual path-vis from stripping nodes if a leftover asset loads */
+  function guardAgainstStrip() {
+    var mount = d.getElementById("cs-mount");
+    if (!mount || mount.__s1Guard) return;
+    mount.__s1Guard = true;
+    try {
+      var obs = new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          if (m.type === "childList" && m.removedNodes && m.removedNodes.length) {
+            m.removedNodes.forEach(function (n) {
+              if (n.nodeType === 1 && n.id && /^(rp-|meme-|tafseer|fiqh|reminder)/.test(n.id)) {
+                /* re-attach if a fortifier yanked a tab section */
+                try {
+                  if (!d.getElementById(n.id) && m.target && m.target.appendChild) {
+                    m.target.appendChild(n);
+                    w.__S1_REATTACH__ = (w.__S1_REATTACH__ || 0) + 1;
+                  }
+                } catch (e) {}
+              }
+            });
+          }
+        });
+      });
+      obs.observe(mount, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
+  function boot() {
+    markIsolation();
+    guardAgainstStrip();
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  d.addEventListener("clarity:tab-mounted", function () {
+    setTimeout(boot, 50);
+    setTimeout(boot, 400);
+  });
+})(window, document);
+
