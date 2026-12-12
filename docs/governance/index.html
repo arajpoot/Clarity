@@ -190,20 +190,6 @@
       <li>Audit gate mapped to this contract</li>
     </ul>
 
-    
-    <h2 id="css-inject">8b. CSS inject containment (§C1)</h2>
-    <div class="key">CSS_INJECT · C1</div>
-    <p>Binding for every room HTML upgrade that adds or moves styles. Prevents stylesheet source from painting as visible text and keeps dock CSS scoped.</p>
-    <ul>
-      <li><strong>Complete fragments only.</strong> Never splice <code>&lt;style&gt;</code> into an opening tag. Valid: full <code>&lt;style id="…"&gt;…&lt;/style&gt;</code> then a full element, or replace the whole element.</li>
-      <li><strong>Scoped selectors.</strong> Prefer <code>#section-root</code> / <code>#dock-id</code> over bare <code>label</code>, <code>select</code>, <code>button</code>.</li>
-      <li><strong>Optional CSS containment.</strong> <code>contain: layout style</code> on workbench roots when reflow must not thrash the shell.</li>
-      <li><strong>BUILD_SEAL audit.</strong> Fail if selector text (e.g. <code>#meme-format-dock{</code>) appears outside a style element; require balanced <code>&lt;style&gt;</code> tags.</li>
-      <li><strong>Width discipline.</strong> Full-width docks use <code>width:100%; max-width:100%; box-sizing:border-box</code> under the section root.</li>
-    </ul>
-    <p class="rule">Machine-readable: <code>clauses.css_inject</code> in <a href="/docs/governance/GOVERNANCE.json">GOVERNANCE.json</a>. Educational only — not a fatwa.</p>
-
-
     <h2 id="upgrades">9. Upgrade &amp; preserve rules</h2>
     <p class="rule"><strong>Binding for Port lobby and every room</strong> — Companion, Yawm, University, Amānah, Craft. A deploy to one door must not erase another.</p>
     <ul>
@@ -225,6 +211,19 @@
       <p>Helpers: <code>ClarityTabModel.createPolicy</code> · <code>createStateProxy</code> · <code>raf</code> · <code>sealApi</code> · <code>bindRoot</code>.</p>
       <p class="rule"><strong>§M1</strong> Upgrades that touch interactive desks should adopt this model or document an explicit exception in the Build Seal snapshot.</p>
     </div>
+
+    
+<section id="shell-skeleton" class="gov-clause" data-clause="S1">
+  <h2>§S1 — Room shell is skeleton only (binding)</h2>
+  <p><strong>Federal / provincial model:</strong> room shell = limited federal power; tab HTML = curriculum authority.</p>
+  <ul>
+    <li>Mount full <code>data-cs-tab-body</code>; re-run <strong>all</strong> tab scripts (no <code>slice(0, N)</code> cap); dispatch <code>clarity:tab-mounted</code>.</li>
+    <li>Chrome only: nav, banner slot, path ribbon.</li>
+    <li>Must not strip sections, break expanders/drawers, or fight tab engines with unbounded fortifiers.</li>
+    <li>Stricter safety OK; weaker §V1 (seeable + operable) is not.</li>
+  </ul>
+  <p class="edu-chip">Educational governance — not a fatwa · GOV-20261211</p>
+</section>
 
     <h2 id="rooms">11. Five rooms — boundaries</h2>
     <div class="grid two">

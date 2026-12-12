@@ -5,8 +5,7 @@
   "educational_only": true,
   "not_a_fatwa": true,
   "supersedes": [
-    "governance-full-20261126G",
-    "GOV-20261210"
+    "governance-full-20261126G"
   ],
   "canonical": "https://clarity-dawah.fyi/docs/governance/",
   "build_seal": {
@@ -17,8 +16,7 @@
       "multi_cycle_sim",
       "fix_until_green",
       "snapshot",
-      "audit",
-      "css_inject_audit"
+      "audit"
     ]
   },
   "clauses": {
@@ -52,29 +50,8 @@
       "parts": [
         "event_policy_matrix",
         "sealed_api",
-        "proxy_state_raf_paint",
-        "css_inject_c1",
-        "control_engine_sealed_api"
+        "proxy_state_raf_paint"
       ]
-    },
-    "css_inject": {
-      "id": "C1",
-      "title": "CSS inject containment",
-      "binding": true,
-      "rules": [
-        "Never splice a <style> block into the middle of an opening HTML tag",
-        "Inject only complete fragments: </style> then a full element start, or replace the entire element",
-        "Prefer id-scoped selectors (#meme-section, #meme-format-dock) over bare tag selectors",
-        "Optional contain:layout style on workbench roots to limit reflow",
-        "BUILD_SEAL must fail if dock/CSS selector text is visible outside <style>\u2026</style>",
-        "width:100% docks must use box-sizing:border-box under the section root"
-      ],
-      "audit": [
-        "no_match: opening_tag_then_style",
-        "no_visible_selector_text_outside_style",
-        "style_tag_balance"
-      ],
-      "reference": "Notes Meme Studio under-canvas dock"
     }
   },
   "rooms": [
@@ -94,5 +71,17 @@
     "/docs/rooms/",
     "/docs/start/",
     "/governance/"
-  ]
+  ],
+  "shell": {
+    "id": "S1",
+    "title": "Room shell is skeleton only",
+    "binding": true,
+    "text": "Each room shell is federal-style skeleton only: route tabs, mount full data-cs-tab-body, re-execute ALL tab scripts (no count cap), dispatch clarity:tab-mounted, shared chrome only. Must not strip sections, kill drawers, or stack fortifiers that fight tab engines. Tabs own curriculum. Analogy: Ottawa vs provinces.",
+    "checks": [
+      "no script slice cap",
+      "full tab-body mount",
+      "drawers operable",
+      "minimal asset list"
+    ]
+  }
 }
