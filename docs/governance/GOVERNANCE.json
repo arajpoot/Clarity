@@ -77,6 +77,11 @@
       "id": "C1-ISLANDS",
       "binding": true,
       "after": "C1E"
+    },
+    "shell_rail_model": {
+      "id": "C1-RAIL",
+      "binding": true,
+      "after": "C1E"
     }
   },
   "rooms": [
@@ -200,6 +205,27 @@
       "locked": true,
       "do_not_drop": true,
       "title": "Engineering contract for Map pill + pulsing adhkar"
+    },
+    "rail_permanent": {
+      "locked": true,
+      "do_not_drop": true,
+      "assets_js": [
+        "companion-boot-v2.js",
+        "companion-shell-v1.js",
+        "companion-mount-fortify-v1.js",
+        "companion-nav-polish-v1.js",
+        "companion-ux-restore-v1.js",
+        "companion-p4-tab-glory-v1.js"
+      ],
+      "assets_css": [
+        "companion-shell-v1.css",
+        "companion-ux-restore-v1.css",
+        "companion-rail-glory-v1.css",
+        "companion-rail-icons-v2.css",
+        "companion-nav-polish-v1.css",
+        "companion-doors-mobile-v1.css",
+        "companion-p4-tab-glory-v1.css"
+      ]
     }
   },
   "golden_chrome": {
@@ -448,5 +474,10 @@
     },
     "api": "window.ClarityShellIslands.audit()",
     "phase_rule": "Phase strippers must never remove [data-shell-island][data-island-locked=1] roots or their owner_assets"
+  },
+  "shell_rail_model": {
+    "id": "C1-SHELL-RAIL-MODEL",
+    "binding": true,
+    "ref": "C1_SHELL_RAIL_MODEL.json"
   }
 }
