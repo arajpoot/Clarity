@@ -1,0 +1,115 @@
+{
+  "id": "C1-GOLDEN-CHROME",
+  "tier": "Critical",
+  "locked": true,
+  "do_not_drop": true,
+  "change_control": "Requires explicit BUILD_SEAL exception + human approval — never silent snapshot update",
+  "source_of_truth": "Live Companion product UX as of 2026-12-13 (Map Reminder pill + Dhikr/Adhkār pulse card)",
+  "method": [
+    "Golden / characterization invariants (not full HTML dump)",
+    "Contract tests in BUILD_SEAL must FAIL if any invariant missing",
+    "Runtime guardian script re-hydrates chrome if DOM was stripped",
+    "Phase 0-1 and later phases may only DELETE scripts on fighter allowlist — never touch golden selectors"
+  ],
+  "invariants": [
+    {
+      "id": "INV-RAIL",
+      "description": "Bottom door rail present with six tabs",
+      "selectors": [
+        "#clarity-door-rail",
+        "[data-core-shell='door-rail']"
+      ],
+      "required_tabs": [
+        "reminder",
+        "reality",
+        "reflection",
+        "action",
+        "notes",
+        "about"
+      ]
+    },
+    {
+      "id": "INV-MAP-REMINDER",
+      "description": "Reminder control shows Map Reminder dual identity (map + reminder)",
+      "selectors": [
+        "[data-rail-tab='reminder']"
+      ],
+      "required_text_any": [
+        "Map Reminder",
+        "Map",
+        "Reminder"
+      ],
+      "required_attr": {
+        "data-core-shell": "help-map"
+      }
+    },
+    {
+      "id": "INV-ADHKAR",
+      "description": "Adhkār / Dhikr card present and visible (pulsating/is-on acceptable)",
+      "selectors": [
+        "#cs-tab-adhkar",
+        "[data-core-shell='adhkar']"
+      ],
+      "required_classes_any": [
+        "is-on",
+        "cs-tab-adhkar"
+      ],
+      "must_not_be": {
+        "display": "none",
+        "visibility": "hidden"
+      }
+    },
+    {
+      "id": "INV-ADHKAR-CONTENT",
+      "description": "Adhkār has Arabic and English (or kicker)",
+      "selectors": [
+        "#cs-tab-adhkar-ar",
+        "#cs-tab-adhkar-en",
+        "#cs-tab-adhkar-kicker"
+      ]
+    },
+    {
+      "id": "INV-MOUNT",
+      "description": "Tab mount host intact",
+      "selectors": [
+        "#cs-mount",
+        "[data-core-shell='mount']"
+      ]
+    },
+    {
+      "id": "INV-PATH",
+      "description": "Learning path chrome intact",
+      "selectors": [
+        "[data-core-shell='learning-path']"
+      ]
+    },
+    {
+      "id": "INV-TOP",
+      "description": "Top chrome intact",
+      "selectors": [
+        "[data-core-shell='top-chrome']",
+        "#cs-top-chrome"
+      ]
+    }
+  ],
+  "phase_rules": {
+    "phase_0": "Freeze golden invariants only — no deletes of matching nodes",
+    "phase_1": "Abolish fighters only — fighter allowlist scripts/CSS; golden selectors are hard-exclude from any stripper",
+    "phase_2_plus": "Power Deed may move provincial assets; cannot move or delete golden chrome",
+    "forbidden": [
+      "Removing #clarity-door-rail or #cs-tab-adhkar",
+      "Hiding adhkar with display:none without is-on recovery",
+      "Renaming data-rail-tab=reminder away from Map/Reminder identity",
+      "Updating golden invariants in the same PR as a refactor without label behavior-change"
+    ]
+  },
+  "build_seal_gate": {
+    "name": "C1_GOLDEN_CHROME_GATE",
+    "blocks_seal_if_fail": true,
+    "checks": [
+      "all invariants selectors resolve in shell HTML or runtime guardian present",
+      "no fighter stripper targets golden selectors",
+      "guardian script id cs-c1-golden-guardian present when static Map label absent"
+    ]
+  }
+}
