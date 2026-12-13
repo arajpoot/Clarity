@@ -1,0 +1,120 @@
+{
+  "id": "C1-SHELL-RAIL-MODEL",
+  "title": "Companion shell + rail architecture model (research-backed)",
+  "binding": true,
+  "educational_only": true,
+  "not_a_fatwa": true,
+  "why_phase1a_lost_rail_adhkar": [
+    "Shell scripts that paint Map label / pulse adhkar were treated as tab-owned noise and stripped while DOM nodes remained",
+    "Shell chrome engines are not tab-owned until Power Deed copies them into the tab AND shell keeps a minimal fixed chrome driver",
+    "Google App Shell: shell = minimal HTML/CSS/JS that paints chrome; never starve the shell of its paint scripts"
+  ],
+  "research_sources": [
+    {
+      "name": "GoogleChromeLabs/application-shell",
+      "lesson": "Shell is lean HTML/CSS/JS that paints UI chrome first; shell assets are never optional."
+    },
+    {
+      "name": "ajfrinch-ctrl/apc fixed-shell.js",
+      "lesson": "Measure fixed header/footer heights; reserve space; only main panel scrolls."
+    },
+    {
+      "name": "shellui / microfrontend shells",
+      "lesson": "Shell owns navigation; apps run inside; nav is not downloaded away from shell."
+    },
+    {
+      "name": "Material / mobile bottom-nav patterns",
+      "lesson": "Fixed position + z-index + flex slots; labels/icons in shell markup."
+    },
+    {
+      "name": "CSS containment MDN",
+      "lesson": "contain on fixed chrome breaks layout; isolation:isolate is safer for stacking only."
+    }
+  ],
+  "clarity_model": {
+    "tier_shell_permanent": {
+      "description": "Always on companion/index.html — never Phase-stripped",
+      "dom": [
+        "#cs-top-chrome",
+        "#cs-mount",
+        "#clarity-door-rail",
+        "#cs-tab-adhkar",
+        "[data-rail-tab=reminder]"
+      ],
+      "assets_js": [
+        "companion-boot-v2.js",
+        "companion-shell-v1.js",
+        "companion-mount-fortify-v1.js",
+        "companion-nav-polish-v1.js",
+        "companion-ux-restore-v1.js",
+        "companion-p4-tab-glory-v1.js"
+      ],
+      "assets_css": [
+        "companion-shell-v1.css",
+        "companion-ux-restore-v1.css",
+        "companion-rail-glory-v1.css",
+        "companion-rail-icons-v2.css",
+        "companion-nav-polish-v1.css",
+        "companion-doors-mobile-v1.css",
+        "companion-p4-tab-glory-v1.css"
+      ],
+      "behavior": [
+        "Map Reminder navigates",
+        "Adhkār visible + pulse/rotate",
+        "Six door tabs switch routes"
+      ]
+    },
+    "tier_shell_path": {
+      "description": "Path chrome — federal",
+      "assets": [
+        "companion-path-progress-v1.js",
+        "companion-path-governance-shell-v1.js"
+      ]
+    },
+    "tier_tab_downloadable": {
+      "description": "May leave shell ONLY after tab HTML embeds equivalent + dual-run smoke GREEN",
+      "examples": [
+        "siq-*",
+        "archive3-*",
+        "reflection-* diets",
+        "quiz engines",
+        "notes meme engines"
+      ]
+    },
+    "tier_noise": {
+      "description": "Never needed for chrome or tab curriculum — strip first",
+      "examples": [
+        "smoke-phase",
+        "housekeep",
+        "phase05-orchestrator",
+        "spine-dedupe",
+        "beacons",
+        "mahtaab"
+      ]
+    }
+  },
+  "download_handover_process": {
+    "name": "Clarity Power Deed (download)",
+    "steps": [
+      "1. Inventory: classify every script/css as permanent_shell | path | tab_downloadable | noise",
+      "2. For tab_downloadable: embed script/link into the owning tab HTML",
+      "3. Deploy tab only; smoke feature with shell STILL loading the asset",
+      "4. Dual-run period: shell + tab both load asset",
+      "5. Remove from shell only after dual-run smoke GREEN",
+      "6. BUILD_SEAL fails if permanent_shell owners for rail/adhkar missing"
+    ],
+    "forbidden": [
+      "Strip ux-restore / rail-glory / nav-polish / doors-mobile / p4-tab-glory from shell while Map/Adhkār depend on them",
+      "Call SIQ-like assets permanent_shell",
+      "Phase strip without dual-run"
+    ]
+  },
+  "successful_implementation_checklist": [
+    "Shell HTML contains door-rail + adhkar nodes",
+    "Shell loads permanent_shell JS/CSS list in full",
+    "Islands tags optional; owners required",
+    "Phase removals only from tier_noise first",
+    "tab_downloadable only after Power Deed dual-run",
+    "Live smoke: Map + pulse before declaring GREEN"
+  ]
+}
