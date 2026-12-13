@@ -65,6 +65,13 @@
       "binding": true,
       "reference": "golden_chrome",
       "blocks_build_seal_on_fail": true
+    },
+    "engineering_chrome": {
+      "id": "C1E",
+      "binding": true,
+      "reference": "engineering_chrome",
+      "blocks_build_seal_on_fail": true,
+      "after": "C1G"
     }
   },
   "rooms": [
@@ -182,6 +189,12 @@
           "invariant": "INV-MOUNT"
         }
       }
+    },
+    "C1E": {
+      "id": "C1E",
+      "locked": true,
+      "do_not_drop": true,
+      "title": "Engineering contract for Map pill + pulsing adhkar"
     }
   },
   "golden_chrome": {
@@ -297,6 +310,85 @@
         "no fighter stripper targets golden selectors",
         "guardian script id cs-c1-golden-guardian present when static Map label absent"
       ]
-    }
+    },
+    "requires_engineering": "C1E",
+    "note": "DOM golden alone insufficient; C1E behavioral probes required"
+  },
+  "engineering_chrome": {
+    "id": "C1E",
+    "title": "Core chrome engineering contract (binding · Critical)",
+    "binding": true,
+    "locked": true,
+    "do_not_drop": true,
+    "supersedes_soft_markers": false,
+    "complements": [
+      "C1",
+      "C1G"
+    ],
+    "problem_statement": "DOM presence and data-core-shell markers are necessary but not sufficient. A designed Map Reminder label or static adhkar node can PASS marker audits while FAILING live product: no pulse, no tab switch, no zikr rotation. Industry name: tests pass but UI is broken — functional tests must assert behavior, not only structure.",
+    "forbidden": [
+      "Replacing a working Map Reminder control with a non-navigating label-only button",
+      "Replacing a pulsing Dhikr/Adhkār card with a static non-animated plaque that never updates",
+      "Shipping guardian text-injection as a substitute for the real rail/adhkār engine",
+      "Declaring BUILD_SEAL GREEN on marker checks alone without engineering probes",
+      "Deleting protected owner assets that power pulse/navigation without behavior-change approval"
+    ],
+    "engineering_invariants": [
+      {
+        "id": "ENG-MAP-NAV",
+        "description": "Reminder/Map control must dispatch tab navigation (clarity:tab-request or ClarityShell.openTab or history tab=)",
+        "probe": "click [data-rail-tab=reminder] causes tab=reminder routing or mount of reminder body",
+        "fail_if": "button only changes CSS class without navigation"
+      },
+      {
+        "id": "ENG-RAIL-ALL-TABS",
+        "description": "Each data-rail-tab button navigates to its tab",
+        "probe": "click each of reminder,reality,reflection,action,notes,about",
+        "fail_if": "any tab is cosmetic only"
+      },
+      {
+        "id": "ENG-ADHKAR-VISIBLE",
+        "description": "Adhkār/Dhikr card must be user-visible on companion shell (not opacity 0, not display none, not covered uselessly)",
+        "probe": "getComputedStyle display/visibility/opacity; bounding box height > 0",
+        "fail_if": "node exists in DOM but not seeable"
+      },
+      {
+        "id": "ENG-ADHKAR-PULSE-OR-ROTATE",
+        "description": "Working product shows pulsing or rotating zikr — static forever text is a regression unless behavior-change approved",
+        "probe": "animation|transition on card OR text rotation timer OR is-on pulse class driven by interval",
+        "accept": "CSS animation, JS interval rotating bank, or opacity pulse",
+        "fail_if": "static single line never changes and no pulse class/animation"
+      },
+      {
+        "id": "ENG-OWNER-ASSETS",
+        "description": "Protected owner assets for rail/adhkār must remain loadable unless replaced with proven equivalent",
+        "protected_assets_examples": [
+          "companion-ux-restore-v1.js",
+          "companion-nav-polish-v1.js",
+          "companion-rail-glory (css/js if present)",
+          "inline cs-tab-adhkar engine with rotate/pulse"
+        ],
+        "fail_if": "owner assets removed and no equivalent functional engine present"
+      }
+    ],
+    "build_seal_gate": {
+      "name": "C1E_ENGINEERING_GATE",
+      "blocks_seal_if_fail": true,
+      "minimum_checks": [
+        "ENG-MAP-NAV static wiring present (handler or ClarityShell.openTab path)",
+        "ENG-ADHKAR-VISIBLE selectors + not hidden by default CSS",
+        "ENG-ADHKAR-PULSE-OR-ROTATE evidence in CSS keyframes OR JS interval/bank OR documented owner asset loaded",
+        "C1 markers still present",
+        "C1G guardian may assist but must not be sole engine"
+      ],
+      "rule": "Marker-only GREEN is forbidden. Engineering probes required for BUILD_SEAL on shell chrome."
+    },
+    "phase_rules": {
+      "phase_0": "Do not touch owner assets for rail/adhkār/pulse",
+      "phase_1": "Fighter allowlist only; protected_assets_examples hard-exclude",
+      "phase_1_forbidden": "Any strip that removes pulse/rotate engine without replacement probe GREEN",
+      "rollback_policy": "If live users report non-functional Map or dead adhkar, revert shell HTML before further phases"
+    },
+    "honest_admission": "Prior C1G guardian could set Map Reminder text and display:flex on #cs-tab-adhkar without restoring true pulse/rotation or full rail navigation engine — that is a facade. C1E forbids facade-only seals."
   }
 }
