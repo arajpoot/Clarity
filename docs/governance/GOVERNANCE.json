@@ -111,7 +111,9 @@
       "top_chrome",
       "banner_slot",
       "islamic_topography_shell",
-      "cs_mount_full_body"
+      "cs_mount_full_body",
+      "help_pill",
+      "map_reminder_dual_label"
     ],
     "markers": {
       "learning_path": "[data-core-shell='learning-path']",
@@ -129,6 +131,76 @@
       "door rail and adhkar operable",
       "mount has data-core-shell=mount",
       "no transfer of preserve list into tab-only ownership"
-    ]
+    ],
+    "locked": true,
+    "do_not_drop": true,
+    "foundation_component": true,
+    "architecture": {
+      "door_rail": "#clarity-door-rail",
+      "map_reminder": "button[data-rail-tab=reminder] with Map Reminder label",
+      "help_pill": "#cs-help-pill physical pill beside Map Reminder",
+      "adhkar": "#cs-tab-adhkar fixed bar above rail"
+    }
+  },
+  "foundation_components": {
+    "C1": {
+      "id": "C1",
+      "title": "Companion core shell authority",
+      "binding": true,
+      "locked": true,
+      "do_not_drop": true,
+      "components": {
+        "bottom_nav_rail": {
+          "marker": "data-core-shell=\"door-rail\"",
+          "element": "#clarity-door-rail",
+          "required": true
+        },
+        "adhkar_cards": {
+          "marker": "data-core-shell=\"adhkar\"",
+          "element": "#cs-tab-adhkar",
+          "required": true,
+          "fields": [
+            "kicker",
+            "ar",
+            "en",
+            "ref"
+          ]
+        },
+        "help_map_pill": {
+          "marker": "data-core-shell=\"help-map\"",
+          "element": ".cs-door-reminder-cluster",
+          "required": true,
+          "includes": [
+            "Map Reminder button",
+            "physical Help pill #cs-help-pill"
+          ]
+        },
+        "help_pill": {
+          "marker": "data-core-shell=\"help-pill\"",
+          "element": "#cs-help-pill",
+          "required": true
+        },
+        "learning_path": {
+          "marker": "data-core-shell=\"learning-path\"",
+          "required": true
+        },
+        "top_chrome": {
+          "marker": "data-core-shell=\"top-chrome\"",
+          "required": true
+        },
+        "mount": {
+          "marker": "data-core-shell=\"mount\"",
+          "element": "#cs-mount",
+          "required": true
+        }
+      },
+      "audit_checks": [
+        "Map Reminder label present",
+        "#cs-help-pill present",
+        "#cs-tab-adhkar with AR/EN",
+        "#clarity-door-rail six tabs",
+        "data-core-shell markers on all of the above"
+      ]
+    }
   }
 }
