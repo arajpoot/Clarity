@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-companion-foundation-seal="v1" data-path-rites-arch="20261212PR1" data-path-rail-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -382,12 +382,9 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 </style>
 
 
-
-<style id="cs-path-rail-under-tiles-css">
-/*! Path rail card under learning path tiles · scrap option pills · not over door rail · educational only — not a fatwa */
-section.cs-path { position: relative; z-index: 1; isolation: isolate; }
-#cs-path-rail-card,
-.cs-path-rail-card {
+<style id="cs-path-legacy-clean-css">
+/*! Legacy path architecture only · noise-free · educational only — not a fatwa */
+#cs-path-rail-card, .cs-path-rail-card {
   position: static !important;
   bottom: auto !important;
   left: auto !important;
@@ -399,19 +396,11 @@ section.cs-path { position: relative; z-index: 1; isolation: isolate; }
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
 }
-#cs-path-progress-host,
-#cs-path-progress-p0 {
-  position: static !important;
-  display: block !important;
-  visibility: visible !important;
-}
-#clarity-door-rail,
-nav.cs-door { z-index: 40 !important; }
+#clarity-door-rail, nav.cs-door { z-index: 40 !important; }
 #cs-tab-adhkar { z-index: 35 !important; }
+/* do not invent extra rite rows */
+.cs-path-option-pills, #cs-path-option-pills, .cs-path-pills { display: none !important; }
 </style>
 
 </head>
@@ -1182,166 +1171,36 @@ nav.cs-door { z-index: 40 !important; }
 <script src="/companion/assets/companion-path-curriculum-v1.js?v=20261207D1" defer></script>
 <script src="/companion/assets/companion-deep-shelf-v1.js?v=20261207D1" defer></script>
 
-
-
-<script id="cs-path-rites-architecture-v1">
-/*! Learning path rites architecture · legacy RITES · always navigable to Craft · educational only — not a fatwa */
+<script id="cs-path-quiz-quiet-v1">
+/*! Quiet legacy quiz nav · single Preview rite control · educational only — not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__CS_PATH_RITES_ARCH__ === "20261212PR1") return;
-  w.__CS_PATH_RITES_ARCH__ = "20261212PR1";
-
-  var STAGES = ["seeker", "new_muslim", "practicing", "dai"];
-  var LABELS = {
-    seeker: "Seeker · Wake the heart",
-    new_muslim: "New Muslim · Establish pillars",
-    practicing: "Daily Muslim · Craft & consistency",
-    dai: "Aspiring Daʿī · Transmit light"
-  };
-  /* Same architecture as companion-path-progress-v1 RITES */
-  var RITES = {
-    seeker: {
-      id: "quiz_seeker",
-      label: "Craft · Quiz (seeker bank)",
-      href: "https://clarity-dawah.fyi/craft/quiz/?from=path&rite=seeker",
-      hint: "Complete a short seeker quiz session, then return to Companion to open New Muslim."
-    },
-    new_muslim: {
-      id: "quiz_seeker",
-      label: "Craft · Quiz (seeker bank)",
-      href: "https://clarity-dawah.fyi/craft/quiz/?from=path&rite=seeker",
-      hint: "Complete seeker quiz rite to establish the New Muslim shelf."
-    },
-    practicing: {
-      id: "tajweed_basic",
-      label: "Craft · Tajweed (basic phase)",
-      href: "https://clarity-dawah.fyi/craft/tajweed/?from=path&rite=basic",
-      hint: "Complete basic tajweed practice, then return to Companion."
-    },
-    dai: {
-      id: "meme_dai",
-      label: "Craft · Meme Studio (export)",
-      href: "https://clarity-dawah.fyi/craft/meme/?from=path&rite=dai",
-      hint: "Export one educational meme with watermark, then return to Companion."
-    }
-  };
-  var ADVANCE = { quiz_seeker: "new_muslim", tajweed_basic: "practicing", meme_dai: "dai" };
-
-  function go(url){
-    if (!url) return;
-    try { w.location.assign(url); }
-    catch(e) { w.location.href = url; }
-  }
-
-  function state(){
-    try {
-      if (w.ClarityPathProgress && w.ClarityPathProgress.load) return w.ClarityPathProgress.load();
-    } catch(e) {}
-    return { stage: "seeker", unlockedAll: false, rites: {} };
-  }
-
-  function nextStage(st){
-    st = st || state();
-    if (st.unlockedAll) return null;
-    var i = STAGES.indexOf(st.stage || "seeker");
-    if (i < 0) i = 0;
-    if (i >= STAGES.length - 1) return null;
-    return STAGES[i + 1];
-  }
-
-  /** Inject full rite action pills under path progress — survives paintPanel */
-  function paintRitePills(){
-    var actions = d.getElementById("cpp-actions");
-    if (!actions) return;
-    var st = state();
-    var nxt = nextStage(st);
-    /* Keep unlock / relock buttons if present */
-    var unlock = actions.querySelector("#cpp-unlock-all");
-    var relock = actions.querySelector("#cpp-relock-seeker");
-    var unlockHTML = unlock ? unlock.outerHTML : "";
-    var relockHTML = relock ? relock.outerHTML : "";
-
-    var html = "";
-    /* Primary next rite (architecture) */
-    var primaryStage = nxt || st.stage || "seeker";
-    /* Seeker always starts with quiz; next locked stage owns the gate rite */
-    var gateStage = nxt || "new_muslim";
-    if (st.stage === "seeker" || !st.unlockedAll) {
-      gateStage = nxt || "new_muslim";
-    }
-    var rite = RITES[gateStage] || RITES.new_muslim;
-
-    html += '<a class="cpp-btn" id="cpp-rite-quiz" data-cs-rite-nav="1" data-rite-id="' + rite.id + '" href="' + rite.href + '" target="_self" rel="noopener">Preview rite · ' + rite.label + '</a>';
-
-    /* Subsequent path rite pills (full architecture) — always available to study / advance */
-    html += '<a class="cpp-btn soft" data-cs-rite-nav="1" data-rite-id="quiz_seeker" href="' + RITES.seeker.href + '">Quiz bench · Seeker</a>';
-    html += '<a class="cpp-btn soft" data-cs-rite-nav="1" data-rite-id="tajweed_basic" href="' + RITES.practicing.href + '">Tajweed · Daily</a>';
-    html += '<a class="cpp-btn soft" data-cs-rite-nav="1" data-rite-id="meme_dai" href="' + RITES.dai.href + '">Meme · Daʿī</a>';
-
-    if (unlockHTML) html += unlockHTML;
-    else html += '<button type="button" class="cpp-btn soft" id="cpp-unlock-all">Study without path lock</button>';
-    if (relockHTML) html += relockHTML;
-
-    actions.innerHTML = html;
-
-    /* msg hint */
-    var msg = d.getElementById("cpp-msg");
-    if (msg && rite && !st.unlockedAll && nxt) {
-      msg.textContent = "Next open shelf: " + (LABELS[nxt] || nxt) + ". " + rite.hint;
-    }
-  }
-
-  /** Capture-phase navigation — wins over preventDefault wars */
-  function onNav(ev){
-    var a = ev.target && ev.target.closest && ev.target.closest("a[data-cs-rite-nav], a#cpp-rite-quiz, a.cpp-btn[href*='/craft/']");
+  if (w.__CS_PATH_QUIZ_QUIET__ === "20261212Q1") return;
+  w.__CS_PATH_QUIZ_QUIET__ = "20261212Q1";
+  var QUIZ = "https://clarity-dawah.fyi/craft/quiz/?from=path&rite=seeker";
+  function fix(){
+    var a = d.getElementById("cpp-rite-quiz");
     if (!a) return;
-    var href = a.getAttribute("href") || "";
-    if (!href || href.charAt(0) === "#") return;
-    /* absolute craft URLs */
-    if (href.indexOf("/craft/") === 0) {
-      href = "https://clarity-dawah.fyi" + href;
-    }
-    if (href.indexOf("craft/quiz") < 0 && href.indexOf("craft/tajweed") < 0 && href.indexOf("craft/meme") < 0) return;
+    a.setAttribute("href", QUIZ);
+    a.setAttribute("target", "_self");
+    a.setAttribute("rel", "noopener");
+    a.style.pointerEvents = "auto";
+  }
+  function onClick(ev){
+    var a = ev.target && ev.target.closest && ev.target.closest("#cpp-rite-quiz");
+    if (!a) return;
+    var href = a.getAttribute("href") || QUIZ;
+    if (href.indexOf("/craft/") === 0) href = "https://clarity-dawah.fyi" + href;
+    if (href.indexOf("craft/quiz") < 0) href = QUIZ;
     ev.preventDefault();
-    ev.stopPropagation();
     if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
-    go(href);
+    else ev.stopPropagation();
+    try { w.location.assign(href); } catch(e) { w.location.href = href; }
   }
-
-  function onUnlock(ev){
-    var t = ev.target && ev.target.closest && ev.target.closest("#cpp-unlock-all");
-    if (!t) return;
-    try {
-      if (w.ClarityPathProgress && w.ClarityPathProgress.unlockAll) w.ClarityPathProgress.unlockAll();
-    } catch(e) {}
-    setTimeout(paintRitePills, 30);
-  }
-
-  function boot(){
-    paintRitePills();
-  }
-
-  d.addEventListener("click", onNav, true);
-  d.addEventListener("click", onUnlock, true);
-  [0, 100, 300, 800, 1500, 3000].forEach(function(ms){ setTimeout(boot, ms); });
-  d.addEventListener("clarity:path-stage", function(){ setTimeout(boot, 40); });
-  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot, 60); });
-  d.addEventListener("clarity:path-rite", function(){ setTimeout(boot, 40); });
-
-  /* Observe path actions mutations from path-progress paintPanel */
-  function observe(){
-    var host = d.getElementById("cs-path-progress-host") || d.getElementById("cs-path-rail-card");
-    if (!host || host.__riteObs) return;
-    host.__riteObs = true;
-    if (!w.MutationObserver) return;
-    var t;
-    new MutationObserver(function(){
-      clearTimeout(t);
-      t = setTimeout(paintRitePills, 40);
-    }).observe(host, { childList: true, subtree: true });
-  }
-  setTimeout(observe, 200);
-  d.addEventListener("DOMContentLoaded", observe);
+  d.addEventListener("click", onClick, true);
+  [0, 200, 800, 2000].forEach(function(ms){ setTimeout(fix, ms); });
+  d.addEventListener("clarity:path-stage", function(){ setTimeout(fix, 50); });
+  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(fix, 50); });
 })(window, document);
 </script>
 
