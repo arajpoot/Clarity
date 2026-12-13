@@ -43,8 +43,9 @@
 
 
 
+
 <style id="about-write-topo-css">
-/* Write to Clarity · ported from root suggestion desk pattern · no contain traps · educational only — not a fatwa */
+/* Write to Clarity · Port parity (Send to Clarity) · About tab · educational only — not a fatwa */
 #companion-about-feedback{
   margin: 0 0 1.15rem;
   padding: 1.15rem 1.05rem 1.25rem;
@@ -55,7 +56,6 @@
     linear-gradient(165deg, rgba(11,26,18,.98), rgba(5,12,9,.99));
   color: #e8f0ea;
   font-family: Georgia, "Times New Roman", serif;
-  /* avoid contain:layout — mobile keyboard focus loss */
   isolation: isolate;
   position: relative;
   z-index: 5;
@@ -68,16 +68,21 @@
   color: #c9a227;
 }
 #companion-about-feedback h2{
-  margin: 0 0 .35rem;
+  margin: 0 0 .25rem;
   font-size: 1.25rem;
   color: #f3e6c0;
   font-weight: 600;
 }
 #companion-about-feedback .lead{
-  margin: 0 0 .75rem;
+  margin: 0 0 .55rem;
   font-size: .88rem;
   line-height: 1.5;
   color: #d5e0d8;
+}
+#companion-about-feedback .caf-stamp{
+  margin: 0 0 .65rem;
+  font-size: .72rem;
+  color: #b8c4bc;
 }
 #companion-about-feedback .caf-chips{
   display: flex;
@@ -96,7 +101,8 @@
   font-family: Georgia, serif;
   -webkit-tap-highlight-color: transparent;
 }
-#companion-about-feedback .caf-chip.is-on{
+#companion-about-feedback .caf-chip.is-on,
+#companion-about-feedback .caf-chip.active{
   background: linear-gradient(135deg, rgba(201,162,39,.38), rgba(201,162,39,.12));
   border-color: rgba(201,162,39,.75);
   color: #fff8e7;
@@ -107,49 +113,38 @@
   font-size: .78rem;
   color: #c9a227;
 }
-#companion-about-feedback .caf-field{
-  position: relative;
-  z-index: 6;
-  margin: 0 0 .45rem;
-}
-#companion-about-feedback textarea#caf-message,
-#companion-about-feedback #caf-message{
+#companion-about-feedback .caf-field{ position: relative; z-index: 6; }
+#companion-about-feedback textarea#caf-message{
   display: block !important;
   width: 100% !important;
-  min-height: 9rem !important;
-  max-height: 50vh;
+  min-height: 8.5rem !important;
   box-sizing: border-box !important;
-  margin: 0 !important;
+  margin: 0 0 .35rem !important;
   padding: .75rem .8rem !important;
   border-radius: 12px !important;
   border: 1px solid rgba(201,162,39,.45) !important;
   background: rgba(0,0,0,.42) !important;
   color: #eef5f0 !important;
   caret-color: #e8d5a3 !important;
-  font-size: 16px !important; /* prevent iOS zoom throw */
+  font-size: 16px !important;
   line-height: 1.45 !important;
   font-family: Georgia, "Times New Roman", serif !important;
   resize: vertical !important;
-  opacity: 1 !important;
-  visibility: visible !important;
   pointer-events: auto !important;
   -webkit-user-select: text !important;
   user-select: text !important;
   touch-action: manipulation !important;
-  -webkit-touch-callout: default !important;
   position: relative !important;
   z-index: 7 !important;
 }
 #companion-about-feedback textarea#caf-message:focus{
   outline: 2px solid rgba(201,162,39,.65);
-  outline-offset: 1px;
   border-color: rgba(212,175,55,.85) !important;
 }
-#companion-about-feedback .caf-hint{
-  margin: 0 0 .55rem;
+#companion-about-feedback .caf-meta{
   font-size: .72rem;
   color: #b8c4bc;
-  line-height: 1.4;
+  margin: 0 0 .55rem;
 }
 #companion-about-feedback .caf-actions{
   display: flex;
@@ -166,9 +161,9 @@
   font-size: .78rem;
   cursor: pointer;
   font-family: Georgia, serif;
-  -webkit-tap-highlight-color: transparent;
 }
-#companion-about-feedback .caf-btn.caf-primary{
+#companion-about-feedback .caf-btn.caf-primary,
+#companion-about-feedback .caf-btn.caf-send{
   background: linear-gradient(135deg, rgba(201,162,39,.42), rgba(30,70,55,.55));
   color: #fff8e7;
   border-color: rgba(201,162,39,.7);
@@ -186,52 +181,82 @@
 }
 </style>
 
-<section class="cs-plaque" id="companion-about-feedback" data-upgrade-isolate="1" data-enrichment="write-clarity-root-port-v2">
+<section class="cs-plaque" id="companion-about-feedback" data-upgrade-isolate="1" data-enrichment="write-clarity-port-parity-v1" data-port-owned="write-to-clarity-v1">
   <p class="caf-k">About · feedback desk</p>
   <h2>Write to Clarity</h2>
-  <p class="lead">Suggestions, improvements, or concerns about content. On-device until you choose to copy or mail. Educational only — <strong>not a fatwa</strong> desk.</p>
+  <p class="lead">Suggestions · questions · gentle reports · <strong>not a fatwa desk</strong></p>
+  <p class="caf-stamp">Educational only — not a fatwa · not legal advice · verify with a teacher you trust</p>
 
-  <div class="caf-chips" role="group" aria-label="Feedback type">
-    <button type="button" class="caf-chip is-on" data-caf-type="suggestion" aria-pressed="true">Suggestion</button>
-    <button type="button" class="caf-chip" data-caf-type="improvement" aria-pressed="false">Improvement</button>
-    <button type="button" class="caf-chip" data-caf-type="concern" aria-pressed="false">Concern</button>
-    <button type="button" class="caf-chip" data-caf-type="content" aria-pressed="false">Content accuracy</button>
+  <div class="caf-chips" role="group" aria-label="Message type">
+    <button type="button" class="caf-chip is-on active" data-caf-type="suggestion" aria-pressed="true">Suggestion</button>
+    <button type="button" class="caf-chip" data-caf-type="question" aria-pressed="false">Question</button>
+    <button type="button" class="caf-chip" data-caf-type="bug" aria-pressed="false">Bug / glitch</button>
+    <button type="button" class="caf-chip" data-caf-type="barakah" aria-pressed="false">Barakah note</button>
   </div>
 
   <label class="caf-label" for="caf-message">Your note</label>
   <div class="caf-field">
-    <textarea id="caf-message" name="caf-message" rows="7" maxlength="4000" autocomplete="off" spellcheck="true" enterkeyhint="enter" inputmode="text" placeholder="What would make Clarity clearer or more trustworthy?"></textarea>
+    <textarea id="caf-message" name="caf-message" rows="5" maxlength="2000" autocomplete="off" spellcheck="true" enterkeyhint="enter" inputmode="text" placeholder="Write briefly — what helped, what to improve, or a question about the app (not a personal ruling)."></textarea>
   </div>
-  <p class="caf-hint">Draft stays on this device. Copy or open your mail app when ready. No silent upload.</p>
+  <div class="caf-meta"><span id="caf-count">0 / 2000</span></div>
 
   <div class="caf-actions">
-    <button type="button" class="caf-btn caf-primary" id="caf-send">Save draft on device</button>
-    <button type="button" class="caf-btn" id="caf-copy">Copy note</button>
-    <button type="button" class="caf-btn" id="caf-mail">Open mail app</button>
+    <button type="button" class="caf-btn caf-primary caf-send" id="caf-send">Send to Clarity</button>
+    <button type="button" class="caf-btn" id="caf-copy">Copy</button>
+    <button type="button" class="caf-btn" id="caf-mail">Mail app</button>
   </div>
-  <p class="caf-status" id="caf-status" aria-live="polite"></p>
+  <p class="caf-status" id="caf-status" role="status" aria-live="polite"></p>
   <p class="disc">Adab: specific, kind, source-aware. Prefer a local teacher for rulings.</p>
 </section>
 
 <script id="about-write-clarity-wire-v1">
-/*! Write to Clarity · root suggestion pattern port · focus-safe mobile · educational only — not a fatwa */
+/*! Write to Clarity · Port parity · POST /api/feedback · About · educational only — not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__ABOUT_WRITE_WIRE__ === "20261212W2") return;
-  w.__ABOUT_WRITE_WIRE__ = "20261212W2";
+  if (w.__ABOUT_WRITE_WIRE__ === "20261212W3") return;
+  w.__ABOUT_WRITE_WIRE__ = "20261212W3";
 
-  var KEY = "clarity_about_feedback_v1";
+  var FEEDBACK_TO = "feedback@clarity-dawah.fyi";
+  var FEEDBACK_API = "/api/feedback";
+  var DRAFT_KEY = "clarity.about.writeDraft.v1";
   var type = "suggestion";
   var NL = String.fromCharCode(10);
 
   function $(id){ return d.getElementById(id); }
-  function status(msg){
+  function setStatus(msg){
     var s = $("caf-status");
     if (s) s.textContent = msg || "";
   }
-  function load(){
+  function payload(){
+    var ta = $("caf-message");
+    return {
+      type: type,
+      message: ((ta && ta.value) || "").trim(),
+      room: "about",
+      tab: "about",
+      source: "companion-about",
+      at: new Date().toISOString(),
+      educational_only: true
+    };
+  }
+  function updateCount(){
+    var ta = $("caf-message");
+    var c = $("caf-count");
+    if (!ta || !c) return;
+    c.textContent = (ta.value || "").length + " / 2000";
+  }
+  function setType(t){
+    type = t || "suggestion";
+    d.querySelectorAll("#companion-about-feedback [data-caf-type]").forEach(function(btn){
+      var on = btn.getAttribute("data-caf-type") === type;
+      btn.classList.toggle("is-on", on);
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function loadDraft(){
     try {
-      var raw = w.localStorage && localStorage.getItem(KEY);
+      var raw = w.localStorage && localStorage.getItem(DRAFT_KEY);
       if (!raw) return;
       var o = JSON.parse(raw);
       if (o && typeof o.message === "string") {
@@ -241,118 +266,114 @@
       if (o && o.type) type = o.type;
     } catch(e) {}
   }
-  function setType(t){
-    type = t || "suggestion";
-    d.querySelectorAll("#companion-about-feedback [data-caf-type]").forEach(function(btn){
-      var on = btn.getAttribute("data-caf-type") === type;
-      btn.classList.toggle("is-on", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  }
-  function payload(){
-    var ta = $("caf-message");
-    var msg = ((ta && ta.value) || "").trim();
-    return { v: 2, type: type, message: msg, at: new Date().toISOString(), tab: "about", educational_only: true };
-  }
-  function saveDraft(){
-    var p = payload();
-    if (!p.message) { status("Please write a suggestion first."); return null; }
+  function saveDraftLocal(){
     try {
-      if (w.localStorage) localStorage.setItem(KEY, JSON.stringify(p));
-      status("Draft saved on this device · " + p.type + " · educational only");
-    } catch(e) {
-      status("Could not save on device — try Copy note.");
-    }
-    return p;
+      if (w.localStorage) localStorage.setItem(DRAFT_KEY, JSON.stringify(payload()));
+    } catch(e) {}
   }
-  /* Root pattern: copySuggestion */
+  function sendToClarity(){
+    var p = payload();
+    if (!p.message) {
+      setStatus("Write briefly first.");
+      return;
+    }
+    saveDraftLocal();
+    setStatus("Sending…");
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function(){
+      try { if (ctrl) ctrl.abort(); } catch(e) {}
+    }, 12000);
+    fetch(FEEDBACK_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(p),
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function(r){
+        return r.json().catch(function(){ return { ok: r.ok }; });
+      })
+      .then(function(j){
+        clearTimeout(timer);
+        if (j && j.ok) {
+          setStatus("Received · Jazak Allah khairan. Educational only — not a fatwa.");
+          var ta = $("caf-message");
+          if (ta) ta.value = "";
+          updateCount();
+          try { localStorage.removeItem(DRAFT_KEY); } catch(e) {}
+        } else {
+          setStatus("Could not send directly. Use Copy or Mail app.");
+        }
+      })
+      .catch(function(){
+        clearTimeout(timer);
+        setStatus("Could not send directly. Use Copy or Mail app.");
+      });
+  }
   function copyNote(){
     var p = payload();
-    if (!p.message) { status("Please write a suggestion first."); return; }
-    var full = "Suggestion for Clarity (clarity-dawah.fyi) · " + p.type + ":" + NL + NL + p.message;
-    if (w.navigator && navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(full).then(function(){
-        status("Suggestion copied! You can paste it into an email or message.");
-      }).catch(function(){
-        status("Could not copy automatically. Select and copy the text yourself.");
-      });
-    } else {
-      try {
-        var ta = $("caf-message");
-        ta.focus(); ta.select();
-        d.execCommand("copy");
-        status("Suggestion copied! You can paste it into an email or message.");
-      } catch(e) {
-        status("Could not copy automatically. Select and copy the text yourself.");
-      }
-    }
+    var bodyText = "Clarity app feedback" + NL + "Type: " + type + NL + "Room: about" + NL + NL + (p.message || "");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(bodyText).then(
+        function(){ setStatus("Copied to clipboard."); },
+        function(){ setStatus("Copy failed."); }
+      );
+    } else setStatus("Clipboard unavailable.");
   }
-  /* Root pattern: emailSuggestion via window.open mailto */
   function mailNote(){
     var p = payload();
-    var body = encodeURIComponent("Suggestion for Clarity (clarity-dawah.fyi) · " + p.type + ":" + NL + NL + (p.message || "(write your idea here)"));
-    var href = "mailto:?subject=" + encodeURIComponent("Suggestion for Clarity") + "&body=" + body;
+    var href =
+      "mailto:" + FEEDBACK_TO +
+      "?subject=" + encodeURIComponent("Clarity feedback · " + type) +
+      "&body=" + encodeURIComponent((p.message || "").slice(0, 1800));
     try {
-      w.open(href, "_blank");
-      status("Mail app opening · review before send");
+      w.location.href = href;
+      setStatus("Mail app opened (optional).");
     } catch(e) {
-      status("Mail app blocked — use Copy note instead");
+      setStatus("Mail app blocked — use Copy.");
     }
   }
-  function guardTextarea(ta){
+  function guardTa(ta){
     if (!ta || ta.__cafGuard) return;
     ta.__cafGuard = true;
-    /* stop shell/door handlers from eating focus */
     ["touchstart","touchend","pointerdown","mousedown","click"].forEach(function(evName){
       ta.addEventListener(evName, function(ev){ ev.stopPropagation(); }, true);
-    });
-    ta.addEventListener("focus", function(){
-      status("Writing… draft stays on this device");
     });
   }
   function wire(){
     var root = $("companion-about-feedback");
     var ta = $("caf-message");
     if (!root || !ta) return;
-    if (root.__wired === "W2") return;
-    root.__wired = "W2";
+    if (root.__wired === "W3") return;
+    root.__wired = "W3";
     ta.removeAttribute("disabled");
     ta.removeAttribute("readonly");
-    ta.setAttribute("contenteditable", "false"); /* real textarea */
-    guardTextarea(ta);
-    load();
+    guardTa(ta);
+    loadDraft();
     setType(type);
+    updateCount();
     root.querySelectorAll("[data-caf-type]").forEach(function(btn){
       btn.addEventListener("click", function(ev){
         ev.preventDefault();
         ev.stopPropagation();
         setType(btn.getAttribute("data-caf-type"));
+        saveDraftLocal();
       });
     });
     var send = $("caf-send");
     var copy = $("caf-copy");
     var mail = $("caf-mail");
-    if (send) send.addEventListener("click", function(ev){ ev.preventDefault(); ev.stopPropagation(); saveDraft(); });
+    if (send) send.addEventListener("click", function(ev){ ev.preventDefault(); ev.stopPropagation(); sendToClarity(); });
     if (copy) copy.addEventListener("click", function(ev){ ev.preventDefault(); ev.stopPropagation(); copyNote(); });
     if (mail) mail.addEventListener("click", function(ev){ ev.preventDefault(); ev.stopPropagation(); mailNote(); });
-    /* debounced autosave — do not touch focus */
-    var tmr;
     ta.addEventListener("input", function(){
-      clearTimeout(tmr);
-      tmr = setTimeout(function(){
-        try {
-          var p = payload();
-          if (p.message && w.localStorage) localStorage.setItem(KEY, JSON.stringify(p));
-        } catch(e) {}
-      }, 400);
+      updateCount();
+      saveDraftLocal();
     });
-    status("Ready · tap Your note to write");
+    setStatus("");
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", wire);
   else wire();
-  try {
-    d.addEventListener("clarity:tab-mounted", function(){ setTimeout(wire, 80); });
-  } catch(e) {}
+  try { d.addEventListener("clarity:tab-mounted", function(){ setTimeout(wire, 80); }); } catch(e) {}
 })(window, document);
 </script>
 
