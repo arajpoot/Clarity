@@ -93,6 +93,16 @@ details.tj-tool-panel,#tj-makharij-panel,#tj-lmr-calm-fold{
 #tj-flash-front{min-height:1.5em;color:#f3e6c0;font-weight:700}
 </style>
 
+
+<style id="action-tj-green-css">
+#tj-overall-label, .tj-overall-label { letter-spacing: 0.01em; }
+#tj-overall-label::before { content: none; }
+#tj-rule-detail strong { display: block; margin-bottom: 0.25rem; color: #f3e6c0; }
+#tj-flash-front { min-height: 1.6em; line-height: 1.35; }
+.action-tj-level, .tj-rule-tile, [data-tj-flash] { -webkit-tap-highlight-color: transparent; }
+details > summary { pointer-events: auto !important; cursor: pointer !important; }
+</style>
+
 </head>
 <body data-action-tj-enrich="20261214" data-action-tj-calm="E2" class="cs-rich-tab" data-cs-tab="action" data-action-overhaul="F1">
 
@@ -443,7 +453,7 @@ details.tj-tool-panel,#tj-makharij-panel,#tj-lmr-calm-fold{
  (makhārij → ṣifāt → nūn/mīm sākinah → madd → waqf).
  Check off lessons as you complete them — progress is saved on this device.
  Pair with a teacher when you can for live correction and eventual <em>ijāzah</em>.
- </p><div class="tj-progress-bar" id="tj-overall-progress"><div class="row"><span><strong>Overall progress</strong></span><span id="tj-overall-label">0 / 0 lessons</span></div><div class="track"><div class="fill" id="tj-overall-fill"></div></div></div><div class="lecture-box" style="margin-bottom:1.1rem;"><h3>▶️ Learn Tajweed – the Easy Way (English)</h3><p style="font-size:0.9rem; margin-bottom:0.5rem; color:var(--text-muted);">
+ </p><div class="tj-progress-bar" id="tj-overall-progress"><div class="row"><span><strong>Overall progress </strong></span><span id="tj-overall-label">0 / 0 lessons</span></div><div class="track"><div class="fill" id="tj-overall-fill"></div></div></div><div class="lecture-box" style="margin-bottom:1.1rem;"><h3>▶️ Learn Tajweed – the Easy Way (English)</h3><p style="font-size:0.9rem; margin-bottom:0.5rem; color:var(--text-muted);">
  Understand Al-Quran Academy playlist — clear short lessons for adults.
  </p><div class="cs-yt-slot"><details class="cs-yt-collapse" data-embed-id="tajweed-player"><summary class="cs-yt-summary">▶ Open lecture — tajweed-player</summary><p class="edu">Link this series in studio notes · educational only — not a fatwa.</p></details></div><p class="lecture-note"><a href="https://www.youtube.com/playlist?list=PL62RQxDpIL7UAWIf4ZHOH5aJIt3YHc7rg" target="_blank" rel="noopener">Full English playlist</a>
  · <a href="https://www.youtube.com/watch?v=dyliFOsUPkU" target="_blank" rel="noopener">Lesson 1a · Introduction</a></p></div>
@@ -993,8 +1003,8 @@ details.tj-tool-panel,#tj-makharij-panel,#tj-lmr-calm-fold{
 /*! Action Tajweed E3 · educational only — not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__ACTION_TJ_ENRICH__ === "20261214F1") return;
-  w.__ACTION_TJ_ENRICH__ = "20261214F1";
+  if (w.__ACTION_TJ_ENRICH__ === "20261214TJG") return;
+  w.__ACTION_TJ_ENRICH__ = "20261214TJG";
   var RULES=[
     {id:"ikhfa",level:"seeker",title:"Ikhfāʾ",ar:"إخفاء",tip:"Hide nūn with ghunnah before the 15 letters.",example:"مِن شَرِّ",note:"Verify with a teacher."},
     {id:"idgham",level:"seeker",title:"Idghām",ar:"إدغام",tip:"Merge nūn before ي ن م و or ل ر.",example:"مِن رَّبِّهِمْ",note:"Merge carefully."},
@@ -1022,12 +1032,12 @@ details.tj-tool-panel,#tj-makharij-panel,#tj-lmr-calm-fold{
       grid.appendChild(b);
     });
     var empty=$("tj-rule-empty"); if(empty) empty.style.display=list().length?"none":"block";
-    var lab=$("tj-overall-label"); if(lab) lab.textContent=list().length+" rules · on-device shelf";
+    var lab=$("tj-overall-label"); if(lab) lab.textContent="Overall progress · "+list().length+" rules · on-device shelf";
   }
   function show(id){
     var r=RULES.filter(function(x){return x.id===id})[0]; var det=$("tj-rule-detail");
     if(!r||!det) return; det.hidden=false;
-    det.innerHTML="<strong>"+r.title+" · "+r.ar+"</strong><p class='tj-ar' dir='rtl' lang='ar'>"+(r.example||r.ar)+"</p><p>"+r.tip+"</p><p style='font-size:.72rem;color:#c9a227'>"+r.note+" · Educational only — not a fatwa.</p>";
+    det.innerHTML="<strong>"+r.title+" · "+r.ar+"</strong><p class='tj-ar' dir='rtl' lang='ar' style='margin:.35rem 0'>"+(r.example||r.ar)+"</p><p style='margin:.35rem 0;line-height:1.45'>"+r.tip+"</p><p style='font-size:.72rem;color:#c9a227;margin:.25rem 0 0'>"+r.note+" · Educational only — not a fatwa.</p>";
     d.querySelectorAll(".tj-rule-tile").forEach(function(t){t.classList.toggle("is-on",t.getAttribute("data-rule")===id)});
   }
   function levels(){
