@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-shell-build="CM-COMPANION-SHELL-C1-ISLANDS-SAFE1" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-shell-build="CM-COMPANION-SHELL-C1-CORE-FOLDER1" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <!-- §C1 ISLANDS SAFE1 · tags + isolation only · NO contain on fixed chrome · NO MO loop
   Owner engines preserved · educational only — not a fatwa
@@ -436,6 +436,12 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 }
 </style>
 
+
+<!-- §C1 SHELL CORE SKELETON · banner-parallel shield · GOV-20261213
+  companion-banner-shell isolates banner via iframe.
+  companion-shell-core seals permanent chrome via manifest + audit (rail stays light-DOM for fixed layout).
+  Educational only — not a fatwa
+-->
 </head>
 
 <script>
@@ -500,6 +506,79 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen; geolocation"
   ></iframe>
 </section>
+
+<section class="companion-shell-core" id="companion-shell-core" aria-label="Companion shell core — rail and adhkār" data-authority="federal" data-core-shell="shell-core">
+  <iframe
+    id="companion-core-frame"
+    class="companion-core-frame"
+    title="Clarity companion shell core — door rail and adhkār"
+    src="/companion/core/"
+    loading="eager"
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+</section>
+<style id="cs-core-frame-css">
+/* Banner-parallel core frame · fixed bottom chrome host */
+#companion-shell-core {{
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10050;
+  height: min(200px, 34vh);
+  pointer-events: none;
+  border: 0;
+}}
+#companion-core-frame {{
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  display: block;
+}}
+/* Dual-run: hide light-DOM rail/adhkar when core frame is present to avoid double chrome */
+html.cs-core-frame-on #clarity-door-rail,
+html.cs-core-frame-on #cs-tab-adhkar {{
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}}
+</style>
+<script id="cs-core-frame-bridge">
+/*! Parent bridge for /companion/core/ iframe · educational only — not a fatwa */
+(function(w,d){
+  "use strict";
+  if (w.__CS_CORE_FRAME__==="1") return; w.__CS_CORE_FRAME__="1";
+  try { d.documentElement.classList.add("cs-core-frame-on"); } catch(e){}
+  function openTab(tab){
+    if (!tab) return;
+    try {
+      if (w.ClarityShell && typeof w.ClarityShell.openTab === "function") {
+        w.ClarityShell.openTab(tab); return;
+      }
+    } catch(e){}
+    try {
+      d.dispatchEvent(new CustomEvent("clarity:tab-request", { detail: { tab: tab } }));
+    } catch(e){}
+    try {
+      var u = new URL(w.location.href);
+      u.searchParams.set("tab", tab);
+      w.history.pushState({ tab: tab }, "", u.toString());
+      d.dispatchEvent(new CustomEvent("clarity:tab-request", { detail: { tab: tab } }));
+    } catch(e){}
+  }
+  w.addEventListener("message", function(ev){
+    var data = ev && ev.data;
+    if (!data || data.source !== "clarity-companion-core") return;
+    if (data.type === "clarity:tab-request" && data.tab) openTab(data.tab);
+    if (data.type === "clarity:core-ready") {
+      try { d.documentElement.classList.add("cs-core-frame-on"); } catch(e){}
+    }
+  });
+})(window,document);
+</script>
+
 
 <section class="cs-path" aria-label="Learning path">
   <h2>Path to furnish the grave</h2>
@@ -1299,6 +1378,100 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
   // soft only — limited retries, no perpetual attribute observer
   [100, 600].forEach(function(ms){ setTimeout(boot, ms); });
   d.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot, 80); });
+})(window,document);
+</script>
+
+
+<!-- §C1 SHELL CORE SKELETON · banner-parallel shield · GOV-20261213
+  companion-banner-shell isolates banner via iframe.
+  companion-shell-core seals permanent chrome via manifest + audit (rail stays light-DOM for fixed layout).
+  Educational only — not a fatwa
+-->
+<script type="application/json" id="cs-shell-core-manifest">{"id": "companion-shell-core", "ver": "1", "model": "banner-parallel", "banner_analog": {"banner_shell": "#companion-banner-shell", "banner_frame": "#companion-banner-frame → /companion/banner/", "shell_core": "#companion-shell-core-seal + manifest", "note": "Rail/adhkar stay light-DOM (fixed positioning); banner may iframe — core uses sealed manifest + audit, not iframe"}, "permanent_dom": [{"id": "cs-top-chrome", "role": "top-chrome"}, {"id": "companion-banner-shell", "role": "banner"}, {"id": "cs-mount", "role": "mount"}, {"id": "cs-tab-adhkar", "role": "adhkar"}, {"id": "clarity-door-rail", "role": "door-rail"}], "permanent_js": ["companion-boot-v2.js", "companion-shell-v1.js", "companion-mount-fortify-v1.js", "companion-nav-polish-v1.js", "companion-ux-restore-v1.js", "companion-p4-tab-glory-v1.js"], "permanent_css": ["companion-shell-v1.css", "companion-ux-restore-v1.css", "companion-rail-glory-v1.css", "companion-rail-icons-v2.css", "companion-nav-polish-v1.css", "companion-doors-mobile-v1.css", "companion-p4-tab-glory-v1.css"], "phase_rule": "Never remove permanent_* from shell without dual-run Power Deed + live smoke Map+Adhkār"}</script>
+<section id="companion-shell-core-seal" class="companion-shell-core-seal" data-shell-skeleton="core" data-authority="federal" data-core-shell="shell-core" aria-label="Shell core shield" hidden>
+  <p class="cs-core-seal-text">Shell core · permanent chrome sealed · educational only — not a fatwa</p>
+</section>
+<style id="cs-shell-core-css">
+/* Banner-parallel: structural seal only — no contain on fixed rail/adhkar */
+#companion-shell-core-seal[data-shell-skeleton="core"]{
+  /* reserved for optional visible seal chip; default hidden */
+}
+[data-shell-skeleton-root="1"]{
+  isolation: isolate;
+}
+</style>
+<script id="cs-shell-core-v1">
+/*! Clarity Shell Core · banner-like skeleton for permanent chrome
+ * Does not iframe the rail (fixed nav breaks in frames).
+ * Seals owners via manifest audit — phase strip fails audit if owners missing.
+ */
+(function(w,d){
+  "use strict";
+  if(w.__CS_SHELL_CORE__==="1") return; w.__CS_SHELL_CORE__="1";
+
+  function readManifest(){
+    var el=d.getElementById("cs-shell-core-manifest");
+    if(!el) return null;
+    try{ return JSON.parse(el.textContent||"{}"); }catch(e){ return null; }
+  }
+
+  function headHas(substr){
+    var nodes=d.querySelectorAll("script[src],link[href]");
+    for(var i=0;i<nodes.length;i++){
+      var v=nodes[i].getAttribute("src")||nodes[i].getAttribute("href")||"";
+      if(v.indexOf(substr)!==-1) return true;
+    }
+    return false;
+  }
+
+  function audit(){
+    var m=readManifest()||{};
+    var out={ ok:true, dom:{}, js:{}, css:{}, missing:[] };
+    (m.permanent_dom||[]).forEach(function(item){
+      var el=d.getElementById(item.id);
+      out.dom[item.id]=!!el;
+      if(!el){ out.ok=false; out.missing.push("dom:"+item.id); }
+    });
+    (m.permanent_js||[]).forEach(function(name){
+      var hit=headHas(name);
+      out.js[name]=hit;
+      if(!hit){ out.ok=false; out.missing.push("js:"+name); }
+    });
+    (m.permanent_css||[]).forEach(function(name){
+      var hit=headHas(name);
+      out.css[name]=hit;
+      if(!hit){ out.ok=false; out.missing.push("css:"+name); }
+    });
+    return out;
+  }
+
+  function markRoots(){
+    ["cs-top-chrome","cs-mount","cs-tab-adhkar","clarity-door-rail","companion-banner-shell"].forEach(function(id){
+      var el=d.getElementById(id);
+      if(el){
+        try{
+          el.setAttribute("data-shell-skeleton-root","1");
+          el.setAttribute("data-authority","federal");
+        }catch(e){}
+      }
+    });
+  }
+
+  w.ClarityShellCore=Object.freeze({
+    ver:"1",
+    model:"banner-parallel",
+    manifest:readManifest,
+    audit:audit,
+    /** true only if every permanent DOM + JS + CSS is present */
+    isSealed:function(){ return !!audit().ok; }
+  });
+
+  function boot(){
+    try{ markRoots(); }catch(e){}
+  }
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  setTimeout(boot, 200);
 })(window,document);
 </script>
 
