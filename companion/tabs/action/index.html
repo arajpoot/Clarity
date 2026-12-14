@@ -419,13 +419,28 @@
  </p><div class="cs-yt-slot"><details class="cs-yt-collapse" data-embed-id="tajweed-player"><summary class="cs-yt-summary">▶ Open lecture — tajweed-player</summary><p class="edu">Link this series in studio notes · educational only — not a fatwa.</p></details></div><p class="lecture-note"><a href="https://www.youtube.com/playlist?list=PL62RQxDpIL7UAWIf4ZHOH5aJIt3YHc7rg" target="_blank" rel="noopener">Full English playlist</a>
  · <a href="https://www.youtube.com/watch?v=dyliFOsUPkU" target="_blank" rel="noopener">Lesson 1a · Introduction</a></p></div>
 <div class="card card-tajweed" id="tj-deep-studio" data-studio="tajweed" data-tab-home="action" style="border-top:3px solid var(--gold)">
+  <div id="tj-lmr-host" hidden aria-hidden="true" data-role="lmr-shell-anchor"></div>
   <h2>🎯 Tajweed Deep Studio</h2>
   <p style="font-size:0.92rem;margin-bottom:0.75rem;color:var(--text-muted)">Visual rules, makhārij map, drills and self-check tools — practice with adab, then seek a teacher for correction.</p>
 
   <!-- Rule picture tiles -->
   <h3 style="font-size:1.05rem;color:var(--accent);margin:0.5rem 0 0.45rem">Rule tiles (tap to expand)</h3>
   <div class="tj-rule-grid" id="tj-rule-grid" role="list"></div>
+  <div class="tj-rule-detail" id="tj-rule-detail" hidden></div>
+  <div id="rule-grid" hidden aria-hidden="true"></div>
+
 <p id="tj-rule-empty" class="phase4-empty-rules" style="display:none;font-size:.84rem;opacity:.9">Rule tiles load from the tajweed engine when available. If this stays empty, reopen Action or check the engine script. Educational only.</p>
+
+  <div class="tj-flash-desk" id="tj-flash-desk" data-c1-tj="flash" style="margin:0.75rem 0;padding:0.65rem 0.75rem;border:1px solid rgba(184,146,42,0.28);border-radius:12px;background:rgba(13,79,60,0.06)">
+    <h3 style="font-size:1rem;margin:0 0 0.45rem;color:var(--accent,#b8922a)">Flash cards · rule drill</h3>
+    <p id="tj-flash-front" class="tj-flash-front" style="font-weight:700;min-height:1.4em">Tap next for a rule</p>
+    <div id="tj-flash-tip" class="tj-flash-tip" hidden style="font-size:0.9rem;margin-top:0.4rem"></div>
+    <div class="tj-flash-actions" style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.5rem">
+      <button type="button" class="btn-soft" onclick="try{window.tjFlashNext&&tjFlashNext()}catch(e){}">Next rule</button>
+      <button type="button" class="btn-soft" onclick="try{window.tjFlashReveal&&tjFlashReveal()}catch(e){}">Reveal tip</button>
+    </div>
+  </div>
+
 
   <!-- Makharij mini map -->
   <details class="tj-tool-panel" id="tj-makharij-panel" open>
@@ -1210,9 +1225,107 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
   <script defer src="/craft/assets/craft-tajweed-progress-bridge-v1.js?v=20261109C20TJ"></script>
 <script src="/companion/assets/companion-tajweed-daily-b1.js?v=20261126B1" defer></script>
 
+<script id="companion-action-tj-deep-boot-v1">
+/*! Action · Tajweed Deep Studio boot adapter v1.1
+ * Async mount safe: paints rule tiles if nx engine missed DOMContentLoaded.
+ * Educational only — not a fatwa.
+ */
+(function(w,d){
+  "use strict";
+  if (w.__COMPANION_ACTION_TJ_DEEP_BOOT__) return;
+  w.__COMPANION_ACTION_TJ_DEEP_BOOT__ = true;
+
+  var FALLBACK_RULES = [
+    { id:"makharij", pic:"🗣", name:"Makhārij", ar:"مخارج",
+      detail:"<strong>Makhārij</strong> — exit points of letters. Throat, tongue, lips, teeth.",
+      ex:"ا ح ع خ · ق ك · ت د ط · ف ب م و" },
+    { id:"izhar", pic:"💎", name:"Iẓhār", ar:"إظهار",
+      detail:"<strong>Iẓhār</strong> — clear nūn/tanwīn before ء ه ع ح غ خ.",
+      ex:"مِنْ آمَنَ" },
+    { id:"ikhfa", pic:"🌫", name:"Ikhfāʾ", ar:"إخفاء",
+      detail:"<strong>Ikhfāʾ</strong> — hide nūn/tanwīn with light ghunnah before the 15 letters.",
+      ex:"Soft nasal before ت ث ج د…" },
+    { id:"idgham", pic:"🔗", name:"Idghām", ar:"إدغام",
+      detail:"<strong>Idghām</strong> — merge into ي ن م و (ghunnah) or ل ر.",
+      ex:"مِنْ رَبِّهِمْ" },
+    { id:"iqlab", pic:"🔄", name:"Iqlāb", ar:"إقلاب",
+      detail:"<strong>Iqlāb</strong> — nūn/tanwīn before ب → light mīm + ghunnah.",
+      ex:"مِنْ بَعْدِ" },
+    { id:"qalqalah", pic:"⚡", name:"Qalqalah", ar:"قلقلة",
+      detail:"<strong>Qalqalah</strong> — bounce on ق ط ب ج د when sākin.",
+      ex:"قَدْ أَفْلَحَ" }
+  ];
+
+  function paintFallbackTiles(){
+    var grid = d.getElementById("tj-rule-grid");
+    if (!grid || grid.children.length) return false;
+    grid.innerHTML = FALLBACK_RULES.map(function(r){
+      return '<button type="button" class="tj-rule-tile" data-rule="'+r.id+'" aria-expanded="false">' +
+        '<span class="tj-rule-pic" aria-hidden="true">'+r.pic+'</span>' +
+        '<span class="tj-rule-name">'+r.name+'</span>' +
+        '<span class="tj-rule-ar">'+r.ar+'</span></button>';
+    }).join("");
+    var detail = d.getElementById("tj-rule-detail");
+    grid.querySelectorAll(".tj-rule-tile").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-rule");
+        var r = FALLBACK_RULES.filter(function(x){ return x.id===id; })[0];
+        grid.querySelectorAll(".tj-rule-tile").forEach(function(b){ b.setAttribute("aria-expanded","false"); });
+        btn.setAttribute("aria-expanded","true");
+        if (detail && r) {
+          detail.hidden = false;
+          detail.innerHTML = r.detail + (r.ex ? '<div class="tj-ex">'+r.ex+'</div>' : '');
+        }
+        var front = d.getElementById("tj-flash-front");
+        if (front && r) front.textContent = r.name + " · " + r.ar;
+      });
+    });
+    return true;
+  }
+
+  function syncAlias(){
+    try {
+      var g = d.getElementById("tj-rule-grid");
+      var alias = d.getElementById("rule-grid");
+      if (g && alias) alias.innerHTML = g.innerHTML;
+    } catch (e) {}
+  }
+
+  function emptyGuard(){
+    try {
+      var empty = d.getElementById("tj-rule-empty");
+      var grid = d.getElementById("tj-rule-grid");
+      if (empty && grid) empty.style.display = grid.children.length ? "none" : "block";
+    } catch (e) {}
+  }
+
+  function bootDeep(){
+    try { if (typeof w.renderRuleTiles === "function") w.renderRuleTiles(); } catch (e) {}
+    try { if (typeof w.tjRender === "function") w.tjRender(); } catch (e) {}
+    paintFallbackTiles();
+    syncAlias();
+    emptyGuard();
+  }
+
+  function onMount(){
+    setTimeout(bootDeep, 60);
+    setTimeout(bootDeep, 350);
+    setTimeout(bootDeep, 1100);
+  }
+
+  d.addEventListener("clarity:tab-mounted", onMount);
+  d.addEventListener("clarity:action-ready", onMount);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", onMount);
+  else onMount();
+  w.addEventListener("load", function(){ setTimeout(bootDeep, 200); });
+})(window, document);
+</script>
+
+
 
 
 <script src="/companion/assets/companion-callig-c1.js?v=20261126SEAL" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
