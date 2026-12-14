@@ -1182,66 +1182,7 @@ section.cs-plaque[id^="rp-"] h2,
   <p class="toc-note">Section A is one tabbed path desk. Numbers are study order — not ranks of īmān. Educational only — not a fatwa.</p>
 </nav>
 
-<style id="rp-hierarchy-cats-css">
-/* Hierarchy categories · §C1 · GOV-20261211 · educational only — not a fatwa */
-.rp-cat-zone{contain:layout style;margin:0 0 1.1rem}
-.rp-cat-label{
-  font-family:Georgia,serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
-  color:#c9a227;margin:0 0 .45rem;padding:.2rem 0;border-bottom:1px solid rgba(201,162,39,.25)
-}
-#rp-ladder-toc .toc-grid a[href="#rp-path-curriculum"],
-#rp-ladder-toc .toc-grid a[href="#rp-ilm"]{opacity:.95}
-</style>
-
-
-
-<!-- ===== Section A · Path desk (tabbed merge) · GOV-20261211 ===== -->
-<style id="rp-path-desk-css">
-#rp-path-desk{
-  contain:layout style;
-  margin:0 0 1.15rem;padding:1.1rem 1.05rem 1.2rem;border-radius:18px;
-  border:1.5px solid rgba(201,162,39,.5);
-  background:
-    radial-gradient(ellipse at 18% 0%, rgba(201,162,39,.11), transparent 52%),
-    linear-gradient(165deg, rgba(11,26,18,.97), rgba(5,12,9,.99));
-  color:#e8f0ea;font-family:Georgia,"Times New Roman",serif
-}
-#rp-path-desk .pd-k{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#c9a227;margin:0 0 .2rem}
-#rp-path-desk .pd-t{margin:0 0 .3rem;font-size:1.22rem;color:#f3e6c0;font-weight:600}
-#rp-path-desk .pd-l{margin:0 0 .75rem;font-size:.86rem;line-height:1.5;color:#d5e0d8}
-#rp-path-desk .pd-nav{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .75rem}
-#rp-path-desk .pd-nav button{
-  border:1px solid rgba(201,162,39,.42);background:rgba(0,0,0,.28);color:#e8d5a3;
-  border-radius:999px;padding:.3rem .7rem;font-size:.74rem;cursor:pointer;font-family:Georgia,serif
-}
-#rp-path-desk .pd-nav button[aria-selected="true"]{
-  background:linear-gradient(135deg,rgba(201,162,39,.38),rgba(201,162,39,.14));
-  border-color:rgba(201,162,39,.75);color:#fff8e7
-}
-#rp-path-desk .pd-panel{display:none}
-#rp-path-desk .pd-panel.is-open{display:block}
-#rp-path-desk .pd-panel h3{margin:0 0 .4rem;font-size:1.02rem;color:#f3e6c0}
-#rp-path-desk .pd-panel p{font-size:.86rem;line-height:1.5;color:#d8e2dc}
-#rp-path-desk .pd-map-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.4rem;margin:.5rem 0
-}
-#rp-path-desk .pd-map-item{
-  border:1px solid rgba(201,162,39,.28);border-radius:12px;padding:.55rem .6rem;background:rgba(0,0,0,.18)
-}
-#rp-path-desk .pd-map-item strong{display:block;color:#e8d5a3;font-size:.82rem;margin-bottom:.2rem}
-#rp-path-desk .pd-map-item span{font-size:.78rem;color:#c5d0c8;line-height:1.4}
-#rp-path-desk .rp-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.45rem}
-#rp-path-desk .rp-path-card{
-  border:1px solid rgba(201,162,39,.3);border-radius:12px;padding:.65rem .7rem;background:rgba(0,0,0,.2)
-}
-#rp-path-desk .rp-path-title{margin:0 0 .3rem;font-size:.9rem;color:#f3e6c0;font-weight:650}
-#rp-path-desk .rp-path-body{margin:0;font-size:.8rem;line-height:1.45;color:#d0dbd4}
-#rp-path-desk .pd-status{font-size:.72rem;color:#c9a227;min-height:1em;margin:.45rem 0 0}
-#rp-path-desk .pd-foot{margin:.55rem 0 0;font-size:.68rem;line-height:1.4;color:#b8c4bc;opacity:.9}
-#rp-path-desk .rp-path-syllabus{margin-top:.35rem}
-#rp-path-desk .rpv-hint{font-size:.8rem;color:#c5d0c8}
-</style>
-
+<!-- ladder-ordered -->
 <section class="cs-plaque" id="rp-path-desk"
   data-ladder-step="1"
   data-ladder-category="path"
@@ -1461,151 +1402,7 @@ section.cs-plaque[id^="rp-"] h2,
   <p class="pd-foot">Section A is a study map — not a certificate. Educational only — <strong>not a fatwa</strong>.</p>
 </section>
 
-<script id="rp-path-desk-engine-v1">
-/*! Path desk tabs · Section A merge · GOV-20261211 · educational only — not a fatwa */
-(function (w, d) {
-  "use strict";
-  if (w.__RP_PATH_DESK__ === "20261211A1") return;
-  w.__RP_PATH_DESK__ = "20261211A1";
-  var KEY = "clarity_rp_path_desk_v1";
-  var tabs = ["overview", "doors", "syllabus", "ilm"];
-  function load() {
-    try {
-      var raw = w.localStorage && localStorage.getItem(KEY);
-      if (raw) { var o = JSON.parse(raw); if (o && o.v === 1) return o; }
-    } catch (e) {}
-    return { v: 1, last: "overview" };
-  }
-  function save(o) {
-    try { if (w.localStorage) localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
-  }
-  function open(name) {
-    var root = d.getElementById("rp-path-desk");
-    if (!root) return;
-    if (tabs.indexOf(name) < 0) name = "overview";
-    var bank = load(); bank.last = name; save(bank);
-    root.querySelectorAll("[data-pd-panel]").forEach(function (p) {
-      var on = p.getAttribute("data-pd-panel") === name;
-      p.classList.toggle("is-open", on);
-      if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
-    });
-    root.querySelectorAll("[data-pd]").forEach(function (b) {
-      b.setAttribute("aria-selected", b.getAttribute("data-pd") === name ? "true" : "false");
-    });
-    var st = d.getElementById("rp-path-desk-status");
-    if (st) st.textContent = "Path desk · " + name + " · banked on device";
-  }
-  function wire() {
-    var root = d.getElementById("rp-path-desk");
-    if (!root || root.__wired) return;
-    root.__wired = true;
-    root.querySelectorAll("[data-pd]").forEach(function (btn) {
-      btn.addEventListener("click", function () { open(btn.getAttribute("data-pd")); });
-    });
-    open(load().last || "overview");
-  }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", wire);
-  else wire();
-  try { d.addEventListener("clarity:tab-mounted", function () { setTimeout(wire, 80); }); } catch (e) {}
-  w.clarityPathDesk = { open: open };
-})(window, document);
-</script>
-<script id="reminder-drawer-delegate-v1">
-/*! Shell-safe drawer delegation · path desk + pillars + deep desks · GOV §V1 */
-(function (w, d) {
-  "use strict";
-  if (w.__RP_DRAWER_DELEGATE__ === "1") return;
-  w.__RP_DRAWER_DELEGATE__ = "1";
-
-  function openPath(name) {
-    var root = d.getElementById("rp-path-desk");
-    if (!root) return;
-    root.querySelectorAll("[data-pd-panel]").forEach(function (p) {
-      var on = p.getAttribute("data-pd-panel") === name;
-      p.classList.toggle("is-open", on);
-      if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
-    });
-    root.querySelectorAll("[data-pd]").forEach(function (b) {
-      b.setAttribute("aria-selected", b.getAttribute("data-pd") === name ? "true" : "false");
-    });
-  }
-
-  function openPillar(name) {
-    var root = d.getElementById("rp-arkan-islam");
-    if (!root) return;
-    root.querySelectorAll(".pillar-card").forEach(function (card) {
-      var on = card.getAttribute("data-pillar-section") === name;
-      card.classList.toggle("is-open", on);
-      if (on) card.removeAttribute("hidden"); else card.setAttribute("hidden", "");
-    });
-    root.querySelectorAll("[data-pillar]").forEach(function (b) {
-      b.setAttribute("aria-selected", b.getAttribute("data-pillar") === name ? "true" : "false");
-    });
-  }
-
-  function openDeep(name) {
-    var root = d.getElementById("rp-pillar-deep");
-    if (!root) return;
-    root.querySelectorAll(".pd-desk").forEach(function (desk) {
-      var on = (desk.getAttribute("data-pd-desk") || desk.id || "") === name ||
-        (desk.id === "pd-" + name);
-      desk.classList.toggle("is-open", on);
-      if (on) desk.removeAttribute("hidden"); else desk.setAttribute("hidden", "");
-    });
-  }
-
-  function onClick(ev) {
-    var t = ev.target;
-    if (!t || !t.closest) return;
-    var pd = t.closest("[data-pd]");
-    if (pd && pd.getAttribute("data-pd") && !pd.getAttribute("data-pd-panel")) {
-      openPath(pd.getAttribute("data-pd"));
-      return;
-    }
-    var pillar = t.closest("[data-pillar]");
-    if (pillar && pillar.getAttribute("data-pillar")) {
-      openPillar(pillar.getAttribute("data-pillar"));
-      return;
-    }
-    var deep = t.closest("[data-pd-desk], [data-deep-desk]");
-    if (deep) {
-      openDeep(deep.getAttribute("data-pd-desk") || deep.getAttribute("data-deep-desk") || deep.id);
-      return;
-    }
-  }
-
-  function boot() {
-    var root = d.getElementById("rp-root") || d.querySelector("article[data-cs-tab-body]") || d;
-    if (root && !root.__drawerDel) {
-      root.__drawerDel = true;
-      root.addEventListener("click", onClick, false);
-    }
-    /* ensure one drawer open per group */
-    var desk = d.getElementById("rp-path-desk");
-    if (desk && !desk.querySelector(".pd-panel.is-open")) openPath("overview");
-    var arkan = d.getElementById("rp-arkan-islam");
-    if (arkan && !arkan.querySelector(".pillar-card.is-open")) openPillar("shahadah");
-  }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
-  else boot();
-  setTimeout(boot, 100);
-  setTimeout(boot, 600);
-  d.addEventListener("clarity:tab-mounted", function (ev) {
-    var tab = (ev.detail && ev.detail.tab) || "";
-    if (!tab || tab === "reminder") setTimeout(boot, 80);
-  });
-})(window, document);
-</script>
-
-
-
-
-
-
-
-<div class="rp-cat-zone" data-upgrade-isolate="1">
-  <p class="rp-cat-label">B · Pillars of Islam</p>
-  <section class="cs-plaque cs-ladder-g1" id="rp-arkan-islam"
+<section class="cs-plaque cs-ladder-g1" id="rp-arkan-islam"
   data-notes-section="arkan-islam"
   data-upgrade-isolate="1"
   data-arch-level="1"
@@ -1741,7 +1538,9 @@ section.cs-plaque[id^="rp-"] h2,
 
   <p class="arkan-status" id="arkan-status" aria-live="polite"></p>
   <p class="arkan-foot">Content banked on-device for offline reminder. Optional live āyah refresh uses educational APIs when available. Verify rulings with a qualified teacher. Educational only — <strong>not a fatwa</strong>.</p>
-</section><section class="cs-plaque" id="rp-pillar-deep"
+</section>
+
+<section class="cs-plaque" id="rp-pillar-deep"
   data-notes-section="pillar-deep"
   data-upgrade-isolate="1"
   data-arch-level="1"
@@ -1954,12 +1753,8 @@ section.cs-plaque[id^="rp-"] h2,
   <p class="pd-status" id="pd-status" aria-live="polite"></p>
   <p class="pd-foot">Desks inspired by calm open Islamic toolkits (meaning → evidence → living → questions). Optional āyah refresh uses educational APIs. Content banked on-device. Verify rulings with a qualified teacher. Educational only — <strong>not a fatwa</strong>.</p>
 </section>
-</div>
 
-
-<div class="rp-cat-zone" data-upgrade-isolate="1">
-  <p class="rp-cat-label">C · Revelation &amp; response</p>
-  <section class="cs-plaque cs-ladder-g2" id="rp-commands" data-arch-level="1" data-path-min="seeker" data-ladder-step="6" data-ladder-title="Allah’s Commands to the Believers" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-commands" data-arch-level="1" data-path-min="seeker" data-ladder-step="6" data-ladder-title="Allah’s Commands to the Believers" data-upgrade-isolate="1">
   <span class="rp-chip">L1 · Commands</span>
   <span class="rp-path-align" data-align="seeker">Seeker+ · foundation</span>
 
@@ -1983,7 +1778,9 @@ section.cs-plaque[id^="rp-"] h2,
     <a class="rp-btn soft" id="rp-cmd-link" href="https://quran.com/2/153" target="_blank" rel="noopener">Quran.com</a>
   </div>
   <p class="rp-status" id="rp-cmd-status" aria-live="polite"></p>
-</section><section class="cs-plaque cs-ladder-g2 asma-rich" id="rp-names" data-arch-level="1" data-path-min="seeker" data-asma-enrich="1" data-asma-owner="enrich" data-ladder-step="7" data-ladder-title="Living with the Beautiful Names" data-upgrade-isolate="1">
+</section>
+
+<section class="cs-plaque cs-ladder-g2 asma-rich" id="rp-names" data-arch-level="1" data-path-min="seeker" data-asma-enrich="1" data-asma-owner="enrich" data-ladder-step="7" data-ladder-title="Living with the Beautiful Names" data-upgrade-isolate="1">
   <span class="rp-chip">L1 · Asmāʾ</span>
   <span class="rp-path-align" data-align="seeker">Seeker+ · foundation</span>
 
@@ -2027,7 +1824,9 @@ section.cs-plaque[id^="rp-"] h2,
   </div>
   <p class="rp-status" id="rp-name-status" aria-live="polite"></p>
   <p class="edu-chip">Educational only — not a fatwa · lists and glosses differ among scholars · inspired by clear study layouts; wording is original to Clarity</p>
-</section><section class="cs-plaque cs-ladder-g2" id="rp-verse" data-arch-level="1" data-path-min="seeker" data-ladder-step="8" data-ladder-title="One āyah path · library" data-upgrade-isolate="1">
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-verse" data-arch-level="1" data-path-min="seeker" data-ladder-step="8" data-ladder-title="One āyah path · library" data-upgrade-isolate="1">
   <span class="rp-chip">L1 · Āyah</span>
   <span class="rp-path-align" data-align="seeker">Seeker+ · foundation</span>
 
@@ -2050,7 +1849,9 @@ section.cs-plaque[id^="rp-"] h2,
     <a class="rp-btn soft" id="rp-verse-quran" href="https://quran.com/13/28" target="_blank" rel="noopener">Quran.com</a>
   </div>
   <p class="rp-status" id="rp-verse-status" aria-live="polite"></p>
-</section><section class="cs-plaque cs-ladder-g2" id="rp-samina" data-arch-level="1" data-path-min="seeker" data-ladder-step="9" data-ladder-title="Samiʿnā wa aṭaʿnā" data-upgrade-isolate="1">
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-samina" data-arch-level="1" data-path-min="seeker" data-ladder-step="9" data-ladder-title="Samiʿnā wa aṭaʿnā" data-upgrade-isolate="1">
   <span class="rp-chip">L1 · Hear & obey</span>
   <span class="rp-path-align" data-align="seeker">Seeker+ · foundation</span>
 
@@ -2073,12 +1874,8 @@ section.cs-plaque[id^="rp-"] h2,
   </div>
   <p class="rp-status" id="rp-sam-status" aria-live="polite"></p>
 </section>
-</div>
 
-
-<div class="rp-cat-zone" data-upgrade-isolate="1">
-  <p class="rp-cat-label">D · Prophet ﷺ · Seerah · character</p>
-  <section class="cs-plaque cs-ladder-g2" id="rp-spark" data-arch-level="1" data-path-min="seeker" data-ladder-step="10" data-ladder-title="Prophetic spark · ḥadīth & seerah" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-spark" data-arch-level="1" data-path-min="seeker" data-ladder-step="10" data-ladder-title="Prophetic spark · ḥadīth & seerah" data-upgrade-isolate="1">
   <span class="rp-chip">L1 · Ḥadīth</span>
   <span class="rp-path-align" data-align="seeker">Seeker+ · foundation</span>
 
@@ -2097,7 +1894,9 @@ section.cs-plaque[id^="rp-"] h2,
     <button type="button" class="rp-btn" data-rp="spark-next">Another spark →</button>
     <a class="rp-btn soft" id="rp-spark-link" href="https://sunnah.com/bukhari:6114" target="_blank" rel="noopener">Sunnah.com</a>
   </div>
-</section><section class="cs-plaque cs-ladder-g2" id="rp-pname" data-arch-level="1" data-path-min="seeker" data-ladder-step="11" data-ladder-title="Daily Name of the Prophet ﷺ" data-upgrade-isolate="1">
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-pname" data-arch-level="1" data-path-min="seeker" data-ladder-step="11" data-ladder-title="Daily Name of the Prophet ﷺ" data-upgrade-isolate="1">
   <span class="rp-chip">L1 · Prophet ﷺ</span>
   <span class="rp-path-align" data-align="new_muslim">New Muslim+ · love of the Prophet ﷺ</span>
 
@@ -2114,68 +1913,6 @@ section.cs-plaque[id^="rp-"] h2,
   <p class="rp-meta" id="rp-pname-note">The Praised one — his character was the Qurʾān.</p>
   <div class="rp-row"><button type="button" class="rp-btn" data-rp="pname-next">Another name →</button></div>
 </section>
-<style id="rp-yt-controller-css">
-/* Clarity YT controller · §C1 contain · GOV-20261211 · start collapsed · educational only — not a fatwa */
-.clarity-yt-desk, #rp-tafseer-yt-shelf, #rp-char-tajalliyat{
-  contain:layout style;
-}
-.clarity-yt-desk .rp-yt-shelf-h, .rp-yt-shelf-h{
-  margin:0.35rem 0 0.2rem;font-size:0.88rem;font-weight:650;color:#e8d5a3;
-  font-family:Georgia,"Times New Roman",serif;
-}
-.rp-yt-shelf-note{
-  margin:0 0 0.55rem;font-size:0.75rem;line-height:1.4;color:#b8c4bc;
-}
-details.clarity-embed-fold{
-  margin:0.4rem 0;border-radius:12px;
-  border:1px solid rgba(201,162,39,.34);
-  background:rgba(0,0,0,.2);
-  overflow:hidden;
-}
-details.clarity-embed-fold > summary{
-  list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;
-  gap:0.35rem 0.65rem;padding:0.55rem 0.7rem;
-  color:#f0e6c8;font-family:Georgia,serif;font-size:0.9rem;font-weight:600;
-}
-details.clarity-embed-fold > summary::-webkit-details-marker{display:none}
-details.clarity-embed-fold > summary .yt-sum-hint{
-  margin-left:auto;font-size:0.68rem;font-weight:500;color:#c9a227;
-  border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:0.12rem 0.45rem;
-}
-details.clarity-embed-fold[open] > summary .yt-sum-hint{content:none}
-details.clarity-embed-fold[open] > summary .yt-sum-hint::after{content:none}
-details.clarity-embed-fold[open] > summary .yt-sum-hint{opacity:0.85}
-.clarity-embed-body{padding:0 0.65rem 0.7rem}
-/* Frame only when open — kill prior display:block wars */
-.rp-yt-frame, .cs-yt-frame-box, .clarity-embed-body .rp-yt-frame{
-  position:relative !important;
-  display:none !important;
-  width:100% !important;
-  aspect-ratio:16/9 !important;
-  max-height:min(52vw, 320px) !important;
-  min-height:0 !important;
-  overflow:hidden !important;
-  border-radius:12px !important;
-  background:#0a1218 !important;
-}
-details.clarity-embed-fold[open] .rp-yt-frame,
-details.clarity-embed-fold[open] .cs-yt-frame-box,
-.rp-yt-open.is-yt-loaded .rp-yt-frame,
-.cs-yt-card.is-yt-loaded .cs-yt-frame-box{
-  display:block !important;
-  min-height:180px !important;
-}
-.rp-yt-frame iframe, .cs-yt-frame-box iframe, .clarity-embed-body iframe{
-  position:absolute !important;inset:0 !important;
-  width:100% !important;height:100% !important;
-  border:0 !important;border-radius:12px !important;
-  display:block !important;background:#000 !important;
-}
-/* Hide legacy always-open shells if any remain */
-.rp-yt-open:not(.is-yt-loaded) .rp-yt-frame{display:none !important;min-height:0 !important}
-.edu-chip{font-size:0.72rem;color:#b8c4bc}
-.edu-chip a{color:#e8d5a3}
-</style>
 
 <section class="cs-plaque cs-plaque-glass cs-plaque-rich ts-studio" id="tafseer-studio-card" data-path-min="practicing" data-rrra="reminder" data-visibility="required" data-enrichment="tafseer-studio-css-tabs-v5" data-ladder-step="12" data-ladder-title="Tafsīr studio" data-upgrade-isolate="1">
 <span class="rp-chip">L2 · Tafsīr</span>
@@ -2328,7 +2065,9 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 </div>
 
 <p class="disc">Educational only — not a fatwa. Not a grade of īmān. Verify with Qurʾān, Sunnah, and a local teacher.</p>
-</section><section class="cs-plaque cs-ladder-g2 asma-rich" id="rp-seerah-block" data-arch-level="2" data-path-min="seeker" data-rrra="reminder" data-ladder-step="13" data-ladder-title="Seerah · deep learning" data-upgrade-isolate="1">
+</section>
+
+<section class="cs-plaque cs-ladder-g2 asma-rich" id="rp-seerah-block" data-arch-level="2" data-path-min="seeker" data-rrra="reminder" data-ladder-step="13" data-ladder-title="Seerah · deep learning" data-upgrade-isolate="1">
   <span class="rp-chip">L2 · Sīrah</span>
   <span class="rp-path-align" data-align="seeker">Seeker+ · seerah spark</span>
 
@@ -2351,7 +2090,9 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
   <div class="rp-row" style="margin:.5rem 0">
     <button type="button" class="rp-btn" data-rp="seerah-next">Another moment →</button>
   </div>
-</section><section class="cs-plaque cs-ladder-g2" id="rp-seerah-timeline-card" data-arch-level="2" data-path-min="practicing" data-ladder-step="14" data-ladder-title="Seerah timeline · key milestones" data-upgrade-isolate="1">
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-seerah-timeline-card" data-arch-level="2" data-path-min="practicing" data-ladder-step="14" data-ladder-title="Seerah timeline · key milestones" data-upgrade-isolate="1">
   <span class="rp-chip">L2 · Timeline</span>
   <span class="rp-path-align" data-align="practicing">Daily+ · seerah structure</span>
 
@@ -2373,7 +2114,9 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     <button type="button" class="rp-btn soft" data-rp="seerah-online">↻ Online abstracts</button>
   </div>
   <p class="edu-chip">Local summaries first · online abstracts are encyclopedia extracts, not rulings</p>
-</section><section class="cs-plaque cs-ladder-g2" id="rp-seerah-family" data-arch-level="2" data-path-min="seeker" data-ladder-step="15" data-ladder-title="Lineage · orientation" data-upgrade-isolate="1" data-enrichment="lineage-merge-v1">
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-seerah-family" data-arch-level="2" data-path-min="seeker" data-ladder-step="15" data-ladder-title="Lineage · orientation" data-upgrade-isolate="1" data-enrichment="lineage-merge-v1">
   <span class="rp-chip">L2 · Nasab</span>
   <span class="rp-path-align" data-align="practicing">Daily+ · lineage orientation</span>
 
@@ -2431,7 +2174,9 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 
   <p class="edu-chip">Orientation only — for detailed nasab see classical works (e.g. Ibn Hishām) with a teacher · Educational only — not a fatwa</p>
   <p class="disc" style="font-size:.72rem;margin-top:.35rem">Merged from Action family-tree module into Reminder ladder 15 · Action no longer hosts a duplicate tree.</p>
-</section><section class="cs-plaque cs-ladder-g2" id="rp-prophet-block" data-arch-level="2" data-path-min="practicing" data-ladder-step="16" data-ladder-title="Stories of the Prophets" data-upgrade-isolate="1">
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-prophet-block" data-arch-level="2" data-path-min="practicing" data-ladder-step="16" data-ladder-title="Stories of the Prophets" data-upgrade-isolate="1">
   <span class="rp-chip">L2 · Anbiyāʾ</span>
   <span class="rp-path-align" data-align="practicing">Daily+ · stories of the Prophets</span>
 
@@ -2447,7 +2192,9 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
   <div class="rp-row" style="margin:.5rem 0">
     <button type="button" class="rp-btn" data-rp="prophet-next">Next story →</button>
   </div>
-</section><section class="cs-plaque cs-ladder-g2" id="rp-char" data-arch-level="3" data-path-min="practicing" data-visibility="required" data-has-tajalliyat="1" data-ladder-step="17" data-ladder-title="Prophetic character" data-upgrade-isolate="1">
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-char" data-arch-level="3" data-path-min="practicing" data-visibility="required" data-has-tajalliyat="1" data-ladder-step="17" data-ladder-title="Prophetic character" data-upgrade-isolate="1">
   <span class="rp-chip">L3 · Character</span>
   <span class="rp-path-align" data-align="practicing">Daily+ · character before speech</span>
 
@@ -2498,12 +2245,8 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 
 
 </section>
-</div>
 
-
-<div class="rp-cat-zone" data-upgrade-isolate="1">
-  <p class="rp-cat-label">E · Practice &amp; recall</p>
-  <section data-path-min="seeker" class="cs-plaque cs-plaque-glass" id="fiqh-quiz-card" data-path-min="practicing" data-port="reminder" data-quiz-root="true" data-fetch-scope="quiz-only" data-isolate="true" data-rrra="reminder" data-quiz-restored="1" data-ladder-step="18" data-ladder-title="Sharia IQ & Daily Fiqh" data-upgrade-isolate="1">
+<section data-path-min="seeker" class="cs-plaque cs-plaque-glass" id="fiqh-quiz-card" data-path-min="practicing" data-port="reminder" data-quiz-root="true" data-fetch-scope="quiz-only" data-isolate="true" data-rrra="reminder" data-quiz-restored="1" data-ladder-step="18" data-ladder-title="Sharia IQ & Daily Fiqh" data-upgrade-isolate="1">
   <span class="rp-chip">L4 · Check</span>
   <span class="rp-path-align" data-align="practicing">Daily+ · self-check · not a fatwa</span>
 
@@ -2594,7 +2337,9 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     </div>
     <p class="disc">Educational only — not a fatwa.</p>
   </div>
-</section><section class="cs-plaque" id="reminder-flip-recall" data-path-min="seeker" data-upgrade-isolate="1" data-rrra="reminder" data-arch-level="4" data-ladder-step="19" data-ladder-title="Flip recall · scenery · path">
+</section>
+
+<section class="cs-plaque" id="reminder-flip-recall" data-path-min="seeker" data-upgrade-isolate="1" data-rrra="reminder" data-arch-level="4" data-ladder-step="19" data-ladder-title="Flip recall · scenery · path">
   <p class="rp-chip">L4 · Flip recall · below quiz</p>
   <p class="rp-sec-kicker">Ladder · 19 · educational shelf</p>
 <h2><span class="rp-ladder-num">19</span>🃏 Flip recall · scenery · path</h2>
@@ -2678,7 +2423,9 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     <button type="button" class="rfr-g" data-g="easy">Easy</button>
   </div>
   <p class="disc">Local recall only — not a certificate · not a fatwa · not a grade of īmān</p>
-</section><section class="cs-plaque cs-ladder-g2" id="rp-deepen" data-arch-level="4" data-path-min="seeker" data-ladder-step="20" data-ladder-title="One-minute deepen" data-upgrade-isolate="1">
+</section>
+
+<section class="cs-plaque cs-ladder-g2" id="rp-deepen" data-arch-level="4" data-path-min="seeker" data-ladder-step="20" data-ladder-title="One-minute deepen" data-upgrade-isolate="1">
   <span class="rp-chip">L4 · Iḥsān</span>
   <span class="rp-path-align" data-align="seeker">All paths · one-minute deepen</span>
 
@@ -2713,12 +2460,8 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     <p class="rp-meta" style="text-align:center;margin:0">“And remind, for indeed the reminder benefits the believers.” — <a href="https://quran.com/51/55" target="_blank" rel="noopener">Qurʾān 51:55</a></p>
   </div>
 </section>
-</div>
 
-
-<div class="rp-cat-zone" data-upgrade-isolate="1">
-  <p class="rp-cat-label">F · Doors &amp; sources</p>
-  <section class="cs-plaque cs-ladder-g2" id="rp-craft" data-arch-level="5" data-path-min="practicing" data-ladder-step="21" data-ladder-title="Study doors · Craft room" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-craft" data-arch-level="5" data-path-min="practicing" data-ladder-step="21" data-ladder-title="Study doors · Craft room" data-upgrade-isolate="1">
   <span class="rp-chip">L5 · Tools</span>
   <span class="rp-path-align" data-align="practicing">Daily & Daʿī · craft doors</span>
 
@@ -2735,7 +2478,9 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     <a class="rp-bridge" href="/craft/calligraphy/"><strong>✒️ Calligraphy</strong><span>One letter or basmala</span><em>Open →</em></a>
     <a class="rp-bridge" href="/craft/tajweed/"><strong>🔤 Tajweed</strong><span>Deep studio · path</span><em>Open →</em></a>
   </div>
-</section><section class="cs-plaque cs-plaque-deep" id="rp-sources" data-enrichment="arch" data-path-min="dai" data-ladder-step="22" data-ladder-title="Deepen your study" data-upgrade-isolate="1">
+</section>
+
+<section class="cs-plaque cs-plaque-deep" id="rp-sources" data-enrichment="arch" data-path-min="dai" data-ladder-step="22" data-ladder-title="Deepen your study" data-upgrade-isolate="1">
   <span class="rp-chip">Trust · Sources</span>
   <span class="rp-path-align" data-align="dai">Daʿī+ · verify sources</span>
 
@@ -2755,6 +2500,303 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
   </div>
   <p class="rp-meta" style="margin-top:0.75rem">Last reviewed for this shelf · educational UI · not a fatwa · prefer a local teacher for rulings.</p>
 </section>
+
+
+<style id="rp-hierarchy-cats-css">
+/* Hierarchy categories · §C1 · GOV-20261211 · educational only — not a fatwa */
+.rp-cat-zone{contain:layout style;margin:0 0 1.1rem}
+.rp-cat-label{
+  font-family:Georgia,serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  color:#c9a227;margin:0 0 .45rem;padding:.2rem 0;border-bottom:1px solid rgba(201,162,39,.25)
+}
+#rp-ladder-toc .toc-grid a[href="#rp-path-curriculum"],
+#rp-ladder-toc .toc-grid a[href="#rp-ilm"]{opacity:.95}
+</style>
+
+
+
+<!-- ===== Section A · Path desk (tabbed merge) · GOV-20261211 ===== -->
+<style id="rp-path-desk-css">
+#rp-path-desk{
+  contain:layout style;
+  margin:0 0 1.15rem;padding:1.1rem 1.05rem 1.2rem;border-radius:18px;
+  border:1.5px solid rgba(201,162,39,.5);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(201,162,39,.11), transparent 52%),
+    linear-gradient(165deg, rgba(11,26,18,.97), rgba(5,12,9,.99));
+  color:#e8f0ea;font-family:Georgia,"Times New Roman",serif
+}
+#rp-path-desk .pd-k{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#c9a227;margin:0 0 .2rem}
+#rp-path-desk .pd-t{margin:0 0 .3rem;font-size:1.22rem;color:#f3e6c0;font-weight:600}
+#rp-path-desk .pd-l{margin:0 0 .75rem;font-size:.86rem;line-height:1.5;color:#d5e0d8}
+#rp-path-desk .pd-nav{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .75rem}
+#rp-path-desk .pd-nav button{
+  border:1px solid rgba(201,162,39,.42);background:rgba(0,0,0,.28);color:#e8d5a3;
+  border-radius:999px;padding:.3rem .7rem;font-size:.74rem;cursor:pointer;font-family:Georgia,serif
+}
+#rp-path-desk .pd-nav button[aria-selected="true"]{
+  background:linear-gradient(135deg,rgba(201,162,39,.38),rgba(201,162,39,.14));
+  border-color:rgba(201,162,39,.75);color:#fff8e7
+}
+#rp-path-desk .pd-panel{display:none}
+#rp-path-desk .pd-panel.is-open{display:block}
+#rp-path-desk .pd-panel h3{margin:0 0 .4rem;font-size:1.02rem;color:#f3e6c0}
+#rp-path-desk .pd-panel p{font-size:.86rem;line-height:1.5;color:#d8e2dc}
+#rp-path-desk .pd-map-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.4rem;margin:.5rem 0
+}
+#rp-path-desk .pd-map-item{
+  border:1px solid rgba(201,162,39,.28);border-radius:12px;padding:.55rem .6rem;background:rgba(0,0,0,.18)
+}
+#rp-path-desk .pd-map-item strong{display:block;color:#e8d5a3;font-size:.82rem;margin-bottom:.2rem}
+#rp-path-desk .pd-map-item span{font-size:.78rem;color:#c5d0c8;line-height:1.4}
+#rp-path-desk .rp-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.45rem}
+#rp-path-desk .rp-path-card{
+  border:1px solid rgba(201,162,39,.3);border-radius:12px;padding:.65rem .7rem;background:rgba(0,0,0,.2)
+}
+#rp-path-desk .rp-path-title{margin:0 0 .3rem;font-size:.9rem;color:#f3e6c0;font-weight:650}
+#rp-path-desk .rp-path-body{margin:0;font-size:.8rem;line-height:1.45;color:#d0dbd4}
+#rp-path-desk .pd-status{font-size:.72rem;color:#c9a227;min-height:1em;margin:.45rem 0 0}
+#rp-path-desk .pd-foot{margin:.55rem 0 0;font-size:.68rem;line-height:1.4;color:#b8c4bc;opacity:.9}
+#rp-path-desk .rp-path-syllabus{margin-top:.35rem}
+#rp-path-desk .rpv-hint{font-size:.8rem;color:#c5d0c8}
+</style>
+
+
+
+<script id="rp-path-desk-engine-v1">
+/*! Path desk tabs · Section A merge · GOV-20261211 · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__RP_PATH_DESK__ === "20261211A1") return;
+  w.__RP_PATH_DESK__ = "20261211A1";
+  var KEY = "clarity_rp_path_desk_v1";
+  var tabs = ["overview", "doors", "syllabus", "ilm"];
+  function load() {
+    try {
+      var raw = w.localStorage && localStorage.getItem(KEY);
+      if (raw) { var o = JSON.parse(raw); if (o && o.v === 1) return o; }
+    } catch (e) {}
+    return { v: 1, last: "overview" };
+  }
+  function save(o) {
+    try { if (w.localStorage) localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function open(name) {
+    var root = d.getElementById("rp-path-desk");
+    if (!root) return;
+    if (tabs.indexOf(name) < 0) name = "overview";
+    var bank = load(); bank.last = name; save(bank);
+    root.querySelectorAll("[data-pd-panel]").forEach(function (p) {
+      var on = p.getAttribute("data-pd-panel") === name;
+      p.classList.toggle("is-open", on);
+      if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
+    });
+    root.querySelectorAll("[data-pd]").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-pd") === name ? "true" : "false");
+    });
+    var st = d.getElementById("rp-path-desk-status");
+    if (st) st.textContent = "Path desk · " + name + " · banked on device";
+  }
+  function wire() {
+    var root = d.getElementById("rp-path-desk");
+    if (!root || root.__wired) return;
+    root.__wired = true;
+    root.querySelectorAll("[data-pd]").forEach(function (btn) {
+      btn.addEventListener("click", function () { open(btn.getAttribute("data-pd")); });
+    });
+    open(load().last || "overview");
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", wire);
+  else wire();
+  try { d.addEventListener("clarity:tab-mounted", function () { setTimeout(wire, 80); }); } catch (e) {}
+  w.clarityPathDesk = { open: open };
+})(window, document);
+</script>
+<script id="reminder-drawer-delegate-v1">
+/*! Shell-safe drawer delegation · path desk + pillars + deep desks · GOV §V1 */
+(function (w, d) {
+  "use strict";
+  if (w.__RP_DRAWER_DELEGATE__ === "1") return;
+  w.__RP_DRAWER_DELEGATE__ = "1";
+
+  function openPath(name) {
+    var root = d.getElementById("rp-path-desk");
+    if (!root) return;
+    root.querySelectorAll("[data-pd-panel]").forEach(function (p) {
+      var on = p.getAttribute("data-pd-panel") === name;
+      p.classList.toggle("is-open", on);
+      if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
+    });
+    root.querySelectorAll("[data-pd]").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-pd") === name ? "true" : "false");
+    });
+  }
+
+  function openPillar(name) {
+    var root = d.getElementById("rp-arkan-islam");
+    if (!root) return;
+    root.querySelectorAll(".pillar-card").forEach(function (card) {
+      var on = card.getAttribute("data-pillar-section") === name;
+      card.classList.toggle("is-open", on);
+      if (on) card.removeAttribute("hidden"); else card.setAttribute("hidden", "");
+    });
+    root.querySelectorAll("[data-pillar]").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-pillar") === name ? "true" : "false");
+    });
+  }
+
+  function openDeep(name) {
+    var root = d.getElementById("rp-pillar-deep");
+    if (!root) return;
+    root.querySelectorAll(".pd-desk").forEach(function (desk) {
+      var on = (desk.getAttribute("data-pd-desk") || desk.id || "") === name ||
+        (desk.id === "pd-" + name);
+      desk.classList.toggle("is-open", on);
+      if (on) desk.removeAttribute("hidden"); else desk.setAttribute("hidden", "");
+    });
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var pd = t.closest("[data-pd]");
+    if (pd && pd.getAttribute("data-pd") && !pd.getAttribute("data-pd-panel")) {
+      openPath(pd.getAttribute("data-pd"));
+      return;
+    }
+    var pillar = t.closest("[data-pillar]");
+    if (pillar && pillar.getAttribute("data-pillar")) {
+      openPillar(pillar.getAttribute("data-pillar"));
+      return;
+    }
+    var deep = t.closest("[data-pd-desk], [data-deep-desk]");
+    if (deep) {
+      openDeep(deep.getAttribute("data-pd-desk") || deep.getAttribute("data-deep-desk") || deep.id);
+      return;
+    }
+  }
+
+  function boot() {
+    var root = d.getElementById("rp-root") || d.querySelector("article[data-cs-tab-body]") || d;
+    if (root && !root.__drawerDel) {
+      root.__drawerDel = true;
+      root.addEventListener("click", onClick, false);
+    }
+    /* ensure one drawer open per group */
+    var desk = d.getElementById("rp-path-desk");
+    if (desk && !desk.querySelector(".pd-panel.is-open")) openPath("overview");
+    var arkan = d.getElementById("rp-arkan-islam");
+    if (arkan && !arkan.querySelector(".pillar-card.is-open")) openPillar("shahadah");
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  setTimeout(boot, 100);
+  setTimeout(boot, 600);
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = (ev.detail && ev.detail.tab) || "";
+    if (!tab || tab === "reminder") setTimeout(boot, 80);
+  });
+})(window, document);
+</script>
+
+
+
+
+
+
+
+<div class="rp-cat-zone" data-upgrade-isolate="1">
+  <p class="rp-cat-label">B · Pillars of Islam</p>
+  
+</div>
+
+
+<div class="rp-cat-zone" data-upgrade-isolate="1">
+  <p class="rp-cat-label">C · Revelation &amp; response</p>
+  
+</div>
+
+
+<div class="rp-cat-zone" data-upgrade-isolate="1">
+  <p class="rp-cat-label">D · Prophet ﷺ · Seerah · character</p>
+  
+<style id="rp-yt-controller-css">
+/* Clarity YT controller · §C1 contain · GOV-20261211 · start collapsed · educational only — not a fatwa */
+.clarity-yt-desk, #rp-tafseer-yt-shelf, #rp-char-tajalliyat{
+  contain:layout style;
+}
+.clarity-yt-desk .rp-yt-shelf-h, .rp-yt-shelf-h{
+  margin:0.35rem 0 0.2rem;font-size:0.88rem;font-weight:650;color:#e8d5a3;
+  font-family:Georgia,"Times New Roman",serif;
+}
+.rp-yt-shelf-note{
+  margin:0 0 0.55rem;font-size:0.75rem;line-height:1.4;color:#b8c4bc;
+}
+details.clarity-embed-fold{
+  margin:0.4rem 0;border-radius:12px;
+  border:1px solid rgba(201,162,39,.34);
+  background:rgba(0,0,0,.2);
+  overflow:hidden;
+}
+details.clarity-embed-fold > summary{
+  list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;
+  gap:0.35rem 0.65rem;padding:0.55rem 0.7rem;
+  color:#f0e6c8;font-family:Georgia,serif;font-size:0.9rem;font-weight:600;
+}
+details.clarity-embed-fold > summary::-webkit-details-marker{display:none}
+details.clarity-embed-fold > summary .yt-sum-hint{
+  margin-left:auto;font-size:0.68rem;font-weight:500;color:#c9a227;
+  border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:0.12rem 0.45rem;
+}
+details.clarity-embed-fold[open] > summary .yt-sum-hint{content:none}
+details.clarity-embed-fold[open] > summary .yt-sum-hint::after{content:none}
+details.clarity-embed-fold[open] > summary .yt-sum-hint{opacity:0.85}
+.clarity-embed-body{padding:0 0.65rem 0.7rem}
+/* Frame only when open — kill prior display:block wars */
+.rp-yt-frame, .cs-yt-frame-box, .clarity-embed-body .rp-yt-frame{
+  position:relative !important;
+  display:none !important;
+  width:100% !important;
+  aspect-ratio:16/9 !important;
+  max-height:min(52vw, 320px) !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+  border-radius:12px !important;
+  background:#0a1218 !important;
+}
+details.clarity-embed-fold[open] .rp-yt-frame,
+details.clarity-embed-fold[open] .cs-yt-frame-box,
+.rp-yt-open.is-yt-loaded .rp-yt-frame,
+.cs-yt-card.is-yt-loaded .cs-yt-frame-box{
+  display:block !important;
+  min-height:180px !important;
+}
+.rp-yt-frame iframe, .cs-yt-frame-box iframe, .clarity-embed-body iframe{
+  position:absolute !important;inset:0 !important;
+  width:100% !important;height:100% !important;
+  border:0 !important;border-radius:12px !important;
+  display:block !important;background:#000 !important;
+}
+/* Hide legacy always-open shells if any remain */
+.rp-yt-open:not(.is-yt-loaded) .rp-yt-frame{display:none !important;min-height:0 !important}
+.edu-chip{font-size:0.72rem;color:#b8c4bc}
+.edu-chip a{color:#e8d5a3}
+</style>
+
+
+</div>
+
+
+<div class="rp-cat-zone" data-upgrade-isolate="1">
+  <p class="rp-cat-label">E · Practice &amp; recall</p>
+  
+</div>
+
+
+<div class="rp-cat-zone" data-upgrade-isolate="1">
+  <p class="rp-cat-label">F · Doors &amp; sources</p>
+  
 </div>
 
 
