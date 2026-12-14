@@ -65,72 +65,75 @@
   <link rel="stylesheet" href="/companion/assets/companion-hajj-ihram-panel-v1.css?v=20261126H">
   <link rel="stylesheet" href="/companion/assets/companion-hajj-steps-v1.css?v=20261126H2SS">
 
+
 <style id="action-tj-enrich-css">
-/*! Action Tajweed Deep Studio enrich · isolated · educational only — not a fatwa */
+/*! Action Tajweed Deep Studio · calm · educational only — not a fatwa */
+#tj-deep-studio, .tj-deep-studio {
+  isolation: isolate;
+  margin: 0.75rem 0 1.1rem;
+  padding: 0.85rem 0.9rem 1rem;
+  border-radius: 16px;
+  border: 1.5px solid rgba(201,162,39,.4);
+  background: linear-gradient(165deg, rgba(11,26,18,.97), rgba(5,12,9,.99));
+  color: #e8f0ea;
+  font-family: Georgia, "Times New Roman", serif;
+  contain: content;
+}
+#tj-deep-studio h2, .tj-deep-studio h2 { color: #f3e6c0; margin: 0 0 0.4rem; font-size: 1.2rem; }
+#tj-deep-studio h3 { color: #c9a227; font-size: 0.95rem; margin: 0.65rem 0 0.4rem; }
 #tj-rule-grid, .tj-rule-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 0.45rem;
-  margin: 0.35rem 0 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 0.4rem;
+  margin: 0.35rem 0 0.65rem;
 }
 .tj-rule-tile {
-  border: 1px solid rgba(201,162,39,.4);
+  border: 1px solid rgba(201,162,39,.38);
   border-radius: 12px;
-  padding: 0.55rem 0.6rem;
-  background: linear-gradient(165deg, rgba(18,36,28,.75), rgba(6,12,10,.95));
+  padding: 0.5rem 0.55rem;
+  background: rgba(0,0,0,.28);
   color: #e8d5a3;
   cursor: pointer;
   text-align: left;
-  font-family: Georgia, "Times New Roman", serif;
-  min-height: 3.2rem;
+  font-family: Georgia, serif;
 }
-.tj-rule-tile strong { display: block; color: #f3e6c0; font-size: 0.88rem; }
-.tj-rule-tile span { display: block; font-size: 0.72rem; color: #b8c9be; margin-top: 0.2rem; }
-.tj-rule-tile.is-on {
-  border-color: rgba(212,175,55,.85);
-  box-shadow: 0 0 0 1px rgba(212,175,55,.3);
-}
+.tj-rule-tile strong { display:block; color:#f3e6c0; font-size:0.86rem; }
+.tj-rule-tile span { display:block; font-size:0.7rem; color:#b8c9be; margin-top:0.15rem; }
+.tj-rule-tile.is-on { border-color: rgba(212,175,55,.85); background: rgba(30,70,55,.45); }
 #tj-rule-detail:not([hidden]) {
-  display: block;
-  margin: 0.5rem 0 0.85rem;
-  padding: 0.75rem 0.85rem;
-  border-radius: 14px;
-  border: 1px solid rgba(201,162,39,.45);
-  background: rgba(0,0,0,.32);
-  color: #e8f0ea;
-  font-family: Georgia, serif;
+  display:block; margin:0.45rem 0 0.75rem; padding:0.7rem 0.8rem;
+  border-radius:12px; border:1px solid rgba(201,162,39,.4); background:rgba(0,0,0,.3);
 }
-#tj-rule-detail .tj-ar {
-  font-size: 1.35rem;
-  direction: rtl;
-  text-align: right;
-  margin: 0.35rem 0;
-  color: #f7f0dd;
-}
-#tj-rule-detail .tj-ref { font-size: 0.72rem; color: #c9a227; }
-.action-tj-levels {
-  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0 0.75rem;
-}
+#tj-rule-detail .tj-ar { font-size:1.25rem; direction:rtl; text-align:right; margin:0.3rem 0; color:#f7f0dd; }
+#tj-rule-detail .tj-ref { font-size:0.7rem; color:#c9a227; }
+.action-tj-levels { display:flex; flex-wrap:wrap; gap:0.3rem; margin:0.4rem 0 0.55rem; }
 .action-tj-level {
-  border: 1px solid rgba(201,162,39,.4);
-  border-radius: 999px;
-  padding: 0.28rem 0.7rem;
-  background: rgba(0,0,0,.28);
-  color: #e8d5a3;
-  font-size: 0.74rem;
-  cursor: pointer;
-  font-family: Georgia, serif;
+  border:1px solid rgba(201,162,39,.35); border-radius:999px; padding:0.25rem 0.65rem;
+  background:rgba(0,0,0,.25); color:#e8d5a3; font-size:0.72rem; cursor:pointer; font-family:Georgia,serif;
 }
 .action-tj-level.is-on {
-  background: linear-gradient(135deg, rgba(201,162,39,.35), rgba(30,70,55,.5));
-  color: #fff8e7;
-  border-color: rgba(212,175,55,.75);
+  background:linear-gradient(135deg,rgba(201,162,39,.32),rgba(30,70,55,.5));
+  color:#fff8e7; border-color:rgba(212,175,55,.7);
 }
-[data-cs-dup="1"] { display: none !important; }
+.tj-flash-desk {
+  margin:0.55rem 0 !important; padding:0.55rem 0.65rem !important;
+  border-radius:12px !important; border:1px solid rgba(201,162,39,.3) !important;
+  background:rgba(0,0,0,.22) !important;
+}
+[data-cs-dup="1"] { display:none !important; }
+#tj-rule-empty { font-size:0.78rem !important; opacity:0.85; }
+#tj-deep-studio .btn-soft, #tj-deep-studio button.btn-soft {
+  border:1px solid rgba(201,162,39,.4); border-radius:999px; padding:0.28rem 0.7rem;
+  background:rgba(0,0,0,.3); color:#e8d5a3; font-size:0.78rem; cursor:pointer;
+}
+.action-tj-craft-note { margin:0.5rem 0 0; font-size:0.72rem; color:#a8b5ad; }
+#tj-lmr-calm-fold { margin:0.65rem 0; }
+#tj-lmr-calm-fold > summary { cursor:pointer; color:#e8d5a3; font-weight:700; font-size:0.88rem; }
 </style>
 
+
 </head>
-<body data-action-tj-enrich="20261214" class="cs-rich-tab" data-cs-tab="action">
+<body data-action-tj-enrich="20261214" data-action-tj-calm="E2" class="cs-rich-tab" data-cs-tab="action">
 
 <script id="cs-tab-authority-action" data-tab-authority="1" data-contract-gap-fill="20261212G">
 /*! Tab authority · action · contract gap fill · GOV §S1 · educational only — not a fatwa */
@@ -494,21 +497,21 @@
   <div class="tj-rule-detail" id="tj-rule-detail" hidden></div>
   <div id="rule-grid" hidden aria-hidden="true"></div>
 
-<p id="tj-rule-empty" class="phase4-empty-rules" style="display:none;font-size:.84rem;opacity:.9">Rule tiles load from the tajweed engine when available. If this stays empty, reopen Action or check the engine script. Educational only.</p>
+<p id="tj-rule-empty" class="phase4-empty-rules" style="display:none;font-size:.84rem;opacity:.9">Rules load on this device. Educational only — not a fatwa.</p>
 
   <div class="tj-flash-desk" id="tj-flash-desk" data-c1-tj="flash" style="margin:0.75rem 0;padding:0.65rem 0.75rem;border:1px solid rgba(184,146,42,0.28);border-radius:12px;background:rgba(13,79,60,0.06)">
     <h3 style="font-size:1rem;margin:0 0 0.45rem;color:var(--accent,#b8922a)">Flash cards · rule drill</h3>
     <p id="tj-flash-front" class="tj-flash-front" style="font-weight:700;min-height:1.4em">Tap next for a rule</p>
     <div id="tj-flash-tip" class="tj-flash-tip" hidden style="font-size:0.9rem;margin-top:0.4rem"></div>
     <div class="tj-flash-actions" style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.5rem">
-      <button type="button" class="btn-soft" onclick="try{window.tjFlashNext&&tjFlashNext()}catch(e){}">Next rule</button>
-      <button type="button" class="btn-soft" onclick="try{window.tjFlashReveal&&tjFlashReveal()}catch(e){}">Reveal tip</button>
+      <button type="button" class="btn-soft" data-tj-flash="next">Next rule</button>
+      <button type="button" class="btn-soft" data-tj-flash="reveal">Reveal tip</button>
     </div>
   </div>
 
 
   <!-- Makharij mini map -->
-  <details class="tj-tool-panel" id="tj-makharij-panel" open>
+  <details class="tj-tool-panel" id="tj-makharij-panel">
     <summary>🗺 Makhārij map — where letters are born</summary>
     <div class="tj-makharij-wrap">
       <svg viewBox="0 0 360 220" class="tj-makharij-svg" aria-label="Simplified articulation map">
@@ -546,7 +549,7 @@
   </details>
 
   <!-- Practice tools -->
-  <details class="tj-tool-panel" id="tj-lmr-panel" open>
+  <details class="tj-tool-panel" id="tj-lmr-panel">
     <summary>🎧 Listen · Match · Record (working practice loop)</summary>
     <div class="tj-practice-loop" id="tj-lmr">
       <p class="tj-tool-hint" style="margin-bottom:0.55rem">Practice a full āyah <em>or</em> a tajweed rule with master audio (Ḥuṣarī via EveryAyah · text via AlQuran.cloud). Whisper, record, then get an on-device alignment score. Nothing is uploaded.</p>
@@ -1022,12 +1025,13 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
 </div><div id="life-results"></div></div>
 
 
+
 <script id="action-tj-enrich-v1">
-/*! Tajweed Deep Studio enrich · on-device rule bank · Action tab · educational only — not a fatwa */
+/*! Tajweed Deep Studio · calm enrich E2 · Action · educational only — not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__ACTION_TJ_ENRICH__ === "20261214E1") return;
-  w.__ACTION_TJ_ENRICH__ = "20261214E1";
+  if (w.__ACTION_TJ_ENRICH__ === "20261214E2") return;
+  w.__ACTION_TJ_ENRICH__ = "20261214E2";
 
   var RULES = [
     {id:"ikhfa", level:"seeker", title:"Ikhfāʾ", ar:"إخفاء", tip:"Noon sākinah or tanwīn before the 15 letters — hide the nūn with ghunnah.", example:"مِن شَرِّ", note:"Educational rule card — verify with a teacher."},
@@ -1041,9 +1045,8 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
     {id:"makhraj_throat", level:"daily", title:"Makhraj · throat", ar:"مخرج الحلق", tip:"ء ه from deepest throat; ع ح mid; غ خ nearest mouth.", example:"الْحَمْدُ", note:"Map with the studio diagram."},
     {id:"ra_tafkhim", level:"daily", title:"Rāʾ tafkhīm / tarqīq", ar:"راء", tip:"Heavy rāʾ with fatḥah/ḍammah; light with kasrah (with known exceptions).", example:"رَبِّ", note:"Exceptions need a teacher."},
     {id:"lam_allah", level:"dai", title:"Lām of Allāh", ar:"لام الله", tip:"Heavy after fatḥah/ḍammah; light after kasrah.", example:"اللَّهَ / بِسْمِ اللَّهِ", note:"Listen to a careful qārī."},
-    {id:"waqf", level:"dai", title:"Waqf basics", ar:"وقف", tip:"Stop on a silent letter; drop tanwīn to single fatḥah-alif where written.", example:"عَلِيمًا → عَلِيمَا", note:"Do not invent stops that change meaning."}
+    {id:"waqf", level:"dai", title:"Waqf basics", ar:"وقف", tip:"Stop on a silent letter; drop tanwīn carefully where written.", example:"عَلِيمًا", note:"Do not invent stops that change meaning."}
   ];
-
   var level = "all";
   var flashIdx = 0;
 
@@ -1052,7 +1055,6 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
     if (level === "all") return RULES.slice();
     return RULES.filter(function(r){ return r.level === level; });
   }
-
   function paintGrid(){
     var grid = $("tj-rule-grid");
     var empty = $("tj-rule-empty");
@@ -1064,26 +1066,22 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
       b.type = "button";
       b.className = "tj-rule-tile";
       b.setAttribute("data-rule", r.id);
-      b.setAttribute("role", "listitem");
       b.innerHTML = "<strong>" + r.title + "</strong><span>" + r.ar + " · " + r.level + "</span>";
       b.addEventListener("click", function(){ showRule(r.id); });
       grid.appendChild(b);
     });
     if (empty) empty.style.display = list.length ? "none" : "block";
-    // progress
     var label = $("tj-overall-label");
+    if (label) label.textContent = list.length + " rules · on-device shelf";
     var fill = $("tj-overall-fill");
-    if (label) label.textContent = list.length + " rules on this shelf · on-device";
-    if (fill) fill.style.width = Math.min(100, list.length * 8) + "%";
+    if (fill) fill.style.width = Math.min(100, 12 + list.length * 7) + "%";
   }
-
   function showRule(id){
     var r = RULES.filter(function(x){ return x.id === id; })[0];
     var det = $("tj-rule-detail");
     if (!r || !det) return;
     det.hidden = false;
-    det.innerHTML =
-      "<strong>" + r.title + " · " + r.ar + "</strong>" +
+    det.innerHTML = "<strong>" + r.title + " · " + r.ar + "</strong>" +
       "<p class='tj-ar' dir='rtl' lang='ar'>" + (r.example || r.ar) + "</p>" +
       "<p>" + r.tip + "</p>" +
       "<p class='tj-ref'>" + r.note + " · Educational only — not a fatwa.</p>";
@@ -1091,16 +1089,15 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
       t.classList.toggle("is-on", t.getAttribute("data-rule") === id);
     });
   }
-
   function paintLevels(){
     var host = $("action-tj-level-host");
     if (!host) return;
     var levels = [
-      {id:"all", label:"All rules"},
+      {id:"all", label:"All"},
       {id:"seeker", label:"Seeker"},
       {id:"basic", label:"Basic"},
       {id:"daily", label:"Daily"},
-      {id:"dai", label:"Daʿī depth"}
+      {id:"dai", label:"Daʿī"}
     ];
     host.innerHTML = "";
     levels.forEach(function(L){
@@ -1108,16 +1105,11 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
       b.type = "button";
       b.className = "action-tj-level" + (L.id === level ? " is-on" : "");
       b.textContent = L.label;
-      b.addEventListener("click", function(){
-        level = L.id;
-        paintLevels();
-        paintGrid();
-      });
+      b.addEventListener("click", function(){ level = L.id; paintLevels(); paintGrid(); });
       host.appendChild(b);
     });
   }
-
-  w.tjFlashNext = function(){
+  function flashNext(){
     var list = filtered();
     if (!list.length) return;
     flashIdx = (flashIdx + 1) % list.length;
@@ -1125,12 +1117,14 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
     var front = $("tj-flash-front");
     var tip = $("tj-flash-tip");
     if (front) front.textContent = r.title + " · " + r.ar;
-    if (tip) { tip.hidden = true; tip.textContent = r.tip + " Example: " + (r.example || ""); }
-  };
-  w.tjFlashReveal = function(){
+    if (tip) { tip.hidden = true; tip.textContent = r.tip + (r.example ? (" Example: " + r.example) : ""); }
+  }
+  function flashReveal(){
     var tip = $("tj-flash-tip");
     if (tip) tip.hidden = false;
-  };
+  }
+  w.tjFlashNext = flashNext;
+  w.tjFlashReveal = flashReveal;
 
   function ensureChrome(){
     var grid = $("tj-rule-grid");
@@ -1142,34 +1136,56 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
       wrap.setAttribute("aria-label", "Tajweed rule levels");
       grid.parentNode.insertBefore(wrap, grid);
     }
-    // disclaimer once under detail
-    if (!$("action-tj-enrich-disc")) {
-      var p = d.createElement("p");
-      p.id = "action-tj-enrich-disc";
-      p.style.cssText = "font-size:.72rem;color:#a8b5ad;margin:.35rem 0 .75rem";
-      p.textContent = "On-device rule bank · path-aligned (Seeker→Daʿī) · Craft room remains a separate bench · Educational only — not a fatwa.";
-      grid.parentNode.insertBefore(p, grid.nextSibling);
+    if (!$("action-tj-craft-note")) {
+      var n = d.createElement("p");
+      n.id = "action-tj-craft-note";
+      n.className = "action-tj-craft-note";
+      n.textContent = "Deep Studio on Action · Craft remains a separate room · Prefer a local teacher for correction · Educational only — not a fatwa.";
+      var parent = grid.parentNode;
+      if (parent) parent.appendChild(n);
+    }
+    var lmr = $("tj-lmr") || $("tj-lmr-host") || $("tj-lmr-panel");
+    if (lmr && !$("tj-lmr-calm-fold")) {
+      var fold = d.createElement("details");
+      fold.id = "tj-lmr-calm-fold";
+      var sum = d.createElement("summary");
+      sum.textContent = "Listen · Match · Record (optional desk)";
+      var parent = lmr.parentNode;
+      if (parent) {
+        parent.insertBefore(fold, lmr);
+        fold.appendChild(sum);
+        fold.appendChild(lmr);
+      }
     }
   }
-
+  function wireFlash(){
+    d.querySelectorAll("[data-tj-flash]").forEach(function(btn){
+      if (btn.__tjFlash) return;
+      btn.__tjFlash = true;
+      btn.addEventListener("click", function(ev){
+        ev.preventDefault();
+        var a = btn.getAttribute("data-tj-flash");
+        if (a === "next") flashNext();
+        if (a === "reveal") flashReveal();
+      });
+    });
+  }
   function boot(){
     try {
       ensureChrome();
       paintLevels();
       paintGrid();
-      if (typeof w.tjFlashNext === "function") {
-        var front = $("tj-flash-front");
-        if (front && /Tap next/i.test(front.textContent || "")) w.tjFlashNext();
-      }
-    } catch(e) {}
+      wireFlash();
+      flashNext();
+    } catch (e) {}
   }
-
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot, 80); });
-  [100, 400, 1200].forEach(function(ms){ setTimeout(boot, ms); });
+  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot, 60); });
+  [80, 300, 900].forEach(function(ms){ setTimeout(boot, ms); });
 })(window, document);
 </script>
+
 
 </body>
 </html>
