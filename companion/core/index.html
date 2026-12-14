@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-core="1" data-governance="GOV-20261213">
+<html lang="en" data-clarity-core-source="1" data-clarity-core-rich="1" data-governance="GOV-20261213">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<title>Clarity · Companion shell core</title>
+<title>Clarity · Companion core · sealed reference</title>
 <meta name="robots" content="noindex"/>
+<meta name="description" content="Sealed inventory of permanent shell chrome. Educational only — not a fatwa. Not embedded as a second banner."/>
+<!-- Permanent CSS inventory -->
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-ux-restore-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-rail-glory-v1.css?v=20261125ROLLBACK"/>
@@ -12,77 +14,162 @@
 <link rel="stylesheet" href="/companion/assets/companion-nav-polish-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-p4-tab-glory-v1.css?v=20261126P4"/>
 <link rel="stylesheet" href="/companion/assets/archive3/companion-doors-mobile-v1.css?v=20261126P6U"/>
-<style id="cs-core-local">
-html,body{margin:0;padding:0;background:transparent;overflow:hidden;height:100%;}
-body.cs-core-body{display:flex;flex-direction:column;justify-content:flex-end;min-height:100%;
-  box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0);}
-#cs-core-root{display:flex;flex-direction:column;width:100%;pointer-events:auto;}
-#cs-tab-adhkar{position:relative!important;bottom:auto!important;left:auto!important;right:auto!important;
-  margin:0 10px 6px;max-width:440px;background:rgba(12,28,22,.92);border-radius:14px;padding:8px 12px;color:#cfe6d8;}
-#cs-tab-adhkar-ar{font-size:16px;margin:4px 0;}
-#clarity-door-rail{position:relative!important;bottom:auto!important;left:auto!important;right:auto!important;width:100%;
-  display:flex;flex-wrap:nowrap;gap:4px;background:rgba(8,20,16,.94);
-  padding:8px 6px;box-sizing:border-box;}
-#clarity-door-rail button{flex:1;min-width:0;border:0;border-radius:12px;background:rgba(20,40,32,.9);
-  color:#d8e6dc;padding:8px 4px;font-size:11px;cursor:pointer;}
-#clarity-door-rail button.is-active{background:#1a6b45;color:#fff;}
+<style id="cs-core-ref-local">
+  html, body {
+    margin: 0; padding: 0;
+    background: #0b1612;
+    color: #d5e6dc;
+    font-family: system-ui, sans-serif;
+    min-height: 100%;
+  }
+  .cs-core-banner {
+    padding: 16px 18px 8px;
+    border-bottom: 1px solid rgba(201,162,39,.25);
+  }
+  .cs-core-banner h1 { margin: 0 0 6px; font-size: 1.15rem; color: #e8d48b; }
+  .cs-core-banner p { margin: 4px 0; font-size: 0.9rem; opacity: 0.9; }
+  .cs-core-banner code { background: #122019; padding: 1px 6px; border-radius: 4px; }
+  .cs-core-stage {
+    padding: 16px 12px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 520px;
+  }
+  #cs-tab-adhkar {
+    position: relative !important;
+    background: rgba(12, 28, 22, 0.95);
+    border-radius: 14px;
+    padding: 10px 14px;
+    color: #cfe6d8;
+    box-shadow: 0 4px 18px rgba(0,0,0,.3);
+  }
+  #cs-tab-adhkar-ar { font-size: 1.1rem; margin: 6px 0; }
+  #cs-tab-adhkar-ref { font-size: 0.75rem; color: #c9a227; }
+  #clarity-door-rail {
+    position: relative !important;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    width: 100%;
+    background: rgba(8, 20, 16, 0.96);
+    padding: 10px 6px;
+    border-radius: 14px;
+    box-sizing: border-box;
+  }
+  #clarity-door-rail button {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(20, 40, 32, 0.92);
+    color: #d8e6dc;
+    padding: 10px 4px;
+    font-size: 10px;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  #clarity-door-rail button.is-active {
+    background: #1a6b45;
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(201,162,39,.4);
+  }
+  .dr-lab-main { font-weight: 600; font-size: 10px; }
+  .dr-lab-sub { font-size: 9px; opacity: 0.85; }
+  .cs-core-inventory {
+    margin-top: 8px;
+    padding: 12px 14px;
+    background: #122019;
+    border-radius: 12px;
+    font-size: 0.85rem;
+  }
+  .cs-core-inventory ul { margin: 8px 0 0; padding-left: 1.2rem; }
+  .cs-core-inventory a { color: #c9a227; }
 </style>
 </head>
-<body class="cs-core-body">
-<div id="cs-core-root" data-shell-skeleton="core" data-authority="federal" data-core-shell="shell-core">
+<body>
+<header class="cs-core-banner">
+  <h1>Companion core · sealed reference</h1>
+  <p><strong>Inventory / audit only.</strong> Shell paints this chrome at <code>/companion/</code> — this page is <em>not</em> iframed as a second banner.</p>
+  <p>Educational only — not a fatwa · GOV-20261213</p>
+</header>
+
+<main class="cs-core-stage" data-shell-skeleton="core-reference" data-authority="federal">
 <div id="cs-tab-adhkar" class="cs-tab-adhkar is-on" role="status" aria-live="polite" data-core-shell="adhkar" data-authority="federal" data-shell-island="adhkar" data-island-locked="1" data-c1-asset="1">
   <p class="cs-tab-adhkar-kicker" id="cs-tab-adhkar-kicker">Adhkār · reminder</p>
   <p class="cs-tab-adhkar-ar" id="cs-tab-adhkar-ar" dir="rtl" lang="ar">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
   <p class="cs-tab-adhkar-en" id="cs-tab-adhkar-en">Glory be to Allah and His is the praise.</p>
   <p class="cs-tab-adhkar-ref" id="cs-tab-adhkar-ref">Bukhari &amp; Muslim — educational wording</p>
 </div>
-<nav class="cs-door cs-door-glory" id="clarity-door-rail" aria-label="Companion tabs" data-core-shell="door-rail" data-authority="federal" data-shell-island="door-rail" data-island-locked="1" data-c1-asset="1">
-  <button type="button" data-rail-tab="reminder" data-shell-island="help-map" data-island-locked="1" data-c1-asset="1" data-core-shell="help-map" data-authority="federal" class="cs-door-btn is-active" aria-current="page">
-    <span class="dr-ico" aria-hidden="true">✦</span><span class="dr-label">Reminder</span>
+<nav class="cs-door cs-door-glory" id="clarity-door-rail" aria-label="Companion tabs" data-core-shell="door-rail" data-authority="federal" data-shell-island="door-rail" data-c1-asset="1">
+  <button type="button" data-rail-tab="reminder" data-core-shell="help-map" data-shell-island="help-map" data-c1-asset="1" data-authority="federal" class="cs-door-btn is-active" aria-current="page" title="Map Reminder">
+    <span class="dr-ico" aria-hidden="true">✦</span>
+    <span class="dr-lab"><span class="dr-lab-main">Map Reminder</span><span class="dr-lab-sub">Help · path</span></span>
   </button>
-  <button type="button" data-rail-tab="reality" class="cs-door-btn">
-    <span class="dr-ico" aria-hidden="true">◉</span><span class="dr-label">Reality</span>
-  </button>
-  <button type="button" data-rail-tab="reflection" class="cs-door-btn">
-    <span class="dr-ico" aria-hidden="true">☾</span><span class="dr-label">Reflection</span>
-  </button>
-  <button type="button" data-rail-tab="action" class="cs-door-btn">
-    <span class="dr-ico" aria-hidden="true">▶</span><span class="dr-label">Action</span>
-  </button>
-  <button type="button" data-rail-tab="notes" class="cs-door-btn">
-    <span class="dr-ico" aria-hidden="true">✎</span><span class="dr-label">Notes</span>
-  </button>
-  <button type="button" data-rail-tab="about" class="cs-door-btn">
-    <span class="dr-ico" aria-hidden="true">ℹ</span><span class="dr-label">About</span>
-  </button>
+  <button type="button" data-rail-tab="reality" class="cs-door-btn"><span class="dr-ico" aria-hidden="true">◉</span><span class="dr-lab">Reality</span></button>
+  <button type="button" data-rail-tab="reflection" class="cs-door-btn"><span class="dr-ico" aria-hidden="true">☾</span><span class="dr-lab">Reflection</span></button>
+  <button type="button" data-rail-tab="action" class="cs-door-btn"><span class="dr-ico" aria-hidden="true">▶</span><span class="dr-lab">Action</span></button>
+  <button type="button" data-rail-tab="notes" class="cs-door-btn"><span class="dr-ico" aria-hidden="true">✎</span><span class="dr-lab">Notes</span></button>
+  <button type="button" data-rail-tab="about" class="cs-door-btn"><span class="dr-ico" aria-hidden="true">ℹ</span><span class="dr-lab">About</span></button>
 </nav>
-</div>
-<script type="application/json" id="cs-shell-core-manifest">{"id":"companion-core","ver":"1","path":"/companion/core/"}</script>
+  <section class="cs-core-inventory" aria-label="Permanent asset inventory">
+    <strong>Permanent assets (must remain on shell)</strong>
+    <ul>
+      <li>JS: boot, shell, mount-fortify, nav-polish, ux-restore, p4-tab-glory</li>
+      <li>CSS: shell, ux-restore, rail-glory, rail-icons, nav-polish, doors-mobile, p4-tab-glory</li>
+      <li>DOM on shell: top-chrome · banner · path · mount · door-rail · adhkār · help-map</li>
+    </ul>
+    <p style="margin-top:10px"><a href="/companion/">← Open Companion (painter)</a></p>
+  </section>
+</main>
+
+<script type="application/json" id="cs-shell-core-manifest">
+{
+  "id": "companion-core-sealed-reference",
+  "ver": "3-rich",
+  "role": "sealed-reference-inventory",
+  "paint_in": "/companion/",
+  "not_embedded": true,
+  "c1_owned_reference": [
+    "door-rail",
+    "adhkar",
+    "help-map"
+  ],
+  "c1_shell_paints": [
+    "top-chrome",
+    "banner",
+    "learning-path",
+    "mount",
+    "door-rail",
+    "adhkar",
+    "help-map"
+  ],
+  "permanent_js": [
+    "companion-boot-v2.js",
+    "companion-shell-v1.js",
+    "companion-mount-fortify-v1.js",
+    "companion-nav-polish-v1.js",
+    "companion-ux-restore-v1.js",
+    "companion-p4-tab-glory-v1.js"
+  ],
+  "permanent_css": [
+    "companion-shell-v1.css",
+    "companion-ux-restore-v1.css",
+    "companion-rail-glory-v1.css",
+    "companion-rail-icons-v2.css",
+    "companion-nav-polish-v1.css",
+    "companion-doors-mobile-v1.css",
+    "companion-p4-tab-glory-v1.css"
+  ]
+}
+</script>
+
+<!-- Permanent JS (reference load for visual/audit parity) -->
 <script src="/companion/assets/companion-ux-restore-v1.js?v=20261125G24" defer></script>
 <script src="/companion/assets/companion-nav-polish-v1.js?v=20261125G24" defer></script>
 <script src="/companion/assets/companion-p4-tab-glory-v1.js?v=20261126P4" defer></script>
-<script id="cs-core-bridge">
-(function(w,d){
-  "use strict";
-  function send(tab){
-    try{ if(w.parent&&w.parent!==w) w.parent.postMessage({source:"clarity-companion-core",type:"clarity:tab-request",tab:tab},"*"); }catch(e){}
-  }
-  d.addEventListener("click", function(ev){
-    var btn = ev.target && ev.target.closest && ev.target.closest("[data-rail-tab]");
-    if(!btn) return;
-    var tab = btn.getAttribute("data-rail-tab");
-    if(!tab) return;
-    send(tab);
-    try{
-      d.querySelectorAll("[data-rail-tab]").forEach(function(b){
-        var on = b===btn;
-        b.classList.toggle("is-active", on);
-        if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
-      });
-    }catch(e){}
-  }, true);
-  try{ if(w.parent&&w.parent!==w) w.parent.postMessage({source:"clarity-companion-core",type:"clarity:core-ready"},"*"); }catch(e){}
-})(window,document);
-</script>
 </body>
 </html>
