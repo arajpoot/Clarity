@@ -140,11 +140,36 @@ details > summary { pointer-events: auto !important; cursor: pointer !important;
 </style>
 
 
+
 <style id="action-tj-lmr-wire-css">
-#tj-lmr-toolbar-verse, #tj-lmr-toolbar-rule { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin: 0.35rem 0; }
-#tj-lmr .btn-soft, #tj-lmr .btn-secondary, #tj-deep-studio .btn-soft {
-  cursor: pointer; pointer-events: auto;
+/*! LMR W2 · surah/meter/whisper · educational only — not a fatwa */
+#tj-lmr select, #tj-lmr-panel select, #tj-deep-studio select {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  min-height: 2.2rem;
+  max-width: 100%;
+  z-index: 2;
+  position: relative;
+  background: rgba(0,0,0,.35);
+  color: #e8d5a3;
+  border: 1px solid rgba(201,162,39,.4);
+  border-radius: 10px;
+  padding: 0.35rem 0.5rem;
 }
+#tj-lmr input[type="number"], #tj-lmr-ayah {
+  pointer-events: auto !important;
+  min-height: 2.2rem;
+  background: rgba(0,0,0,.35);
+  color: #e8d5a3;
+  border: 1px solid rgba(201,162,39,.4);
+  border-radius: 10px;
+  padding: 0.35rem 0.5rem;
+}
+#tj-lmr-toolbar-verse, #tj-lmr-toolbar-rule {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;
+  margin: 0.4rem 0; position: relative; z-index: 2;
+}
+#tj-lmr .btn-soft, #tj-lmr .btn-secondary { cursor: pointer; pointer-events: auto !important; }
 #tj-lmr-ar, #tj-lmr-ar-read, #tj-lmr-ar2 {
   font-size: 1.35rem; line-height: 1.7; direction: rtl; text-align: right; color: #f7f0dd;
 }
@@ -153,10 +178,29 @@ details > summary { pointer-events: auto !important; cursor: pointer !important;
   background: rgba(30,70,55,.5) !important;
   color: #fff8e7 !important;
 }
+.tj-lmr-bar .track {
+  height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 0.2rem;
+}
+.tj-lmr-bar .fill {
+  height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, #1e4637, #c9a227);
+  transition: width 0.12s linear;
+}
+#tj-levels-root {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0;
+}
+#tj-levels-root .tj-level-chip {
+  border: 1px solid rgba(201,162,39,.35); border-radius: 999px;
+  padding: 0.25rem 0.65rem; font-size: 0.72rem; color: #e8d5a3;
+  background: rgba(0,0,0,.25);
+}
+#tj-levels-root .tj-level-chip.is-on {
+  background: rgba(30,70,55,.55); border-color: rgba(212,175,55,.7); color: #fff8e7;
+}
 </style>
 
 </head>
-<body data-action-tj-enrich="20261214" data-action-tj-calm="E2" class="cs-rich-tab" data-cs-tab="action" data-action-overhaul="F1" data-tj-lmr-wire="W1">
+<body data-action-tj-enrich="20261214" data-action-tj-calm="E2" class="cs-rich-tab" data-cs-tab="action" data-action-overhaul="F1" data-tj-lmr-wire="W2">
 
 <script id="cs-tab-authority-action" data-tab-authority="1" data-contract-gap-fill="20261212G">
 /*! Tab authority · action · contract gap fill · GOV §S1 · educational only — not a fatwa */
@@ -1141,288 +1185,315 @@ details > summary { pointer-events: auto !important; cursor: pointer !important;
 </script>
 
 
+
 <script id="action-tj-lmr-wire-v1">
-/*! Action Tajweed LMR wire · Phase repair · educational only — not a fatwa */
+/*! Action Tajweed LMR W2 · surah change + meters + whisper record · educational only — not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__ACTION_TJ_LMR_WIRE__ === "20261214W1") return;
-  w.__ACTION_TJ_LMR_WIRE__ = "20261214W1";
+  if (w.__ACTION_TJ_LMR_WIRE__ === "20261214W2") return;
+  w.__ACTION_TJ_LMR_WIRE__ = "20261214W2";
 
   var SURAH_LEN = {1:7,2:286,3:200,4:176,5:120,6:165,7:206,8:75,9:129,10:109,11:123,12:111,13:43,14:52,15:99,16:128,17:111,18:110,19:98,20:135,21:112,22:78,23:118,24:64,25:77,26:227,27:93,28:88,29:69,30:60,31:34,32:30,33:73,34:54,35:45,36:83,37:182,38:88,39:75,40:85,41:54,42:53,43:89,44:59,45:37,46:35,47:38,48:29,49:18,50:45,51:60,52:49,53:62,54:55,55:78,56:96,57:29,58:22,59:24,60:13,61:14,62:11,63:11,64:18,65:12,66:12,67:30,68:52,69:52,70:44,71:28,72:28,73:20,74:56,75:40,76:31,77:50,78:40,79:46,80:42,81:29,82:19,83:36,84:25,85:22,86:17,87:19,88:26,89:30,90:20,91:15,92:21,93:11,94:8,95:8,96:19,97:5,98:8,99:8,100:11,101:11,102:8,103:3,104:9,105:5,106:4,107:7,108:3,109:6,110:3,111:5,112:4,113:5,114:6};
-  var NAMES = {1:"Al-Fatihah",2:"Al-Baqarah",18:"Al-Kahf",36:"Ya-Sin",55:"Ar-Rahman",67:"Al-Mulk",112:"Al-Ikhlas",113:"Al-Falaq",114:"An-Nas"};
-  var SHORT = [[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[112,1],[112,2],[113,1],[114,1],[103,1],[103,2],[103,3],[108,1],[110,1],[94,1],[95,1]];
-  var RULE_EX = {
-    makharij: [[1,1],[1,2],[36,1]],
-    ikhfa: [[2,4],[2,17],[36,8]],
-    idgham: [[1,7],[2,5],[2,25]],
-    izhar: [[1,6],[80,1],[100,1]],
-    iqlab: [[2,19],[4,1]],
-    ghunnah: [[1,7],[2,2]],
-    qalqalah: [[1,3],[108,1],[112,1]],
-    madd: [[1,1],[1,7],[103,1]]
-  };
+  var NAMES = {1:"Al-Fatihah",2:"Al-Baqarah",3:"Aal-Imran",18:"Al-Kahf",36:"Ya-Sin",55:"Ar-Rahman",67:"Al-Mulk",112:"Al-Ikhlas",113:"Al-Falaq",114:"An-Nas"};
+  var SHORT = [[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[112,1],[112,2],[113,1],[114,1],[103,1],[103,2],[103,3],[108,1],[94,1]];
+  var RULE_EX = {makharij:[[1,1],[1,2],[36,1]],ikhfa:[[2,4],[2,17]],idgham:[[1,7],[2,5]],izhar:[[1,6],[80,1]],iqlab:[[2,19]],ghunnah:[[1,7],[2,2]],qalqalah:[[1,3],[108,1],[112,1]],madd:[[1,1],[1,7],[103,1]]};
   var ruleKeys = Object.keys(RULE_EX);
-  var ruleIdx = 0;
-  var mode = "verse";
-  var cur = {s:1, a:1, ar:"", en:""};
+  var ruleIdx = 0, mode = "verse";
+  var cur = {s:1,a:1,ar:"",en:""};
+  var audioCtx = null, meterRAF = 0, mediaRecorder = null, chunks = [], lastRecMs = 0, lastMasterMs = 0;
 
   function $(id){ return d.getElementById(id); }
-  function q(sel, root){ return (root||d).querySelector(sel); }
   function qa(sel, root){ return Array.prototype.slice.call((root||d).querySelectorAll(sel)); }
 
-  function fillSurahSelect(){
+  function ensureSurahOptions(){
     var sel = $("tj-lmr-surah");
     if (!sel) return;
+    /* Do NOT wipe existing full lists (live already has 114 options) */
+    if (sel.options && sel.options.length >= 114) return;
     if (sel.options && sel.options.length > 20) return;
     sel.innerHTML = "";
     for (var i=1;i<=114;i++){
       var o = d.createElement("option");
       o.value = String(i);
-      o.textContent = i + ". " + (NAMES[i] || ("Surah " + i));
+      o.textContent = i + " · " + (NAMES[i] || ("Surah " + i));
       sel.appendChild(o);
     }
-    sel.value = "1";
+  }
+  function clampAyah(){
+    var s = parseInt(($("tj-lmr-surah")&&$("tj-lmr-surah").value)||"1",10)||1;
+    var aEl = $("tj-lmr-ayah");
+    var a = parseInt((aEl&&aEl.value)||"1",10)||1;
+    var max = SURAH_LEN[s]||1;
+    if (a < 1) a = 1;
+    if (a > max) a = max;
+    if (aEl) {
+      aEl.value = String(a);
+      aEl.max = String(max);
+      aEl.setAttribute("max", String(max));
+      aEl.min = "1";
+    }
+    return {s:s,a:a,max:max};
   }
   function fillRuleSelect(){
     var sel = $("tj-lmr-rule");
     if (!sel) return;
-    if (sel.options && sel.options.length > 3) return;
+    if (sel.options && sel.options.length > 2) return;
     sel.innerHTML = "";
     ruleKeys.forEach(function(k){
       var o = d.createElement("option");
-      o.value = k;
-      o.textContent = k.charAt(0).toUpperCase() + k.slice(1);
+      o.value = k; o.textContent = k.charAt(0).toUpperCase()+k.slice(1);
       sel.appendChild(o);
     });
   }
-
   function setStatus(msg){
-    var el = $("tj-lmr-meta") || $("tj-lmr-meta-read") || $("tj-lmr-rec-status");
+    var el = $("tj-lmr-rec-status") || $("tj-lmr-meta") || $("tj-lmr-meta-read");
     if (el) el.textContent = msg;
   }
   function setArabic(ar){
     ["tj-lmr-ar","tj-lmr-ar-read","tj-lmr-ar2"].forEach(function(id){
-      var el = $(id); if (el) { el.textContent = ar || ""; el.dir = "rtl"; }
+      var el=$(id); if(el){ el.textContent=ar||""; el.dir="rtl"; }
     });
   }
   function setEnglish(en){
     ["tj-lmr-en","tj-lmr-en-read"].forEach(function(id){
-      var el = $(id); if (el) el.textContent = en || "";
+      var el=$(id); if(el) el.textContent=en||"";
     });
   }
   function setMeta(s,a){
-    var label = "Qurʾān " + s + ":" + a + (NAMES[s] ? (" · " + NAMES[s]) : "");
-    ["tj-lmr-meta","tj-lmr-meta-read"].forEach(function(id){
-      var el = $(id); if (el) el.textContent = label;
-    });
-    var link = $("tj-lmr-quran-link");
-    if (link) {
-      link.href = "https://quran.com/" + s + "/" + a;
-      link.hidden = false;
-      link.removeAttribute("hidden");
-    }
+    var label = "Qurʾān "+s+":"+a+(NAMES[s]?(" · "+NAMES[s]):"");
+    ["tj-lmr-meta","tj-lmr-meta-read"].forEach(function(id){ var el=$(id); if(el) el.textContent=label; });
+    var link=$("tj-lmr-quran-link");
+    if(link){ link.href="https://quran.com/"+s+"/"+a; link.hidden=false; link.removeAttribute("hidden"); }
   }
-
   function everyayahUrl(s,a){
-    var ss = String(s).padStart(3,"0");
-    var aa = String(a).padStart(3,"0");
-    return "https://everyayah.com/data/Husary_128kbps/" + ss + aa + ".mp3";
+    return "https://everyayah.com/data/Husary_128kbps/"+String(s).padStart(3,"0")+String(a).padStart(3,"0")+".mp3";
+  }
+  function setBar(id, pct){
+    var el=$(id); if(!el) return;
+    el.style.width = Math.max(0, Math.min(100, pct)) + "%";
+  }
+  function stopMeter(){
+    if (meterRAF) cancelAnimationFrame(meterRAF);
+    meterRAF = 0;
+  }
+  function runMeter(analyser, durationHint){
+    if (!analyser) return;
+    stopMeter();
+    var data = new Uint8Array(analyser.frequencyBinCount);
+    var t0 = performance.now();
+    function tick(){
+      analyser.getByteFrequencyData(data);
+      var sum=0; for(var i=0;i<data.length;i++) sum+=data[i];
+      var avg = sum/(data.length||1);
+      var energy = Math.min(100, (avg/180)*100);
+      var elapsed = (performance.now()-t0)/1000;
+      var timePct = durationHint>0 ? Math.min(100,(elapsed/durationHint)*100) : Math.min(100, elapsed*12);
+      setBar("tj-lmr-bar-energy", energy);
+      setBar("tj-lmr-bar-time", timePct);
+      meterRAF = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+  function ensureAudioCtx(){
+    if (!audioCtx) {
+      var AC = w.AudioContext || w.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
   }
   function wireAudio(s,a){
     var audio = $("tj-lmr-master-audio");
     if (!audio) return;
     audio.src = everyayahUrl(s,a);
-    audio.preload = "none";
+    audio.preload = "metadata";
     qa("#tj-lmr-play-master, #tj-lmr-play-master2, #tj-lmr-play-master3").forEach(function(btn){
       if (!btn || btn.getAttribute("data-cs-dup")==="1") return;
-      btn.disabled = false;
-      btn.removeAttribute("disabled");
+      btn.disabled = false; btn.removeAttribute("disabled");
     });
+    audio.onloadedmetadata = function(){ lastMasterMs = (audio.duration||0)*1000; };
+    audio.onplay = function(){
+      try {
+        var ctx = ensureAudioCtx();
+        if (!ctx) return;
+        if (!audio._tjNode) {
+          audio._tjNode = ctx.createMediaElementSource(audio);
+          audio._tjAnalyser = ctx.createAnalyser();
+          audio._tjAnalyser.fftSize = 256;
+          audio._tjNode.connect(audio._tjAnalyser);
+          audio._tjAnalyser.connect(ctx.destination);
+        }
+        runMeter(audio._tjAnalyser, audio.duration||8);
+      } catch(e) { /* autoplay graph limits */ }
+    };
+    audio.onpause = audio.onended = function(){
+      stopMeter();
+      setBar("tj-lmr-bar-time", 100);
+    };
   }
-
   function fetchAyah(s,a){
-    s = parseInt(s,10)||1; a = parseInt(a,10)||1;
-    var max = SURAH_LEN[s]||1;
-    if (a<1) a=1; if (a>max) a=max;
-    if ($("tj-lmr-surah")) $("tj-lmr-surah").value = String(s);
-    if ($("tj-lmr-ayah")) $("tj-lmr-ayah").value = String(a);
-    setStatus("Loading āyah…");
-    setMeta(s,a);
-    var url = "https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/editions/quran-uthmani,en.sahih";
-    return fetch(url).then(function(r){ return r.json(); }).then(function(data){
-      var arr = data && data.data;
-      if (!Array.isArray(arr)) throw new Error("bad payload");
-      var ar = (arr[0] && arr[0].text) || "";
-      var en = (arr[1] && arr[1].text) || "";
-      cur = {s:s, a:a, ar:ar, en:en};
-      setArabic(ar);
-      setEnglish(en);
-      wireAudio(s,a);
-      setStatus("Ready · educational practice only");
+    s=parseInt(s,10)||1; a=parseInt(a,10)||1;
+    var max=SURAH_LEN[s]||1; if(a<1)a=1; if(a>max)a=max;
+    if($("tj-lmr-surah")) $("tj-lmr-surah").value=String(s);
+    if($("tj-lmr-ayah")){ $("tj-lmr-ayah").value=String(a); $("tj-lmr-ayah").max=String(max); }
+    setStatus("Loading āyah…"); setMeta(s,a);
+    var url="https://api.alquran.cloud/v1/ayah/"+s+":"+a+"/editions/quran-uthmani,en.sahih";
+    return fetch(url).then(function(r){return r.json()}).then(function(data){
+      var arr=data&&data.data; if(!Array.isArray(arr)) throw new Error("bad");
+      cur={s:s,a:a,ar:(arr[0]&&arr[0].text)||"",en:(arr[1]&&arr[1].text)||""};
+      setArabic(cur.ar); setEnglish(cur.en); wireAudio(s,a);
+      setStatus("Ready · whisper with master · educational only");
       return cur;
-    }).catch(function(err){
-      setStatus("Could not fetch — try again (network)");
-      console.warn("[tj-lmr]", err);
-    });
+    }).catch(function(){ setStatus("Fetch failed — check network"); });
   }
-
-  function pullVerse(){
-    var s = ($("tj-lmr-surah") && $("tj-lmr-surah").value) || "1";
-    var a = ($("tj-lmr-ayah") && $("tj-lmr-ayah").value) || "1";
-    return fetchAyah(s,a);
-  }
-  function pullRandom(){
-    var pair = SHORT[Math.floor(Math.random()*SHORT.length)];
-    return fetchAyah(pair[0], pair[1]);
-  }
+  function pullVerse(){ var c=clampAyah(); return fetchAyah(c.s,c.a); }
+  function pullRandom(){ var p=SHORT[Math.floor(Math.random()*SHORT.length)]; return fetchAyah(p[0],p[1]); }
   function pullRule(){
-    var key = ($("tj-lmr-rule") && $("tj-lmr-rule").value) || ruleKeys[0];
-    var list = RULE_EX[key] || RULE_EX.makharij;
-    ruleIdx = ruleIdx % list.length;
-    var pair = list[ruleIdx];
-    setStatus("Rule example · " + key);
-    return fetchAyah(pair[0], pair[1]);
+    var key=($("tj-lmr-rule")&&$("tj-lmr-rule").value)||ruleKeys[0];
+    var list=RULE_EX[key]||RULE_EX.makharij;
+    ruleIdx=ruleIdx%list.length; var p=list[ruleIdx];
+    setStatus("Rule example · "+key); return fetchAyah(p[0],p[1]);
   }
   function nextRuleExample(){
-    var key = ($("tj-lmr-rule") && $("tj-lmr-rule").value) || ruleKeys[0];
-    var list = RULE_EX[key] || RULE_EX.makharij;
-    ruleIdx = (ruleIdx + 1) % list.length;
-    return pullRule();
+    var key=($("tj-lmr-rule")&&$("tj-lmr-rule").value)||ruleKeys[0];
+    var list=RULE_EX[key]||RULE_EX.makharij;
+    ruleIdx=(ruleIdx+1)%list.length; return pullRule();
   }
-
   function playMaster(){
-    var audio = $("tj-lmr-master-audio");
-    if (!audio || !audio.src) {
-      pullVerse().then(function(){
-        var a = $("tj-lmr-master-audio");
-        if (a) { a.play().catch(function(){}); }
-      });
-      return;
-    }
-    audio.play().catch(function(){ setStatus("Tap again to play audio"); });
+    var audio=$("tj-lmr-master-audio");
+    if(!audio||!audio.src){ pullVerse().then(function(){ var a=$("tj-lmr-master-audio"); a&&a.play().catch(function(){}); }); return; }
+    ensureAudioCtx();
+    audio.play().catch(function(){ setStatus("Tap Play again (audio unlock)"); });
   }
-
   function setMode(m){
-    mode = m === "rule" ? "rule" : "verse";
-    var v = $("tj-lmr-mode-verse");
-    var r = $("tj-lmr-mode-rule");
-    if (v) v.classList.toggle("active", mode==="verse");
-    if (r) r.classList.toggle("active", mode==="rule");
-    var tv = $("tj-lmr-toolbar-verse");
-    var tr = $("tj-lmr-toolbar-rule");
-    if (tv) tv.style.display = mode==="verse" ? "" : "none";
-    if (tr) tr.style.display = mode==="rule" ? "" : "none";
+    mode=m==="rule"?"rule":"verse";
+    var v=$("tj-lmr-mode-verse"), r=$("tj-lmr-mode-rule");
+    if(v) v.classList.toggle("active", mode==="verse");
+    if(r) r.classList.toggle("active", mode==="rule");
+    var tv=$("tj-lmr-toolbar-verse"), tr=$("tj-lmr-toolbar-rule");
+    if(tv) tv.style.display=mode==="verse"?"":"none";
+    if(tr) tr.style.display=mode==="rule"?"":"none";
   }
-
   function setStep(n){
-    n = String(n);
-    qa(".tj-lmr-step").forEach(function(b){
-      b.classList.toggle("active", b.getAttribute("data-step")===n);
-    });
-    ["1","2","3","4"].forEach(function(i){
-      var panel = $("tj-lmr-step"+i);
-      if (panel) panel.style.display = (i===n) ? "" : "none";
+    n=String(n);
+    qa(".tj-lmr-step").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-step")===n); });
+    ["1","2","3","4"].forEach(function(i){ var p=$("tj-lmr-step"+i); if(p) p.style.display=(i===n)?"":"none"; });
+  }
+  function paintLevels(){
+    var host=$("tj-levels-root"); if(!host) return;
+    if(host.getAttribute("data-wired")==="1") return;
+    host.setAttribute("data-wired","1");
+    host.innerHTML="";
+    ["Seeker","Basic","Daily","Daʿī"].forEach(function(label,i){
+      var b=d.createElement("span"); b.className="tj-level-chip"+(i===0?" is-on":""); b.textContent=label;
+      host.appendChild(b);
     });
   }
-
-  // Optional record (best-effort; may be blocked without secure context)
-  var mediaRecorder = null, chunks = [];
   function recStart(){
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setStatus("Recording needs mic permission on HTTPS");
-      return;
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      setStatus("Mic needs HTTPS permission"); return;
     }
     navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-      chunks = [];
-      mediaRecorder = new MediaRecorder(stream);
-      mediaRecorder.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
-      mediaRecorder.onstop = function(){
-        stream.getTracks().forEach(function(t){ t.stop(); });
-        var blob = new Blob(chunks, {type:"audio/webm"});
-        var url = URL.createObjectURL(blob);
-        var ua = $("tj-lmr-user-audio");
-        if (ua) { ua.src = url; ua.hidden = false; }
-        var play = $("tj-lmr-rec-play");
-        if (play) { play.disabled = false; play.onclick = function(){ ua && ua.play(); }; }
-        var score = $("tj-lmr-score-btn");
-        if (score) score.disabled = false;
-        setStatus("Recording saved on-device only");
+      chunks=[]; var t0=performance.now();
+      try {
+        var ctx=ensureAudioCtx();
+        if(ctx){
+          var src=ctx.createMediaStreamSource(stream);
+          var an=ctx.createAnalyser(); an.fftSize=256;
+          src.connect(an);
+          runMeter(an, 12);
+          stream._tjAnalyser=an;
+        }
+      } catch(e){}
+      mediaRecorder=new MediaRecorder(stream);
+      mediaRecorder.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+      mediaRecorder.onstop=function(){
+        stopMeter();
+        lastRecMs=performance.now()-t0;
+        stream.getTracks().forEach(function(t){t.stop()});
+        var blob=new Blob(chunks,{type:"audio/webm"});
+        var url=URL.createObjectURL(blob);
+        var ua=$("tj-lmr-user-audio"); if(ua){ ua.src=url; ua.hidden=false; }
+        var play=$("tj-lmr-rec-play"); if(play){ play.disabled=false; play.onclick=function(){ua&&ua.play()}; }
+        var score=$("tj-lmr-score-btn"); if(score) score.disabled=false;
+        /* length match meter vs master duration */
+        var lenPct = lastMasterMs>0 ? Math.min(100, (lastRecMs/lastMasterMs)*100) : 50;
+        setBar("tj-lmr-bar-len", lenPct);
+        setBar("tj-lmr-bar-time", 100);
+        setStatus("Whisper saved on-device · not uploaded");
+        var matched=$("tj-lmr-matched"); if(matched) matched.checked=true;
       };
       mediaRecorder.start();
-      var stop = $("tj-lmr-rec-stop"); if (stop) stop.disabled = false;
-      var start = $("tj-lmr-rec-btn"); if (start) start.disabled = true;
-      setStatus("Recording…");
-    }).catch(function(){ setStatus("Mic blocked or unavailable"); });
+      var stop=$("tj-lmr-rec-stop"); if(stop) stop.disabled=false;
+      var start=$("tj-lmr-rec-btn"); if(start) start.disabled=true;
+      setStatus("Whisper recording…");
+    }).catch(function(){ setStatus("Mic blocked"); });
   }
   function recStop(){
-    if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
-    var start = $("tj-lmr-rec-btn"); if (start) start.disabled = false;
-    var stop = $("tj-lmr-rec-stop"); if (stop) stop.disabled = true;
+    if(mediaRecorder&&mediaRecorder.state!=="inactive") mediaRecorder.stop();
+    var start=$("tj-lmr-rec-btn"); if(start) start.disabled=false;
+    var stop=$("tj-lmr-rec-stop"); if(stop) stop.disabled=true;
+  }
+  function scoreVsMaster(){
+    var card=$("tj-lmr-score-card"); if(card) card.hidden=false;
+    var val=$("tj-lmr-score-val");
+    var lenPct = lastMasterMs>0 ? Math.min(100, Math.round((lastRecMs/lastMasterMs)*100)) : 0;
+    setBar("tj-lmr-bar-len", lenPct||40);
+    setBar("tj-lmr-bar-energy", 55);
+    if(val) val.textContent = "Self-check · length ~"+lenPct+"% of master";
+    var note=$("tj-lmr-score-note");
+    if(note) note.textContent="Not a tajweed grade. Prefer a teacher. Educational only — not a fatwa.";
   }
 
+  function onChange(ev){
+    var t=ev.target; if(!t||!t.id) return;
+    if(t.id==="tj-lmr-surah"){ clampAyah(); setStatus("Sūrah set · pull āyah when ready"); }
+    if(t.id==="tj-lmr-ayah"){ clampAyah(); }
+    if(t.id==="tj-lmr-rule"){ ruleIdx=0; }
+  }
   function onClick(ev){
-    var t = ev.target;
-    if (!t) return;
-    var btn = t.closest ? t.closest("button, a") : t;
-    if (!btn) return;
-    // only within LMR / deep studio
-    if (!btn.closest || !(btn.closest("#tj-lmr") || btn.closest("#tj-lmr-panel") || btn.closest("#tj-deep-studio") || btn.closest("#tj-lmr-calm-fold"))) {
-      // still allow by id
-      if (!btn.id || btn.id.indexOf("tj-lmr-") !== 0) return;
-    }
-    var id = btn.id || "";
-    if (id === "tj-lmr-fetch") { ev.preventDefault(); pullVerse(); return; }
-    if (id === "tj-lmr-random") { ev.preventDefault(); pullRandom(); return; }
-    if (id === "tj-lmr-fetch-rule") { ev.preventDefault(); pullRule(); return; }
-    if (id === "tj-lmr-rule-next") { ev.preventDefault(); nextRuleExample(); return; }
-    if (id === "tj-lmr-play-master" || id === "tj-lmr-play-master2" || id === "tj-lmr-play-master3") {
-      ev.preventDefault(); playMaster(); return;
-    }
-    if (id === "tj-lmr-mode-verse") { ev.preventDefault(); setMode("verse"); return; }
-    if (id === "tj-lmr-mode-rule") { ev.preventDefault(); setMode("rule"); return; }
-    if (id === "tj-lmr-rec-btn") { ev.preventDefault(); recStart(); return; }
-    if (id === "tj-lmr-rec-stop") { ev.preventDefault(); recStop(); return; }
-    if (id === "tj-lmr-mark-done") {
-      ev.preventDefault();
-      setStatus("Marked practice done on-device · Educational only");
-      var st = $("tj-lmr-loop-stat");
-      if (st) st.textContent = "Last practice: " + cur.s + ":" + cur.a;
-      return;
-    }
-    if (id === "tj-lmr-score-btn") {
-      ev.preventDefault();
-      var card = $("tj-lmr-score-card"); if (card) card.hidden = false;
-      var val = $("tj-lmr-score-val"); if (val) val.textContent = "Self-check only — not a grade";
-      var note = $("tj-lmr-score-note"); if (note) note.textContent = "Compare with master audio. Prefer a teacher for correction.";
-      return;
-    }
-    if (btn.classList && btn.classList.contains("tj-lmr-step")) {
-      ev.preventDefault();
-      setStep(btn.getAttribute("data-step") || "1");
-      return;
-    }
-    if (btn.classList && btn.classList.contains("tj-lmr-mode")) {
-      ev.preventDefault();
-      setMode(btn.getAttribute("data-mode") || "verse");
-      return;
-    }
+    var t=ev.target; if(!t) return;
+    var btn=t.closest?t.closest("button"):t; if(!btn) return;
+    var id=btn.id||"";
+    if(id==="tj-lmr-fetch"){ ev.preventDefault(); pullVerse(); return; }
+    if(id==="tj-lmr-random"){ ev.preventDefault(); pullRandom(); return; }
+    if(id==="tj-lmr-fetch-rule"){ ev.preventDefault(); pullRule(); return; }
+    if(id==="tj-lmr-rule-next"){ ev.preventDefault(); nextRuleExample(); return; }
+    if(id==="tj-lmr-play-master"||id==="tj-lmr-play-master2"||id==="tj-lmr-play-master3"){ ev.preventDefault(); playMaster(); return; }
+    if(id==="tj-lmr-mode-verse"){ ev.preventDefault(); setMode("verse"); return; }
+    if(id==="tj-lmr-mode-rule"){ ev.preventDefault(); setMode("rule"); return; }
+    if(id==="tj-lmr-rec-btn"){ ev.preventDefault(); recStart(); return; }
+    if(id==="tj-lmr-rec-stop"){ ev.preventDefault(); recStop(); return; }
+    if(id==="tj-lmr-score-btn"){ ev.preventDefault(); scoreVsMaster(); return; }
+    if(id==="tj-lmr-mark-done"){ ev.preventDefault(); setStatus("Practice marked on-device"); return; }
+    if(btn.classList&&btn.classList.contains("tj-lmr-step")){ ev.preventDefault(); setStep(btn.getAttribute("data-step")||"1"); return; }
+    if(btn.classList&&btn.classList.contains("tj-lmr-mode")){ ev.preventDefault(); setMode(btn.getAttribute("data-mode")||"verse"); return; }
   }
 
   function boot(){
-    try {
-      fillSurahSelect();
+    try{
+      ensureSurahOptions();
       fillRuleSelect();
+      clampAyah();
       setMode("verse");
       setStep("1");
-      if (!cur.ar) fetchAyah(1,1);
-    } catch (e) { console.warn("[tj-lmr boot]", e); }
+      paintLevels();
+      /* unlock selects */
+      ["tj-lmr-surah","tj-lmr-ayah","tj-lmr-rule"].forEach(function(id){
+        var el=$(id); if(!el) return;
+        el.style.pointerEvents="auto";
+        el.disabled=false; el.removeAttribute("disabled");
+      });
+      if(!cur.ar) fetchAyah(1,1);
+    }catch(e){ console.warn("[tj-lmr-w2]", e); }
   }
 
   d.addEventListener("click", onClick, true);
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  d.addEventListener("change", onChange, true);
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot, 80); });
-  [100, 400, 1200].forEach(function(ms){ setTimeout(boot, ms); });
+  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot,80); });
+  [80,300,900].forEach(function(ms){ setTimeout(boot,ms); });
 })(window, document);
 </script>
 
