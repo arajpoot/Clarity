@@ -65,12 +65,13 @@
   <link rel="stylesheet" href="/companion/assets/companion-hajj-ihram-panel-v1.css?v=20261126H">
   <link rel="stylesheet" href="/companion/assets/companion-hajj-steps-v1.css?v=20261126H2SS">
 
+
+
+
 <style id="tj-lmr-fortify-css">
 #tj-deep-studio .tj-rule-tile{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:4px;padding:8px 10px;border-radius:12px;border:1px solid rgba(184,146,42,.3);background:rgba(13,79,60,.08);cursor:pointer;min-width:72px}
-#tj-deep-studio .tj-rule-tile[aria-expanded="true"],#tj-deep-studio .tj-rule-tile:focus{box-shadow:0 0 0 1px rgba(201,162,39,.5)}
-#tj-lmr-panel .btn-soft, #tj-lmr .btn-soft{cursor:pointer}
 #tj-lmr-rec-btn{background:#1a6b45!important;color:#fff!important}
-#tj-lmr-score-card:not([hidden]){display:block;margin-top:.5rem;padding:.6rem;border-radius:12px;background:rgba(13,79,60,.1)}
+#tj-lmr-native-bar{display:none!important} /* kill native inject if any residual */
 </style>
 
 </head>
@@ -1225,31 +1226,33 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
   <link rel="stylesheet" href="/craft/assets/vendor/nx-tajweed-deep-studio-v1.css?v=20261109C20TJ"/>
   <link rel="stylesheet" href="/craft/assets/craft-tajweed-restore-v1.css?v=20261109C20TJ"/>
   <link rel="stylesheet" href="/companion/assets/companion-action-tajweed-lmr-v1.css?v=20261126LMR"/>
-  <script defer src="/craft/assets/craft-tajweed-lmr-shell-v1.js?v=20261109C20TJ"></script>
+  <!-- neutralized conflict · craft-tajweed-lmr-shell-v1.js · Action LMR sole owner fortify -->
   <script defer src="/craft/assets/vendor/tajweed-studio-v1.js?v=20261109C20TJ"></script>
   <script defer src="/craft/assets/vendor/nx-tajweed-deep-studio-js-v1.js?v=20261109C20TJ"></script>
-  <script defer src="/craft/assets/vendor/nx-tj-lmr-js-v1.js?v=20261109C20TJ"></script>
-<script src="/companion/assets/companion-action-lmr-native-v1.js?v=20261126LMRN" defer></script>
+  <!-- neutralized conflict · nx-tj-lmr-js-v1.js · Action LMR sole owner fortify -->
+<!-- neutralized conflict · companion-action-lmr-native-v1.js · Action LMR sole owner fortify -->
 
 
   <script defer src="/craft/assets/vendor/inline-clarity_lmr_read_sync.js?v=20261109C20TJ"></script>
-  <script defer src="/craft/assets/craft-tajweed-local-v1.js?v=20261109C20TJ"></script>
-  <script defer src="/craft/assets/craft-tajweed-restore-v1.js?v=20261109C20TJ"></script>
+  <!-- neutralized conflict · craft-tajweed-local-v1.js · Action LMR sole owner fortify -->
+  <!-- neutralized conflict · craft-tajweed-restore-v1.js · Action LMR sole owner fortify -->
   <script defer src="/craft/assets/craft-tajweed-score-pill-v1.js?v=20261109C20TJ"></script>
   <script defer src="/craft/assets/craft-tajweed-progress-bridge-v1.js?v=20261109C20TJ"></script>
 <script src="/companion/assets/companion-tajweed-daily-b1.js?v=20261126B1" defer></script>
 
 <script id="companion-action-tj-lmr-fortify-v1">
-/*! Action · Tajweed Deep LMR + Whisper fortify
- * Re-wires pills after async tab mount (nx only used DOMContentLoaded).
- * Educational proxy score — not a qāriʾ grade — not a fatwa.
+/*! Action Tajweed LMR sole owner · quiet · mount-safe
+ * No stacked native/nx LMR · one delegation root · educational only — not a fatwa
  */
 (function(w,d){
   "use strict";
-  if (w.__TJ_LMR_FORTIFY_V1__) return;
-  w.__TJ_LMR_FORTIFY_V1__ = true;
+  if (w.__TJ_LMR_SOLE_V2__) return;
+  w.__TJ_LMR_SOLE_V2__ = true;
 
-  var S = { ar:"", en:"", surah:1, ayah:1, audioUrl:"", userUrl:"", rec:null, chunks:[], t0:0, masterDur:0, wired:false, mode:"verse" };
+  var S = {
+    ar:"", en:"", surah:1, ayah:1, audioUrl:"", userUrl:"",
+    rec:null, chunks:[], t0:0, masterDur:0, mode:"verse", bound:false
+  };
 
   function $(id){ return d.getElementById(id); }
   function status(msg){
@@ -1260,71 +1263,60 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
     return "https://everyayah.com/data/Husary_128kbps/" +
       String(s).padStart(3,"0") + String(a).padStart(3,"0") + ".mp3";
   }
-  function setText(id, t){ var el=$(id); if(el) el.textContent = t || ""; }
-  function setHTML(id, t){ var el=$(id); if(el) el.innerHTML = t || ""; }
 
   function applyLoaded(){
-    setText("tj-lmr-meta", S.ref || ("Qur'an " + S.surah + ":" + S.ayah));
-    setText("tj-lmr-meta-read", S.ref || "");
-    setText("tj-lmr-ar", S.ar);
-    setText("tj-lmr-ar-read", S.ar);
-    setText("tj-lmr-ar2", S.ar);
-    setText("tj-lmr-en", S.en);
-    setText("tj-lmr-en-read", S.en);
-    var audio = $("tj-lmr-master-audio");
-    if (audio){ audio.src = S.audioUrl; audio.load(); }
-    ["tj-lmr-play-master","tj-lmr-play-master2","tj-lmr-play-master3"].forEach(function(id){
-      var b=$(id); if(b) b.disabled = !S.audioUrl;
+    var ref = "Qur'an " + S.surah + ":" + S.ayah;
+    ["tj-lmr-meta","tj-lmr-meta-read"].forEach(function(id){
+      var el=$(id); if(el) el.textContent = ref;
     });
+    ["tj-lmr-ar","tj-lmr-ar-read","tj-lmr-ar2"].forEach(function(id){
+      var el=$(id); if(el) el.textContent = S.ar || "";
+    });
+    ["tj-lmr-en","tj-lmr-en-read"].forEach(function(id){
+      var el=$(id); if(el) el.textContent = S.en || "";
+    });
+    var audio = $("tj-lmr-master-audio");
+    if (audio){ audio.src = S.audioUrl || ""; try{ audio.load(); }catch(e){} }
     var link = $("tj-lmr-quran-link");
     if (link) link.href = "https://quran.com/" + S.surah + "/" + S.ayah;
-    status("Ready · listen, then whisper");
+    status(S.ar ? "Ready · listen, then whisper" : "");
   }
 
   function fetchAyah(){
     var surah = parseInt(($("tj-lmr-surah")||{}).value || "1", 10) || 1;
     var ayah = parseInt(($("tj-lmr-ayah")||{}).value || "1", 10) || 1;
-    setText("tj-lmr-meta", "Loading…");
-    status("Pulling āyah…");
+    status("Loading…");
     var ref = surah + ":" + ayah;
     Promise.all([
-      fetch("https://api.alquran.cloud/v1/ayah/"+ref+"/quran-uthmani").then(function(r){return r.json();}),
-      fetch("https://api.alquran.cloud/v1/ayah/"+ref+"/en.sahih").then(function(r){return r.json();})
+      fetch("https://api.alquran.cloud/v1/ayah/"+ref+"/quran-uthmani").then(function(r){ return r.json(); }),
+      fetch("https://api.alquran.cloud/v1/ayah/"+ref+"/en.sahih").then(function(r){ return r.json(); })
     ]).then(function(pair){
       var arJ=pair[0], enJ=pair[1];
       if (!arJ || !arJ.data || !arJ.data.text) throw new Error("empty");
       S.surah=surah; S.ayah=ayah;
       S.ar=arJ.data.text;
       S.en=(enJ.data && enJ.data.text) || "";
-      S.ref="Qur'an "+ref;
       S.audioUrl=everyAyah(surah,ayah);
       applyLoaded();
     }).catch(function(){
-      setText("tj-lmr-meta", "Could not load — retry when online");
-      status("Fetch failed");
+      status("Could not load — check network, retry");
     });
   }
 
   function randomShort(){
-    var pairs=[[1,1],[1,2],[1,3],[1,7],[112,1],[112,2],[103,1],[108,1],[110,1]];
+    var pairs=[[1,1],[1,2],[1,7],[112,1],[112,2],[103,1],[108,1],[110,1],[114,1]];
     var p=pairs[Math.floor(Math.random()*pairs.length)];
     if ($("tj-lmr-surah")) $("tj-lmr-surah").value=String(p[0]);
     if ($("tj-lmr-ayah")) $("tj-lmr-ayah").value=String(p[1]);
     fetchAyah();
   }
 
-  var RULE_EX = {
-    makharij:[[1,1],[112,1]],
-    izhar:[[2,62],[1,2]],
-    ikhfa:[[1,2],[2,4]],
-    idgham:[[1,7],[2,5]],
-    iqlab:[[2,4],[2,17]],
-    qalqalah:[[23,1],[112,1]]
+  var RULE_EX={
+    makharij:[[1,1],[112,1]], izhar:[[2,62],[1,2]], ikhfa:[[1,2],[2,4]],
+    idgham:[[1,7],[2,5]], iqlab:[[2,4],[2,17]], qalqalah:[[23,1],[112,1]]
   };
-
-  function loadRuleExample(){
-    var sel=$("tj-lmr-rule");
-    var key=(sel && sel.value) || "qalqalah";
+  function loadRule(){
+    var key=(($("tj-lmr-rule")||{}).value)||"qalqalah";
     var list=RULE_EX[key]||RULE_EX.qalqalah;
     var pair=list[0];
     if ($("tj-lmr-surah")) $("tj-lmr-surah").value=String(pair[0]);
@@ -1337,103 +1329,88 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
     if (!audio || !audio.src){ status("Pull an āyah first"); return; }
     try{
       audio.onloadedmetadata=function(){ S.masterDur=audio.duration||0; };
+      audio.currentTime=0;
       audio.play();
-      status("Playing master (Ḥuṣarī)…");
-    }catch(e){ status("Play blocked — tap again"); }
+      status("Playing master (Ḥuṣarī)");
+    }catch(e){ status("Tap Play again"); }
   }
 
   function startRec(){
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      status("Mic not available in this browser");
-      return;
+      status("Mic not available here"); return;
     }
     navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
       S.chunks=[];
-      try{
-        S.rec=new MediaRecorder(stream);
-      }catch(e){
-        status("MediaRecorder unavailable");
-        stream.getTracks().forEach(function(t){t.stop();});
-        return;
-      }
-      S.rec.ondataavailable=function(ev){ if(ev.data && ev.data.size) S.chunks.push(ev.data); };
+      try{ S.rec=new MediaRecorder(stream); }
+      catch(e){ status("Recorder unavailable"); stream.getTracks().forEach(function(t){t.stop();}); return; }
+      S.rec.ondataavailable=function(ev){ if(ev.data&&ev.data.size) S.chunks.push(ev.data); };
       S.rec.onstop=function(){
         stream.getTracks().forEach(function(t){t.stop();});
         var blob=new Blob(S.chunks,{type:"audio/webm"});
-        if (S.userUrl) try{ URL.revokeObjectURL(S.userUrl);}catch(e){}
+        if (S.userUrl) try{URL.revokeObjectURL(S.userUrl);}catch(e){}
         S.userUrl=URL.createObjectURL(blob);
         var ua=$("tj-lmr-user-audio");
-        if (ua){ ua.src=S.userUrl; ua.load(); }
-        status("Recording saved · play or Score vs master");
+        if (ua){ ua.src=S.userUrl; try{ua.load();}catch(e){} }
+        status("Saved · play or score");
         var fill=$("tj-lmr-meter-fill"); if(fill) fill.style.width="0%";
         var rb=$("tj-lmr-rec-btn"); if(rb) rb.disabled=false;
         var rs=$("tj-lmr-rec-stop"); if(rs) rs.disabled=true;
-        var sc=$("tj-lmr-score-btn"); if(sc) sc.disabled=false;
       };
       S.t0=Date.now();
       S.rec.start();
-      status("Recording… whisper your practice now");
+      status("Whisper recording…");
       var rb=$("tj-lmr-rec-btn"); if(rb) rb.disabled=true;
       var rs=$("tj-lmr-rec-stop"); if(rs) rs.disabled=false;
-      // soft meter pulse
       var fill=$("tj-lmr-meter-fill");
       if (fill){
         var t0=Date.now();
         (function pulse(){
           if (!S.rec || S.rec.state==="inactive") return;
-          var p=Math.min(100, ((Date.now()-t0)/15000)*100);
-          fill.style.width=p+"%";
+          fill.style.width=Math.min(100,((Date.now()-t0)/12000)*100)+"%";
           requestAnimationFrame(pulse);
         })();
       }
-    }).catch(function(){ status("Mic permission denied or unavailable."); });
+    }).catch(function(){ status("Mic permission denied"); });
   }
 
   function stopRec(){
-    try{ if (S.rec && S.rec.state==="recording") S.rec.stop(); }catch(e){}
+    try{ if(S.rec && S.rec.state==="recording") S.rec.stop(); }catch(e){}
   }
-
   function playUser(){
     var ua=$("tj-lmr-user-audio");
-    if (!ua || !ua.src){ status("Record first"); return; }
-    try{ ua.play(); status("Playing your whisper…"); }catch(e){}
+    if(!ua||!ua.src){ status("Record first"); return; }
+    try{ ua.play(); status("Playing your take"); }catch(e){}
   }
-
-  function scoreVsMaster(){
+  function score(){
     var ua=$("tj-lmr-user-audio");
     var master=$("tj-lmr-master-audio");
-    if (!ua || !ua.src){ status("Record a take first"); return; }
-    var md=S.masterDur || (master && master.duration) || 0;
-    var ud=(ua && ua.duration) || 0;
-    if (!ud || !isFinite(ud)) ud=Math.max(0.5,(Date.now()-S.t0)/1000);
-    var pct=md>0 ? Math.round((Math.min(ud,md)/Math.max(ud,md))*100) : 55;
-    setText("tj-lmr-score-val", pct+"%");
-    setText("tj-lmr-score-note", "Educational proxy ~"+pct+"% length match · not a qāriʾ grade · learn with a teacher");
+    if(!ua||!ua.src){ status("Record first"); return; }
+    var md=S.masterDur||(master&&master.duration)||0;
+    var ud=(ua&&ua.duration)||0;
+    if(!ud||!isFinite(ud)) ud=Math.max(0.5,(Date.now()-S.t0)/1000);
+    var pct=md>0?Math.round((Math.min(ud,md)/Math.max(ud,md))*100):55;
+    var val=$("tj-lmr-score-val"); if(val) val.textContent=pct+"%";
+    var note=$("tj-lmr-score-note");
+    if(note) note.textContent="Educational proxy ~"+pct+"% · not a qāriʾ grade";
     var card=$("tj-lmr-score-card"); if(card) card.hidden=false;
-    status("Score ready · educational only");
+    status("Score ~"+pct+"% (educational)");
   }
 
   function setMode(mode){
     S.mode=mode||"verse";
     d.querySelectorAll(".tj-lmr-mode").forEach(function(b){
-      var on=b.getAttribute("data-mode")===S.mode;
-      b.classList.toggle("is-active", on);
+      b.classList.toggle("is-active", b.getAttribute("data-mode")===S.mode);
     });
     var v=$("tj-lmr-toolbar-verse");
     var r=$("tj-lmr-toolbar-rule");
-    if (v) v.style.display = S.mode==="verse" ? "" : "none";
-    if (r) r.style.display = S.mode==="rule" ? "" : "none";
+    if(v) v.hidden = S.mode!=="verse";
+    if(r) r.hidden = S.mode!=="rule";
+    if(v) v.style.display = S.mode==="verse" ? "" : "none";
+    if(r) r.style.display = S.mode==="rule" ? "" : "none";
   }
 
-  function setStep(step){
-    d.querySelectorAll(".tj-lmr-step").forEach(function(b){
-      b.classList.toggle("is-active", b.getAttribute("data-step")===String(step));
-    });
-  }
-
-  // Rule tiles fallback (if nx missed)
   var TILES=[
-    {id:"makharij",pic:"🗣",name:"Makhārij",ar:"مخارج",detail:"Exit points of letters — throat, tongue, lips."},
+    {id:"makharij",pic:"🗣",name:"Makhārij",ar:"مخارج",detail:"Exit points — throat, tongue, lips."},
     {id:"izhar",pic:"💎",name:"Iẓhār",ar:"إظهار",detail:"Clear nūn/tanwīn before ء ه ع ح غ خ."},
     {id:"ikhfa",pic:"🌫",name:"Ikhfāʾ",ar:"إخفاء",detail:"Hide nūn/tanwīn with light ghunnah."},
     {id:"idgham",pic:"🔗",name:"Idghām",ar:"إدغام",detail:"Merge into ي ن م و or ل ر."},
@@ -1442,85 +1419,97 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
   ];
   function paintTiles(){
     var grid=$("tj-rule-grid");
-    if (!grid || grid.children.length) return;
+    if(!grid) return;
+    if(grid.getAttribute("data-fortified")==="1" && grid.children.length) return;
     grid.innerHTML=TILES.map(function(r){
-      return '<button type="button" class="tj-rule-tile" data-rule="'+r.id+'"><span class="tj-rule-pic">'+r.pic+'</span><span class="tj-rule-name">'+r.name+'</span><span class="tj-rule-ar">'+r.ar+'</span></button>';
+      return '<button type="button" class="tj-rule-tile" data-rule="'+r.id+'">'+
+        '<span class="tj-rule-pic">'+r.pic+'</span><span class="tj-rule-name">'+r.name+
+        '</span><span class="tj-rule-ar">'+r.ar+'</span></button>';
     }).join("");
-    var detail=$("tj-rule-detail");
-    grid.querySelectorAll(".tj-rule-tile").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        var r=TILES.filter(function(x){return x.id===btn.getAttribute("data-rule");})[0];
-        if (detail && r){ detail.hidden=false; detail.innerHTML=r.detail; }
-        var front=$("tj-flash-front"); if(front && r) front.textContent=r.name+" · "+r.ar;
-      });
-    });
+    grid.setAttribute("data-fortified","1");
     var empty=$("tj-rule-empty"); if(empty) empty.style.display="none";
   }
 
-  function wire(){
-    if (!$("tj-lmr") && !$("tj-deep-studio")) return;
-    // avoid double-binding explosion
-    if (S.wired) { paintTiles(); return; }
-    S.wired=true;
+  function onStudioClick(ev){
+    var t=ev.target;
+    if(!t || !t.closest) return;
+    var studio=$("tj-deep-studio");
+    if(!studio || !studio.contains(t)) return;
 
-    d.querySelectorAll(".tj-lmr-step").forEach(function(b){
-      b.addEventListener("click", function(){ setStep(b.getAttribute("data-step")); });
-    });
-    d.querySelectorAll(".tj-lmr-mode").forEach(function(b){
-      b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode")); });
-    });
-    var map=[
-      ["tj-lmr-fetch", fetchAyah],
-      ["tj-lmr-random", randomShort],
-      ["tj-lmr-fetch-rule", loadRuleExample],
-      ["tj-lmr-rule-next", loadRuleExample],
-      ["tj-lmr-play-master", playMaster],
-      ["tj-lmr-play-master2", playMaster],
-      ["tj-lmr-play-master3", playMaster],
-      ["tj-lmr-rec-btn", startRec],
-      ["tj-lmr-rec-stop", stopRec],
-      ["tj-lmr-rec-play", playUser],
-      ["tj-lmr-score-btn", scoreVsMaster]
-    ];
-    map.forEach(function(pair){
-      var el=$(pair[0]);
-      if (el) el.addEventListener("click", pair[1]);
-    });
-    var ruleSel=$("tj-lmr-rule");
-    if (ruleSel) ruleSel.addEventListener("change", loadRuleExample);
-
-    // label rec as whisper-friendly
-    var rb=$("tj-lmr-rec-btn");
-    if (rb && /start/i.test(rb.textContent||"")) {
-      /* keep existing Start whisper label */
+    var tile=t.closest(".tj-rule-tile");
+    if(tile){
+      var id=tile.getAttribute("data-rule");
+      var r=TILES.filter(function(x){return x.id===id;})[0];
+      var detail=$("tj-rule-detail");
+      if(detail&&r){ detail.hidden=false; detail.innerHTML=r.detail; }
+      var front=$("tj-flash-front"); if(front&&r) front.textContent=r.name+" · "+r.ar;
+      return;
     }
 
+    var mode=t.closest(".tj-lmr-mode");
+    if(mode){ setMode(mode.getAttribute("data-mode")); return; }
+
+    var step=t.closest(".tj-lmr-step");
+    if(step){
+      d.querySelectorAll(".tj-lmr-step").forEach(function(b){
+        b.classList.toggle("is-active", b===step);
+      });
+      return;
+    }
+
+    var btn=t.closest("button");
+    if(!btn || !btn.id) return;
+    switch(btn.id){
+      case "tj-lmr-fetch": fetchAyah(); break;
+      case "tj-lmr-random": randomShort(); break;
+      case "tj-lmr-fetch-rule":
+      case "tj-lmr-rule-next": loadRule(); break;
+      case "tj-lmr-play-master":
+      case "tj-lmr-play-master2":
+      case "tj-lmr-play-master3": playMaster(); break;
+      case "tj-lmr-rec-btn": startRec(); break;
+      case "tj-lmr-rec-stop": stopRec(); break;
+      case "tj-lmr-rec-play": playUser(); break;
+      case "tj-lmr-score-btn": score(); break;
+      default: break;
+    }
+  }
+
+  function ensurePanelOpen(){
+    var panel=$("tj-lmr-panel");
+    if(panel && panel.tagName==="DETAILS") panel.open=true;
+  }
+
+  function boot(){
+    if(!$("tj-deep-studio") && !$("tj-lmr")) return;
+    ensurePanelOpen();
     paintTiles();
+    if(!S.bound){
+      d.addEventListener("click", onStudioClick, false);
+      var ruleSel=$("tj-lmr-rule");
+      if(ruleSel) ruleSel.addEventListener("change", loadRule);
+      S.bound=true;
+    }
     setMode("verse");
-    setStep("1");
-    if ($("tj-lmr-surah")) $("tj-lmr-surah").value="1";
-    if ($("tj-lmr-ayah")) $("tj-lmr-ayah").value="1";
-    setTimeout(fetchAyah, 150);
+    if($("tj-lmr-surah") && !$("tj-lmr-surah").value) $("tj-lmr-surah").value="1";
+    if($("tj-lmr-ayah") && !$("tj-lmr-ayah").value) $("tj-lmr-ayah").value="1";
+    if(!S.ar) setTimeout(fetchAyah, 120);
   }
 
   function onMount(ev){
     try{
-      var tab=(ev && ev.detail && ev.detail.tab)||"";
-      if (tab && String(tab).toLowerCase()!=="action") return;
+      var tab=(ev&&ev.detail&&ev.detail.tab)||"";
+      if(tab && String(tab).toLowerCase()!=="action") return;
     }catch(e){}
-    S.wired=false; // allow rewire on remount
-    setTimeout(wire, 50);
-    setTimeout(wire, 400);
-    setTimeout(function(){ paintTiles(); }, 800);
+    setTimeout(boot, 40);
+    setTimeout(boot, 300);
   }
 
   d.addEventListener("clarity:tab-mounted", onMount);
-  w.addEventListener("clarity:tab-mounted", onMount);
-  if (d.readyState==="loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(wire,100); });
-  else setTimeout(wire,100);
-  w.addEventListener("load", function(){ setTimeout(wire,300); });
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(boot,80); });
+  else setTimeout(boot,80);
 
-  w.ClarityTjLmrFortify={ wire:wire, fetchAyah:fetchAyah, startRec:startRec, ver:"1" };
+  w.ClarityTjLmrFortify={ boot:boot, fetchAyah:fetchAyah, ver:"2-sole" };
 })(window,document);
 </script>
 
@@ -1530,7 +1519,11 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
 
 
 
+
+
+
 <script src="/companion/assets/companion-callig-c1.js?v=20261126SEAL" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
