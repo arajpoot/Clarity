@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
-<meta name="clarity-build" content="CM-NOTES-LAYOUT-CALM-V1"/>
+<meta name="clarity-build" content="CM-NOTES-PAINT-RAF-V2"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
 <style id="notes-meme-inline-css">
@@ -385,54 +385,6 @@ html.beginner-mode .deep-learn { display: none !important; }
 #callig-lab-card,.callig-lab,#callig-canvas,[id^="callig-"]{display:none!important;height:0!important;overflow:hidden!important}
 .notes-solo .nl-doors{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
 .notes-solo .nl-doors a{display:inline-block;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(201,162,39,.4);color:#e8d5a3;text-decoration:none;font-size:.85rem;font-weight:650;background:rgba(0,0,0,.25)}
-</style>
-
-<style id="notes-meme-section-order-v1">
-#meme-section, .meme-workbench { display: flex; flex-direction: column; }
-#meme-section #meme-stage-wrap, #meme-section #meme-stage { order: 0; }
-#meme-section #meme-format-dock { order: 1; }
-#meme-section #meme-share-desks { order: 2; }
-#meme-section .meme-edu-disc, #meme-section [data-notes-disclaimer] { order: 3; }
-</style>
-
-<style id="notes-meme-layout-order-v1">
-/* Logical stack under canvas · educational only — not a fatwa */
-#meme-format-dock {
-  display: flex !important;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-#meme-format-dock > .plat-rail,
-#meme-format-dock > .meme-dock-row.plat-rail { order: 1; }
-#meme-format-dock > #meme-tools-dock { order: 2; }
-#meme-format-dock > #meme-export-actions { order: 3; }
-#meme-format-dock > .meme-wm-note { order: 4; }
-#meme-format-dock > #meme-source-desk-static { order: 5; }
-#meme-format-dock > #fd-verse-unit,
-#meme-format-dock > [data-module="ayah-desk"] { order: 6; }
-#meme-format-dock > #meme-urdu-section { order: 7; }
-#meme-format-dock > #meme-share-desks { order: 8; }
-#meme-format-dock > #meme-fd-preview,
-#meme-format-dock > .meme-line-inputs { order: 2; } /* with tools */
-
-/* Platform rail calm · single row, no jitter */
-#meme-format-dock > .plat-rail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  padding: 0.35rem 0;
-  background: linear-gradient(180deg, rgba(8,16,14,.96), rgba(8,16,14,.88));
-}
-#meme-format-dock select {
-  max-width: 100%;
-}
-/* Share desks sit after sources */
-#meme-share-desks { order: 8; margin-top: 0.25rem; }
-/* Open elsewhere stays outside studio */
 </style>
 
 <link rel="stylesheet" href="/companion/assets/companion-notes-directory-v1.css?v=20261208DIR1"/>
@@ -3461,67 +3413,6 @@ try {
   w.addEventListener("resize", function () { requestPaint("resize"); });
 })(window, document);
 </script>
-
-<script id="notes-meme-platform-raf-v1">
-/*! Platform pills calm · route through memeRequestPaint · educational only — not a fatwa */
-(function (w, d) {
-  "use strict";
-  if (w.__NOTES_MEME_PLATFORM_RAF_V1__) return;
-  w.__NOTES_MEME_PLATFORM_RAF_V1__ = true;
-
-  function paint(reason) {
-    if (typeof w.memeRequestPaint === "function") w.memeRequestPaint(reason || "platform");
-    else if (typeof w.__memeDrawCore === "function") w.requestAnimationFrame(function () { try { w.__memeDrawCore(); } catch (e) {} });
-    else if (typeof w.memeDraw === "function" && !w.memeDraw.__isGuard) w.requestAnimationFrame(function () { try { w.memeDraw(); } catch (e) {} });
-  }
-
-  function wrapEngine() {
-    var eng = w.clarityMemeControlEngine;
-    if (!eng || eng.__rafPlatform) return;
-    eng.__rafPlatform = true;
-    ["setPlatform", "setRatio", "setGrade", "setFont", "setStyle"].forEach(function (fn) {
-      if (typeof eng[fn] !== "function") return;
-      var orig = eng[fn].bind(eng);
-      eng[fn] = function (v) {
-        var r = orig(v);
-        paint("engine-" + fn);
-        return r;
-      };
-    });
-  }
-
-  function bindSelects() {
-    ["meme-platform", "meme-ratio", "meme-grade", "meme-preset", "meme-font", "meme-style"].forEach(function (id) {
-      var el = d.getElementById(id);
-      if (!el || el.__rafBound) return;
-      el.__rafBound = true;
-      el.addEventListener("change", function () {
-        paint("select-" + id);
-      });
-    });
-    /* tools sliders */
-    ["meme-size", "meme-canvas-scale", "meme-outline", "meme-line-height", "meme-size-top", "meme-size-mid", "meme-size-bottom"].forEach(function (id) {
-      var el = d.getElementById(id);
-      if (!el || el.__rafBound) return;
-      el.__rafBound = true;
-      el.addEventListener("input", function () { paint("slider-" + id); });
-      el.addEventListener("change", function () { paint("slider-" + id); });
-    });
-  }
-
-  function boot() {
-    wrapEngine();
-    bindSelects();
-  }
-  boot();
-  [100, 500, 1500].forEach(function (ms) { setTimeout(boot, ms); });
-  d.addEventListener("clarity:tab-mounted", function (ev) {
-    var t = (ev.detail && ev.detail.tab) || "";
-    if (!t || t === "notes") boot();
-  });
-})(window, document);
-</script>
-
 
 
 
