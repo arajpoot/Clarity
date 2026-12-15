@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
-<meta name="clarity-build" content="CM-NOTES-HARDEN-V2"/>
+<meta name="clarity-build" content="CM-NOTES-HARDEN-V4"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
 <style id="notes-meme-inline-css">
@@ -407,6 +407,22 @@ html.beginner-mode .deep-learn { display: none !important; }
 </script>
 
 <article data-cs-tab-body data-tab="notes">
+
+<style id="notes-dual-layout-harden-v4">
+/* Single atelier · educational only — not a fatwa */
+#meme-section .meme-scene-rail ~ .meme-scene-rail { display: none !important; }
+#meme-section #meme-btn-surprise ~ #meme-btn-surprise { display: none !important; }
+#meme-format-dock { display: flex; flex-direction: column; gap: 0.55rem; }
+#meme-format-dock > .plat-rail, #meme-format-dock > .meme-dock-row.plat-rail { order: 1; }
+#meme-format-dock > #meme-tools-dock { order: 2; }
+#meme-format-dock > #meme-export-actions { order: 3; }
+#meme-format-dock > .meme-wm-note { order: 4; }
+#meme-format-dock > #meme-source-desk-static { order: 5; }
+#meme-format-dock > #fd-verse-unit, #meme-format-dock > [data-module="ayah-desk"] { order: 6; }
+#meme-format-dock > #meme-urdu-section { order: 7; }
+#meme-format-dock > #meme-share-desks { order: 8; }
+</style>
+
 
 <style id="notes-dual-layout-harden-v2">
 /* One studio surface · educational only — not a fatwa */
@@ -2474,89 +2490,8 @@ function hajjMarkDone(){var p=hajjProg();p[hajjId()]=true;hajjSave(p);hajjShowSt
 function hajjMarkUndone(){var p=hajjProg();delete p[hajjId()];hajjSave(p);hajjShowStep(hajjId());try{hajjChecklistRender()}catch(e){}}
 function hajjTalbiyah(d){var n=0;try{n=parseInt(clarityLS.getItem(HAJJ_TALB)||'0',10)||0}catch(e){}if(d===0)n=0;else n=Math.max(0,n+d);try{clarityLS.setItem(HAJJ_TALB,String(n))}catch(e){}var el=document.getElementById('hajj-talbiyah-count');if(el)el.textContent=String(n)}
 function hajjWhereAmI(){var a=prompt('Day? 0=before, 8=Mina, 9=Arafah, 10=Eid, 11-13=Tashriq');if(a===null)return;var map={'0':'prep','8':'tarwiyah','9':'arafah','10':'jamarat10','11':'tashreeq','12':'tashreeq','13':'tashreeq'};hajjShowStep(map[String(a).trim()]||'prep')}
-function hajjPrintChecklist(){var p=hajjProg(),nusk=(document.getElementById('hajj-nusk')||{}).value||'tamattu',h='<html><head><title>Hajj checklist</title></head><body><h1>Hajj checklist</h1><p>Nusk: '+nusk+'</p><ol>';HAJJ_STEPS.forEach(function(s){if(s.id==='mistakes')return;h+='<li>'+(p[s.id]?'[x] ':'[ ] ')+s.title+'</li>'});h+='</ol>
-<script id="notes-meme-platform-raf-v1">
-/*! Platform pills → rAF paint · educational only — not a fatwa */
-(function(w,d){"use strict";
-if(w.__NOTES_MEME_PLATFORM_RAF_V1__)return;w.__NOTES_MEME_PLATFORM_RAF_V1__=true;
-function paint(r){if(typeof w.memeRequestPaint==="function")w.memeRequestPaint(r||"platform");
-else if(typeof w.__memeDrawCore==="function")w.requestAnimationFrame(function(){try{w.__memeDrawCore();}catch(e){}});}
-function wrap(){var eng=w.clarityMemeControlEngine;if(!eng||eng.__rafPlatform)return;eng.__rafPlatform=true;
-["setPlatform","setRatio","setGrade","setFont","setStyle"].forEach(function(fn){
-if(typeof eng[fn]!=="function")return;var o=eng[fn].bind(eng);eng[fn]=function(v){var r=o(v);paint("engine-"+fn);return r;};});}
-function bind(){wrap();
-["meme-platform","meme-ratio","meme-grade","meme-preset","meme-font","meme-style"].forEach(function(id){
-var el=d.getElementById(id);if(!el||el.__rafBound)return;el.__rafBound=true;
-el.addEventListener("change",function(){paint("select-"+id);});});
-["meme-size","meme-canvas-scale","meme-outline","meme-line-height","meme-size-top","meme-size-mid","meme-size-bottom"].forEach(function(id){
-var el=d.getElementById(id);if(!el||el.__rafBound)return;el.__rafBound=true;
-el.addEventListener("input",function(){paint("slider-"+id);});});}
-bind();[200,1000].forEach(function(ms){setTimeout(bind,ms);});
-d.addEventListener("clarity:tab-mounted",function(ev){var t=(ev.detail&&ev.detail.tab)||"";if(!t||t==="notes")bind();});
-})(window,document);
-</script>
+function hajjPrintChecklist(){var p=hajjProg(),nusk=(document.getElementById('hajj-nusk')||{}).value||'tamattu',h='<html><head><title>Hajj checklist</title></head><body><h1>Hajj checklist</h1><p>Nusk: '+nusk+'</p><ol>';HAJJ_STEPS.forEach(function(s){if(s.id==='mistakes')return;h+='<li>'+(p[s.id]?'[x] ':'[ ] ')+s.title+'</li>'});h+='</ol>';
 
-
-<script id="notes-verse-fetch-harden-v1">
-/*! Āyah desk fetch harden · educational only — not a fatwa */
-(function(w,d){"use strict";
-if(w.__NOTES_VERSE_FETCH_HARDEN_V1__)return;w.__NOTES_VERSE_FETCH_HARDEN_V1__=true;
-function $(id){return d.getElementById(id);}
-function status(msg){var el=$("fd-ayah-status")||$("fd-disp-status")||$("meme-fetch-status");if(el)el.textContent=msg||"";}
-function paint(){if(typeof w.memeRequestPaint==="function")w.memeRequestPaint("verse-fetch");
-else if(typeof w.__memeDrawCore==="function")w.requestAnimationFrame(function(){try{w.__memeDrawCore();}catch(e){}});}
-function setLayers(ar,en,cite){
-try{if(w.memeState){if(ar)w.memeState.top=ar;if(en)w.memeState.mid=en;if(cite)w.memeState.bottom=cite;}}catch(e){}
-var top=$("meme-top-input"),mid=$("meme-mid-input"),bot=$("meme-bottom-input");
-if(top&&ar)top.value=ar;if(mid&&en)mid.value=en;if(bot&&cite)bot.value=cite;paint();}
-function showFetched(ar,en,cite,ref){
-var box=$("fd-fetched-display");if(box){box.hidden=false;box.style.display="block";}
-if($("fd-disp-ar")&&ar)$("fd-disp-ar").textContent=ar;
-if($("fd-disp-en")&&en)$("fd-disp-en").textContent=en;
-if($("fd-disp-cite")&&cite)$("fd-disp-cite").textContent=cite;
-if($("fd-disp-ref")&&ref)$("fd-disp-ref").textContent=ref;}
-function fetchAyah(){
-var surah=parseInt(($("fd-surah")||{}).value,10)||1;
-var ayah=parseInt(($("fd-ayah")||{}).value,10)||1;
-var edition=(($("fd-edition")||{}).value)||"en.sahih";
-status("Fetching "+surah+":"+ayah+"…");
-fetch("https://api.alquran.cloud/v1/ayah/"+surah+":"+ayah+"/editions/quran-uthmani,"+edition)
-.then(function(r){if(!r.ok)throw new Error("http");return r.json();})
-.then(function(j){
-var arr=(j&&j.data)||[];var ar="",en="";
-arr.forEach(function(x){
-if(x&&x.edition&&/uthmani/i.test(x.edition.identifier||""))ar=x.text||ar;
-else if(x&&x.text)en=x.text;});
-if(!ar&&arr[0])ar=arr[0].text||"";if(!en&&arr[1])en=arr[1].text||"";
-var cite="Qur'an "+surah+":"+ayah;
-showFetched(ar,en,cite,surah+":"+ayah);status("Fetched · verify before share");setLayers(ar,en,cite);
-}).catch(function(){status("Fetch failed · open Quran.com");});}
-function fetchRef(){
-var ref=((($("fd-ref-input")||{}).value)||"").trim();
-var m=ref.match(/(\d+)\s*[:：]\s*(\d+)/);
-if(!m){status("Enter ref like 36:60");return;}
-if($("fd-surah"))$("fd-surah").value=m[1];if($("fd-ayah"))$("fd-ayah").value=m[2];fetchAyah();}
-function pushCanvas(){
-var ar=($("fd-disp-ar")||{}).textContent||($("meme-top-input")||{}).value;
-var en=($("fd-disp-en")||{}).textContent||($("meme-mid-input")||{}).value;
-var cite=($("fd-disp-cite")||{}).textContent||($("meme-bottom-input")||{}).value;
-setLayers(ar,en,cite);status("Pushed to canvas");}
-function one(id,fn){var el=$(id);if(!el||el.__verseHard)return;el.__verseHard=true;
-el.addEventListener("click",function(ev){try{ev.preventDefault();}catch(e){}fn();});}
-function bind(){
-one("fd-fetch-ayah",fetchAyah);one("fd-ref-go",fetchRef);
-one("fd-push-canvas",pushCanvas);one("fd-disp-push",pushCanvas);
-d.querySelectorAll("[id^='fd-quick-']").forEach(function(el){
-if(el.__verseHard)return;el.__verseHard=true;
-el.addEventListener("click",function(){
-var t=(el.textContent||"").trim();var m=t.match(/(\d+)\s*[:：]\s*(\d+)/);
-if(m){if($("fd-surah"))$("fd-surah").value=m[1];if($("fd-ayah"))$("fd-ayah").value=m[2];
-if($("fd-ref-input"))$("fd-ref-input").value=m[1]+":"+m[2];fetchAyah();}});});}
-bind();[200,800,2000].forEach(function(ms){setTimeout(bind,ms);});
-d.addEventListener("clarity:tab-mounted",function(ev){var t=(ev.detail&&ev.detail.tab)||"";if(!t||t==="notes")bind();});
-w.ClarityNotesVerseFetch={fetchAyah:fetchAyah,fetchRef:fetchRef,pushCanvas:pushCanvas};
-})(window,document);
-</script>
 
 </body></html>';var w=window.open('','_blank');if(!w){alert('Allow pop-ups');return}w.document.write(h);w.document.close();try{w.print()}catch(e){}}
 function hajjInit(){try{hajjChecklistRender()}catch(e){}if(!document.getElementById('hajj-guide-card'))return;hajjFill();try{var el=document.getElementById('hajj-talbiyah-count');if(el)el.textContent=String(parseInt(clarityLS.getItem(HAJJ_TALB)||'0',10)||0)}catch(e){}hajjShowStep(hajjId()||'prep')}
@@ -6838,6 +6773,115 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 })(window, document);
 </script>
 
+
+
+<script id="notes-meme-platform-raf-v1">
+/*! Platform pills → rAF · educational only — not a fatwa
+ * ROOT: must never be string-injected into full-engine
+ */
+(function(w,d){"use strict";
+if(w.__NOTES_MEME_PLATFORM_RAF_V1__)return;w.__NOTES_MEME_PLATFORM_RAF_V1__=true;
+function paint(r){
+  if(typeof w.memeRequestPaint==="function"){w.memeRequestPaint(r||"platform");return;}
+  var core=w.__memeDrawCore||w.__clarityMemeDraw;
+  if(typeof core==="function"){w.requestAnimationFrame(function(){try{core();}catch(e){}});}
+}
+function wrap(){var eng=w.clarityMemeControlEngine;if(!eng||eng.__rafPlatform)return;eng.__rafPlatform=true;
+["setPlatform","setRatio","setGrade","setFont","setStyle"].forEach(function(fn){
+if(typeof eng[fn]!=="function")return;var o=eng[fn].bind(eng);eng[fn]=function(v){var r=o(v);paint("engine-"+fn);return r;};});}
+function bind(){wrap();
+["meme-platform","meme-ratio","meme-grade","meme-preset","meme-font","meme-style"].forEach(function(id){
+var el=d.getElementById(id);if(!el||el.__rafBound)return;el.__rafBound=true;
+el.addEventListener("change",function(){paint("select-"+id);});});
+["meme-size","meme-canvas-scale","meme-outline","meme-line-height","meme-size-top","meme-size-mid","meme-size-bottom"].forEach(function(id){
+var el=d.getElementById(id);if(!el||el.__rafBound)return;el.__rafBound=true;
+el.addEventListener("input",function(){paint("slider-"+id);});});}
+bind();[200,800,1600].forEach(function(ms){setTimeout(bind,ms);});
+d.addEventListener("clarity:tab-mounted",function(ev){var t=(ev.detail&&ev.detail.tab)||"";if(!t||t==="notes")bind();});
+})(window,document);
+</script>
+
+<script id="notes-verse-fetch-harden-v1">
+/*! Āyah desk fetch harden v4 · educational only — not a fatwa */
+(function(w,d){"use strict";
+w.__NOTES_VERSE_FETCH_HARDEN_V1__=true;
+function $(id){return d.getElementById(id);}
+function status(msg){var el=$("fd-ayah-status")||$("fd-disp-status")||$("meme-fetch-status");if(el)el.textContent=msg||"";}
+function getCore(){
+  try{
+    if(typeof w.__memeDrawCore==="function"&&!w.__memeDrawCore.__isGuard)return w.__memeDrawCore;
+    if(typeof w.__clarityMemeDraw==="function")return w.__clarityMemeDraw;
+    if(typeof w.memeDraw==="function"&&!w.memeDraw.__isGuard)return w.memeDraw;
+  }catch(e){}
+  return null;
+}
+function paint(){
+  if(typeof w.memeRequestPaint==="function"){w.memeRequestPaint("verse-fetch");return;}
+  var core=getCore();
+  if(core){w.requestAnimationFrame(function(){try{core();}catch(e){}});}
+}
+function setLayers(ar,en,cite){
+  try{if(w.memeState){if(ar!=null)w.memeState.top=ar;if(en!=null)w.memeState.mid=en;if(cite!=null)w.memeState.bottom=cite;}}catch(e){}
+  var top=$("meme-top-input"),mid=$("meme-mid-input"),bot=$("meme-bottom-input");
+  if(top&&ar!=null)top.value=ar;if(mid&&en!=null)mid.value=en;if(bot&&cite!=null)bot.value=cite;
+  try{if(typeof w.memeSyncFromInputs==="function")w.memeSyncFromInputs();}catch(e){}
+  paint();setTimeout(paint,50);setTimeout(paint,200);
+}
+function showFetched(ar,en,cite,ref){
+  var box=$("fd-fetched-display");if(box){box.hidden=false;box.style.display="block";}
+  if($("fd-disp-ar")&&ar)$("fd-disp-ar").textContent=ar;
+  if($("fd-disp-en")&&en)$("fd-disp-en").textContent=en;
+  if($("fd-disp-cite")&&cite)$("fd-disp-cite").textContent=cite;
+  if($("fd-disp-ref")&&ref)$("fd-disp-ref").textContent=ref;
+}
+function fetchAyah(){
+  var surah=parseInt(($("fd-surah")||{}).value,10)||1;
+  var ayah=parseInt(($("fd-ayah")||{}).value,10)||1;
+  var edition=(($("fd-edition")||{}).value)||"en.sahih";
+  status("Fetching "+surah+":"+ayah+"\u2026");
+  fetch("https://api.alquran.cloud/v1/ayah/"+surah+":"+ayah+"/editions/quran-uthmani,"+edition)
+  .then(function(r){if(!r.ok)throw new Error("http");return r.json();})
+  .then(function(j){
+    var arr=(j&&j.data)||[];var ar="",en="";
+    arr.forEach(function(x){
+      if(x&&x.edition&&/uthmani/i.test(x.edition.identifier||""))ar=x.text||ar;
+      else if(x&&x.text)en=x.text;
+    });
+    if(!ar&&arr[0])ar=arr[0].text||"";if(!en&&arr[1])en=arr[1].text||"";
+    var cite="Qur'an "+surah+":"+ayah;
+    showFetched(ar,en,cite,surah+":"+ayah);status("Fetched · verify before share");setLayers(ar,en,cite);
+  }).catch(function(){status("Fetch failed · open Quran.com");});
+}
+function fetchRef(){
+  var ref=((($("fd-ref-input")||{}).value)||"").trim();
+  var m=ref.match(/(\d+)\s*[:：]\s*(\d+)/);
+  if(!m){status("Enter ref like 36:60");return;}
+  if($("fd-surah"))$("fd-surah").value=m[1];if($("fd-ayah"))$("fd-ayah").value=m[2];fetchAyah();
+}
+function pushCanvas(){
+  var ar=($("fd-disp-ar")||{}).textContent||($("meme-top-input")||{}).value;
+  var en=($("fd-disp-en")||{}).textContent||($("meme-mid-input")||{}).value;
+  var cite=($("fd-disp-cite")||{}).textContent||($("meme-bottom-input")||{}).value;
+  setLayers(ar,en,cite);status("Pushed to canvas");
+}
+function one(id,fn){var el=$(id);if(!el||el.__verseHard)return;el.__verseHard=true;
+el.addEventListener("click",function(ev){try{ev.preventDefault();}catch(e){}fn();});}
+function bind(){
+  one("fd-fetch-ayah",fetchAyah);one("fd-ref-go",fetchRef);
+  one("fd-push-canvas",pushCanvas);one("fd-disp-push",pushCanvas);
+  d.querySelectorAll("[id^='fd-quick-']").forEach(function(el){
+    if(el.__verseHard)return;el.__verseHard=true;
+    el.addEventListener("click",function(){
+      var t=(el.textContent||"").trim();var m=t.match(/(\d+)\s*[:：]\s*(\d+)/);
+      if(m){if($("fd-surah"))$("fd-surah").value=m[1];if($("fd-ayah"))$("fd-ayah").value=m[2];
+      if($("fd-ref-input"))$("fd-ref-input").value=m[1]+":"+m[2];fetchAyah();}});
+  });
+}
+bind();[200,800,2000].forEach(function(ms){setTimeout(bind,ms);});
+d.addEventListener("clarity:tab-mounted",function(ev){var t=(ev.detail&&ev.detail.tab)||"";if(!t||t==="notes")bind();});
+w.ClarityNotesVerseFetch={fetchAyah:fetchAyah,fetchRef:fetchRef,pushCanvas:pushCanvas};
+})(window,document);
+</script>
 
 </html>
 
