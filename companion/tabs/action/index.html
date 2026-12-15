@@ -119,6 +119,12 @@
 
 <section class="cs-plaque cs-ladder-g2" data-g2-ladder="action" data-cs-primary="0" data-path-min="seeker">
   <p class="lead" style="margin:0;font-size:.9rem"><strong>Action ladder</strong> · Tongue &amp; deeds · Hifẓ · Tajweed · Ḥajj · Deep learning folds · Educational only — not a fatwa.</p>
+
+<p class="cs-action-jump" id="action-tajweed-jump" style="margin:0.5rem 0 0.75rem">
+  <a class="btn-soft" href="#tj-deep-studio" style="display:inline-block;padding:0.45rem 0.85rem;border-radius:10px;background:#1a6b45;color:#fff;text-decoration:none">🎯 Open Tajweed Deep Studio</a>
+  <a class="btn-soft" href="#tj-lmr-panel" style="display:inline-block;padding:0.45rem 0.85rem;border-radius:10px;margin-left:0.35rem;border:1px solid rgba(184,146,42,.4);text-decoration:none">🎧 Listen · Match · Record</a>
+</p>
+
 </section>
 
 
@@ -409,7 +415,7 @@
   <div class="path-prog" style="margin-top:.65rem"><div class="fill" id="sm-prog-fill" style="width:0%"></div></div>
   <p style="font-size:.78rem;color:var(--text-muted);margin-top:.35rem" id="sm-progress-text">0 / 7 steps on this device</p>
 </div>
-<div data-rrra="action" class="card card-tajweed" id="tajweed-live-card" style="border-top:3px solid var(--gold)" data-path-min="practicing">
+<div data-rrra="action" class="card card-tajweed" id="tajweed-live-card" data-path-min="seeker" data-path-visible="1" data-force-show="1" style="border-top:3px solid var(--gold)" >
   <h2>📡 Daily tajweed module</h2>
   <p class="td-src">A short rule for today. Tweet desk uses this line + the Tajweed tab link.</p>
   <p id="tajweed-live-title" style="font-weight:700;color:var(--gold);margin:.25rem 0"></p>
@@ -417,7 +423,7 @@
   <p id="tajweed-live-src" class="td-src"> <button type="button" class="btn-soft" style="font-size:.72rem;padding:.2rem .5rem;margin-left:.35rem" onclick="clarityRefreshSection('tajweed')">☁ Online</button></p>
   <button type="button" class="btn-soft" onclick="clarityLiveTajweed(true)">↻ New module</button>
 </div>
-<div data-rrra="action" class="card card-tajweed" id="tajweed-path-card" data-path-min="practicing"><h2 data-i18n="tajweed_title">🔤 Tajweed Learning Path (Hafs ʿan ʿĀṣim)</h2><div class="deep-learn"><strong>Tajweed practice:</strong><a href="https://www.abouttajweed.com" target="_blank" rel="noopener">AboutTajweed</a> ·
+<div data-rrra="action" class="card card-tajweed" id="tajweed-path-card" data-path-min="seeker" data-path-visible="1" data-force-show="1" ><h2 data-i18n="tajweed_title">🔤 Tajweed Learning Path (Hafs ʿan ʿĀṣim)</h2><div class="deep-learn"><strong>Tajweed practice:</strong><a href="https://www.abouttajweed.com" target="_blank" rel="noopener">AboutTajweed</a> ·
  <a href="https://www.youtube.com/@ayahs" target="_blank" rel="noopener">slow recitation</a> ·
  <a href="https://quran.com" target="_blank" rel="noopener">listen &amp; repeat on Quran.com</a>.</div><p style="margin-bottom:0.85rem; font-size:0.94rem;">
  Structured path from beginner to advanced, based on common free curricula
@@ -428,7 +434,7 @@
  Understand Al-Quran Academy playlist — clear short lessons for adults.
  </p><div class="cs-yt-slot"><details class="cs-yt-collapse" data-embed-id="tajweed-player"><summary class="cs-yt-summary">▶ Open lecture — tajweed-player</summary><p class="edu">Link this series in studio notes · educational only — not a fatwa.</p></details></div><p class="lecture-note"><a href="https://www.youtube.com/playlist?list=PL62RQxDpIL7UAWIf4ZHOH5aJIt3YHc7rg" target="_blank" rel="noopener">Full English playlist</a>
  · <a href="https://www.youtube.com/watch?v=dyliFOsUPkU" target="_blank" rel="noopener">Lesson 1a · Introduction</a></p></div>
-<div class="card card-tajweed" id="tj-deep-studio" data-studio="tajweed" data-tab-home="action" style="border-top:3px solid var(--gold)">
+<div class="card card-tajweed" id="tj-deep-studio" data-path-min="seeker" data-path-visible="1" data-force-show="1" data-studio="tajweed" data-tab-home="action" style="border-top:3px solid var(--gold)">
   <div id="tj-lmr-host" hidden aria-hidden="true" data-role="lmr-shell-anchor"></div>
   <h2>🎯 Tajweed Deep Studio</h2>
   <p style="font-size:0.92rem;margin-bottom:0.75rem;color:var(--text-muted)">Visual rules, makhārij map, drills and self-check tools — practice with adab, then seek a teacher for correction.</p>
@@ -1240,6 +1246,57 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
   <script defer src="/craft/assets/craft-tajweed-progress-bridge-v1.js?v=20261109C20TJ"></script>
 <script src="/companion/assets/companion-tajweed-daily-b1.js?v=20261126B1" defer></script>
 
+
+<script id="companion-action-tajweed-unhide-v1">
+/*! Action · force-show Tajweed Deep Studio (tab owns content; shell path soft-hide undone here only)
+ * Educational only — not a fatwa
+ */
+(function(w,d){
+  "use strict";
+  if (w.__ACTION_TJ_UNHIDE_V1__) return; w.__ACTION_TJ_UNHIDE_V1__ = true;
+  var IDS = ["tj-deep-studio","tajweed-live-card","tajweed-path-card","tj-lmr-panel","tj-lmr"];
+  function reveal(){
+    IDS.forEach(function(id){
+      var el = d.getElementById(id);
+      if (!el) return;
+      el.classList.remove("is-path-soft","cpp-path-hidden");
+      el.style.removeProperty("display");
+      el.removeAttribute("hidden");
+      el.setAttribute("data-path-visible","1");
+      el.removeAttribute("data-force-hide");
+      if (el.tagName === "DETAILS") el.open = true;
+    });
+    // parents that path-visibility may have collapsed
+    var studio = d.getElementById("tj-deep-studio");
+    if (studio) {
+      var p = studio.parentElement;
+      for (var i=0; i<4 && p; i++) {
+        if (p.classList && (p.classList.contains("is-path-soft") || p.getAttribute("data-force-hide")==="1")) {
+          p.classList.remove("is-path-soft","cpp-path-hidden");
+          p.style.removeProperty("display");
+          p.removeAttribute("hidden");
+          p.setAttribute("data-path-visible","1");
+        }
+        p = p.parentElement;
+      }
+    }
+  }
+  function onMount(ev){
+    try {
+      var tab = (ev && ev.detail && ev.detail.tab) || "";
+      if (tab && String(tab).toLowerCase() !== "action") return;
+    } catch(e) {}
+    setTimeout(reveal, 30);
+    setTimeout(reveal, 200);
+    setTimeout(reveal, 600);
+  }
+  d.addEventListener("clarity:tab-mounted", onMount);
+  w.addEventListener("clarity:path-changed", function(){ setTimeout(reveal, 50); });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(reveal, 80); });
+  else setTimeout(reveal, 80);
+})(window,document);
+</script>
+
 <script id="companion-action-tj-lmr-fortify-v1">
 /*! Action Tajweed LMR sole owner · quiet · mount-safe
  * No stacked native/nx LMR · one delegation root · educational only — not a fatwa
@@ -1523,6 +1580,7 @@ id="hajj-guide-card" data-path-min="dai" data-studio="hajj">
 
 
 <script src="/companion/assets/companion-callig-c1.js?v=20261126SEAL" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
