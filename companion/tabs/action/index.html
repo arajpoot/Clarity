@@ -1318,34 +1318,36 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",boot);else boo
 
 
 <script id="action-show-studio-harden-v1">
-/*! Action studio visibility · educational only — not a fatwa */
+/*! Action studio visibility · shell-safe · educational only — not a fatwa */
 (function(w,d){
   "use strict";
   if (w.__ACTION_SHOW_STUDIO_V1__) return;
   w.__ACTION_SHOW_STUDIO_V1__ = true;
   function showStudio(){
     ["tj-lmr","tj-lmr-panel","tajweed-live-card","tajweed-path-card","tj-deep-studio","hajj-guide-card","action-akhirah-desk"].forEach(function(id){
-      var el=d.getElementById(id);
-      if(el){
+      var el = d.getElementById(id);
+      if (el) {
         el.style.setProperty("display","block","important");
         el.style.setProperty("visibility","visible","important");
       }
     });
-    d.querySelectorAll("[data-seeker-dup='1']").forEach(function(el){ el.style.display="none"; });
+    d.querySelectorAll("[data-seeker-dup='1']").forEach(function(el){ el.style.display = "none"; });
   }
   function rebind(){
-    try { showStudio(); } catch(e){}
-    if (w.ClarityActionLmrWhisper && typeof w.ClarityActionLmrWhisper.boot==="function") {
-      try { w.ClarityActionLmrWhisper.boot(); } catch(e){}
-    }
+    try { showStudio(); } catch (e) {}
+    try {
+      if (w.ClarityActionLmrWhisper && typeof w.ClarityActionLmrWhisper.boot === "function") {
+        w.ClarityActionLmrWhisper.boot();
+      }
+    } catch (e2) {}
   }
-  if (d.readyState==="loading") d.addEventListener("DOMContentLoaded", rebind);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", rebind);
   else rebind();
   d.addEventListener("clarity:tab-mounted", function(ev){
-    var t=(ev && ev.detail && ev.detail.tab) || "";
-    if (!t || String(t).toLowerCase()==="action") rebind();
+    var t = (ev && ev.detail && ev.detail.tab) || "";
+    if (!t || String(t).toLowerCase() === "action") rebind();
   });
-  [200,800,2000].forEach(function(ms){ setTimeout(rebind, ms); });
+  [200, 800, 2000].forEach(function(ms){ setTimeout(rebind, ms); });
 })(window, document);
 </script>
 
