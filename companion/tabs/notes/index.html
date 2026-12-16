@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
-<meta name="clarity-build" content="CM-NOTES-SHARED-SCENERY-V1"/>
+<meta name="clarity-build" content="CM-NOTES-SHARED-SCENERY-V2"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
 <style id="notes-meme-inline-css">
@@ -1050,18 +1050,20 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p id="nss-status" class="nss-status">Pick a scene · paints card + meme</p>
 </section>
 
-
 <script id="notes-shared-scenery-v1">
-/*! Shared scenery desk · dual paint (card + meme) · educational only — not a fatwa */
+/*! Shared scenery dual-paint harden · card + meme same pick
+ * Educational only — not a fatwa
+ * BG policy: nature / geometry / architecture / night — no figurative entertainment stock
+ */
 (function(w,d){
   "use strict";
-  if(w.__NOTES_SHARED_SCENERY_V1__) return;
   w.__NOTES_SHARED_SCENERY_V1__ = true;
 
   function $(id){ return d.getElementById(id); }
   function status(msg){
     var el=$("nss-status"); if(el) el.textContent=msg||"";
     var m=$("meme-fetch-status"); if(m) m.textContent=msg||"";
+    var s=$("nfc-share-status"); if(s && msg) s.textContent=msg;
   }
   function mark(kind, wiki){
     d.querySelectorAll("#notes-shared-scenery .nss-chip").forEach(function(b){
@@ -1072,177 +1074,196 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     });
   }
 
-  var FALLBACK={
-    nature:["https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1280&q=80","https://picsum.photos/seed/clarity-nature/1280/720"],
-    flowers:["https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1280&q=80","https://picsum.photos/seed/clarity-flowers/1280/720"],
-    holy:["https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1280&q=80","https://picsum.photos/seed/clarity-holy/1280/720"],
-    spirit:["https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1280&q=80","https://picsum.photos/seed/clarity-spirit/1280/720"],
-    night:["https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1280&q=80","https://picsum.photos/seed/clarity-night/1280/720"],
-    water:["https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1280&q=80","https://picsum.photos/seed/clarity-water/1280/720"],
-    dynamic:["https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1280&q=80","https://picsum.photos/seed/clarity-dynamic/1280/720"]
+  /* Compliant-leaning pools: landscapes, sky, water, geometric architecture — not portrait stock */
+  var POOLS={
+    nature:[
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Desert_landscape.jpg/1280px-Desert_landscape.jpg",
+      "https://picsum.photos/seed/clarity-dunes/1280/720"
+    ],
+    flowers:[
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Sunflower_sky_backdrop.jpg/1280px-Sunflower_sky_backdrop.jpg",
+      "https://picsum.photos/seed/clarity-garden/1280/720"
+    ],
+    holy:[
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Masjid_al-Haram_at_night.jpg/1280px-Masjid_al-Haram_at_night.jpg",
+      "https://picsum.photos/seed/clarity-masjid/1280/720"
+    ],
+    spirit:[
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Soft_clouds.jpg/1280px-Soft_clouds.jpg",
+      "https://picsum.photos/seed/clarity-clouds/1280/720"
+    ],
+    night:[
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Stars_in_the_sky.jpg/1280px-Stars_in_the_sky.jpg",
+      "https://picsum.photos/seed/clarity-stars/1280/720"
+    ],
+    water:[
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Calm_sea.jpg/1280px-Calm_sea.jpg",
+      "https://picsum.photos/seed/clarity-sea/1280/720"
+    ],
+    dynamic:[
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Lightning_in_sky.jpg/1280px-Lightning_in_sky.jpg",
+      "https://picsum.photos/seed/clarity-sky-dyn/1280/720"
+    ]
   };
+
+  /* Prefer engine pools when present, else our list */
+  function poolFor(kind){
+    var eng=(w.MEME_BG_POOLS&&w.MEME_BG_POOLS[kind])||[];
+    var base=POOLS[kind]||[];
+    var out=[];
+    (eng.concat(base)).forEach(function(u){ if(u && out.indexOf(u)<0) out.push(u); });
+    return out;
+  }
+
   var idxMap=w.__nssIdx=w.__nssIdx||{};
 
-  function paintMeme(img, url){
+  function paintCardUrl(url){
+    ["nfc-bg-front","nfc-bg-back"].forEach(function(id){
+      var el=$(id);
+      if(!el) return;
+      if(url) el.style.backgroundImage="url(\""+url+"\")";
+      else el.style.backgroundImage="";
+    });
+  }
+
+  function paintMemeImg(img, url){
     try{
-      if(typeof w.clarityMemeFetchBg==="function" && !img){
-        /* engine path preferred when only kind known — handled elsewhere */
-      }
       w.memeState=w.memeState||{};
       if(img){
-        w.memeState.img=img; w.memeState.bgImage=img; w.memeState.bg=img;
-        try{ if(img.src) w.memeState.bgUrl=img.src; }catch(e){}
-      }
-      if(url) w.memeState.bgUrl=url;
-      if(typeof w.memeRequestPaint==="function") w.memeRequestPaint("shared-scenery");
-      else if(typeof w.__memeDrawCore==="function") w.requestAnimationFrame(function(){ try{w.__memeDrawCore();}catch(e){} });
-      else if(typeof w.memeDraw==="function") w.requestAnimationFrame(function(){ try{w.memeDraw();}catch(e){} });
-      setTimeout(function(){
-        if(typeof w.memeRequestPaint==="function") w.memeRequestPaint("shared-scenery-2");
-        else if(typeof w.__memeDrawCore==="function") try{w.__memeDrawCore();}catch(e){}
-      }, 80);
-    }catch(e){}
-  }
-
-  function paintCard(url, kind){
-    try{
-      /* Prefer existing flash loadScenery when kind known and no custom url */
-      if(kind && !url && typeof w.__nfcLoadScenery==="function"){
-        w.__nfcLoadScenery(kind); return;
-      }
-      var front=$("nfc-bg-front"), back=$("nfc-bg-back");
-      [front,back].forEach(function(el){
-        if(!el) return;
-        if(url) el.style.backgroundImage="url('"+url+"')";
-        else el.style.backgroundImage="";
-      });
-      /* Also try click matching chip to drive original engine */
-      if(kind){
-        var chip=d.querySelector('#notes-flashcards [data-nfc-bg="'+kind+'"]');
-        if(chip) chip.click();
+        w.memeState.img=img;
+        w.memeState.bgImage=img;
+        w.memeState.bg=img;
+        try{ w.memeState.bgUrl=img.src||url||""; }catch(e){}
+      } else if(url){
+        w.memeState.bgUrl=url;
+      } else {
+        w.memeState.img=null; w.memeState.bgImage=null; w.memeState.bg=null; w.memeState.bgUrl=null;
       }
     }catch(e){}
+    function paint(){
+      try{
+        if(typeof w.memeRequestPaint==="function") w.memeRequestPaint("nss-dual");
+        else if(typeof w.__memeDrawCore==="function") w.__memeDrawCore();
+        else if(typeof w.memeDraw==="function") w.memeDraw();
+      }catch(e){}
+    }
+    paint();
+    setTimeout(paint, 50);
+    setTimeout(paint, 180);
+    setTimeout(paint, 400);
   }
 
-  function loadUrl(url, label){
-    status("Loading…");
+  function applyBoth(url, label){
+    if(!url){
+      paintCardUrl(null);
+      paintMemeImg(null, null);
+      status(label||"Soft blank");
+      return;
+    }
+    status("Loading scenery…");
     var img=new Image();
     img.crossOrigin="anonymous";
     img.onload=function(){
-      paintMeme(img, url);
-      paintCard(url, null);
-      /* force card layers */
-      ["nfc-bg-front","nfc-bg-back"].forEach(function(id){
-        var el=$(id); if(el) el.style.backgroundImage="url('"+url+"')";
-      });
-      status(label||"Scenery ready · card + meme");
+      paintCardUrl(url);
+      paintMemeImg(img, url);
+      status(label||"Ready · card + meme");
     };
     img.onerror=function(){
-      status("Blocked · try another or Soft blank");
-      paintCard(null, "blank");
+      /* still set CSS url on card; meme may fail CORS for canvas export */
+      paintCardUrl(url);
+      paintMemeImg(null, url);
+      status("Partial · card set · meme may need another source");
     };
-    img.src=url+(url.indexOf("?")>=0?"&":"?")+"cb="+Date.now();
+    img.src=url+(url.indexOf("?")>=0?"&":"?")+"nss="+Date.now();
   }
 
-  function pickFromPool(kind){
+  function pick(kind){
     kind=String(kind||"blank").toLowerCase();
     mark(kind, null);
     if(kind==="blank"){
-      paintCard(null, "blank");
-      try{
-        if(typeof w.memeShowBlankPalette==="function") w.memeShowBlankPalette();
-        else {
-          w.memeState=w.memeState||{};
-          w.memeState.img=null; w.memeState.bgImage=null; w.memeState.bg=null; w.memeState.bgUrl=null;
-          paintMeme(null, null);
-        }
-      }catch(e){}
-      ["nfc-bg-front","nfc-bg-back"].forEach(function(id){
-        var el=$(id); if(el) el.style.backgroundImage="";
-      });
-      status("Soft blank · card + meme");
+      applyBoth(null, "Soft blank · card + meme");
+      try{ if(typeof w.memeShowBlankPalette==="function") w.memeShowBlankPalette(); }catch(e){}
       return;
     }
-    /* Prefer engine fetch for meme */
-    try{
-      if(typeof w.clarityMemeFetchBg==="function"){
-        w.clarityMemeFetchBg(kind);
-      }
-    }catch(e){}
-    var pools=w.MEME_BG_POOLS||{};
-    var pool=pools[kind]||FALLBACK[kind]||FALLBACK.nature||[];
-    if(!pool.length){ status("No pool"); return; }
+    var pool=poolFor(kind);
+    if(!pool.length){
+      status("No pool — soft blank");
+      applyBoth(null, "No pool — soft blank");
+      return;
+    }
     idxMap[kind]=((idxMap[kind]||0)+1)%pool.length;
     var url=pool[idxMap[kind]];
-    loadUrl(url, "Scene: "+kind+" · card + meme");
-    /* drive original card scenery if present */
-    try{
-      var chip=d.querySelector('#notes-flashcards [data-nfc-bg="'+kind+'"]');
-      if(chip) chip.click();
-    }catch(e){}
+    /* Also nudge engine fetch (may race; applyBoth is source of truth) */
+    try{ if(typeof w.clarityMemeFetchBg==="function") w.clarityMemeFetchBg(kind); }catch(e){}
+    applyBoth(url, "Scene: "+kind+" · card + meme");
   }
 
-  function wikiFetch(q){
+  function wiki(q){
     mark(null, q);
-    status("Wikimedia…");
+    status("Wikimedia (educational)…");
+    /* Filter queries stay architecture / nature / geometry — not people search */
     var api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+
-      encodeURIComponent(q)+"&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1280&format=json&origin=*";
+      encodeURIComponent(q)+"&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=1280&format=json&origin=*";
     fetch(api).then(function(r){return r.json();}).then(function(j){
       var pages=(j&&j.query&&j.query.pages)||{};
       var urls=[];
       Object.keys(pages).forEach(function(k){
+        var title=(pages[k].title||"").toLowerCase();
+        /* light skip of likely portrait/person file names */
+        if(/portrait|selfie|person|people|woman|man_|girl|boy_/i.test(title)) return;
         var ii=pages[k].imageinfo&&pages[k].imageinfo[0];
         if(ii&&(ii.thumburl||ii.url)) urls.push(ii.thumburl||ii.url);
       });
-      if(!urls.length){ status("No Wikimedia hit · try a scene pool"); return; }
+      if(!urls.length){ status("No suitable Wikimedia hit · try a scene"); return; }
       w.__nssWikiIdx=w.__nssWikiIdx||{};
       w.__nssWikiIdx[q]=((w.__nssWikiIdx[q]||0)+1)%urls.length;
-      loadUrl(urls[w.__nssWikiIdx[q]], "Wikimedia · card + meme");
-    }).catch(function(){ status("Wikimedia blocked · try scenes"); });
+      applyBoth(urls[w.__nssWikiIdx[q]], "Wikimedia · card + meme");
+    }).catch(function(){ status("Wikimedia blocked · try scene pools"); });
   }
 
   function onUpload(ev){
     var f=ev.target&&ev.target.files&&ev.target.files[0];
     if(!f) return;
+    if(!/^image\//.test(f.type||"")){ status("Image file only"); return; }
     var url=URL.createObjectURL(f);
     mark(null,null);
-    loadUrl(url, "Upload · card + meme");
-    try{
-      if(typeof w.memeOnUpload==="function"){
-        /* also feed meme engine if it expects event — optional */
-      }
-    }catch(e){}
+    applyBoth(url, "Upload · card + meme · verify before share");
   }
 
   function bind(){
     if(!$("notes-shared-scenery")) return;
     d.querySelectorAll("#notes-shared-scenery [data-nss]").forEach(function(btn){
-      if(btn.__nssBound) return;
-      btn.__nssBound=true;
-      btn.addEventListener("click", function(){ pickFromPool(btn.getAttribute("data-nss")); });
+      if(btn.__nssBound2) return;
+      btn.__nssBound2=true;
+      btn.addEventListener("click", function(ev){
+        try{ ev.preventDefault(); }catch(e){}
+        pick(btn.getAttribute("data-nss"));
+      });
     });
     d.querySelectorAll("#notes-shared-scenery [data-nss-wiki]").forEach(function(btn){
-      if(btn.__nssBound) return;
-      btn.__nssBound=true;
-      btn.addEventListener("click", function(){ wikiFetch(btn.getAttribute("data-nss-wiki")); });
+      if(btn.__nssBound2) return;
+      btn.__nssBound2=true;
+      btn.addEventListener("click", function(ev){
+        try{ ev.preventDefault(); }catch(e){}
+        wiki(btn.getAttribute("data-nss-wiki"));
+      });
     });
     var file=$("nss-file");
-    if(file && !file.__nssBound){
-      file.__nssBound=true;
+    if(file && !file.__nssBound2){
+      file.__nssBound2=true;
       file.addEventListener("change", onUpload);
     }
   }
 
   bind();
-  [100,400,1200].forEach(function(ms){ setTimeout(bind, ms); });
+  [80,250,800,2000].forEach(function(ms){ setTimeout(bind, ms); });
   d.addEventListener("clarity:tab-mounted", function(ev){
     var t=(ev.detail&&ev.detail.tab)||"";
-    if(!t||t==="notes"){ setTimeout(bind,0); setTimeout(bind,120); }
+    if(!t||t==="notes"){ setTimeout(bind,0); setTimeout(bind,100); setTimeout(bind,400); }
   });
-  w.ClaritySharedScenery={ pick:pickFromPool, wiki:wikiFetch };
+  w.ClaritySharedScenery={ pick:pick, wiki:wiki, applyBoth:applyBoth };
 })(window, document);
 </script>
-
 
 
 
@@ -6789,6 +6810,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 
 
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
