@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
-<meta name="clarity-build" content="CM-NOTES-FLASH-SHELL-V2"/>
+<meta name="clarity-build" content="CM-NOTES-FLASH-FLIP-HARDEN-V1"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
 <style id="notes-meme-inline-css">
@@ -791,25 +791,199 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 </section>
 
 <script id="notes-flash-shell-bridge-v1">
-/*! Notes flash shell bridge v2 · inside data-cs-tab-body · educational only — not a fatwa */
-(function(w,d){"use strict";
-var CSS_ID="notes-flash-flip-shell-css";
-var CSS_TEXT="#notes-flashcards .nfc-scene{perspective:1400px;-webkit-perspective:1400px;margin:0 auto .75rem;max-width:min(100%,560px)}#notes-flashcards #nfc-card{position:relative;width:100%;aspect-ratio:16/9;min-height:220px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.05,.2,1);cursor:pointer;border-radius:16px;outline:none}#notes-flashcards #nfc-card.is-flipped{transform:rotateY(180deg);-webkit-transform:rotateY(180deg)}#notes-flashcards .nfc-face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;overflow:auto;border:1px solid rgba(201,162,39,.4);box-shadow:0 12px 36px rgba(0,0,0,.35);background:linear-gradient(165deg,#12302a,#0a1812)}#notes-flashcards .nfc-front{transform:rotateY(0deg) translateZ(1px);-webkit-transform:rotateY(0deg) translateZ(1px);z-index:2}#notes-flashcards .nfc-back{transform:rotateY(180deg) translateZ(1px);-webkit-transform:rotateY(180deg) translateZ(1px)}#notes-flashcards .nfc-content{position:relative;z-index:1;padding:.85rem 1rem;height:100%;box-sizing:border-box}#notes-flashcards .nfc-grade-row{display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0 .25rem;justify-content:center}#notes-flashcards .nfc-grade-row button{font-size:.78rem;border-radius:999px;padding:.35rem .7rem;border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.25);color:#e8f0ea;cursor:pointer}#notes-flashcards .nfc-progress{font-size:.78rem;opacity:.9;text-align:center;margin:.25rem 0 .5rem}";
-function $(id){return d.getElementById(id);}
-function injectCss(){var s=d.getElementById(CSS_ID);if(!s){s=d.createElement("style");s.id=CSS_ID;(d.head||d.documentElement).appendChild(s);}s.textContent=CSS_TEXT;}
-var KEY="clarity_nfc_grades_v1";
-function grades(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){return{};}}
-function saveGrades(g){try{localStorage.setItem(KEY,JSON.stringify(g));}catch(e){}}
-var EXTRA=[{q:"What is the first duty of the servant toward Allah?",opts:["Entertainment first","Tawḥīd — pure worship of Allah alone","Choosing a brand of Islam","Ignoring prayer"],a:1,topic:"ʿAqīdah",guide:"Tawḥīd is the foundation. Details of practice are learned with Qurʾān, authentic reports, and a qualified teacher.",ref:"Qurʾān 51:56 · educational orientation — not a fatwa"},{q:"When two ṣaḥīḥ reports seem to need fiqh to reconcile, what is the safe path?",opts:["Invent a third source","Print both and ask a scholar","Ignore both","Follow a social media clip only"],a:1,topic:"Method",guide:"Do not invent a third source. Prefer Qurʾān and graded reports; when fiqh is needed, take both reports to a scholar.",ref:"Governance of sources · educational only — not a fatwa"},{q:"Night content on this path prefers…",opts:["Entertainment sīrah only","Qurʾān, ṣaḥīḥ, death, istighfār","Unverified viral claims","Debates for sport"],a:1,topic:"Adab",guide:"Night tone stays Qurʾān, ṣaḥīḥ, death, and istighfār — obedience, not spectacle.",ref:"Night discipline · educational only"},{q:"Active recall means…",opts:["Only rereading the answer","Hiding the answer, trying from memory, then checking","Skipping hard cards forever","Sharing before verifying"],a:1,topic:"Study",guide:"Hide the meaning, recite from memory, then reveal. Review weak cards before adding much new material.",ref:"Study adab · educational technique — not a ruling"},{q:"A beautiful Name of Allah is learned best by…",opts:["Memorizing letters only with no meaning","Arabic + meaning + living by it with humility","Using it as a slogan","Treating it as entertainment"],a:1,topic:"Asmāʾ",guide:"Learn the Name, its meaning, and walk with humility. Prefer classical explanations with a teacher when unsure.",ref:"Asmāʾ wa ṣifāt · educational only — not a fatwa"}];
-function ensureDeck(){var deck=w.__NFC_EXPORT_DECK__;if(!Array.isArray(deck))deck=[];var seen={};deck.forEach(function(x){if(x&&x.q)seen[x.q]=1;});EXTRA.forEach(function(x){if(x&&x.q&&!seen[x.q]){deck.push(x);seen[x.q]=1;}});w.__NFC_EXPORT_DECK__=deck;return deck;}
-function ensureUi(){if(!$("notes-flashcards"))return;if(!$("nfc-progress")){var scene=$("nfc-scene");var p=d.createElement("p");p.id="nfc-progress";p.className="nfc-progress";p.textContent="Pattern: hide → recall → flip to guidance → grade on device · educational only — not a fatwa";if(scene&&scene.parentNode)scene.parentNode.insertBefore(p,scene);}if(!$("nfc-grade-row")){var row=d.createElement("div");row.id="nfc-grade-row";row.className="nfc-grade-row";row.style.display="none";row.innerHTML='<button type="button" data-nfc-grade="again">Again</button><button type="button" data-nfc-grade="hesitant">Hesitant</button><button type="button" data-nfc-grade="clear">Clear</button>';var scene=$("nfc-scene");if(scene&&scene.parentNode)scene.parentNode.insertBefore(row,scene.nextSibling);row.addEventListener("click",function(ev){var btn=ev.target&&ev.target.closest&&ev.target.closest("[data-nfc-grade]");if(!btn)return;var g=btn.getAttribute("data-nfc-grade");var q=(($("nfc-q")||{}).textContent)||"";var store=grades();store[q]={g:g,t:Date.now()};saveGrades(store);var st=$("nfc-share-status");if(st)st.textContent="Saved on this device: "+g+" · not a certificate";if(g==="clear"){var next=$("nfc-next");if(next)next.click();else setFlipped(false);}});}}
-function setFlipped(on){var card=$("nfc-card");if(!card)return;card.classList.toggle("is-flipped",!!on);card.setAttribute("aria-pressed",on?"true":"false");try{card.style.transformStyle="preserve-3d";card.style.webkitTransformStyle="preserve-3d";}catch(e){}var hint=$("nfc-face-hint");if(hint)hint.innerHTML=on?'Exporting: <strong>guidance face</strong> · 16:9':'Exporting: <strong>question face</strong> · 16:9';var grade=$("nfc-grade-row");if(grade)grade.style.display=on?"flex":"none";}
-function wireFlip(){var card=$("nfc-card");if(!card)return;if(card.__shellFlipBound)return;card.__shellFlipBound=true;try{card.style.transformStyle="preserve-3d";card.style.webkitTransformStyle="preserve-3d";}catch(e){}function toggle(){setFlipped(!card.classList.contains("is-flipped"));}card.addEventListener("click",function(ev){if(ev.target&&ev.target.closest&&ev.target.closest("button,a,input,select,textarea,label"))return;toggle();});card.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();toggle();}});var flipBtn=$("nfc-flip");if(flipBtn)flipBtn.addEventListener("click",function(ev){ev.preventDefault();toggle();});w.ClarityNfcFlip={toggle:toggle,setFlipped:setFlipped};}
-function boot(){injectCss();ensureDeck();ensureUi();wireFlip();}
-boot();[50,150,400,1000,2000].forEach(function(ms){setTimeout(boot,ms);});
-d.addEventListener("clarity:tab-mounted",function(ev){var t=(ev.detail&&ev.detail.tab)||"";if(!t||t==="notes"){setTimeout(boot,0);setTimeout(boot,60);setTimeout(boot,300);}});
-})(window,document);
+/*! Flash flip single-owner harden · kills double-toggle noise
+ * Blockers: canvas onclick + addEventListener AND bridge listeners → two toggles per click
+ * Fix: cloneNode strip listeners · one owner · CSS !important 3D stack
+ * Educational only — not a fatwa
+ */
+(function(w,d){
+  "use strict";
+  var CSS_ID = "notes-flash-flip-shell-css";
+  var CSS_TEXT = [
+    "#notes-flashcards .nfc-scene{perspective:1400px!important;-webkit-perspective:1400px!important;}",
+    "#notes-flashcards #nfc-card{",
+    "position:relative!important;width:100%!important;aspect-ratio:16/9;min-height:220px!important;",
+    "transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;",
+    "transition:transform .55s cubic-bezier(.4,.05,.2,1)!important;",
+    "cursor:pointer;border-radius:16px;outline:none;will-change:transform;",
+    "}",
+    "#notes-flashcards #nfc-card.is-flipped{",
+    "transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important;",
+    "}",
+    "#notes-flashcards .nfc-face{",
+    "position:absolute!important;inset:0!important;border-radius:16px;",
+    "backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;",
+    "transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;",
+    "overflow:auto;border:1px solid rgba(201,162,39,.4);",
+    "box-shadow:0 12px 36px rgba(0,0,0,.35);",
+    "background:linear-gradient(165deg,#12302a,#0a1812);",
+    "}",
+    "#notes-flashcards .nfc-front{",
+    "transform:rotateY(0deg) translateZ(1px)!important;",
+    "-webkit-transform:rotateY(0deg) translateZ(1px)!important;z-index:2;",
+    "}",
+    "#notes-flashcards .nfc-back{",
+    "transform:rotateY(180deg) translateZ(1px)!important;",
+    "-webkit-transform:rotateY(180deg) translateZ(1px)!important;",
+    "}",
+    "#notes-flashcards .nfc-content{position:relative;z-index:1;padding:.85rem 1rem;height:100%;box-sizing:border-box}",
+    "#notes-flashcards .nfc-grade-row{display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0 .25rem;justify-content:center}",
+    "#notes-flashcards .nfc-grade-row button{font-size:.78rem;border-radius:999px;padding:.35rem .7rem;",
+    "border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.25);color:#e8f0ea;cursor:pointer}",
+    "#notes-flashcards .nfc-progress{font-size:.78rem;opacity:.9;text-align:center;margin:.25rem 0 .5rem}"
+  ].join("");
+
+  function $(id){ return d.getElementById(id); }
+
+  function injectCss(){
+    var s = d.getElementById(CSS_ID);
+    if(!s){ s=d.createElement("style"); s.id=CSS_ID; (d.head||d.documentElement).appendChild(s); }
+    s.textContent = CSS_TEXT;
+  }
+
+  var KEY="clarity_nfc_grades_v1";
+  function grades(){ try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){return{};} }
+  function saveGrades(g){ try{localStorage.setItem(KEY,JSON.stringify(g));}catch(e){} }
+
+  var EXTRA=[
+    {q:"What is the first duty of the servant toward Allah?",opts:["Entertainment first","Tawḥīd — pure worship of Allah alone","Choosing a brand of Islam","Ignoring prayer"],a:1,topic:"ʿAqīdah",guide:"Tawḥīd is the foundation. Details of practice are learned with Qurʾān, authentic reports, and a qualified teacher.",ref:"Qurʾān 51:56 · educational orientation — not a fatwa"},
+    {q:"When two ṣaḥīḥ reports seem to need fiqh to reconcile, what is the safe path?",opts:["Invent a third source","Print both and ask a scholar","Ignore both","Follow a social media clip only"],a:1,topic:"Method",guide:"Do not invent a third source. Prefer Qurʾān and graded reports; when fiqh is needed, take both reports to a scholar.",ref:"Governance of sources · educational only — not a fatwa"},
+    {q:"Night content on this path prefers…",opts:["Entertainment sīrah only","Qurʾān, ṣaḥīḥ, death, istighfār","Unverified viral claims","Debates for sport"],a:1,topic:"Adab",guide:"Night tone stays Qurʾān, ṣaḥīḥ, death, and istighfār — obedience, not spectacle.",ref:"Night discipline · educational only"},
+    {q:"Active recall means…",opts:["Only rereading the answer","Hiding the answer, trying from memory, then checking","Skipping hard cards forever","Sharing before verifying"],a:1,topic:"Study",guide:"Hide the meaning, recite from memory, then reveal. Review weak cards before adding much new material.",ref:"Study adab · educational technique — not a ruling"},
+    {q:"A beautiful Name of Allah is learned best by…",opts:["Memorizing letters only with no meaning","Arabic + meaning + living by it with humility","Using it as a slogan","Treating it as entertainment"],a:1,topic:"Asmāʾ",guide:"Learn the Name, its meaning, and walk with humility. Prefer classical explanations with a teacher when unsure.",ref:"Asmāʾ wa ṣifāt · educational only — not a fatwa"}
+  ];
+
+  function ensureDeck(){
+    var deck=w.__NFC_EXPORT_DECK__; if(!Array.isArray(deck)) deck=[];
+    var seen={}; deck.forEach(function(x){ if(x&&x.q) seen[x.q]=1; });
+    EXTRA.forEach(function(x){ if(x&&x.q&&!seen[x.q]){ deck.push(x); seen[x.q]=1; } });
+    w.__NFC_EXPORT_DECK__=deck; return deck;
+  }
+
+  function ensureUi(){
+    if(!$("notes-flashcards")) return;
+    if(!$("nfc-progress")){
+      var scene=$("nfc-scene");
+      var p=d.createElement("p"); p.id="nfc-progress"; p.className="nfc-progress";
+      p.textContent="Pattern: hide → recall → flip to guidance → grade on device · educational only — not a fatwa";
+      if(scene&&scene.parentNode) scene.parentNode.insertBefore(p, scene);
+    }
+    if(!$("nfc-grade-row")){
+      var row=d.createElement("div"); row.id="nfc-grade-row"; row.className="nfc-grade-row"; row.style.display="none";
+      row.innerHTML='<button type="button" data-nfc-grade="again">Again</button><button type="button" data-nfc-grade="hesitant">Hesitant</button><button type="button" data-nfc-grade="clear">Clear</button>';
+      var scene=$("nfc-scene");
+      if(scene&&scene.parentNode) scene.parentNode.insertBefore(row, scene.nextSibling);
+      row.addEventListener("click", function(ev){
+        var btn=ev.target&&ev.target.closest&&ev.target.closest("[data-nfc-grade]");
+        if(!btn) return;
+        var g=btn.getAttribute("data-nfc-grade");
+        var q=(($("nfc-q")||{}).textContent)||"";
+        var store=grades(); store[q]={g:g,t:Date.now()}; saveGrades(store);
+        var st=$("nfc-share-status"); if(st) st.textContent="Saved on this device: "+g+" · not a certificate";
+        if(g==="clear"){ var next=$("nfc-next"); if(next) next.click(); else setFlipped(false); }
+      });
+    }
+  }
+
+  var flippedState = false;
+  var lockUntil = 0;
+
+  function setFlipped(on){
+    var card=$("nfc-card"); if(!card) return;
+    flippedState = !!on;
+    card.classList.toggle("is-flipped", flippedState);
+    card.setAttribute("aria-pressed", flippedState ? "true" : "false");
+    try{
+      card.style.transformStyle="preserve-3d";
+      card.style.webkitTransformStyle="preserve-3d";
+    }catch(e){}
+    var hint=$("nfc-face-hint");
+    if(hint) hint.innerHTML = flippedState
+      ? 'Exporting: <strong>guidance face</strong> · 16:9'
+      : 'Exporting: <strong>question face</strong> · 16:9';
+    var grade=$("nfc-grade-row");
+    if(grade) grade.style.display = flippedState ? "flex" : "none";
+  }
+
+  function toggle(ev){
+    if(ev){ try{ ev.preventDefault(); ev.stopPropagation(); if(ev.stopImmediatePropagation) ev.stopImmediatePropagation(); }catch(e){} }
+    var now=Date.now();
+    if(now < lockUntil) return; /* debounce double-fire */
+    lockUntil = now + 320;
+    setFlipped(!flippedState);
+  }
+
+  function seizeFlip(){
+    var card=$("nfc-card");
+    if(!card || !$("notes-flashcards")) return;
+
+    /* Strip competing listeners from original canvas engine */
+    if(!card.__nfcOwnerSeized){
+      var neu=card.cloneNode(true);
+      neu.__nfcOwnerSeized=true;
+      /* preserve flipped class if any */
+      if(card.classList.contains("is-flipped")) neu.classList.add("is-flipped");
+      card.parentNode.replaceChild(neu, card);
+      card=neu;
+    }
+
+    var flipBtn=$("nfc-flip");
+    if(flipBtn){
+      flipBtn.onclick=null; /* kill canvas onclick=flip */
+      if(!flipBtn.__nfcOwnerBound){
+        flipBtn.__nfcOwnerBound=true;
+        flipBtn.addEventListener("click", toggle, true); /* capture */
+      }
+    }
+
+    if(!card.__nfcOwnerBound){
+      card.__nfcOwnerBound=true;
+      card.addEventListener("click", function(ev){
+        if(ev.target&&ev.target.closest&&ev.target.closest("button,a,input,select,textarea,label")) return;
+        toggle(ev);
+      }, true);
+      card.addEventListener("keydown", function(ev){
+        if(ev.key==="Enter"||ev.key===" "){ toggle(ev); }
+      }, true);
+    }
+
+    try{
+      card.style.transformStyle="preserve-3d";
+      card.style.webkitTransformStyle="preserve-3d";
+    }catch(e){}
+
+    /* Sync state from DOM */
+    flippedState = card.classList.contains("is-flipped");
+    w.ClarityNfcFlip={ toggle:function(){ toggle(); }, setFlipped:setFlipped };
+
+    /* Patch canvas flip if still reachable — noop double */
+    try{
+      if(w.__NOTES_FLASHCARDS_CANVAS__){
+        /* cannot reach closed-over flip easily; clone already stripped listeners */
+      }
+    }catch(e){}
+  }
+
+  function boot(){
+    injectCss();
+    ensureDeck();
+    ensureUi();
+    seizeFlip();
+  }
+
+  boot();
+  [80,200,500,1200,2500].forEach(function(ms){ setTimeout(boot, ms); });
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="notes"){
+      setTimeout(boot,0);
+      setTimeout(boot,80);
+      setTimeout(boot,400);
+    }
+  });
+})(window, document);
 </script>
+
 
 
 <style id="notes-flashcards-horizon-css">
@@ -6354,6 +6528,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 
 
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
