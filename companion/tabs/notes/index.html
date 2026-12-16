@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
-<meta name="clarity-build" content="CM-NOTES-FLASH-FLIP-V1"/>
+<meta name="clarity-build" content="CM-NOTES-FLASH-SHELL-V1"/>
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261128HK4"/>
 <link rel="stylesheet" href="/companion/assets/companion-about-notes-v1.css?v=20261128HK4"/>
 <style id="notes-meme-inline-css">
@@ -407,75 +407,6 @@ html.beginner-mode .deep-learn { display: none !important; }
 </script>
 
 <article data-cs-tab-body data-tab="notes">
-
-<style id="notes-flash-flip-harden-css">
-/* Flash flip root fix · preserve-3d · educational only — not a fatwa */
-#notes-flashcards .nfc-scene{
-  perspective: 1400px;
-  -webkit-perspective: 1400px;
-  margin: 0 auto .75rem;
-  max-width: min(100%, 560px);
-}
-#notes-flashcards #nfc-card{
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 220px;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  transition: transform .55s cubic-bezier(.4,.05,.2,1);
-  cursor: pointer;
-  border-radius: 16px;
-  outline: none;
-}
-#notes-flashcards #nfc-card.is-flipped{
-  transform: rotateY(180deg);
-  -webkit-transform: rotateY(180deg);
-}
-#notes-flashcards .nfc-face{
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  overflow: auto;
-  border: 1px solid rgba(201,162,39,.4);
-  box-shadow: 0 12px 36px rgba(0,0,0,.35);
-  background: linear-gradient(165deg, #12302a, #0a1812);
-}
-#notes-flashcards .nfc-front{
-  transform: rotateY(0deg) translateZ(1px);
-  -webkit-transform: rotateY(0deg) translateZ(1px);
-  z-index: 2;
-}
-#notes-flashcards .nfc-back{
-  transform: rotateY(180deg) translateZ(1px);
-  -webkit-transform: rotateY(180deg) translateZ(1px);
-}
-#notes-flashcards .nfc-content{ position:relative; z-index:1; padding: .85rem 1rem; height:100%; box-sizing:border-box; }
-#notes-flashcards .nfc-q{ font-size:1.05rem; font-weight:700; color:#f0e6c8; margin:.35rem 0; }
-#notes-flashcards .nfc-ans{ font-size:1rem; font-weight:700; color:#c9e8d4; }
-#notes-flashcards .nfc-guide{ font-size:.9rem; opacity:.95; margin:.4rem 0; }
-#notes-flashcards .nfc-ref{ font-size:.78rem; color:#e8d5a3; }
-#notes-flashcards .nfc-grade-row{
-  display:flex; flex-wrap:wrap; gap:.35rem; margin:.55rem 0 .25rem; justify-content:center;
-}
-#notes-flashcards .nfc-grade-row button{
-  font-size:.78rem; border-radius:999px; padding:.35rem .7rem;
-  border:1px solid rgba(201,162,39,.4); background:rgba(0,0,0,.25); color:#e8f0ea; cursor:pointer;
-}
-#notes-flashcards .nfc-grade-row button:hover{ border-color:#c9a227; }
-#notes-flashcards .nfc-progress{
-  font-size:.78rem; opacity:.9; text-align:center; margin:.25rem 0 .5rem;
-}
-#notes-flashcards .nfc-mode-tabs{ display:flex; flex-wrap:wrap; gap:.35rem; margin:.35rem 0; }
-#notes-flashcards .nfc-mode-tabs button.is-on{
-  background:rgba(201,162,39,.22); border-color:#c9a227;
-}
-</style>
-
 
 <style id="notes-dual-layout-harden-v4">
 /* Single atelier · educational only — not a fatwa */
@@ -6401,6 +6332,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 
 
@@ -6954,28 +6886,53 @@ w.ClarityNotesVerseFetch={fetchAyah:fetchAyah,fetchRef:fetchRef,pushCanvas:pushC
 </script>
 
 
-<script id="notes-flash-flip-harden-v1">
-/*! Flash cards · 3D flip root fix + active-recall enrich
- * Dawah pattern: question face → hide → recall → reveal guidance + citation
- * On-device grade only (Again / Hesitant / Clear) — not a certificate · educational only — not a fatwa
+
+<script id="notes-flash-shell-bridge-v1">
+/*! Notes flash · shell-mount survival
+ * Root: companion shell mounts tab via innerHTML; scripts re-run via fortify,
+ * but flip CSS can lose cascade and early engines bind before 3D stack is ready.
+ * Fix: inject CSS into document.head + re-bind flip on every clarity:tab-mounted.
+ * Educational only — not a fatwa.
  */
 (function(w,d){
   "use strict";
-  if(w.__NOTES_FLASH_FLIP_HARDEN_V1__) return;
-  w.__NOTES_FLASH_FLIP_HARDEN_V1__ = true;
-
-  var KEY = "clarity_nfc_grades_v1";
+  var CSS_ID = "notes-flash-flip-shell-css";
+  var CSS_TEXT = [
+    "#notes-flashcards .nfc-scene{perspective:1400px;-webkit-perspective:1400px;margin:0 auto .75rem;max-width:min(100%,560px)}",
+    "#notes-flashcards #nfc-card{position:relative;width:100%;aspect-ratio:16/9;min-height:220px;",
+    "transform-style:preserve-3d;-webkit-transform-style:preserve-3d;",
+    "transition:transform .55s cubic-bezier(.4,.05,.2,1);cursor:pointer;border-radius:16px;outline:none}",
+    "#notes-flashcards #nfc-card.is-flipped{transform:rotateY(180deg);-webkit-transform:rotateY(180deg)}",
+    "#notes-flashcards .nfc-face{position:absolute;inset:0;border-radius:16px;",
+    "backface-visibility:hidden;-webkit-backface-visibility:hidden;",
+    "transform-style:preserve-3d;-webkit-transform-style:preserve-3d;overflow:auto;",
+    "border:1px solid rgba(201,162,39,.4);box-shadow:0 12px 36px rgba(0,0,0,.35);",
+    "background:linear-gradient(165deg,#12302a,#0a1812)}",
+    "#notes-flashcards .nfc-front{transform:rotateY(0deg) translateZ(1px);-webkit-transform:rotateY(0deg) translateZ(1px);z-index:2}",
+    "#notes-flashcards .nfc-back{transform:rotateY(180deg) translateZ(1px);-webkit-transform:rotateY(180deg) translateZ(1px)}",
+    "#notes-flashcards .nfc-content{position:relative;z-index:1;padding:.85rem 1rem;height:100%;box-sizing:border-box}",
+    "#notes-flashcards .nfc-grade-row{display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0 .25rem;justify-content:center}",
+    "#notes-flashcards .nfc-grade-row button{font-size:.78rem;border-radius:999px;padding:.35rem .7rem;",
+    "border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.25);color:#e8f0ea;cursor:pointer}",
+    "#notes-flashcards .nfc-progress{font-size:.78rem;opacity:.9;text-align:center;margin:.25rem 0 .5rem}"
+  ].join("");
 
   function $(id){ return d.getElementById(id); }
 
-  function grades(){
-    try{ return JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ return {}; }
-  }
-  function saveGrades(g){
-    try{ localStorage.setItem(KEY, JSON.stringify(g)); }catch(e){}
+  function injectCss(){
+    var s = d.getElementById(CSS_ID);
+    if(!s){
+      s = d.createElement("style");
+      s.id = CSS_ID;
+      (d.head || d.documentElement).appendChild(s);
+    }
+    s.textContent = CSS_TEXT;
   }
 
-  /* Extra educational cards — light, cited orientation only */
+  var KEY = "clarity_nfc_grades_v1";
+  function grades(){ try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){return{};} }
+  function saveGrades(g){ try{localStorage.setItem(KEY,JSON.stringify(g));}catch(e){} }
+
   var EXTRA = [
     { q:"What is the first duty of the servant toward Allah?",
       opts:["Entertainment first","Tawḥīd — pure worship of Allah alone","Choosing a brand of Islam","Ignoring prayer"],
@@ -6992,16 +6949,16 @@ w.ClarityNotesVerseFetch={fetchAyah:fetchAyah,fetchRef:fetchRef,pushCanvas:pushC
       a:1, topic:"Adab",
       guide:"Night tone stays Qurʾān, ṣaḥīḥ, death, and istighfār — obedience, not spectacle.",
       ref:"Night discipline · educational only" },
-    { q:"A beautiful Name of Allah is learned best by…",
-      opts:["Memorizing letters only with no meaning","Arabic + meaning + living by it with humility","Using it as a slogan","Treating it as entertainment"],
-      a:1, topic:"Asmāʾ",
-      guide:"Learn the Name, its meaning, and walk with humility. Prefer classical explanations with a teacher when unsure.",
-      ref:"Asmāʾ wa ṣifāt · educational only — not a fatwa" },
     { q:"Active recall means…",
       opts:["Only rereading the answer","Hiding the answer, trying from memory, then checking","Skipping hard cards forever","Sharing before verifying"],
       a:1, topic:"Study",
       guide:"Hide the meaning, recite from memory, then reveal. Review weak cards before adding much new material.",
-      ref:"Study adab · educational technique — not a ruling" }
+      ref:"Study adab · educational technique — not a ruling" },
+    { q:"A beautiful Name of Allah is learned best by…",
+      opts:["Memorizing letters only with no meaning","Arabic + meaning + living by it with humility","Using it as a slogan","Treating it as entertainment"],
+      a:1, topic:"Asmāʾ",
+      guide:"Learn the Name, its meaning, and walk with humility. Prefer classical explanations with a teacher when unsure.",
+      ref:"Asmāʾ wa ṣifāt · educational only — not a fatwa" }
   ];
 
   function ensureDeck(){
@@ -7009,116 +6966,104 @@ w.ClarityNotesVerseFetch={fetchAyah:fetchAyah,fetchRef:fetchRef,pushCanvas:pushC
     if(!Array.isArray(deck)) deck = [];
     var seen = {};
     deck.forEach(function(x){ if(x&&x.q) seen[x.q]=1; });
-    EXTRA.forEach(function(x){ if(!seen[x.q]){ deck.push(x); seen[x.q]=1; } });
+    EXTRA.forEach(function(x){ if(x&&x.q&&!seen[x.q]){ deck.push(x); seen[x.q]=1; } });
     w.__NFC_EXPORT_DECK__ = deck;
     return deck;
   }
 
-  function wireFlip(){
-    var card = $("nfc-card");
-    if(!card || card.__flipHard) return;
-    card.__flipHard = true;
-
-    function setFlipped(on){
-      card.classList.toggle("is-flipped", !!on);
-      card.setAttribute("aria-pressed", on ? "true" : "false");
-      var hint = $("nfc-face-hint");
-      if(hint){
-        hint.innerHTML = on
-          ? 'Exporting: <strong>guidance face</strong> · 16:9'
-          : 'Exporting: <strong>question face</strong> · 16:9';
-      }
-      var grade = $("nfc-grade-row");
-      if(grade) grade.style.display = on ? "flex" : "none";
-    }
-
-    function toggle(){
-      setFlipped(!card.classList.contains("is-flipped"));
-    }
-
-    card.addEventListener("click", function(ev){
-      if(ev.target && ev.target.closest && ev.target.closest("button,a,input,select,textarea,label")) return;
-      toggle();
-    });
-    card.addEventListener("keydown", function(ev){
-      if(ev.key==="Enter" || ev.key===" "){ ev.preventDefault(); toggle(); }
-    });
-
-    var flipBtn = $("nfc-flip");
-    if(flipBtn && !flipBtn.__flipHard){
-      flipBtn.__flipHard = true;
-      flipBtn.addEventListener("click", function(ev){ ev.preventDefault(); toggle(); });
-    }
-
-    w.ClarityNfcFlip = { toggle: toggle, setFlipped: setFlipped };
-  }
-
   function ensureUi(){
-    var section = $("notes-flashcards");
-    if(!section) return;
-
+    if(!$("notes-flashcards")) return;
     if(!$("nfc-progress")){
-      var scene = $("nfc-scene");
-      var p = d.createElement("p");
-      p.id = "nfc-progress";
-      p.className = "nfc-progress";
-      p.textContent = "Active recall · on this device only";
-      if(scene && scene.parentNode) scene.parentNode.insertBefore(p, scene);
+      var scene=$("nfc-scene");
+      var p=d.createElement("p");
+      p.id="nfc-progress"; p.className="nfc-progress";
+      p.textContent="Pattern: hide → recall → flip to guidance → grade on device · educational only — not a fatwa";
+      if(scene&&scene.parentNode) scene.parentNode.insertBefore(p, scene);
     }
-
     if(!$("nfc-grade-row")){
-      var row = d.createElement("div");
-      row.id = "nfc-grade-row";
-      row.className = "nfc-grade-row";
-      row.style.display = "none";
-      row.innerHTML =
-        '<button type="button" data-nfc-grade="again" title="Show again soon">Again</button>' +
-        '<button type="button" data-nfc-grade="hesitant" title="Needs review">Hesitant</button>' +
-        '<button type="button" data-nfc-grade="clear" title="Clear for now">Clear</button>';
-      var scene = $("nfc-scene");
-      if(scene && scene.parentNode) scene.parentNode.insertBefore(row, scene.nextSibling);
-
+      var row=d.createElement("div");
+      row.id="nfc-grade-row"; row.className="nfc-grade-row"; row.style.display="none";
+      row.innerHTML='<button type="button" data-nfc-grade="again">Again</button>'+
+        '<button type="button" data-nfc-grade="hesitant">Hesitant</button>'+
+        '<button type="button" data-nfc-grade="clear">Clear</button>';
+      var scene=$("nfc-scene");
+      if(scene&&scene.parentNode) scene.parentNode.insertBefore(row, scene.nextSibling);
       row.addEventListener("click", function(ev){
-        var btn = ev.target && ev.target.closest && ev.target.closest("[data-nfc-grade]");
+        var btn=ev.target&&ev.target.closest&&ev.target.closest("[data-nfc-grade]");
         if(!btn) return;
-        var g = btn.getAttribute("data-nfc-grade");
-        var qEl = $("nfc-q");
-        var q = (qEl && qEl.textContent) || "";
-        var store = grades();
-        store[q] = { g: g, t: Date.now() };
-        saveGrades(store);
-        var st = $("nfc-share-status");
-        if(st) st.textContent = "Saved on this device: " + g + " · not a certificate";
-        /* advance gently after Clear */
+        var g=btn.getAttribute("data-nfc-grade");
+        var q=(($("nfc-q")||{}).textContent)||"";
+        var store=grades(); store[q]={g:g,t:Date.now()}; saveGrades(store);
+        var st=$("nfc-share-status");
+        if(st) st.textContent="Saved on this device: "+g+" · not a certificate";
         if(g==="clear"){
-          var nextBtn = $("nfc-next");
-          if(nextBtn) nextBtn.click();
-          else if(w.ClarityNfcFlip) w.ClarityNfcFlip.setFlipped(false);
+          var next=$("nfc-next"); if(next) next.click();
+          else setFlipped(false);
         }
       });
     }
+  }
 
-    /* mode label */
-    if(!$("nfc-mode-note")){
-      var note = d.createElement("p");
-      note.id = "nfc-mode-note";
-      note.className = "nfc-progress";
-      note.textContent = "Pattern: hide → recall → flip to guidance → grade on device · educational only — not a fatwa";
-      var prog = $("nfc-progress");
-      if(prog && prog.parentNode) prog.parentNode.insertBefore(note, prog.nextSibling);
+  function setFlipped(on){
+    var card=$("nfc-card"); if(!card) return;
+    card.classList.toggle("is-flipped", !!on);
+    card.setAttribute("aria-pressed", on?"true":"false");
+    try{
+      card.style.transformStyle="preserve-3d";
+      card.style.webkitTransformStyle="preserve-3d";
+    }catch(e){}
+    var hint=$("nfc-face-hint");
+    if(hint) hint.innerHTML = on
+      ? 'Exporting: <strong>guidance face</strong> · 16:9'
+      : 'Exporting: <strong>question face</strong> · 16:9';
+    var grade=$("nfc-grade-row");
+    if(grade) grade.style.display = on ? "flex" : "none";
+  }
+
+  function wireFlip(){
+    var card=$("nfc-card"); if(!card) return;
+    /* allow rebind after shell remount */
+    if(card.__shellFlipBound) return;
+    card.__shellFlipBound = true;
+    try{
+      card.style.transformStyle="preserve-3d";
+      card.style.webkitTransformStyle="preserve-3d";
+    }catch(e){}
+
+    function toggle(){ setFlipped(!card.classList.contains("is-flipped")); }
+
+    card.addEventListener("click", function(ev){
+      if(ev.target&&ev.target.closest&&ev.target.closest("button,a,input,select,textarea,label")) return;
+      toggle();
+    });
+    card.addEventListener("keydown", function(ev){
+      if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); toggle(); }
+    });
+    var flipBtn=$("nfc-flip");
+    if(flipBtn){
+      flipBtn.addEventListener("click", function(ev){ ev.preventDefault(); toggle(); });
     }
+    w.ClarityNfcFlip={ toggle:toggle, setFlipped:setFlipped };
   }
 
   function boot(){
+    injectCss();
     ensureDeck();
     ensureUi();
+    /* remount clears __shellFlipBound via new DOM nodes */
     wireFlip();
   }
+
   boot();
-  [100,400,1200].forEach(function(ms){ setTimeout(boot, ms); });
+  [50,150,400,1000,2000].forEach(function(ms){ setTimeout(boot, ms); });
   d.addEventListener("clarity:tab-mounted", function(ev){
     var t=(ev.detail&&ev.detail.tab)||"";
-    if(!t||t==="notes") boot();
+    if(!t || t==="notes"){
+      /* new DOM after shell mount */
+      setTimeout(boot, 0);
+      setTimeout(boot, 60);
+      setTimeout(boot, 300);
+    }
   });
 })(window, document);
 </script>
