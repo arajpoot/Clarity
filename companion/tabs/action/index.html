@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion" data-tab-build="CM-TAB-CALM1">
-<head><meta name="clarity-build" content="CM-ACTION-RESTORE-ENGINES-V1"/>
+<head><meta name="clarity-build" content="CM-ACTION-DEPLOY-FIX-V1"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Action · Companion</title>
@@ -1517,6 +1517,8 @@
 
 
 <!-- action engines restored inside data-cs-tab-body for shell fortify · educational only -->
+
+<!-- deploy-fix: critical engines inside article · craft after mount -->
 <script defer src="/companion/assets/companion-hajj-ihram-panel-v1.js?v=20261126H"></script>
 <script defer src="/companion/assets/companion-hajj-steps-v1.js?v=20261126H2SS"></script>
 <script defer src="/companion/assets/companion-hajj-video-fix-v1.js?v=20261126V1"></script>
@@ -1528,35 +1530,75 @@
 <script defer src="/companion/assets/companion-action-hygiene-v1.js?v=20261126HY1"></script>
 <script defer src="/companion/assets/companion-action-lmr-native-v1.js?v=20261126LMRN"></script>
 <script defer src="/companion/assets/companion-tajweed-daily-b1.js?v=20261126B1"></script>
-<script defer src="/craft/assets/craft-tajweed-lmr-shell-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/vendor/tajweed-studio-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/vendor/nx-tajweed-deep-studio-js-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/vendor/nx-tj-lmr-js-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/vendor/inline-clarity_lmr_read_sync.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/craft-tajweed-local-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/craft-tajweed-restore-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/craft-tajweed-score-pill-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/craft-tajweed-progress-bridge-v1.js?v=20261109C20TJ"></script>
 
-<script id="action-event-alias-v1">
-/*! Action event alias · hajj listens for clarity-tab-mounted (hyphen)
- * Shell fires clarity:tab-mounted (colon). Bridge only. Educational only — not a fatwa.
+<script id="action-deploy-fix-v1">
+/*! Action deploy fix v1
+ * 1) Event alias: clarity:tab-mounted → clarity-tab-mounted / cs-tab-loaded (hajj boot)
+ * 2) Hajj select fallback if engine slow
+ * 3) Craft/tajweed scripts load AFTER mount (async, timeout) — not 9 fortify sequential slots
+ * Educational only — not a fatwa
  */
 (function(w,d){
   "use strict";
-  if(w.__ACTION_EVENT_ALIAS_V1__) return;
-  w.__ACTION_EVENT_ALIAS_V1__=true;
+  if(w.__ACTION_DEPLOY_FIX_V1__) return;
+  w.__ACTION_DEPLOY_FIX_V1__=true;
+
   function alias(){
     try{ w.dispatchEvent(new Event("clarity-tab-mounted")); }catch(e){}
     try{ w.dispatchEvent(new Event("cs-tab-loaded")); }catch(e){}
   }
+
+  function ensureHajjSelect(){
+    var sel=d.getElementById("hajj-step-select");
+    if(!sel) return;
+    if(sel.options && sel.options.length>0) return;
+    var keys=["intention","miqat","ihram_rules","talbiyah","umrah_tawaf","umrah_sai","tahallul_umrah","hajj_ihram","arafah","muzdalifah","jamarat","sacrifice","halq","ifadah","tashriq","wada"];
+    keys.forEach(function(k,i){
+      var opt=d.createElement("option");
+      opt.value=k;
+      opt.textContent=(i+1)+". "+k.replace(/_/g," ");
+      sel.appendChild(opt);
+    });
+    try{ if(typeof w.hajjShowStep==="function") w.hajjShowStep(sel.value); }catch(e){}
+  }
+
+  var CRAFT=["/craft/assets/craft-tajweed-lmr-shell-v1.js?v=20261109C20TJ", "/craft/assets/vendor/tajweed-studio-v1.js?v=20261109C20TJ", "/craft/assets/vendor/nx-tajweed-deep-studio-js-v1.js?v=20261109C20TJ", "/craft/assets/vendor/nx-tj-lmr-js-v1.js?v=20261109C20TJ", "/craft/assets/vendor/inline-clarity_lmr_read_sync.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-local-v1.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-restore-v1.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-score-pill-v1.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-progress-bridge-v1.js?v=20261109C20TJ"];
+  function loadCraft(){
+    if(w.__ACTION_CRAFT_LOADED__) return;
+    w.__ACTION_CRAFT_LOADED__=true;
+    CRAFT.forEach(function(src){
+      var s=d.createElement("script");
+      s.src=src;
+      s.async=true;
+      s.onerror=function(){};
+      (d.head||d.documentElement).appendChild(s);
+    });
+  }
+
   d.addEventListener("clarity:tab-mounted", function(ev){
     var t=(ev.detail&&ev.detail.tab)||"";
-    if(!t||t==="action"){ setTimeout(alias, 0); setTimeout(alias, 200); setTimeout(alias, 800); }
+    if(t && t!=="action") return;
+    alias();
+    setTimeout(alias, 150);
+    setTimeout(alias, 600);
+    setTimeout(ensureHajjSelect, 400);
+    setTimeout(ensureHajjSelect, 1500);
+    setTimeout(ensureHajjSelect, 3000);
+    setTimeout(loadCraft, 100);
   });
-  /* if engines load after mount, alias again on load of last-ish tick */
-  setTimeout(alias, 1500);
-  setTimeout(alias, 3500);
+
+  /* direct open of tab HTML (no shell) */
+  if(d.readyState==="loading"){
+    d.addEventListener("DOMContentLoaded", function(){
+      setTimeout(alias, 50);
+      setTimeout(ensureHajjSelect, 800);
+      setTimeout(loadCraft, 200);
+    });
+  } else {
+    setTimeout(alias, 50);
+    setTimeout(ensureHajjSelect, 800);
+    setTimeout(loadCraft, 200);
+  }
 })(window, document);
 </script>
 
