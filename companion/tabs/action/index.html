@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en" data-clarity-room="companion" data-tab-build="CM-TAB-CALM1">
-<head><meta name="clarity-build" content="CM-ACTION-SHELL-ENGINES-V1"/>
+<head><meta name="clarity-build" content="CM-ACTION-LOAD-V2"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Action · Companion</title>
@@ -55,7 +55,7 @@
 
 
 <link rel="stylesheet" href="/companion/assets/css/cs-tab-theme-v1.css?v=20261125ROLLBACK" data-cs-tab-theme="1"/>
-<script src="/companion/assets/js/cs-tab-theme-v1.js?v=20261125ROLLBACK" defer data-cs-tab-theme="1"></script>
+
 
 
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
@@ -64,6 +64,7 @@
 
   <link rel="stylesheet" href="/companion/assets/companion-hajj-ihram-panel-v1.css?v=20261126H">
   <link rel="stylesheet" href="/companion/assets/companion-hajj-steps-v1.css?v=20261126H2SS">
+<script src="/companion/assets/js/cs-tab-theme-v1.js?v=20261125ROLLBACK" defer data-cs-tab-theme="1"></script>
 </head>
 <body class="cs-rich-tab" data-cs-tab="action">
 
@@ -1394,26 +1395,26 @@
   });
 })();
 </script>
-<script defer src="/companion/assets/companion-hajj-ihram-panel-v1.js?v=20261126H"></script>
-<script defer src="/companion/assets/companion-hajj-steps-v1.js?v=20261126H2SS"></script>
-<script defer src="/companion/assets/companion-hajj-video-fix-v1.js?v=20261126V1"></script>
-<script defer src="/companion/assets/companion-action-phase3-honesty-v1.js?v=20261126P3"></script>
-<script defer src="/companion/assets/companion-action-phase4-tajweed-v1.js?v=20261126P4"></script>
-<script defer src="/companion/assets/companion-action-phase5-seerah-search-v1.js?v=20261126P5"></script>
-<script src="/companion/assets/companion-seerah-mirror-d1.js?v=20261126D1" defer></script>
-<script defer src="/companion/assets/companion-action-phase6-polish-v1.js?v=20261126P6"></script>
-<script defer src="/companion/assets/companion-action-hygiene-v1.js?v=20261126HY1"></script>
-<script defer src="/craft/assets/craft-tajweed-lmr-shell-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/vendor/tajweed-studio-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/vendor/nx-tajweed-deep-studio-js-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/vendor/nx-tj-lmr-js-v1.js?v=20261109C20TJ"></script>
-<script src="/companion/assets/companion-action-lmr-native-v1.js?v=20261126LMRN" defer></script>
-<script defer src="/craft/assets/vendor/inline-clarity_lmr_read_sync.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/craft-tajweed-local-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/craft-tajweed-restore-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/craft-tajweed-score-pill-v1.js?v=20261109C20TJ"></script>
-<script defer src="/craft/assets/craft-tajweed-progress-bridge-v1.js?v=20261109C20TJ"></script>
-<script src="/companion/assets/companion-tajweed-daily-b1.js?v=20261126B1" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <script id="companion-action-tj-deep-boot-v1">
 /*! Action · Tajweed Deep Studio boot adapter v1.1
  * Async mount safe: paints rule tiles if nx engine missed DOMContentLoaded.
@@ -1509,7 +1510,54 @@
   w.addEventListener("load", function(){ setTimeout(bootDeep, 200); });
 })(window, document);
 </script>
-<script src="/companion/assets/companion-callig-c1.js?v=20261126SEAL" defer></script>
+
+
+
+<script id="action-engine-loader-v1">
+/*! Action engine loader · parallel + timeout · prevents fortify sequential stall
+ * Educational only — not a fatwa
+ */
+(function(w,d){
+  "use strict";
+  if(w.__ACTION_ENGINE_LOADER_V1__) return;
+  w.__ACTION_ENGINE_LOADER_V1__=true;
+  var URLS=["/companion/assets/companion-hajj-ihram-panel-v1.js?v=20261126H", "/companion/assets/companion-hajj-steps-v1.js?v=20261126H2SS", "/companion/assets/companion-hajj-video-fix-v1.js?v=20261126V1", "/companion/assets/companion-action-phase3-honesty-v1.js?v=20261126P3", "/companion/assets/companion-action-phase4-tajweed-v1.js?v=20261126P4", "/companion/assets/companion-action-phase5-seerah-search-v1.js?v=20261126P5", "/companion/assets/companion-seerah-mirror-d1.js?v=20261126D1", "/companion/assets/companion-action-phase6-polish-v1.js?v=20261126P6", "/companion/assets/companion-action-hygiene-v1.js?v=20261126HY1", "/craft/assets/craft-tajweed-lmr-shell-v1.js?v=20261109C20TJ", "/craft/assets/vendor/tajweed-studio-v1.js?v=20261109C20TJ", "/craft/assets/vendor/nx-tajweed-deep-studio-js-v1.js?v=20261109C20TJ", "/craft/assets/vendor/nx-tj-lmr-js-v1.js?v=20261109C20TJ", "/companion/assets/companion-action-lmr-native-v1.js?v=20261126LMRN", "/craft/assets/vendor/inline-clarity_lmr_read_sync.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-local-v1.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-restore-v1.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-score-pill-v1.js?v=20261109C20TJ", "/craft/assets/craft-tajweed-progress-bridge-v1.js?v=20261109C20TJ", "/companion/assets/companion-tajweed-daily-b1.js?v=20261126B1"];
+  var TIMEOUT_MS=4500;
+  function loadOne(src){
+    return new Promise(function(resolve){
+      var done=false;
+      function fin(){ if(done) return; done=true; resolve(src); }
+      var s=d.createElement("script");
+      s.src=src;
+      s.async=true;
+      s.onload=fin;
+      s.onerror=fin;
+      setTimeout(fin, TIMEOUT_MS);
+      (d.head||d.documentElement).appendChild(s);
+    });
+  }
+  function boot(){
+    var jobs=URLS.map(loadOne);
+    Promise.all(jobs).then(function(){
+      try{ d.dispatchEvent(new CustomEvent("clarity:action-engines-ready",{detail:{tab:"action",count:URLS.length}})); }catch(e){}
+      try{ d.dispatchEvent(new CustomEvent("clarity:action-engines-nudge",{detail:{tab:"action"}})); }catch(e){}
+    });
+  }
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=(ev.detail&&ev.detail.tab)||"";
+    if(!t||t==="action"){
+      /* engines already loading / loaded; nudge hydrators */
+      setTimeout(function(){
+        try{ d.dispatchEvent(new CustomEvent("clarity:action-engines-nudge",{detail:{tab:"action"}})); }catch(e){}
+      }, 80);
+    }
+  });
+})(window, document);
+</script>
+
+
 <script id="action-shell-mount-calm-v1">
 /*! Action shell mount calm · educational only — not a fatwa */
 (function(w,d){
@@ -1544,17 +1592,6 @@
   <link rel="stylesheet" href="/craft/assets/vendor/nx-tajweed-deep-studio-v1.css?v=20261109C20TJ"/>
   <link rel="stylesheet" href="/craft/assets/craft-tajweed-restore-v1.css?v=20261109C20TJ"/>
   <link rel="stylesheet" href="/companion/assets/companion-action-tajweed-lmr-v1.css?v=20261126LMR"/>
-  
-  
-  
-  
-
-  
-  
-  
-  
-  
-
 </body>
 </html>
 
