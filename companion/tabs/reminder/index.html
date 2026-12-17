@@ -737,6 +737,27 @@ section.cs-plaque{margin-bottom:.65rem}
 #rp-path-desk, #rp-path-desk .rp-path-unified{isolation:isolate}
 </style>
 
+
+<style id="rp-shell-coherence-css">
+/* Shell mount coherence · tabbed panels · educational only — not a fatwa */
+#rp-arkan-islam .pillar-card[hidden],
+#rp-pillar-deep [data-pd-desk][hidden],
+#rp-path-desk [data-pd-panel][hidden]{
+  display:none !important;
+}
+#rp-arkan-islam .pillar-card.is-open,
+#rp-pillar-deep [data-pd-desk].is-open,
+#rp-path-desk [data-pd-panel].is-open{
+  display:block !important;
+}
+#rp-arkan-islam .arkan-nav button[aria-selected="true"],
+#rp-pillar-deep [data-pd][aria-selected="true"],
+#rp-path-desk [data-pd-tab][aria-selected="true"]{
+  border-color:rgba(201,162,39,.75);
+  background:rgba(201,162,39,.18);
+}
+</style>
+
 </head>
 <body class="cs-rich-tab" data-cs-tab="reminder" data-peak-inline="1">
 
@@ -1530,7 +1551,7 @@ section.cs-plaque[id^="rp-"] h2,
     </div>
   </div>
 
-  <div class="pillar-card is-open" id="pillar-salah" data-pillar-section="salah" role="tabpanel">
+  <div class="pillar-card is-open" id="pillar-salah" data-pillar-section="salah" role="tabpanel" hidden>
     <h3>Ṣalāh · the prayer</h3>
     <p class="ar-name" lang="ar" dir="rtl">الصَّلَاة</p>
     <p class="body">Five daily appointments with Allah — purity, facing the qiblah, standing, bowing, and prostration. The first deed judged on the Day of Resurrection is the prayer. It anchors the day and softens the heart.</p>
@@ -1551,7 +1572,7 @@ section.cs-plaque[id^="rp-"] h2,
     </div>
   </div>
 
-  <div class="pillar-card is-open" id="pillar-sawm" data-pillar-section="sawm" role="tabpanel">
+  <div class="pillar-card is-open" id="pillar-sawm" data-pillar-section="sawm" role="tabpanel" hidden>
     <h3>Ṣawm · fasting Ramaḍān</h3>
     <p class="ar-name" lang="ar" dir="rtl">صَوْمُ رَمَضَان</p>
     <p class="body">Abstaining from food, drink, and marital relations from dawn to sunset in Ramaḍān — for Allah alone — trains taqwā. Fasting is a shield; its reward is with Allah without measure.</p>
@@ -1572,7 +1593,7 @@ section.cs-plaque[id^="rp-"] h2,
     </div>
   </div>
 
-  <div class="pillar-card is-open" id="pillar-zakat" data-pillar-section="zakat" role="tabpanel">
+  <div class="pillar-card is-open" id="pillar-zakat" data-pillar-section="zakat" role="tabpanel" hidden>
     <h3>Zakāh · purifying wealth</h3>
     <p class="ar-name" lang="ar" dir="rtl">الزَّكَاة</p>
     <p class="body">An obligatory portion of qualifying wealth given to those Allah named — purifying the giver and the gift. It is a right of the poor upon the rich, and a pillar beside prayer in many āyāt.</p>
@@ -1593,7 +1614,7 @@ section.cs-plaque[id^="rp-"] h2,
     </div>
   </div>
 
-  <div class="pillar-card is-open" id="pillar-hajj" data-pillar-section="hajj" role="tabpanel">
+  <div class="pillar-card is-open" id="pillar-hajj" data-pillar-section="hajj" role="tabpanel" hidden>
     <h3>Ḥajj · pilgrimage to the House</h3>
     <p class="ar-name" lang="ar" dir="rtl">حَجُّ الْبَيْت</p>
     <p class="body">Once in a lifetime for those who are able — journey to the Sacred House, answering the call of Ibrāhīm عليه السلام. Ḥajj washes sins for the one who completes it with sincerity, as the Prophet ﷺ taught.</p>
@@ -2729,13 +2750,11 @@ section.cs-plaque[id^="rp-"] h2,
 
 
 <script id="rp-path-desk-engine-v1">
-/*! Path desk tabs · Section A merge · GOV-20261211 · educational only — not a fatwa */
+/*! Path desk tabs · shell-mount safe · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__RP_PATH_DESK__ === "20261211A1") return;
-  w.__RP_PATH_DESK__ = "20261211A1";
+  var VER = "20261217S1";
   var KEY = "clarity_rp_path_desk_v1";
-  var tabs = ["overview", "doors", "syllabus", "ilm"];
   function load() {
     try {
       var raw = w.localStorage && localStorage.getItem(KEY);
@@ -2749,32 +2768,43 @@ section.cs-plaque[id^="rp-"] h2,
   function open(name) {
     var root = d.getElementById("rp-path-desk");
     if (!root) return;
-    if (tabs.indexOf(name) < 0) name = "overview";
-    var bank = load(); bank.last = name; save(bank);
+    name = name || "overview";
+    var st = load(); st.last = name; save(st);
     root.querySelectorAll("[data-pd-panel]").forEach(function (p) {
       var on = p.getAttribute("data-pd-panel") === name;
       p.classList.toggle("is-open", on);
       if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
     });
-    root.querySelectorAll("[data-pd]").forEach(function (b) {
-      b.setAttribute("aria-selected", b.getAttribute("data-pd") === name ? "true" : "false");
+    root.querySelectorAll("[data-pd-tab]").forEach(function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-pd-tab") === name ? "true" : "false");
     });
-    var st = d.getElementById("rp-path-desk-status");
-    if (st) st.textContent = "Path desk · " + name + " · banked on device";
   }
   function wire() {
     var root = d.getElementById("rp-path-desk");
-    if (!root || root.__wired) return;
-    root.__wired = true;
-    root.querySelectorAll("[data-pd]").forEach(function (btn) {
-      btn.addEventListener("click", function () { open(btn.getAttribute("data-pd")); });
+    if (!root) return;
+    if (root.getAttribute("data-pathdesk-wired") === VER) return;
+    root.setAttribute("data-pathdesk-wired", VER);
+    root.querySelectorAll("[data-pd-tab]").forEach(function (btn) {
+      if (btn.__pd) return;
+      btn.__pd = true;
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        open(btn.getAttribute("data-pd-tab"));
+      });
     });
     open(load().last || "overview");
   }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", wire);
-  else wire();
-  try { d.addEventListener("clarity:tab-mounted", function () { setTimeout(wire, 80); }); } catch (e) {}
-  w.clarityPathDesk = { open: open };
+  function boot() {
+    wire();
+    setTimeout(wire, 50);
+    setTimeout(wire, 250);
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  try { d.addEventListener("clarity:tab-mounted", function () { setTimeout(boot, 60); }); } catch (e) {}
+  try { w.addEventListener("clarity:tab-mounted", function () { setTimeout(boot, 60); }); } catch (e) {}
+  w.clarityPathDesk = { open: open, wire: wire };
+  w.__RP_PATH_DESK__ = VER;
 })(window, document);
 </script>
 <script id="reminder-drawer-delegate-v1">
@@ -3077,20 +3107,12 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 
 
 <script id="rp-arkan-islam-engine-v1">
-/*! Five Pillars engine · local bank + optional fetch · GOV-20261211 · educational only — not a fatwa */
+/*! Five Pillars engine · shell-mount safe · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__RP_ARKAN_ISLAM__ === "20261211P1") return;
-  w.__RP_ARKAN_ISLAM__ = "20261211P1";
-
+  var VER = "20261217S1";
   var KEY = "clarity_rp_arkan_v1";
-  var bank = {
-    version: 1,
-    master: { ref: "Bukhari 8 · Muslim 16" },
-    pillars: ["shahadah", "salah", "sawm", "zakat", "hajj"],
-    last: "shahadah",
-    opened: {}
-  };
+  var bank = { version: 1, master: { ref: "Bukhari 8 · Muslim 16" }, pillars: ["shahadah","salah","sawm","zakat","hajj"], last: "shahadah", opened: {} };
 
   function $(id) { return d.getElementById(id); }
   function status(msg) {
@@ -3099,93 +3121,62 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
   function loadBank() {
     try {
       var raw = w.localStorage && localStorage.getItem(KEY);
-      if (raw) {
-        var o = JSON.parse(raw);
-        if (o && o.version === 1) bank = o;
-      }
+      if (raw) { var o = JSON.parse(raw); if (o && o.version === 1) bank = o; }
     } catch (e) {}
   }
   function saveBank() {
-    try {
-      if (w.localStorage) localStorage.setItem(KEY, JSON.stringify(bank));
-    } catch (e) {}
+    try { if (w.localStorage) localStorage.setItem(KEY, JSON.stringify(bank)); } catch (e) {}
   }
-
   function openPillar(name) {
+    var root = $("rp-arkan-islam");
+    if (!root) return;
     name = name || "shahadah";
     if (bank.pillars.indexOf(name) < 0) name = "shahadah";
     bank.last = name;
     bank.opened[name] = (bank.opened[name] || 0) + 1;
     saveBank();
-    d.querySelectorAll("#rp-arkan-islam .pillar-card").forEach(function (card) {
+    root.querySelectorAll(".pillar-card").forEach(function (card) {
       var on = card.getAttribute("data-pillar-section") === name;
       card.classList.toggle("is-open", on);
       if (on) card.removeAttribute("hidden");
-      else { card.setAttribute("hidden", ""); }
+      else card.setAttribute("hidden", "");
     });
-    d.querySelectorAll("#rp-arkan-islam .arkan-nav button").forEach(function (btn) {
+    root.querySelectorAll(".arkan-nav button, [data-pillar]").forEach(function (btn) {
+      if (!btn.getAttribute("data-pillar")) return;
       var on = btn.getAttribute("data-pillar") === name;
       btn.setAttribute("aria-selected", on ? "true" : "false");
     });
     status("Studying · " + name + " · banked on this device");
   }
-
-  /* Optional soft refresh of one āyah from alquran.cloud (educational) */
-  function softFetchAyah(ref, arEl, enEl) {
-    if (!ref || !w.fetch) return;
-    var url = "https://api.alquran.cloud/v1/ayah/" + encodeURIComponent(ref) + "/editions/quran-uthmani,en.sahih";
-    fetch(url, { credentials: "omit", mode: "cors" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        if (!j || j.code !== 200 || !j.data) return;
-        var data = Array.isArray(j.data) ? j.data : [j.data];
-        var ar = "", en = "";
-        data.forEach(function (ed) {
-          if (!ed) return;
-          if (ed.edition && /uthmani|quran/i.test(ed.edition.identifier || "") && ed.text) ar = ed.text;
-          if (ed.edition && /en\.|sahih|pickthall|hilali/i.test(ed.edition.identifier || "") && ed.text) en = ed.text;
-          if (!ar && ed.text && /[\u0600-\u06FF]/.test(ed.text)) ar = ed.text;
-        });
-        if (ar && arEl) arEl.textContent = ar;
-        if (en && enEl) enEl.textContent = en;
-        status("Āyah refreshed · " + ref + " · educational API");
-      })
-      .catch(function () {});
-  }
-
   function wire() {
     var root = $("rp-arkan-islam");
-    if (!root || root.__wired) return;
-    root.__wired = true;
+    if (!root) return;
+    // allow re-wire after shell remount (new DOM node)
+    if (root.getAttribute("data-arkan-wired") === VER) return;
+    root.setAttribute("data-arkan-wired", VER);
     loadBank();
-    root.querySelectorAll(".arkan-nav button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+    root.querySelectorAll(".arkan-nav button, [data-pillar]").forEach(function (btn) {
+      if (btn.__arkan) return;
+      btn.__arkan = true;
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
         openPillar(btn.getAttribute("data-pillar"));
       });
     });
     openPillar(bank.last || "shahadah");
-    /* soft-refresh first visible ayah blocks once */
-    setTimeout(function () {
-      try {
-        var open = root.querySelector(".pillar-card.is-open");
-        if (!open) return;
-        var block = open.querySelector(".ayah-block[data-ref]");
-        if (!block) return;
-        softFetchAyah(
-          block.getAttribute("data-ref"),
-          block.querySelector(".ar"),
-          block.querySelector(".en")
-        );
-      } catch (e) {}
-    }, 1200);
   }
-
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", wire);
-  else wire();
-  try {
-    d.addEventListener("clarity:tab-mounted", function () { setTimeout(wire, 100); });
-  } catch (e) {}
-  w.clarityReminderArkan = { open: openPillar, bank: function () { return bank; } };
+  function boot() {
+    loadBank();
+    wire();
+    setTimeout(wire, 50);
+    setTimeout(wire, 250);
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  try { d.addEventListener("clarity:tab-mounted", function () { setTimeout(boot, 60); }); } catch (e) {}
+  try { w.addEventListener("clarity:tab-mounted", function () { setTimeout(boot, 60); }); } catch (e) {}
+  w.clarityReminderArkan = { open: openPillar, wire: wire };
+  w.__RP_ARKAN_ISLAM__ = VER;
 })(window, document);
 </script>
 
@@ -3257,13 +3248,11 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 
 
 <script id="rp-pillar-deep-engine-v1">
-/*! Pillar deep desks · Falah-inspired · GOV-20261211 · educational only — not a fatwa */
+/*! Pillar deep desks · shell-mount safe · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__RP_PILLAR_DEEP__ === "20261211D1") return;
-  w.__RP_PILLAR_DEEP__ = "20261211D1";
+  var VER = "20261217S1";
   var KEY = "clarity_rp_pillar_deep_v1";
-  var names = ["shahadah","salah","sawm","zakat","hajj"];
   function load() {
     try {
       var raw = w.localStorage && localStorage.getItem(KEY);
@@ -3274,32 +3263,14 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
   function save(o) {
     try { if (w.localStorage) localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
   }
-  function softFetch(ref, arEl, enEl) {
-    if (!ref || !w.fetch) return;
-    fetch("https://api.alquran.cloud/v1/ayah/" + encodeURIComponent(ref) + "/editions/quran-uthmani,en.sahih", { credentials: "omit", mode: "cors" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        if (!j || j.code !== 200 || !j.data) return;
-        var data = Array.isArray(j.data) ? j.data : [j.data];
-        var ar = "", en = "";
-        data.forEach(function (ed) {
-          if (!ed) return;
-          if (ed.edition && /uthmani|quran/i.test(ed.edition.identifier || "") && ed.text) ar = ed.text;
-          if (ed.edition && /en\.|sahih/i.test(ed.edition.identifier || "") && ed.text) en = ed.text;
-          if (!ar && ed.text && /[\u0600-\u06FF]/.test(ed.text)) ar = ed.text;
-        });
-        if (ar && arEl) arEl.textContent = ar;
-        if (en && enEl) enEl.textContent = en;
-      }).catch(function () {});
-  }
   function open(name) {
     var root = d.getElementById("rp-pillar-deep");
     if (!root) return;
-    if (names.indexOf(name) < 0) name = "shahadah";
-    var bank = load();
-    bank.last = name;
-    bank.opened[name] = (bank.opened[name] || 0) + 1;
-    save(bank);
+    name = name || "shahadah";
+    var st = load();
+    st.last = name;
+    st.opened[name] = (st.opened[name] || 0) + 1;
+    save(st);
     root.querySelectorAll("[data-pd-desk]").forEach(function (c) {
       var on = c.getAttribute("data-pd-desk") === name;
       c.classList.toggle("is-open", on);
@@ -3308,31 +3279,35 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     root.querySelectorAll("[data-pd]").forEach(function (b) {
       b.setAttribute("aria-selected", b.getAttribute("data-pd") === name ? "true" : "false");
     });
-    var st = d.getElementById("pd-status");
-    if (st) st.textContent = "Desk · " + name + " · banked on device";
-    setTimeout(function () {
-      try {
-        var openDesk = root.querySelector(".pd-desk.is-open");
-        if (!openDesk) return;
-        var block = openDesk.querySelector(".pd-ayah[data-ref]");
-        if (!block) return;
-        softFetch(block.getAttribute("data-ref"), block.querySelector(".ar"), block.querySelector(".en"));
-      } catch (e) {}
-    }, 600);
+    var el = d.getElementById("pd-status");
+    if (el) el.textContent = "Desk · " + name + " · banked on device";
   }
   function wire() {
     var root = d.getElementById("rp-pillar-deep");
-    if (!root || root.__wired) return;
-    root.__wired = true;
+    if (!root) return;
+    if (root.getAttribute("data-pd-wired") === VER) return;
+    root.setAttribute("data-pd-wired", VER);
     root.querySelectorAll("[data-pd]").forEach(function (btn) {
-      btn.addEventListener("click", function () { open(btn.getAttribute("data-pd")); });
+      if (btn.__pd) return;
+      btn.__pd = true;
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        open(btn.getAttribute("data-pd"));
+      });
     });
     open(load().last || "shahadah");
   }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", wire);
-  else wire();
-  try { d.addEventListener("clarity:tab-mounted", function () { setTimeout(wire, 100); }); } catch (e) {}
-  w.clarityReminderPillarDeep = { open: open };
+  function boot() {
+    wire();
+    setTimeout(wire, 50);
+    setTimeout(wire, 250);
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  try { d.addEventListener("clarity:tab-mounted", function () { setTimeout(boot, 60); }); } catch (e) {}
+  try { w.addEventListener("clarity:tab-mounted", function () { setTimeout(boot, 60); }); } catch (e) {}
+  w.clarityReminderPillarDeep = { open: open, wire: wire };
+  w.__RP_PILLAR_DEEP__ = VER;
 })(window, document);
 </script>
 
