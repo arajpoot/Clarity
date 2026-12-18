@@ -5196,7 +5196,7 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 
 
-<section id="rp-path-studies-shelf" class="cs-plaque card" data-upgrade-isolate="1" data-rrra="reminder" data-enrichment="path-studies-tabs-v2" data-ps-root="1">
+<section id="rp-path-studies-shelf" data-shell-visible="1" class="cs-plaque card" data-upgrade-isolate="1" data-rrra="reminder" data-enrichment="path-studies-tabs-v2" data-ps-root="1">
   <div class="cs-plaque-head">
     <span class="cs-ico" aria-hidden="true">🗺️</span>
     <div>
@@ -5658,61 +5658,173 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
   </div>
 </section>
 <style id="rp-path-studies-shelf-css">
-#rp-path-studies-shelf{isolation:isolate;margin:1.25rem 0 1.5rem;padding:1rem 1.05rem;border-radius:18px;border:1.5px solid rgba(201,162,39,.48);background:linear-gradient(165deg,rgba(10,24,18,.97),rgba(5,12,9,.99));color:#e8f0ea;font-family:Georgia,serif;display:block!important;visibility:visible!important}
+/* Path studies tabbed shelf · hard visibility · educational only — not a fatwa */
+#rp-path-studies-shelf{
+  isolation:isolate;
+  margin:1.25rem 0 1.75rem;
+  padding:1rem 1.05rem 1.2rem;
+  border-radius:18px;
+  border:1.5px solid rgba(201,162,39,.5);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(201,162,39,.12), transparent 55%),
+    linear-gradient(165deg, rgba(10,24,18,.97), rgba(5,12,9,.99));
+  color:#e8f0ea;
+  font-family:Georgia,"Times New Roman",serif;
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  max-height:none !important;
+  overflow:visible !important;
+  position:relative;
+  z-index:2;
+}
+#cs-mount #rp-path-studies-shelf,
+#cs-mount section#rp-path-studies-shelf{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  height:auto !important;
+  max-height:none !important;
+  overflow:visible !important;
+  clip:auto !important;
+}
 #rp-path-studies-shelf h2{color:#f3e6c0;margin:.1rem 0 .35rem;font-size:1.15rem}
+#rp-path-studies-shelf .lead{color:#c5d4cb;font-size:.88rem;line-height:1.5}
 #rp-path-studies-shelf .ps-nav{display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0 .65rem}
-#rp-path-studies-shelf .ps-nav button{border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:.32rem .7rem;background:rgba(30,70,55,.45);color:#f3e6c0;font-size:.78rem;cursor:pointer}
-#rp-path-studies-shelf .ps-nav button[aria-selected="true"]{background:rgba(201,162,39,.22);border-color:rgba(201,162,39,.8)}
-#rp-path-studies-shelf .ps-panel[hidden]{display:none!important;visibility:hidden!important}
-#rp-path-studies-shelf .ps-panel.is-open{display:block!important;visibility:visible!important}
-#rp-path-studies-shelf .ps-door{padding:.5rem .65rem;border-radius:12px;border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.25)}
+#rp-path-studies-shelf .ps-nav button{
+  border:1px solid rgba(201,162,39,.45);
+  border-radius:999px;
+  padding:.35rem .75rem;
+  background:rgba(30,70,55,.5);
+  color:#f3e6c0;
+  font-size:.78rem;
+  cursor:pointer;
+  font-family:Georgia,serif;
+}
+#rp-path-studies-shelf .ps-nav button[aria-selected="true"]{
+  background:rgba(201,162,39,.24);
+  border-color:rgba(201,162,39,.85);
+}
+#rp-path-studies-shelf .ps-panel[hidden]{
+  display:none !important;
+  visibility:hidden !important;
+  height:0 !important;
+  overflow:hidden !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+#rp-path-studies-shelf .ps-panel.is-open{
+  display:block !important;
+  visibility:visible !important;
+  height:auto !important;
+  overflow:visible !important;
+}
+#rp-path-studies-shelf .ps-door{
+  padding:.5rem .65rem;border-radius:12px;
+  border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.25);
+}
 #rp-path-studies-shelf .ps-door strong{display:block;color:#f3e6c0;margin-bottom:.2rem}
 #rp-path-studies-shelf .ps-door span{font-size:.8rem;color:#c5d4cb}
-/* Shell visibility fortify */
-#cs-mount #rp-path-studies-shelf{display:block!important;visibility:visible!important;opacity:1!important;max-height:none!important;overflow:visible!important}
 </style>
 <script id="rp-path-studies-tabs-engine">
-/*! Path studies tabbed shelf · shell-visible · educational only — not a fatwa */
-(function(w,d){
+/*! Path studies tabs · hard pass · educational only — not a fatwa */
+(function (w, d) {
   "use strict";
-  var VER="20261217PS2";
-  function open(name){
-    var root=d.getElementById("rp-path-studies-shelf");
-    if(!root) return;
-    name=name||"map";
-    root.querySelectorAll("[data-ps-panel]").forEach(function(p){
-      var on=p.getAttribute("data-ps-panel")===name;
+  var VER = "20261217PS3";
+  function $(id) { return d.getElementById(id); }
+  function open(name) {
+    var root = $("rp-path-studies-shelf");
+    if (!root) return false;
+    name = name || "map";
+    var ok = false;
+    root.querySelectorAll("[data-ps-panel]").forEach(function (p) {
+      var on = p.getAttribute("data-ps-panel") === name;
+      if (on) ok = true;
       p.classList.toggle("is-open", on);
-      if(on) p.removeAttribute("hidden"); else p.setAttribute("hidden","");
+      if (on) {
+        p.removeAttribute("hidden");
+        p.style.display = "block";
+        p.style.visibility = "visible";
+        p.style.height = "auto";
+        p.style.overflow = "visible";
+      } else {
+        p.setAttribute("hidden", "");
+        p.style.display = "none";
+        p.style.visibility = "hidden";
+      }
     });
-    root.querySelectorAll(".ps-nav button, [data-ps]").forEach(function(b){
-      if(!b.getAttribute("data-ps")) return;
-      b.setAttribute("aria-selected", b.getAttribute("data-ps")===name ? "true":"false");
+    root.querySelectorAll(".ps-nav button, [data-ps]").forEach(function (b) {
+      if (!b.getAttribute("data-ps")) return;
+      var on = b.getAttribute("data-ps") === name;
+      b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    var st=d.getElementById("ps-status");
-    if(st) st.textContent="Panel · "+name+" · on this device";
-    try{ localStorage.setItem("clarity_rp_path_studies_v1", JSON.stringify({v:1,last:name})); }catch(e){}
+    var st = $("ps-status");
+    if (st) st.textContent = "Panel · " + name + " · on this device";
+    try {
+      localStorage.setItem("clarity_rp_path_studies_v1", JSON.stringify({ v: 1, last: name }));
+    } catch (e) {}
+    // Ensure shelf itself is painted under shell
+    root.style.display = "block";
+    root.style.visibility = "visible";
+    root.style.opacity = "1";
+    root.removeAttribute("hidden");
+    return ok;
   }
-  function wire(){
-    var root=d.getElementById("rp-path-studies-shelf");
-    if(!root) return;
-    if(root.getAttribute("data-ps-wired")===VER) return;
-    root.setAttribute("data-ps-wired", VER);
-    root.addEventListener("click", function(ev){
-      var btn=ev.target && ev.target.closest && ev.target.closest("[data-ps]");
-      if(!btn || !root.contains(btn)) return;
-      ev.preventDefault();
-      open(btn.getAttribute("data-ps"));
-    }, true);
-    var last="map";
-    try{ var o=JSON.parse(localStorage.getItem("clarity_rp_path_studies_v1")||"{}"); if(o&&o.last) last=o.last; }catch(e){}
+  function wire() {
+    var root = $("rp-path-studies-shelf");
+    if (!root) return;
+    // always refresh visibility even if wired
+    root.style.display = "block";
+    root.style.visibility = "visible";
+    root.style.opacity = "1";
+    if (root.getAttribute("data-ps-wired") !== VER) {
+      root.setAttribute("data-ps-wired", VER);
+      root.addEventListener(
+        "click",
+        function (ev) {
+          var btn = ev.target && ev.target.closest && ev.target.closest("[data-ps]");
+          if (!btn || !root.contains(btn)) return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          open(btn.getAttribute("data-ps"));
+        },
+        true
+      );
+    }
+    var last = "map";
+    try {
+      var o = JSON.parse(localStorage.getItem("clarity_rp_path_studies_v1") || "{}");
+      if (o && o.last) last = o.last;
+    } catch (e) {}
     open(last);
   }
-  function boot(){ wire(); setTimeout(wire,80); setTimeout(wire,400); }
-  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot); else boot();
-  try{ d.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot,50); }); }catch(e){}
-  try{ w.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot,50); }); }catch(e){}
+  function boot() {
+    wire();
+    setTimeout(wire, 60);
+    setTimeout(wire, 250);
+    setTimeout(wire, 900);
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  try {
+    d.addEventListener("clarity:tab-mounted", function () {
+      setTimeout(boot, 40);
+    });
+  } catch (e) {}
+  try {
+    w.addEventListener("clarity:tab-mounted", function () {
+      setTimeout(boot, 40);
+    });
+  } catch (e) {}
+  try {
+    var obs = new MutationObserver(function () {
+      if ($("rp-path-studies-shelf")) setTimeout(wire, 30);
+    });
+    var m = $("cs-mount") || d.documentElement;
+    obs.observe(m, { childList: true, subtree: true });
+  } catch (e) {}
   w.clarityPathStudies = { open: open, wire: wire };
+  w.__RP_PATH_STUDIES__ = VER;
 })(window, document);
 </script>
 
