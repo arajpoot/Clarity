@@ -11,7 +11,164 @@
 <link rel="stylesheet" href="/companion/assets/css/cs-tab-theme-v1.css?v=20261125ROLLBACK" data-cs-tab-theme="1"/>
 <script src="/companion/assets/js/cs-tab-theme-v1.js?v=20261125ROLLBACK" defer data-cs-tab-theme="1"></script>
 
-<meta name="clarity-cache-bust" content="20261125ROLLBACK"/></head>
+<meta name="clarity-cache-bust" content="20261125ROLLBACK"/>
+<style id="about-topo-width-v1">
+/*! About · viewport width + Islamic topography · educational only — not a fatwa */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+[data-cs-tab-body],
+article[data-cs-tab-body],
+article[data-tab="about"],
+#cs-mount,
+main {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+/* Full-bleed plaques */
+[data-cs-tab-body] > section,
+[data-cs-tab-body] .cs-plaque,
+section.cs-plaque,
+#rp-path-studies-shelf,
+#about-akhirah-desk,
+#companion-about-feedback,
+#about-this-companion-card,
+.p4-glory-rail {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Islamic topography · plaques */
+[data-cs-tab-body] .cs-plaque,
+section.cs-plaque,
+#rp-path-studies-shelf,
+#about-akhirah-desk,
+#companion-about-feedback {
+  border-radius: 16px !important;
+  border: 1.5px solid rgba(201, 162, 39, 0.48) !important;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(201, 162, 39, 0.12), transparent 55%),
+    linear-gradient(165deg, rgba(12, 28, 20, 0.96), rgba(6, 14, 10, 0.98)) !important;
+  color: #e8f0ea !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  padding: 1rem 1.05rem 1.15rem !important;
+  margin-bottom: 0.85rem !important;
+}
+
+[data-cs-tab-body] h2,
+.cs-plaque h2,
+#rp-path-studies-shelf h2 {
+  font-family: Georgia, "Cormorant Garamond", "Times New Roman", serif !important;
+  color: #f3e6c0 !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem) !important;
+  letter-spacing: 0.01em;
+  margin: 0.15rem 0 0.4rem !important;
+}
+
+[data-cs-tab-body] .lead,
+.cs-plaque .lead {
+  color: #c5d4cb !important;
+  font-size: 0.9rem !important;
+  line-height: 1.55 !important;
+}
+
+[data-cs-tab-body] .rp-sec-kicker,
+.cs-plaque .rp-sec-kicker {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  color: #c9a227 !important;
+}
+
+[lang="ar"], .ar, [dir="rtl"] {
+  font-family: Amiri, "Scheherazade New", "Traditional Arabic", serif !important;
+  line-height: 1.85 !important;
+  color: #f7f0dd !important;
+}
+
+/* Path shelf pills — never browser default white */
+#rp-path-studies-shelf .ps-nav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.4rem !important;
+  width: 100% !important;
+  margin: 0.6rem 0 0.7rem !important;
+}
+#rp-path-studies-shelf .ps-tab,
+#rp-path-studies-shelf .ps-nav button,
+#rp-path-studies-shelf button[data-ps] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: 1px solid rgba(201, 162, 39, 0.5) !important;
+  border-radius: 999px !important;
+  padding: 0.4rem 0.8rem !important;
+  background: rgba(42, 107, 74, 0.5) !important;
+  color: #f3e6c0 !important;
+  font-family: Georgia, serif !important;
+  font-size: 0.78rem !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+#rp-path-studies-shelf .ps-tab[aria-selected="true"],
+#rp-path-studies-shelf button[data-ps][aria-selected="true"] {
+  background: rgba(201, 162, 39, 0.32) !important;
+  border-color: rgba(201, 162, 39, 0.9) !important;
+  color: #fff8e7 !important;
+}
+
+#rp-path-studies-shelf .ps-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+#rp-path-studies-shelf .ps-panel.is-open {
+  display: block !important;
+  visibility: visible !important;
+  width: 100% !important;
+  padding: 0.5rem 0 0.25rem !important;
+}
+#rp-path-studies-shelf .ps-panel[hidden] {
+  display: none !important;
+}
+
+/* Nested plaques inside panels still full width */
+#rp-path-studies-shelf .ps-panel .cs-plaque,
+#rp-path-studies-shelf .ps-panel section {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Soft links */
+[data-cs-tab-body] a {
+  color: #e4c76a !important;
+}
+[data-cs-tab-body] a:hover {
+  color: #f3e6c0 !important;
+}
+
+@media (min-width: 900px) {
+  [data-cs-tab-body],
+  article[data-cs-tab-body] {
+    max-width: 52rem !important; /* readable measure, still uses viewport */
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+</style>
+
+</head>
 <body class="cs-rich-tab" data-cs-tab="about">
 
 <script id="cs-tab-authority-about" data-tab-authority="1" data-contract-gap-fill="20261212G">
@@ -1024,7 +1181,7 @@ d.addEventListener("clarity:tab-mounted",function(){setTimeout(boot,40)});
   <p class="rp-meta" style="margin-top:0.75rem">Last reviewed for this shelf · educational UI · not a fatwa · prefer a local teacher for rulings.</p>
 </section></div>
 </section>
-<style id="rp-path-studies-shelf-css">
+<style id="rp-path-studies-shelf-css" data-topo="1">
 /* Final visibility pass · mirrors companion-visibility-foundation · educational only */
 #cs-mount #rp-path-studies-shelf,
 #rp-path-studies-shelf {
