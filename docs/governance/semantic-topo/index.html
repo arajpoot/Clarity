@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Clarity · §SEM-TOPO · Semantic landmarks &amp; Islamic topography</title>
+  <meta name="description" content="Binding governance clause: HTML5 semantic landmarks and Islamic topography as foundation for all Clarity upgrades. Educational only — not a fatwa."/>
+  <link rel="canonical" href="https://clarity-dawah.fyi/docs/governance/semantic-topo/"/>
+  <style>
+    :root { --bg:#0b1f1a; --card:#0f2a22; --text:#e8f0ea; --muted:#9bb5a8; --gold:#d4b45a; --border:rgba(212,180,90,.28); --accent:#1fa67a; }
+    body { margin:0; font-family:Georgia,"Times New Roman",serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:44rem; margin:0 auto; padding:1.25rem 1.1rem 3rem; }
+    h1 { color:var(--gold); font-size:1.45rem; }
+    h2 { color:#f3e6c0; font-size:1.1rem; margin-top:1.4rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1rem 1.05rem; margin:1rem 0; }
+    code, .key { font-family:ui-monospace,monospace; color:var(--gold); font-size:.9em; }
+    ul { padding-left:1.2rem; }
+    .disc { color:var(--muted); font-size:.85rem; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="disc"><a href="/docs/governance/">Governance</a> · binding clause</p>
+    <h1>§SEM-TOPO · Semantic landmarks &amp; Islamic topography</h1>
+    <p><strong>Clause ID:</strong> <code>GOV-SEM-TOPO-1</code> · <strong>Invoke key:</strong> <code class="key">SEM_TOPO</code></p>
+    <p>This clause is <strong>binding</strong> for Companion shell, all Companion tabs, and future room upgrades under Clarity. Educational only — not a fatwa.</p>
+
+    <section class="card" aria-labelledby="why">
+      <h2 id="why">1. Why</h2>
+      <p>HTML5 landmarks make structure durable under shell mount. Islamic topography (gold plaques, Naskh/Amiri Arabic, Georgia/Cormorant Latin, calm green surfaces) keeps the daʿwah presence consistent without depending on ad-hoc per-tab cosmetics.</p>
+    </section>
+
+    <section class="card" aria-labelledby="must">
+      <h2 id="must">2. Must (binding)</h2>
+      <ul>
+        <li><strong>One <code>&lt;main&gt;</code></strong> per tab/page body for primary content (id stable, e.g. <code>data-cs-tab-body</code>).</li>
+        <li><strong><code>&lt;header&gt;</code></strong> for hero/banner of the tab when a hero exists.</li>
+        <li><strong><code>&lt;section&gt;</code></strong> for each major thematic shelf; prefer <code>aria-labelledby</code> pointing at its <code>&lt;h2&gt;</code>.</li>
+        <li><strong><code>&lt;article&gt;</code></strong> for standalone cards (ḥadīth cards, ākhirah cards, quiz items) when the unit can stand alone.</li>
+        <li><strong><code>&lt;nav&gt;</code></strong> for real navigation (room strip, path pill rails, tablists for in-page panels).</li>
+        <li><strong><code>&lt;footer&gt;</code></strong> optional page-level educational disclaimer (not a fatwa).</li>
+        <li><strong>Islamic topography tokens</strong> on every upgraded surface: gold border plaques, title gold, body muted green-ink, Arabic with Amiri/Scheherazade stack.</li>
+        <li><strong>Look-lock CSS</strong> when changing tags (<code>article.card</code> must paint like former <code>div.card</code>).</li>
+        <li><strong>Do not strip deep learning content</strong> to “simplify” semantics — enrich or hold, never hollow out (aligns with enrichment / Foundation Board clauses).</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="must-not">
+      <h2 id="must-not">3. Must not</h2>
+      <ul>
+        <li>Do not wrap fixed shell chrome (rail, path federal, adhkār host) in tab <code>&lt;main&gt;</code>.</li>
+        <li>Do not use <code>&lt;nav&gt;</code> for every button row — only primary or panel tablists.</li>
+        <li>Do not remove working engines to force semantics; re-bind after landmark moves.</li>
+        <li>Do not introduce light text on light plaques or washed titles (day/night tokens required).</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="tokens">
+      <h2 id="tokens">4. Design tokens (minimum)</h2>
+      <ul>
+        <li><code>--cs-gold</code>, <code>--cs-title</code>, <code>--cs-ink</code>, <code>--cs-ink-muted</code></li>
+        <li><code>--cs-font-latin</code> (Georgia / Cormorant), <code>--cs-font-arabic</code> (Amiri / Scheherazade)</li>
+        <li>Plaque: radius ≥ 14px, border gold ~0.4–0.5 alpha, dark green radial wash</li>
+      </ul>
+      <p>Shared file: <code>/companion/assets/css/cs-sem-topo-v1.css</code> (load after surface CSS).</p>
+    </section>
+
+    <section class="card" aria-labelledby="audit">
+      <h2 id="audit">5. Audit checklist (BUILD_SEAL + SEM_TOPO)</h2>
+      <ul>
+        <li>Exactly one <code>&lt;main&gt;</code> in tab HTML (or shell mount host not double-mained).</li>
+        <li>Major shelves are <code>&lt;section&gt;</code> with headings.</li>
+        <li>Path/panel rails use <code>&lt;nav&gt;</code> where applicable.</li>
+        <li>Topography CSS present; plaques readable in dark and day modes.</li>
+        <li>No content loss vs pre-upgrade snapshot (enrichment clause).</li>
+        <li>Engines still wire after <code>clarity:tab-mounted</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="invoke">
+      <h2 id="invoke">6. Invoke</h2>
+      <p>Prompt key: <code class="key">SEM_TOPO</code> — apply semantic landmarks + Islamic topography foundation; do not de-enrich.</p>
+      <p class="disc">Ratified for Companion foundation · GOV-SEM-TOPO-1 · educational only — not a fatwa.</p>
+    </section>
+  </main>
+</body>
+</html>
