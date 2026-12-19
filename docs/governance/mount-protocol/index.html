@@ -17,36 +17,28 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border:1px solid
 </head>
 <body>
 <main class="wrap">
-<p class="disc"><a href="/docs/governance/">Governance</a> · mount protocol</p>
+<p class="disc"><a href="/docs/governance/">Governance</a> · mount protocol · pass2</p>
 <h1>Mount Protocol &amp; Shell Diet</h1>
-<p><strong>Clause:</strong> <code>GOV-MOUNT-1</code> · <strong>Invoke:</strong> <code>MOUNT_PROTOCOL</code> / <code>SHELL_DIET</code></p>
-<p>Aligned with Chrome app-shell, single-spa lifecycle, and micro-frontend thin host. Educational only — not a fatwa.</p>
-<section class="card"><h2>1. Thin app shell</h2>
-<p>Shell owns chrome only: rail, path chips, adhkār, <code>#cs-mount</code>, router, lifecycle. Tab provinces own curriculum engines under <code>GOV-ENG-OWN-1</code>.</p></section>
-<section class="card"><h2>2. Lifecycle</h2>
+<p><strong>Clause:</strong> <code>GOV-MOUNT-1</code> · <strong>Invoke:</strong> <code>MOUNT_PROTOCOL</code> / <code>SHELL_DIET</code> · <strong>Build:</strong> 20261219M2</p>
+<section class="card"><h2>Lifecycle</h2>
 <table>
 <tr><th>Phase</th><th>Duty</th></tr>
-<tr><td><code>bootstrap</code></td><td>Register tabs, wire rail, A-class assets</td></tr>
-<tr><td><code>mount(tab)</code></td><td>Abort prior · fetch · inject · fire <code>clarity:tab-mounted</code></td></tr>
-<tr><td><code>province-boot</code></td><td>Tab self-starts engines</td></tr>
-<tr><td><code>unmount</code></td><td>Abort · cleanup hooks</td></tr>
+<tr><td>bootstrap</td><td>A-class assets, rail, protocol wireShell</td></tr>
+<tr><td>mount-start</td><td>Abort prior · ticket generation</td></tr>
+<tr><td>tab-mounted</td><td>Province boots; diet may start</td></tr>
+<tr><td>unmount</td><td>Abort + beforeUnload hooks</td></tr>
 </table>
-<p>Race-safe via mount generation + AbortController.</p></section>
-<section class="card"><h2>3. Diet classes</h2>
+<p><code>ClarityMountProtocol.beginMount(tab)</code> wraps <code>ClarityCompanionShell.mountTab</code>.</p>
+</section>
+<section class="card"><h2>Diet</h2>
 <table>
-<tr><th>Class</th><th>When</th></tr>
-<tr><td><strong>A</strong></td><td>Critical path (router, fortify, eng-own)</td></tr>
-<tr><td><strong>B</strong></td><td>After first mount / idle (path enrich, SIQ, archive)</td></tr>
-<tr><td><strong>C</strong></td><td>Inside tab HTML only</td></tr>
+<tr><th>Class</th><th>Load</th></tr>
+<tr><td>A</td><td>Critical path (router, fortify, eng-own)</td></tr>
+<tr><td>B</td><td>After first mount / idle / 4s safety</td></tr>
+<tr><td>C</td><td>Tab HTML only — never thinned for shell diet</td></tr>
 </table>
-<p><strong>Never thin tab HTML</strong> to diet the shell.</p></section>
-<section class="card"><h2>4. Audit</h2>
-<ul>
-<li>One in-flight mount</li>
-<li>B-class deferred until <code>clarity:shell-idle</code></li>
-<li>Mount-only tabs not dual-booted by shell</li>
-</ul>
-<p class="disc">Educational only — not a fatwa.</p></section>
+</section>
+<p class="disc">Educational only — not a fatwa.</p>
 </main>
 </body>
 </html>
