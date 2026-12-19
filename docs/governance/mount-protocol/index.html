@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clarity · Mount Protocol &amp; Shell Diet</title>
+<style>
+:root{--bg:#0b1f1a;--card:#0f2a22;--text:#e8f0ea;--muted:#9bb5a8;--gold:#d4b45a;--border:rgba(212,180,90,.28);--accent:#1fa67a}
+body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:46rem;margin:0 auto;padding:1.25rem 1.1rem 3rem}
+h1{color:var(--gold);font-size:1.4rem}h2{color:#f3e6c0;font-size:1.08rem;margin-top:1.35rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.05rem;margin:1rem 0}
+code{color:var(--gold);font-family:ui-monospace,monospace;font-size:.88em}
+.disc{color:var(--muted);font-size:.85rem}a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--border);padding:.4rem .5rem;text-align:left}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="disc"><a href="/docs/governance/">Governance</a> · mount protocol</p>
+<h1>Mount Protocol &amp; Shell Diet</h1>
+<p><strong>Clause:</strong> <code>GOV-MOUNT-1</code> · <strong>Invoke:</strong> <code>MOUNT_PROTOCOL</code> / <code>SHELL_DIET</code></p>
+<p>Aligned with Chrome app-shell, single-spa lifecycle, and micro-frontend thin host. Educational only — not a fatwa.</p>
+<section class="card"><h2>1. Thin app shell</h2>
+<p>Shell owns chrome only: rail, path chips, adhkār, <code>#cs-mount</code>, router, lifecycle. Tab provinces own curriculum engines under <code>GOV-ENG-OWN-1</code>.</p></section>
+<section class="card"><h2>2. Lifecycle</h2>
+<table>
+<tr><th>Phase</th><th>Duty</th></tr>
+<tr><td><code>bootstrap</code></td><td>Register tabs, wire rail, A-class assets</td></tr>
+<tr><td><code>mount(tab)</code></td><td>Abort prior · fetch · inject · fire <code>clarity:tab-mounted</code></td></tr>
+<tr><td><code>province-boot</code></td><td>Tab self-starts engines</td></tr>
+<tr><td><code>unmount</code></td><td>Abort · cleanup hooks</td></tr>
+</table>
+<p>Race-safe via mount generation + AbortController.</p></section>
+<section class="card"><h2>3. Diet classes</h2>
+<table>
+<tr><th>Class</th><th>When</th></tr>
+<tr><td><strong>A</strong></td><td>Critical path (router, fortify, eng-own)</td></tr>
+<tr><td><strong>B</strong></td><td>After first mount / idle (path enrich, SIQ, archive)</td></tr>
+<tr><td><strong>C</strong></td><td>Inside tab HTML only</td></tr>
+</table>
+<p><strong>Never thin tab HTML</strong> to diet the shell.</p></section>
+<section class="card"><h2>4. Audit</h2>
+<ul>
+<li>One in-flight mount</li>
+<li>B-class deferred until <code>clarity:shell-idle</code></li>
+<li>Mount-only tabs not dual-booted by shell</li>
+</ul>
+<p class="disc">Educational only — not a fatwa.</p></section>
+</main>
+</body>
+</html>
