@@ -819,117 +819,102 @@ section.cs-plaque{margin-bottom:.65rem}
 
 
 
-<style id="rp-dropdown-topo-v1">
-/* Reminder · dropdown refs + no ladder chrome · educational only — not a fatwa */
+
+
+
+<style id="rp-force-dd-only-v1">
+/* Force dropdown-only refs · hide pill grids · kill ladder skeleton · not a fatwa */
 #rp-root .rp-chip,
 #rp-root .rp-path-align,
 #rp-root .rp-sec-kicker,
-#rp-root .cs-ico,
-#rp-root .rp-ladder-badge { display: none !important; }
+#rp-root .cs-ico { display: none !important; }
 
-/* Kill all decorative pseudos / gold rails on plaques */
 #rp-root .cs-plaque,
 #rp-root .cs-plaque-head,
 #rp-root [class*="cs-ladder"] {
-  border-left: none !important;
-  background-image: none;
+  border-left: 0 !important;
+  background-image: none !important;
 }
 #rp-root .cs-plaque::before,
 #rp-root .cs-plaque::after,
 #rp-root .cs-plaque-head::before,
 #rp-root .cs-plaque-head::after,
 #rp-root [class*="cs-ladder"]::before,
-#rp-root [class*="cs-ladder"]::after,
-#rp-root .cs-plaque-head > span:not(.nuros-icon):empty {
+#rp-root [class*="cs-ladder"]::after {
   content: none !important;
   display: none !important;
+  border: 0 !important;
   width: 0 !important;
   height: 0 !important;
-  border: none !important;
   background: none !important;
   box-shadow: none !important;
 }
-
+#rp-root .cs-plaque-head { display: block !important; gap: 0 !important; }
 #rp-root .cs-plaque {
-  position: relative;
   border-radius: 16px;
   border: 1px solid rgba(201,162,39,0.26);
-  background: rgba(8, 22, 18, 0.55);
-  box-shadow: inset 0 1px 0 rgba(201,162,39,0.1), 0 6px 22px rgba(0,0,0,0.2);
-  padding: 1rem 1.05rem 1.1rem;
+  background: rgba(8,22,18,0.55);
+  padding: 1rem 1.05rem;
   margin: 0.75rem 0;
-}
-#rp-root .cs-plaque-head {
-  display: block !important;
-  gap: 0 !important;
-  margin-bottom: 0.45rem !important;
+  box-shadow: inset 0 1px 0 rgba(201,162,39,0.1), 0 6px 22px rgba(0,0,0,0.2);
 }
 #rp-root h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-  margin: 0 0 0.3rem !important;
-  font-size: 1.12rem;
-  color: #e8d9a8;
+  display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+  margin: 0 0 0.3rem !important; font-size: 1.12rem; color: #e8d9a8;
 }
 #rp-root h2 .nuros-icon.rp-h-ico {
-  width: 1.3rem; height: 1.3rem;
-  color: #c9a84c;
+  width: 1.3rem; height: 1.3rem; color: #c9a84c;
   background-color: currentColor;
   -webkit-mask-size: contain; mask-size: contain;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-position: center; mask-position: center;
 }
-#rp-root h2 .rp-sec-num { opacity: 0.8; font-variant-numeric: tabular-nums; }
 
-/* Hide button grids — replaced by select */
+/* Pills OFF — dropdown only */
 #rp-root #rp-cmd-lib,
 #rp-root #rp-sam-lib,
-#rp-root #rp-verse-lib {
+#rp-root #rp-verse-lib,
+#cs-mount #rp-cmd-lib,
+#cs-mount #rp-sam-lib,
+#cs-mount #rp-verse-lib {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+#rp-root #rp-cmd-lib button,
+#rp-root #rp-sam-lib button,
+#rp-root #rp-verse-lib button,
+#cs-mount #rp-cmd-lib button,
+#cs-mount #rp-sam-lib button,
+#cs-mount #rp-verse-lib button,
+.rp-lib-tools {
   display: none !important;
 }
-.rp-lib-tools { display: none !important; } /* old filter bar */
 
 .rp-ref-dd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  align-items: center;
-  margin: 0.5rem 0 0.65rem;
-  padding: 0.45rem 0.55rem;
-  border-radius: 12px;
-  border: 1px solid rgba(201,162,39,0.22);
+  display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+  margin: 0.5rem 0 0.65rem; padding: 0.45rem 0.55rem;
+  border-radius: 12px; border: 1px solid rgba(201,162,39,0.22);
   background: rgba(0,0,0,0.2);
 }
-.rp-ref-dd label {
-  font-size: 0.78rem;
-  opacity: 0.85;
-  color: #c9a84c;
-  white-space: nowrap;
-}
+.rp-ref-dd label { font-size: 0.78rem; color: #c9a84c; }
 .rp-ref-dd select {
-  flex: 1 1 12rem;
-  min-width: 10rem;
-  max-width: 100%;
-  border-radius: 10px;
-  border: 1px solid rgba(201,162,39,0.35);
-  background: rgba(12, 32, 26, 0.95);
-  color: #e8f0ea;
-  padding: 0.45rem 0.55rem;
-  font-size: 0.88rem;
+  flex: 1 1 12rem; min-width: 10rem; max-width: 100%;
+  border-radius: 10px; border: 1px solid rgba(201,162,39,0.35);
+  background: rgba(12,32,26,0.95); color: #e8f0ea;
+  padding: 0.45rem 0.55rem; font-size: 0.88rem;
   font-variant-numeric: tabular-nums;
 }
 #rp-root .rp-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 #rp-root .rp-btn {
-  border-radius: 10px;
-  border: 1px solid rgba(201,162,39,0.35);
-  background: rgba(26,107,69,0.28);
-  color: #e8f0ea;
-  padding: 0.4rem 0.7rem;
-  font-size: 0.82rem;
-  cursor: pointer;
-  text-decoration: none;
+  border-radius: 10px; border: 1px solid rgba(201,162,39,0.35);
+  background: rgba(26,107,69,0.28); color: #e8f0ea;
+  padding: 0.4rem 0.7rem; font-size: 0.82rem; cursor: pointer; text-decoration: none;
 }
 #rp-root .rp-btn.soft { background: rgba(0,0,0,0.22); }
 </style>
@@ -3714,20 +3699,33 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 
 
 
+
+
+
 <script id="rp-ref-dropdown-v1">
-/*! Reminder reference dropdowns (replaces pill grids)
- * Builds <select> from #rp-cmd-lib / sam / verse button lists after peak paints them.
- * Educational only — not a fatwa
+/*! Reminder reference dropdowns only · pills stay in DOM for engine but hidden
+ * aria-label + aria-labelledby · educational only — not a fatwa
  */
 (function(w,d){
   "use strict";
   if (w.__RP_REF_DD_V1__) return; w.__RP_REF_DD_V1__ = true;
 
   var MAP = [
-    { lib: "rp-cmd-lib", label: "Choose āyah", key: "cmd" },
-    { lib: "rp-sam-lib", label: "Choose report", key: "sam" },
-    { lib: "rp-verse-lib", label: "Choose verse", key: "verse" }
+    { lib: "rp-cmd-lib", label: "Choose āyah reference", aria: "Command library: choose Qur’an āyah reference" },
+    { lib: "rp-sam-lib", label: "Choose report", aria: "Samiʿnā library: choose ḥadīth or report" },
+    { lib: "rp-verse-lib", label: "Choose verse", aria: "Verse path library: choose āyah" }
   ];
+
+  function hideLib(lib){
+    if (!lib) return;
+    lib.setAttribute("hidden", "");
+    lib.setAttribute("aria-hidden", "true");
+    lib.style.setProperty("display", "none", "important");
+    lib.querySelectorAll("button").forEach(function(b){
+      b.setAttribute("tabindex", "-1");
+      b.style.setProperty("display", "none", "important");
+    });
+  }
 
   function syncSelect(lib, sel){
     if (!lib || !sel) return;
@@ -3738,59 +3736,64 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     btns.forEach(function(b, i){
       var opt = d.createElement("option");
       opt.value = String(i);
-      opt.textContent = (b.textContent || "").trim() || ("Item " + (i+1));
+      opt.textContent = (b.textContent || "").trim() || ("Item " + (i + 1));
       if (b.classList.contains("is-active")) opt.selected = true;
       sel.appendChild(opt);
     });
     if (cur && sel.querySelector('option[value="'+cur+'"]')) sel.value = cur;
+    hideLib(lib);
   }
 
-  function wire(libId, label){
+  function wire(libId, label, aria){
     var lib = d.getElementById(libId);
     if (!lib) return;
+    hideLib(lib);
     var wrapId = libId + "-dd";
     var wrap = d.getElementById(wrapId);
     if (!wrap) {
       wrap = d.createElement("div");
       wrap.id = wrapId;
       wrap.className = "rp-ref-dd";
-      wrap.innerHTML = "<label for=\""+wrapId+"-sel\">"+label+"</label>" +
-        "<select id=\""+wrapId+"-sel\" aria-label=\""+label+"\"></select>";
+      var ariaLabel = aria || label || "Choose reference";
+      wrap.innerHTML =
+        '<label id="'+wrapId+'-lbl" for="'+wrapId+'-sel">'+label+'</label>' +
+        '<select id="'+wrapId+'-sel" aria-label="'+ariaLabel+'" aria-labelledby="'+wrapId+'-lbl"></select>';
       lib.parentNode.insertBefore(wrap, lib);
       var sel = wrap.querySelector("select");
       sel.addEventListener("change", function(){
         var i = parseInt(sel.value, 10);
         var btns = lib.querySelectorAll("button");
         if (btns[i]) {
-          try { btns[i].click(); } catch(e) {}
-          btns.forEach(function(b,j){ b.classList.toggle("is-active", j===i); });
+          try { btns[i].click(); } catch (e) {}
+          btns.forEach(function(b, j){ b.classList.toggle("is-active", j === i); });
         }
+        hideLib(lib);
       });
     }
     var sel = wrap.querySelector("select");
     syncSelect(lib, sel);
     if (w.MutationObserver && !lib.__ddObs) {
-      lib.__ddObs = new MutationObserver(function(){ syncSelect(lib, sel); });
+      lib.__ddObs = new MutationObserver(function(){ syncSelect(lib, sel); hideLib(lib); });
       lib.__ddObs.observe(lib, { childList: true, subtree: true });
     }
   }
 
   function boot(){
-    MAP.forEach(function(m){ wire(m.lib, m.label); });
+    MAP.forEach(function(m){ wire(m.lib, m.label, m.aria); });
   }
   function onMount(ev){
     try {
       var tab = (ev && ev.detail && ev.detail.tab) || "";
       if (tab && String(tab).toLowerCase() !== "reminder") return;
-    } catch(e) {}
-    setTimeout(boot, 50);
-    setTimeout(boot, 500);
-    setTimeout(boot, 1500);
+    } catch (e) {}
+    setTimeout(boot, 40);
+    setTimeout(boot, 400);
+    setTimeout(boot, 1200);
   }
   d.addEventListener("clarity:tab-mounted", onMount);
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(boot,120); });
-  else setTimeout(boot,120);
-})(window,document);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(boot, 100); });
+  else setTimeout(boot, 100);
+})(window, document);
 </script>
 
 <script id="companion-reminder-peak-r3-inline">
