@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-REFLECTION-HK-V1" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-SEM-TOPO-RM-UNPLUG-20261218" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <!-- §C1 ISLANDS SAFE1 · tags + isolation only · NO contain on fixed chrome · NO MO loop
   Owner engines preserved · educational only — not a fatwa
@@ -249,7 +249,8 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 <script src="/companion/assets/companion-tab-sandbox-v1.js?v=20261208STICKY1" defer></script>
   <script src="/companion/assets/companion-tabs-calm-v1.js?v=20261208STICKY1" defer></script>
   <!-- P5 noise diet · neutralized companion-reflection-noise-diet-v1.js · educational only — not a fatwa -->
-  <script src="/companion/assets/companion-reminder-stabilize-v1.js?v=20261208STICKY1"></script>
+<!-- Reminder unplugged: stabilize lives in tab HTML only · GOV-ENG-OWN-1 -->
+
 
 
 
@@ -984,6 +985,144 @@ html[data-color-mode="day"] #cs-mount {
   });
 })(window, document);
 </script>
+
+<style id="cs-shell-html5-sem-topo-v1">
+/* Shell · GOV-SEM-TOPO-1 · educational only — not a fatwa */
+:root { color-scheme: dark light; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#cs-mount {
+  scroll-margin-top: 4.5rem;
+}
+#cs-mount section.cs-plaque,
+#cs-mount main section {
+  scroll-margin-top: 4.75rem;
+}
+/* Soft shell chrome topo — rail/banner stay C1 */
+.cs-door, [data-rail-tab] {
+  border-color: rgba(201,162,39,0.35);
+}
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+}
+/* Reminder mount-only sovereignty mark */
+#cs-mount[data-reminder-mode="mount-only"] {
+  isolation: isolate;
+}
+#cs-mount[data-reminder-mode="mount-only"]::after {
+  content: none; /* silent — no visual chrome leak */
+}
+</style>
+
+
+<script id="cs-reminder-mount-only-v1">
+/*! Shell · Reminder mount-only (self-contained province) · other tabs stay plugged
+ * GOV-ENG-OWN-1 · GOV-SEM-TOPO-1 · educational only — not a fatwa
+ *
+ * Policy:
+ *  - Shell still routes + mounts companion/tabs/reminder/ HTML into #cs-mount
+ *  - Shell does NOT boot reminder engines (peak, stabilize, plaque paint)
+ *  - Tab HTML runs its own engines after mount
+ *  - action / reflection / notes / about / reality keep shell plugs
+ */
+(function(w,d){
+  "use strict";
+  if (w.__CS_REMINDER_MOUNT_ONLY_V1__) return;
+  w.__CS_REMINDER_MOUNT_ONLY_V1__ = "20261218";
+
+  w.ClarityShellPowers = w.ClarityShellPowers || {};
+  w.ClarityShellPowers.reminderMode = "mount-only";
+  w.ClarityShellPowers.tabPlugs = {
+    reminder: false,   /* unplugged — self-contained */
+    reality: true,
+    reflection: true,
+    action: true,
+    notes: true,
+    about: true
+  };
+
+  function tabId(){
+    try {
+      var b = d.querySelector(".cs-door button.is-active, [data-rail-tab].is-active");
+      if (b) return (b.getAttribute("data-rail-tab") || "").toLowerCase();
+    } catch(e) {}
+    try {
+      var q = new URLSearchParams(location.search).get("tab");
+      if (q) return String(q).toLowerCase();
+    } catch(e2) {}
+    try {
+      var h = (location.hash || "").replace(/^#/, "").toLowerCase();
+      if (h) return h.split("?")[0];
+    } catch(e3) {}
+    return "";
+  }
+
+  function markMount(){
+    var mount = d.getElementById("cs-mount");
+    if (!mount) return;
+    var t = tabId();
+    if (t === "reminder" || (!t && mount.querySelector("#reminder-main, #rp-commands, [data-tab-owned='reminder']"))) {
+      mount.setAttribute("data-reminder-mode", "mount-only");
+      mount.setAttribute("data-shell-engines", "off");
+      w.__REMINDER_TAB_OWNS_PLAQUES__ = true;
+      w.__REMINDER_SHELL_UNPLUGGED__ = true;
+    } else {
+      mount.removeAttribute("data-reminder-mode");
+      mount.setAttribute("data-shell-engines", "on");
+      w.__REMINDER_SHELL_UNPLUGGED__ = false;
+    }
+  }
+
+  /* Soft-skip: if tab-engines or lazy map try reminder work, no-op */
+  w.ClarityShellPowers.shouldSkipNode = w.ClarityShellPowers.shouldSkipNode || function(){ return false; };
+  var prevSkip = w.ClarityShellPowers.shouldSkipNode;
+  w.ClarityShellPowers.shouldSkipNode = function(node){
+    try {
+      if (w.__REMINDER_SHELL_UNPLUGGED__ && node && node.closest) {
+        if (node.closest("#reminder-main, [data-tab-owned='reminder'], #rp-root, #tafseer-studio-card, #rp-commands"))
+          return true;
+      }
+    } catch(e) {}
+    try { return prevSkip(node); } catch(e2) { return false; }
+  };
+
+  /* Lazy-engines: do not inject reminder craft from shell */
+  try {
+    if (w.__COMPANION_LAZY_ENGINES_V1__) {
+      /* already loaded — cannot rewrite map; mark flag for future */
+    }
+  } catch(e) {}
+  w.__SKIP_SHELL_REMINDER_LAZY__ = true;
+
+  function onTab(ev){
+    markMount();
+    try {
+      var t = (ev && ev.detail && ev.detail.tab) || tabId();
+      if (String(t).toLowerCase() === "reminder") {
+        /* Mount-only: do not call ClarityReminderPeakR3 from shell */
+        w.__REMINDER_SHELL_UNPLUGGED__ = true;
+      }
+    } catch(e) {}
+  }
+
+  d.addEventListener("clarity:tab-mounted", onTab);
+  d.addEventListener("clarity:tab-change", onTab);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", markMount);
+  else markMount();
+  setTimeout(markMount, 200);
+  setTimeout(markMount, 800);
+
+  /* Surprise: quiet sovereignty log (dev only if console available) */
+  try {
+    if (w.console && console.info) {
+      console.info("%cClarity shell%c Reminder province: mount-only · self-contained",
+        "color:#c9a227;font-weight:700", "color:#8eb89a");
+    }
+  } catch(e) {}
+})(window, document);
+</script>
+
 </head>
 
 <script>
