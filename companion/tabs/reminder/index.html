@@ -822,101 +822,63 @@ section.cs-plaque{margin-bottom:.65rem}
 
 
 
-<style id="rp-force-dd-only-v1">
-/* Force dropdown-only refs · hide pill grids · kill ladder skeleton · not a fatwa */
-#rp-root .rp-chip,
-#rp-root .rp-path-align,
-#rp-root .rp-sec-kicker,
-#rp-root .cs-ico { display: none !important; }
 
-#rp-root .cs-plaque,
-#rp-root .cs-plaque-head,
-#rp-root [class*="cs-ladder"] {
-  border-left: 0 !important;
-  background-image: none !important;
+
+
+<style id="rp-force-dd-only-v1">
+/* Tab mirror of shell HK · dropdown only · not a fatwa */
+#rp-root .rp-chip, #rp-root .rp-path-align, #rp-root .rp-sec-kicker,
+#rp-root .arkan-kicker, #rp-root .cs-ico, #rp-root .rp-lib-tools { display: none !important; }
+#rp-root .cs-plaque, #rp-root .cs-plaque-head, #rp-root [class*="cs-ladder"],
+#rp-root [data-ladder-step], #rp-root .arkan-head {
+  border-left: 0 !important; background-image: none !important; overflow: visible !important;
 }
-#rp-root .cs-plaque::before,
-#rp-root .cs-plaque::after,
-#rp-root .cs-plaque-head::before,
-#rp-root .cs-plaque-head::after,
-#rp-root [class*="cs-ladder"]::before,
-#rp-root [class*="cs-ladder"]::after {
-  content: none !important;
-  display: none !important;
-  border: 0 !important;
-  width: 0 !important;
-  height: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
+#rp-root .cs-plaque::before, #rp-root .cs-plaque::after,
+#rp-root .cs-plaque-head::before, #rp-root .cs-plaque-head::after,
+#rp-root [class*="cs-ladder"]::before, #rp-root [class*="cs-ladder"]::after,
+#rp-root [data-ladder-step]::before, #rp-root [data-ladder-step]::after,
+#rp-root .arkan-head::before, #rp-root .arkan-head::after {
+  content: none !important; display: none !important; width: 0 !important; height: 0 !important;
+  border: none !important; background: none !important; transform: none !important;
 }
-#rp-root .cs-plaque-head { display: block !important; gap: 0 !important; }
+#rp-root .cs-plaque-head, #rp-root .arkan-head { display: block !important; gap: 0 !important; }
 #rp-root .cs-plaque {
-  border-radius: 16px;
-  border: 1px solid rgba(201,162,39,0.26);
-  background: rgba(8,22,18,0.55);
-  padding: 1rem 1.05rem;
-  margin: 0.75rem 0;
-  box-shadow: inset 0 1px 0 rgba(201,162,39,0.1), 0 6px 22px rgba(0,0,0,0.2);
+  border-radius: 16px; border: 1px solid rgba(201,162,39,0.26);
+  background: rgba(8,22,18,0.55); padding: 1rem 1.05rem; margin: 0.75rem 0;
 }
 #rp-root h2 {
   display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
   margin: 0 0 0.3rem !important; font-size: 1.12rem; color: #e8d9a8;
 }
 #rp-root h2 .nuros-icon.rp-h-ico {
-  width: 1.3rem; height: 1.3rem; color: #c9a84c;
-  background-color: currentColor;
+  width: 1.3rem; height: 1.3rem; color: #c9a84c; background-color: currentColor;
   -webkit-mask-size: contain; mask-size: contain;
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
 }
-
-/* Pills OFF — dropdown only */
-#rp-root #rp-cmd-lib,
-#rp-root #rp-sam-lib,
-#rp-root #rp-verse-lib,
-#cs-mount #rp-cmd-lib,
-#cs-mount #rp-sam-lib,
-#cs-mount #rp-verse-lib {
-  display: none !important;
-  visibility: hidden !important;
-  height: 0 !important;
-  max-height: 0 !important;
-  overflow: hidden !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
+#rp-root #rp-cmd-lib, #rp-root #rp-sam-lib, #rp-root #rp-verse-lib,
+#rp-root #rp-cmd-lib button, #rp-root #rp-sam-lib button, #rp-root #rp-verse-lib button {
+  display: none !important; visibility: hidden !important; height: 0 !important;
+  overflow: hidden !important; pointer-events: none !important; margin: 0 !important; padding: 0 !important;
 }
-#rp-root #rp-cmd-lib button,
-#rp-root #rp-sam-lib button,
-#rp-root #rp-verse-lib button,
-#cs-mount #rp-cmd-lib button,
-#cs-mount #rp-sam-lib button,
-#cs-mount #rp-verse-lib button,
-.rp-lib-tools {
-  display: none !important;
-}
-
-.rp-ref-dd {
+#rp-root .rp-ref-dd {
+  position: relative; z-index: 30; pointer-events: auto; isolation: isolate;
   display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
-  margin: 0.5rem 0 0.65rem; padding: 0.45rem 0.55rem;
-  border-radius: 12px; border: 1px solid rgba(201,162,39,0.22);
-  background: rgba(0,0,0,0.2);
+  margin: 0.5rem 0 0.65rem; padding: 0.5rem 0.6rem; border-radius: 12px;
+  border: 1px solid rgba(201,162,39,0.28); background: rgba(0,0,0,0.28);
 }
-.rp-ref-dd label { font-size: 0.78rem; color: #c9a84c; }
-.rp-ref-dd select {
-  flex: 1 1 12rem; min-width: 10rem; max-width: 100%;
-  border-radius: 10px; border: 1px solid rgba(201,162,39,0.35);
-  background: rgba(12,32,26,0.95); color: #e8f0ea;
-  padding: 0.45rem 0.55rem; font-size: 0.88rem;
-  font-variant-numeric: tabular-nums;
+#rp-root .rp-ref-dd select {
+  pointer-events: auto !important; touch-action: manipulation !important;
+  -webkit-appearance: menulist !important; appearance: menulist !important;
+  position: relative; z-index: 31; flex: 1 1 12rem; min-width: 10rem; min-height: 44px;
+  border-radius: 10px; border: 1px solid rgba(201,162,39,0.4);
+  background: rgba(12,32,26,0.98); color: #e8f0ea; padding: 0.5rem 0.65rem; font-size: 0.9rem;
 }
 #rp-root .rp-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 #rp-root .rp-btn {
   border-radius: 10px; border: 1px solid rgba(201,162,39,0.35);
-  background: rgba(26,107,69,0.28); color: #e8f0ea;
-  padding: 0.4rem 0.7rem; font-size: 0.82rem; cursor: pointer; text-decoration: none;
+  background: rgba(26,107,69,0.28); color: #e8f0ea; padding: 0.4rem 0.7rem;
+  font-size: 0.82rem; cursor: pointer; text-decoration: none;
 }
-#rp-root .rp-btn.soft { background: rgba(0,0,0,0.22); }
 </style>
 
 </head>
@@ -3702,13 +3664,14 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 
 
 
+
+
+
 <script id="rp-ref-dropdown-v1">
-/*! Reminder reference dropdowns only · pills stay in DOM for engine but hidden
- * aria-label + aria-labelledby · educational only — not a fatwa
- */
+/*! Reminder dropdown-only · shell-safe taps · aria · not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__RP_REF_DD_V1__) return; w.__RP_REF_DD_V1__ = true;
+  if (w.__RP_REF_DD_V2__) return; w.__RP_REF_DD_V2__ = true;
 
   var MAP = [
     { lib: "rp-cmd-lib", label: "Choose āyah reference", aria: "Command library: choose Qur’an āyah reference" },
@@ -3760,6 +3723,11 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
         '<select id="'+wrapId+'-sel" aria-label="'+ariaLabel+'" aria-labelledby="'+wrapId+'-lbl"></select>';
       lib.parentNode.insertBefore(wrap, lib);
       var sel = wrap.querySelector("select");
+      /* prevent shell capture */
+      ["pointerdown","mousedown","touchstart","click"].forEach(function(evName){
+        sel.addEventListener(evName, function(e){ e.stopPropagation(); }, true);
+        wrap.addEventListener(evName, function(e){ e.stopPropagation(); }, true);
+      });
       sel.addEventListener("change", function(){
         var i = parseInt(sel.value, 10);
         var btns = lib.querySelectorAll("button");
@@ -3770,17 +3738,17 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
         hideLib(lib);
       });
     }
-    var sel = wrap.querySelector("select");
-    syncSelect(lib, sel);
+    syncSelect(lib, wrap.querySelector("select"));
     if (w.MutationObserver && !lib.__ddObs) {
-      lib.__ddObs = new MutationObserver(function(){ syncSelect(lib, sel); hideLib(lib); });
+      lib.__ddObs = new MutationObserver(function(){
+        syncSelect(lib, wrap.querySelector("select"));
+        hideLib(lib);
+      });
       lib.__ddObs.observe(lib, { childList: true, subtree: true });
     }
   }
 
-  function boot(){
-    MAP.forEach(function(m){ wire(m.lib, m.label, m.aria); });
-  }
+  function boot(){ MAP.forEach(function(m){ wire(m.lib, m.label, m.aria); }); }
   function onMount(ev){
     try {
       var tab = (ev && ev.detail && ev.detail.tab) || "";
