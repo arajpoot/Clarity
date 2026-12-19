@@ -1177,6 +1177,114 @@ main a.rp-btn, #reminder-main a.rp-btn {
 }
 </style>
 
+
+<style id="rm-html5-sem-topo-v1">
+/* Reminder · HTML5 + GOV-SEM-TOPO-1 · hard Islamic topography · educational only — not a fatwa */
+:root {
+  color-scheme: dark light;
+  --rm-topo-gold: rgba(201, 162, 39, 0.55);
+  --rm-topo-gold-soft: rgba(201, 162, 39, 0.22);
+  --rm-topo-ink: #e8f0ea;
+  --rm-topo-muted: rgba(200, 218, 208, 0.82);
+  --rm-topo-field: rgba(8, 28, 22, 0.92);
+  --rm-topo-field-2: rgba(12, 40, 32, 0.88);
+  --rm-topo-edge: rgba(201, 162, 39, 0.35);
+}
+html { scroll-behavior: smooth; }
+#reminder-main, main[data-gov-clause="GOV-SEM-TOPO-1"] {
+  scroll-margin-top: 4.5rem;
+}
+#reminder-main section.cs-plaque,
+#reminder-main section[id],
+#rp-root section.cs-plaque {
+  scroll-margin-top: 5rem;
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--rm-topo-edge);
+  background:
+    linear-gradient(165deg, var(--rm-topo-field) 0%, var(--rm-topo-field-2) 100%);
+  box-shadow:
+    0 0 0 1px rgba(201,162,39,0.08) inset,
+    0 12px 28px rgba(0,0,0,0.28);
+  overflow: hidden;
+}
+/* Hard Islamic geometry — corner brackets + faint star lattice */
+#reminder-main section.cs-plaque::before,
+#reminder-main #tafseer-studio-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(var(--rm-topo-gold-soft), var(--rm-topo-gold-soft)),
+    linear-gradient(var(--rm-topo-gold-soft), var(--rm-topo-gold-soft)),
+    linear-gradient(var(--rm-topo-gold-soft), var(--rm-topo-gold-soft)),
+    linear-gradient(var(--rm-topo-gold-soft), var(--rm-topo-gold-soft)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L28 16H40L30 24L34 36L24 28L14 36L18 24L8 16H20Z' fill='none' stroke='%23c9a227' stroke-opacity='0.14' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  background-size: 18px 2px, 2px 18px, 18px 2px, 2px 18px, 48px 48px;
+  background-position: 10px 10px, 10px 10px, calc(100% - 10px) calc(100% - 10px), calc(100% - 10px) calc(100% - 10px), 0 0;
+}
+#reminder-main section.cs-plaque > *,
+#reminder-main #tafseer-studio-card > * {
+  position: relative;
+  z-index: 1;
+}
+/* Embossed plaque head */
+#reminder-main .cs-plaque-head,
+#reminder-main .arkan-head,
+#reminder-main .ts-head {
+  border-bottom: 1px solid var(--rm-topo-gold-soft);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+#reminder-main h2 {
+  color: #f0e6c8;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+}
+#reminder-main .rp-sec-num {
+  color: #c9a227;
+  font-variant-numeric: tabular-nums;
+}
+/* Arabic bands */
+#reminder-main .arabic,
+#reminder-main [lang="ar"],
+#reminder-main .ts-ayah,
+#reminder-main .rp-ar {
+  font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
+  line-height: 1.9;
+  color: #f3f7f4;
+}
+/* Nav / TOC */
+#reminder-main nav,
+.rm-toc-pop-btn {
+  border-color: var(--rm-topo-edge) !important;
+}
+footer[role="contentinfo"],
+#reminder-main ~ footer,
+footer.cs-tab-foot {
+  border-top: 1px solid var(--rm-topo-gold-soft);
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+  color: var(--rm-topo-muted);
+  font-size: 0.82rem;
+}
+/* Focus visible — a11y HTML5 */
+#reminder-main a:focus-visible,
+#reminder-main button:focus-visible,
+#reminder-main select:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+}
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+
 </head>
 <body data-gov-sem-topo="1" class="cs-rich-tab" data-cs-tab="reminder" data-peak-inline="1">
 
@@ -1210,7 +1318,7 @@ main a.rp-btn, #reminder-main a.rp-btn {
 })(document);
 </script>
 
-<main role="main" id="reminder-main" class="cs-tab-main" data-cs-tab-body data-gov-clause="GOV-SEM-TOPO-1">
+<main role="main" id="reminder-main" class="cs-tab-main" data-cs-tab-body data-gov-clause="GOV-SEM-TOPO-1" data-islamic-topo="hard" data-sem-topo="GOV-SEM-TOPO-1">
 
 <nav class="rm-deep-nav" id="rm-deep-nav" aria-label="Reminder deep-learning shelves">
   <button type="button" class="rm-toc-pop-btn" popovertarget="rm-toc-popover" aria-haspopup="true">Shelves menu</button>
