@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-MOUNT-BRIDGE-20261218" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-REMINDER-SEVER-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <!-- §C1 ISLANDS SAFE1 · tags + isolation only · NO contain on fixed chrome · NO MO loop
   Owner engines preserved · educational only — not a fatwa
@@ -1124,35 +1124,16 @@ a:focus-visible, button:focus-visible {
 </script>
 
 
+
 <script id="cs-mount-script-bridge-v1">
-/*! Shell mount bridge · repair disconnect · Reminder self-contained + other tabs plugged
- * GOV-S1 · GOV-ENG-OWN-1 · educational only — not a fatwa
- *
- * Problem: mountTab re-injects body inline scripts only; external src skipped;
- * remount hits "already defined" guards without re-wiring new DOM.
- * Fix: after clarity:tab-mounted, load allowlisted src once + force boot APIs on new root.
- */
+/*! Shell mount bridge · Reminder mount-only · NO shell engine boot · GOV-ENG-OWN-1 · educational only — not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__CS_MOUNT_SCRIPT_BRIDGE_V1__) return;
-  w.__CS_MOUNT_SCRIPT_BRIDGE_V1__ = "20261218";
+  if (w.__CS_MOUNT_SCRIPT_BRIDGE_V1__ === "20261219SEV") return;
+  w.__CS_MOUNT_SCRIPT_BRIDGE_V1__ = "20261219SEV";
 
   var loadedSrc = Object.create(null);
-
-  /* Reminder is self-contained — only load these if missing */
-  var REMINDER_SRC_ALLOW = [
-    /* empty: peak/tafseer/commands are inline in tab body */
-  ];
-
-  /* Other tabs may need shell-side src maps later */
-  var TAB_SRC = {
-    reminder: REMINDER_SRC_ALLOW,
-    action: [],
-    reflection: [],
-    notes: [],
-    about: [],
-    reality: []
-  };
+  var TAB_SRC = { reminder: [], action: [], reflection: [], notes: [], about: [], reality: [] };
 
   function loadSrc(src){
     if (!src || loadedSrc[src]) return Promise.resolve(src);
@@ -1168,41 +1149,16 @@ a:focus-visible, button:focus-visible {
   }
 
   function bootReminder(root){
-    /* Province boots — shell does not paint plaques */
-    var boots = [
-      "ClarityReminderPeakR3",
-      "ClarityReminderCommands",
-      "ClarityReminderAllPills",
-      "ClarityReminderRootFix",
-      "ClarityTafseerSelf",
-      "ClarityReminderEngines"
-    ];
-    boots.forEach(function(name){
-      try {
-        var api = w[name];
-        if (!api) return;
-        if (typeof api.boot === "function") api.boot();
-        else if (typeof api.paintAll === "function") api.paintAll();
-        else if (typeof api.wire === "function") api.wire();
-      } catch (e) {}
-    });
-    /* Clear one-shot DOM wired flags so direct binders re-attach to new nodes */
     try {
-      var scope = root || d.getElementById("cs-mount") || d;
-      scope.querySelectorAll("[data-rm-wired], [data-cmd-direct], [data-all-pills], [data-ts-self]").forEach(function(n){
-        n.removeAttribute("data-rm-wired");
-        n.removeAttribute("data-cmd-direct");
-        n.removeAttribute("data-all-pills");
-        n.removeAttribute("data-ts-self");
-      });
-      /* second pass after attribute clear */
-      boots.forEach(function(name){
-        try {
-          var api = w[name];
-          if (api && typeof api.boot === "function") api.boot();
-        } catch (e2) {}
-      });
-    } catch (e3) {}
+      w.__REMINDER_SHELL_UNPLUGGED__ = true;
+      w.__REMINDER_TAB_OWNS_PLAQUES__ = true;
+      var mount = d.getElementById("cs-mount");
+      if (mount) {
+        mount.setAttribute("data-reminder-mode", "mount-only");
+        mount.setAttribute("data-shell-engines", "off");
+      }
+    } catch(e) {}
+    return false;
   }
 
   function onMounted(ev){
@@ -1227,15 +1183,18 @@ a:focus-visible, button:focus-visible {
         w.__REMINDER_SHELL_UNPLUGGED__ = false;
       }
     }
+    try {
+      if (d.body) {
+        d.body.setAttribute("data-active-tab", tab);
+        d.body.setAttribute("data-cs-tab", tab);
+      }
+    } catch(e) {}
 
     var list = TAB_SRC[tab] || [];
     Promise.all(list.map(loadSrc)).then(function(){
       if (tab === "reminder") {
-        setTimeout(function(){ bootReminder(root); }, 30);
-        setTimeout(function(){ bootReminder(root); }, 200);
-        setTimeout(function(){ bootReminder(root); }, 600);
+        bootReminder(root);
       } else {
-        /* other tabs: leave existing shell plugs; optional light boot */
         try {
           if (w.ClarityTabEngines && typeof w.ClarityTabEngines.boot === "function") {
             w.ClarityTabEngines.boot();
@@ -1251,37 +1210,143 @@ a:focus-visible, button:focus-visible {
   w.ClarityMountBridge = {
     bootReminder: bootReminder,
     loadSrc: loadSrc,
-    version: "20261218"
+    version: "20261219SEV"
   };
+})(window, document);
+</script>
+
+
+
+<script id="cs-reminder-sever-v2">
+/*! Reminder province · shell mount-only · sever residual fighters · educational only — not a fatwa */
+(function(w,d){
+  "use strict";
+  if (w.__CS_REMINDER_SEVER_V2__) return;
+  w.__CS_REMINDER_SEVER_V2__ = "20261219";
+
+  function onTab(ev){
+    var tab = "";
+    try { tab = String((ev && ev.detail && ev.detail.tab) || "").toLowerCase(); } catch(e) {}
+    if (tab === "reminder") {
+      w.__REMINDER_SHELL_UNPLUGGED__ = true;
+      w.__REMINDER_TAB_OWNS_PLAQUES__ = true;
+      w.__SKIP_SHELL_REMINDER_BOOT__ = true;
+      var mount = d.getElementById("cs-mount");
+      if (mount) {
+        mount.setAttribute("data-reminder-mode", "mount-only");
+        mount.setAttribute("data-shell-engines", "off");
+      }
+    }
+  }
+
+  d.addEventListener("clarity:tab-mounted", onTab);
+  d.addEventListener("clarity:tab-change", onTab);
+
+  function wrapBridge(){
+    try {
+      if (!w.ClarityMountBridge) return;
+      w.ClarityMountBridge.bootReminder = function(){
+        w.__REMINDER_SHELL_UNPLUGGED__ = true;
+        return false;
+      };
+      w.ClarityMountBridge.version = "20261219SEV";
+    } catch(e) {}
+  }
+  wrapBridge();
+  setTimeout(wrapBridge, 100);
+  setTimeout(wrapBridge, 500);
+
+  d.addEventListener("click", function(ev){
+    var btn = ev.target && ev.target.closest && ev.target.closest("[data-rail-tab]");
+    if (!btn) return;
+    var tab = (btn.getAttribute("data-rail-tab") || "").toLowerCase();
+    if (!tab) return;
+    try { sessionStorage.setItem("clarity_companion_tab_sess_v1", tab); } catch(e) {}
+    try { localStorage.setItem("clarity_companion_tab_v1", tab); } catch(e2) {}
+    try {
+      if (d.body) {
+        d.body.setAttribute("data-active-tab", tab);
+        d.body.setAttribute("data-cs-tab", tab);
+      }
+    } catch(e3) {}
+  }, true);
 })(window, document);
 </script>
 
 </head>
 
-<script>
-/* SOS recovery: if mount empty after 3s, force reminder fetch once */
+
+<script id="cs-sos-recover-v2">
+/*! SOS recover · preferred tab only · never force Reminder · educational only — not a fatwa */
 (function(w,d){
+  "use strict";
+  if (w.__CS_SOS_RECOVER_V2__) return;
+  w.__CS_SOS_RECOVER_V2__ = "20261219";
+  var TABS = {reminder:1,reality:1,reflection:1,action:1,notes:1,about:1};
+  function preferred(){
+    try {
+      if (w.ClarityCompanionShell && typeof w.ClarityCompanionShell.getTab === "function") {
+        var t = w.ClarityCompanionShell.getTab();
+        if (t && TABS[t]) return t;
+      }
+    } catch(e) {}
+    try {
+      var u = new URL(w.location.href);
+      var q = (u.searchParams.get("tab") || "").toLowerCase();
+      if (TABS[q]) return q;
+    } catch(e2) {}
+    try {
+      var hsh = (w.location.hash || "").replace(/^#/, "").toLowerCase().split("?")[0];
+      if (TABS[hsh]) return hsh;
+    } catch(e3) {}
+    try {
+      var s = (sessionStorage.getItem("clarity_companion_tab_sess_v1") || "").toLowerCase();
+      if (TABS[s]) return s;
+    } catch(e4) {}
+    try {
+      var l = (localStorage.getItem("clarity_companion_tab_v1") || "").toLowerCase();
+      if (TABS[l]) return l;
+    } catch(e5) {}
+    try {
+      var b = (d.body && d.body.getAttribute("data-active-tab") || "").toLowerCase();
+      if (TABS[b]) return b;
+    } catch(e6) {}
+    return "reminder";
+  }
   function recover(){
     try{
-      var m=d.getElementById("cs-mount");
-      if(!m) return;
-      var empty=!m.textContent||m.textContent.replace(/\s+/g,"").length<40;
-      if(!empty) return;
-      if(m.getAttribute("data-sos-recover")) return;
-      m.setAttribute("data-sos-recover","1");
-      m.innerHTML='<p class="cs-mount-status">Restoring Companion…</p>';
-      fetch("/companion/tabs/reminder/",{credentials:"same-origin"}).then(function(r){return r.text()}).then(function(html){
-        var doc=new DOMParser().parseFromString(html,"text/html");
-        var body=doc.querySelector("[data-cs-tab-body], article, main, body");
-        if(body){ m.innerHTML=body.innerHTML; try{ d.dispatchEvent(new CustomEvent("clarity:tab-mounted",{detail:{tab:"reminder"}})); }catch(e){} }
-      }).catch(function(){ m.innerHTML='<p>Open <a href="/companion/tabs/reminder/">Reminder</a> directly.</p>'; });
-    }catch(e){}
+      var m = d.getElementById("cs-mount");
+      if (!m) return;
+      var empty = !m.textContent || m.textContent.replace(/\s+/g,"").length < 40;
+      if (!empty) return;
+      if (m.getAttribute("data-sos-recover")) return;
+      m.setAttribute("data-sos-recover", "1");
+      var tab = preferred();
+      m.innerHTML = '<p class="cs-mount-status">Restoring ' + tab + "…</p>";
+      try {
+        if (w.ClarityCompanionShell && typeof w.ClarityCompanionShell.mountTab === "function") {
+          w.ClarityCompanionShell.mountTab(tab);
+          return;
+        }
+      } catch(e) {}
+      fetch("/companion/tabs/" + tab + "/", {credentials:"same-origin"}).then(function(r){return r.text();}).then(function(html){
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var body = doc.querySelector("[data-cs-tab-body], main, article, body");
+        if (body) {
+          m.innerHTML = body.innerHTML;
+          try { d.dispatchEvent(new CustomEvent("clarity:tab-mounted", {detail:{tab:tab}})); } catch(e) {}
+        }
+      }).catch(function(){
+        m.innerHTML = '<p>Open <a href="/companion/tabs/' + tab + '/">' + tab + "</a> directly.</p>";
+      });
+    } catch(e) {}
   }
-  w.addEventListener("load", function(){ setTimeout(recover, 2800); });
-})(window,document);
+  w.addEventListener("load", function(){ setTimeout(recover, 3200); });
+})(window, document);
 </script>
 
-<body class="cs-shariah-quiet" data-shariah-ui="1" data-cs-tab="reminder">
+
+<body class="cs-shariah-quiet" data-shariah-ui="1" data-cs-tab="auto">
 <!-- R3I unified top chrome: logo · rooms · Day/Night/Auto -->
 <header class="cs-top-chrome" id="cs-top-chrome" role="banner" data-core-shell="top-chrome" data-authority="federal" data-shell-island="top-chrome" data-island-locked="1" data-c1-asset="1">
   <a class="cs-top-brand" href="/" title="Clarity · Port">
