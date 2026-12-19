@@ -1,0 +1,53 @@
+{
+  "id": "C1-ISLANDS",
+  "title": "Amanah Islands — named section architecture for §C1 core assets",
+  "binding": true,
+  "locked": true,
+  "pattern": "CSS contain + isolation:isolate + data-shell-island + MutationObserver sentinel",
+  "research": [
+    "CSS containment (layout/style/paint) — treat subtree as independent island",
+    "isolation:isolate — stacking context fortress without iframe cost",
+    "Avoid full Shadow DOM on fixed rail (breaks legacy owner CSS) — attribute islands instead"
+  ],
+  "islands": {
+    "top-chrome": {
+      "dom": "#cs-top-chrome",
+      "c1": "top_chrome"
+    },
+    "learning-path": {
+      "dom": "[data-core-shell=learning-path]",
+      "c1": "learning_path"
+    },
+    "mount": {
+      "dom": "#cs-mount",
+      "c1": "cs_mount_full_body"
+    },
+    "adhkar": {
+      "dom": "#cs-tab-adhkar",
+      "c1": "adhkar_cards",
+      "owners": [
+        "ux-restore",
+        "rail-glory",
+        "p4-tab-glory"
+      ]
+    },
+    "door-rail": {
+      "dom": "#clarity-door-rail",
+      "c1": "bottom_nav_rail",
+      "owners": [
+        "ux-restore",
+        "rail-glory",
+        "rail-icons",
+        "nav-polish",
+        "doors-mobile",
+        "p4-tab-glory"
+      ]
+    },
+    "help-map": {
+      "dom": "[data-rail-tab=reminder]",
+      "c1": "help_map_pill"
+    }
+  },
+  "api": "window.ClarityShellIslands.audit()",
+  "phase_rule": "Phase strippers must never remove [data-shell-island][data-island-locked=1] roots or their owner_assets"
+}
