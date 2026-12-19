@@ -10,7 +10,7 @@
 -->
 
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="viewport" content=" width=device-width, initial-scale=1"/>
 <title>Notes · Meme Studio · Clarity</title>
 <meta name="description" content="Meme Studio — on-device. Educational only — not a fatwa."/>
 <meta name="clarity-build" content="CM-NOTES-SHARED-SCENERY-V3"/>
@@ -390,7 +390,7 @@ html.beginner-mode .deep-learn { display: none !important; }
 <link rel="stylesheet" href="/companion/assets/companion-notes-directory-v1.css?v=20261208DIR1"/>
 <script src="/companion/assets/companion-notes-directory-v1.js?v=20261208DIR1" defer></script>
 </head>
-<body data-notes-seal="v1" class="cs-rich-tab notes-solo" data-notes-hygiene="v1" data-notes-repair="v1" data-notes-rich="v1" data-cs-tab="notes" data-notes-solo="1">
+<body data-tab-owned="notes" data-notes-seal="v1" class="cs-rich-tab notes-solo" data-notes-hygiene="v1" data-notes-repair="v1" data-notes-rich="v1" data-cs-tab="notes" data-notes-solo="1" data-shell-hands-off="true">
 
 <script id="cs-tab-authority-notes" data-tab-authority="1" data-contract-gap-fill="20261212G">
 /*! Tab authority · notes · contract gap fill · GOV §S1 · educational only — not a fatwa */
@@ -1196,7 +1196,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       status("Image blocked · card CSS set · try another");
       setTimeout(reassert, 200);
     };
-    img.src=url+(url.indexOf("?")>=0?"&":"?")+"nss="+Date.now();
+    img.src=url+(url.indexOf("?")>=0?"&":"?")+" nss="+Date.now();
   }
 
   function pick(kind){
@@ -1473,7 +1473,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       applyBgLayers();
       status("Scenery blocked — soft gradient");
     };
-    img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
+    img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + " cb=" + Date.now();
   }
 
   function render() {
@@ -4359,7 +4359,7 @@ try {
         done = true;
         reject(new Error("img fail"));
       };
-      img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now() + "a" + attempt;
+      img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + " cb=" + Date.now() + "a" + attempt;
       setTimeout(function () {
         if (!done) { done = true; reject(new Error("timeout")); }
       }, 8000);
@@ -6445,7 +6445,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
   }
 
   function overpass(lat,lon){
-    var body="data="+encodeURIComponent(q(lat,lon)), i=0;
+    var body=" data="+encodeURIComponent(q(lat,lon)), i=0;
     function next(){
       if(i>=OVERPASS.length) return Promise.reject(new Error("overpass-all-failed"));
       var url=OVERPASS[i++];
@@ -6887,7 +6887,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
     var opts = (item.opts || []).map(function (o) { return "<li>" + escapeHtml(o) + "</li>"; }).join("");
     /* CSS-only flip via checkbox — no script tags in export (keeps Notes HTML parser safe) */
     return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"/>" +
-      "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>" +
+      "<meta name=\"viewport\" content=\" width=device-width,initial-scale=1\"/>" +
       "<title>Clarity flip card</title><style>" +
       "body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;" +
       "font-family:system-ui,sans-serif;background:#0b1f1a;color:#e8f0ea;padding:1rem}" +
@@ -7686,7 +7686,7 @@ w.ClarityNotesVerseFetch={fetchAyah:fetchAyah,fetchRef:fetchRef,pushCanvas:pushC
       var to = setTimeout(function () { if (!done) { done = true; reject(new Error("t")); } }, 10000);
       img.onload = function () { if (done) return; done = true; clearTimeout(to); resolve(img); };
       img.onerror = function () { if (done) return; done = true; clearTimeout(to); reject(new Error("e")); };
-      img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
+      img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + " cb=" + Date.now();
     });
   }
 
