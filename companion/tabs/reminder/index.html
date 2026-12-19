@@ -813,26 +813,90 @@ section.cs-plaque{margin-bottom:.65rem}
 </style>
 
 
-<style id="rp-sleek-deep-v1">
-/* Reminder deep-learning focus · no ladder shelf chrome · educational only — not a fatwa */
+
+
+
+<style id="rp-islamic-topo-sleek-v1">
+/* Reminder · Islamic topography + sleek deep-learning UI
+ * Educational only — not a fatwa · GOV-20261218
+ */
+
+/* —— Kill residual ladder chrome (diamond, dual icons, shelf rail) —— */
 #rp-root .rp-chip,
 #rp-root .rp-path-align,
 #rp-root .rp-sec-kicker,
 #rp-root .cs-ico,
 #rp-root .rp-ladder-badge,
-#rp-root .cs-ladder-label {
+#rp-root .cs-ladder-label { display: none !important; }
+
+#rp-root .cs-plaque::before,
+#rp-root .cs-plaque::after,
+#rp-root .cs-plaque-head::before,
+#rp-root .cs-plaque-head::after,
+#rp-root [class*="cs-ladder"]::before,
+#rp-root [class*="cs-ladder"]::after {
+  content: none !important;
   display: none !important;
+  background: none !important;
+  border: none !important;
+  width: 0 !important; height: 0 !important;
+  box-shadow: none !important;
 }
+
+#rp-root .cs-plaque {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid rgba(201, 162, 39, 0.28);
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(201,162,39,0.07), transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, rgba(26,107,69,0.12), transparent 50%),
+    rgba(8, 22, 18, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(201,162,39,0.12),
+    0 8px 28px rgba(0,0,0,0.22);
+  padding: 1.05rem 1.1rem 1.15rem;
+  margin: 0.85rem 0;
+  overflow: hidden;
+}
+
+/* Geometric corner marks (Islamic topo, not figurative) */
+#rp-root .cs-plaque::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  top: 10px; left: 10px;
+  width: 14px; height: 14px;
+  border-top: 1.5px solid rgba(201,162,39,0.45);
+  border-left: 1.5px solid rgba(201,162,39,0.45);
+  border-radius: 2px 0 0 0;
+  pointer-events: none;
+  z-index: 1;
+}
+#rp-root .cs-plaque::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  bottom: 10px; right: 10px;
+  width: 14px; height: 14px;
+  border-bottom: 1.5px solid rgba(201,162,39,0.35);
+  border-right: 1.5px solid rgba(201,162,39,0.35);
+  border-radius: 0 0 2px 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
 #rp-root h2 {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   flex-wrap: wrap;
-  font-size: 1.15rem;
-  letter-spacing: 0.01em;
+  margin: 0 0 0.35rem;
+  font-size: 1.12rem;
+  line-height: 1.35;
+  color: #e8d9a8;
 }
 #rp-root h2 .nuros-icon.rp-h-ico {
-  width: 1.4rem; height: 1.4rem;
+  width: 1.35rem; height: 1.35rem;
   color: #c9a84c;
   background-color: currentColor;
   -webkit-mask-size: contain; mask-size: contain;
@@ -840,17 +904,131 @@ section.cs-plaque{margin-bottom:.65rem}
   -webkit-mask-position: center; mask-position: center;
   flex-shrink: 0;
 }
+/* single icon only — hide duplicate decorative glyphs inside h2 */
+#rp-root h2 > span:not(.nuros-icon):not(.rp-sec-num) {
+  /* keep text nodes via parent */
+}
 #rp-root h2 .rp-sec-num {
   font-variant-numeric: tabular-nums;
-  opacity: 0.8;
+  opacity: 0.75;
   font-weight: 600;
+  font-size: 0.95em;
 }
-#rp-root .cs-plaque {
-  border-radius: 16px;
-  padding: 1rem 1.05rem 1.1rem;
+
+#rp-root .lead { font-size: 0.9rem; opacity: 0.88; margin: 0.2rem 0 0.45rem; }
+#rp-root .rp-meta { font-size: 0.82rem; opacity: 0.9; }
+
+/* —— Verse / command library pills: managed rail —— */
+#rp-root [id$="-lib"],
+#rp-root #rp-cmd-lib,
+#rp-root #rp-sam-lib,
+#rp-root #rp-verse-lib,
+#rp-root .rp-lib {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-height: 5.6rem; /* ~2 rows */
+  overflow: hidden;
+  padding: 0.35rem 0.15rem 0.5rem;
+  margin: 0.35rem 0 0.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201,162,39,0.18);
+  background: rgba(0,0,0,0.18);
+  transition: max-height 0.25s ease;
 }
-#rp-root .cs-plaque-head { margin-bottom: 0.55rem; }
-#rp-root .lead { opacity: 0.9; font-size: 0.92rem; }
+#rp-root [id$="-lib"].is-expanded,
+#rp-root #rp-cmd-lib.is-expanded,
+#rp-root #rp-sam-lib.is-expanded,
+#rp-root #rp-verse-lib.is-expanded {
+  max-height: 22rem;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#rp-root [id$="-lib"] button,
+#rp-root #rp-cmd-lib button,
+#rp-root #rp-sam-lib button,
+#rp-root #rp-verse-lib button {
+  border: 1px solid rgba(201,162,39,0.28);
+  background: rgba(26,107,69,0.22);
+  color: #dceee3;
+  border-radius: 999px;
+  padding: 0.28rem 0.55rem;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  cursor: pointer;
+  min-height: 1.7rem;
+}
+#rp-root [id$="-lib"] button:hover,
+#rp-root #rp-cmd-lib button:hover {
+  border-color: rgba(201,162,39,0.55);
+  background: rgba(26,107,69,0.38);
+}
+#rp-root [id$="-lib"] button.is-active,
+#rp-root #rp-cmd-lib button.is-active {
+  background: #1a6b45;
+  border-color: #c9a84c;
+  color: #fff;
+}
+
+.rp-lib-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0 0 0.45rem;
+}
+.rp-lib-tools input[type="search"] {
+  flex: 1 1 8rem;
+  min-width: 7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201,162,39,0.3);
+  background: rgba(0,0,0,0.25);
+  color: #e8f0ea;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.82rem;
+}
+.rp-lib-tools button {
+  border-radius: 10px;
+  border: 1px solid rgba(201,162,39,0.35);
+  background: rgba(13,79,60,0.35);
+  color: #e8d9a8;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+#rp-root .rp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+#rp-root .rp-btn {
+  border-radius: 11px;
+  border: 1px solid rgba(201,162,39,0.35);
+  background: rgba(26,107,69,0.28);
+  color: #e8f0ea;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+#rp-root .rp-btn.soft { background: rgba(0,0,0,0.2); }
+#rp-root .rp-btn:hover { border-color: #c9a84c; }
+
+/* Arabic block calm */
+#rp-root [dir="rtl"],
+#rp-root .rp-ar,
+#rp-root #rp-cmd-ar,
+#rp-root #rp-verse-ar,
+#rp-root #rp-sam-ar {
+  font-size: 1.35rem;
+  line-height: 1.95;
+  color: #f0e6c8;
+  margin: 0.55rem 0;
+}
 </style>
 
 </head>
@@ -3629,6 +3807,85 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 <p class="rp-disc">Educational only — not a fatwa. Verify on <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a> / <a href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a>.</p>
 </div><!-- /#rp-root -->
 <!-- peak engine inlined for self-containment · educational only — not a fatwa -->
+
+<script id="rp-verse-pill-manager-v1">
+/*! Reminder verse/command library pill manager
+ * Search + collapse/expand · educational only — not a fatwa
+ */
+(function(w,d){
+  "use strict";
+  if (w.__RP_PILL_MGR_V1__) return; w.__RP_PILL_MGR_V1__ = true;
+
+  var LIBS = ["rp-cmd-lib","rp-sam-lib","rp-verse-lib","rp-name-links"];
+
+  function toolsFor(lib){
+    if (!lib || lib.getAttribute("data-pill-tools")==="1") return;
+    lib.setAttribute("data-pill-tools","1");
+    var bar = d.createElement("div");
+    bar.className = "rp-lib-tools";
+    bar.innerHTML =
+      '<input type="search" placeholder="Filter refs…" aria-label="Filter reference pills"/>' +
+      '<button type="button" data-act="expand">Show all</button>' +
+      '<button type="button" data-act="collapse">Compact</button>';
+    lib.parentNode.insertBefore(bar, lib);
+    var input = bar.querySelector("input");
+    bar.addEventListener("click", function(ev){
+      var t = ev.target;
+      if (!t || t.tagName !== "BUTTON") return;
+      var act = t.getAttribute("data-act");
+      if (act === "expand") lib.classList.add("is-expanded");
+      if (act === "collapse") { lib.classList.remove("is-expanded"); if(input) input.value=""; filter(lib,""); }
+    });
+    if (input) {
+      input.addEventListener("input", function(){
+        filter(lib, input.value || "");
+        if ((input.value||"").trim()) lib.classList.add("is-expanded");
+      });
+    }
+  }
+
+  function filter(lib, q){
+    q = String(q||"").trim().toLowerCase();
+    lib.querySelectorAll("button").forEach(function(b){
+      var t = (b.textContent||"").toLowerCase();
+      var show = !q || t.indexOf(q) !== -1;
+      b.style.display = show ? "" : "none";
+    });
+  }
+
+  function markActive(lib){
+    /* optional: first button */
+  }
+
+  function boot(){
+    LIBS.forEach(function(id){
+      var lib = d.getElementById(id);
+      if (!lib) return;
+      toolsFor(lib);
+      // observe late paint from peak-r3
+      if (w.MutationObserver && !lib.__pillObs) {
+        lib.__pillObs = new MutationObserver(function(){ toolsFor(lib); });
+        lib.__pillObs.observe(lib, { childList: true });
+      }
+    });
+  }
+
+  function onMount(ev){
+    try {
+      var tab = (ev && ev.detail && ev.detail.tab) || "";
+      if (tab && String(tab).toLowerCase() !== "reminder") return;
+    } catch(e) {}
+    setTimeout(boot, 40);
+    setTimeout(boot, 400);
+    setTimeout(boot, 1200);
+  }
+
+  d.addEventListener("clarity:tab-mounted", onMount);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(boot,100); });
+  else setTimeout(boot,100);
+})(window,document);
+</script>
+
 <script id="companion-reminder-peak-r3-inline">
 
 
@@ -5185,6 +5442,7 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 </footer>
 </main>
 <!-- calm: deduped cloudflare beacon -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
