@@ -607,10 +607,9 @@ section .edu-chip ~ .edu-chip{opacity:.75}
 #rp-seerah-lecture .lecture-frame{max-height:220px}
 section.cs-plaque{margin-bottom:.65rem}
 </style>
+<!-- E1 removed tafseer-studio-v1.js · self-contained -->
+<!-- E1 removed tafseer-studio-owner-v1.js · replaced DOM · self-contained -->
 
-
-<script src="/companion/assets/tafseer-studio-v1.js?v=20261130R3R" defer></script>
-<script src="/companion/assets/tafseer-studio-owner-v1.js?v=20261130R3R" defer></script>
 <script src="/companion/assets/companion-asma-enrich-v1.js?v=20261201ASMA3" defer></script>
 
 
@@ -1142,6 +1141,39 @@ main a.rp-btn, #reminder-main a.rp-btn {
 #tafseer-studio-card .ts-rad {
   /* keep accessible but visually managed by existing CSS */
   pointer-events: auto !important;
+}
+</style>
+
+
+<style id="rm-tafseer-full-css-v1">
+#tafseer-studio-card .ts-btn,
+#tafseer-studio-card .ts-chip {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  z-index: 5;
+  position: relative;
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,0.5) !important;
+  background: linear-gradient(180deg, rgba(31,122,80,0.75), rgba(18,72,52,0.92)) !important;
+  color: #f5faf6 !important;
+  font-weight: 600 !important;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none !important;
+}
+#tafseer-studio-card .ts-bank {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0;
+}
+#tafseer-studio-card .ts-css-labs label {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+/* radios stay visually hidden but labels activate them */
+#tafseer-studio-card .ts-css-tabs > input.ts-rad {
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
 }
 </style>
 
@@ -1779,6 +1811,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
         <li>Open tafsir.app for a short classical note on this āyah.</li>
       </ol>
     </div>
+    <div class="ts-bank" id="ts-quick-bank" aria-label="Quick āyah picks"><button type="button" class="ts-chip" data-ts-ref="1:5">1:5</button><button type="button" class="ts-chip" data-ts-ref="2:255">2:255</button><button type="button" class="ts-chip" data-ts-ref="112:1">112:1</button><button type="button" class="ts-chip" data-ts-ref="94:5">94:5</button><button type="button" class="ts-chip" data-ts-ref="2:152">2:152</button></div>
     <div class="ts-actions">
       <button type="button" class="ts-btn primary" id="live-tafsir-new" data-ts-act="new-live">New ayah</button>
       <button type="button" class="ts-btn" id="ts-live-today" data-ts-act="today-live">Today’s ayah</button>
@@ -1821,8 +1854,8 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
       </label>
     </div>
     <div class="ts-actions">
-      <button type="button" class="ts-btn primary" id="ts-save-notes">Save notes on this device</button>
-      <button type="button" class="ts-btn" id="ts-clear-notes">Clear</button>
+      <button type="button" class="ts-btn primary" id="ts-save-notes" data-ts-act="save-notes">Save notes on this device</button>
+      <button type="button" class="ts-btn" id="ts-clear-notes" data-ts-act="clear-notes">Clear</button>
     </div>
     <p class="disc" id="ts-notes-status">Notes stay in localStorage on this device unless you export them.</p></div>
 <div class="ts-css-panel" id="ts-panel-teacher" role="tabpanel"><p class="ts-kicker">Teacher shelf · educational only — not a fatwa</p>
@@ -6323,12 +6356,15 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 </script>
 
 
+
+
+
 <script id="rm-tafseer-studio-self-v1">
-/*! Tafsīr studio self-contained · data-ts-act + CSS radio tabs · not a fatwa */
+/*! Tafsīr studio FULL self-contained · no external owner · GOV isolation · not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__RM_TAFSEER_SELF_V1__) return;
-  w.__RM_TAFSEER_SELF_V1__ = true;
+  if (w.__RM_TAFSEER_SELF_V1__ === "full") return;
+  w.__RM_TAFSEER_SELF_V1__ = "full";
 
   var LIVE_POOL = ["1:5","2:152","2:153","2:186","2:255","3:8","3:26","3:173","13:28","14:7","16:98","17:80","18:10","20:25","21:87","23:97","25:74","33:41","39:53","59:22","94:5","112:1"];
   var PATH = ["1:1","1:5","2:152","2:153","2:186","13:28","14:7","17:80","18:10","20:25","39:53","94:5","112:1","2:255"];
@@ -6351,44 +6387,43 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     "2:153":"When stressed, pray on time and hold your tongue from complaint once.",
     "18:10":"Make one short duʿāʾ for right guidance in a current affair.",
     "39:53":"Replace one despairing thought with istighfār and hope.",
-    "94:5":"Name one hardship and recall that ease is with it — then take one small step."
+    "94:5":"Name one hardship and recall that ease is with it — then take one small step.",
+    "2:255":"Read Āyat al-Kursī once slowly after a prayer."
   };
 
   function $(id){ return d.getElementById(id); }
   function card(){ return $("tafseer-studio-card"); }
-  function daySeed(){
-    var n=new Date(); return n.getFullYear()*1000+n.getMonth()*50+n.getDate();
-  }
+  function daySeed(){ var n=new Date(); return n.getFullYear()*1000+n.getMonth()*50+n.getDate(); }
 
   function fetchAyah(ref){
     var url="https://api.alquran.cloud/v1/ayah/"+encodeURIComponent(ref)+"/editions/quran-uthmani,en.sahih";
     return fetch(url).then(function(r){ return r.json(); }).then(function(j){
-      var ar="", en="";
-      var data=j&&j.data;
-      if(Array.isArray(data)){
-        data.forEach(function(ed){
-          if(!ed) return;
-          var id=(ed.edition&&ed.edition.identifier)||"";
-          if(/uthmani/i.test(id)) ar=ed.text||ar;
-          if(/sahih/i.test(id)||(ed.edition&&ed.edition.language==="en")) en=ed.text||en;
-        });
-      }
+      var ar="", en="", data=j&&j.data;
+      if(Array.isArray(data)) data.forEach(function(ed){
+        if(!ed) return;
+        var id=(ed.edition&&ed.edition.identifier)||"";
+        if(/uthmani/i.test(id)) ar=ed.text||ar;
+        if(/sahih/i.test(id)||(ed.edition&&ed.edition.language==="en")) en=ed.text||en;
+      });
       return { key: ref, ar: ar, en: en };
     });
   }
 
-  function wireLinks(key){
+  function wireLinks(prefix, key){
     var parts=String(key).split(":");
     if(parts.length!==2) return;
     var s=parts[0], a=parts[1];
-    var full=$("tafseer-live-full"); if(full) full.href="https://quran.com/"+s+"/"+a;
-    var tf=$("tafseer-live-tafsir"); if(tf) tf.href="https://tafsir.app/"+s+"/"+a;
-    var corp=$("tafseer-live-corpus"); if(corp) corp.href="https://corpus.quran.com/wordbyword.jsp?chapter="+s+"&verse="+a;
+    var map={
+      live: ["tafseer-live-full","tafseer-live-tafsir","tafseer-live-corpus"],
+      path: ["deep-path-quran","deep-path-tafsir","deep-path-corpus"]
+    };
+    var ids=map[prefix]||[];
+    if($(ids[0])) $(ids[0]).href="https://quran.com/"+s+"/"+a;
+    if($(ids[1])) $(ids[1]).href="https://tafsir.app/"+s+"/"+a;
+    if($(ids[2])) $(ids[2]).href="https://corpus.quran.com/wordbyword.jsp?chapter="+s+"&verse="+a;
   }
 
-  function setStatus(msg){
-    var el=$("ts-live-status"); if(el) el.textContent=msg;
-  }
+  function setStatus(msg){ var el=$("ts-live-status"); if(el) el.textContent=msg; }
 
   function paintLive(key){
     key=key||LIVE_POOL[Math.abs(daySeed()+3)%LIVE_POOL.length];
@@ -6397,12 +6432,10 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
       if($("tafseer-live-ar")) $("tafseer-live-ar").textContent=a.ar||"";
       if($("tafseer-live-en")) $("tafseer-live-en").textContent=a.en||"";
       if($("tafseer-live-ref")) $("tafseer-live-ref").textContent="Qur’an "+a.key+" · educational only";
-      wireLinks(a.key);
+      wireLinks("live", a.key);
       setStatus("Online · Qur’an "+a.key+" · educational only — not a fatwa");
       w.__TS_LIVE_KEY__=a.key;
-    }).catch(function(){
-      setStatus("Offline · open Quran.com · educational only — not a fatwa");
-    });
+    }).catch(function(){ setStatus("Offline · open Quran.com · educational only — not a fatwa"); });
   }
 
   function paintPath(key){
@@ -6411,66 +6444,101 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
       if($("deep-path-ar")) $("deep-path-ar").textContent=a.ar||"";
       if($("deep-path-en")) $("deep-path-en").textContent=a.en||"";
       if($("deep-path-ref")) $("deep-path-ref").textContent="Path āyah · Qur’an "+a.key+" · educational only";
-      if($("deep-path-frame")) $("deep-path-frame").textContent=FRAMES[a.key]||FRAMES["1:5"]||"Read slowly; seek a teacher for depth.";
-      if($("deep-path-deed")) $("deep-path-deed").innerHTML="<strong>One way to act — not a ruling:</strong> "+(DEEDS[a.key]||DEEDS["1:5"]||"Act on one line with sincerity.");
+      if($("deep-path-frame")) $("deep-path-frame").textContent=FRAMES[a.key]||"Read slowly; seek a teacher for depth.";
+      if($("deep-path-deed")) $("deep-path-deed").innerHTML="<strong>One way to act — not a ruling:</strong> "+(DEEDS[a.key]||"Act on one line with sincerity.");
+      wireLinks("path", a.key);
     }).catch(function(){});
+  }
+
+  function saveNotes(){
+    try{
+      w.localStorage.setItem("clarity_ts_notes_v1", JSON.stringify({
+        k: w.__TS_LIVE_KEY__||"",
+        p1: ($("ts-prompt-1")||{}).value||"",
+        p2: ($("ts-prompt-2")||{}).value||"",
+        p3: ($("ts-prompt-3")||{}).value||"",
+        at: Date.now()
+      }));
+      if($("ts-notes-status")) $("ts-notes-status").textContent="Saved on this device · educational only — not a fatwa.";
+    }catch(e){
+      if($("ts-notes-status")) $("ts-notes-status").textContent="Could not save (storage blocked).";
+    }
+  }
+  function clearNotes(){
+    ["ts-prompt-1","ts-prompt-2","ts-prompt-3"].forEach(function(id){ if($(id)) $(id).value=""; });
+    try{ w.localStorage.removeItem("clarity_ts_notes_v1"); }catch(e){}
+    if($("ts-notes-status")) $("ts-notes-status").textContent="Cleared.";
+  }
+  function loadNotes(){
+    try{
+      var raw=w.localStorage.getItem("clarity_ts_notes_v1");
+      if(!raw) return;
+      var o=JSON.parse(raw);
+      if($("ts-prompt-1")&&o.p1!=null) $("ts-prompt-1").value=o.p1;
+      if($("ts-prompt-2")&&o.p2!=null) $("ts-prompt-2").value=o.p2;
+      if($("ts-prompt-3")&&o.p3!=null) $("ts-prompt-3").value=o.p3;
+    }catch(e){}
   }
 
   function onAct(a){
     if(a==="new-live") return paintLive(LIVE_POOL[Math.floor(Math.random()*LIVE_POOL.length)]);
     if(a==="today-live") return paintLive(LIVE_POOL[Math.abs(daySeed()+3)%LIVE_POOL.length]);
     if(a==="new-path") return paintPath(PATH[Math.floor(Math.random()*PATH.length)]);
-    return null;
+    if(a==="save-notes") return saveNotes();
+    if(a==="clear-notes") return clearNotes();
+  }
+
+  function ensureBank(){
+    var bank=$("ts-quick-bank");
+    if(!bank) return;
+    if(bank.getAttribute("data-filled")==="1") return;
+    if(!bank.children.length){
+      ["1:5","2:255","112:1","94:5","2:152"].forEach(function(k){
+        var b=d.createElement("button");
+        b.type="button"; b.className="ts-chip"; b.setAttribute("data-ts-ref",k); b.textContent=k;
+        bank.appendChild(b);
+      });
+    }
+    bank.setAttribute("data-filled","1");
+    bank.querySelectorAll("[data-ts-ref]").forEach(function(chip){
+      chip.addEventListener("click", function(ev){
+        ev.preventDefault();
+        paintLive(chip.getAttribute("data-ts-ref"));
+      });
+    });
   }
 
   function wire(){
     var root=card();
     if(!root) return false;
-    if(root.getAttribute("data-ts-self")==="1") return true;
-    root.setAttribute("data-ts-self","1");
+    if(root.getAttribute("data-ts-self")==="full") return true;
+    root.setAttribute("data-ts-self","full");
+    root.setAttribute("data-upgrade-isolate","1");
 
-    /* ID-based buttons (legacy HTML) */
     [
       ["live-tafsir-new","new-live"],
       ["ts-live-today","today-live"],
-      ["deep-path-new","new-path"]
+      ["deep-path-new","new-path"],
+      ["ts-save-notes","save-notes"],
+      ["ts-clear-notes","clear-notes"]
     ].forEach(function(pair){
       var el=$(pair[0]);
       if(!el) return;
       el.setAttribute("data-ts-act", pair[1]);
-      el.classList.add("rm-pill-live","ts-btn");
       el.addEventListener("click", function(ev){
         ev.preventDefault();
-        ev.stopPropagation();
         onAct(pair[1]);
       }, false);
     });
 
-    /* Delegation for data-ts-act */
     root.addEventListener("click", function(ev){
       var t=ev.target&&ev.target.closest&&ev.target.closest("[data-ts-act]");
       if(!t||!root.contains(t)) return;
-      var a=t.getAttribute("data-ts-act");
-      if(!a) return;
-      ev.preventDefault();
-      onAct(a);
+      onAct(t.getAttribute("data-ts-act"));
     }, false);
 
-    /* Quick ref chips inside studio if any */
-    root.querySelectorAll("[data-ts-ref]").forEach(function(chip){
-      chip.addEventListener("click", function(ev){
-        ev.preventDefault();
-        var ref=chip.getAttribute("data-ts-ref");
-        if(ref) paintLive(ref);
-      });
-    });
-
-    /* Ensure CSS radio tabs clickable */
-    root.querySelectorAll(".ts-css-labs label, .ts-rad").forEach(function(el){
-      el.style.pointerEvents="auto";
-      el.style.cursor="pointer";
-    });
-
+    ensureBank();
+    loadNotes();
     paintLive(LIVE_POOL[Math.abs(daySeed()+3)%LIVE_POOL.length]);
     paintPath(PATH[Math.abs(daySeed()+2)%PATH.length]);
     return true;
@@ -6478,20 +6546,17 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 
   function boot(){
     if(wire()) return;
-    setTimeout(wire, 100);
-    setTimeout(wire, 400);
-    setTimeout(wire, 1200);
+    setTimeout(wire,80);
+    setTimeout(wire,400);
+    setTimeout(wire,1200);
   }
 
-  w.ClarityTafseerSelf = { boot: boot, paintLive: paintLive, paintPath: paintPath, onAct: onAct };
+  w.ClarityTafseerSelf={boot:boot,paintLive:paintLive,paintPath:paintPath,onAct:onAct};
 
   if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
   d.addEventListener("clarity:tab-mounted", function(ev){
-    try{
-      var t=(ev&&ev.detail&&ev.detail.tab)||"";
-      if(t&&String(t).toLowerCase()!=="reminder") return;
-    }catch(e){}
+    try{ var t=(ev&&ev.detail&&ev.detail.tab)||""; if(t&&String(t).toLowerCase()!=="reminder") return; }catch(e){}
     var c=card(); if(c) c.removeAttribute("data-ts-self");
     boot();
   });
