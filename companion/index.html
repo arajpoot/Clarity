@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-REMINDER-SEVER-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-REALITY-MOUNT-ONLY-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <!-- §C1 ISLANDS SAFE1 · tags + isolation only · NO contain on fixed chrome · NO MO loop
   Owner engines preserved · educational only — not a fatwa
@@ -957,34 +957,42 @@ html[data-color-mode="day"] #cs-mount {
   z-index: 2;
 }
 </style>
-<script id="cs-eng-own-guard-inline">/*! companion-eng-own-guard-v1 · GOV-ENG-OWN-1 P1 complete · not a fatwa */
+
+<script id="cs-eng-own-guard-inline">
+/*! Engine ownership guard · Reminder + Reality provinces · GOV-ENG-OWN-1 · educational only — not a fatwa */
 (function(w,d){
   "use strict";
-  w.__COMPANION_ENG_OWN_GUARD_V1__ = "20261218P1C";
+  if (w.__CS_ENG_OWN_GUARD_INLINE__ === "20261219R1") return;
+  w.__CS_ENG_OWN_GUARD_INLINE__ = "20261219R1";
   w.ClarityShellPowers = w.ClarityShellPowers || {};
+  var prev = w.ClarityShellPowers.shouldSkipNode || function(){ return false; };
   w.ClarityShellPowers.shouldSkipNode = function(node){
     try {
-      if (!node || !node.closest) return false;
-      if (node.closest("[data-shell-hands-off='1'], [data-tab-owned='reminder'], #rp-root[data-tab-owned], [data-gov-eng='GOV-ENG-OWN-1']"))
-        return true;
-    } catch (e) {}
-    return false;
+      if (node && node.closest) {
+        if (node.closest("[data-shell-hands-off='1'], [data-tab-owned='reminder'], [data-tab-owned='reality'], #rp-root[data-tab-owned], #reality-main[data-tab-owned], [data-gov-eng='GOV-ENG-OWN-1']"))
+          return true;
+      }
+    } catch(e) {}
+    try { return prev(node); } catch(e2) { return false; }
   };
-  /* Monkey-patch querySelectorAll used by generic engines when possible */
-  try {
-    var orig = w.CompanionTabEnginesPaint;
-  } catch (e) {}
-  /* On tab-mounted reminder, set flag so legacy tab-engines can no-op if they check it */
   d.addEventListener("clarity:tab-mounted", function(ev){
     try {
       var tab = (ev && ev.detail && ev.detail.tab) || "";
-      if (String(tab).toLowerCase() === "reminder") {
+      tab = String(tab).toLowerCase();
+      if (tab === "reminder") {
         w.__REMINDER_TAB_OWNS_PLAQUES__ = true;
+        w.__REMINDER_SHELL_UNPLUGGED__ = true;
       }
-    } catch (e) {}
+      if (tab === "reality") {
+        w.__REALITY_TAB_OWNS_PLAQUES__ = true;
+        w.__REALITY_SHELL_UNPLUGGED__ = true;
+        w.__SKIP_SHELL_REALITY_BOOT__ = true;
+      }
+    } catch(e) {}
   });
 })(window, document);
 </script>
+
 
 <style id="cs-shell-html5-sem-topo-v1">
 /* Shell · GOV-SEM-TOPO-1 · educational only — not a fatwa */
@@ -1194,8 +1202,13 @@ a:focus-visible, button:focus-visible {
     Promise.all(list.map(loadSrc)).then(function(){
       if (tab === "reminder") {
         bootReminder(root);
+      } else if (tab === "reality") {
+        /* P2 cut cord — Reality province boots itself */
+        w.__REALITY_SHELL_UNPLUGGED__ = true;
+        w.__SKIP_SHELL_REALITY_BOOT__ = true;
       } else {
         try {
+          if (w.__SKIP_SHELL_REALITY_BOOT__) return;
           if (w.ClarityTabEngines && typeof w.ClarityTabEngines.boot === "function") {
             w.ClarityTabEngines.boot();
           }
@@ -1270,6 +1283,105 @@ a:focus-visible, button:focus-visible {
       }
     } catch(e3) {}
   }, true);
+})(window, document);
+</script>
+
+
+<script id="cs-reality-mount-only-v1">
+/*! Shell · Reality mount-only (self-contained province) · GOV-ENG-OWN-1 · educational only — not a fatwa
+ *  Policy:
+ *  - Shell routes + mounts companion/tabs/reality/ into #cs-mount
+ *  - Shell does NOT boot Reality engines (īman panels, seerah solo, YT province paint)
+ *  - Tab HTML runs its own engines after mount
+ */
+(function(w,d){
+  "use strict";
+  if (w.__CS_REALITY_MOUNT_ONLY_V1__ === "20261219R1") return;
+  w.__CS_REALITY_MOUNT_ONLY_V1__ = "20261219R1";
+
+  w.ClarityShellPowers = w.ClarityShellPowers || {};
+  w.ClarityShellPowers.realityMode = "mount-only";
+
+  function tabId(){
+    try {
+      if (w.ClarityCompanionShell && typeof w.ClarityCompanionShell.getTab === "function") {
+        var t = w.ClarityCompanionShell.getTab();
+        if (t) return String(t).toLowerCase();
+      }
+    } catch(e) {}
+    try {
+      var b = (d.body && (d.body.getAttribute("data-active-tab") || d.body.getAttribute("data-cs-tab"))) || "";
+      if (b && b !== "auto") return String(b).toLowerCase();
+    } catch(e2) {}
+    try {
+      var h = (location.hash || "").replace(/^#/, "").toLowerCase();
+      if (h) return h.split("?")[0];
+    } catch(e3) {}
+    return "";
+  }
+
+  function markMount(){
+    var mount = d.getElementById("cs-mount");
+    if (!mount) return;
+    var t = tabId();
+    var isReality = (t === "reality") || (!!mount.querySelector("#reality-main, [data-tab-owned='reality']"));
+    if (isReality && (t === "reality" || !t)) {
+      mount.setAttribute("data-reality-mode", "mount-only");
+      w.__REALITY_SHELL_UNPLUGGED__ = true;
+      w.__REALITY_TAB_OWNS_PLAQUES__ = true;
+      w.__SKIP_SHELL_REALITY_BOOT__ = true;
+    } else if (t && t !== "reality") {
+      mount.removeAttribute("data-reality-mode");
+      w.__REALITY_SHELL_UNPLUGGED__ = false;
+    }
+  }
+
+  /* Extend shouldSkipNode for Reality province */
+  var prevSkip = w.ClarityShellPowers.shouldSkipNode || function(){ return false; };
+  w.ClarityShellPowers.shouldSkipNode = function(node){
+    try {
+      if (w.__REALITY_SHELL_UNPLUGGED__ && node && node.closest) {
+        if (node.closest("#reality-main, [data-tab-owned='reality'], [data-gov-eng='GOV-ENG-OWN-1'][data-tab-owned='reality'], #ry-arkan-iman, #ry-iman-deep"))
+          return true;
+      }
+    } catch(e) {}
+    try { return prevSkip(node); } catch(e2) { return false; }
+  };
+
+  function softNoopTabEnginesOnReality(){
+    try {
+      if (!w.__REALITY_SHELL_UNPLUGGED__) return;
+      if (w.ClarityTabEngines && typeof w.ClarityTabEngines.boot === "function" && !w.ClarityTabEngines.__realityNoopWrapped) {
+        var prev = w.ClarityTabEngines.boot.bind(w.ClarityTabEngines);
+        w.ClarityTabEngines.boot = function(){
+          var t = tabId();
+          if (t === "reality" || w.__SKIP_SHELL_REALITY_BOOT__) return false;
+          return prev();
+        };
+        w.ClarityTabEngines.__realityNoopWrapped = true;
+      }
+    } catch(e) {}
+  }
+
+  function onTab(ev){
+    markMount();
+    softNoopTabEnginesOnReality();
+    try {
+      var t = (ev && ev.detail && ev.detail.tab) || tabId();
+      if (String(t).toLowerCase() === "reality") {
+        w.__REALITY_SHELL_UNPLUGGED__ = true;
+        w.__REALITY_TAB_OWNS_PLAQUES__ = true;
+        w.__SKIP_SHELL_REALITY_BOOT__ = true;
+      }
+    } catch(e) {}
+  }
+
+  d.addEventListener("clarity:tab-mounted", onTab);
+  d.addEventListener("clarity:tab-change", onTab);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ markMount(); softNoopTabEnginesOnReality(); });
+  else { markMount(); softNoopTabEnginesOnReality(); }
+  setTimeout(function(){ markMount(); softNoopTabEnginesOnReality(); }, 200);
+  setTimeout(function(){ markMount(); softNoopTabEnginesOnReality(); }, 800);
 })(window, document);
 </script>
 
