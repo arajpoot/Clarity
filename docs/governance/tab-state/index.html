@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clarity · Tab State Protocol</title>
+<style>
+:root{--bg:#0b1f1a;--card:#0f2a22;--text:#e8f0ea;--muted:#9bb5a8;--gold:#d4b45a;--border:rgba(212,180,90,.28);--accent:#1fa67a}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:48rem;margin:0 auto;padding:1.25rem 1.1rem 3rem}
+h1{color:var(--gold);font-size:1.35rem}h2{color:#f3e6c0;font-size:1.05rem;margin-top:1.3rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.05rem;margin:1rem 0}
+code{color:var(--gold);font-family:ui-monospace,monospace;font-size:.86em}
+.disc{color:var(--muted);font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{border:1px solid var(--border);padding:.4rem .5rem;text-align:left}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="disc"><a href="/docs/governance/">Governance</a> · tab state · research pass</p>
+<h1>Tab State Protocol</h1>
+<p><strong>Clauses:</strong> <code>GOV-MOUNT-1</code> + <code>GOV-TAB-STATE-1</code> · <strong>Invoke:</strong> <code>TAB_STATE</code> · <strong>Build:</strong> 20261219M4</p>
+
+<section class="card">
+<h2>Research map (what industry uses)</h2>
+<table>
+<tr><th>Source pattern</th><th>Clarity mapping</th></tr>
+<tr><td>single-spa / qiankun lifecycle</td><td><code>IDLE → MOUNTING → MOUNTED → UNMOUNTING</code> province status</td></tr>
+<tr><td>URL as state</td><td><code>?tab=</code> + soft <code>history.replaceState</code></td></tr>
+<tr><td>sessionStorage tab scope</td><td>active tab preference (survives reload, dies with tab)</td></tr>
+<tr><td>localStorage preferences</td><td>theme / sticky path (cross-session)</td></tr>
+<tr><td>Share signals, not structures</td><td><code>clarity:tab-state</code> / <code>clarity:tab-mounted</code> events only</td></tr>
+<tr><td>AbortController race cancel</td><td>prior mount aborted on rapid switch</td></tr>
+<tr><td>Unmount cleanup</td><td><code>clarityTabBeforeUnload</code> + abort</td></tr>
+<tr><td>Shell vs province state</td><td>Shell: tab/theme/path · Tab HTML: content engines (GOV-ENG-OWN-1)</td></tr>
+<tr><td>Keep-alive / offscreen (optional)</td><td>Not default — memory calm; can add per-tab later</td></tr>
+</table>
+</section>
+
+<section class="card">
+<h2>State layers (do not mix)</h2>
+<table>
+<tr><th>Layer</th><th>Owner</th><th>Store</th></tr>
+<tr><td>Active tab, rail highlight</td><td>Shell</td><td>URL + sessionStorage + province</td></tr>
+<tr><td>Theme / palette</td><td>Shell</td><td>localStorage</td></tr>
+<tr><td>Learning path selection</td><td>Shell</td><td>localStorage + events</td></tr>
+<tr><td>Quiz progress, meme canvas, flash cards</td><td>Tab</td><td>In-tab + device cache as designed</td></tr>
+<tr><td>YT embeds, panel open state</td><td>Tab</td><td>In-tab only; cleaned on unmount</td></tr>
+</table>
+<p><strong>Rule:</strong> share <em>signals</em> (events), not mutable object graphs across tab boundaries.</p>
+</section>
+
+<section class="card">
+<h2>API</h2>
+<pre style="overflow:auto;font-size:.82rem;color:#cfe8dc"><code>ClarityMountProtocol.beginMount(tab)
+ClarityMountProtocol.getProvince()
+ClarityTabState.preferredTab()
+ClarityTabState.persistTab(tab)
+ClarityTabState.onChange(fn) → unsubscribe
+clarityTabBeforeUnload(fn)
+</code></pre>
+</section>
+
+<p class="disc">Educational only — not a fatwa. Does not replace scholarly ruling.</p>
+</main>
+</body>
+</html>
