@@ -93,3 +93,12 @@ Links, dropdowns, and in-page jumps often work in **standalone** `tabs/*/index.h
 - [ ] Shell `?tab=reminder` : same without console errors
 - [ ] No duplicate peak-r3 binds on remount
 - [ ] Shell script count trending down after Phase 5
+
+
+## P1 COMPLETE · 20261218
+- Reminder embeds `rm-tab-engines-subset-v1` (Qur’an/ḥadīth data-* only inside tab root)
+- Peak-r3 remains sole owner of Commands/Names/etc. plaques
+- Click fortify + pill live CSS retained
+- Shell `ClarityShellPowers.shouldSkipNode` + `__REMINDER_TAB_OWNS_PLAQUES__`
+- Dual boot: DOMContentLoaded + clarity:tab-mounted
+- Next: **P2 cut cord** — stop shell from executing plaque paint inside #rp-root (patch tab-engines entry)
