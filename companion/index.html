@@ -1,43 +1,20 @@
 <!DOCTYPE html>
-<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-MOUNT-PROTOCOL-DIET-20261219M2" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-MOUNT-PROTOCOL-M3-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <script id="cs-mount-protocol-v1">
-/*! Clarity Mount Protocol + Shell Diet · GOV-MOUNT-1 · pass2 · educational only — not a fatwa
- * Lifecycle: bootstrap → mount-start → tab-mounted → unmount
- * Diet: A critical src · B deferred after first mount / idle · C tab-owned
- * Wire: wraps ClarityCompanionShell.mountTab when available
+/*! Clarity Mount Protocol + Shell Diet · GOV-MOUNT-1 · M3 repair · educational only — not a fatwa
+ * Root-cause fix: fortify/sandbox re-wrap mountTab after protocol — keep protocol OUTERMOST.
  */
 (function(w, d){
   "use strict";
-  if (w.__CS_MOUNT_PROTOCOL_V1__ === "20261219M2") return;
-  w.__CS_MOUNT_PROTOCOL_V1__ = "20261219M2";
+  if (w.__CS_MOUNT_PROTOCOL_V1__ === "20261219M3") return;
+  w.__CS_MOUNT_PROTOCOL_V1__ = "20261219M3";
 
   var mountGen = 0;
   var abortCtrl = null;
   var dietDone = false;
   var dietStarted = false;
-
-  var A_CLASS = {
-    "companion-boot-v2.js":1,
-    "companion-spine-dedupe-v1.js":1,
-    "companion-shell-v1.js":1,
-    "companion-mount-fortify-v1.js":1,
-    "companion-mount-text-leak-guard-v1.js":1,
-    "companion-tab-sandbox-v1.js":1,
-    "companion-tabs-calm-v1.js":1,
-    "companion-eng-own-guard-v1.js":1,
-    "companion-tab-integrity-v1.js":1,
-    "companion-foundation-fortify-v1.js":1,
-    "companion-baseline-fortify-v1.js":1,
-    "companion-shell-diet-g4.js":1,
-    "companion-core-path-form-v1.js":1,
-    "cs-tab-theme-v1.js":1
-  };
-
-  function isAClass(src){
-    try { return !!A_CLASS[String(src||"").split("?")[0].split("/").pop()]; }
-    catch(e){ return false; }
-  }
+  var wireAttempts = 0;
 
   function emit(name, detail){
     try {
@@ -90,9 +67,8 @@
     return new Promise(function(resolve){
       if (!src) return resolve(null);
       try {
-        var name = String(src).split("?")[0];
-        var existing = d.querySelector('script[src="'+src.replace(/"/g,'')+'"]');
-        if (existing) return resolve(src);
+        if (d.querySelector('script[data-diet-loaded="B"][src="'+String(src).replace(/"/g,"")+'"]'))
+          return resolve(src);
       } catch(e) {}
       var s = d.createElement("script");
       s.src = src;
@@ -132,63 +108,65 @@
     };
     if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 1800 });
     else setTimeout(run, 900);
-    /* safety net: always start diet even if idle never fires */
     setTimeout(function(){ if (!dietDone) run(); }, 4000);
   }
 
-  /** Wrap shell mountTab so every switch goes through protocol ticket */
+  /** Keep protocol as OUTERMOST mountTab wrapper (survives fortify/sandbox re-wrap). */
   function wireShell(){
     try {
       var S = w.ClarityCompanionShell;
-      if (!S || typeof S.mountTab !== "function" || S.__protocolWrapped) return false;
+      if (!S || typeof S.mountTab !== "function") return false;
+      /* Already outermost protocol wrapper */
+      if (S.mountTab.__isProtocolMount === true) return true;
+
       var prev = S.mountTab.bind(S);
-      S.mountTab = function(tab){
+      var wrapped = function(tab){
         tab = String(tab || "reminder").toLowerCase();
         var ticket = beginMount(tab);
-        var ret = prev(tab);
-        /* legacy mountTab is sync-start async-fetch; complete on event once */
-        var once = function(ev){
-          try {
-            var t = (ev && ev.detail && ev.detail.tab) || "";
-            if (String(t).toLowerCase() === tab || !t) {
-              d.removeEventListener("clarity:tab-mounted", once);
-              /* if legacy already emitted, still schedule diet */
-              scheduleDiet();
-            }
-          } catch(e) { scheduleDiet(); }
-        };
-        d.addEventListener("clarity:tab-mounted", once);
-        setTimeout(function(){ scheduleDiet(); }, 2500);
+        var ret;
+        try { ret = prev(tab); } catch(e) { scheduleDiet(); throw e; }
+        /* Legacy async fetch emits clarity:tab-mounted — also safety diet */
+        setTimeout(scheduleDiet, 2000);
         return ret;
       };
+      wrapped.__isProtocolMount = true;
+      wrapped.__protocolPrev = prev;
+      S.mountTab = wrapped;
       S.__protocolWrapped = true;
-      S.protocol = "20261219M2";
+      S.protocol = "20261219M3";
       return true;
     } catch(e) { return false; }
   }
 
+  function keepOutermost(){
+    wireAttempts += 1;
+    wireShell();
+    try {
+      var S = w.ClarityCompanionShell;
+      if (S && typeof S.mountTab === "function" && S.mountTab.__isProtocolMount !== true) {
+        wireShell();
+      }
+    } catch(e) {}
+    if (wireAttempts < 40) setTimeout(keepOutermost, 250);
+  }
+
   w.ClarityMountProtocol = {
-    version: "20261219M2",
+    version: "20261219M3",
     beginMount: beginMount,
     unmount: unmount,
     scheduleDiet: scheduleDiet,
-    isAClass: isAClass,
     wireShell: wireShell,
     getMountGen: function(){ return mountGen; }
   };
   w.ClarityShellDiet = {
-    version: "20261219M2",
-    policy: "A critical · B deferred after mount · C tab-owned · never thin tab HTML",
+    version: "20261219M3",
+    policy: "A critical · B deferred · C tab-owned · never thin tab HTML",
     schedule: scheduleDiet
   };
 
   function boot(){
-    emit("clarity:shell-bootstrap", { protocol: "20261219M2" });
-    wireShell();
-    setTimeout(wireShell, 50);
-    setTimeout(wireShell, 300);
-    setTimeout(wireShell, 1000);
-    /* diet safety if user stays on first tab without event */
+    emit("clarity:shell-bootstrap", { protocol: "20261219M3" });
+    keepOutermost();
     setTimeout(scheduleDiet, 5000);
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
