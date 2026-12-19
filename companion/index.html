@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-REALITY-MOUNT-ONLY-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-MOUNT-PROTOCOL-DIET-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <!-- §C1 ISLANDS SAFE1 · tags + isolation only · NO contain on fixed chrome · NO MO loop
   Owner engines preserved · educational only — not a fatwa
@@ -234,7 +234,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 <!-- P5 noise diet · neutralized companion-phase05-orchestrator-v1.js · educational only — not a fatwa -->
 <script src="/companion/assets/companion-spine-dedupe-v1.js?v=20261201SAFE"></script>
 <script src="/companion/assets/companion-core-path-fix-v1.js?v=20261201SAFE"></script>
-<script src="/companion/assets/companion-phase-d-craft-isolation-v1.js?v=20261201SOS"></script>
+<script data-diet="B" data-src="/companion/assets/companion-phase-d-craft-isolation-v1.js?v=20261201SOS" type="text/diet"></script>
 
 <script src="/companion/assets/companion-shell-v1.js?v=20261208STICKY1"></script>
 <script src="/companion/assets/companion-mount-fortify-v1.js?v=20261208STICKY1"></script>
@@ -1385,6 +1385,142 @@ a:focus-visible, button:focus-visible {
 })(window, document);
 </script>
 
+<script id="cs-mount-protocol-v1">
+/*! Clarity Mount Protocol + Shell Diet · GOV-MOUNT-1 · educational only — not a fatwa */
+(function(w, d){
+  "use strict";
+  if (w.__CS_MOUNT_PROTOCOL_V1__ === "20261219M1") return;
+  w.__CS_MOUNT_PROTOCOL_V1__ = "20261219M1";
+
+  var mountGen = 0;
+  var abortCtrl = null;
+  var dietDone = false;
+
+  var A_CLASS = {
+    "companion-boot-v2.js":1,
+    "companion-spine-dedupe-v1.js":1,
+    "companion-shell-v1.js":1,
+    "companion-mount-fortify-v1.js":1,
+    "companion-mount-text-leak-guard-v1.js":1,
+    "companion-tab-sandbox-v1.js":1,
+    "companion-tabs-calm-v1.js":1,
+    "companion-eng-own-guard-v1.js":1,
+    "companion-tab-integrity-v1.js":1,
+    "companion-foundation-fortify-v1.js":1,
+    "companion-baseline-fortify-v1.js":1,
+    "companion-shell-diet-g4.js":1,
+    "companion-core-path-form-v1.js":1,
+    "cs-tab-theme-v1.js":1
+  };
+
+  function isAClass(src){
+    try {
+      var name = String(src||"").split("?")[0].split("/").pop();
+      return !!A_CLASS[name];
+    } catch(e) { return false; }
+  }
+
+  function emit(name, detail){
+    try {
+      var ev = new CustomEvent(name, { detail: detail||{}, bubbles: true });
+      d.dispatchEvent(ev); w.dispatchEvent(ev);
+    } catch(e) {}
+  }
+
+  function unmount(){
+    try {
+      if (abortCtrl) { try { abortCtrl.abort(); } catch(e) {} abortCtrl = null; }
+      emit("clarity:tab-unmount", { gen: mountGen });
+      var hooks = w.__CLARITY_TAB_BEFORE_UNLOAD__ || [];
+      hooks.forEach(function(fn){ try { fn(); } catch(e) {} });
+      w.__CLARITY_TAB_BEFORE_UNLOAD__ = [];
+    } catch(e) {}
+  }
+
+  w.clarityTabBeforeUnload = function(fn){
+    if (typeof fn !== "function") return;
+    w.__CLARITY_TAB_BEFORE_UNLOAD__ = w.__CLARITY_TAB_BEFORE_UNLOAD__ || [];
+    w.__CLARITY_TAB_BEFORE_UNLOAD__.push(fn);
+  };
+
+  function beginMount(tab){
+    unmount();
+    mountGen += 1;
+    var myGen = mountGen;
+    abortCtrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    emit("clarity:tab-mount-start", { tab: tab, gen: myGen });
+    return {
+      gen: myGen,
+      signal: abortCtrl && abortCtrl.signal,
+      isStale: function(){ return myGen !== mountGen; },
+      complete: function(root){
+        if (myGen !== mountGen) return false;
+        emit("clarity:tab-mounted", { tab: tab, gen: myGen, root: root || d.getElementById("cs-mount") });
+        emit("clarity:tab-change", { tab: tab, gen: myGen });
+        scheduleDiet();
+        return true;
+      }
+    };
+  }
+
+  function loadScript(src){
+    return new Promise(function(resolve){
+      if (!src) return resolve(null);
+      var s = d.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = function(){ resolve(src); };
+      s.onerror = function(){ resolve(null); };
+      (d.body || d.documentElement).appendChild(s);
+    });
+  }
+
+  function scheduleDiet(){
+    if (dietDone) return;
+    var run = function(){
+      if (dietDone) return;
+      dietDone = true;
+      var items = [];
+      d.querySelectorAll('script[data-diet="B"][data-src]').forEach(function(el){
+        items.push({ el: el, src: el.getAttribute("data-src") });
+      });
+      emit("clarity:shell-idle", { deferred: items.length });
+      var i = 0;
+      function next(){
+        if (i >= items.length) { emit("clarity:shell-diet-done", { count: items.length }); return; }
+        var it = items[i++];
+        loadScript(it.src).then(function(){
+          try { if (it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el); } catch(e) {}
+          setTimeout(next, 0);
+        });
+      }
+      next();
+    };
+    if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 2500 });
+    else setTimeout(run, 1200);
+  }
+
+  w.ClarityMountProtocol = {
+    version: "20261219M1",
+    beginMount: beginMount,
+    unmount: unmount,
+    scheduleDiet: scheduleDiet,
+    isAClass: isAClass,
+    getMountGen: function(){ return mountGen; }
+  };
+  w.ClarityShellDiet = {
+    version: "20261219M1",
+    policy: "A critical · B deferred after mount · C tab-owned · never thin tab HTML",
+    schedule: scheduleDiet
+  };
+
+  function boot(){ emit("clarity:shell-bootstrap", { protocol: "20261219M1" }); }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  d.addEventListener("clarity:tab-mounted", function(){ scheduleDiet(); });
+})(window, document);
+
+</script>
 </head>
 
 
@@ -1681,67 +1817,67 @@ a:focus-visible, button:focus-visible {
 
 <!-- G24 critical path then deferred enrichment -->
 <script src="/companion/assets/companion-tab-integrity-v1.js?v=20261201SAFE"></script>
-<script src="/companion/assets/companion-path-phase4-v1.js?v=20261201SAFE"></script>
+<script data-diet="B" data-src="/companion/assets/companion-path-phase4-v1.js?v=20261201SAFE" type="text/diet"></script>
 <!-- P5 noise diet · neutralized companion-phase-b-noise-diet-v1.js · educational only — not a fatwa -->
-<script src="/companion/assets/companion-phase-c-path-visibility-v1.js?v=20261201SOS"></script>
+<script data-diet="B" data-src="/companion/assets/companion-phase-c-path-visibility-v1.js?v=20261201SOS" type="text/diet"></script>
 <!-- P5 noise diet · neutralized companion-smoke-phase5-v1.js · educational only — not a fatwa -->
 
-<script src="/companion/assets/companion-path-governance-seeker-default-v1.js?v=20261130P0P3RRRA"></script>
-<script src="/companion/assets/companion-path-progress-v1.js?v=20261130P0P3RRRA"></script>
-<script src="/companion/assets/companion-path-visibility-v1.js?v=20261207V1"></script>
-<script src="/companion/assets/companion-path-governance-shell-v1.js?v=20261201SOFT"></script>
-<script src="/companion/assets/companion-pathway-bridge-v1.js?v=20261125G24"></script>
-<script src="/companion/assets/companion-tab-engines-v1.js?v=20261125G24"></script>
-<script src="/companion/assets/companion-about-mount-v1.js?v=20261125G24"></script>
-<script src="/companion/assets/companion-path-curriculum-v1.js?v=20261125G24"></script>
-<script src="/companion/assets/companion-lazy-engines-v1.js?v=20261125G24"></script>
-<script src="/companion/assets/companion-polish-v1.js?v=20261125G24"></script>
-<script src="/companion/assets/companion-integrity-v1.js?v=20261125G24"></script>
-<script src="/companion/assets/companion-root-safe-v1.js?v=20261125G24"></script>
+<script data-diet="B" data-src="/companion/assets/companion-path-governance-seeker-default-v1.js?v=20261130P0P3RRRA" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-path-progress-v1.js?v=20261130P0P3RRRA" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-path-visibility-v1.js?v=20261207V1" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-path-governance-shell-v1.js?v=20261201SOFT" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-pathway-bridge-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-tab-engines-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-about-mount-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-path-curriculum-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-lazy-engines-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-polish-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-integrity-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-root-safe-v1.js?v=20261125G24" type="text/diet"></script>
 <!-- P5 noise diet · neutralized companion-tweet-desk-restore-v1.js · educational only — not a fatwa -->
-<script src="/companion/assets/companion-phase4-enrich-v1.js?v=20261125G24" defer></script>
-<script src="/companion/assets/companion-nav-polish-v1.js?v=20261125G24" defer></script>
-<script src="/companion/assets/companion-yt-collapse-v1.js?v=20261125G24" defer></script>
-<script src="/companion/assets/companion-shariah-ui-v1.js?v=20261125G24" defer></script>
-<script src="/companion/assets/companion-ux-restore-v1.js?v=20261125G24" defer></script>
-<script src="/companion/assets/companion-g12-quiz-about-governance-v1.js?v=20261126Q5" defer></script>
-<script src="/companion/assets/companion-siq-mount-v1.js?v=20261125G24" defer></script>
-<script src="/companion/assets/companion-siq-iq-enrich-v1.js?v=20261126Q3F2" defer></script>
+<script data-diet="B" data-src="/companion/assets/companion-phase4-enrich-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-nav-polish-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-yt-collapse-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-shariah-ui-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-ux-restore-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-g12-quiz-about-governance-v1.js?v=20261126Q5" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-siq-mount-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-siq-iq-enrich-v1.js?v=20261126Q3F2" type="text/diet"></script>
 <link rel="stylesheet" href="/companion/assets/companion-siq-quest-v1.css?v=20261126Q3F2"/>
-<script src="/companion/assets/companion-siq-quest-v1.js?v=20261126Q4F" defer></script>
+<script data-diet="B" data-src="/companion/assets/companion-siq-quest-v1.js?v=20261126Q4F" type="text/diet"></script>
 <link rel="stylesheet" href="/companion/assets/companion-siq-rank-v1.css?v=20261126Q4F"/>
-<script src="/companion/assets/companion-siq-rank-v1.js?v=20261126Q4F" defer></script>
+<script data-diet="B" data-src="/companion/assets/companion-siq-rank-v1.js?v=20261126Q4F" type="text/diet"></script>
 <link rel="stylesheet" href="/companion/assets/companion-siq-quest-plus-v1.css?v=20261126PLUS"/>
-<script src="/companion/assets/companion-siq-quest-plus-v1.js?v=20261126PLUS" defer></script>
-<script src="/companion/assets/clarity-embed-fold-v1.js?v=20261125G24" defer></script>
-<script src="/companion/assets/archive3/clarity-companion-mahtaab-v1.js?v=20261125G24" defer></script>
-<script src="/companion/assets/companion-archive3-enrich-boot-v1.js?v=20261125G24" defer></script>
+<script data-diet="B" data-src="/companion/assets/companion-siq-quest-plus-v1.js?v=20261126PLUS" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/clarity-embed-fold-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/archive3/clarity-companion-mahtaab-v1.js?v=20261125G24" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-archive3-enrich-boot-v1.js?v=20261125G24" type="text/diet"></script>
 <script src="/companion/assets/js/cs-tab-theme-v1.js?v=20261125G24" defer></script>
 <script src="/companion/assets/companion-shell-diet-g4.js?v=20261125G24"></script>
 
-<script src="/companion/assets/companion-glory-seal-g5.js?v=20261125G5"></script>
+<script data-diet="B" data-src="/companion/assets/companion-glory-seal-g5.js?v=20261125G5" type="text/diet"></script>
 
-<script src="/companion/assets/companion-visual-wire-v1.js?v=20261125VF1"></script>
-
-
-<script src="/companion/assets/companion-visibility-foundation-v1.js?v=20261125NV1"></script>
-
-<script src="/companion/assets/companion-hold-fix-v1.js?v=20261125HF1"></script>
+<script data-diet="B" data-src="/companion/assets/companion-visual-wire-v1.js?v=20261125VF1" type="text/diet"></script>
 
 
-<script src="/companion/assets/companion-reflection-hold2.js?v=20261125RH2"></script>
+<script data-diet="B" data-src="/companion/assets/companion-visibility-foundation-v1.js?v=20261125NV1" type="text/diet"></script>
 
-<script src="/companion/assets/companion-reflection-deep-hold.js?v=20261125DL1"></script>
+<script data-diet="B" data-src="/companion/assets/companion-hold-fix-v1.js?v=20261125HF1" type="text/diet"></script>
 
-<script src="/companion/assets/companion-reflection-order-v1.js?v=20261125ORD1"></script>
 
-<script src="/companion/assets/companion-good-kid-v1.js?v=20261125GK1"></script>
+<script data-diet="B" data-src="/companion/assets/companion-reflection-hold2.js?v=20261125RH2" type="text/diet"></script>
+
+<script data-diet="B" data-src="/companion/assets/companion-reflection-deep-hold.js?v=20261125DL1" type="text/diet"></script>
+
+<script data-diet="B" data-src="/companion/assets/companion-reflection-order-v1.js?v=20261125ORD1" type="text/diet"></script>
+
+<script data-diet="B" data-src="/companion/assets/companion-good-kid-v1.js?v=20261125GK1" type="text/diet"></script>
 <!-- P1 Bismillah: meme dual spine removed from shell; SoT /companion/meme/ · enrichment: migrated:shell→companion/meme (linked) -->
-  <script src="/companion/assets/companion-p4-tab-glory-v1.js?v=20261126P4" defer></script>
-  <script src="/companion/assets/companion-reflection-quiet-v1.js?v=20261126Q3" defer></script>
-  <script src="/companion/assets/archive3/clarity-companion-guide-v1.js?v=20261126P6U" defer></script>
-  <script src="/companion/assets/archive3/clarity-companion-mahtaab-v1.js?v=20261126P6U" defer></script>
-  <script src="/companion/assets/companion-archive3-chrome-hydrate-v1.js?v=20261126P6U" defer></script>
+<script data-diet="B" data-src="/companion/assets/companion-p4-tab-glory-v1.js?v=20261126P4" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-reflection-quiet-v1.js?v=20261126Q3" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/archive3/clarity-companion-guide-v1.js?v=20261126P6U" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/archive3/clarity-companion-mahtaab-v1.js?v=20261126P6U" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-archive3-chrome-hydrate-v1.js?v=20261126P6U" type="text/diet"></script>
   <!-- P5 noise diet · neutralized companion-archive3-chrome-hydrate-v2.js · educational only — not a fatwa -->
 
 
@@ -1788,16 +1924,16 @@ a:focus-visible, button:focus-visible {
 <!-- cloudflare-beacon deduped -->
 
 <link rel="stylesheet" href="/companion/assets/companion-asma-deep-v1.css?v=20261202ASMA7"/>
-<script src="/companion/assets/companion-asma-shell-v1.js?v=20261202ASMA7"></script>
+<script data-diet="B" data-src="/companion/assets/companion-asma-shell-v1.js?v=20261202ASMA7" type="text/diet"></script>
 
 
 <link rel="stylesheet" href="/companion/assets/companion-prophet-name-v1.css?v=20261202PN1"/>
-<script src="/companion/assets/companion-prophet-name-v1.js?v=20261202PN1"></script>
+<script data-diet="B" data-src="/companion/assets/companion-prophet-name-v1.js?v=20261202PN1" type="text/diet"></script>
 
 <!-- cloudflare-beacon deduped -->
 
 <link rel="stylesheet" href="/companion/assets/companion-notes-meme-callig-v1.css?v=20261202MC1"/>
-<script src="/companion/assets/companion-notes-meme-callig-v1.js?v=20261202MC1"></script>
+<script data-diet="B" data-src="/companion/assets/companion-notes-meme-callig-v1.js?v=20261202MC1" type="text/diet"></script>
 
 
 
@@ -2194,10 +2330,10 @@ a:focus-visible, button:focus-visible {
 })(window, document);
 </script>
 
-<script src="/companion/assets/companion-yt-embed-engine-v1.js?v=20261206AF" defer></script>
+<script data-diet="B" data-src="/companion/assets/companion-yt-embed-engine-v1.js?v=20261206AF" type="text/diet"></script>
 <link rel="stylesheet" href="/companion/assets/companion-deep-shelf-v1.css?v=20261207D1"/>
-<script src="/companion/assets/companion-path-curriculum-v1.js?v=20261207D1" defer></script>
-<script src="/companion/assets/companion-deep-shelf-v1.js?v=20261207D1" defer></script>
+<script data-diet="B" data-src="/companion/assets/companion-path-curriculum-v1.js?v=20261207D1" type="text/diet"></script>
+<script data-diet="B" data-src="/companion/assets/companion-deep-shelf-v1.js?v=20261207D1" type="text/diet"></script>
 
 <script id="cs-path-quiz-quiet-v1">
 /*! Quiet legacy quiz nav · single Preview rite control · educational only — not a fatwa */
