@@ -1086,6 +1086,30 @@ footer, .rm-edu-footer {
 }
 </style>
 
+
+<style id="rm-containment-pills-v1">
+#reminder-main .rp-btn, main .rp-btn, [data-rp],
+#rp-root .rp-btn, #rp-commands .rp-btn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 5;
+  min-height: 2.4rem;
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,0.55) !important;
+  background: linear-gradient(180deg, rgba(31,122,80,0.8), rgba(18,72,52,0.95)) !important;
+  color: #f5faf6 !important;
+  font-weight: 600 !important;
+}
+main a.rp-btn, #reminder-main a.rp-btn {
+  display: inline-flex !important;
+  text-decoration: none !important;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+}
+</style>
+
 </head>
 <body data-gov-sem-topo="1" class="cs-rich-tab" data-cs-tab="reminder" data-peak-inline="1">
 
@@ -4022,10 +4046,13 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     { t: "The strong person is the one who controls himself when angry.", s: "Bukhārī & Muslim — educational; verify on Sunnah.com" }
   ];
 
-  function root(){
-    return d.getElementById("rp-root") ||
-      d.querySelector("[data-tab-owned='reminder']") ||
-      d.querySelector("#cs-mount [data-gov-eng='GOV-ENG-OWN-1']");
+  function root() {
+    return d.getElementById("reminder-main")
+      || d.querySelector("main.cs-tab-main, main[data-cs-tab-body], main")
+      || d.getElementById("rp-root")
+      || d.querySelector("[data-tab-owned='reminder']")
+      || d.querySelector("article[data-cs-tab-body]")
+      || d.body;
   }
   function q(sel, r){ try { return (r||root()||d).querySelector(sel); } catch(e){ return null; } }
   function qa(sel, r){ try { return Array.prototype.slice.call((r||root()||d).querySelectorAll(sel)); } catch(e){ return []; } }
@@ -4509,7 +4536,7 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
       var b = ev.target && ev.target.closest && ev.target.closest("[data-rp]");
       if (!b) return;
       var r = root();
-      if (!r || !r.contains(b)) return;
+      if (!b) return; /* containment fix: pills may sit outside late #rp-root */
       ev.preventDefault();
       handleAction(b.getAttribute("data-rp"));
     }, true);
@@ -6106,6 +6133,157 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
     if (r) r.removeAttribute("data-all-pills");
     boot();
   });
+})(window, document);
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script id="rm-root-containment-fix-v1">
+/*! ROOT CAUSE FIX · pills outside #rp-root · educational only — not a fatwa
+ * Live HTML had #rp-commands BEFORE #rp-root, so contains() failed and all data-rp no-oped.
+ */
+(function(w,d){
+  "use strict";
+  if (w.__RM_ROOT_CONTAINMENT_FIX_V1__) return;
+  w.__RM_ROOT_CONTAINMENT_FIX_V1__ = true;
+
+  function findRoot(){
+    return d.getElementById("reminder-main")
+      || d.querySelector("main.cs-tab-main, main[data-cs-tab-body], main")
+      || d.getElementById("rp-root")
+      || d.querySelector("[data-tab-owned='reminder']")
+      || d.body;
+  }
+
+  /* Patch peak root() if already loaded */
+  function patchPeak(){
+    try {
+      if (!w.ClarityReminderPeakR3) return;
+      /* re-bind document click without contains gate */
+    } catch(e) {}
+  }
+
+  function handle(act){
+    act = String(act||"");
+    try {
+      if (w.ClarityReminderPeakR3 && w.ClarityReminderPeakR3.handleAction) {
+        w.ClarityReminderPeakR3.handleAction(act);
+        return true;
+      }
+    } catch(e) {}
+    try {
+      if (act.indexOf("cmd-")===0 && w.ClarityReminderCommands && w.ClarityReminderCommands.show) {
+        var st = w.ClarityReminderCommands.st || {i:0};
+        if (act==="cmd-next") w.ClarityReminderCommands.show(st.i+1,true);
+        else if (act==="cmd-prev") w.ClarityReminderCommands.show(st.i-1,true);
+        else if (act==="cmd-fetch") w.ClarityReminderCommands.show(st.i,true);
+        return true;
+      }
+    } catch(e2) {}
+    return false;
+  }
+
+  function onClick(ev){
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var r = findRoot();
+
+    /* external links */
+    var a = t.closest("a[href]");
+    if (a && r && r.contains(a)) {
+      var href = a.getAttribute("href")||"";
+      if (href && href.charAt(0)!=="#" && href.indexOf("javascript:")!==0) return;
+    }
+
+    var b = t.closest("[data-rp]");
+    if (!b) return;
+    /* CRITICAL: do NOT require r.contains(b) against misplaced #rp-root */
+    if (r && !r.contains(b) && b.ownerDocument !== d) return;
+    var act = b.getAttribute("data-rp");
+    if (!act) return;
+    ev.preventDefault();
+    if (handle(act)) return;
+    /* dropdown fallbacks */
+    try {
+      if (act==="verse-next" || act==="sam-next") {
+        var id = act==="verse-next" ? "rp-verse-lib-dd-sel" : "rp-sam-lib-dd-sel";
+        var sel = d.getElementById(id);
+        if (sel && sel.options.length) {
+          sel.selectedIndex = Math.min((sel.selectedIndex||0)+1, sel.options.length-1);
+          sel.dispatchEvent(new Event("change",{bubbles:true}));
+        }
+      }
+      if (act==="seerah-online") w.open("https://sunnah.com","_blank","noopener");
+      if (act==="seerah-expand") {
+        d.querySelectorAll("#rp-seerah details, details[data-seerah]").forEach(function(x){ x.open = true; });
+      }
+    } catch(e3) {}
+  }
+
+  /* Capture + bubble so nothing else eats the click first without us */
+  d.addEventListener("click", onClick, true);
+  d.addEventListener("click", onClick, false);
+
+  /* Direct bind every data-rp control (Commands-style) */
+  function wireDirect(){
+    var nodes = d.querySelectorAll("[data-rp]");
+    nodes.forEach(function(btn){
+      if (btn.getAttribute("data-rm-wired")==="1") return;
+      btn.setAttribute("data-rm-wired", "1");
+      if (btn.tagName==="BUTTON" && !btn.type) btn.type = "button";
+      btn.classList.add("rm-pill-live");
+      btn.addEventListener("click", function(ev){
+        var act = btn.getAttribute("data-rp");
+        if (!act) return;
+        ev.preventDefault();
+        handle(act);
+      }, false);
+    });
+    /* Pillar buttons */
+    d.querySelectorAll("[data-pillar], [data-pd]").forEach(function(btn){
+      if (btn.getAttribute("data-rm-wired")==="1") return;
+      btn.setAttribute("data-rm-wired", "1");
+      btn.classList.add("rm-pill-live");
+      btn.style.pointerEvents = "auto";
+      btn.style.cursor = "pointer";
+    });
+    /* Quiz */
+    d.querySelectorAll("[data-quiz-act]").forEach(function(btn){
+      btn.classList.add("rm-pill-live");
+      btn.style.pointerEvents = "auto";
+      btn.style.cursor = "pointer";
+    });
+  }
+
+  function boot(){
+    wireDirect();
+    try {
+      if (w.ClarityReminderPeakR3 && w.ClarityReminderPeakR3.boot) w.ClarityReminderPeakR3.boot();
+      if (w.ClarityReminderCommands && w.ClarityReminderCommands.boot) w.ClarityReminderCommands.boot();
+    } catch(e) {}
+  }
+
+  /* Move semantic root: ensure main carries rp-root id if div is too late */
+  try {
+    var main = d.getElementById("reminder-main") || d.querySelector("main");
+    var late = d.getElementById("rp-root");
+    if (main && !main.getAttribute("data-rp-scope")) {
+      main.setAttribute("data-rp-scope", "1");
+      main.setAttribute("data-tab-owned", "reminder");
+      if (!d.getElementById("rp-root")) main.id = main.id || "rp-root";
+      else main.setAttribute("data-rp-root-alias", "1");
+    }
+  } catch(e) {}
+
+  if (d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  d.addEventListener("clarity:tab-mounted", function(){ 
+    d.querySelectorAll("[data-rm-wired]").forEach(function(n){ n.removeAttribute("data-rm-wired"); });
+    setTimeout(boot, 30); 
+    setTimeout(boot, 200); 
+  });
+
+  w.ClarityReminderRootFix = { boot: boot, handle: handle, findRoot: findRoot };
 })(window, document);
 </script>
 
