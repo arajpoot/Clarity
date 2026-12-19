@@ -2,6 +2,11 @@
 <html lang="en" data-clarity-room="companion" data-clarity-tab="reminder" data-reminder-build="CM01-REMINDER-SEAL1" data-tab-build="CM-REMINDER-DRAWER-SHELL2" data-governance="GOV-20261210">
 <head>
 <meta charset="utf-8"/>
+
+<meta name="color-scheme" content="dark light"/>
+<meta name="theme-color" content="#0b1f1a" media="(prefers-color-scheme: dark)"/>
+<meta name="theme-color" content="#0f5c42" media="(prefers-color-scheme: light)"/>
+<meta name="format-detection" content="telephone=no"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="clarity-build" content="CM-REMINDER-SEERAH-HOME-V1"/>
 <title>Reminder · Companion · Clarity</title>
@@ -881,6 +886,44 @@ section.cs-plaque{margin-bottom:.65rem}
 }
 </style>
 
+
+<style id="rm-html5-upgrade-v1">
+/* Reminder HTML5 living + SEM-TOPO · educational only — not a fatwa */
+:root {
+  --cs-gold: #c9a84c;
+  --cs-title: #e8d9a8;
+  --cs-ink: #e8f0ea;
+  --cs-ink-muted: #9bb5a8;
+  --cs-font-latin: "Cormorant Garamond", Georgia, serif;
+  --cs-font-arabic: "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
+  color-scheme: dark light;
+}
+[data-gov-clause="GOV-SEM-TOPO-1"] h2 { font-family: var(--cs-font-latin); color: var(--cs-title); }
+[data-gov-clause="GOV-SEM-TOPO-1"] [dir="rtl"],
+[data-gov-clause="GOV-SEM-TOPO-1"] .rp-ar { font-family: var(--cs-font-arabic); }
+#rp-commands, #rp-arkan-islam, #rp-names, #rp-samina, #rp-prophet-spark, #rp-seerah,
+[id^="rm-h-"] { scroll-margin-top: 5.5rem; }
+.rm-deep-nav { margin: 0.5rem 0 0.85rem; }
+.rm-toc-pop-btn {
+  display: inline-flex; padding: 0.4rem 0.75rem; border-radius: 999px;
+  border: 1px solid rgba(201,162,39,0.4); background: rgba(26,107,69,0.3);
+  color: #e8d9a8; font-size: 0.85rem; cursor: pointer;
+}
+.rm-toc-popover {
+  margin: auto; border: 1px solid rgba(201,162,39,0.35); border-radius: 16px;
+  padding: 0.85rem 1rem; background: #0f2a22; color: #e8f0ea;
+  min-width: min(18rem, 92vw);
+}
+.rm-toc-popover .rm-toc-list { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+.rm-toc-popover a { color: #dceee3; text-decoration: none; }
+.rm-toc-kicker { margin: 0; font-size: 0.78rem; color: #c9a84c; letter-spacing: 0.04em; text-transform: uppercase; }
+footer, .rm-edu-footer {
+  margin: 1.5rem 0 2rem; padding: 0.85rem 1rem; border-radius: 14px;
+  border: 1px solid rgba(201,162,39,0.25); background: rgba(0,0,0,0.2);
+  font-size: 0.82rem; color: var(--cs-ink-muted); text-align: center;
+}
+</style>
+
 </head>
 <body data-gov-sem-topo="1" class="cs-rich-tab" data-cs-tab="reminder" data-peak-inline="1">
 
@@ -914,7 +957,42 @@ section.cs-plaque{margin-bottom:.65rem}
 })(document);
 </script>
 
-<main id="reminder-main" class="cs-tab-main" data-cs-tab-body data-gov-clause="GOV-SEM-TOPO-1">
+<main role="main" id="reminder-main" class="cs-tab-main" data-cs-tab-body data-gov-clause="GOV-SEM-TOPO-1">
+
+<nav class="rm-deep-nav" id="rm-deep-nav" aria-label="Reminder deep-learning shelves">
+  <button type="button" class="rm-toc-pop-btn" popovertarget="rm-toc-popover" aria-haspopup="true">Shelves menu</button>
+  <div id="rm-toc-popover" popover="auto" class="rm-toc-popover" role="menu" aria-label="Reminder shelves">
+    <p class="rm-toc-kicker">Jump · Reminder</p>
+    <ol class="rm-toc-list">
+      <li><a href="#rp-commands" role="menuitem">Commands</a></li>
+      <li><a href="#rp-arkan-islam" role="menuitem">Five Pillars</a></li>
+      <li><a href="#rp-names" role="menuitem">Beautiful Names</a></li>
+      <li><a href="#rp-samina" role="menuitem">Samiʿnā</a></li>
+      <li><a href="#rp-prophet-spark" role="menuitem">Prophetic spark</a></li>
+      <li><a href="#rp-seerah" role="menuitem">Seerah</a></li>
+    </ol>
+  </div>
+</nav>
+<script id="rm-toc-scroll-v1">
+(function(w,d){
+  "use strict";
+  if (w.__RM_TOC_SCROLL_V1__) return; w.__RM_TOC_SCROLL_V1__ = true;
+  function go(id){
+    var el=d.getElementById(id); if(!el) return;
+    try{ el.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ el.scrollIntoView(true); }
+  }
+  d.addEventListener("click", function(ev){
+    var a=ev.target&&ev.target.closest&&ev.target.closest("#rm-toc-popover a[href^='#'], #rm-deep-nav a[href^='#']");
+    if(!a) return;
+    var id=(a.getAttribute("href")||"").slice(1);
+    if(!id||!d.getElementById(id)) return;
+    ev.preventDefault(); ev.stopPropagation();
+    go(id);
+    try{ var p=d.getElementById("rm-toc-popover"); if(p&&p.hidePopover) p.hidePopover(); }catch(e){}
+  }, true);
+})(window,document);
+</script>
+
 <article data-cs-tab-body data-tab="reminder" class="cs-rich-tab cs-rich-reminder">
 
 <style id="reminder-mount-vis-v1">
@@ -974,10 +1052,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p class="fh-disc">Educational only — not a fatwa · not a grade of īmān · prefer a local teacher for rulings</p>
 </header>
 <!-- DEEP LEARNING STREAM · revelation-first -->
-<section class="cs-plaque cs-ladder-g2" id="rp-commands" data-arch-level="1" data-path-min="seeker" data-ladder-step="2" data-ladder-title="Allah’s Commands to the Believers" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-commands" data-arch-level="1" data-path-min="seeker" data-ladder-step="2" data-ladder-title="Allah’s Commands to the Believers" data-upgrade-isolate="1" aria-labelledby="rm-h-02-allahs-commands-to-the-believers">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-quran rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">02</span> Allah’s Commands to the Believers</h2>
+<h2 id="rm-h-02-allahs-commands-to-the-believers"><span class="nuros-icon nuros-icon-quran rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">02</span> Allah’s Commands to the Believers</h2>
       <p class="lead">Address verses — on-device library + optional live fetch. Verify on Quran.com.</p>
 <p class="rp-meta"><strong>Live the command:</strong> <a href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a> · <a href="https://seekersguidance.org" target="_blank" rel="noopener">SeekersGuidance</a> · educational only.</p>
     </div>
@@ -1000,10 +1078,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   data-arch-level="1"
   data-path-min="seeker"
   data-enrichment="five-pillars-v1"
-  aria-label="Five Pillars of Islam" data-ladder-step="3" data-ladder-title="Five Pillars · lived reminder">
+  aria-label="Five Pillars of Islam" data-ladder-step="3" data-ladder-title="Five Pillars · lived reminder" aria-labelledby="rm-h-03-five-pillars-lived-reminder">
   <div class="arkan-head">
     <p class="arkan-kicker">Arkān al-Islām · five foundations</p>
-<h2><span class="nuros-icon nuros-icon-salah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">03</span> Five Pillars · lived reminder</h2>
+<h2 id="rm-h-03-five-pillars-lived-reminder"><span class="nuros-icon nuros-icon-salah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">03</span> Five Pillars · lived reminder</h2>
     <p class="arkan-lead">Named, isolated deep-learning cards for Shahādah (Tawḥīd), Ṣalāh, Ṣawm, Zakāh, and Ḥajj — banked on-device with Qur’an and ḥadīth references. Educational only — not a fatwa.</p>
   </div>
 
@@ -1136,9 +1214,9 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   data-arch-level="1"
   data-path-min="seeker"
   data-enrichment="pillar-deep-falah-v1"
-  aria-label="Five Pillars deep learning desks" data-ladder-step="4" data-ladder-title="Five Pillars · desks of understanding">
+  aria-label="Five Pillars deep learning desks" data-ladder-step="4" data-ladder-title="Five Pillars · desks of understanding" aria-labelledby="rm-h-04-five-pillars-desks-of-understanding">
   <p class="pd-kicker">Deep learning · Arkān al-Islām</p>
-  <h2><span class="nuros-icon nuros-icon-salah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">04</span> Five Pillars · desks of understanding</h2>
+  <h2 id="rm-h-04-five-pillars-desks-of-understanding"><span class="nuros-icon nuros-icon-salah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">04</span> Five Pillars · desks of understanding</h2>
   <p class="pd-lead">Inspired by calm, client-side knowledge tools: each pillar opens as its own desk — meaning, evidence, living by it, and common questions. Banked on-device. Educational only — not a fatwa.</p>
 
   <div class="pd-nav" role="tablist" aria-label="Choose a pillar desk">
@@ -1343,10 +1421,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p class="pd-status" id="pd-status" aria-live="polite"></p>
   <p class="pd-foot">Desks inspired by calm open Islamic toolkits (meaning → evidence → living → questions). Optional āyah refresh uses educational APIs. Content banked on-device. Verify rulings with a qualified teacher. Educational only — <strong>not a fatwa</strong>.</p>
 </section>
-<section class="cs-plaque cs-ladder-g2 asma-rich" id="rp-names" data-arch-level="1" data-path-min="seeker" data-asma-enrich="1" data-asma-owner="enrich" data-ladder-step="5" data-ladder-title="Living with the Beautiful Names" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2 asma-rich" id="rp-names" data-arch-level="1" data-path-min="seeker" data-asma-enrich="1" data-asma-owner="enrich" data-ladder-step="5" data-ladder-title="Living with the Beautiful Names" data-upgrade-isolate="1" aria-labelledby="rm-h-05-living-with-the-beautiful-names">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-star rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">05</span> Living with the Beautiful Names</h2>
+<h2 id="rm-h-05-living-with-the-beautiful-names"><span class="nuros-icon nuros-icon-star rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">05</span> Living with the Beautiful Names</h2>
       <p class="lead">Allah’s Names shape hope, fear, and action. Study with <a href="https://quran.com/7/180" target="_blank" rel="noopener noreferrer">Qurʾān 7:180</a> — educational only, not a fatwa.</p>
     </div>
   </div>
@@ -1383,10 +1461,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p class="rp-status" id="rp-name-status" aria-live="polite"></p>
   <p class="edu-chip">Educational only — not a fatwa · lists and glosses differ among scholars · inspired by clear study layouts; wording is original to Clarity</p>
 </section>
-<section class="cs-plaque cs-ladder-g2" id="rp-verse" data-arch-level="1" data-path-min="seeker" data-ladder-step="6" data-ladder-title="One āyah path · library" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-verse" data-arch-level="1" data-path-min="seeker" data-ladder-step="6" data-ladder-title="One āyah path · library" data-upgrade-isolate="1" aria-labelledby="rm-h-06-one-āyah-path-library">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-quran rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">06</span> One āyah path · library</h2>
+<h2 id="rm-h-06-one-āyah-path-library"><span class="nuros-icon nuros-icon-quran rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">06</span> One āyah path · library</h2>
       <p class="lead">On-device bank · optional live refresh · verify in a muṣḥaf.</p>
     </div>
   </div>
@@ -1402,10 +1480,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   </div>
   <p class="rp-status" id="rp-verse-status" aria-live="polite"></p>
 </section>
-<section class="cs-plaque cs-ladder-g2" id="rp-samina" data-arch-level="1" data-path-min="seeker" data-ladder-step="7" data-ladder-title="Samiʿnā wa aṭaʿnā" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-samina" data-arch-level="1" data-path-min="seeker" data-ladder-step="7" data-ladder-title="Samiʿnā wa aṭaʿnā" data-upgrade-isolate="1" aria-labelledby="rm-h-07-samiʿnā-wa-aṭaʿnā">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-hands rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">07</span> Samiʿnā wa aṭaʿnā</h2>
+<h2 id="rm-h-07-samiʿnā-wa-aṭaʿnā"><span class="nuros-icon nuros-icon-hands rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">07</span> Samiʿnā wa aṭaʿnā</h2>
       <p class="lead">We hear and we obey — bank enriched from companion-inline <code>samina-verse-v1</code> · educational only.</p>
     </div>
   </div>
@@ -1420,10 +1498,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   </div>
   <p class="rp-status" id="rp-sam-status" aria-live="polite"></p>
 </section>
-<section class="cs-plaque cs-ladder-g2" id="rp-spark" data-arch-level="1" data-path-min="seeker" data-ladder-step="8" data-ladder-title="Prophetic spark · ḥadīth & seerah" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-spark" data-arch-level="1" data-path-min="seeker" data-ladder-step="8" data-ladder-title="Prophetic spark · ḥadīth & seerah" data-upgrade-isolate="1" aria-labelledby="rm-h-08-prophetic-spark-ḥadīth-seerah">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-seerah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">08</span> Prophetic spark · ḥadīth & seerah</h2>
+<h2 id="rm-h-08-prophetic-spark-ḥadīth-seerah"><span class="nuros-icon nuros-icon-seerah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">08</span> Prophetic spark · ḥadīth & seerah</h2>
       <p class="lead">Grade · collection · number when known. Verify on Sunnah.com.</p>
     </div>
   </div>
@@ -1435,10 +1513,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <a class="rp-btn soft" id="rp-spark-link" href="https://sunnah.com/bukhari:6114" target="_blank" rel="noopener">Sunnah.com</a>
   </div>
 </section>
-<section class="cs-plaque cs-ladder-g2" id="rp-pname" data-arch-level="1" data-path-min="seeker" data-ladder-step="9" data-ladder-title="Daily Name of the Prophet ﷺ" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-pname" data-arch-level="1" data-path-min="seeker" data-ladder-step="9" data-ladder-title="Daily Name of the Prophet ﷺ" data-upgrade-isolate="1" aria-labelledby="rm-h-09-daily-name-of-the-prophet-ﷺ">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-seerah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">09</span> Daily Name of the Prophet ﷺ</h2>
+<h2 id="rm-h-09-daily-name-of-the-prophet-ﷺ"><span class="nuros-icon nuros-icon-seerah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">09</span> Daily Name of the Prophet ﷺ</h2>
       <p class="lead">Names and attributes from the Qurʾān and authentic reports.</p>
     </div>
   </div>
@@ -1447,9 +1525,9 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p class="rp-meta" id="rp-pname-note">The Praised one — his character was the Qurʾān.</p>
   <div class="rp-row"><button type="button" class="rp-btn" data-rp="pname-next">Another name →</button></div>
 </section>
-<section class="cs-plaque cs-plaque-glass cs-plaque-rich ts-studio" id="tafseer-studio-card" data-path-min="practicing" data-rrra="reminder" data-visibility="required" data-enrichment="tafseer-studio-css-tabs-v5" data-ladder-step="10" data-ladder-title="Tafsīr studio · deep learning" data-upgrade-isolate="1">
+<section class="cs-plaque cs-plaque-glass cs-plaque-rich ts-studio" id="tafseer-studio-card" data-path-min="practicing" data-rrra="reminder" data-visibility="required" data-enrichment="tafseer-studio-css-tabs-v5" data-ladder-step="10" data-ladder-title="Tafsīr studio · deep learning" data-upgrade-isolate="1" aria-labelledby="rm-h-10-tafsīr-studio-deep-learning">
 <header class="ts-head"><div class="ts-head-ico" aria-hidden="true">📖</div><div>
-<h2><span class="nuros-icon nuros-icon-scroll rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">10</span> Tafsīr studio · deep learning</h2>
+<h2 id="rm-h-10-tafsīr-studio-deep-learning"><span class="nuros-icon nuros-icon-scroll rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">10</span> Tafsīr studio · deep learning</h2>
 <p class="lead">A full path for one āyah: read · understand · act · go deeper. Educational only — not a fatwa.</p>
 </div></header>
 <div class="ts-css-tabs">
@@ -1595,10 +1673,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 
 <p class="disc">Educational only — not a fatwa. Not a grade of īmān. Verify with Qurʾān, Sunnah, and a local teacher.</p>
 </section>
-<section class="cs-plaque cs-ladder-g2 asma-rich" id="rp-seerah-block" data-arch-level="2" data-path-min="seeker" data-rrra="reminder" data-ladder-step="11" data-ladder-title="Seerah · deep learning" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2 asma-rich" id="rp-seerah-block" data-arch-level="2" data-path-min="seeker" data-rrra="reminder" data-ladder-step="11" data-ladder-title="Seerah · deep learning" data-upgrade-isolate="1" aria-labelledby="rm-h-11-seerah-deep-learning">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-seerah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">11</span> Seerah · deep learning</h2>
+<h2 id="rm-h-11-seerah-deep-learning"><span class="nuros-icon nuros-icon-seerah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">11</span> Seerah · deep learning</h2>
       <p class="lead">Moments from the life of the Prophet ﷺ — lesson, action, and verified paths. Educational only — not a fatwa.</p>
     </div>
   </div>
@@ -1614,10 +1692,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <button type="button" class="rp-btn" data-rp="seerah-next">Another moment →</button>
   </div>
 </section>
-<section class="cs-plaque cs-ladder-g2" id="rp-seerah-timeline-card" data-arch-level="2" data-path-min="practicing" data-ladder-step="12" data-ladder-title="Seerah timeline · key milestones" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-seerah-timeline-card" data-arch-level="2" data-path-min="practicing" data-ladder-step="12" data-ladder-title="Seerah timeline · key milestones" data-upgrade-isolate="1" aria-labelledby="rm-h-12-seerah-timeline-key-milestones">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-path rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">12</span> Seerah timeline · key milestones</h2>
+<h2 id="rm-h-12-seerah-timeline-key-milestones"><span class="nuros-icon nuros-icon-path rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">12</span> Seerah timeline · key milestones</h2>
       <p class="lead">Expand each phase · AH labels · Qur’an citations · Seeker core path or full 12. Optional online abstracts when the network allows.</p>
     </div>
   </div>
@@ -1632,10 +1710,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   </div>
   <p class="edu-chip">Local summaries first · online abstracts are encyclopedia extracts, not rulings</p>
 </section>
-<section class="cs-plaque cs-ladder-g2" id="rp-seerah-family" data-arch-level="2" data-path-min="seeker" data-ladder-step="13" data-ladder-title="Lineage · orientation" data-upgrade-isolate="1" data-enrichment="lineage-merge-v1">
+<section class="cs-plaque cs-ladder-g2" id="rp-seerah-family" data-arch-level="2" data-path-min="seeker" data-ladder-step="13" data-ladder-title="Lineage · orientation" data-upgrade-isolate="1" data-enrichment="lineage-merge-v1" aria-labelledby="rm-h-13-lineage-orientation">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-tree rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">13</span> Lineage · orientation</h2>
+<h2 id="rm-h-13-lineage-orientation"><span class="nuros-icon nuros-icon-tree rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">13</span> Lineage · orientation</h2>
       <p class="lead">A simplified nasab for orientation (not every generation is listed). Classical charts run through ʿAdnān to ʿAbd al-Muṭṭalib.</p>
     </div>
   </div>
@@ -1686,10 +1764,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p class="edu-chip">Orientation only — for detailed nasab see classical works (e.g. Ibn Hishām) with a teacher · Educational only — not a fatwa</p>
   <p class="disc" style="font-size:.72rem;margin-top:.35rem">Merged from Action family-tree module into Reminder ladder 15 · Action no longer hosts a duplicate tree.</p>
 </section>
-<section class="cs-plaque cs-ladder-g2" id="rp-prophet-block" data-arch-level="2" data-path-min="practicing" data-ladder-step="14" data-ladder-title="Stories of the Prophets" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-prophet-block" data-arch-level="2" data-path-min="practicing" data-ladder-step="14" data-ladder-title="Stories of the Prophets" data-upgrade-isolate="1" aria-labelledby="rm-h-14-stories-of-the-prophets">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-seerah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">14</span> Stories of the Prophets</h2>
+<h2 id="rm-h-14-stories-of-the-prophets"><span class="nuros-icon nuros-icon-seerah rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">14</span> Stories of the Prophets</h2>
       <p class="lead">Short narrative · reflection · reference. Educational only — not a fatwa.</p>
     </div>
   </div>
@@ -1698,10 +1776,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <button type="button" class="rp-btn" data-rp="prophet-next">Next story →</button>
   </div>
 </section>
-<section class="cs-plaque cs-ladder-g2" id="rp-char" data-arch-level="3" data-path-min="practicing" data-visibility="required" data-has-tajalliyat="1" data-ladder-step="15" data-ladder-title="Prophetic character" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-char" data-arch-level="3" data-path-min="practicing" data-visibility="required" data-has-tajalliyat="1" data-ladder-step="15" data-ladder-title="Prophetic character" data-upgrade-isolate="1" aria-labelledby="rm-h-15-prophetic-character">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-character rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">15</span> Prophetic character</h2>
+<h2 id="rm-h-15-prophetic-character"><span class="nuros-icon nuros-icon-character rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">15</span> Prophetic character</h2>
       <p class="lead">One graded trait — rotate the bank.</p>
     </div>
   </div>
@@ -1744,9 +1822,9 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 
 
 </section>
-<section data-path-min="seeker" class="cs-plaque cs-plaque-glass" id="fiqh-quiz-card" data-path-min="practicing" data-port="reminder" data-quiz-root="true" data-fetch-scope="quiz-only" data-isolate="true" data-rrra="reminder" data-quiz-restored="1" data-ladder-step="16" data-ladder-title="Sharia IQ & Daily Fiqh" data-upgrade-isolate="1">
+<section data-path-min="seeker" class="cs-plaque cs-plaque-glass" id="fiqh-quiz-card" data-path-min="practicing" data-port="reminder" data-quiz-root="true" data-fetch-scope="quiz-only" data-isolate="true" data-rrra="reminder" data-quiz-restored="1" data-ladder-step="16" data-ladder-title="Sharia IQ & Daily Fiqh" data-upgrade-isolate="1" aria-labelledby="rm-h-16-sharia-iq-daily-fiqh">
 <div class="quiz-seal-head">
-<h2><span class="nuros-icon nuros-icon-shield rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">16</span> Sharia IQ & Daily Fiqh</h2>
+<h2 id="rm-h-16-sharia-iq-daily-fiqh"><span class="nuros-icon nuros-icon-shield rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">16</span> Sharia IQ & Daily Fiqh</h2>
     <p class="td-src" style="font-size:.8rem;margin:.25rem 0 0">
       <strong>Educational only — not a fatwa.</strong> Self-check quizzes; verify every answer with authentic sources.
     </p>
@@ -1832,8 +1910,8 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <p class="disc">Educational only — not a fatwa.</p>
   </div>
 </section>
-<section class="cs-plaque" id="reminder-flip-recall" data-path-min="seeker" data-upgrade-isolate="1" data-rrra="reminder" data-arch-level="4" data-ladder-step="17" data-ladder-title="Flip recall · scenery · path">
-<h2><span class="nuros-icon nuros-icon-path rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">17</span> Flip recall · scenery · path</h2>
+<section class="cs-plaque" id="reminder-flip-recall" data-path-min="seeker" data-upgrade-isolate="1" data-rrra="reminder" data-arch-level="4" data-ladder-step="17" data-ladder-title="Flip recall · scenery · path" aria-labelledby="rm-h-17-flip-recall-scenery-path">
+<h2 id="rm-h-17-flip-recall-scenery-path"><span class="nuros-icon nuros-icon-path rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">17</span> Flip recall · scenery · path</h2>
   <p class="lead" style="font-size:.85rem">Two-way flip · scene survives refresh · local practice path. Educational only — not a fatwa.</p>
 
   <details class="rfr-tutorial" id="rfr-tutorial">
@@ -1915,10 +1993,10 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   </div>
   <p class="disc">Local recall only — not a certificate · not a fatwa · not a grade of īmān</p>
 </section>
-<section class="cs-plaque cs-ladder-g2" id="rp-deepen" data-arch-level="4" data-path-min="seeker" data-ladder-step="18" data-ladder-title="One-minute deepen" data-upgrade-isolate="1">
+<section class="cs-plaque cs-ladder-g2" id="rp-deepen" data-arch-level="4" data-path-min="seeker" data-ladder-step="18" data-ladder-title="One-minute deepen" data-upgrade-isolate="1" aria-labelledby="rm-h-18-one-minute-deepen">
 <div class="cs-plaque-head">
 <div>
-<h2><span class="nuros-icon nuros-icon-seed rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">18</span> One-minute deepen</h2>
+<h2 id="rm-h-18-one-minute-deepen"><span class="nuros-icon nuros-icon-seed rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">18</span> One-minute deepen</h2>
       <p class="lead">Read · name one obedience · optional craft. Private on this device.</p>
     </div>
   </div>
@@ -5315,7 +5393,7 @@ details.clarity-embed-fold[open] .cs-yt-frame-box,
 
 
 
-<footer class="cs-tab-foot" style="margin:1.25rem 0 2rem;padding:.75rem 0;font-size:.78rem;color:#a8b5ad;font-family:Georgia,serif">
+<footer role="contentinfo" class="rm-edu-footer" class="cs-tab-foot" style="margin:1.25rem 0 2rem;padding:.75rem 0;font-size:.78rem;color:#a8b5ad;font-family:Georgia,serif">
   <p style="margin:0">Educational only — not a fatwa. Verify with Qurʾān, Sunnah, and a qualified local teacher.</p>
 </footer>
 </main>
