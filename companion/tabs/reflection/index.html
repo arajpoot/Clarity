@@ -188,6 +188,58 @@ h2 .rf-h-ico, h2 .nuros-icon {
 }
 </style>
 
+
+<style id="rf-junk-offload-v1">
+/* Reflection junk offload + TOC scroll targets · not a fatwa */
+#rf-deep-toc a { cursor: pointer; }
+[id="heart-work-tazkiyah"],
+[id="rf-arkan-iman-reflect"],
+[id="rf-qayyim-heart"],
+[id="tawbah-nasuhah-card"],
+[id="furnish-grave-card"],
+[id="soul-compass-card"],
+[id="rf-daily-dhikr-card"],
+[id="asma-box"],
+[id="reflection-media-restored"],
+[id^="rf-h-"],
+[id^="rf-a-"] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Empty path-only leftovers */
+#cs-mount section.cs-plaque:empty,
+#cs-mount section.cs-plaque:not(:has(*:not(p))),
+#cs-mount section.cs-plaque:has(> p:only-child) {
+  /* fallback below for browsers without :has */
+}
+#cs-mount .cs-chip-row { display: none !important; }
+
+/* Hide bare educational-only only-child paragraphs that sit alone in a plaque */
+#cs-mount section.cs-plaque > p:only-child {
+  /* if only disc line, parent still shows — JS/CSS kill empty parents */
+}
+
+.rf-welcome-compact {
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.35rem 0.75rem 0.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201,162,39,0.22);
+  background: rgba(0,0,0,0.18);
+}
+.rf-welcome-compact > summary {
+  cursor: pointer;
+  color: #c9a84c;
+  font-size: 0.88rem;
+  list-style: none;
+}
+.rf-welcome-compact .welcome-box { margin-top: 0.45rem; }
+
+/* Force-hide empty plaques by attribute leftovers */
+#cs-mount section.cs-plaque[data-cs-path-only]:not([id]) {
+  display: none !important;
+}
+</style>
+
 </head>
 <body data-gov-sem-topo="1" class="cs-rich-tab" data-cs-tab="reflection">
 
@@ -1058,10 +1110,7 @@ r Walk — character in motion</h2>
 </details>
 
 
-<div class="cs-chip-row">
-          <span class="cs-chip">Section</span>
-          <span class="cs-chip">Educational only</span>
-        </div>
+
       </div>
     </div>
   </header>
@@ -1153,20 +1202,11 @@ r Walk — character in motion</h2>
   </div>
   <p class="disc">Educational only — not a fatwa. For personal cases (especially others’ rights), ask a qualified local teacher.</p>
 </section>
-<section class="cs-plaque" data-cs-path-only="new_muslim" data-path-min="seeker">
-  
-</section>
-<section class="cs-plaque" data-cs-path-only="new_muslim" data-path-min="seeker">
-  
-</section>
-<section class="cs-plaque" data-cs-path-only="new_muslim" data-path-min="seeker">
-</section>
-<section class="cs-plaque" data-cs-path-only="practicing" data-path-min="seeker">
-  
-</section>
-<section class="cs-plaque" data-cs-path-only="practicing" data-path-min="seeker">
-  
-</section>
+<!-- offloaded empty path-only plaque -->
+<!-- offloaded empty path-only plaque -->
+<!-- offloaded empty path-only plaque -->
+<!-- offloaded empty path-only plaque -->
+<!-- offloaded empty path-only plaque -->
 
 <section class="cs-plaque rf-daily-dhikr" id="rf-daily-dhikr-card" data-path-min="seeker" data-cs-primary="0" aria-labelledby="rf-h-daily-dhikr-quality-over-count">
   <div class="cs-plaque-head">
@@ -1215,10 +1255,7 @@ r Walk — character in motion</h2>
 
 
 
-<div class="cs-chip-row">
-          <span class="cs-chip">Section</span>
-          <span class="cs-chip">Educational only</span>
-        </div>
+
       </div>
     </div>
   </header>
@@ -1289,7 +1326,13 @@ r Walk — character in motion</h2>
 
 <!-- Tawbah Nasūḥah · authentic educational module · not a fatwa -->
 
-<div class="welcome-box"><div class="salam" id="welcome-text">Assalamu Alaikum</div><div class="stats-row"><span class="stat" id="streak-display">Streak: 0 days</span><span class="stat" id="lessons-display">Lessons: 0</span></div><div class="notify-row"><label class="notify-toggle"><input type="checkbox" id="notify-toggle" onchange="toggleDailyReminder()"><span data-i18n="daily_reminder">Daily reminder to return & furnish the grave</span></label><span id="notify-status" style="font-size:0.82rem; color:#666;"></span></div></div><button type="button" onclick="resetName()" style="background:#888; font-size:0.85rem; padding:0.4rem 0.95rem;">Change name</button></div></div>
+<details class="rf-welcome-compact cs-plaque">
+<summary>Path focus · optional reminder</summary>
+<div class="welcome-box"><div class="salam" id="welcome-text">Assalamu Alaikum</div>
+<div class="stats-row"><span class="stat" id="streak-display">Streak: 0 days</span><span class="stat" id="lessons-display">Lessons: 0</span></div>
+<div class="notify-row"><label class="notify-toggle"><input type="checkbox" id="notify-toggle" onchange="toggleDailyReminder()"><span data-i18n="daily_reminder">Daily reminder to return &amp; furnish the grave</span></label></div>
+</div>
+</details></div><button type="button" onclick="resetName()" style="background:#888; font-size:0.85rem; padding:0.4rem 0.95rem;">Change name</button></div></div>
 <div class="card clarity-pinnable" id="creation-tongue-reflection" data-rrra="reflection">
   <div class="clarity-verse-plaque">
     <div class="cvp-ar">فَتَبَارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ</div>
@@ -1707,6 +1750,52 @@ r Walk — character in motion</h2>
 </footer>
 </main>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script id="rf-toc-scroll-v1">
+/*! Reflection TOC scroll · shell-safe · GOV-SEM-TOPO-1 · not a fatwa */
+(function(w,d){
+  "use strict";
+  if (w.__RF_TOC_SCROLL_V1__) return; w.__RF_TOC_SCROLL_V1__ = true;
+
+  function go(id){
+    if (!id) return;
+    var el = d.getElementById(id);
+    if (!el) return;
+    try {
+      el.setAttribute("tabindex", "-1");
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+    } catch (e) {
+      try { el.scrollIntoView(true); } catch (e3) {}
+    }
+  }
+
+  function onClick(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href^='#']") : null;
+    if (!a) return;
+    var nav = a.closest("#rf-deep-toc, .rf-deep-toc");
+    if (!nav) return;
+    var href = a.getAttribute("href") || "";
+    var id = href.charAt(0) === "#" ? href.slice(1) : "";
+    if (!id || !d.getElementById(id)) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    go(id);
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  }
+
+  d.addEventListener("click", onClick, true);
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    try {
+      var tab = (ev && ev.detail && ev.detail.tab) || "";
+      if (tab && String(tab).toLowerCase() !== "reflection") return;
+    } catch (e) {}
+    var hash = (w.location && w.location.hash) || "";
+    if (hash.length > 1) setTimeout(function(){ go(hash.slice(1)); }, 120);
+  });
+})(window, document);
+</script>
+
 </body>
 </html>
 
