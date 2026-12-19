@@ -93,21 +93,34 @@ section.cs-plaque{margin-bottom:.7rem}
 </head>
 <body data-gov-sem-topo="1" class="cs-rich-tab" data-cs-tab="reality">
 
-<script id="cs-tab-authority-reality" data-tab-authority="1" data-contract-gap-fill="20261212G">
-/*! Tab authority · reality · contract gap fill · GOV §S1 · educational only — not a fatwa */
+<script id="cs-tab-authority-reality" data-tab-authority="1" data-contract-gap-fill="20261219R1">
+/*! Tab authority · reality · GOV-ENG-OWN-1 · self-contained · educational only — not a fatwa */
 (function(w){
   "use strict";
-  var auth = {"tab": "reality", "v": "20261212G", "yt": true, "path": true, "quiz": false, "meme": true, "seerah": true, "pillars": true, "contract": "GOV-20261211-S1"};
+  var auth = {
+    tab: "reality",
+    v: "20261219R1",
+    yt: true,
+    path: true,
+    quiz: false,
+    meme: true,
+    seerah: true,
+    pillars: true,
+    contract: "GOV-20261211-S1",
+    engOwn: "GOV-ENG-OWN-1",
+    shellMode: "mount-only",
+    shellExpectedNoop: true
+  };
   w.__CS_TAB_AUTHORITY__ = auth;
   w.__TAB_AUTHORITY__ = auth;
-  if ("reality" === "reminder") w.__REMINDER_TAB_AUTHORITY__ = Object.assign({}, auth);
-  if ("reality" === "notes") w.__NOTES_TAB_PORT__ = {v: auth.v, meme: !!auth.meme, shellMemeExpectedNoop: true};
-  if ("reality" === "reflection") w.__REFLECTION_TAB_PORT__ = {v: auth.v, shellReflectionExpectedNoop: true};
-  try { w.dispatchEvent(new CustomEvent("clarity:tab-authority", { detail: auth })); } catch (e) {}
+  w.__REALITY_TAB_AUTHORITY__ = auth;
+  w.__REALITY_TAB_OWNS_PLAQUES__ = true;
+  w.__REALITY_SHELL_UNPLUGGED__ = true;
+  try { w.dispatchEvent(new CustomEvent("clarity:tab-authority", {detail: auth})); } catch(e) {}
 })(window);
 </script>
 
-<main id="reality-main" class="cs-tab-main" data-cs-tab-body data-gov-clause="GOV-SEM-TOPO-1">
+<main id="reality-main" data-tab-owned="reality" data-gov-eng="GOV-ENG-OWN-1" data-shell-hands-off="1" class="cs-tab-main" data-cs-tab-body data-gov-clause="GOV-SEM-TOPO-1">
 <article data-cs-tab-body data-tab="reality">
 
 
@@ -1917,5 +1930,40 @@ Audio-visual study companion to <em>Ar-Raḥīq al-Makhtūm</em> (The Sealed Nec
   <p style="margin:0">Educational only — not a fatwa. Verify with Qurʾān, Sunnah, and a qualified local teacher.</p>
 </footer>
 </main>
+
+<script id="reality-province-boot-v1">
+/*! Reality province · declare ownership after mount · educational only — not a fatwa */
+(function(w,d){
+  "use strict";
+  if (w.__REALITY_PROVINCE_BOOT__ === "20261219R1") return;
+  w.__REALITY_PROVINCE_BOOT__ = "20261219R1";
+  function mark(){
+    w.__REALITY_TAB_OWNS_PLAQUES__ = true;
+    w.__REALITY_SHELL_UNPLUGGED__ = true;
+    w.__SKIP_SHELL_REALITY_BOOT__ = true;
+    try {
+      var root = d.getElementById("reality-main") || d.querySelector("[data-tab-owned='reality']");
+      if (root) {
+        root.setAttribute("data-tab-owned", "reality");
+        root.setAttribute("data-gov-eng", "GOV-ENG-OWN-1");
+        root.setAttribute("data-shell-hands-off", "1");
+      }
+      var mount = d.getElementById("cs-mount");
+      if (mount && (mount.querySelector("#reality-main, [data-tab-owned='reality']"))) {
+        mount.setAttribute("data-reality-mode", "mount-only");
+        mount.setAttribute("data-shell-engines", "off-reality");
+      }
+    } catch(e) {}
+  }
+  mark();
+  try { d.addEventListener("clarity:tab-mounted", function(ev){
+    try {
+      var t = (ev && ev.detail && ev.detail.tab) || "";
+      if (String(t).toLowerCase() === "reality") mark();
+    } catch(e) {}
+  }); } catch(e2) {}
+})(window, document);
+</script>
+
 </body>
 </html>
