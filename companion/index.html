@@ -1,20 +1,35 @@
 <!DOCTYPE html>
-<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-MOUNT-PROTOCOL-M3-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-TAB-STATE-M4-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <script id="cs-mount-protocol-v1">
-/*! Clarity Mount Protocol + Shell Diet · GOV-MOUNT-1 · M3 repair · educational only — not a fatwa
- * Root-cause fix: fortify/sandbox re-wrap mountTab after protocol — keep protocol OUTERMOST.
+/*! Clarity Tab State + Mount Protocol · GOV-MOUNT-1 + GOV-TAB-STATE-1 · M4
+ * Research-backed: single-spa lifecycle, URL-as-state, sessionStorage tab scope,
+ * AbortController race cancel, share signals not structures, unmount cleanup.
+ * Educational only — not a fatwa.
  */
 (function(w, d){
   "use strict";
-  if (w.__CS_MOUNT_PROTOCOL_V1__ === "20261219M3") return;
-  w.__CS_MOUNT_PROTOCOL_V1__ = "20261219M3";
+  if (w.__CS_MOUNT_PROTOCOL_V1__ === "20261219M4") return;
+  w.__CS_MOUNT_PROTOCOL_V1__ = "20261219M4";
+
+  /* ── single-spa–style province status ── */
+  var STATUS = {
+    IDLE: "IDLE",
+    LOADING: "LOADING",
+    MOUNTING: "MOUNTING",
+    MOUNTED: "MOUNTED",
+    UNMOUNTING: "UNMOUNTING",
+    ERROR: "ERROR"
+  };
 
   var mountGen = 0;
   var abortCtrl = null;
   var dietDone = false;
   var dietStarted = false;
   var wireAttempts = 0;
+  var province = { tab: "", status: STATUS.IDLE, gen: 0, error: null };
+  var TAB_KEY = "clarity.companion.activeTab";
+  var VALID = { reminder:1, reality:1, reflection:1, action:1, notes:1, about:1, aakhira:1 };
 
   function emit(name, detail){
     try {
@@ -23,13 +38,59 @@
     } catch(e) {}
   }
 
+  function setProvince(patch){
+    for (var k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) province[k] = patch[k];
+    try { d.documentElement.setAttribute("data-tab-status", province.status); } catch(e) {}
+    try { d.body && d.body.setAttribute("data-active-tab", province.tab || ""); } catch(e) {}
+    emit("clarity:tab-state", { province: Object.assign({}, province) });
+  }
+
+  /* ── URL + sessionStorage as shared view-state (not tab content) ── */
+  function readPreferredTab(){
+    try {
+      var hsh = (w.location.hash || "").replace(/^#\/?/, "").toLowerCase();
+      if (VALID[hsh]) return hsh;
+    } catch(e) {}
+    try {
+      var q = new URLSearchParams(w.location.search || "").get("tab");
+      if (q && VALID[String(q).toLowerCase()]) return String(q).toLowerCase();
+    } catch(e) {}
+    try {
+      var s = sessionStorage.getItem(TAB_KEY);
+      if (s && VALID[s]) return s;
+    } catch(e) {}
+    try {
+      var l = localStorage.getItem(TAB_KEY);
+      if (l && VALID[l]) return l;
+    } catch(e) {}
+    return "reminder";
+  }
+
+  function persistTab(tab){
+    tab = String(tab || "reminder").toLowerCase();
+    if (!VALID[tab]) tab = "reminder";
+    try { sessionStorage.setItem(TAB_KEY, tab); } catch(e) {}
+    try { localStorage.setItem(TAB_KEY, tab); } catch(e) {}
+    try {
+      var url = new URL(w.location.href);
+      if (url.searchParams.get("tab") !== tab) {
+        url.searchParams.set("tab", tab);
+        /* soft replace — no reload */
+        w.history.replaceState({ tab: tab, gen: mountGen }, "", url.pathname + url.search + (url.hash || ""));
+      }
+    } catch(e) {}
+    return tab;
+  }
+
   function unmount(){
     try {
+      setProvince({ status: STATUS.UNMOUNTING });
       if (abortCtrl) { try { abortCtrl.abort(); } catch(e) {} abortCtrl = null; }
-      emit("clarity:tab-unmount", { gen: mountGen });
+      emit("clarity:tab-unmount", { gen: mountGen, tab: province.tab });
       var hooks = w.__CLARITY_TAB_BEFORE_UNLOAD__ || [];
       hooks.forEach(function(fn){ try { fn(); } catch(e) {} });
       w.__CLARITY_TAB_BEFORE_UNLOAD__ = [];
+      setProvince({ status: STATUS.IDLE });
     } catch(e) {}
   }
 
@@ -40,25 +101,30 @@
   };
 
   function beginMount(tab){
+    tab = persistTab(tab);
     unmount();
     mountGen += 1;
     var myGen = mountGen;
     abortCtrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-    emit("clarity:tab-mount-start", { tab: String(tab||""), gen: myGen });
+    setProvince({ tab: tab, status: STATUS.MOUNTING, gen: myGen, error: null });
+    emit("clarity:tab-mount-start", { tab: tab, gen: myGen, signal: abortCtrl && abortCtrl.signal });
     return {
       gen: myGen,
+      tab: tab,
       signal: abortCtrl && abortCtrl.signal,
       isStale: function(){ return myGen !== mountGen; },
       complete: function(root){
         if (myGen !== mountGen) return false;
-        emit("clarity:tab-mounted", {
-          tab: String(tab||""),
-          gen: myGen,
-          root: root || d.getElementById("cs-mount")
-        });
-        emit("clarity:tab-change", { tab: String(tab||""), gen: myGen });
+        setProvince({ status: STATUS.MOUNTED, gen: myGen });
+        emit("clarity:tab-mounted", { tab: tab, gen: myGen, root: root || d.getElementById("cs-mount") });
+        emit("clarity:tab-change", { tab: tab, gen: myGen });
         scheduleDiet();
         return true;
+      },
+      fail: function(err){
+        if (myGen !== mountGen) return;
+        setProvince({ status: STATUS.ERROR, error: String(err || "mount failed") });
+        emit("clarity:tab-mount-error", { tab: tab, gen: myGen, error: String(err || "") });
       }
     };
   }
@@ -111,29 +177,29 @@
     setTimeout(function(){ if (!dietDone) run(); }, 4000);
   }
 
-  /** Keep protocol as OUTERMOST mountTab wrapper (survives fortify/sandbox re-wrap). */
+  /** Keep protocol as OUTERMOST mountTab wrapper (survives fortify). */
   function wireShell(){
     try {
       var S = w.ClarityCompanionShell;
       if (!S || typeof S.mountTab !== "function") return false;
-      /* Already outermost protocol wrapper */
       if (S.mountTab.__isProtocolMount === true) return true;
-
       var prev = S.mountTab.bind(S);
       var wrapped = function(tab){
-        tab = String(tab || "reminder").toLowerCase();
+        tab = String(tab || readPreferredTab() || "reminder").toLowerCase();
         var ticket = beginMount(tab);
         var ret;
-        try { ret = prev(tab); } catch(e) { scheduleDiet(); throw e; }
-        /* Legacy async fetch emits clarity:tab-mounted — also safety diet */
+        try { ret = prev(tab); } catch(e) {
+          ticket.fail(e && e.message);
+          scheduleDiet();
+          throw e;
+        }
         setTimeout(scheduleDiet, 2000);
         return ret;
       };
       wrapped.__isProtocolMount = true;
-      wrapped.__protocolPrev = prev;
       S.mountTab = wrapped;
       S.__protocolWrapped = true;
-      S.protocol = "20261219M3";
+      S.protocol = "20261219M4";
       return true;
     } catch(e) { return false; }
   }
@@ -143,35 +209,58 @@
     wireShell();
     try {
       var S = w.ClarityCompanionShell;
-      if (S && typeof S.mountTab === "function" && S.mountTab.__isProtocolMount !== true) {
-        wireShell();
-      }
+      if (S && typeof S.mountTab === "function" && S.mountTab.__isProtocolMount !== true) wireShell();
     } catch(e) {}
     if (wireAttempts < 40) setTimeout(keepOutermost, 250);
   }
 
+  /* Public API */
   w.ClarityMountProtocol = {
-    version: "20261219M3",
+    version: "20261219M4",
+    STATUS: STATUS,
     beginMount: beginMount,
     unmount: unmount,
     scheduleDiet: scheduleDiet,
     wireShell: wireShell,
-    getMountGen: function(){ return mountGen; }
+    getMountGen: function(){ return mountGen; },
+    getProvince: function(){ return Object.assign({}, province); },
+    readPreferredTab: readPreferredTab,
+    persistTab: persistTab
+  };
+  w.ClarityTabState = {
+    version: "20261219M4",
+    /** Shell-owned cross-cutting only — theme, path, active tab. Tab content stays in-tab. */
+    get: function(){ return Object.assign({}, province); },
+    preferredTab: readPreferredTab,
+    persistTab: persistTab,
+    onChange: function(fn){
+      if (typeof fn !== "function") return function(){};
+      var h = function(ev){ try { fn(ev.detail && ev.detail.province); } catch(e) {} };
+      d.addEventListener("clarity:tab-state", h);
+      return function(){ d.removeEventListener("clarity:tab-state", h); };
+    }
   };
   w.ClarityShellDiet = {
-    version: "20261219M3",
+    version: "20261219M4",
     policy: "A critical · B deferred · C tab-owned · never thin tab HTML",
     schedule: scheduleDiet
   };
 
   function boot(){
-    emit("clarity:shell-bootstrap", { protocol: "20261219M3" });
+    emit("clarity:shell-bootstrap", { protocol: "20261219M4" });
+    setProvince({ tab: readPreferredTab(), status: STATUS.IDLE, gen: 0 });
     keepOutermost();
     setTimeout(scheduleDiet, 5000);
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  d.addEventListener("clarity:tab-mounted", function(){ scheduleDiet(); });
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    try {
+      var t = ev && ev.detail && ev.detail.tab;
+      if (t) setProvince({ tab: String(t), status: STATUS.MOUNTED });
+    } catch(e) {}
+    scheduleDiet();
+  });
 })(window, document);
 </script>
 
