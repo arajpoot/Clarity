@@ -82,6 +82,38 @@
       "id": "C1-RAIL",
       "binding": true,
       "after": "C1E"
+    },
+    "semantic_topo": {
+      "id": "GOV-SEM-TOPO-1",
+      "invoke": "SEM_TOPO",
+      "binding": true,
+      "url": "https://clarity-dawah.fyi/docs/governance/semantic-topo/",
+      "must": [
+        "one_main_per_tab",
+        "header_for_hero",
+        "section_major_shelves",
+        "article_standalone_cards",
+        "nav_for_real_navigation",
+        "aria_labelledby_on_sections",
+        "islamic_topography_tokens",
+        "look_lock_css",
+        "no_deenrichment"
+      ],
+      "must_not": [
+        "wrap_shell_chrome_in_tab_main",
+        "nav_for_every_button_row",
+        "strip_engines_for_semantics",
+        "washed_light_on_light"
+      ],
+      "css": "/companion/assets/css/cs-sem-topo-v1.css",
+      "audit": [
+        "exactly_one_main",
+        "major_shelves_section_with_headings",
+        "path_panel_nav_where_applicable",
+        "topography_css_present",
+        "no_content_loss",
+        "engines_wire_after_tab_mounted"
+      ]
     }
   },
   "rooms": [
@@ -92,15 +124,17 @@
     "craft"
   ],
   "docs_governed": [
+    "/governance/",
     "/docs/",
-    "/docs/governance/",
     "/docs/governance/build-seal/",
-    "/docs/governance/foundation-board/",
-    "/docs/sources/",
-    "/docs/privacy/",
     "/docs/rooms/",
+    "/docs/governance/GOVERNANCE.json",
+    "/docs/governance/foundation-board/",
+    "/docs/privacy/",
+    "/docs/sources/",
+    "/docs/governance/",
     "/docs/start/",
-    "/governance/"
+    "/docs/governance/semantic-topo/"
   ],
   "shell": {
     "id": "S1",
@@ -183,7 +217,7 @@
         },
         "adhkar_dhikr_card": {
           "required": true,
-          "live": "Pulsating / is-on Dhikr-Adhkār card above rail",
+          "live": "Pulsating / is-on Dhikr-Adhk\u0101r card above rail",
           "invariant": "INV-ADHKAR"
         },
         "bottom_nav_rail": {
@@ -233,13 +267,13 @@
     "tier": "Critical",
     "locked": true,
     "do_not_drop": true,
-    "change_control": "Requires explicit BUILD_SEAL exception + human approval — never silent snapshot update",
-    "source_of_truth": "Live Companion product UX as of 2026-12-13 (Map Reminder pill + Dhikr/Adhkār pulse card)",
+    "change_control": "Requires explicit BUILD_SEAL exception + human approval \u2014 never silent snapshot update",
+    "source_of_truth": "Live Companion product UX as of 2026-12-13 (Map Reminder pill + Dhikr/Adhk\u0101r pulse card)",
     "method": [
       "Golden / characterization invariants (not full HTML dump)",
       "Contract tests in BUILD_SEAL must FAIL if any invariant missing",
       "Runtime guardian script re-hydrates chrome if DOM was stripped",
-      "Phase 0-1 and later phases may only DELETE scripts on fighter allowlist — never touch golden selectors"
+      "Phase 0-1 and later phases may only DELETE scripts on fighter allowlist \u2014 never touch golden selectors"
     ],
     "invariants": [
       {
@@ -275,7 +309,7 @@
       },
       {
         "id": "INV-ADHKAR",
-        "description": "Adhkār / Dhikr card present and visible (pulsating/is-on acceptable)",
+        "description": "Adhk\u0101r / Dhikr card present and visible (pulsating/is-on acceptable)",
         "selectors": [
           "#cs-tab-adhkar",
           "[data-core-shell='adhkar']"
@@ -291,7 +325,7 @@
       },
       {
         "id": "INV-ADHKAR-CONTENT",
-        "description": "Adhkār has Arabic and English (or kicker)",
+        "description": "Adhk\u0101r has Arabic and English (or kicker)",
         "selectors": [
           "#cs-tab-adhkar-ar",
           "#cs-tab-adhkar-en",
@@ -323,8 +357,8 @@
       }
     ],
     "phase_rules": {
-      "phase_0": "Freeze golden invariants only — no deletes of matching nodes",
-      "phase_1": "Abolish fighters only — fighter allowlist scripts/CSS; golden selectors are hard-exclude from any stripper",
+      "phase_0": "Freeze golden invariants only \u2014 no deletes of matching nodes",
+      "phase_1": "Abolish fighters only \u2014 fighter allowlist scripts/CSS; golden selectors are hard-exclude from any stripper",
       "phase_2_plus": "Power Deed may move provincial assets; cannot move or delete golden chrome",
       "forbidden": [
         "Removing #clarity-door-rail or #cs-tab-adhkar",
@@ -347,7 +381,7 @@
   },
   "engineering_chrome": {
     "id": "C1E",
-    "title": "Core chrome engineering contract (binding · Critical)",
+    "title": "Core chrome engineering contract (binding \u00b7 Critical)",
     "binding": true,
     "locked": true,
     "do_not_drop": true,
@@ -356,11 +390,11 @@
       "C1",
       "C1G"
     ],
-    "problem_statement": "DOM presence and data-core-shell markers are necessary but not sufficient. A designed Map Reminder label or static adhkar node can PASS marker audits while FAILING live product: no pulse, no tab switch, no zikr rotation. Industry name: tests pass but UI is broken — functional tests must assert behavior, not only structure.",
+    "problem_statement": "DOM presence and data-core-shell markers are necessary but not sufficient. A designed Map Reminder label or static adhkar node can PASS marker audits while FAILING live product: no pulse, no tab switch, no zikr rotation. Industry name: tests pass but UI is broken \u2014 functional tests must assert behavior, not only structure.",
     "forbidden": [
       "Replacing a working Map Reminder control with a non-navigating label-only button",
-      "Replacing a pulsing Dhikr/Adhkār card with a static non-animated plaque that never updates",
-      "Shipping guardian text-injection as a substitute for the real rail/adhkār engine",
+      "Replacing a pulsing Dhikr/Adhk\u0101r card with a static non-animated plaque that never updates",
+      "Shipping guardian text-injection as a substitute for the real rail/adhk\u0101r engine",
       "Declaring BUILD_SEAL GREEN on marker checks alone without engineering probes",
       "Deleting protected owner assets that power pulse/navigation without behavior-change approval"
     ],
@@ -379,20 +413,20 @@
       },
       {
         "id": "ENG-ADHKAR-VISIBLE",
-        "description": "Adhkār/Dhikr card must be user-visible on companion shell (not opacity 0, not display none, not covered uselessly)",
+        "description": "Adhk\u0101r/Dhikr card must be user-visible on companion shell (not opacity 0, not display none, not covered uselessly)",
         "probe": "getComputedStyle display/visibility/opacity; bounding box height > 0",
         "fail_if": "node exists in DOM but not seeable"
       },
       {
         "id": "ENG-ADHKAR-PULSE-OR-ROTATE",
-        "description": "Working product shows pulsing or rotating zikr — static forever text is a regression unless behavior-change approved",
+        "description": "Working product shows pulsing or rotating zikr \u2014 static forever text is a regression unless behavior-change approved",
         "probe": "animation|transition on card OR text rotation timer OR is-on pulse class driven by interval",
         "accept": "CSS animation, JS interval rotating bank, or opacity pulse",
         "fail_if": "static single line never changes and no pulse class/animation"
       },
       {
         "id": "ENG-OWNER-ASSETS",
-        "description": "Protected owner assets for rail/adhkār must remain loadable unless replaced with proven equivalent",
+        "description": "Protected owner assets for rail/adhk\u0101r must remain loadable unless replaced with proven equivalent",
         "protected_assets_examples": [
           "companion-ux-restore-v1.js",
           "companion-nav-polish-v1.js",
@@ -415,23 +449,23 @@
       "rule": "Marker-only GREEN is forbidden. Engineering probes required for BUILD_SEAL on shell chrome."
     },
     "phase_rules": {
-      "phase_0": "Do not touch owner assets for rail/adhkār/pulse",
+      "phase_0": "Do not touch owner assets for rail/adhk\u0101r/pulse",
       "phase_1": "Fighter allowlist only; protected_assets_examples hard-exclude",
       "phase_1_forbidden": "Any strip that removes pulse/rotate engine without replacement probe GREEN",
       "rollback_policy": "If live users report non-functional Map or dead adhkar, revert shell HTML before further phases"
     },
-    "honest_admission": "Prior C1G guardian could set Map Reminder text and display:flex on #cs-tab-adhkar without restoring true pulse/rotation or full rail navigation engine — that is a facade. C1E forbids facade-only seals."
+    "honest_admission": "Prior C1G guardian could set Map Reminder text and display:flex on #cs-tab-adhkar without restoring true pulse/rotation or full rail navigation engine \u2014 that is a facade. C1E forbids facade-only seals."
   },
   "shell_islands": {
     "id": "C1-ISLANDS",
-    "title": "Amanah Islands — named section architecture for §C1 core assets",
+    "title": "Amanah Islands \u2014 named section architecture for \u00a7C1 core assets",
     "binding": true,
     "locked": true,
     "pattern": "CSS contain + isolation:isolate + data-shell-island + MutationObserver sentinel",
     "research": [
-      "CSS containment (layout/style/paint) — treat subtree as independent island",
-      "isolation:isolate — stacking context fortress without iframe cost",
-      "Avoid full Shadow DOM on fixed rail (breaks legacy owner CSS) — attribute islands instead"
+      "CSS containment (layout/style/paint) \u2014 treat subtree as independent island",
+      "isolation:isolate \u2014 stacking context fortress without iframe cost",
+      "Avoid full Shadow DOM on fixed rail (breaks legacy owner CSS) \u2014 attribute islands instead"
     ],
     "islands": {
       "top-chrome": {

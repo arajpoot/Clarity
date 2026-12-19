@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-gov-build="GOV-20261213-C1" lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clarity · Governance contract</title>
-  <meta name="description" content="Full Clarity governance: submission rules, sources, privacy, visibility & richness, companion foundation, Foundation Board, upgrade safety. Discovery only — does not replace room apps.">
+  <meta name="description" content="Binding Clarity governance GOV-20261213: submission, sources, privacy, visibility, foundation, Build Seal, upgrade preserve, ClarityTabModel. Educational only — not a fatwa.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://clarity-dawah.fyi/docs/governance/">
   <style>
     :root {
       --bg: #0b1f1a; --card: #0f2a22; --text: #e8f0ea; --muted: #9bb5a8;
       --gold: #d4b45a; --border: rgba(212, 180, 90, 0.28); --accent: #1fa67a;
-      --soft: rgba(15, 76, 58, 0.45);
+      --soft: rgba(15, 76, 58, 0.45); --bind: #c45c26;
     }
     @media (prefers-color-scheme: light) {
       :root {
         --bg: #f6f1e7; --card: #fffdf8; --text: #1c2a22; --muted: #5a6358;
         --gold: #8a6a1a; --border: #e1dacb; --accent: #0d4f3c; --soft: #e6f2ec;
+        --bind: #9a3f12;
       }
     }
     * { box-sizing: border-box; }
@@ -32,7 +33,13 @@
     .lede { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.25rem; }
     .stamp { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
       text-transform: uppercase; color: var(--gold); border: 1px solid var(--border);
-      border-radius: 999px; padding: 0.28rem 0.65rem; margin-bottom: 1.25rem; background: var(--soft); }
+      border-radius: 999px; padding: 0.28rem 0.65rem; margin-bottom: 0.75rem; background: var(--soft); }
+    .bind-banner {
+      border: 1px solid var(--gold); border-left: 4px solid var(--bind);
+      background: var(--soft); border-radius: 12px; padding: 0.75rem 0.9rem;
+      margin: 0 0 1.25rem; font-size: 0.88rem;
+    }
+    .bind-banner strong { color: var(--gold); }
     h2 { font-size: 1.08rem; margin: 1.65rem 0 0.55rem; color: var(--gold); font-weight: 700; }
     h3 { font-size: 0.95rem; margin: 1rem 0 0.35rem; font-weight: 700; }
     p, li { font-size: 0.94rem; }
@@ -54,7 +61,12 @@
     code { font-size: 0.86em; background: var(--soft); padding: 0.08rem 0.3rem; border-radius: 4px; }
     .toc { font-size: 0.88rem; }
     .toc a { text-decoration: none; }
-  </style>
+    .key {
+      font-size: 1.05rem; font-weight: 800; letter-spacing: 0.06em;
+      color: var(--bg); background: var(--gold); display: inline-block;
+      padding: 0.4rem 0.8rem; border-radius: 10px; margin: 0.35rem 0 0.75rem;
+    }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -63,12 +75,24 @@
       <a href="/docs/sources/">Sources</a> · <a href="/docs/privacy/">Privacy</a>
     </nav>
 
-    <p class="stamp">Educational only — not a fatwa · full contract</p>
+    
+    <aside class="bind-banner" role="note" data-governance-bind="GOV-20261213">
+      <strong>Binding clause · GOV-20261213</strong> —
+      Every upgrade in this castle is governed by the
+      <a href="/docs/governance/">Governance contract</a>
+      and must pass <a href="/docs/governance/build-seal/"><code>BUILD_SEAL</code></a>.
+      Room apps may be stricter; they may not be weaker.
+      Machine-readable: <a href="/docs/governance/GOVERNANCE.json"><code>GOVERNANCE.json</code></a>.
+    </aside>
+
+
+    <p class="stamp">Educational only — not a fatwa · full contract · GOV-20261213</p>
     <h1>Governance contract</h1>
     <p class="lede">
       Binding rules for the Clarity castle. This is a <strong>discovery document</strong> —
-      it does not replace Companion, Yawm, University, Amānah, or Craft, and it does not rewrite their navigation.
-      Room apps may be stricter; they may not be weaker.
+      it does not replace Companion, Yawm, University, Amānah, or Craft navigation.
+      <strong>Room apps may be stricter; they may not be weaker.</strong>
+      All upgrades, deploys, and seals are subordinate to this contract.
     </p>
 
     <div class="card toc">
@@ -79,197 +103,226 @@
         <li><a href="#sources">Sources</a></li>
         <li><a href="#privacy">Privacy &amp; on-device</a></li>
         <li><a href="#visibility">Visibility &amp; richness</a></li>
-        <li><a href="#foundation">Companion foundation (Campus-grade)</a></li>
+        <li><a href="#foundation">Companion foundation</a></li>
         <li><a href="#foundation-board">Foundation Board</a></li>
-        <li><a href="#upgrades">Upgrade &amp; preserve rules</a></li>
+        <li><a href="#build-seal">Build Seal (§P1)</a></li>
+        <li><a href="#upgrades">Upgrade &amp; preserve</a></li>
+        <li><a href="#script-model">Script model (ClarityTabModel)</a></li>
         <li><a href="#rooms">Five rooms</a></li>
-        <li><a href="#charters">Room charters (summary)</a></li>
+        <li><a href="#charters">Room charters</a></li>
         <li><a href="#done">What “done” looks like</a></li>
         <li><a href="#change">Change control</a></li>
       </ol>
     </div>
 
     <h2 id="identity">1. Identity</h2>
-    <div class="card">
-      <p class="rule"><strong>What Clarity is:</strong> a private, educational companion for learning and remembrance.</p>
-      <p class="rule"><strong>What Clarity is not:</strong> a fatwa desk, a court, a bank, a seminary, a grade of īmān, or a substitute for a living teacher you trust.</p>
+    <div class="rule">
+      <p><strong>What Clarity is:</strong> a private, educational companion for learning and remembrance.</p>
+      <p><strong>What Clarity is not:</strong> a fatwa desk, a court, a bank, a seminary, a grade of īmān, or a substitute for a living teacher you trust.</p>
     </div>
 
     <h2 id="submission">2. Core submission rules</h2>
-    <ol>
+    <ul>
       <li><strong>Arabic on top</strong> where Qur’ān text is shown. Translation is a bridge, not a replacement.</li>
       <li><strong>No practice card without a citation</strong> the user can open (āyah reference or collection · number).</li>
       <li><strong>Do not say “the Sunnah is…”</strong> when you mean “this report in Bukhārī / Muslim …” — name the report.</li>
       <li><strong>Do not mix ranks:</strong> Qur’ān, ṣaḥīḥ reports, and optional media must not share the same visual tier.</li>
       <li><strong>When two ṣaḥīḥ reports need fiqh to reconcile:</strong> print both and send the user to a scholar. Do not invent a third source called Clarity.</li>
       <li><strong>Night and grave-facing content</strong> stays Qur’ān, ṣaḥīḥ, death-awareness, and istighfār — not entertainment sīrah.</li>
-    </ol>
+    </ul>
 
     <h2 id="sources">3. Sources policy</h2>
-    <div class="card">
-      <ul>
-        <li><a href="https://quran.com" rel="noopener noreferrer" target="_blank">Quran.com</a> — Qur’ān text and translations</li>
-        <li><a href="https://sunnah.com" rel="noopener noreferrer" target="_blank">Sunnah.com</a> — hadith collections with numbers</li>
-      </ul>
-      <ul>
-        <li>Prefer <strong>collection · number · grade</strong> when a report is shown as evidence.</li>
-        <li>If a grade is not loaded: say so honestly and link the source page.</li>
-        <li>Do not present machine translation as an official tafsīr.</li>
-      </ul>
-      <p>Detail: <a href="/docs/sources/">Sources policy</a>.</p>
+    <div class="grid two">
+      <div class="pill"><b>Qur’ān</b> Prefer <a href="https://quran.com" rel="noopener">Quran.com</a> text and translations.</div>
+      <div class="pill"><b>Hadith</b> Prefer <a href="https://sunnah.com" rel="noopener">Sunnah.com</a> with collection · number · grade.</div>
     </div>
+    <ul>
+      <li>If a grade is not loaded: say so honestly and link the source page.</li>
+      <li>Do not present machine translation as an official tafsīr.</li>
+    </ul>
+    <p>Detail: <a href="/docs/sources/">Sources policy</a>.</p>
 
     <h2 id="privacy">4. Privacy &amp; on-device data</h2>
-    <div class="card">
-      <ul>
-        <li>Sensitive Amānah material is designed to stay <strong>on this device</strong> where implemented that way.</li>
-        <li>Clarity does not store your vault passphrase on Clarity servers.</li>
-        <li>Private trust notes are not published as public web pages.</li>
-        <li>Use a strong device passcode; back up anything important with a method you control.</li>
-        <li>Treat educational screens as learning aids — not court filings.</li>
-      </ul>
-      <p>Detail: <a href="/docs/privacy/">Privacy</a> · Desk: <a href="/amana/">Amānah</a>.</p>
-    </div>
+    <ul>
+      <li>Sensitive Amānah material stays <strong>on this device</strong> where implemented that way.</li>
+      <li>Clarity does not store vault passphrases on Clarity servers.</li>
+      <li>Private trust notes are not published as public web pages.</li>
+      <li>Treat educational screens as learning aids — not court filings.</li>
+    </ul>
+    <p>Detail: <a href="/docs/privacy/">Privacy</a> · Desk: <a href="/amana/">Amānah</a>.</p>
 
     <h2 id="visibility">5. Visibility &amp; richness clauses</h2>
-    <p>These protect the user from “empty shell” upgrades and accidental hide-states. They bind Companion especially; other rooms should not regress them.</p>
     <div class="card">
       <h3>Visibility</h3>
       <ul>
-        <li><strong>§V1 — Mounted work must be seeable.</strong> Content that belongs on the active tab/path must not sit at <code>display:none</code>, zero height, or near-zero opacity because of a stray style or parent chain.</li>
-        <li><strong>§V2 — Path lock ≠ hard wipe.</strong> Hiding sections for an educational path is allowed. Silently destroying markup, canvas, or media hosts is not.</li>
-        <li><strong>§V3 — Media hosts stay dimensional.</strong> Meme stage/canvas and reflection media frames keep a real minimum height when their section is legitimately open.</li>
-        <li><strong>§V4 — Details may open for access.</strong> Enrichment held in details elements may be opened by foundation scripts so the user can reach what the tab promises.</li>
+        <li><strong>§V1 — Mounted work must be seeable.</strong> Active tab content must not sit at <code>display:none</code>, zero height, or near-zero opacity by accident.</li>
+        <li><strong>§V2 — Path lock ≠ hard wipe.</strong> Hiding for pedagogy is allowed; silently destroying markup/canvas is not.</li>
+        <li><strong>§V3 — Media hosts stay dimensional.</strong> Meme stage/canvas keep a real minimum height when open.</li>
+        <li><strong>§V4 — Details may open for access.</strong> Enrichment in details may be opened so the user reaches what the tab promises.</li>
       </ul>
       <h3>Richness</h3>
       <ul>
-        <li><strong>§R1 — Intro honesty.</strong> Section counts and pathway blurbs must match what the active path/tab actually offers — not a global maximum.</li>
-        <li><strong>§R2 — Enrichment holds.</strong> Reflection / deep-hold / archive layers exist to preserve curated richness across deploys. An upgrade may refine them; it may not blank them without a named migration.</li>
-        <li><strong>§R3 — Engines rehydrate.</strong> Tab HTML injected into the mount must re-run its scripts (Campus-style mount fortify). A pretty shell with dead engines is a failed deploy.</li>
-        <li><strong>§R4 — Craft boundaries.</strong> Meme and heavy craft desks respect path governance and Craft’s media charter; they must not flash into Seeker-only views.</li>
+        <li><strong>§R1 — Intro honesty.</strong> Counts and blurbs match the active path.</li>
+        <li><strong>§R2 — Enrichment holds.</strong> Upgrades may refine layers; they may not blank them without migration.</li>
       </ul>
     </div>
 
     <h2 id="foundation">6. Companion foundation (Campus-grade)</h2>
-    <p>
-      University keeps a charter and ordered stages so progress is not a random pile of pages.
-      Companion keeps a <strong>foundation seal</strong> and layered modules so reminder work is not one fragile file.
-    </p>
+    <p>Companion ships foundation modules together. Upgrades refine; they do not orphan chrome, banner, or tab shells.</p>
+    <p>Board: <a href="/docs/governance/foundation-board/">Companion Foundation Board</a>.</p>
+
+    <h2 id="foundation-board">7. Foundation Board</h2>
+    <ul>
+      <li>Do not remove modules that ship together without a named migration.</li>
+      <li>Chrome is identity — refine, don’t orphan.</li>
+      <li>Recommended load order and deploy checklist live on the board page.</li>
+    </ul>
+
+    <h2 id="build-seal">8. Build Seal (§P1)</h2>
+    <div class="key">BUILD_SEAL</div>
+    <p>No “green” claim without crawl · sim · fix · snapshot · audit. Invoke key <code>BUILD_SEAL</code> or say <strong>Bismillāh · Build Seal</strong>.</p>
+    <p>Process: <a href="/docs/governance/build-seal/">Build Seal</a>.</p>
+    <ul>
+      <li>Crawl live (cache-busted)</li>
+      <li>Multi-cycle sim (≥12 where applicable)</li>
+      <li>Hard errors → zero</li>
+      <li>Snapshot under <code>governance/snapshots/</code></li>
+      <li>Audit gate mapped to this contract</li>
+    </ul>
+
+    <h2 id="upgrades">9. Upgrade &amp; preserve rules</h2>
+    <p class="rule"><strong>Binding for Port lobby and every room</strong> — Companion, Yawm, University, Amānah, Craft. A deploy to one door must not erase another.</p>
+    <ul>
+      <li><strong>Additive first.</strong> Prefer versioned files (<code>*-v2.js</code>) over silent overwrite of foundation.</li>
+      <li><strong>Soft-noop over delete</strong> when neutralizing freeloader scripts — keep ids stable.</li>
+      <li><strong>No loss of work in place</strong> — on-device state (meme, notes directory, vault) is not wiped by CSS-only deploys.</li>
+      <li><strong>Last-wins seals</strong> may lock APIs; they must not strip core engines without a board note.</li>
+      <li><strong>Stricter room rules allowed; weaker preserve rules are not.</strong></li>
+    </ul>
+
+    <h2 id="script-model">10. Script model (ClarityTabModel) — binding for UI upgrades</h2>
     <div class="card">
-      <ul>
-        <li><strong>Seal:</strong> <code>data-companion-foundation-seal="v1"</code> and <code>data-clarity-room="companion"</code> mark the shell.</li>
-        <li><strong>Own asset graph:</strong> Companion lives under <code>/companion/</code> + <code>/companion/assets/</code> — not inside another room’s bundle.</li>
-        <li><strong>Path governance:</strong> Seeker → New Muslim → Daily Muslim → Aspiring Daʿī are educational tracks, not ranks of īmān.</li>
-        <li><strong>Mount fortify:</strong> tab mount re-inserts scripts and dispatches mount events so hydrators run.</li>
-        <li><strong>Visibility foundation + hold-fix:</strong> protect richness after style/path races.</li>
-        <li><strong>Integrity pass:</strong> cards outside the active path stay gated; vault/craft boundaries respected.</li>
-        <li><strong>Archive layers:</strong> versioned archive/enrich modules may stack; newer layers refine, older layers are not deleted casually.</li>
-      </ul>
-      <p>Operator note: offline pulls and deploys should ship the seal, shell, path governance, mount fortify, visibility foundation, and integrity modules together.</p>
+      <p>Reference implementation: Companion <strong>Notes · Meme Studio</strong> (<code>ClarityMeme</code>). App-wide pattern for tab upgrades:</p>
+      <ol>
+        <li><strong>Event policy matrix</strong> — classify targets as <code>form</code> | <code>action</code> | <code>ignore</code> (and room-specific). Native <code>&lt;select&gt;</code> / inputs must never be capture-blocked.</li>
+        <li><strong>Sealed public API</strong> — one <code>window.ClarityX</code> object via <code>ClarityTabModel.sealApi</code>.</li>
+        <li><strong>Proxy state + single rAF paint</strong> — coalesce draws; use <code>batch()</code> for bulk assigns.</li>
+      </ol>
+      <p>Helpers: <code>ClarityTabModel.createPolicy</code> · <code>createStateProxy</code> · <code>raf</code> · <code>sealApi</code> · <code>bindRoot</code>.</p>
+      <p class="rule"><strong>§M1</strong> Upgrades that touch interactive desks should adopt this model or document an explicit exception in the Build Seal snapshot.</p>
     </div>
 
     
-    <div class="card" id="foundation-board">
-      <h3>§F1 — Foundation Board (binding operator list)</h3>
-      <p>
-        The <strong>Companion Foundation Board</strong> is the authoritative one-page list of
-        core modules, recommended load order, and <strong>do-not-remove</strong> assets for Campus-grade Companion.
-        It is part of this contract, not an optional wiki note.
-      </p>
-      <ul>
-        <li><strong>Document:</strong> <a href="/docs/governance/foundation-board/">/docs/governance/foundation-board/</a></li>
-        <li><strong>Seal:</strong> <code>data-companion-foundation-seal="v1"</code> remains until a major foundation bump.</li>
-        <li><strong>Ship-together:</strong> shell, foundation CSS, path progress/visibility/curriculum/governance, nav polish, YT engine, visibility foundation, hold-fix, integrity, mount fortify, baseline fortify, ladder CSS, and tab bodies under <code>/companion/tabs/</code>.</li>
-        <li><strong>Load order:</strong> chrome CSS → foundation CSS → shell JS → path cluster → nav → YT → fortify/integrity → tab mount with safe script rehydrate (inline first; heavy external deferred).</li>
-        <li><strong>Empty shell or frozen shell</strong> both fail §R1 / §V1 for that deploy surface.</li>
-        <li><strong>Enrichment</strong> (asma, tajweed, hajj, meme, archive layers) is additive and versioned; it must not replace or delete Foundation Board rows without a named migration.</li>
-      </ul>
-      <p>Operator checklist on the Board page is the minimum pre-release soak for Companion foundation deploys.</p>
-    </div>
+<section id="shell-skeleton" class="gov-clause" data-clause="S1">
+  <h2>§S1 — Room shell is skeleton only (binding)</h2>
+  <p><strong>Federal / provincial model:</strong> room shell = limited federal power; tab HTML = curriculum authority.</p>
+  <ul>
+    <li>Mount full <code>data-cs-tab-body</code>; re-run <strong>all</strong> tab scripts (no <code>slice(0, N)</code> cap); dispatch <code>clarity:tab-mounted</code>.</li>
+    <li>Chrome only: nav, banner slot, path ribbon.</li>
+    <li>Must not strip sections, break expanders/drawers, or fight tab engines with unbounded fortifiers.</li>
+    <li>Stricter safety OK; weaker §V1 (seeable + operable) is not.</li>
+  </ul>
+  <p class="edu-chip">Educational governance — not a fatwa · GOV-20261213</p>
+</section>
 
-    <h2 id="upgrades">7. Upgrade &amp; preserve rules</h2>
-    <p>
-      These rules bind the <strong>Port lobby</strong> and <strong>every room</strong>:
-      Companion, Yawm, University (Campus), Amānah, and Craft.
-      A deploy to one door must not erase another.
-    </p>
-    <div class="card">
-      <p><strong>No upgrade may cause loss of work in place — on the Port or in any room.</strong></p>
-      <h3>Castle-wide</h3>
-      <ol>
-        <li><strong>Additive first.</strong> Prefer new versioned files (<code>*-v2.js</code> / <code>*-v2.css</code>) over silent overwrite of foundation modules.</li>
-        <li><strong>Room isolation.</strong> Deploying one room (or Port) must not require wiping another room’s HTML, assets, or service-worker bucket.</li>
-        <li><strong>Cache honesty.</strong> Service worker and CDN query strings must deliver the new layer without purging unrelated room caches. Phase A buckets stay per-room: port · yawm · companion · campus · amana · craft · assets.</li>
-        <li><strong>On-device user data.</strong> Path unlocks, notes, vault blobs, campus progress, and similar <code>localStorage</code> / IndexedDB keys are user data — rename only with read-migrate-write.</li>
-        <li><strong>Rollback is a feature.</strong> Keep a prior asset version query or archive folder; prefer roll-forward or roll-back over “delete and hope.”</li>
-        <li><strong>Empty shell is a defect.</strong> If a page or tab promises sections the user cannot open or see, the deploy fails §R1 / §V1 for that surface.</li>
-        <li><strong>Port is not disposable chrome.</strong> The lobby (<code>/</code>) is the map of the castle. Upgrades may refine it; they must not strand users without working door links to all five rooms.</li>
-      </ol>
-      <h3>Per surface</h3>
-      <ul>
-        <li><strong>Port</strong> — preserve five-door entry, educational disclaimers, and room-nav assets; do not fold room apps back into a single monolith without an explicit architecture decision.</li>
-        <li><strong>Companion</strong> — never strip <code>data-companion-foundation-seal</code> without a major foundation bump; ship shell, mount fortify, path governance, visibility foundation, and integrity together.</li>
-        <li><strong>Yawm</strong> — preserve today’s-portion modules and daily loop structure; do not clear the user’s day markers without migration.</li>
-        <li><strong>University (Campus)</strong> — preserve charter limits and ordered stages; progress markers stay on-device study mirrors, not grades of īmān.</li>
-        <li><strong>Amānah</strong> — never ship a change that exfiltrates vault passphrases or rewrites encrypted blobs without a versioned migrator; desk remains usable without unlock.</li>
-        <li><strong>Craft</strong> — preserve media daʿwah charter (source discipline, scenery rules, educational stamp); studio state on-device is not to be wiped by a CSS-only deploy.</li>
-      </ul>
-      <p>Stricter room rules are allowed. Weaker preserve rules are not.</p>
-    </div>
+<section id="shell-core-authority" class="gov-clause" data-clause="C1" data-binding="true">
+  <h2>§C1 — Companion core shell authority (foundation · binding)</h2>
+  <p><strong>Site-wide for Companion:</strong> the room shell holds permanent federal authority over core chrome and the learning-path frame. Thinning fighters (§S1) must never remove or de-rich these.</p>
+  <p><strong>Preserve list (core authority):</strong></p>
+  <ul>
+    <li><strong>Learning path</strong> — path doors, progress ribbon, stage UI</li>
+    <li><strong>Hierarchy ladder chrome</strong> — shell-level study order when present</li>
+    <li><strong>Bottom door rail</strong> — Reminder · Reality · Reflection · Action · Notes · About</li>
+    <li><strong>Adhkār cards</strong> — fixed bar (<code>#cs-tab-adhkar</code>) with kicker, English, reference, Arabic; updates per tab</li>
+    <li><strong>Help / Map</strong> — dual <strong>Map Reminder</strong> pill plus physical <strong>Help</strong> pill (<code>#cs-help-pill</code>) in the Reminder cluster</li>
+    <li><strong>Top chrome</strong> — brand, room strip, Day / Night / Auto</li>
+    <li><strong>Banner slot</strong> — Qur’an / live / salah frame host</li>
+    <li><strong>Islamic topography</strong> — shell plaque &amp; rail styling</li>
+    <li><strong>Mount</strong> — <code>#cs-mount</code> full <code>data-cs-tab-body</code>, all tab scripts, no count cap</li>
+  </ul>
+  <p><strong>Tabs own:</strong> curriculum shelves (Beautiful Names, seerah, meme, directory, quiz banks). Power Deed may download tab installments; it must not transfer the preserve list out of the shell.</p>
+  <p><strong>Markers:</strong> core blocks carry <code>data-core-shell="…"</code> on Companion shell HTML for audit.</p>
+  <p class="edu-chip">Educational governance — not a fatwa · GOV-20261213 · complements §S1</p>
+</section>
 
-    <h2 id="rooms">8. Five rooms — boundaries</h2>
+<section id="shell-golden-chrome" class="gov-clause" data-clause="C1G" data-binding="true">
+  <h2>§C1G — Golden chrome lock (binding · Critical)</h2>
+  <p><strong>Pin live product behavior</strong> so Phase 0–1 and later upgrades cannot silently drop it.</p>
+  <p>As of <strong>2026-12-13</strong>, Companion live chrome includes:</p>
+  <ul>
+    <li><strong>Map Reminder</strong> — Reminder door control with Map + Reminder identity</li>
+    <li><strong>Dhikr / Adhkār card</strong> — visible pulse card (<code>#cs-tab-adhkar</code> · <code>is-on</code>)</li>
+    <li><strong>Six-tab door rail</strong> — <code>#clarity-door-rail</code></li>
+  </ul>
+  <p><strong>How we refuse to lose it</strong> (industry pattern: characterization / golden invariants + contract gate):</p>
+  <ol>
+    <li><strong>Invariants</strong> in <code>GOVERNANCE.json → golden_chrome</code> — not a brittle full-HTML dump</li>
+    <li><strong>BUILD_SEAL gate</strong> fails if any Critical invariant is missing</li>
+    <li><strong>Runtime guardian</strong> on the shell re-hydrates Map label + adhkār visibility if a stripper removes them</li>
+    <li><strong>Phase 1 strippers</strong> hard-exclude golden selectors from any delete list</li>
+    <li>Changing goldens requires label <code>behavior-change</code> + human approval — never rubber-stamp</li>
+  </ol>
+  <p class="edu-chip">Educational governance — not a fatwa · GOV-20261213 · complements §C1 / §S1</p>
+</section>
+
+<section id="shell-engineering-chrome" class="gov-clause" data-clause="C1E" data-binding="true">
+  <h2>§C1E — Core chrome engineering contract (binding · Critical)</h2>
+  <p><strong>Markers are not enough.</strong> A control that only looks like Map Reminder, or an Adhkār node that never pulses/rotates, is a <em>facade</em>. BUILD_SEAL must not pass on facade.</p>
+  <p><strong>Required engineering behavior:</strong></p>
+  <ul>
+    <li><strong>ENG-MAP-NAV</strong> — Map/Reminder control navigates (tab mount / openTab / history), not label-only</li>
+    <li><strong>ENG-RAIL-ALL-TABS</strong> — each door tab navigates</li>
+    <li><strong>ENG-ADHKAR-VISIBLE</strong> — card seeable (not merely in DOM)</li>
+    <li><strong>ENG-ADHKAR-PULSE-OR-ROTATE</strong> — pulse animation and/or rotating zikr bank (static forever = regression)</li>
+    <li><strong>ENG-OWNER-ASSETS</strong> — do not delete ux-restore / nav-polish / rail engines without proven replacement</li>
+  </ul>
+  <p><strong>Forbidden:</strong> replacing working pulse + navigation with designed-but-dead chrome; guardian text-injection as sole engine; marker-only GREEN seals.</p>
+  <p class="edu-chip">Educational governance — not a fatwa · GOV-20261213 · complements §C1 / §C1G</p>
+</section>
+
+
+
+
+    <h2 id="rooms">11. Five rooms — boundaries</h2>
     <div class="grid two">
       <div class="pill"><b>Companion</b> Pathways · reminder · tools · RRRA</div>
-      <div class="pill"><b>Yawm</b> Today’s portion · daily loop · heart of the castle</div>
-      <div class="pill"><b>University</b> Ordered study · study mirror, not a grade of īmān</div>
-      <div class="pill"><b>Amānah</b> Trust desk · optional vault · not legal advice</div>
-      <div class="pill"><b>Craft</b> Workbenches — meme, tajweed, calligraphy, quiz, notes</div>
+      <div class="pill"><b>Yawm</b> Today’s portion · daily loop</div>
+      <div class="pill"><b>University</b> Ordered study · not a grade of īmān</div>
+      <div class="pill"><b>Amānah</b> Trust desk · not legal advice</div>
+      <div class="pill"><b>Craft</b> Meme, tajweed, calligraphy, quiz, notes</div>
     </div>
     <p>Map: <a href="/docs/rooms/">Five rooms</a> · <a href="/docs/start/">How to start</a>.</p>
 
-    <h2 id="charters">9. Room charters (summary)</h2>
-    <h3>Campus · University</h3>
+    <h2 id="charters">12. Room charters (summary)</h2>
     <ul>
-      <li>Not a physical university or accredited degree; not a grade of īmān.</li>
-      <li>Not affiliated with Al-Azhar, Madinah, IIUM, or any named institution.</li>
-      <li>Full text: <a href="/charter/">Charter</a> · room: <a href="/campus/">University</a>.</li>
-    </ul>
-    <h3>Craft · Media daʿwah</h3>
-    <ul>
-      <li>Scripture lines from governed packs — not free-type as revelation.</li>
-      <li>Scenery discipline; shariah scan on remote backgrounds; educational stamp on export.</li>
-      <li>Workbench: <a href="/craft/meme/">Meme Studio</a>.</li>
-    </ul>
-    <h3>Amānah · Trust desk</h3>
-    <ul>
-      <li>Optional on-device passphrase; not a bank, court will, or inheritance order.</li>
-    </ul>
-    <h3>Companion · Pathways</h3>
-    <ul>
-      <li>Four doors are educational tracks; ordered quiz/unlock is a study ladder, not a certificate.</li>
-      <li>Section visibility matches the active path — tools must not silently reopen locked desks.</li>
+      <li><strong>Campus</strong> — not an accredited degree; not affiliated with named institutions. <a href="/charter/">Charter</a>.</li>
+      <li><strong>Craft · Media</strong> — scripture from governed packs; scenery discipline; educational stamp on export.</li>
+      <li><strong>Amānah</strong> — optional on-device passphrase; not a bank or court will.</li>
+      <li><strong>Companion pathways</strong> — study ladders, not certificates; path lock must not silently reopen locked desks.</li>
     </ul>
 
-    <h2 id="done">10. What “done” looks like</h2>
-    <div class="card">
-      <ul>
-        <li><strong>Hear this</strong> — Qur’ān / ṣaḥīḥ with a path to verify.</li>
-        <li><strong>Obey this</strong> — one clear educational action, not a private ruling.</li>
-        <li><strong>Send it ahead</strong> — deeds and notes that stay on the device unless exported.</li>
-      </ul>
-      <p>They never need a madhhab picker to use the home screen. Companion richness remains visible after upgrades.</p>
-    </div>
-
-    <h2 id="change">11. Change control</h2>
+    <h2 id="done">13. What “done” looks like</h2>
     <ul>
-      <li>This page consolidates policy. <strong>Room apps keep their own code and nav.</strong></li>
+      <li><strong>Hear this</strong> — Qur’ān / ṣaḥīḥ with a path to verify.</li>
+      <li><strong>Obey this</strong> — one clear educational action, not a private ruling.</li>
+      <li><strong>Send it ahead</strong> — deeds and notes that stay on-device unless exported.</li>
+    </ul>
+    <p>Users never need a madhhab picker to use the home screen. Companion richness remains visible after upgrades.</p>
+
+    <h2 id="change">14. Change control</h2>
+    <ul>
+      <li>This page consolidates policy. Room apps keep their own code and nav.</li>
       <li>Stricter room rules are allowed; weaker ones are not.</li>
-      <li>If a feature cannot name its source, keep private data local, or preserve Companion foundation modules, it does not ship under Clarity’s name.</li>
+      <li>If a feature cannot name its source, keep private data local, or preserve foundation modules, it does not ship under Clarity’s name.</li>
+      <li><strong>Contract id <code>GOV-20261213</code></strong> supersedes prior governance stamps for upgrade binding. Historical pages remain discoverable.</li>
     </ul>
 
-    <footer class="foot">
-      <nav aria-label="Docs">
+    
+    <div class="foot">
+      <nav>
         <a href="/docs/">Docs</a>
+        <a href="/docs/governance/">Governance</a>
+        <a href="/docs/governance/build-seal/">Build Seal</a>
         <a href="/docs/sources/">Sources</a>
         <a href="/docs/privacy/">Privacy</a>
         <a href="/docs/rooms/">Rooms</a>
@@ -277,16 +330,9 @@
         <a href="/">Port lobby</a>
       </nav>
       <p>Educational only — not a fatwa · not legal advice · not a court document.</p>
-      <p>Build: governance-full · 20261126G · visibility · richness · foundation · castle-wide upgrade-preserve.</p>
-    </footer>
+      <p>Build: <code>GOV-20261213</code> · binding upgrades · ClarityTabModel · visibility · richness · foundation.</p>
+    </div>
+
   </div>
-
-<section class="card" id="sem-topo">
-  <h2>§SEM-TOPO · Semantic landmarks &amp; Islamic topography</h2>
-  <p>Binding foundation for Companion shell, tabs, and future room upgrades. Invoke key: <code>SEM_TOPO</code>.</p>
-  <p><a href="/docs/governance/semantic-topo/">Open clause GOV-SEM-TOPO-1</a></p>
-  <p style="color:var(--muted);font-size:.85rem">Educational only — not a fatwa.</p>
-</section>
-
 </body>
 </html>
