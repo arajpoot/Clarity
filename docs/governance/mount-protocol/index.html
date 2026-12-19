@@ -1,44 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Clarity · Mount Protocol &amp; Shell Diet</title>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clarity · Mount Protocol</title>
 <style>
-:root{--bg:#0b1f1a;--card:#0f2a22;--text:#e8f0ea;--muted:#9bb5a8;--gold:#d4b45a;--border:rgba(212,180,90,.28);--accent:#1fa67a}
+:root{--bg:#0b1f1a;--card:#0f2a22;--text:#e8f0ea;--gold:#d4b45a;--border:rgba(212,180,90,.28);--accent:#1fa67a;--muted:#9bb5a8}
 body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--text);line-height:1.55}
-.wrap{max-width:46rem;margin:0 auto;padding:1.25rem 1.1rem 3rem}
-h1{color:var(--gold);font-size:1.4rem}h2{color:#f3e6c0;font-size:1.08rem;margin-top:1.35rem}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.05rem;margin:1rem 0}
-code{color:var(--gold);font-family:ui-monospace,monospace;font-size:.88em}
-.disc{color:var(--muted);font-size:.85rem}a{color:var(--accent)}
-table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--border);padding:.4rem .5rem;text-align:left}
-</style>
-</head>
-<body>
-<main class="wrap">
-<p class="disc"><a href="/docs/governance/">Governance</a> · mount protocol · pass2</p>
-<h1>Mount Protocol &amp; Shell Diet</h1>
-<p><strong>Clause:</strong> <code>GOV-MOUNT-1</code> · <strong>Invoke:</strong> <code>MOUNT_PROTOCOL</code> / <code>SHELL_DIET</code> · <strong>Build:</strong> 20261219M2</p>
-<section class="card"><h2>Lifecycle</h2>
-<table>
-<tr><th>Phase</th><th>Duty</th></tr>
-<tr><td>bootstrap</td><td>A-class assets, rail, protocol wireShell</td></tr>
-<tr><td>mount-start</td><td>Abort prior · ticket generation</td></tr>
-<tr><td>tab-mounted</td><td>Province boots; diet may start</td></tr>
-<tr><td>unmount</td><td>Abort + beforeUnload hooks</td></tr>
-</table>
-<p><code>ClarityMountProtocol.beginMount(tab)</code> wraps <code>ClarityCompanionShell.mountTab</code>.</p>
-</section>
-<section class="card"><h2>Diet</h2>
-<table>
-<tr><th>Class</th><th>Load</th></tr>
-<tr><td>A</td><td>Critical path (router, fortify, eng-own)</td></tr>
-<tr><td>B</td><td>After first mount / idle / 4s safety</td></tr>
-<tr><td>C</td><td>Tab HTML only — never thinned for shell diet</td></tr>
-</table>
-</section>
+.wrap{max-width:44rem;margin:0 auto;padding:1.25rem}h1{color:var(--gold)}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;margin:1rem 0}
+code{color:var(--gold)}.disc{color:var(--muted);font-size:.85rem}
+</style></head>
+<body><main class="wrap">
+<h1>Mount Protocol · GOV-MOUNT-1 · M3</h1>
+<div class="card">
+<p><strong>Root cause fixed:</strong> mount-fortify re-wrapped <code>mountTab</code> after protocol, so <code>beginMount</code> never ran (gen stayed 0).</p>
+<p><strong>M3:</strong> protocol re-asserts as outermost wrapper for ~10s (<code>__isProtocolMount</code>).</p>
+<p>Diet B-class after first mount / idle / 4s safety. Never thin tab HTML.</p>
+</div>
 <p class="disc">Educational only — not a fatwa.</p>
-</main>
-</body>
-</html>
+</main></body></html>
