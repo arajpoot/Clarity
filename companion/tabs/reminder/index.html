@@ -620,7 +620,7 @@
   <p class="rp-status" id="rp-name-status" aria-live="polite"></p>
   <p class="edu-chip">Educational only — not a fatwa · lists and glosses differ among scholars · inspired by clear study layouts; wording is original to Clarity</p>
 </section>
-<section class="cs-plaque cs-ladder-g2" id="rp-verse" data-section="one-ayah-path" data-section-title="One āyah path · library" data-section-num="06" data-tab-owned="reminder" data-shell-hands-off="1" data-upgrade-isolate="1" data-engine="ClarityReminderPeakR3" data-wire="ClarityVerseSection" data-build-seal="VERSE-SECTION-FINAL-20261220" data-pill-registry="verse-next,verse-fetch,lib[data-ref],quran-link" data-gov-clause="GOV-ENG-OWN-1" data-arch-level="1" data-path-min="seeker" data-ladder-step="6" data-ladder-title="One āyah path · library" aria-labelledby="rm-h-06-one-āyah-path-library">
+<section class="cs-plaque cs-ladder-g2" id="rp-verse" data-section="one-ayah-path" data-section-title="One āyah path · library" data-section-num="06" data-tab-owned="reminder" data-shell-hands-off="1" data-upgrade-isolate="1" data-engine="ClarityReminderPeakR3" data-wire="ClarityVerseSection" data-build-seal="VERSE-SECTION-HARD-20261220" data-pill-registry="verse-next,verse-fetch,lib[data-ref],quran-link" data-gov-clause="GOV-ENG-OWN-1" data-arch-level="1" data-path-min="seeker" data-ladder-step="6" data-ladder-title="One āyah path · library" aria-labelledby="rm-h-06-one-āyah-path-library">
 <div class="cs-plaque-head">
 <div>
 <h2 id="rm-h-06-one-āyah-path-library"><span class="nuros-icon nuros-icon-quran rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">06</span> One āyah path · library</h2>
@@ -1543,7 +1543,7 @@
 <script src="/companion/assets/companion-reminder-tab-engines-subset.js?v=20261220L1" defer data-tab-owned="reminder" data-extracted-from="rm-tab-engines-subset-v1"></script>
 
 <script src="/companion/assets/companion-asma-shell-v1.js?v=20261220ASMA-SECTION-FINAL" defer data-tab-owned="reminder" data-asma-owner="shell"></script>
-<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261220L1" defer data-tab-owned="reminder" data-extracted-from="companion-reminder-peak-r3-inline"></script>
+<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261220VERSE-FINAL" defer data-tab-owned="reminder" data-extracted-from="companion-reminder-peak-r3-inline"></script>
 
 <script src="/companion/assets/companion-reminder-fetch-guard.js?v=20261220L2" defer data-tab-owned="reminder" data-extracted-from="companion-reminder-fetch-guard-inline"></script>
 
@@ -1608,7 +1608,7 @@
 <script src="/companion/assets/companion-reminder-char-quiz.js?v=20261220L2" defer data-tab-owned="reminder" data-extracted-from="reminder-char-quiz-hydrate-v1"></script>
 
 
-<script src="/companion/assets/companion-reminder-reminder-peak-rewire-v1.js?v=20261220L3" defer data-tab-owned="reminder" data-extracted-from="reminder-peak-rewire-v1"></script>
+<script src="/companion/assets/companion-reminder-reminder-peak-rewire-v1.js?v=20261220QUIET" defer data-tab-owned="reminder" data-extracted-from="reminder-peak-rewire-v1"></script>
 
 
 
@@ -1818,25 +1818,30 @@
 </script>
 
 
+
 <script id="rm-verse-section-wire-v1">
-/*! One āyah path · BUILD_SEAL VERSE-SECTION-FINAL-20261220 · educational only — not a fatwa */
+/*! One āyah path · HARD wire · BUILD_SEAL VERSE-SECTION-HARD-20261220 · not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__RM_VERSE_SECTION_WIRE_V1__) return;
-  w.__RM_VERSE_SECTION_WIRE_V1__ = "VERSE-SECTION-FINAL-20261220";
+  w.__RM_VERSE_SECTION_WIRE_V1__ = "VERSE-SECTION-HARD-20261220";
 
+  var lastAct = 0;
   function peak(){ return w.ClarityReminderPeakR3; }
 
   function act(a){
+    var now = Date.now();
+    if (now - lastAct < 280) return true; /* debounce noise */
+    lastAct = now;
     try {
       var p = peak();
-      if (p && p.handleAction) { p.handleAction(a); return true; }
-      if (p && a === "verse-next" && p.paintVerse) {
+      if (!p) return false;
+      if (a === "verse-next" && p.paintVerse) {
         p.paintVerse((p.st && p.st.verse || 0) + 1, false); return true;
       }
-      if (p && a === "verse-fetch" && p.paintVerse) {
+      if (a === "verse-fetch" && p.paintVerse) {
         p.paintVerse(p.st && p.st.verse || 0, true); return true;
       }
+      if (p.handleAction) { p.handleAction(a); return true; }
     } catch (e) {}
     return false;
   }
@@ -1845,7 +1850,8 @@
     var root = d.getElementById("rp-verse");
     if (!root) return;
     root.setAttribute("data-wire-live", "1");
-    root.setAttribute("data-build-seal", "VERSE-SECTION-FINAL-20261220");
+    root.setAttribute("data-build-seal", "VERSE-SECTION-HARD-20261220");
+    root.setAttribute("data-shell-hands-off", "1");
     root.querySelectorAll("[data-rp='verse-next'],[data-rp='verse-fetch']").forEach(function(btn){
       if (btn.getAttribute("data-verse-wired") === "1") return;
       btn.setAttribute("data-verse-wired", "1");
@@ -1854,6 +1860,7 @@
         try {
           ev.preventDefault();
           if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+          else ev.stopPropagation();
         } catch (e) {}
         act(a);
       }, true);
@@ -1861,26 +1868,27 @@
     try {
       var p = peak();
       if (p && p.buildVerseLib) p.buildVerseLib();
-      if (p && p.paintVerse) p.paintVerse(p.st && p.st.verse || 0, false);
+      if (p && p.paintVerse && !w.__VERSE_LAST_REF__) p.paintVerse(p.st && p.st.verse || 0, false);
     } catch (e2) {}
   }
 
   d.addEventListener("clarity:tab-mounted", function(ev){
     var t=""; try{ t=String((ev.detail&&ev.detail.tab)||"").toLowerCase(); }catch(e){}
     if (t && t !== "reminder") return;
-    setTimeout(wire, 100);
+    setTimeout(wire, 120);
   });
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(wire, 50); });
-  else setTimeout(wire, 50);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(wire, 60); });
+  else setTimeout(wire, 60);
 
   w.ClarityVerseSection = {
     wire: wire,
     act: act,
     section: "one-ayah-path",
-    seal: "VERSE-SECTION-FINAL-20261220"
+    seal: "VERSE-SECTION-HARD-20261220"
   };
 })(window, document);
 </script>
+
 
 </body>
 </html>
