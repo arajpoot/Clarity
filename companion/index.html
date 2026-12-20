@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-TAB-STATE-M5-P7-ENGOWN-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-GOV-BUILD-SEAL-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <script id="cs-mount-protocol-v1">
 /*! Clarity Tab State + Mount Protocol · GOV-MOUNT-1 + GOV-TAB-STATE-1 · M5
@@ -2498,5 +2498,65 @@ a:focus-visible, button:focus-visible {
   companion-shell-core seals permanent chrome via manifest + audit (rail stays light-DOM for fixed layout).
   Educational only — not a fatwa
 -->
+
+<script id="cs-gov-build-seal-v1">
+/*! GOV-20261213 BUILD_SEAL · companion shell audit · educational only — not a fatwa */
+(function(w, d){
+  "use strict";
+  if (w.__CS_GOV_BUILD_SEAL_V1__ === "20261219BS1") return;
+  w.__CS_GOV_BUILD_SEAL_V1__ = "20261219BS1";
+
+  var CLAUSES = [
+    { id: "C1.door-rail", sel: "#clarity-door-rail[data-core-shell='door-rail'], #clarity-door-rail" },
+    { id: "C1.adhkar", sel: "#cs-tab-adhkar[data-core-shell='adhkar'], #cs-tab-adhkar" },
+    { id: "C1.mount", sel: "#cs-mount[data-core-shell='mount'], #cs-mount" },
+    { id: "C1.help-map", sel: "[data-core-shell='help-map'], [data-shell-island='help-map']" },
+    { id: "C1.learning-path", sel: "[data-core-shell='learning-path'], #cs-path-progress-host, #cs-path-progress-p0" },
+    { id: "C1-RAIL.tabs", test: function(){
+      var need = ["reminder","reality","reflection","action","notes","about"];
+      return need.every(function(t){ return !!d.querySelector('[data-rail-tab="'+t+'"]'); });
+    }},
+    { id: "M5.protocol", test: function(){ return !!(w.ClarityMountProtocol || d.getElementById("cs-mount-protocol-v1")); }},
+    { id: "M4.tab-state", test: function(){ return !!(w.ClarityTabState || w.ClarityMountProtocol); }},
+    { id: "ENG-OWN.marker", test: function(){ return !!(w.__CS_PHASE4_MOUNT_ONLY_V1__ || d.getElementById("cs-phase4-mount-only-v1") || d.getElementById("cs-reflection-mount-only-v1")); }},
+    { id: "V1.seeable-mount", test: function(){
+      var m = d.getElementById("cs-mount");
+      if (!m) return false;
+      var st = w.getComputedStyle(m);
+      return st.display !== "none" && st.visibility !== "hidden";
+    }},
+    { id: "DISCLAIMER.educational", test: function(){
+      var t = (d.body && d.body.innerText) || "";
+      return /not a fatwa/i.test(t) || /educational only/i.test(t);
+    }}
+  ];
+
+  function run(){
+    var out = { id: "BUILD_SEAL", gov: "GOV-20261213", ok: true, pass: [], fail: [], at: Date.now() };
+    CLAUSES.forEach(function(c){
+      var good = false;
+      try {
+        if (c.test) good = !!c.test();
+        else if (c.sel) good = !!d.querySelector(c.sel);
+      } catch(e) { good = false; }
+      if (good) out.pass.push(c.id);
+      else { out.fail.push(c.id); out.ok = false; }
+    });
+    w.__CLARITY_BUILD_SEAL__ = out;
+    try {
+      d.documentElement.setAttribute("data-build-seal", out.ok ? "GREEN" : "RED");
+      d.documentElement.setAttribute("data-build-seal-fail", out.fail.join(",") || "");
+    } catch(e) {}
+    return out;
+  }
+
+  w.ClarityBuildSeal = { run: run, version: "20261219BS1" };
+  function boot(){ try { run(); } catch(e) {} }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot, 50); });
+})(window, document);
+</script>
+
 </body>
 </html>
