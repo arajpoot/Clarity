@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-GOV-BUILD-SEAL-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-BISMILLAH-SEAL-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <script id="cs-mount-protocol-v1">
 /*! Clarity Tab State + Mount Protocol · GOV-MOUNT-1 + GOV-TAB-STATE-1 · M5
@@ -1663,14 +1663,11 @@ a:focus-visible, button:focus-visible {
 </script>
 
 <script id="cs-phase4-mount-only-v1">
-/*! Phase 7 · eng-own on mount event (sentinels optional)
- * Live P6: body sentinels often stripped by mount extract — trust clarity:tab-mounted tab id
- * for the six self-contained tabs. Educational only — not a fatwa.
- */
+/*! Eng-own sticky · Bismillāh seal · educational only — not a fatwa */
 (function(w, d){
   "use strict";
-  if (w.__CS_PHASE4_MOUNT_ONLY_V1__ === "20261219P7") return;
-  w.__CS_PHASE4_MOUNT_ONLY_V1__ = "20261219P7";
+  if (w.__CS_PHASE4_MOUNT_ONLY_V1__ === "20261219P7s") return;
+  w.__CS_PHASE4_MOUNT_ONLY_V1__ = "20261219P7s";
 
   var TABS = {
     action: "__ACTION_SHELL_UNPLUGGED__",
@@ -1681,32 +1678,13 @@ a:focus-visible, button:focus-visible {
     reminder: "__REMINDER_SHELL_UNPLUGGED__"
   };
 
-  function hasSentinel(tab){
-    try {
-      var mount = d.getElementById("cs-mount");
-      var roots = [d, mount];
-      var sels = [
-        "#cs-tab-owned-" + tab,
-        "#" + tab + "-main[data-tab-owned]",
-        "[data-tab-owned=\"" + tab + "\"]",
-        "[data-cs-tab-owned=\"" + tab + "\"]"
-      ];
-      for (var r = 0; r < roots.length; r++) {
-        if (!roots[r] || !roots[r].querySelector) continue;
-        for (var i = 0; i < sels.length; i++) {
-          if (roots[r].querySelector(sels[i])) return true;
-        }
-      }
-    } catch(e) {}
-    return false;
-  }
-
   function mark(tab, why){
     if (!TABS[tab]) return false;
+    /* sticky: never clear once set */
     w[TABS[tab]] = true;
     try {
       d.documentElement.setAttribute("data-eng-own-" + tab, "1");
-      d.documentElement.setAttribute("data-eng-own-why-" + tab, String(why || "mount"));
+      if (why) d.documentElement.setAttribute("data-eng-own-why-" + tab, String(why));
     } catch(e) {}
     return true;
   }
@@ -1714,18 +1692,12 @@ a:focus-visible, button:focus-visible {
   function onMount(ev){
     try {
       var t = String((ev && ev.detail && ev.detail.tab) || "").toLowerCase();
-      if (!TABS[t]) return;
-      /* Primary: mount event for known self-contained tabs */
-      mark(t, "mount-event");
-      /* Secondary: reinforce if sentinel survived extract */
-      if (hasSentinel(t)) mark(t, "sentinel");
+      if (TABS[t]) mark(t, "mount-event");
     } catch(e) {}
   }
 
   d.addEventListener("clarity:tab-mounted", onMount);
   w.addEventListener("clarity:tab-mounted", onMount);
-
-  /* also observe data-cs-mounted attribute changes on #cs-mount children */
   try {
     var mo = new MutationObserver(function(){
       try {
@@ -1734,7 +1706,7 @@ a:focus-visible, button:focus-visible {
         if (t && TABS[String(t).toLowerCase()]) mark(String(t).toLowerCase(), "data-cs-mounted");
       } catch(e) {}
     });
-    if (d.body) mo.observe(d.body, { subtree: true, attributes: true, attributeFilter: ["data-cs-mounted"] });
+    if (d.documentElement) mo.observe(d.documentElement, { subtree: true, attributes: true, attributeFilter: ["data-cs-mounted"] });
   } catch(e) {}
 })(window, document);
 </script>
@@ -2532,7 +2504,7 @@ a:focus-visible, button:focus-visible {
   ];
 
   function run(){
-    var out = { id: "BUILD_SEAL", gov: "GOV-20261213", ok: true, pass: [], fail: [], at: Date.now() };
+    var out = { id: "Bismillāh", gov: "GOV-20261213", ok: true, pass: [], fail: [], at: Date.now() };
     CLAUSES.forEach(function(c){
       var good = false;
       try {
@@ -2551,6 +2523,7 @@ a:focus-visible, button:focus-visible {
   }
 
   w.ClarityBuildSeal = { run: run, version: "20261219BS1" };
+  w.BismillahSeal = w.ClarityBuildSeal;
   function boot(){ try { run(); } catch(e) {} }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
