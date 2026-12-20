@@ -316,21 +316,40 @@
   }
   function buildVerseLib() {
     var lib = el("rp-verse-lib");
-    if (!lib) return;
-    if (lib.getAttribute("data-built") === "1" && lib.children.length) return;
+    if (!lib || !LIVE.length) return;
+    /* CALM: one delegated listener for library pills */
+    if (!lib.__verseLibBound) {
+      lib.__verseLibBound = true;
+      lib.addEventListener(
+        "click",
+        function (e) {
+          var b = e.target && e.target.closest ? e.target.closest("button[data-ref]") : null;
+          if (!b || !lib.contains(b)) return;
+          try {
+            e.preventDefault();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            else e.stopPropagation();
+          } catch (e0) {}
+          var ref = b.getAttribute("data-ref");
+          var idx = LIVE.indexOf(ref);
+          if (idx < 0) idx = 0;
+          st.verse = idx;
+          paintVerse(idx, false);
+        },
+        true
+      );
+    }
+    if (lib.getAttribute("data-built") === "1" && lib.querySelectorAll("button[data-ref]").length === LIVE.length) {
+      return; /* reuse pills */
+    }
     lib.setAttribute("data-built", "1");
-    lib.innerHTML = "";
-    LIVE.forEach(function (ref, idx) {
+    lib.textContent = "";
+    LIVE.forEach(function (ref) {
       var b = d.createElement("button");
       b.type = "button";
       b.textContent = ref;
       b.setAttribute("data-ref", ref);
-      b.addEventListener("click", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        st.verse = idx;
-        paintVerse(idx, false);
-      });
+      b.setAttribute("data-verse-pill", "1");
       lib.appendChild(b);
     });
   }
@@ -412,11 +431,9 @@
 
   function boot() { if (root()) paintAll(); }
   function schedule() {
+    /* CALM: two boots max */
     boot();
-    setTimeout(boot, 60);
-    setTimeout(boot, 250);
-    setTimeout(boot, 800);
-    setTimeout(boot, 1600);
+    setTimeout(boot, 200);
   }
 
   w.ClarityReminderPeakR3 = {
@@ -425,6 +442,8 @@
     fetchAyah: fetchAyah,
     banks: B,
     handleAction: handleAction,
+    paintVerse: paintVerse,
+    buildVerseLib: buildVerseLib,
     paintName: paintName,
     st: st
   };
@@ -433,10 +452,17 @@
     try {
       if (ev && ev.detail && ev.detail.tab && String(ev.detail.tab).toLowerCase() !== "reminder") return;
     } catch (e) {}
-    ["rp-cmd-lib", "rp-sam-lib", "rp-verse-lib"].forEach(function (id) {
+    ["rp-cmd-lib", "rp-sam-lib"].forEach(function (id) {
       var n = el(id);
       if (n) { n.removeAttribute("data-built"); n.innerHTML = ""; }
     });
+    /* verse lib: keep pills; only rebuild if empty */
+    try {
+      var vl = el("rp-verse-lib");
+      if (vl && !vl.querySelector("button[data-ref]")) {
+        vl.removeAttribute("data-built");
+      }
+    } catch (eVl) {}
     schedule();
   });
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", schedule);
