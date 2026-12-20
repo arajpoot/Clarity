@@ -270,53 +270,77 @@
   }
   function paintVerse(i, doFetch) {
     if (!LIVE.length) return Promise.resolve();
-    st.verse = ((i % LIVE.length) + LIVE.length) % LIVE.length;
-    var ref = LIVE[st.verse];
-    var local = resolveLocal(ref);
-    var a = el("rp-verse-quran");
-    if (a) a.href = qUrl(ref);
-    var lib = el("rp-verse-lib");
-    if (lib) {
-      lib.querySelectorAll("button").forEach(function (b) {
-        b.classList.toggle("is-on", b.getAttribute("data-ref") === ref);
-      });
+    if (w.__VERSE_PAINTING__ && !doFetch) return Promise.resolve();
+    w.__VERSE_PAINTING__ = true;
+    var done = function () {
+      try { w.__VERSE_PAINTING__ = false; } catch (e) {}
+    };
+    try {
+      st.verse = ((i % LIVE.length) + LIVE.length) % LIVE.length;
+      var ref = LIVE[st.verse];
+      /* skip redundant local paint of same ref */
+      if (!doFetch && w.__VERSE_LAST_REF__ === ref && el("rp-verse-ar") && (el("rp-verse-ar").textContent || "").length > 2) {
+        done();
+        return Promise.resolve();
+      }
+      var local = resolveLocal(ref);
+      var a = el("rp-verse-quran");
+      if (a) a.href = qUrl(ref);
+      var lib = el("rp-verse-lib");
+      if (lib) {
+        lib.querySelectorAll("button[data-ref]").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-ref") === ref);
+        });
+      }
+      if (local && local.ar) {
+        text("rp-verse-ref", "Qurʾān " + ref + " · on-device library · educational only");
+        text("rp-verse-ar", local.ar);
+        text("rp-verse-en", local.en || "");
+        text("rp-verse-note", "Educational rendering — verify in a muṣḥaf · not a fatwa.");
+        text("rp-verse-status", doFetch ? "Refreshing online…" : ("On-device library · " + (st.verse + 1) + "/" + LIVE.length));
+        w.__VERSE_LAST_REF__ = ref;
+      } else {
+        text("rp-verse-ref", "Qurʾān " + ref);
+        text("rp-verse-ar", "…");
+        text("rp-verse-en", "Loading…");
+        text("rp-verse-status", "…");
+      }
+      if (!doFetch && local && local.ar) {
+        done();
+        return Promise.resolve();
+      }
+      return fetchAyah(ref)
+        .then(function (x) {
+          VERSE_BANK[ref] = x;
+          text("rp-verse-ref", "Qurʾān " + ref + " · Saheeh International · educational only");
+          text("rp-verse-ar", x.ar || (local && local.ar) || "…");
+          text("rp-verse-en", x.en || (local && local.en) || "");
+          text("rp-verse-note", "Live educational rendering — verify in a muṣḥaf.");
+          text("rp-verse-status", "Live · " + (st.verse + 1) + "/" + LIVE.length);
+          w.__VERSE_LAST_REF__ = ref;
+        })
+        .catch(function () {
+          if (local && local.ar) {
+            text("rp-verse-status", "On-device library (network unavailable) · " + (st.verse + 1) + "/" + LIVE.length);
+          } else {
+            text("rp-verse-ar", "﴿ افتح المصدر للتحقق ﴾");
+            text("rp-verse-en", "Could not load. Use Quran.com.");
+            text("rp-verse-status", "Network fallback");
+          }
+        })
+        .finally(done);
+    } catch (err) {
+      done();
+      return Promise.resolve();
     }
-    if (local && local.ar) {
-      text("rp-verse-ref", "Qurʾān " + ref + " · on-device library · educational only");
-      text("rp-verse-ar", local.ar);
-      text("rp-verse-en", local.en || "");
-      text("rp-verse-note", "Educational rendering — verify in a muṣḥaf · not a fatwa.");
-      text("rp-verse-status", doFetch ? "Refreshing online…" : ("On-device library · " + (st.verse + 1) + "/" + LIVE.length));
-    } else {
-      text("rp-verse-ref", "Qurʾān " + ref);
-      text("rp-verse-ar", "…");
-      text("rp-verse-en", "Loading…");
-      text("rp-verse-status", "…");
-    }
-    stripEmptyBoxes();
-    if (!doFetch && local && local.ar) return Promise.resolve();
-    return fetchAyah(ref)
-      .then(function (x) {
-        VERSE_BANK[ref] = x;
-        text("rp-verse-ref", "Qurʾān " + ref + " · Saheeh International · educational only");
-        text("rp-verse-ar", x.ar || (local && local.ar) || "…");
-        text("rp-verse-en", x.en || (local && local.en) || "");
-        text("rp-verse-note", "Live educational rendering — verify in a muṣḥaf.");
-        text("rp-verse-status", "Live · " + (st.verse + 1) + "/" + LIVE.length);
-        stripEmptyBoxes();
-      })
-      .catch(function () {
-        if (local && local.ar) text("rp-verse-status", "On-device library (network unavailable) · " + (st.verse + 1) + "/" + LIVE.length);
-        else {
-          text("rp-verse-ar", "﴿ افتح المصدر للتحقق ﴾");
-          text("rp-verse-en", "Could not load. Use Quran.com.");
-          text("rp-verse-status", "Network fallback");
-        }
-      });
   }
   function buildVerseLib() {
     var lib = el("rp-verse-lib");
     if (!lib || !LIVE.length) return;
+    try {
+      lib.setAttribute("data-island", "verse-lib");
+      lib.setAttribute("data-engine", "ClarityReminderPeakR3");
+    } catch (eM) {}
     /* CALM: one delegated listener for library pills */
     if (!lib.__verseLibBound) {
       lib.__verseLibBound = true;
@@ -418,8 +442,8 @@
       paintChar(seed % Math.max(CHAR.length || 1, 1));
       paintPName(seed % Math.max(PNAMES.length, 1));
       paintTf(seed % Math.max(TF.length, 1));
-      paintCmd(seed % Math.max(CMD_REFS.length, 1), true);
-      paintSam(seed % Math.max(SAMINA.length, 1), true);
+      paintCmd(seed % Math.max(CMD_REFS.length, 1), false);
+      paintSam(seed % Math.max(SAMINA.length, 1), false);
       paintVerse(seed % Math.max(LIVE.length, 1), false);
       stripEmptyBoxes();
       return true;
@@ -468,7 +492,5 @@
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", schedule);
   else schedule();
   /* keep polish empty-state spam dead while reminder is in DOM */
-  setInterval(function () {
-    if (root()) stripEmptyBoxes();
-  }, 1200);
+  /* CALM: removed 1200ms stripEmptyBoxes interval (noise) */
 })(window, document);
