@@ -6,8 +6,8 @@
  */
 (function (w, d) {
   "use strict";
-  w.__COMPANION_ASMA_DEEP_V1__ = "20261220ASMA-FINAL";
-  w.__COMPANION_ASMA_SHELL_V1__ = "20261220ASMA-FINAL";
+  w.__COMPANION_ASMA_DEEP_V1__ = "20261220ASMA-NEAR-CALM";
+  w.__COMPANION_ASMA_SHELL_V1__ = "20261220ASMA-NEAR-CALM";
 
   var KEY = "clarity_asma_idx_v1";
 var BANK = [
@@ -261,6 +261,10 @@ var BANK = [
 
   function paint(i) {
     if (!BANK.length) return;
+    if (w.__ASMA_PAINTING__) return;
+    w.__ASMA_PAINTING__ = true;
+    try {
+
     i = ((i % BANK.length) + BANK.length) % BANK.length;
     save(i);
     ensureStructure();
@@ -388,24 +392,50 @@ var BANK = [
     if (nb) {
       var prev = BANK[(i - 1 + BANK.length) % BANK.length];
       var next = BANK[(i + 1) % BANK.length];
-      nb.innerHTML = "";
-      [
-        { label: prev.tr, to: i - 1 },
-        { label: next.tr, to: i + 1 },
+      var specs = [
+        { label: prev.tr, to: String(i - 1) },
+        { label: next.tr, to: String(i + 1) },
         { label: "Random", to: "rand" }
-      ].forEach(function (x) {
-        var b = d.createElement("button");
-        b.type = "button";
-        b.textContent = x.label;
-        b.addEventListener("click", function (ev) {
-          try {
-            ev.preventDefault();
-          } catch (e) {}
-          if (x.to === "rand") paint(Math.floor(Math.random() * BANK.length));
-          else paint(x.to);
+      ];
+      /* CALM: one delegated listener — never rebind per paint */
+      if (!nb.__asmaNearBound) {
+        nb.__asmaNearBound = true;
+        nb.addEventListener(
+          "click",
+          function (ev) {
+            var b = ev.target && ev.target.closest ? ev.target.closest("button[data-asma-near]") : null;
+            if (!b || !nb.contains(b)) return;
+            try {
+              ev.preventDefault();
+              if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+              else ev.stopPropagation();
+            } catch (e0) {}
+            if (w.__ASMA_PAINTING__) return;
+            var to = b.getAttribute("data-asma-to");
+            if (to === "rand") paint(Math.floor(Math.random() * BANK.length));
+            else paint(parseInt(to, 10) || 0);
+          },
+          true
+        );
+      }
+      var buttons = nb.querySelectorAll("button[data-asma-near]");
+      if (buttons.length === specs.length) {
+        /* reuse nodes — only update labels/targets (no innerHTML wipe) */
+        specs.forEach(function (x, xi) {
+          buttons[xi].textContent = x.label;
+          buttons[xi].setAttribute("data-asma-to", x.to);
         });
-        nb.appendChild(b);
-      });
+      } else {
+        nb.textContent = "";
+        specs.forEach(function (x) {
+          var b = d.createElement("button");
+          b.type = "button";
+          b.setAttribute("data-asma-near", "1");
+          b.setAttribute("data-asma-to", x.to);
+          b.textContent = x.label;
+          nb.appendChild(b);
+        });
+      }
     }
 
     var links = d.getElementById("rp-name-links");
@@ -456,6 +486,9 @@ var BANK = [
     }
     var st = d.getElementById("rp-name-status");
     if (st) st.textContent = "Studying " + item.tr + " · educational only";
+    } finally {
+      w.__ASMA_PAINTING__ = false;
+    }
   }
 
   function bind() {
@@ -555,7 +588,7 @@ function loadMedia(val) {
   }
 
   w.ClarityAsmaDeep = {
-    version: "20261220ASMA-FINAL",
+    version: "20261220ASMA-NEAR-CALM",
     paint: paint,
     bind: bind,
     boot: boot,
@@ -569,7 +602,7 @@ function loadMedia(val) {
   if (w.ClarityAsmaEnrich) {
     try {
       w.ClarityAsmaEnrich.paint = paint;
-      w.ClarityAsmaEnrich.version = "20261220ASMA-FINAL-shell";
+      w.ClarityAsmaEnrich.version = "20261220ASMA-NEAR-CALM-shell";
     } catch (e) {}
   }
 })(window, document);
