@@ -119,7 +119,7 @@
     try {
       var root = document.getElementById("rp-names");
       if (root && (root.getAttribute("data-asma-enrich") === "1" || root.getAttribute("data-asma-owner") === "enrich")) return;
-      if (window.ClarityAsmaEnrich) return;
+      if (window.ClarityAsmaEnrich || window.ClarityAsmaShell || window.ClarityAsmaDeep) return;
     } catch (e0) {}
     if (!NAMES.length) return;
     st.name = ((i % NAMES.length) + NAMES.length) % NAMES.length;
@@ -358,7 +358,7 @@
 
   function handleAction(a) {
     a = String(a || "");
-    if (a === "name-next") { if (window.ClarityAsmaEnrich) return; paintName(st.name + 1); }
+    if (a === "name-next") { if (window.ClarityAsmaEnrich || window.ClarityAsmaShell || window.ClarityAsmaDeep) return; paintName(st.name + 1); }
     else if (a === "cmd-next") paintCmd(st.cmd + 1, true);
     else if (a === "cmd-prev") paintCmd(st.cmd - 1, true);
     else if (a === "cmd-fetch") paintCmd(st.cmd, true);

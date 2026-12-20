@@ -1,3 +1,4 @@
+/*! companion-asma-shell-v1.js · package · educational only — not a fatwa */
 /*! companion-asma-deep-v1 · Falah-depth Asmāʾ card · educational only — not a fatwa
  * Upgrades #rp-names without removing path/adhkār foundations.
  * Original educational reflections; structure inspired by open study pages.
