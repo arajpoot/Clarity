@@ -123,6 +123,20 @@
 }
 </style>
 
+
+<style id="rm-pillars-section-isolate-css">
+/* BUILD_SEAL · Five Pillars isolation · educational only — not a fatwa */
+#rp-arkan-islam[data-section="five-pillars-lived"],
+#rp-pillar-deep[data-section="five-pillars-desks"] {
+  isolation: isolate;
+  contain: layout style;
+}
+#rp-arkan-islam .arkan-nav button,
+#rp-pillar-deep .pd-nav button {
+  touch-action: manipulation;
+}
+</style>
+
 </head>
 <body data-gov-sem-topo="1" class="cs-rich-tab" data-cs-tab="reminder" data-peak-inline="1">
 
@@ -231,7 +245,7 @@
   </div>
   <p class="rp-status" id="rp-cmd-status" aria-live="polite"></p>
 </section>
-<section class="cs-plaque cs-ladder-g1" id="rp-arkan-islam"
+<section class="cs-plaque cs-ladder-g1" id="rp-arkan-islam" data-section="five-pillars-lived" data-section-title="Five Pillars · lived reminder" data-section-num="03" data-tab-owned="reminder" data-shell-hands-off="1" data-upgrade-isolate="1" data-engine="ClarityArkanIslam" data-wire="ClarityArkanIslam" data-build-seal="PILLARS-SECTION-FINAL-20261220" data-pill-registry="shahadah,salah,sawm,zakat,hajj" data-gov-clause="GOV-ENG-OWN-1"
   data-notes-section="arkan-islam"
   data-upgrade-isolate="1"
   data-arch-level="1"
@@ -367,7 +381,7 @@
   <p class="arkan-status" id="arkan-status" aria-live="polite"></p>
   <p class="arkan-foot">Content banked on-device for offline reminder. Optional live āyah refresh uses educational APIs when available. Verify rulings with a qualified teacher. Educational only — <strong>not a fatwa</strong>.</p>
 </section>
-<section class="cs-plaque" id="rp-pillar-deep"
+<section class="cs-plaque" id="rp-pillar-deep" data-section="five-pillars-desks" data-section-title="Five Pillars · desks of understanding" data-section-num="04" data-tab-owned="reminder" data-shell-hands-off="1" data-upgrade-isolate="1" data-engine="ClarityPillarDeep" data-wire="ClarityPillarDeep" data-build-seal="PILLARS-SECTION-FINAL-20261220" data-pill-registry="shahadah,salah,sawm,zakat,hajj" data-gov-clause="GOV-ENG-OWN-1"
   data-notes-section="pillar-deep"
   data-upgrade-isolate="1"
   data-arch-level="1"
@@ -1449,7 +1463,7 @@
 
 
 
-<script src="/companion/assets/companion-reminder-arkan-engine.js?v=20261220L2" defer data-tab-owned="reminder" data-extracted-from="rp-arkan-islam-engine-v1"></script>
+<script src="/companion/assets/companion-reminder-arkan-engine.js?v=20261220PILLARS" defer data-tab-owned="reminder" data-extracted-from="rp-arkan-islam-engine-v1"></script>
 
 <script src="/companion/assets/companion-reminder-tab-hardener.js?v=20261220L2" defer data-tab-owned="reminder" data-extracted-from="rp-shell-tab-hardener-v2"></script>
 
@@ -1459,7 +1473,7 @@
 
 
 
-<script src="/companion/assets/companion-reminder-pillar-deep.js?v=20261220L2" defer data-tab-owned="reminder" data-extracted-from="rp-pillar-deep-engine-v1"></script>
+<script src="/companion/assets/companion-reminder-pillar-deep.js?v=20261220PILLARS" defer data-tab-owned="reminder" data-extracted-from="rp-pillar-deep-engine-v1"></script>
 
 
 
@@ -1889,6 +1903,30 @@
 })(window, document);
 </script>
 
+
+
+<script id="rm-pillars-section-wire-v1">
+/*! Five Pillars · section wire · BUILD_SEAL PILLARS-SECTION-FINAL-20261220 · not a fatwa */
+(function(w,d){
+  "use strict";
+  if (w.__RM_PILLARS_SECTION_WIRE_V1__) return;
+  w.__RM_PILLARS_SECTION_WIRE_V1__ = "PILLARS-SECTION-FINAL-20261220";
+  function boot(){
+    try {
+      if (w.ClarityArkanIslam && w.ClarityArkanIslam.boot) w.ClarityArkanIslam.boot();
+      if (w.ClarityPillarDeep && w.ClarityPillarDeep.boot) w.ClarityPillarDeep.boot();
+    } catch (e) {}
+  }
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=""; try{ t=String((ev.detail&&ev.detail.tab)||"").toLowerCase(); }catch(e){}
+    if (t && t !== "reminder") return;
+    setTimeout(boot, 100);
+  });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(boot, 50); });
+  else setTimeout(boot, 50);
+  w.ClarityPillarsSection = { boot: boot, seal: "PILLARS-SECTION-FINAL-20261220" };
+})(window, document);
+</script>
 
 </body>
 </html>
