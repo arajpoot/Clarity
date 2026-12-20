@@ -1,4 +1,4 @@
-/*! companion-asma-shell-v1.js · CALM · single owner #rp-names · educational only — not a fatwa */
+/*! companion-asma-shell-v1 · MEDIA-CALM · educational only — not a fatwa */
 /*! companion-asma-shell-v1.js · package · educational only — not a fatwa */
 /*! companion-asma-deep-v1 · Falah-depth Asmāʾ card · educational only — not a fatwa
  * Upgrades #rp-names without removing path/adhkār foundations.
@@ -6,8 +6,8 @@
  */
 (function (w, d) {
   "use strict";
-  w.__COMPANION_ASMA_DEEP_V1__ = "20261220ASMA-CALM";
-  w.__COMPANION_ASMA_SHELL_V1__ = "20261220ASMA-CALM";
+  w.__COMPANION_ASMA_DEEP_V1__ = "20261220ASMA-FINAL";
+  w.__COMPANION_ASMA_SHELL_V1__ = "20261220ASMA-FINAL";
 
   var KEY = "clarity_asma_idx_v1";
 var BANK = [
@@ -203,7 +203,7 @@ var BANK = [
     }
     if (!d.getElementById("rp-name-media")) {
       var media = d.createElement("div");
-      media.className = "asma-media";
+      media.className = "asma-media asma-media-isolate"; media.style.contain = "layout style";
       media.id = "rp-name-media";
       media.innerHTML =
         '<span class="asma-section-label">Study · lecture embeds</span>' +
@@ -225,8 +225,19 @@ var BANK = [
       var sel = d.getElementById("asma-media-select");
       if (sel && !sel.__asmaMediaBound) {
         sel.__asmaMediaBound = true;
-        sel.addEventListener("change", function () {
-          try { w.ClarityAsmaDeep && w.ClarityAsmaDeep.loadMedia(sel.value); } catch (em) {}
+        var quietEvt = function (ev) {
+          try { if (ev && ev.stopPropagation) ev.stopPropagation(); } catch (e) {}
+        };
+        ["pointerdown", "mousedown", "touchstart", "click", "focus"].forEach(function (type) {
+          sel.addEventListener(type, quietEvt, true);
+        });
+        sel.addEventListener("change", function (ev) {
+          quietEvt(ev);
+          try {
+            w.__ASMA_MEDIA_LOADING__ = true;
+            if (w.ClarityAsmaDeep && w.ClarityAsmaDeep.loadMedia) w.ClarityAsmaDeep.loadMedia(sel.value);
+          } catch (em) {}
+          setTimeout(function () { w.__ASMA_MEDIA_LOADING__ = false; }, 800);
         });
       }
     }
@@ -253,6 +264,10 @@ var BANK = [
     i = ((i % BANK.length) + BANK.length) % BANK.length;
     save(i);
     ensureStructure();
+    try {
+      var selKeep = d.getElementById("asma-media-select");
+      if (selKeep && w.__ASMA_MEDIA_VAL__) selKeep.value = w.__ASMA_MEDIA_VAL__;
+    } catch (ePres) {}
     var item = BANK[i];
     var extra = EXTRA[item.n] || {};
     set("rp-name-num", String(item.n).padStart(2, "0") + " / 99");
@@ -444,30 +459,27 @@ var BANK = [
   }
 
   function bind() {
-    d.querySelectorAll("[data-rp='name-next']").forEach(function (b) {
-      b.onclick = function (ev) {
-        try {
-          ev.preventDefault();
-        } catch (e) {}
-        paint(idx() + 1);
-      };
-    });
-    d.querySelectorAll("[data-rp='name-prev']").forEach(function (b) {
-      b.onclick = function (ev) {
-        try {
-          ev.preventDefault();
-        } catch (e) {}
-        paint(idx() - 1);
-      };
-    });
-    d.querySelectorAll("[data-rp='name-rand']").forEach(function (b) {
-      b.onclick = function (ev) {
-        try {
-          ev.preventDefault();
-        } catch (e) {}
-        paint(Math.floor(Math.random() * BANK.length));
-      };
-    });
+    function wire(sel, fn) {
+      d.querySelectorAll(sel).forEach(function (b) {
+        if (b.getAttribute("data-asma-bound") === "1") return;
+        b.setAttribute("data-asma-bound", "1");
+        b.addEventListener(
+          "click",
+          function (ev) {
+            try {
+              ev.preventDefault();
+              if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+              else ev.stopPropagation();
+            } catch (e) {}
+            fn(ev);
+          },
+          true
+        );
+      });
+    }
+    wire("[data-rp='name-next']", function () { paint(idx() + 1); });
+    wire("[data-rp='name-prev']", function () { paint(idx() - 1); });
+    wire("[data-rp='name-rand']", function () { paint(Math.floor(Math.random() * BANK.length)); });
   }
 
   function boot() {
@@ -478,6 +490,7 @@ var BANK = [
   }
 
   function tryBoot() {
+    if (w.__ASMA_MEDIA_LOADING__) return false;
     try {
       if (boot()) return true;
     } catch (e) {
@@ -488,26 +501,17 @@ var BANK = [
 
   
   function schedule() {
-    /* CALM mount: max two boots — no 8-delay storm */
     tryBoot();
     setTimeout(tryBoot, 150);
   }
-
-  function observe() {
-    /* calm: no MutationObserver */
-  }
-
+  function observe() { /* calm: no MutationObserver on #cs-mount */ }
   d.addEventListener("clarity:tab-mounted", function (ev) {
     var t = "";
     try { t = String((ev.detail && ev.detail.tab) || ""); } catch (e) {}
     if (!t || t === "reminder") schedule();
   });
-
-  if (d.readyState === "loading") {
-    d.addEventListener("DOMContentLoaded", schedule);
-  } else {
-    schedule();
-  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", schedule);
+  else schedule();
 
 function loadMedia(val) {
     var frame = d.getElementById("asma-media-frame");
@@ -515,7 +519,13 @@ function loadMedia(val) {
     val = String(val || "");
     if (!val) {
       frame.hidden = true;
+      try {
+        var old = frame.querySelector("iframe");
+        if (old) old.src = "about:blank";
+      } catch (e0) {}
       frame.innerHTML = "";
+      frame.setAttribute("data-asma-media", "");
+      try { w.__ASMA_MEDIA_VAL__ = ""; } catch (e1) {}
       return;
     }
     var srcUrl = "";
@@ -524,19 +534,42 @@ function loadMedia(val) {
     } else if (val.indexOf("list:") === 0) {
       srcUrl = "https://www.youtube-nocookie.com/embed/videoseries?list=" + val.slice(5) + "&rel=0";
     } else return;
+    if (frame.getAttribute("data-asma-media") === val && frame.querySelector("iframe")) {
+      frame.hidden = false;
+      return;
+    }
+    try { w.__ASMA_MEDIA_VAL__ = val; } catch (eV) {}
+    frame.setAttribute("data-asma-media", val);
     frame.hidden = false;
-    frame.innerHTML =
-      '<iframe title="Asmāʾ lecture · educational only" src="' +
-      srcUrl +
-      '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    var iframe = frame.querySelector("iframe");
+    if (!iframe) {
+      iframe = d.createElement("iframe");
+      iframe.title = "Asmāʾ lecture · educational only";
+      iframe.loading = "lazy";
+      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      iframe.setAttribute("allowfullscreen", "");
+      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      frame.appendChild(iframe);
+    }
+    iframe.src = srcUrl;
   }
 
-  w.ClarityAsmaDeep = { version: "20261220ASMA-CALM", paint: paint, bank: BANK, loadMedia: loadMedia };
+  w.ClarityAsmaDeep = {
+    version: "20261220ASMA-FINAL",
+    paint: paint,
+    bind: bind,
+    boot: boot,
+    tryBoot: tryBoot,
+    schedule: schedule,
+    loadMedia: loadMedia,
+    bank: BANK,
+    idx: idx
+  };
   w.ClarityAsmaShell = w.ClarityAsmaDeep;
   if (w.ClarityAsmaEnrich) {
     try {
       w.ClarityAsmaEnrich.paint = paint;
-      w.ClarityAsmaEnrich.version = "20261220ASMA-CALM-shell";
+      w.ClarityAsmaEnrich.version = "20261220ASMA-FINAL-shell";
     } catch (e) {}
   }
 })(window, document);
