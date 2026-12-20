@@ -1,330 +1,6 @@
 <!DOCTYPE html>
-<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-BISMILLAH-SEAL-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-RM-LIGHTEN-L3-20261220" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
-<script id="cs-mount-protocol-v1">
-/*! Clarity Tab State + Mount Protocol · GOV-MOUNT-1 + GOV-TAB-STATE-1 · M5
- * M5 fixes: reentrancy guard (fortify hash replaceState → double mountTab),
- * single gen per user switch, initial boot sync when gen==0.
- * Educational only — not a fatwa.
- */
-(function(w, d){
-  "use strict";
-  if (w.__CS_MOUNT_PROTOCOL_V1__ === "20261219M5") return;
-  w.__CS_MOUNT_PROTOCOL_V1__ = "20261219M5";
-
-  var STATUS = {
-    IDLE: "IDLE", LOADING: "LOADING", MOUNTING: "MOUNTING",
-    MOUNTED: "MOUNTED", UNMOUNTING: "UNMOUNTING", ERROR: "ERROR"
-  };
-
-  var mountGen = 0;
-  var abortCtrl = null;
-  var dietDone = false;
-  var dietStarted = false;
-  var wireAttempts = 0;
-  var province = { tab: "", status: STATUS.IDLE, gen: 0, error: null };
-  var TAB_KEY = "clarity.companion.activeTab";
-  var VALID = { reminder:1, reality:1, reflection:1, action:1, notes:1, about:1, aakhira:1 };
-  var mountLock = false;
-  var lastMountAt = 0;
-  var lastMountTab = "";
-
-  function emit(name, detail){
-    try {
-      var ev = new CustomEvent(name, { detail: detail||{}, bubbles: true });
-      d.dispatchEvent(ev); w.dispatchEvent(ev);
-    } catch(e) {}
-  }
-
-  function setProvince(patch){
-    for (var k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) province[k] = patch[k];
-    try { d.documentElement.setAttribute("data-tab-status", province.status); } catch(e) {}
-    try { d.body && d.body.setAttribute("data-active-tab", province.tab || ""); } catch(e) {}
-    emit("clarity:tab-state", { province: Object.assign({}, province) });
-  }
-
-  function readPreferredTab(){
-    try {
-      var hsh = (w.location.hash || "").replace(/^#\/?/, "").toLowerCase();
-      if (VALID[hsh]) return hsh;
-    } catch(e) {}
-    try {
-      var q = new URLSearchParams(w.location.search || "").get("tab");
-      if (q && VALID[String(q).toLowerCase()]) return String(q).toLowerCase();
-    } catch(e) {}
-    try {
-      var s = sessionStorage.getItem(TAB_KEY);
-      if (s && VALID[s]) return s;
-    } catch(e) {}
-    try {
-      var l = localStorage.getItem(TAB_KEY);
-      if (l && VALID[l]) return l;
-    } catch(e) {}
-    try {
-      var legacy = localStorage.getItem("clarity_companion_tab_v1");
-      if (legacy && VALID[legacy]) return legacy;
-    } catch(e) {}
-    return "reminder";
-  }
-
-  function persistTab(tab){
-    tab = String(tab || "reminder").toLowerCase();
-    if (!VALID[tab]) tab = "reminder";
-    try { sessionStorage.setItem(TAB_KEY, tab); } catch(e) {}
-    try { localStorage.setItem(TAB_KEY, tab); } catch(e) {}
-    try { localStorage.setItem("clarity_companion_tab_v1", tab); } catch(e) {}
-    /* Prefer query param; avoid hash thrash that re-fires mount listeners */
-    try {
-      var url = new URL(w.location.href);
-      var changed = false;
-      if (url.searchParams.get("tab") !== tab) {
-        url.searchParams.set("tab", tab);
-        changed = true;
-      }
-      /* clear conflicting hash if it names another tab */
-      var hsh = (url.hash || "").replace(/^#\/?/, "").toLowerCase();
-      if (hsh && VALID[hsh] && hsh !== tab) {
-        url.hash = "";
-        changed = true;
-      }
-      if (changed) {
-        w.history.replaceState({ tab: tab, gen: mountGen }, "", url.pathname + url.search + (url.hash || ""));
-      }
-    } catch(e) {}
-    return tab;
-  }
-
-  function unmount(){
-    try {
-      setProvince({ status: STATUS.UNMOUNTING });
-      if (abortCtrl) { try { abortCtrl.abort(); } catch(e) {} abortCtrl = null; }
-      emit("clarity:tab-unmount", { gen: mountGen, tab: province.tab });
-      var hooks = w.__CLARITY_TAB_BEFORE_UNLOAD__ || [];
-      hooks.forEach(function(fn){ try { fn(); } catch(e) {} });
-      w.__CLARITY_TAB_BEFORE_UNLOAD__ = [];
-    } catch(e) {}
-  }
-
-  w.clarityTabBeforeUnload = function(fn){
-    if (typeof fn !== "function") return;
-    w.__CLARITY_TAB_BEFORE_UNLOAD__ = w.__CLARITY_TAB_BEFORE_UNLOAD__ || [];
-    w.__CLARITY_TAB_BEFORE_UNLOAD__.push(fn);
-  };
-
-  function beginMount(tab, opts){
-    opts = opts || {};
-    tab = String(tab || "reminder").toLowerCase();
-    if (!VALID[tab]) tab = "reminder";
-
-    var now = Date.now();
-    /* Reentrancy: same tab within 400ms or while locked → skip new gen */
-    if (!opts.force) {
-      if (mountLock && lastMountTab === tab) {
-        return { gen: mountGen, tab: tab, skipped: true, signal: abortCtrl && abortCtrl.signal,
-          isStale: function(){ return false; },
-          complete: function(){ return true; },
-          fail: function(){} };
-      }
-      if (lastMountTab === tab && (now - lastMountAt) < 400) {
-        return { gen: mountGen, tab: tab, skipped: true, signal: abortCtrl && abortCtrl.signal,
-          isStale: function(){ return false; },
-          complete: function(){ return true; },
-          fail: function(){} };
-      }
-    }
-
-    mountLock = true;
-    lastMountAt = now;
-    lastMountTab = tab;
-    persistTab(tab);
-    unmount();
-    mountGen += 1;
-    var myGen = mountGen;
-    abortCtrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-    setProvince({ tab: tab, status: STATUS.MOUNTING, gen: myGen, error: null });
-    emit("clarity:tab-mount-start", { tab: tab, gen: myGen });
-
-    /* release lock after paint window */
-    setTimeout(function(){ if (mountGen === myGen) mountLock = false; }, 450);
-
-    return {
-      gen: myGen,
-      tab: tab,
-      signal: abortCtrl && abortCtrl.signal,
-      isStale: function(){ return myGen !== mountGen; },
-      complete: function(root){
-        if (myGen !== mountGen) return false;
-        mountLock = false;
-        setProvince({ status: STATUS.MOUNTED, gen: myGen, tab: tab });
-        emit("clarity:tab-mounted", { tab: tab, gen: myGen, root: root || d.getElementById("cs-mount") });
-        emit("clarity:tab-change", { tab: tab, gen: myGen });
-        scheduleDiet();
-        return true;
-      },
-      fail: function(err){
-        if (myGen !== mountGen) return;
-        mountLock = false;
-        setProvince({ status: STATUS.ERROR, error: String(err || "mount failed") });
-        emit("clarity:tab-mount-error", { tab: tab, gen: myGen, error: String(err || "") });
-      }
-    };
-  }
-
-  function loadScript(src){
-    return new Promise(function(resolve){
-      if (!src) return resolve(null);
-      try {
-        if (d.querySelector('script[data-diet-loaded="B"][src="'+String(src).replace(/"/g,"")+'"]'))
-          return resolve(src);
-      } catch(e) {}
-      var s = d.createElement("script");
-      s.src = src; s.async = true;
-      s.setAttribute("data-diet-loaded", "B");
-      s.onload = function(){ resolve(src); };
-      s.onerror = function(){ resolve(null); };
-      (d.body || d.documentElement).appendChild(s);
-    });
-  }
-
-  function scheduleDiet(){
-    if (dietDone || dietStarted) return;
-    dietStarted = true;
-    var run = function(){
-      if (dietDone) return;
-      dietDone = true;
-      var items = [];
-      d.querySelectorAll('script[data-diet="B"][data-src]').forEach(function(el){
-        var src = el.getAttribute("data-src");
-        if (src) items.push({ el: el, src: src });
-      });
-      emit("clarity:shell-idle", { deferred: items.length });
-      var i = 0;
-      function next(){
-        if (i >= items.length) { emit("clarity:shell-diet-done", { count: items.length }); return; }
-        var it = items[i++];
-        loadScript(it.src).then(function(){
-          try { if (it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el); } catch(e) {}
-          setTimeout(next, 0);
-        });
-      }
-      next();
-    };
-    if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 1800 });
-    else setTimeout(run, 900);
-    setTimeout(function(){ if (!dietDone) run(); }, 4000);
-  }
-
-  function wireShell(){
-    try {
-      var S = w.ClarityCompanionShell;
-      if (!S || typeof S.mountTab !== "function") return false;
-      if (S.mountTab.__isProtocolMount === true) return true;
-      var prev = S.mountTab.bind(S);
-      var wrapped = function(tab){
-        tab = String(tab || readPreferredTab() || "reminder").toLowerCase();
-        var ticket = beginMount(tab);
-        if (ticket.skipped) {
-          /* still allow underlying fetch if DOM empty */
-          var mount = d.getElementById("cs-mount");
-          var has = mount && (mount.getAttribute("data-cs-mounted") === tab) && (mount.textContent || "").trim().length > 80;
-          if (has) return ticket;
-        }
-        var ret;
-        try { ret = prev(tab); } catch(e) {
-          if (ticket.fail) ticket.fail(e && e.message);
-          scheduleDiet();
-          throw e;
-        }
-        setTimeout(scheduleDiet, 2000);
-        return ret;
-      };
-      wrapped.__isProtocolMount = true;
-      S.mountTab = wrapped;
-      S.__protocolWrapped = true;
-      S.protocol = "20261219M5";
-      return true;
-    } catch(e) { return false; }
-  }
-
-  function keepOutermost(){
-    wireAttempts += 1;
-    wireShell();
-    try {
-      var S = w.ClarityCompanionShell;
-      if (S && typeof S.mountTab === "function" && S.mountTab.__isProtocolMount !== true) wireShell();
-    } catch(e) {}
-    if (wireAttempts < 40) setTimeout(keepOutermost, 250);
-  }
-
-  function syncBootProvince(){
-    try {
-      var mounted = "";
-      var el = d.querySelector("[data-cs-mounted]");
-      if (el) mounted = el.getAttribute("data-cs-mounted") || "";
-      var tab = mounted || readPreferredTab();
-      if (mountGen === 0 && tab) {
-        /* soft sync without increment storm */
-        setProvince({ tab: tab, status: STATUS.MOUNTED, gen: 0, error: null });
-        persistTab(tab);
-      }
-    } catch(e) {}
-  }
-
-  w.ClarityMountProtocol = {
-    version: "20261219M5",
-    STATUS: STATUS,
-    beginMount: beginMount,
-    unmount: unmount,
-    scheduleDiet: scheduleDiet,
-    wireShell: wireShell,
-    getMountGen: function(){ return mountGen; },
-    getProvince: function(){ return Object.assign({}, province); },
-    readPreferredTab: readPreferredTab,
-    persistTab: persistTab
-  };
-  w.ClarityTabState = {
-    version: "20261219M5",
-    get: function(){ return Object.assign({}, province); },
-    preferredTab: readPreferredTab,
-    persistTab: persistTab,
-    onChange: function(fn){
-      if (typeof fn !== "function") return function(){};
-      var handler = function(ev){ try { fn(ev.detail && ev.detail.province); } catch(e) {} };
-      d.addEventListener("clarity:tab-state", handler);
-      return function(){ d.removeEventListener("clarity:tab-state", handler); };
-    }
-  };
-  w.ClarityShellDiet = {
-    version: "20261219M5",
-    policy: "A critical · B deferred · C tab-owned · never thin tab HTML",
-    schedule: scheduleDiet
-  };
-
-  function boot(){
-    emit("clarity:shell-bootstrap", { protocol: "20261219M5" });
-    setProvince({ tab: readPreferredTab(), status: STATUS.IDLE, gen: 0 });
-    keepOutermost();
-    setTimeout(syncBootProvince, 600);
-    setTimeout(syncBootProvince, 1500);
-    setTimeout(scheduleDiet, 5000);
-  }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
-  else boot();
-
-  d.addEventListener("clarity:tab-mounted", function(ev){
-    try {
-      var t = ev && ev.detail && ev.detail.tab;
-      if (t) {
-        lastMountTab = String(t);
-        setProvince({ tab: String(t), status: STATUS.MOUNTED, gen: province.gen || mountGen });
-        mountLock = false;
-      }
-    } catch(e) {}
-    scheduleDiet();
-  });
-})(window, document);
-</script>
-
 <!-- §C1 ISLANDS SAFE1 · tags + isolation only · NO contain on fixed chrome · NO MO loop
   Owner engines preserved · educational only — not a fatwa
 -->
@@ -346,7 +22,69 @@
 <meta name="description" content="Companion shell — banner, path, tabs. Educational only — not a fatwa."/>
 <meta name="companion-engine-allowlist" content="v1-20261116F1"/>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <link rel="stylesheet" href="/assets/css/nuros-icons-v3.css?v=companion-ux"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <link rel="stylesheet" href="/companion/assets/companion-shell-v1.css?v=20261125ROLLBACK"/ data-c1-permanent="1">
 <link rel="stylesheet" href="/companion/assets/companion-surface-v1.css?v=20261125ROLLBACK"/>
@@ -355,19 +93,19 @@
 <link rel="stylesheet" href="/companion/assets/companion-rail-glory-v1.css?v=20261125ROLLBACK"/ data-c1-permanent="1">
 <link rel="stylesheet" href="/companion/assets/companion-rail-icons-v2.css?v=20261125ROLLBACK"/>
 <meta name="clarity-build" content="CM01-ACTION-PATH-TAB"/>
-
+<link rel="stylesheet" href="/companion/assets/companion-meme-host-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-nav-polish-v1.css?v=20261125ROLLBACK"/ data-c1-permanent="1">
 <link rel="stylesheet" href="/companion/assets/companion-yt-collapse-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-shariah-ui-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/companion-phase4-enrich-v1.css?v=20261125ROLLBACK"/>
-
+<link rel="stylesheet" href="/companion/assets/companion-archive3-enrich-v1.css?v=20261125ROLLBACK"/>
 <link rel="stylesheet" href="/companion/assets/clarity-embed-fold-v1.css?v=20261125ROLLBACK"/>
 
 <link rel="stylesheet" href="/companion/assets/css/cs-tab-theme-v1.css?v=20261125ROLLBACK" data-cs-tab-theme="1"/>
 
 <link rel="stylesheet" href="/companion/assets/companion-g12-ladder.css?v=20261125G12"/>
 <link rel="stylesheet" href="/companion/assets/companion-banner-policy-g3.css?v=20261125G24"/>
-
+<link rel="stylesheet" href="/companion/assets/companion-glory-seal-g5.css?v=20261125G5"/>
 <style id="companion-visual-one">
 #meme-stage,.meme-stage{display:block!important;width:100%!important;min-height:220px!important}
 #meme-canvas{display:block!important;width:100%!important;min-height:200px!important;background:#0b1220}
@@ -379,18 +117,22 @@
 #cs-mount{padding-bottom:5.75rem}
 @media(max-width:720px){.hijri-calendar,[data-hijri-calendar],.cs-calendar{max-height:0!important;overflow:hidden!important;opacity:0!important;margin:0!important;padding:0!important;border:0!important}}
 </style>
-
+<link rel="stylesheet" href="/companion/assets/companion-reflection-media.css?v=20261125RR1"/>
 <link rel="stylesheet" href="/companion/assets/companion-visibility-foundation-v1.css?v=20261125NV1"/>
 <link rel="stylesheet" href="/companion/assets/companion-hold-fix-v1.css?v=20261125HF1"/>
-
-  
+<link rel="stylesheet" href="/companion/assets/companion-meme-owner-v1.css?v=20261125MO1"/>
+<link rel="stylesheet" href="/companion/assets/companion-reflection-hold2.css?v=20261125RH2"/>
+<link rel="stylesheet" href="/companion/assets/companion-reflection-deep-hold.css?v=20261125DL1"/>
+<link rel="stylesheet" href="/companion/assets/companion-reflection-order-v1.css?v=20261125ORD1"/>
+<link rel="stylesheet" href="/companion/assets/companion-good-kid-v1.css?v=20261125GK1"/>
+  <link rel="stylesheet" href="/companion/assets/companion-p4-tab-glory-v1.css?v=20261126P4"/ data-c1-permanent="1">
   <link rel="stylesheet" href="/companion/assets/archive3/clarity-companion-surface-v2.css?v=20261126P4"/>
   <link rel="stylesheet" href="/companion/assets/archive3/clarity-companion-surface-v2.css?v=20261126P6U"/>
   <link rel="stylesheet" href="/companion/assets/archive3/clarity-companion-guide-v1.css?v=20261126P6U"/>
-  
+  <link rel="stylesheet" href="/companion/assets/archive3/clarity-companion-mahtaab-v1.css?v=20261126P6U"/>
   <link rel="stylesheet" href="/companion/assets/archive3/companion-doors-mobile-v1.css?v=20261126P6U"/ data-c1-permanent="1">
-  
-  
+  <link rel="stylesheet" href="/companion/assets/companion-archive3-chrome-hydrate-v1.css?v=20261126P6U"/>
+  <link rel="stylesheet" href="/companion/assets/companion-archive3-chrome-hydrate-v2.css?v=20261126SOAK"/>
   <!-- COMPANION-FOUNDATION-SEAL-v1 · binding · see /companion/FOUNDATION_SEAL.json + docs/COMPANION_FOUNDATION_SEAL.md -->
 
 <style id="cs-top-chrome-r3i">
@@ -442,6 +184,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 }
 </style>
 
+
 <style id="cs-top-chrome-r3j-mobile">
 /* R3J: force horizontal compact chrome on mobile (was stacking vertically) */
 .cs-top-chrome{
@@ -491,6 +234,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 <!-- P5 noise diet · neutralized companion-phase05-orchestrator-v1.js · educational only — not a fatwa -->
 <script src="/companion/assets/companion-spine-dedupe-v1.js?v=20261201SAFE"></script>
 <script src="/companion/assets/companion-core-path-fix-v1.js?v=20261201SAFE"></script>
+<script src="/companion/assets/companion-phase-d-craft-isolation-v1.js?v=20261201SOS"></script>
 
 <script src="/companion/assets/companion-shell-v1.js?v=20261208STICKY1"></script>
 <script src="/companion/assets/companion-mount-fortify-v1.js?v=20261208STICKY1"></script>
@@ -506,6 +250,10 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
   <script src="/companion/assets/companion-tabs-calm-v1.js?v=20261208STICKY1" defer></script>
   <!-- P5 noise diet · neutralized companion-reflection-noise-diet-v1.js · educational only — not a fatwa -->
 <!-- Reminder unplugged: stabilize lives in tab HTML only · GOV-ENG-OWN-1 -->
+
+
+
+
 
 <style id="cs-path-isolate-css">
 /* Path door isolation · reduce script-fight flicker · educational only — not a fatwa */
@@ -618,6 +366,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
   <meta name="twitter:title" content="Clarity Companion"/>
   <meta name="twitter:image" content="https://clarity-dawah.fyi/favicon.svg"/>
 
+
 <style id="cs-room-nav-wire-css">
 /* Room strip wiring + contrast · H7 · educational only */
 .cs-top-chrome { position: sticky; top: 0; z-index: 120; }
@@ -648,6 +397,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 .cs-top-chrome .cs-room-nav-inline a { color: #e8f0ea !important; }
 </style>
 
+
 <style id="cs-path-legacy-clean-css">
 /*! Legacy path architecture only · noise-free · educational only — not a fatwa */
 #cs-path-rail-card, .cs-path-rail-card {
@@ -669,6 +419,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 .cs-path-option-pills, #cs-path-option-pills, .cs-path-pills { display: none !important; }
 </style>
 
+
 <style id="cs-core-shell-c1-css">
 /* §C1 fortify · core authority must stay seeable · educational only — not a fatwa */
 [data-core-shell="top-chrome"],
@@ -682,6 +433,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 #cs-mount[data-core-shell="mount"]{ display: block !important; }
 </style>
 
+
 <style id="cs-shell-islands-css">
 /* §C1 Amanah Islands SAFE · no contain on fixed chrome (breaks Map/Adhkār)
  * isolation only · educational only — not a fatwa · GOV-20261213
@@ -690,6 +442,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
   isolation: isolate;
 }
 </style>
+
 
 <!-- §C1 SHELL CORE SKELETON · banner-parallel shield · GOV-20261213
   companion-banner-shell isolates banner via iframe.
@@ -786,6 +539,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
   });
 })(window,document);
 </script>
+
 
 <!-- Islamic topography engine · shell · design tokens inherit into #cs-mount · educational only — not a fatwa -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -1013,6 +767,9 @@ html[data-color-mode="day"] #cs-mount {
 <meta name="clarity-gov-invoke" content="SEM_TOPO"/>
 <link rel="stylesheet" href="/companion/assets/css/cs-sem-topo-v1.css?v=20261217SEM1" data-gov-clause="GOV-SEM-TOPO-1"/>
 
+
+
+
 <style id="cs-shell-hk-ladder-dd-v2">
 /* Companion shell housekeeping · Reminder
  * Ladder skeleton off · dropdown usable · pills hidden · not a fatwa
@@ -1129,6 +886,7 @@ html[data-color-mode="day"] #cs-mount {
 }
 </style>
 
+
 <style id="cs-shell-reflection-hk-v1">
 /* Shell · Reflection housekeeping · ladder off · no raw-leak chrome · not a fatwa */
 #cs-mount .rp-chip,
@@ -1157,6 +915,7 @@ html[data-color-mode="day"] #cs-mount {
 #cs-mount .cs-plaque-head { display: block !important; gap: 0 !important; }
 </style>
 
+
 <style id="cs-shell-reflection-junk-v1">
 #cs-mount .cs-chip-row { display: none !important; }
 #cs-mount section.cs-plaque[data-cs-path-only]:not([id]) { display: none !important; }
@@ -1164,10 +923,12 @@ html[data-color-mode="day"] #cs-mount {
 #cs-mount #rf-deep-toc { position: relative; z-index: 5; }
 </style>
 
+
 <style id="cs-shell-html5-v1">
 /* Shell HTML5 tokens · not a fatwa */
 :root { color-scheme: dark light; }
 </style>
+<script src="/companion/assets/companion-eng-own-guard-v1.js?v=20261218P1"></script>
 <script src="/companion/assets/companion-eng-own-guard-v1.js?v=20261218P1"></script>
 
 <script id="cs-shell-allow-ext-links-v1">
@@ -1185,6 +946,7 @@ html[data-color-mode="day"] #cs-mount {
 })(window, document);
 </script>
 
+
 <style id="cs-shell-pill-live-v1">
 #cs-mount #rp-root .rp-btn,
 #cs-mount #rp-root a.rp-btn,
@@ -1195,38 +957,31 @@ html[data-color-mode="day"] #cs-mount {
   z-index: 2;
 }
 </style>
-
-<script id="cs-eng-own-guard-inline">
-/*! Engine ownership guard · Reminder + Reality provinces · GOV-ENG-OWN-1 · educational only — not a fatwa */
+<script id="cs-eng-own-guard-inline">/*! companion-eng-own-guard-v1 · GOV-ENG-OWN-1 P1 complete · not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__CS_ENG_OWN_GUARD_INLINE__ === "20261219R1") return;
-  w.__CS_ENG_OWN_GUARD_INLINE__ = "20261219R1";
+  w.__COMPANION_ENG_OWN_GUARD_V1__ = "20261218P1C";
   w.ClarityShellPowers = w.ClarityShellPowers || {};
-  var prev = w.ClarityShellPowers.shouldSkipNode || function(){ return false; };
   w.ClarityShellPowers.shouldSkipNode = function(node){
     try {
-      if (node && node.closest) {
-        if (node.closest("[data-shell-hands-off='1'], [data-tab-owned='reminder'], [data-tab-owned='reality'], #rp-root[data-tab-owned], #reality-main[data-tab-owned], [data-gov-eng='GOV-ENG-OWN-1']"))
-          return true;
-      }
-    } catch(e) {}
-    try { return prev(node); } catch(e2) { return false; }
+      if (!node || !node.closest) return false;
+      if (node.closest("[data-shell-hands-off='1'], [data-tab-owned='reminder'], #rp-root[data-tab-owned], [data-gov-eng='GOV-ENG-OWN-1']"))
+        return true;
+    } catch (e) {}
+    return false;
   };
+  /* Monkey-patch querySelectorAll used by generic engines when possible */
+  try {
+    var orig = w.CompanionTabEnginesPaint;
+  } catch (e) {}
+  /* On tab-mounted reminder, set flag so legacy tab-engines can no-op if they check it */
   d.addEventListener("clarity:tab-mounted", function(ev){
     try {
       var tab = (ev && ev.detail && ev.detail.tab) || "";
-      tab = String(tab).toLowerCase();
-      if (tab === "reminder") {
+      if (String(tab).toLowerCase() === "reminder") {
         w.__REMINDER_TAB_OWNS_PLAQUES__ = true;
-        w.__REMINDER_SHELL_UNPLUGGED__ = true;
       }
-      if (tab === "reality") {
-        w.__REALITY_TAB_OWNS_PLAQUES__ = true;
-        w.__REALITY_SHELL_UNPLUGGED__ = true;
-        w.__SKIP_SHELL_REALITY_BOOT__ = true;
-      }
-    } catch(e) {}
+    } catch (e) {}
   });
 })(window, document);
 </script>
@@ -1259,6 +1014,7 @@ a:focus-visible, button:focus-visible {
   content: none; /* silent — no visual chrome leak */
 }
 </style>
+
 
 <script id="cs-reminder-mount-only-v1">
 /*! Shell · Reminder mount-only (self-contained province) · other tabs stay plugged
@@ -1367,15 +1123,34 @@ a:focus-visible, button:focus-visible {
 })(window, document);
 </script>
 
+
 <script id="cs-mount-script-bridge-v1">
-/*! Shell mount bridge · Reminder mount-only · NO shell engine boot · GOV-ENG-OWN-1 · educational only — not a fatwa */
+/*! Shell mount bridge · repair disconnect · Reminder self-contained + other tabs plugged
+ * GOV-S1 · GOV-ENG-OWN-1 · educational only — not a fatwa
+ *
+ * Problem: mountTab re-injects body inline scripts only; external src skipped;
+ * remount hits "already defined" guards without re-wiring new DOM.
+ * Fix: after clarity:tab-mounted, load allowlisted src once + force boot APIs on new root.
+ */
 (function(w,d){
   "use strict";
-  if (w.__CS_MOUNT_SCRIPT_BRIDGE_V1__ === "20261219SEV") return;
-  w.__CS_MOUNT_SCRIPT_BRIDGE_V1__ = "20261219SEV";
+  if (w.__CS_MOUNT_SCRIPT_BRIDGE_V1__) return;
+  w.__CS_MOUNT_SCRIPT_BRIDGE_V1__ = "20261218";
 
   var loadedSrc = Object.create(null);
-  var TAB_SRC = { reminder: [], action: [], reflection: [], notes: [], about: [], reality: [] };
+
+  /* Reminder is self-contained — only load these if missing */
+  var REMINDER_SRC_ALLOW = ["/companion/assets/companion-reminder-all-pills.js?v=20261220L3", "/companion/assets/companion-reminder-arkan-engine.js?v=20261220L3", "/companion/assets/companion-reminder-boot.js?v=20261220L3", "/companion/assets/companion-reminder-char-quiz.js?v=20261220L3", "/companion/assets/companion-reminder-click-fortify.js?v=20261220L3", "/companion/assets/companion-reminder-commands-direct.js?v=20261220L3", "/companion/assets/companion-reminder-drawer-delegate.js?v=20261220L3", "/companion/assets/companion-reminder-fetch-guard.js?v=20261220L3", "/companion/assets/companion-reminder-flip-recall.js?v=20261220L3", "/companion/assets/companion-reminder-mount-reboot.js?v=20261220L3", "/companion/assets/companion-reminder-path-desk.js?v=20261220L3", "/companion/assets/companion-reminder-peak-r3.js?v=20261220L3", "/companion/assets/companion-reminder-pillar-deep.js?v=20261220L3", "/companion/assets/companion-reminder-quiz-engine.js?v=20261220L3", "/companion/assets/companion-reminder-ref-dropdown.js?v=20261220L3", "/companion/assets/companion-reminder-reminder-peak-rewire-v1.js?v=20261220L3", "/companion/assets/companion-reminder-reminder-shell-proof-v1.js?v=20261220L3", "/companion/assets/companion-reminder-root-containment.js?v=20261220L3", "/companion/assets/companion-reminder-seerah-engine.js?v=20261220L3", "/companion/assets/companion-reminder-seerah-tl.js?v=20261220L3", "/companion/assets/companion-reminder-tab-engines-subset.js?v=20261220L3", "/companion/assets/companion-reminder-tab-hardener.js?v=20261220L3", "/companion/assets/companion-reminder-tab-model.js?v=20261220L3", "/companion/assets/companion-reminder-tafseer-studio.js?v=20261220L3", "/companion/assets/companion-reminder-yt-controller.js?v=20261220L3"];
+
+  /* Other tabs may need shell-side src maps later */
+  var TAB_SRC = {
+    reminder: REMINDER_SRC_ALLOW,
+    action: [],
+    reflection: [],
+    notes: [],
+    about: [],
+    reality: []
+  };
 
   function loadSrc(src){
     if (!src || loadedSrc[src]) return Promise.resolve(src);
@@ -1391,16 +1166,62 @@ a:focus-visible, button:focus-visible {
   }
 
   function bootReminder(root){
+    /* Province boots — shell does not paint plaques */
+    var boots = [
+      "ClarityReminderPeakR3",
+      "ClarityReminderCommands",
+      "ClarityReminderAllPills",
+      "ClarityReminderRootFix",
+      "ClarityTafseerSelf",
+      "ClarityReminderEngines"
+    ];
+    boots.forEach(function(name){
+      try {
+        var api = w[name];
+        if (!api) return;
+        if (typeof api.boot === "function") api.boot();
+        else if (typeof api.paintAll === "function") api.paintAll();
+        else if (typeof api.wire === "function") api.wire();
+      } catch (e) {}
+    });
+    /* Clear one-shot DOM wired flags so direct binders re-attach to new nodes */
     try {
-      w.__REMINDER_SHELL_UNPLUGGED__ = true;
-      w.__REMINDER_TAB_OWNS_PLAQUES__ = true;
-      var mount = d.getElementById("cs-mount");
-      if (mount) {
-        mount.setAttribute("data-reminder-mode", "mount-only");
-        mount.setAttribute("data-shell-engines", "off");
-      }
-    } catch(e) {}
-    return false;
+      var scope = root || d.getElementById("cs-mount") || d;
+      scope.querySelectorAll("[data-rm-wired], [data-cmd-direct], [data-all-pills], [data-ts-self]").forEach(function(n){
+        n.removeAttribute("data-rm-wired");
+        n.removeAttribute("data-cmd-direct");
+        n.removeAttribute("data-all-pills");
+        n.removeAttribute("data-ts-self");
+      });
+      /* second pass after attribute clear */
+      boots.forEach(function(name){
+        try {
+          var api = w[name];
+          if (api && typeof api.boot === "function") api.boot();
+        } catch (e2) {}
+      });
+    } catch (e3) {}
+  }
+
+  
+  function ensureReminderCss(){
+    var href = "/companion/assets/companion-reminder-topo-v1.css?v=20261220L1";
+    var href2 = "/companion/assets/companion-reminder-sections-v1.css?v=20261220L2";
+    if (!d.querySelector('link[href*="companion-reminder-sections-v1.css"]')) {
+      var l2 = d.createElement("link"); l2.rel="stylesheet"; l2.href=href2;
+      l2.setAttribute("data-tab-owned","reminder"); d.head.appendChild(l2);
+    }
+    if (d.querySelector('link[href*="companion-reminder-topo-v1.css"]')) return;
+    var l = d.createElement("link");
+    l.rel = "stylesheet";
+    l.href = href;
+    l.setAttribute("data-tab-owned", "reminder");
+    d.head.appendChild(l);
+    ["companion-reminder-sections-v1.css?v=20261220L2","companion-reminder-base-v1.css?v=20261220L3"].forEach(function(h){
+      if (d.querySelector('link[href*="'+h.split("?")[0]+'"]')) return;
+      var x=d.createElement("link"); x.rel="stylesheet"; x.href="/companion/assets/"+h;
+      x.setAttribute("data-tab-owned","reminder"); d.head.appendChild(x);
+    });
   }
 
   function onMounted(ev){
@@ -1425,24 +1246,17 @@ a:focus-visible, button:focus-visible {
         w.__REMINDER_SHELL_UNPLUGGED__ = false;
       }
     }
-    try {
-      if (d.body) {
-        d.body.setAttribute("data-active-tab", tab);
-        d.body.setAttribute("data-cs-tab", tab);
-      }
-    } catch(e) {}
 
     var list = TAB_SRC[tab] || [];
     Promise.all(list.map(loadSrc)).then(function(){
       if (tab === "reminder") {
-        bootReminder(root);
-      } else if (tab === "reality") {
-        /* P2 cut cord — Reality province boots itself */
-        w.__REALITY_SHELL_UNPLUGGED__ = true;
-        w.__SKIP_SHELL_REALITY_BOOT__ = true;
+        try { ensureReminderCss(); } catch (eCss) {}
+        setTimeout(function(){ bootReminder(root); }, 30);
+        setTimeout(function(){ bootReminder(root); }, 200);
+        setTimeout(function(){ bootReminder(root); }, 600);
       } else {
+        /* other tabs: leave existing shell plugs; optional light boot */
         try {
-          if (w.__SKIP_SHELL_REALITY_BOOT__) return;
           if (w.ClarityTabEngines && typeof w.ClarityTabEngines.boot === "function") {
             w.ClarityTabEngines.boot();
           }
@@ -1457,332 +1271,37 @@ a:focus-visible, button:focus-visible {
   w.ClarityMountBridge = {
     bootReminder: bootReminder,
     loadSrc: loadSrc,
-    version: "20261219SEV"
+    version: "20261218"
   };
-})(window, document);
-</script>
-
-<script id="cs-reminder-sever-v2">
-/*! Reminder province · shell mount-only · sever residual fighters · educational only — not a fatwa */
-(function(w,d){
-  "use strict";
-  if (w.__CS_REMINDER_SEVER_V2__) return;
-  w.__CS_REMINDER_SEVER_V2__ = "20261219";
-
-  function onTab(ev){
-    var tab = "";
-    try { tab = String((ev && ev.detail && ev.detail.tab) || "").toLowerCase(); } catch(e) {}
-    if (tab === "reminder") {
-      w.__REMINDER_SHELL_UNPLUGGED__ = true;
-      w.__REMINDER_TAB_OWNS_PLAQUES__ = true;
-      w.__SKIP_SHELL_REMINDER_BOOT__ = true;
-      var mount = d.getElementById("cs-mount");
-      if (mount) {
-        mount.setAttribute("data-reminder-mode", "mount-only");
-        mount.setAttribute("data-shell-engines", "off");
-      }
-    }
-  }
-
-  d.addEventListener("clarity:tab-mounted", onTab);
-  d.addEventListener("clarity:tab-change", onTab);
-
-  function wrapBridge(){
-    try {
-      if (!w.ClarityMountBridge) return;
-      w.ClarityMountBridge.bootReminder = function(){
-        w.__REMINDER_SHELL_UNPLUGGED__ = true;
-        return false;
-      };
-      w.ClarityMountBridge.version = "20261219SEV";
-    } catch(e) {}
-  }
-  wrapBridge();
-  setTimeout(wrapBridge, 100);
-  setTimeout(wrapBridge, 500);
-
-  d.addEventListener("click", function(ev){
-    var btn = ev.target && ev.target.closest && ev.target.closest("[data-rail-tab]");
-    if (!btn) return;
-    var tab = (btn.getAttribute("data-rail-tab") || "").toLowerCase();
-    if (!tab) return;
-    try { sessionStorage.setItem("clarity_companion_tab_sess_v1", tab); } catch(e) {}
-    try { localStorage.setItem("clarity_companion_tab_v1", tab); } catch(e2) {}
-    try {
-      if (d.body) {
-        d.body.setAttribute("data-active-tab", tab);
-        d.body.setAttribute("data-cs-tab", tab);
-      }
-    } catch(e3) {}
-  }, true);
-})(window, document);
-</script>
-
-<script id="cs-reality-mount-only-v1">
-/*! Shell · Reality mount-only (self-contained province) · GOV-ENG-OWN-1 · educational only — not a fatwa
- *  Policy:
- *  - Shell routes + mounts companion/tabs/reality/ into #cs-mount
- *  - Shell does NOT boot Reality engines (īman panels, seerah solo, YT province paint)
- *  - Tab HTML runs its own engines after mount
- */
-(function(w,d){
-  "use strict";
-  if (w.__CS_REALITY_MOUNT_ONLY_V1__ === "20261219R1") return;
-  w.__CS_REALITY_MOUNT_ONLY_V1__ = "20261219R1";
-
-  w.ClarityShellPowers = w.ClarityShellPowers || {};
-  w.ClarityShellPowers.realityMode = "mount-only";
-
-  function tabId(){
-    try {
-      if (w.ClarityCompanionShell && typeof w.ClarityCompanionShell.getTab === "function") {
-        var t = w.ClarityCompanionShell.getTab();
-        if (t) return String(t).toLowerCase();
-      }
-    } catch(e) {}
-    try {
-      var b = (d.body && (d.body.getAttribute("data-active-tab") || d.body.getAttribute("data-cs-tab"))) || "";
-      if (b && b !== "auto") return String(b).toLowerCase();
-    } catch(e2) {}
-    try {
-      var h = (location.hash || "").replace(/^#/, "").toLowerCase();
-      if (h) return h.split("?")[0];
-    } catch(e3) {}
-    return "";
-  }
-
-  function markMount(){
-    var mount = d.getElementById("cs-mount");
-    if (!mount) return;
-    var t = tabId();
-    var isReality = (t === "reality") || (!!mount.querySelector("#reality-main, [data-tab-owned='reality']"));
-    if (isReality && (t === "reality" || !t)) {
-      mount.setAttribute("data-reality-mode", "mount-only");
-      w.__REALITY_SHELL_UNPLUGGED__ = true;
-      w.__REALITY_TAB_OWNS_PLAQUES__ = true;
-      w.__SKIP_SHELL_REALITY_BOOT__ = true;
-    } else if (t && t !== "reality") {
-      mount.removeAttribute("data-reality-mode");
-      w.__REALITY_SHELL_UNPLUGGED__ = false;
-    }
-  }
-
-  /* Extend shouldSkipNode for Reality province */
-  var prevSkip = w.ClarityShellPowers.shouldSkipNode || function(){ return false; };
-  w.ClarityShellPowers.shouldSkipNode = function(node){
-    try {
-      if (w.__REALITY_SHELL_UNPLUGGED__ && node && node.closest) {
-        if (node.closest("#reality-main, [data-tab-owned='reality'], [data-gov-eng='GOV-ENG-OWN-1'][data-tab-owned='reality'], #ry-arkan-iman, #ry-iman-deep"))
-          return true;
-      }
-    } catch(e) {}
-    try { return prevSkip(node); } catch(e2) { return false; }
-  };
-
-  function softNoopTabEnginesOnReality(){
-    try {
-      if (!w.__REALITY_SHELL_UNPLUGGED__) return;
-      if (w.ClarityTabEngines && typeof w.ClarityTabEngines.boot === "function" && !w.ClarityTabEngines.__realityNoopWrapped) {
-        var prev = w.ClarityTabEngines.boot.bind(w.ClarityTabEngines);
-        w.ClarityTabEngines.boot = function(){
-          var t = tabId();
-          if (t === "reality" || w.__SKIP_SHELL_REALITY_BOOT__) return false;
-          return prev();
-        };
-        w.ClarityTabEngines.__realityNoopWrapped = true;
-      }
-    } catch(e) {}
-  }
-
-  function onTab(ev){
-    markMount();
-    softNoopTabEnginesOnReality();
-    try {
-      var t = (ev && ev.detail && ev.detail.tab) || tabId();
-      if (String(t).toLowerCase() === "reality") {
-        w.__REALITY_SHELL_UNPLUGGED__ = true;
-        w.__REALITY_TAB_OWNS_PLAQUES__ = true;
-        w.__SKIP_SHELL_REALITY_BOOT__ = true;
-      }
-    } catch(e) {}
-  }
-
-  d.addEventListener("clarity:tab-mounted", onTab);
-  d.addEventListener("clarity:tab-change", onTab);
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ markMount(); softNoopTabEnginesOnReality(); });
-  else { markMount(); softNoopTabEnginesOnReality(); }
-  setTimeout(function(){ markMount(); softNoopTabEnginesOnReality(); }, 200);
-  setTimeout(function(){ markMount(); softNoopTabEnginesOnReality(); }, 800);
-})(window, document);
-</script>
-
-<script id="cs-reflection-mount-only-v1">
-/*! Reflection mount-only · GOV-ENG-OWN-1 · Phase 3 R2 · educational only — not a fatwa */
-(function(w, d){
-  "use strict";
-  if (w.__CS_REFLECTION_MOUNT_ONLY_V1__ === "20261219R2") return;
-  w.__CS_REFLECTION_MOUNT_ONLY_V1__ = "20261219R2";
-
-  function owned(){
-    try {
-      if (d.querySelector("#reflection-main[data-tab-owned]")) return true;
-      if (d.querySelector("main[data-tab-owned=reflection]")) return true;
-      if (d.querySelector("[data-tab-owned=reflection]")) return true;
-      var m = d.getElementById("cs-mount");
-      if (m && m.querySelector && m.querySelector("[data-tab-owned=reflection], #reflection-main[data-tab-owned]")) return true;
-    } catch(e) {}
-    return false;
-  }
-
-  function unplug(){
-    if (!owned()) return false;
-    w.__REFLECTION_SHELL_UNPLUGGED__ = true;
-    try {
-      ["ClarityReflectionHold","ClarityReflectionDeep","ClarityReflectionOrder","ClarityReflectionQuiet"].forEach(function(k){
-        try { if (w[k]) w[k] = { noop: true, disabled: true }; } catch(e) {}
-      });
-    } catch(e) {}
-    return true;
-  }
-
-  function onMount(ev){
-    try {
-      var t = (ev && ev.detail && ev.detail.tab) || "";
-      t = String(t).toLowerCase();
-      if (t === "reflection" || owned()) unplug();
-    } catch(e) {}
-  }
-
-  d.addEventListener("clarity:tab-mounted", onMount);
-  w.addEventListener("clarity:tab-mounted", onMount);
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(unplug, 0); });
-  else setTimeout(unplug, 0);
-  setTimeout(unplug, 500);
-  setTimeout(unplug, 1500);
-})(window, document);
-</script>
-
-<script id="cs-phase4-mount-only-v1">
-/*! Eng-own sticky · Bismillāh seal · educational only — not a fatwa */
-(function(w, d){
-  "use strict";
-  if (w.__CS_PHASE4_MOUNT_ONLY_V1__ === "20261219P7s") return;
-  w.__CS_PHASE4_MOUNT_ONLY_V1__ = "20261219P7s";
-
-  var TABS = {
-    action: "__ACTION_SHELL_UNPLUGGED__",
-    notes: "__NOTES_SHELL_UNPLUGGED__",
-    about: "__ABOUT_SHELL_UNPLUGGED__",
-    reflection: "__REFLECTION_SHELL_UNPLUGGED__",
-    reality: "__REALITY_SHELL_UNPLUGGED__",
-    reminder: "__REMINDER_SHELL_UNPLUGGED__"
-  };
-
-  function mark(tab, why){
-    if (!TABS[tab]) return false;
-    /* sticky: never clear once set */
-    w[TABS[tab]] = true;
-    try {
-      d.documentElement.setAttribute("data-eng-own-" + tab, "1");
-      if (why) d.documentElement.setAttribute("data-eng-own-why-" + tab, String(why));
-    } catch(e) {}
-    return true;
-  }
-
-  function onMount(ev){
-    try {
-      var t = String((ev && ev.detail && ev.detail.tab) || "").toLowerCase();
-      if (TABS[t]) mark(t, "mount-event");
-    } catch(e) {}
-  }
-
-  d.addEventListener("clarity:tab-mounted", onMount);
-  w.addEventListener("clarity:tab-mounted", onMount);
-  try {
-    var mo = new MutationObserver(function(){
-      try {
-        var el = d.querySelector("[data-cs-mounted]");
-        var t = el && el.getAttribute("data-cs-mounted");
-        if (t && TABS[String(t).toLowerCase()]) mark(String(t).toLowerCase(), "data-cs-mounted");
-      } catch(e) {}
-    });
-    if (d.documentElement) mo.observe(d.documentElement, { subtree: true, attributes: true, attributeFilter: ["data-cs-mounted"] });
-  } catch(e) {}
 })(window, document);
 </script>
 
 </head>
 
-<script id="cs-sos-recover-v2">
-/*! SOS recover · preferred tab only · never force Reminder · educational only — not a fatwa */
+<script>
+/* SOS recovery: if mount empty after 3s, force reminder fetch once */
 (function(w,d){
-  "use strict";
-  if (w.__CS_SOS_RECOVER_V2__) return;
-  w.__CS_SOS_RECOVER_V2__ = "20261219";
-  var TABS = {reminder:1,reality:1,reflection:1,action:1,notes:1,about:1};
-  function preferred(){
-    try {
-      if (w.ClarityCompanionShell && typeof w.ClarityCompanionShell.getTab === "function") {
-        var t = w.ClarityCompanionShell.getTab();
-        if (t && TABS[t]) return t;
-      }
-    } catch(e) {}
-    try {
-      var u = new URL(w.location.href);
-      var q = (u.searchParams.get("tab") || "").toLowerCase();
-      if (TABS[q]) return q;
-    } catch(e2) {}
-    try {
-      var hsh = (w.location.hash || "").replace(/^#/, "").toLowerCase().split("?")[0];
-      if (TABS[hsh]) return hsh;
-    } catch(e3) {}
-    try {
-      var s = (sessionStorage.getItem("clarity_companion_tab_sess_v1") || "").toLowerCase();
-      if (TABS[s]) return s;
-    } catch(e4) {}
-    try {
-      var l = (localStorage.getItem("clarity_companion_tab_v1") || "").toLowerCase();
-      if (TABS[l]) return l;
-    } catch(e5) {}
-    try {
-      var b = (d.body && d.body.getAttribute("data-active-tab") || "").toLowerCase();
-      if (TABS[b]) return b;
-    } catch(e6) {}
-    return "reminder";
-  }
   function recover(){
     try{
-      var m = d.getElementById("cs-mount");
-      if (!m) return;
-      var empty = !m.textContent || m.textContent.replace(/\s+/g,"").length < 40;
-      if (!empty) return;
-      if (m.getAttribute("data-sos-recover")) return;
-      m.setAttribute("data-sos-recover", "1");
-      var tab = preferred();
-      m.innerHTML = '<p class="cs-mount-status">Restoring ' + tab + "…</p>";
-      try {
-        if (w.ClarityCompanionShell && typeof w.ClarityCompanionShell.mountTab === "function") {
-          w.ClarityCompanionShell.mountTab(tab);
-          return;
-        }
-      } catch(e) {}
-      fetch("/companion/tabs/" + tab + "/", {credentials:"same-origin"}).then(function(r){return r.text();}).then(function(html){
-        var doc = new DOMParser().parseFromString(html, "text/html");
-        var body = doc.querySelector("[data-cs-tab-body], main, article, body");
-        if (body) {
-          m.innerHTML = body.innerHTML;
-          try { d.dispatchEvent(new CustomEvent("clarity:tab-mounted", {detail:{tab:tab}})); } catch(e) {}
-        }
-      }).catch(function(){
-        m.innerHTML = '<p>Open <a href="/companion/tabs/' + tab + '/">' + tab + "</a> directly.</p>";
-      });
-    } catch(e) {}
+      var m=d.getElementById("cs-mount");
+      if(!m) return;
+      var empty=!m.textContent||m.textContent.replace(/\s+/g,"").length<40;
+      if(!empty) return;
+      if(m.getAttribute("data-sos-recover")) return;
+      m.setAttribute("data-sos-recover","1");
+      m.innerHTML='<p class="cs-mount-status">Restoring Companion…</p>';
+      fetch("/companion/tabs/reminder/",{credentials:"same-origin"}).then(function(r){return r.text()}).then(function(html){
+        var doc=new DOMParser().parseFromString(html,"text/html");
+        var body=doc.querySelector("[data-cs-tab-body], article, main, body");
+        if(body){ m.innerHTML=body.innerHTML; try{ d.dispatchEvent(new CustomEvent("clarity:tab-mounted",{detail:{tab:"reminder"}})); }catch(e){} }
+      }).catch(function(){ m.innerHTML='<p>Open <a href="/companion/tabs/reminder/">Reminder</a> directly.</p>'; });
+    }catch(e){}
   }
-  w.addEventListener("load", function(){ setTimeout(recover, 3200); });
-})(window, document);
+  w.addEventListener("load", function(){ setTimeout(recover, 2800); });
+})(window,document);
 </script>
 
-<body class="cs-shariah-quiet" data-shariah-ui="1" data-cs-tab="auto">
+<body class="cs-shariah-quiet" data-shariah-ui="1" data-cs-tab="reminder">
 <!-- R3I unified top chrome: logo · rooms · Day/Night/Auto -->
 <header class="cs-top-chrome" id="cs-top-chrome" role="banner" data-core-shell="top-chrome" data-authority="federal" data-shell-island="top-chrome" data-island-locked="1" data-c1-asset="1">
   <a class="cs-top-brand" href="/" title="Clarity · Port">
@@ -1800,6 +1319,7 @@ a:focus-visible, button:focus-visible {
     <a href="/craft/" data-room-link="craft" title="Craft">Craft</a>
   </nav>
 
+
   <div class="cs-theme-pills" role="group" aria-label="Color theme">
     <button type="button" class="cs-theme-pill" data-cs-theme="light" title="Day">Day</button>
     <button type="button" class="cs-theme-pill" data-cs-theme="dark" title="Night">Night</button>
@@ -1807,6 +1327,7 @@ a:focus-visible, button:focus-visible {
   </div>
 </header>
 <p class="crn-seal cs-top-seal">Five rooms · educational only · not a fatwa</p>
+
 
 <section class="companion-banner-shell" id="companion-banner-shell" aria-label="Companion banner">
   <iframe
@@ -1877,6 +1398,8 @@ a:focus-visible, button:focus-visible {
   </div>
 </section>
 
+
+
 <main id="cs-mount" aria-live="polite" data-core-shell="mount" data-authority="federal" data-shell-island="mount" data-island-locked="1" data-c1-asset="1">
   <p class="cs-mount-status" id="cs-mount-status">Loading Companion…</p>
 </main>
@@ -1909,28 +1432,161 @@ a:focus-visible, button:focus-visible {
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- G24 critical path then deferred enrichment -->
 <script src="/companion/assets/companion-tab-integrity-v1.js?v=20261201SAFE"></script>
-
+<script src="/companion/assets/companion-path-phase4-v1.js?v=20261201SAFE"></script>
 <!-- P5 noise diet · neutralized companion-phase-b-noise-diet-v1.js · educational only — not a fatwa -->
-<script data-diet="B" data-src="/companion/assets/companion-phase-c-path-visibility-v1.js?v=20261201SOS" type="text/diet"></script>
+<script src="/companion/assets/companion-phase-c-path-visibility-v1.js?v=20261201SOS"></script>
 <!-- P5 noise diet · neutralized companion-smoke-phase5-v1.js · educational only — not a fatwa -->
 
-<script data-diet="B" data-src="/companion/assets/companion-path-progress-v1.js?v=20261130P0P3RRRA" type="text/diet"></script>
-<script data-diet="B" data-src="/companion/assets/companion-path-visibility-v1.js?v=20261207V1" type="text/diet"></script>
-<script data-diet="B" data-src="/companion/assets/companion-path-governance-shell-v1.js?v=20261201SOFT" type="text/diet"></script>
-<script data-diet="B" data-src="/companion/assets/companion-pathway-bridge-v1.js?v=20261125G24" type="text/diet"></script>
-
+<script src="/companion/assets/companion-path-governance-seeker-default-v1.js?v=20261130P0P3RRRA"></script>
+<script src="/companion/assets/companion-path-progress-v1.js?v=20261130P0P3RRRA"></script>
+<script src="/companion/assets/companion-path-visibility-v1.js?v=20261207V1"></script>
+<script src="/companion/assets/companion-path-governance-shell-v1.js?v=20261201SOFT"></script>
+<script src="/companion/assets/companion-pathway-bridge-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-tab-engines-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-about-mount-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-path-curriculum-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-lazy-engines-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-polish-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-integrity-v1.js?v=20261125G24"></script>
+<script src="/companion/assets/companion-root-safe-v1.js?v=20261125G24"></script>
 <!-- P5 noise diet · neutralized companion-tweet-desk-restore-v1.js · educational only — not a fatwa -->
-
+<script src="/companion/assets/companion-phase4-enrich-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-nav-polish-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-yt-collapse-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-shariah-ui-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-ux-restore-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-g12-quiz-about-governance-v1.js?v=20261126Q5" defer></script>
+<script src="/companion/assets/companion-siq-mount-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-siq-iq-enrich-v1.js?v=20261126Q3F2" defer></script>
+<link rel="stylesheet" href="/companion/assets/companion-siq-quest-v1.css?v=20261126Q3F2"/>
+<script src="/companion/assets/companion-siq-quest-v1.js?v=20261126Q4F" defer></script>
+<link rel="stylesheet" href="/companion/assets/companion-siq-rank-v1.css?v=20261126Q4F"/>
+<script src="/companion/assets/companion-siq-rank-v1.js?v=20261126Q4F" defer></script>
+<link rel="stylesheet" href="/companion/assets/companion-siq-quest-plus-v1.css?v=20261126PLUS"/>
+<script src="/companion/assets/companion-siq-quest-plus-v1.js?v=20261126PLUS" defer></script>
+<script src="/companion/assets/clarity-embed-fold-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/archive3/clarity-companion-mahtaab-v1.js?v=20261125G24" defer></script>
+<script src="/companion/assets/companion-archive3-enrich-boot-v1.js?v=20261125G24" defer></script>
 <script src="/companion/assets/js/cs-tab-theme-v1.js?v=20261125G24" defer></script>
 <script src="/companion/assets/companion-shell-diet-g4.js?v=20261125G24"></script>
 
-<script data-diet="B" data-src="/companion/assets/companion-visibility-foundation-v1.js?v=20261125NV1" type="text/diet"></script>
+<script src="/companion/assets/companion-glory-seal-g5.js?v=20261125G5"></script>
 
+<script src="/companion/assets/companion-visual-wire-v1.js?v=20261125VF1"></script>
+
+
+<script src="/companion/assets/companion-visibility-foundation-v1.js?v=20261125NV1"></script>
+
+<script src="/companion/assets/companion-hold-fix-v1.js?v=20261125HF1"></script>
+
+
+<script src="/companion/assets/companion-reflection-hold2.js?v=20261125RH2"></script>
+
+<script src="/companion/assets/companion-reflection-deep-hold.js?v=20261125DL1"></script>
+
+<script src="/companion/assets/companion-reflection-order-v1.js?v=20261125ORD1"></script>
+
+<script src="/companion/assets/companion-good-kid-v1.js?v=20261125GK1"></script>
 <!-- P1 Bismillah: meme dual spine removed from shell; SoT /companion/meme/ · enrichment: migrated:shell→companion/meme (linked) -->
-
+  <script src="/companion/assets/companion-p4-tab-glory-v1.js?v=20261126P4" defer></script>
+  <script src="/companion/assets/companion-reflection-quiet-v1.js?v=20261126Q3" defer></script>
+  <script src="/companion/assets/archive3/clarity-companion-guide-v1.js?v=20261126P6U" defer></script>
+  <script src="/companion/assets/archive3/clarity-companion-mahtaab-v1.js?v=20261126P6U" defer></script>
+  <script src="/companion/assets/companion-archive3-chrome-hydrate-v1.js?v=20261126P6U" defer></script>
   <!-- P5 noise diet · neutralized companion-archive3-chrome-hydrate-v2.js · educational only — not a fatwa -->
+
 
 <!-- P5 noise diet · neutralized companion-reminder-soak-v1.js · educational only — not a fatwa -->
 
@@ -1965,6 +1621,9 @@ a:focus-visible, button:focus-visible {
 })(window,document);
 </script>
 
+
+
+
 <!-- cloudflare-beacon deduped -->
 <!-- cloudflare-beacon deduped -->
 <!-- cloudflare-beacon deduped -->
@@ -1972,10 +1631,18 @@ a:focus-visible, button:focus-visible {
 <!-- cloudflare-beacon deduped -->
 
 <link rel="stylesheet" href="/companion/assets/companion-asma-deep-v1.css?v=20261202ASMA7"/>
+<script src="/companion/assets/companion-asma-shell-v1.js?v=20261202ASMA7"></script>
+
 
 <link rel="stylesheet" href="/companion/assets/companion-prophet-name-v1.css?v=20261202PN1"/>
+<script src="/companion/assets/companion-prophet-name-v1.js?v=20261202PN1"></script>
 
 <!-- cloudflare-beacon deduped -->
+
+<link rel="stylesheet" href="/companion/assets/companion-notes-meme-callig-v1.css?v=20261202MC1"/>
+<script src="/companion/assets/companion-notes-meme-callig-v1.js?v=20261202MC1"></script>
+
+
 
 <script id="rp-reminder-shell-runtime-v5">
 (function(w,d){
@@ -2005,6 +1672,8 @@ a:focus-visible, button:focus-visible {
   }
 })(window, document);
 </script>
+
+
 
 <script id="cs-path-harden-v1">
 /*! Path harden v1 · isolate tiles · restore rite links · educational only — not a fatwa */
@@ -2103,6 +1772,7 @@ a:focus-visible, button:focus-visible {
   }
 })(window, document);
 </script>
+
 
 <script id="cs-path-hk-v1">
 /*! Path housekeeping · relocate progress into rail card · fix rite links · educational only */
@@ -2209,6 +1879,7 @@ a:focus-visible, button:focus-visible {
 })(window, document);
 </script>
 
+
 <script id="cs-quiz-rite-restore-v1">
 /*! Ensure path progress panel + quiz rite always work · educational only */
 (function (w, d) {
@@ -2294,6 +1965,7 @@ a:focus-visible, button:focus-visible {
 })(window, document);
 </script>
 
+
 <script id="cs-room-nav-wire-v1">
 /*! Wire top room strip · educational only — not a fatwa */
 (function (w, d) {
@@ -2365,7 +2037,10 @@ a:focus-visible, button:focus-visible {
 })(window, document);
 </script>
 
+<script src="/companion/assets/companion-yt-embed-engine-v1.js?v=20261206AF" defer></script>
 <link rel="stylesheet" href="/companion/assets/companion-deep-shelf-v1.css?v=20261207D1"/>
+<script src="/companion/assets/companion-path-curriculum-v1.js?v=20261207D1" defer></script>
+<script src="/companion/assets/companion-deep-shelf-v1.js?v=20261207D1" defer></script>
 
 <script id="cs-path-quiz-quiet-v1">
 /*! Quiet legacy quiz nav · single Preview rite control · educational only — not a fatwa */
@@ -2465,71 +2140,13 @@ a:focus-visible, button:focus-visible {
 })(window,document);
 </script>
 
+
 <!-- §C1 SHELL CORE SKELETON · banner-parallel shield · GOV-20261213
   companion-banner-shell isolates banner via iframe.
   companion-shell-core seals permanent chrome via manifest + audit (rail stays light-DOM for fixed layout).
   Educational only — not a fatwa
 -->
-
-<script id="cs-gov-build-seal-v1">
-/*! GOV-20261213 BUILD_SEAL · companion shell audit · educational only — not a fatwa */
-(function(w, d){
-  "use strict";
-  if (w.__CS_GOV_BUILD_SEAL_V1__ === "20261219BS1") return;
-  w.__CS_GOV_BUILD_SEAL_V1__ = "20261219BS1";
-
-  var CLAUSES = [
-    { id: "C1.door-rail", sel: "#clarity-door-rail[data-core-shell='door-rail'], #clarity-door-rail" },
-    { id: "C1.adhkar", sel: "#cs-tab-adhkar[data-core-shell='adhkar'], #cs-tab-adhkar" },
-    { id: "C1.mount", sel: "#cs-mount[data-core-shell='mount'], #cs-mount" },
-    { id: "C1.help-map", sel: "[data-core-shell='help-map'], [data-shell-island='help-map']" },
-    { id: "C1.learning-path", sel: "[data-core-shell='learning-path'], #cs-path-progress-host, #cs-path-progress-p0" },
-    { id: "C1-RAIL.tabs", test: function(){
-      var need = ["reminder","reality","reflection","action","notes","about"];
-      return need.every(function(t){ return !!d.querySelector('[data-rail-tab="'+t+'"]'); });
-    }},
-    { id: "M5.protocol", test: function(){ return !!(w.ClarityMountProtocol || d.getElementById("cs-mount-protocol-v1")); }},
-    { id: "M4.tab-state", test: function(){ return !!(w.ClarityTabState || w.ClarityMountProtocol); }},
-    { id: "ENG-OWN.marker", test: function(){ return !!(w.__CS_PHASE4_MOUNT_ONLY_V1__ || d.getElementById("cs-phase4-mount-only-v1") || d.getElementById("cs-reflection-mount-only-v1")); }},
-    { id: "V1.seeable-mount", test: function(){
-      var m = d.getElementById("cs-mount");
-      if (!m) return false;
-      var st = w.getComputedStyle(m);
-      return st.display !== "none" && st.visibility !== "hidden";
-    }},
-    { id: "DISCLAIMER.educational", test: function(){
-      var t = (d.body && d.body.innerText) || "";
-      return /not a fatwa/i.test(t) || /educational only/i.test(t);
-    }}
-  ];
-
-  function run(){
-    var out = { id: "Bismillāh", gov: "GOV-20261213", ok: true, pass: [], fail: [], at: Date.now() };
-    CLAUSES.forEach(function(c){
-      var good = false;
-      try {
-        if (c.test) good = !!c.test();
-        else if (c.sel) good = !!d.querySelector(c.sel);
-      } catch(e) { good = false; }
-      if (good) out.pass.push(c.id);
-      else { out.fail.push(c.id); out.ok = false; }
-    });
-    w.__CLARITY_BUILD_SEAL__ = out;
-    try {
-      d.documentElement.setAttribute("data-build-seal", out.ok ? "GREEN" : "RED");
-      d.documentElement.setAttribute("data-build-seal-fail", out.fail.join(",") || "");
-    } catch(e) {}
-    return out;
-  }
-
-  w.ClarityBuildSeal = { run: run, version: "20261219BS1" };
-  w.BismillahSeal = w.ClarityBuildSeal;
-  function boot(){ try { run(); } catch(e) {} }
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
-  else boot();
-  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot, 50); });
-})(window, document);
-</script>
-
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
