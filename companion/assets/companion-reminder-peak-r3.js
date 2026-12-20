@@ -431,6 +431,9 @@
 
   function paintAll() {
     if (!root()) return false;
+    if (w.__PEAK_PAINTALL_GATE__) return true;
+    w.__PEAK_PAINTALL_GATE__ = true;
+    setTimeout(function(){ try { w.__PEAK_PAINTALL_GATE__ = false; } catch(e){} }, 900);
     bind();
     try { buildCmdLib(); } catch (e0) {}
     try { buildSamLib(); } catch (e1) {}
