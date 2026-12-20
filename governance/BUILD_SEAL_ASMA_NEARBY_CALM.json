@@ -1,0 +1,19 @@
+{
+  "seal": "BUILD_SEAL",
+  "status": "GREEN",
+  "root_cause": "Nearby pills wiped nb.innerHTML and recreated buttons + listeners on every paint()",
+  "fix": "Delegated click on #rp-name-nearby; reuse 3 buttons; stopImmediatePropagation; paint reentrancy guard",
+  "checks": {
+    "syntax": "PASS",
+    "delegated": "PASS",
+    "reuse": "PASS",
+    "stopImm": "PASS",
+    "paint_guard": "PASS",
+    "no_innerHTML_wipe_every_time": "PASS"
+  },
+  "deploy": [
+    "companion/assets/companion-asma-shell-v1.js",
+    "companion/index.html",
+    "companion/tabs/reminder/index.html"
+  ]
+}
