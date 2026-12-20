@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-TAB-STATE-M5-P6-SENTINEL-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-TAB-STATE-M5-P7-ENGOWN-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <script id="cs-mount-protocol-v1">
 /*! Clarity Tab State + Mount Protocol · GOV-MOUNT-1 + GOV-TAB-STATE-1 · M5
@@ -1663,11 +1663,14 @@ a:focus-visible, button:focus-visible {
 </script>
 
 <script id="cs-phase4-mount-only-v1">
-/*! Phase 6 · eng-own sentinels all tabs · educational only — not a fatwa */
+/*! Phase 7 · eng-own on mount event (sentinels optional)
+ * Live P6: body sentinels often stripped by mount extract — trust clarity:tab-mounted tab id
+ * for the six self-contained tabs. Educational only — not a fatwa.
+ */
 (function(w, d){
   "use strict";
-  if (w.__CS_PHASE4_MOUNT_ONLY_V1__ === "20261219P6") return;
-  w.__CS_PHASE4_MOUNT_ONLY_V1__ = "20261219P6";
+  if (w.__CS_PHASE4_MOUNT_ONLY_V1__ === "20261219P7") return;
+  w.__CS_PHASE4_MOUNT_ONLY_V1__ = "20261219P7";
 
   var TABS = {
     action: "__ACTION_SHELL_UNPLUGGED__",
@@ -1698,10 +1701,13 @@ a:focus-visible, button:focus-visible {
     return false;
   }
 
-  function mark(tab){
+  function mark(tab, why){
     if (!TABS[tab]) return false;
     w[TABS[tab]] = true;
-    try { d.documentElement.setAttribute("data-eng-own-" + tab, "1"); } catch(e) {}
+    try {
+      d.documentElement.setAttribute("data-eng-own-" + tab, "1");
+      d.documentElement.setAttribute("data-eng-own-why-" + tab, String(why || "mount"));
+    } catch(e) {}
     return true;
   }
 
@@ -1709,18 +1715,27 @@ a:focus-visible, button:focus-visible {
     try {
       var t = String((ev && ev.detail && ev.detail.tab) || "").toLowerCase();
       if (!TABS[t]) return;
-      if (hasSentinel(t)) { mark(t); return; }
-      setTimeout(function(){ if (hasSentinel(t)) mark(t); }, 0);
-      setTimeout(function(){ if (hasSentinel(t)) mark(t); }, 120);
-      setTimeout(function(){ if (hasSentinel(t)) mark(t); }, 400);
+      /* Primary: mount event for known self-contained tabs */
+      mark(t, "mount-event");
+      /* Secondary: reinforce if sentinel survived extract */
+      if (hasSentinel(t)) mark(t, "sentinel");
     } catch(e) {}
   }
 
   d.addEventListener("clarity:tab-mounted", onMount);
   w.addEventListener("clarity:tab-mounted", onMount);
-  function sweep(){ Object.keys(TABS).forEach(function(k){ if (hasSentinel(k)) mark(k); }); }
-  setTimeout(sweep, 0);
-  setTimeout(sweep, 700);
+
+  /* also observe data-cs-mounted attribute changes on #cs-mount children */
+  try {
+    var mo = new MutationObserver(function(){
+      try {
+        var el = d.querySelector("[data-cs-mounted]");
+        var t = el && el.getAttribute("data-cs-mounted");
+        if (t && TABS[String(t).toLowerCase()]) mark(String(t).toLowerCase(), "data-cs-mounted");
+      } catch(e) {}
+    });
+    if (d.body) mo.observe(d.body, { subtree: true, attributes: true, attributeFilter: ["data-cs-mounted"] });
+  } catch(e) {}
 })(window, document);
 </script>
 
