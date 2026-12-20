@@ -1,29 +1,19 @@
-# Clarity Governance
+# Clarity Master Governance
 
-**Contract id:** `GOV-20261210`  
+**Contract id:** `GOV-20261219-MASTER`  
 **Canonical:** https://clarity-dawah.fyi/docs/governance/  
-**Machine-readable:** [GOVERNANCE.json](./GOVERNANCE.json)
-
-## Binding
-
-Every upgrade and deploy is governed by this contract and must pass **BUILD_SEAL**.
-
-Room apps may be stricter; they may not be weaker.
+**Machine-readable:** [docs/governance/GOVERNANCE.json](./docs/governance/GOVERNANCE.json)
 
 ## Invoke
 
 ```
-BUILD_SEAL
+Bismillāh
 ```
 
-or: *Bismillāh · Build Seal*
+Aliases: `BUILD_SEAL` · `SEM_TOPO`
 
-## Script model (§M1)
+Every upgrade and deploy is governed by this contract and must pass: crawl → sim → fix → snapshot → audit.
 
-Reference: Companion Notes `ClarityMeme` / `ClarityTabModel`.
-
-1. Event policy matrix (`form` | `action` | `ignore`)
-2. Sealed public API
-3. Proxy state + single rAF paint
+Room apps may be stricter; they may not be weaker.
 
 Educational only — not a fatwa.
