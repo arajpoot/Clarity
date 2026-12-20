@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-MOUNT-CALM-20261220" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-TAB-UNSTICK-20261220" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <!-- §C1 ISLANDS SAFE1 · tags + isolation only · NO contain on fixed chrome · NO MO loop
   Owner engines preserved · educational only — not a fatwa
@@ -1244,6 +1244,165 @@ a:focus-visible, button:focus-visible {
 })(window, document);
 </script>
 
+
+
+<script id="cs-tab-switch-unstick-v1">
+/*! Tab switch unstick · S1 reattach was gluing Reminder into every mount · not a fatwa
+ * Root cause: guardAgainstStrip MutationObserver re-appends #rp-* / #reminder* / #tafseer*
+ * when mountTab clears #cs-mount → UI stays on Reminder.
+ * Phases: block reattach · purge stale reminder wraps · rebind rail if needed
+ */
+(function(w,d){
+  "use strict";
+  if (w.__CS_TAB_SWITCH_UNSTICK_V1__) return;
+  w.__CS_TAB_SWITCH_UNSTICK_V1__ = "20261220";
+
+  var mounting = false;
+
+  function activeTab(){
+    try {
+      var b = d.body && d.body.getAttribute("data-active-tab");
+      if (b) return String(b).toLowerCase();
+    } catch (e) {}
+    try {
+      var u = new URL(w.location.href);
+      var q = (u.searchParams.get("tab") || "").toLowerCase();
+      if (q) return q;
+    } catch (e2) {}
+    return "";
+  }
+
+  function isReminderResidue(n){
+    if (!n || n.nodeType !== 1) return false;
+    var id = n.id || "";
+    if (/^(rp-|tafseer|reminder|fiqh-quiz)/i.test(id)) return true;
+    if (n.getAttribute && n.getAttribute("data-cs-mounted") === "reminder") return true;
+    if (n.getAttribute && n.getAttribute("data-tab-owned") === "reminder") return true;
+    if (n.classList && n.classList.contains && n.querySelector && n.querySelector("#reminder-main, #rp-commands, #tafseer-studio-card")) {
+      /* mounted wrap full of reminder */
+      if (n.getAttribute("data-cs-mounted") === "reminder") return true;
+    }
+    return false;
+  }
+
+  function purgeStaleReminder(exceptTab){
+    if (exceptTab === "reminder") return;
+    var mount = d.getElementById("cs-mount");
+    if (!mount) return;
+    try {
+      mount.querySelectorAll('[data-cs-mounted="reminder"]').forEach(function(wrap){
+        try { wrap.remove(); } catch (e) {}
+      });
+      /* orphan sections reattached outside wrap */
+      ["reminder-main","rp-root","rp-commands","tafseer-studio-card","rp-seerah"].forEach(function(id){
+        var el = d.getElementById(id);
+        if (!el) return;
+        var host = el.closest("[data-cs-mounted]");
+        if (host && host.getAttribute("data-cs-mounted") !== "reminder" && host.getAttribute("data-cs-mounted") !== exceptTab) {
+          /* leave if current tab intentionally has same id — rare */
+        }
+        if (!host || host.getAttribute("data-cs-mounted") === "reminder") {
+          try { el.remove(); } catch (e2) {}
+        }
+      });
+    } catch (e3) {}
+  }
+
+  function patchMountAppend(){
+    var mount = d.getElementById("cs-mount");
+    if (!mount || mount.__unstickAppend) return;
+    mount.__unstickAppend = true;
+    var nativeAppend = mount.appendChild.bind(mount);
+    mount.appendChild = function(n){
+      try {
+        var tab = activeTab();
+        if ((mounting || (tab && tab !== "reminder")) && isReminderResidue(n)) {
+          w.__S1_REATTACH_BLOCKED__ = (w.__S1_REATTACH_BLOCKED__ || 0) + 1;
+          return n; /* swallow S1 reattach */
+        }
+      } catch (e) {}
+      return nativeAppend(n);
+    };
+    /* also patch insertBefore used by some engines */
+    if (mount.insertBefore) {
+      var nativeIB = mount.insertBefore.bind(mount);
+      mount.insertBefore = function(n, ref){
+        try {
+          var tab = activeTab();
+          if ((mounting || (tab && tab !== "reminder")) && isReminderResidue(n)) {
+            w.__S1_REATTACH_BLOCKED__ = (w.__S1_REATTACH_BLOCKED__ || 0) + 1;
+            return n;
+          }
+        } catch (e) {}
+        return nativeIB(n, ref);
+      };
+    }
+  }
+
+  function rebindRail(){
+    /* Ensure each rail pill still mounts its tab (idempotent) */
+    d.querySelectorAll(".cs-door [data-rail-tab]").forEach(function(btn){
+      if (btn.getAttribute("data-unstick-bound") === "1") return;
+      btn.setAttribute("data-unstick-bound", "1");
+      btn.addEventListener("click", function(ev){
+        var tab = btn.getAttribute("data-rail-tab");
+        if (!tab) return;
+        mounting = true;
+        try {
+          /* let shell-v1 handler run too; also force path if stuck */
+          setTimeout(function(){
+            try {
+              if (activeTab() === tab) {
+                purgeStaleReminder(tab);
+                mounting = false;
+                return;
+              }
+              /* fallback: navigate via query if mountTab did not stick */
+              var u = new URL(w.location.href);
+              u.searchParams.set("tab", tab);
+              u.hash = tab;
+              if ((d.body.getAttribute("data-active-tab") || "") !== tab) {
+                w.location.assign(u.pathname + u.search + "#" + tab);
+              }
+            } catch (e) {}
+            mounting = false;
+          }, 350);
+        } catch (e2) { mounting = false; }
+      }, true); /* capture: set mounting before shell handler clears DOM */
+    });
+  }
+
+  function onMounted(ev){
+    var tab = "";
+    try { tab = String((ev.detail && ev.detail.tab) || "").toLowerCase(); } catch (e) {}
+    mounting = false;
+    if (tab && tab !== "reminder") {
+      purgeStaleReminder(tab);
+      /* second purge after S1 observer timeout window */
+      setTimeout(function(){ purgeStaleReminder(tab); }, 50);
+      setTimeout(function(){ purgeStaleReminder(tab); }, 200);
+    }
+    patchMountAppend();
+  }
+
+  function boot(){
+    patchMountAppend();
+    rebindRail();
+  }
+
+  d.addEventListener("clarity:tab-mounted", onMounted);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  setTimeout(boot, 100);
+  setTimeout(boot, 600);
+
+  w.ClarityTabUnstick = {
+    purgeStaleReminder: purgeStaleReminder,
+    patchMountAppend: patchMountAppend,
+    version: "20261220"
+  };
+})(window, document);
+</script>
 
 </head>
 
