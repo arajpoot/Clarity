@@ -1,3 +1,12 @@
+/*! ASMA PILL REGISTRY (section #rp-names)
+ * Markup pills:  [data-rp=name-prev|name-next|name-rand]  → bind() capture
+ * Nearby pills:  button[data-asma-near][data-asma-to]     → #rp-name-nearby delegate
+ * FAQ pills:     button.asma-faq-q                         → #rp-name-faq delegate
+ * Media:         #asma-media-select                        → change + quiet pointer events
+ * Read āyah:     a[href] in #rp-name-ayat                  → native navigation
+ * Sources:       a[href] in #rp-name-links                 → native navigation
+ * Architecture: single paint() owner ClarityAsmaShell; peak defers name-*; no MutationObserver
+ */
 /*! companion-asma-shell-v1 · MEDIA-CALM · educational only — not a fatwa */
 /*! companion-asma-shell-v1.js · package · educational only — not a fatwa */
 /*! companion-asma-deep-v1 · Falah-depth Asmāʾ card · educational only — not a fatwa
@@ -6,8 +15,8 @@
  */
 (function (w, d) {
   "use strict";
-  w.__COMPANION_ASMA_DEEP_V1__ = "20261220ASMA-NEAR-CALM";
-  w.__COMPANION_ASMA_SHELL_V1__ = "20261220ASMA-NEAR-CALM";
+  w.__COMPANION_ASMA_DEEP_V1__ = "20261220ASMA-SECTION-FINAL";
+  w.__COMPANION_ASMA_SHELL_V1__ = "20261220ASMA-SECTION-FINAL";
 
   var KEY = "clarity_asma_idx_v1";
 var BANK = [
@@ -334,58 +343,75 @@ var BANK = [
           a: "No. Companion is educational only. For rulings, ask a qualified local teacher."
         }
       ];
-      faqBox.innerHTML = faq
-        .map(function (f, fi) {
-          return (
-            '<div class="asma-faq-item" data-faq-i="' +
-            fi +
-            '">' +
-            '<button type="button" class="asma-faq-q" aria-expanded="false">' +
-            f.q +
-            "</button>" +
-            '<div class="asma-faq-a" hidden>' +
-            f.a +
-            "</div></div>"
-          );
-        })
-        .join("");
-      faqBox.querySelectorAll(".asma-faq-q").forEach(function (btn) {
-        if (btn.__asmaFaqBound) return;
-        btn.__asmaFaqBound = true;
-        var toggle = function (ev) {
-          try {
-            if (ev) {
+      /* CALM: delegated FAQ toggle — one listener for the section lifetime */
+      if (!faqBox.__asmaFaqDelegated) {
+        faqBox.__asmaFaqDelegated = true;
+        faqBox.addEventListener(
+          "click",
+          function (ev) {
+            var btn = ev.target && ev.target.closest ? ev.target.closest(".asma-faq-q") : null;
+            if (!btn || !faqBox.contains(btn)) return;
+            try {
               ev.preventDefault();
-              ev.stopPropagation();
               if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+              else ev.stopPropagation();
+            } catch (e0) {}
+            var item = btn.parentNode;
+            var ans = item && item.querySelector(".asma-faq-a");
+            var open = btn.getAttribute("aria-expanded") === "true";
+            faqBox.querySelectorAll(".asma-faq-item").forEach(function (it) {
+              var b = it.querySelector(".asma-faq-q");
+              var a = it.querySelector(".asma-faq-a");
+              if (b) b.setAttribute("aria-expanded", "false");
+              if (a) {
+                a.hidden = true;
+                a.style.display = "none";
+              }
+              try { it.classList.remove("is-open"); } catch (e1) {}
+            });
+            if (!open && ans) {
+              btn.setAttribute("aria-expanded", "true");
+              ans.hidden = false;
+              ans.style.display = "block";
+              try { item.classList.add("is-open"); } catch (e2) {}
             }
-          } catch (e0) {}
-          var item = btn.parentNode;
-          var ans = item && item.querySelector(".asma-faq-a");
-          var open = btn.getAttribute("aria-expanded") === "true";
-          faqBox.querySelectorAll(".asma-faq-item").forEach(function (it) {
-            var b = it.querySelector(".asma-faq-q");
-            var a = it.querySelector(".asma-faq-a");
-            if (b) b.setAttribute("aria-expanded", "false");
-            if (a) {
-              a.hidden = true;
-              a.style.display = "none";
-            }
-            try { it.classList.remove("is-open"); } catch (e1) {}
-          });
-          if (!open && ans) {
-            btn.setAttribute("aria-expanded", "true");
-            ans.hidden = false;
-            ans.style.display = "block";
-            try { item.classList.add("is-open"); } catch (e2) {}
+          },
+          true
+        );
+      }
+      var items = faqBox.querySelectorAll(".asma-faq-item");
+      if (items.length === faq.length) {
+        faq.forEach(function (f, fi) {
+          var qEl = items[fi].querySelector(".asma-faq-q");
+          var aEl = items[fi].querySelector(".asma-faq-a");
+          if (qEl) {
+            qEl.textContent = f.q;
+            qEl.setAttribute("aria-expanded", "false");
           }
-        };
-        btn.addEventListener("click", toggle, true);
-        btn.addEventListener("touchend", function (ev) {
-          try { ev.preventDefault(); } catch (e3) {}
-          toggle(ev);
-        }, { passive: false, capture: true });
-      });
+          if (aEl) {
+            aEl.textContent = f.a;
+            aEl.hidden = true;
+            aEl.style.display = "none";
+          }
+          try { items[fi].classList.remove("is-open"); } catch (e3) {}
+        });
+      } else {
+        faqBox.innerHTML = faq
+          .map(function (f, fi) {
+            return (
+              '<div class="asma-faq-item" data-faq-i="' +
+              fi +
+              '">' +
+              '<button type="button" class="asma-faq-q" aria-expanded="false">' +
+              f.q +
+              "</button>" +
+              '<div class="asma-faq-a" hidden>' +
+              f.a +
+              "</div></div>"
+            );
+          })
+          .join("");
+      }
     }
 
     var nb = d.getElementById("rp-name-nearby");
@@ -588,7 +614,7 @@ function loadMedia(val) {
   }
 
   w.ClarityAsmaDeep = {
-    version: "20261220ASMA-NEAR-CALM",
+    version: "20261220ASMA-SECTION-FINAL",
     paint: paint,
     bind: bind,
     boot: boot,
@@ -602,7 +628,7 @@ function loadMedia(val) {
   if (w.ClarityAsmaEnrich) {
     try {
       w.ClarityAsmaEnrich.paint = paint;
-      w.ClarityAsmaEnrich.version = "20261220ASMA-NEAR-CALM-shell";
+      w.ClarityAsmaEnrich.version = "20261220ASMA-SECTION-FINAL-shell";
     } catch (e) {}
   }
 })(window, document);
