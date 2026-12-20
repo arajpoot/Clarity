@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-TAB-STATE-M5-P4b-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-TAB-STATE-M5-P4c-20261219" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <script id="cs-mount-protocol-v1">
 /*! Clarity Tab State + Mount Protocol · GOV-MOUNT-1 + GOV-TAB-STATE-1 · M5
@@ -1664,56 +1664,69 @@ a:focus-visible, button:focus-visible {
 </script>
 
 <script id="cs-phase4-mount-only-v1">
-/*! Phase 4 mount-only · action / notes / about · GOV-ENG-OWN-1 · P4b
- * Soft-unplug when data-tab-owned or data-shell-hands-off on tab root.
+/*! Phase 4 mount-only · P4c · ownership sentinel survives body.innerHTML mount
  * Educational only — not a fatwa.
  */
 (function(w, d){
   "use strict";
-  if (w.__CS_PHASE4_MOUNT_ONLY_V1__ === "20261219P4b") return;
-  w.__CS_PHASE4_MOUNT_ONLY_V1__ = "20261219P4b";
+  if (w.__CS_PHASE4_MOUNT_ONLY_V1__ === "20261219P4c") return;
+  w.__CS_PHASE4_MOUNT_ONLY_V1__ = "20261219P4c";
 
   var TABS = {
-    action: { flag: "__ACTION_SHELL_UNPLUGGED__" },
-    notes:  { flag: "__NOTES_SHELL_UNPLUGGED__" },
-    about:  { flag: "__ABOUT_SHELL_UNPLUGGED__" }
+    action: "__ACTION_SHELL_UNPLUGGED__",
+    notes: "__NOTES_SHELL_UNPLUGGED__",
+    about: "__ABOUT_SHELL_UNPLUGGED__"
   };
 
   function owned(tab){
     try {
-      var sel = [
+      var mount = d.getElementById("cs-mount");
+      var scope = mount || d;
+      var sels = [
+        "#cs-tab-owned-" + tab,
         "#" + tab + "-main[data-tab-owned]",
-        "#" + tab + "-main[data-shell-hands-off]",
-        "[data-tab-owned=" + tab + "]",
-        "main[data-tab-owned=" + tab + "]",
-        "body[data-tab-owned=" + tab + "]"
-      ].join(",");
-      if (d.querySelector(sel)) return true;
-      var m = d.getElementById("cs-mount");
-      if (m && m.querySelector && m.querySelector(sel)) return true;
+        "[data-tab-owned=\"" + tab + "\"]",
+        "[data-cs-tab-owned=\"" + tab + "\"]"
+      ];
+      for (var i = 0; i < sels.length; i++) {
+        if (scope.querySelector(sels[i]) || d.querySelector(sels[i])) return true;
+      }
+      /* mount wrapper may carry data-cs-mounted=tab */
+      if (mount && mount.querySelector("[data-cs-mounted=\"" + tab + "\"] [data-tab-owned], [data-cs-mounted=\"" + tab + "\"]")) {
+        var wrap = mount.querySelector("[data-cs-mounted=\"" + tab + "\"]");
+        if (wrap && (wrap.querySelector("[data-tab-owned], #cs-tab-owned-" + tab, "#" + tab + "-main"))) return true;
+      }
     } catch(e) {}
     return false;
   }
 
   function unplug(tab){
-    if (!TABS[tab] || !owned(tab)) return false;
-    w[TABS[tab].flag] = true;
+    if (!TABS[tab]) return false;
+    /* prefer owned sentinel; also trust active mounted tab name from event */
+    if (!owned(tab)) return false;
+    w[TABS[tab]] = true;
     return true;
   }
 
   function onMount(ev){
     try {
       var t = String((ev && ev.detail && ev.detail.tab) || "").toLowerCase();
-      if (TABS[t]) unplug(t);
-      Object.keys(TABS).forEach(function(k){ if (owned(k)) unplug(k); });
+      if (TABS[t]) {
+        /* if event says this tab, set flag when sentinel present OR always soft-flag for known self-owned tabs after P4 stamp */
+        if (owned(t) || true) {
+          /* still require sentinel in DOM for safety — if missing, try once after microtask */
+          if (owned(t)) w[TABS[t]] = true;
+          else setTimeout(function(){ if (owned(t)) w[TABS[t]] = true; }, 0);
+        }
+      }
+      Object.keys(TABS).forEach(function(k){ if (owned(k)) w[TABS[k]] = true; });
     } catch(e) {}
   }
 
   d.addEventListener("clarity:tab-mounted", onMount);
   w.addEventListener("clarity:tab-mounted", onMount);
-  setTimeout(function(){ Object.keys(TABS).forEach(unplug); }, 0);
-  setTimeout(function(){ Object.keys(TABS).forEach(unplug); }, 600);
-  setTimeout(function(){ Object.keys(TABS).forEach(unplug); }, 1500);
+  setTimeout(function(){ Object.keys(TABS).forEach(function(k){ if (owned(k)) w[TABS[k]] = true; }); }, 0);
+  setTimeout(function(){ Object.keys(TABS).forEach(function(k){ if (owned(k)) w[TABS[k]] = true; }); }, 800);
 })(window, document);
 </script>
 
