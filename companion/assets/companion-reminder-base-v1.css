@@ -1,0 +1,413 @@
+/*! companion-reminder-base-v1.css · L3 from reminder-r3j · not a fatwa */
+
+:root {
+  --gold: #c9a227;
+  --gold-soft: #e8d5a3;
+  --emerald: #1a6b4a;
+  --ink: #e8eee9;
+  --muted: #a8b5ad;
+  --glass: linear-gradient(165deg, rgba(18,44,34,.97), rgba(6,14,10,.96));
+}
+#rp-root {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0.55rem 0.75rem 6.2rem;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  color: var(--ink);
+}
+/* Hero */
+#rp-root .cs-tab-hero {
+  position: relative;
+  border-radius: 18px;
+  padding: 1.35rem 1.2rem 1.4rem;
+  margin-bottom: 1rem;
+  border: 1.5px solid rgba(201,162,39,.55);
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(232,197,71,.32), transparent 50%),
+    radial-gradient(80% 60% at 100% 100%, rgba(26,107,74,.2), transparent 45%),
+    var(--glass);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.04) inset, 0 20px 50px rgba(0,0,0,.4);
+  text-align: center;
+  overflow: hidden;
+}
+#rp-root .cs-tab-hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23c9a227' stroke-opacity='0.06'/%3E%3C/svg%3E");
+  opacity: .9; pointer-events: none;
+}
+#rp-root .cs-tab-title {
+  position: relative;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 5vw, 1.9rem);
+  font-weight: 700;
+  color: #f7efd8;
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 32px rgba(201,162,39,.35);
+}
+#rp-root .cs-tab-sub {
+  position: relative;
+  margin: 0 auto;
+  max-width: 34rem;
+  font-size: 0.95rem;
+  color: rgba(210,222,214,.95);
+  line-height: 1.55;
+}
+#rp-root .edu-chip {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 750;
+  color: var(--gold-soft);
+  border: 1px solid rgba(201,162,39,.5);
+  border-radius: 999px;
+  padding: 0.22rem 0.85rem;
+  background: rgba(0,0,0,.28);
+}
+/* Path map — sleek equal pills */
+#rp-root .rp-map {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 0.4rem !important;
+  margin-top: 0.65rem !important;
+}
+@media (max-width: 640px) {
+  #rp-root .rp-map { grid-template-columns: repeat(3, 1fr) !important; }
+}
+@media (max-width: 400px) {
+  #rp-root .rp-map { grid-template-columns: repeat(2, 1fr) !important; }
+}
+#rp-root .rp-map a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  color: #e8f0ea !important;
+  font-size: 0.72rem !important;
+  font-weight: 750 !important;
+  padding: 0.5rem 0.35rem !important;
+  min-height: 2.4rem !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(201,162,39,.4) !important;
+  background: linear-gradient(165deg, rgba(30,70,55,.45), rgba(8,20,14,.85)) !important;
+  line-height: 1.2 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  transition: border-color .15s, transform .15s;
+}
+#rp-root .rp-map a:active { transform: scale(0.97); }
+/* Plaques */
+#rp-root .cs-plaque {
+  margin: 0.95rem 0 !important;
+  padding: 1.2rem 1.15rem 1.25rem !important;
+  border-radius: 18px !important;
+  border: 1.5px solid rgba(201,162,39,.48) !important;
+  background:
+    radial-gradient(100% 70% at 0% -10%, rgba(232,197,71,.2), transparent 45%),
+    radial-gradient(80% 50% at 100% 110%, rgba(26,107,74,.15), transparent 40%),
+    var(--glass) !important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.04) inset,
+    0 1px 0 rgba(232,213,163,.12) inset,
+    0 14px 40px rgba(0,0,0,.36) !important;
+}
+#rp-root .cs-plaque-head {
+  display: flex !important;
+  gap: 0.65rem;
+  align-items: flex-start;
+  margin-bottom: 0.55rem;
+}
+#rp-root .cs-ico {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(201,162,39,.4));
+}
+#rp-root .cs-plaque-head h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  margin: 0 0 0.25rem !important;
+  font-size: clamp(1.2rem, 3.8vw, 1.45rem) !important;
+  color: #f7efd8 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 20px rgba(201,162,39,.25);
+  line-height: 1.25;
+}
+#rp-root .lead {
+  margin: 0 !important;
+  font-size: 0.9rem !important;
+  color: rgba(200,218,208,.92) !important;
+  line-height: 1.5;
+}
+#rp-root .rp-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.18rem 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border: 1px solid rgba(201,162,39,.5);
+  background: linear-gradient(165deg, rgba(42,157,110,.4), rgba(20,60,45,.55));
+  color: #f0e6c8;
+  margin: 0 0 0.45rem 0;
+}
+/* Arabic */
+#rp-root .arabic, #rp-root .rp-ar {
+  font-family: Amiri, "Noto Naskh Arabic", serif !important;
+  font-size: clamp(1.5rem, 4.6vw, 2.1rem) !important;
+  line-height: 2.05 !important;
+  direction: rtl !important;
+  text-align: right !important;
+  color: #faf6ea !important;
+  margin: 0.7rem 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+#rp-root .rp-en {
+  font-size: 1.05rem !important;
+  color: #e2ebe4 !important;
+  margin: 0.35rem 0 !important;
+  line-height: 1.55 !important;
+}
+#rp-root .rp-meta, #rp-root .disc {
+  font-size: 0.88rem !important;
+  color: rgba(200,218,208,.9) !important;
+  margin: 0.35rem 0;
+}
+#rp-root a:not(.rp-btn):not(.rp-bridge):not(.rp-map a) { color: #e0c56a !important; }
+#rp-root .rp-deed {
+  display: block !important;
+  margin: 0.65rem 0 0 !important;
+  padding: 0.75rem 0.9rem !important;
+  border-radius: 14px !important;
+  border: 1px dashed rgba(201,162,39,.48) !important;
+  background: rgba(0,0,0,.28) !important;
+  font-size: 0.95rem !important;
+  color: #dce8e0 !important;
+  line-height: 1.5 !important;
+}
+/* Path cards 2x2 */
+#rp-root .rp-path {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 0.5rem !important;
+  margin-top: 0.7rem !important;
+}
+@media (max-width: 480px) {
+  #rp-root .rp-path { grid-template-columns: 1fr !important; }
+}
+#rp-root .rp-path-card {
+  display: block !important;
+  padding: 0.7rem 0.85rem !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(201,162,39,.35) !important;
+  background: rgba(0,0,0,.28) !important;
+}
+#rp-root .rp-path-title {
+  display: block !important;
+  margin: 0 0 0.3rem !important;
+  color: #f0e6c8 !important;
+  font-size: 0.9rem !important;
+  font-weight: 750 !important;
+}
+#rp-root .rp-path-body {
+  display: block !important;
+  margin: 0 !important;
+  font-size: 0.84rem !important;
+  color: rgba(200,218,208,.92) !important;
+  line-height: 1.4 !important;
+}
+#rp-root .rp-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.45rem !important;
+  margin-top: 0.7rem !important;
+  align-items: center !important;
+}
+#rp-root .rp-btn {
+  appearance: none !important;
+  border: 1px solid rgba(201,162,39,.55) !important;
+  background: linear-gradient(165deg, #2fad78, #145a40) !important;
+  color: #fff9e8 !important;
+  border-radius: 999px !important;
+  padding: 0.48rem 1rem !important;
+  font-size: 0.85rem !important;
+  font-weight: 750 !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.22) !important;
+}
+#rp-root .rp-btn.soft {
+  background: rgba(12,28,22,.95) !important;
+  color: #e8f0ea !important;
+}
+#rp-root .rp-status {
+  min-height: 1.2em;
+  font-size: 0.84rem !important;
+  color: #8fd4a8 !important;
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+/* Verse / command library pills — symmetric grid */
+#rp-root .rp-lib {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr)) !important;
+  gap: 0.35rem !important;
+  margin-top: 0.55rem !important;
+  max-height: 8.5rem;
+  overflow: auto;
+  padding: 0.5rem;
+  border-radius: 14px;
+  background: rgba(0,0,0,.28);
+  border: 1px solid rgba(201,162,39,.28);
+}
+#rp-root .rp-lib button {
+  appearance: none;
+  border: 1px solid rgba(201,162,39,.35);
+  background: rgba(16,36,28,.92);
+  color: #e4efe8;
+  border-radius: 10px;
+  padding: 0.4rem 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  min-height: 2.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#rp-root .rp-lib button.is-on {
+  border-color: rgba(212,184,74,.8);
+  background: rgba(42,157,110,.48);
+  box-shadow: 0 0 12px rgba(201,162,39,.15);
+}
+#rp-root .rp-bridge-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 0.5rem !important;
+  margin-top: 0.55rem !important;
+}
+@media (min-width: 560px) {
+  #rp-root .rp-bridge-grid { grid-template-columns: 1fr 1fr 1fr !important; }
+}
+#rp-root .rp-bridge {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.25rem !important;
+  padding: 0.95rem !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(201,162,39,.4) !important;
+  background: linear-gradient(165deg, rgba(30,70,55,.5), rgba(10,22,18,.9)) !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  min-height: 5.2rem;
+}
+#rp-root .rp-bridge strong { color: #f5edd8 !important; font-size: 0.95rem !important; }
+#rp-root .rp-bridge span { font-size: 0.8rem !important; color: rgba(200,218,208,.9) !important; }
+#rp-root .rp-bridge em { font-style: normal !important; font-size: 0.75rem !important; font-weight: 750 !important; color: #7dcea0 !important; margin-top: auto !important; }
+#rp-root .rp-steps { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.55rem; }
+#rp-root .rp-step { display: grid; grid-template-columns: 2rem 1fr; gap: 0.6rem; align-items: start; }
+#rp-root .rp-num {
+  width: 2rem; height: 2rem; border-radius: 999px; display: grid; place-items: center;
+  font-weight: 850; font-size: 0.88rem;
+  background: linear-gradient(165deg, #2fad78, #145a40);
+  border: 1px solid rgba(212,184,74,.55); color: #fff9e8;
+}
+#rp-root textarea.rp-ta {
+  width: 100%; min-height: 3.6rem; border-radius: 12px;
+  border: 1px solid rgba(201,162,39,.45); background: rgba(0,0,0,.3);
+  color: #e8f0ec; padding: 0.6rem 0.75rem; font: inherit; font-size: 0.95rem; resize: vertical;
+}
+#rp-root .rp-disc {
+  text-align: center; font-size: 0.84rem; color: var(--muted); margin: 1.25rem 0;
+}
+#rp-root .rp-disc a { color: #e0c56a; }
+#rp-root .cs-engine-empty, #rp-root .cs-loading-soft {
+  display: none !important; height: 0 !important; overflow: hidden !important;
+}
+/* Quote ribbon */
+#rp-root .rp-quote {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.35);
+  background: rgba(0,0,0,.22);
+  text-align: center;
+}
+
+<style id="rp-path-syllabus-css">
+/* Four-path curriculum fortify · emphasize, do not strip primary cards · educational only — not a fatwa */
+.rp-path-syllabus { margin-top: 0.65rem; }
+.rp-path-syllabus .rps-grid {
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .rp-path-syllabus .rps-grid { grid-template-columns: 1fr 1fr; }
+}
+.rp-path-syllabus .rps-card {
+  border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.32);
+  background: linear-gradient(165deg, rgba(20,40,32,.55), rgba(6,14,12,.92));
+  padding: 0.7rem 0.8rem 0.75rem;
+}
+.rp-path-syllabus .rps-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+  color: #f0e6c8;
+  font-weight: 750;
+}
+.rp-path-syllabus .rps-card .rps-aim {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  color: #cfe0d6;
+  opacity: 0.95;
+}
+.rp-path-syllabus .rps-card ol {
+  margin: 0.2rem 0 0.35rem 1.1rem;
+  padding: 0;
+  font-size: 0.82rem;
+  color: #e8d5a3;
+  line-height: 1.45;
+}
+.rp-path-syllabus .rps-card li { margin: 0.15rem 0; }
+.rp-path-syllabus .rps-card .rps-mod {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  color: #b8c9be;
+}
+.rp-path-syllabus .rps-card .rps-mod strong { color: #e8d5a3; }
+.rp-path-focus {
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201,162,39,.4);
+  background: rgba(30,70,55,.35);
+  color: #f0e6c8;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.rp-path-focus strong { color: #ffecb8; }
+.rp-path-align {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.3);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #cfe0d6;
+  letter-spacing: 0.02em;
+}
+.rp-path-align[data-align="seeker"] { border-color: rgba(120,180,140,.45); }
+.rp-path-align[data-align="new_muslim"] { border-color: rgba(180,160,90,.5); }
+.rp-path-align[data-align="practicing"] { border-color: rgba(201,162,39,.55); }
+.rp-path-align[data-align="dai"] { border-color: rgba(212,175,55,.7); color: #f6f1e7; }

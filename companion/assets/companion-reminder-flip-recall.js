@@ -1,0 +1,259 @@
+/*! companion-reminder-flip-recall.js · extracted from Reminder tab · educational only — not a fatwa */
+/* Source script id: reminder-flip-recall-v1 · markup remains source of truth in tab HTML */
+/*! Flip recall final · persist scene · two-way flip · local path · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__RFR_V1__ === "20261207RFR4") return;
+  w.__RFR_V1__ = "20261207RFR4";
+
+  var STORE = "clarity_rfr_v4";
+  var BANK = [
+    { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh",
+      guide: "The five daily prayers are the backbone of the day. Build them gently." },
+    { q: "What is the first pillar of Islam?", opts: ["Shahāda", "Zakāh", "Hajj", "Ṣawm"], a: 0, topic: "Fiqh",
+      guide: "Shahāda is the door of entry and renewal." },
+    { q: "Zakāh is primarily…", opts: ["Optional tip only", "Worship and purification of wealth", "A secular tax", "Only in Ramadan"], a: 1, topic: "Fiqh",
+      guide: "Zakāh is worship and purification of wealth — details need a teacher." },
+    { q: "Al-Fātiḥah is recited in…", opts: ["Only Jumuʿah", "Every unit of the prayer", "Once a year", "Only in Ramadan"], a: 1, topic: "Fiqh",
+      guide: "Al-Fātiḥah opens the prayer in each unit." },
+    { q: "Niyyah (intention) for worship is…", opts: ["Irrelevant", "In the heart; essential to sincerity", "Must always be shouted", "Only for Hajj"], a: 1, topic: "Daily",
+      guide: "Intention lives in the heart. Renew sincerity before small deeds." },
+    { q: "Educational quizzes on this page are…", opts: ["A grade of īmān", "Self-check only — not a fatwa", "An ijāzah", "Legal advice"], a: 1, topic: "Daily",
+      guide: "Self-check only. Never treat a card as a grade of faith." },
+    { q: "The Prophet ﷺ is described as a mercy to…", opts: ["One tribe only", "The worlds", "Traders only", "Scholars only"], a: 1, topic: "Seerah",
+      guide: "Mercy to the worlds — mirror one trait today." },
+    { q: "Translation of the Qur’an is…", opts: ["Equal to full tafsīr", "A door to meaning — not the whole house", "A fatwa", "Unnecessary"], a: 1, topic: "Tafseer",
+      guide: "Use translation as a bridge, then short tafsīr, then one deed." }
+  ];
+
+  var POOLS = {
+    nature: [
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=60",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=60"
+    ],
+    holy: [
+      "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=60"
+    ],
+    spirit: [
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=60",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=60"
+    ],
+    night: [
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1200&q=60"
+    ]
+  };
+  var TOPIC_SCENE = { Fiqh: "holy", Seerah: "spirit", Tafseer: "nature", Daily: "night" };
+  var GRADIENTS = {
+    blank: "linear-gradient(165deg,#0f2a22,#0a1812)",
+    nature: "linear-gradient(165deg,#1a3a28,#0c1810)",
+    holy: "linear-gradient(165deg,#2a3a28,#121a14)",
+    spirit: "linear-gradient(165deg,#1a2838,#0c1018)",
+    night: "linear-gradient(165deg,#0c1420,#060a12)"
+  };
+  var STAGES = [
+    { id: "seeker", at: 0, label: "Seeker" },
+    { id: "student", at: 15, label: "Student · 15" },
+    { id: "keeper", at: 40, label: "Keeper · 40" },
+    { id: "guide", at: 80, label: "Guide · 80" }
+  ];
+  var GRADE_PTS = { again: 0, hard: 1, good: 2, easy: 3 };
+
+  var idx = 0, flipped = false, bgMode = "auto", bgUrl = null, bgKind = "blank";
+  var poolIdx = {}, state = { score: 0, grades: {}, bgMode: "auto", bgUrl: null, bgKind: "blank" };
+
+  function $(id) { return d.getElementById(id); }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch (e) {}
+    bgMode = state.bgMode || "auto";
+    bgUrl = state.bgUrl || null;
+    bgKind = state.bgKind || "blank";
+  }
+  function saveState() {
+    try {
+      state.bgMode = bgMode;
+      state.bgUrl = bgUrl;
+      state.bgKind = bgKind;
+      localStorage.setItem(STORE, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function stageFor(score) {
+    var cur = STAGES[0];
+    for (var i = 0; i < STAGES.length; i++) {
+      if (score >= STAGES[i].at) cur = STAGES[i];
+    }
+    return cur;
+  }
+  function nextStage(score) {
+    for (var i = 0; i < STAGES.length; i++) {
+      if (score < STAGES[i].at) return STAGES[i];
+    }
+    return null;
+  }
+  function paintPath() {
+    var score = state.score || 0;
+    var cur = stageFor(score);
+    var nxt = nextStage(score);
+    var prog = $("rfr-path-prog");
+    if (prog) {
+      prog.textContent = nxt
+        ? (score + " · next " + nxt.label)
+        : (score + " · Guide path held · local only");
+    }
+    d.querySelectorAll("#rfr-path .rfr-stage").forEach(function (el) {
+      el.classList.toggle("is-on", el.getAttribute("data-stage") === cur.id);
+    });
+    var fill = $("rfr-path-fill");
+    if (fill) {
+      var pct = Math.min(100, Math.round((score / 80) * 100));
+      fill.style.width = pct + "%";
+    }
+  }
+
+  function applyBg() {
+    ["rfr-bg-front", "rfr-bg-back"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      if (bgUrl) el.style.backgroundImage = "url('" + bgUrl + "')";
+      else el.style.backgroundImage = GRADIENTS[bgKind] || GRADIENTS.blank;
+    });
+  }
+
+  function loadScene(kind, persistUrl) {
+    if (kind === "auto") {
+      bgMode = "auto";
+      var topic = (BANK[idx] && BANK[idx].topic) || "Fiqh";
+      kind = TOPIC_SCENE[topic] || "nature";
+    } else {
+      bgMode = kind;
+    }
+    d.querySelectorAll("#reminder-flip-recall [data-rfr-bg]").forEach(function (b) {
+      var v = b.getAttribute("data-rfr-bg");
+      b.classList.toggle("is-on", v === bgMode);
+    });
+    if (kind === "blank") {
+      bgUrl = null; bgKind = "blank"; applyBg(); saveState(); return;
+    }
+    bgKind = kind;
+    if (persistUrl) {
+      bgUrl = persistUrl;
+      applyBg();
+      saveState();
+      return;
+    }
+    var pool = POOLS[kind] || POOLS.nature || [];
+    if (!pool.length) { bgUrl = null; applyBg(); saveState(); return; }
+    poolIdx[kind] = ((poolIdx[kind] || 0) + 1) % pool.length;
+    var url = pool[poolIdx[kind]];
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function () { bgUrl = url; applyBg(); saveState(); };
+    img.onerror = function () { bgUrl = null; applyBg(); saveState(); };
+    img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
+  }
+
+  function setFlipped(on) {
+    flipped = !!on;
+    var c = $("rfr-card");
+    if (c) c.classList.toggle("is-flipped", flipped);
+    if ($("rfr-grade")) $("rfr-grade").hidden = !flipped;
+    if ($("rfr-reveal")) $("rfr-reveal").textContent = flipped ? "Flip back" : "Flip";
+  }
+
+  function render() {
+    var item = BANK[idx];
+    if (!item) return;
+    setFlipped(false);
+    $("rfr-topic").textContent = item.topic || "Fiqh";
+    $("rfr-q").textContent = item.q;
+    $("rfr-ans").textContent = (item.opts && item.opts[item.a]) || "";
+    $("rfr-guide").textContent = item.guide || "Educational self-check — not a fatwa.";
+    $("rfr-prog").textContent = (idx + 1) + " / " + BANK.length;
+    var ul = $("rfr-opts");
+    ul.innerHTML = "";
+    (item.opts || []).forEach(function (o) {
+      var li = d.createElement("li");
+      li.textContent = o;
+      li.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        ul.querySelectorAll("li").forEach(function (x) { x.classList.remove("is-pick"); });
+        li.classList.add("is-pick");
+      });
+      ul.appendChild(li);
+    });
+    if (bgMode === "auto") loadScene("auto");
+    else applyBg();
+    paintPath();
+  }
+
+  function toggleFlip() {
+    if (!flipped) {
+      setFlipped(true);
+      var item = BANK[idx];
+      var ul = $("rfr-opts");
+      if (ul && item) {
+        ul.querySelectorAll("li").forEach(function (li, n) {
+          if (n === item.a) li.classList.add("is-correct");
+        });
+      }
+    } else {
+      setFlipped(false);
+    }
+  }
+
+  function grade(g) {
+    var pts = GRADE_PTS[g] || 0;
+    state.score = (state.score || 0) + pts;
+    state.grades = state.grades || {};
+    state.grades["c" + idx] = g;
+    state.last = Date.now();
+    saveState();
+    paintPath();
+    idx = (idx + 1) % BANK.length;
+    render();
+  }
+
+  function bind() {
+    if (!$("reminder-flip-recall")) return;
+    loadState();
+    $("rfr-reveal") && ($("rfr-reveal").onclick = function (e) { e.stopPropagation(); toggleFlip(); });
+    $("rfr-next") && ($("rfr-next").onclick = function () { idx = (idx + 1) % BANK.length; render(); });
+    $("rfr-prev") && ($("rfr-prev").onclick = function () { idx = (idx - 1 + BANK.length) % BANK.length; render(); });
+    $("rfr-shuffle") && ($("rfr-shuffle").onclick = function () {
+      for (var a = BANK.length - 1; a > 0; a--) {
+        var b = Math.floor(Math.random() * (a + 1));
+        var t = BANK[a]; BANK[a] = BANK[b]; BANK[b] = t;
+      }
+      idx = 0; render();
+    });
+    d.querySelectorAll("#rfr-grade .rfr-g").forEach(function (btn) {
+      btn.onclick = function (e) { e.stopPropagation(); grade(btn.getAttribute("data-g")); };
+    });
+    d.querySelectorAll("#reminder-flip-recall [data-rfr-bg]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        loadScene(btn.getAttribute("data-rfr-bg"));
+      });
+    });
+    var c = $("rfr-card");
+    if (c && !c._rfr4) {
+      c._rfr4 = true;
+      c.addEventListener("click", function () { toggleFlip(); });
+      c.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggleFlip(); }
+      });
+    }
+    /* restore scene after refresh */
+    if (bgMode === "blank") loadScene("blank");
+    else if (bgMode !== "auto" && bgUrl) loadScene(bgMode, bgUrl);
+    else if (bgMode !== "auto") loadScene(bgMode);
+    render();
+  }
+
+  d.addEventListener("clarity:tab-mounted", function () { setTimeout(bind, 100); setTimeout(bind, 400); });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})(window, document);

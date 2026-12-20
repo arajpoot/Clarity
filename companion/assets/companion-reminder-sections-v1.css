@@ -1,0 +1,1177 @@
+/*! companion-reminder-sections-v1.css · L2 section/pill styles · not a fatwa */
+
+/* --- reminder-flip-recall-css --- */
+#reminder-flip-recall{margin:1rem 0 1.25rem}
+#reminder-flip-recall .rfr-tutorial{margin:.35rem 0 .65rem;padding:.5rem .7rem;border-radius:12px;border:1px solid rgba(201,162,39,.28);background:rgba(0,0,0,.18);font-size:.84rem}
+#reminder-flip-recall .rfr-tutorial summary{cursor:pointer;font-weight:700;color:#e8d5a3}
+#reminder-flip-recall .rfr-tutorial ol{margin:.4rem 0 0;padding-left:1.15rem}
+#reminder-flip-recall .rfr-tutorial li{margin:.22rem 0}
+#reminder-flip-recall .rfr-res{font-size:.8rem;margin:.45rem 0 0}
+#reminder-flip-recall .rfr-res a{color:#c9e6d4}
+#reminder-flip-recall .rfr-tip{font-size:.76rem;opacity:.88;margin:.35rem 0 0}
+#reminder-flip-recall .rfr-path{margin:.4rem 0 .55rem;padding:.55rem .7rem;border-radius:12px;border:1px solid rgba(42,157,110,.28);background:rgba(0,0,0,.16)}
+#reminder-flip-recall .rfr-path-title{font-size:.78rem;font-weight:700;margin:0 0 .2rem;color:#c9e6d4}
+#reminder-flip-recall .rfr-path-prog{font-size:.8rem;margin:0 0 .35rem;opacity:.9}
+#reminder-flip-recall .rfr-stages{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.35rem}
+#reminder-flip-recall .rfr-stage{font-size:.72rem;padding:.2rem .45rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);opacity:.75}
+#reminder-flip-recall .rfr-stage.is-on{opacity:1;border-color:rgba(42,157,110,.55);background:rgba(42,157,110,.2);color:#e8f0ea}
+#reminder-flip-recall .rfr-path-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+#reminder-flip-recall .rfr-path-bar span{display:block;height:100%;background:linear-gradient(90deg,#2a9d6e,#c9a227);border-radius:999px;transition:width .35s ease}
+#reminder-flip-recall .rfr-scene-rail{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.35rem 0 .55rem}
+#reminder-flip-recall .rfr-rail-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+#reminder-flip-recall .rfr-chip{font-size:.76rem;padding:.26rem .52rem;border-radius:999px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.25);color:inherit;cursor:pointer}
+#reminder-flip-recall .rfr-chip.is-on{border-color:rgba(42,157,110,.55);background:rgba(42,157,110,.18)}
+#reminder-flip-recall .rfr-wrap{perspective:1100px;max-width:420px;margin:.45rem auto}
+#reminder-flip-recall .rfr-card{position:relative;min-height:260px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer;border-radius:16px}
+#reminder-flip-recall .rfr-card.is-flipped{transform:rotateY(180deg)}
+#reminder-flip-recall .rfr-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;border:1px solid rgba(201,162,39,.42);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+#reminder-flip-recall .rfr-back{transform:rotateY(180deg);border-color:rgba(42,157,110,.5)}
+#reminder-flip-recall .rfr-bg{position:absolute;inset:0;background:linear-gradient(165deg,#0f2a22,#0a1812);background-size:cover;background-position:center}
+#reminder-flip-recall .rfr-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,10,.55),rgba(6,14,10,.78))}
+#reminder-flip-recall .rfr-content{position:relative;z-index:1;padding:.9rem 1rem;min-height:260px;display:flex;flex-direction:column;box-sizing:border-box}
+#reminder-flip-recall .rfr-tag{align-self:flex-start;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#e8d5a3;border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:.12rem .45rem;background:rgba(0,0,0,.35)}
+#reminder-flip-recall .rfr-q{font-size:1.02rem;font-weight:700;color:#f5edd8;margin:.45rem 0 .4rem;line-height:1.35;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+#reminder-flip-recall .rfr-opts{list-style:none;padding:0;margin:0;display:grid;gap:.28rem}
+#reminder-flip-recall .rfr-opts li{font-size:.82rem;padding:.35rem .5rem;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.4);color:#e8f0ea;cursor:pointer}
+#reminder-flip-recall .rfr-opts li.is-pick{border-color:rgba(42,157,110,.65);background:rgba(42,157,110,.28)}
+#reminder-flip-recall .rfr-opts li.is-correct{border-color:rgba(42,157,110,.8);background:rgba(42,157,110,.35)}
+#reminder-flip-recall .rfr-hint{font-size:.72rem;opacity:.8;margin-top:auto;padding-top:.4rem}
+#reminder-flip-recall .rfr-ans{font-size:1.08rem;font-weight:700;color:#f0f6f2;margin:.4rem 0;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+#reminder-flip-recall .rfr-guide{font-size:.86rem;line-height:1.45;opacity:.95}
+#reminder-flip-recall .rfr-ref{font-size:.74rem;color:#e8d5a3;margin-top:.35rem}
+#reminder-flip-recall .rfr-bar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;justify-content:center;margin:.55rem 0 .35rem}
+#reminder-flip-recall .rfr-grade{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;align-items:center;margin:.25rem 0}
+#reminder-flip-recall .rfr-grade-label{width:100%;text-align:center;font-size:.76rem;opacity:.9}
+#reminder-flip-recall .rfr-g{font-size:.78rem;padding:.3rem .6rem;border-radius:999px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.25);color:inherit;cursor:pointer}
+
+/* --- rp-arkan-islam-css --- */
+/* §C1 scoped · Islamic topography · educational only — not a fatwa */
+#rp-arkan-islam{
+  contain:layout style;
+  margin:1rem 0 1.2rem;padding:1.15rem 1.1rem 1.25rem;border-radius:18px;
+  border:1.5px solid rgba(201,162,39,.48);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(201,162,39,.12), transparent 55%),
+    linear-gradient(165deg, rgba(12,28,20,.96), rgba(6,14,10,.98));
+  color:#e8f0ea;
+  font-family:Georgia,"Times New Roman",serif
+}
+#rp-arkan-islam .arkan-head{margin:0 0 .85rem}
+#rp-arkan-islam .arkan-kicker{
+  font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+  color:#c9a227;opacity:.95;margin:0 0 .25rem
+}
+#rp-arkan-islam .arkan-title{
+  margin:0 0 .35rem;font-size:1.25rem;color:#f3e6c0;
+  font-weight:600;letter-spacing:.02em
+}
+#rp-arkan-islam .arkan-lead{
+  margin:0;font-size:.88rem;line-height:1.55;opacity:.92;color:#d5e0d8
+}
+#rp-arkan-islam .arkan-master{
+  margin:.75rem 0 .9rem;padding:.7rem .8rem;border-radius:12px;
+  border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.22)
+}
+#rp-arkan-islam .arkan-master .ar{
+  font-family:"Scheherazade New",Amiri,"Noto Naskh Arabic",serif;
+  font-size:1.15rem;line-height:1.85;direction:rtl;text-align:right;
+  color:#f7efd6;margin:0 0 .45rem
+}
+#rp-arkan-islam .arkan-master .en{font-size:.84rem;line-height:1.5;margin:0 0 .35rem;color:#dce6e0}
+#rp-arkan-islam .arkan-master .ref{font-size:.72rem;color:#c9a227;margin:0}
+#rp-arkan-islam .arkan-nav{
+  display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .85rem
+}
+#rp-arkan-islam .arkan-nav button{
+  border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.25);
+  color:#e8d5a3;border-radius:999px;padding:.28rem .7rem;font-size:.74rem;
+  cursor:pointer;font-family:Georgia,serif
+}
+#rp-arkan-islam .arkan-nav button[aria-selected="true"]{
+  background:linear-gradient(135deg,rgba(201,162,39,.35),rgba(201,162,39,.12));
+  border-color:rgba(201,162,39,.7);color:#fff8e7
+}
+#rp-arkan-islam .pillar-card{
+  display:block;margin:0;padding:.85rem .9rem;border-radius:14px;
+  border:1px solid rgba(201,162,39,.28);background:rgba(0,0,0,.18)
+}
+#rp-arkan-islam .pillar-card.is-open{display:block}
+#rp-arkan-islam .pillar-card h3{
+  margin:0 0 .2rem;font-size:1.05rem;color:#f3e6c0
+}
+#rp-arkan-islam .pillar-card .ar-name{
+  font-family:"Scheherazade New",Amiri,serif;font-size:1.2rem;
+  direction:rtl;color:#c9a227;margin:0 0 .55rem
+}
+#rp-arkan-islam .pillar-card .body{font-size:.86rem;line-height:1.55;color:#d8e2dc;margin:0 0 .55rem}
+#rp-arkan-islam .pillar-card .ayah-block{
+  margin:.5rem 0;padding:.55rem .65rem;border-radius:10px;
+  border:1px solid rgba(201,162,39,.22);background:rgba(255,253,248,.03)
+}
+#rp-arkan-islam .pillar-card .ayah-block .ar{
+  font-family:"Scheherazade New",Amiri,serif;font-size:1.08rem;
+  direction:rtl;text-align:right;line-height:1.8;color:#f5ecd4;margin:0 0 .35rem
+}
+#rp-arkan-islam .pillar-card .ayah-block .en{font-size:.82rem;line-height:1.45;margin:0 0 .25rem}
+#rp-arkan-islam .pillar-card .ayah-block .ref{font-size:.7rem;color:#c9a227}
+#rp-arkan-islam .pillar-card .deed{
+  font-size:.8rem;line-height:1.45;margin:.55rem 0 0;padding:.45rem .55rem;
+  border-radius:8px;background:rgba(201,162,39,.08);border:1px dashed rgba(201,162,39,.3);
+  color:#e8d5a3
+}
+#rp-arkan-islam .pillar-card .links{margin:.55rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem}
+#rp-arkan-islam .pillar-card .links a{
+  font-size:.72rem;color:#e8d5a3;text-decoration:none;
+  border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:.2rem .55rem
+}
+#rp-arkan-islam .arkan-foot{
+  margin:.75rem 0 0;font-size:.7rem;opacity:.85;line-height:1.45;color:#b8c4bc
+}
+#rp-arkan-islam .arkan-status{font-size:.72rem;color:#c9a227;min-height:1.1em;margin:.35rem 0 0}
+
+/* --- rp-pillar-deep-css --- */
+/* §C1 · Islamic topography · educational only — not a fatwa */
+#rp-pillar-deep{
+  contain:layout style;
+  margin:1rem 0 1.25rem;padding:1.15rem 1.1rem 1.3rem;border-radius:18px;
+  border:1.5px solid rgba(201,162,39,.5);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(201,162,39,.11), transparent 50%),
+    linear-gradient(165deg, rgba(11,26,18,.97), rgba(5,12,9,.99));
+  color:#e8f0ea;font-family:Georgia,"Times New Roman",serif
+}
+#rp-pillar-deep .pd-kicker{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#c9a227;margin:0 0 .25rem}
+#rp-pillar-deep .pd-title{margin:0 0 .3rem;font-size:1.28rem;color:#f3e6c0;font-weight:600}
+#rp-pillar-deep .pd-lead{margin:0 0 .8rem;font-size:.88rem;line-height:1.55;color:#d5e0d8}
+#rp-pillar-deep .pd-nav{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .9rem}
+#rp-pillar-deep .pd-nav button{
+  border:1px solid rgba(201,162,39,.42);background:rgba(0,0,0,.28);color:#e8d5a3;
+  border-radius:999px;padding:.32rem .75rem;font-size:.74rem;cursor:pointer;font-family:Georgia,serif
+}
+#rp-pillar-deep .pd-nav button[aria-selected="true"]{
+  background:linear-gradient(135deg,rgba(201,162,39,.38),rgba(201,162,39,.14));
+  border-color:rgba(201,162,39,.75);color:#fff8e7
+}
+#rp-pillar-deep .pd-desk{display:block}
+#rp-pillar-deep .pd-desk.is-open{display:block}
+#rp-pillar-deep .pd-hero-ar{
+  font-family:"Scheherazade New",Amiri,"Noto Naskh Arabic",serif;
+  font-size:1.55rem;direction:rtl;text-align:right;color:#f7efd6;margin:0 0 .2rem;line-height:1.6
+}
+#rp-pillar-deep .pd-hero-en{font-size:1.05rem;color:#f3e6c0;margin:0 0 .55rem}
+#rp-pillar-deep .pd-block{
+  margin:.55rem 0;padding:.7rem .8rem;border-radius:12px;
+  border:1px solid rgba(201,162,39,.26);background:rgba(0,0,0,.2)
+}
+#rp-pillar-deep .pd-block h4{margin:0 0 .4rem;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:#c9a227}
+#rp-pillar-deep .pd-block p{margin:0 0 .4rem;font-size:.86rem;line-height:1.55;color:#dce6e0}
+#rp-pillar-deep .pd-block p:last-child{margin-bottom:0}
+#rp-pillar-deep .pd-ayah{
+  margin:.45rem 0;padding:.55rem .65rem;border-radius:10px;background:rgba(255,253,248,.03);
+  border:1px solid rgba(201,162,39,.2)
+}
+#rp-pillar-deep .pd-ayah .ar{
+  font-family:"Scheherazade New",Amiri,serif;font-size:1.12rem;direction:rtl;text-align:right;
+  line-height:1.85;color:#f5ecd4;margin:0 0 .3rem
+}
+#rp-pillar-deep .pd-ayah .en{font-size:.82rem;line-height:1.45;margin:0 0 .2rem}
+#rp-pillar-deep .pd-ayah .ref{font-size:.7rem;color:#c9a227}
+#rp-pillar-deep .pd-faq details{
+  margin:.35rem 0;padding:.45rem .55rem;border-radius:8px;border:1px solid rgba(201,162,39,.22);
+  background:rgba(0,0,0,.15)
+}
+#rp-pillar-deep .pd-faq summary{cursor:pointer;font-size:.84rem;color:#e8d5a3;font-weight:600}
+#rp-pillar-deep .pd-faq .ans{margin:.4rem 0 0;font-size:.82rem;line-height:1.5;color:#d5e0d8}
+#rp-pillar-deep .pd-live{font-size:.8rem;line-height:1.5;margin:.5rem 0 0;padding:.5rem .6rem;border-radius:8px;
+  background:rgba(201,162,39,.08);border:1px dashed rgba(201,162,39,.3);color:#e8d5a3}
+#rp-pillar-deep .pd-links{margin:.55rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem}
+#rp-pillar-deep .pd-links a{
+  font-size:.72rem;color:#e8d5a3;text-decoration:none;border:1px solid rgba(201,162,39,.35);
+  border-radius:999px;padding:.2rem .55rem
+}
+#rp-pillar-deep .pd-status{font-size:.72rem;color:#c9a227;min-height:1.1em;margin:.4rem 0 0}
+#rp-pillar-deep .pd-foot{margin:.7rem 0 0;font-size:.68rem;opacity:.85;line-height:1.45;color:#b8c4bc}
+
+/* --- rp-seerah-inline-css --- */
+/* companion-reminder-seerah-v1 · Reminder Seerah plaques */
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap");
+
+#rp-seerah-block.asma-rich,
+#rp-seerah-block.cs-plaque {
+  border-radius: 18px;
+  border: 1px solid rgba(201,162,39,.45);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(201,162,39,.1), transparent 42%),
+    linear-gradient(165deg, #121c18, #0a100e 80%);
+}
+#rp-seerah-block .story-title,
+#rp-prophet-block .story-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f0d78c;
+  margin: 0 0 .35rem;
+}
+#rp-seerah-block .ponder-box,
+#rp-prophet-block .ponder-box {
+  border-radius: 12px;
+  border: 1px solid rgba(47,173,120,.35);
+  background: rgba(20,60,45,.32);
+  padding: .65rem .8rem;
+  margin: .5rem 0;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: #e8f0ea;
+}
+#rp-seerah-block .ref,
+#rp-prophet-block .ref {
+  font-size: .78rem;
+  color: rgba(201,162,39,.95);
+  margin-top: .35rem;
+}
+#rp-seerah-block .seerah-study,
+#rp-prophet-block .seerah-study {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .5rem 0 .75rem;
+}
+#rp-seerah-block .seerah-study a {
+  font-size: .72rem;
+  font-weight: 700;
+  color: #e8d5a3;
+  border: 1px solid rgba(201,162,39,.4);
+  border-radius: 999px;
+  padding: .25rem .65rem;
+  text-decoration: none;
+  background: rgba(0,0,0,.25);
+}
+#rp-seerah-timeline .seerah-tl-item {
+  border: 1px solid rgba(120,140,130,.35);
+  border-radius: 12px;
+  margin: .4rem 0;
+  overflow: hidden;
+  background: rgba(0,0,0,.22);
+}
+#rp-seerah-timeline .seerah-tl-head {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: .4rem;
+  align-items: center;
+  text-align: start;
+  padding: .55rem .7rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+#rp-seerah-timeline .tl-year {
+  font-size: .72rem;
+  font-weight: 800;
+  color: #7dffb8;
+}
+#rp-seerah-timeline .tl-title {
+  font-weight: 700;
+  color: #f0e6d0;
+  font-size: .9rem;
+}
+#rp-seerah-timeline .tl-tog {
+  font-size: .72rem;
+  color: #e8d5a3;
+}
+#rp-seerah-timeline .seerah-tl-body {
+  padding: .15rem .85rem .75rem;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: rgba(210,225,215,.95);
+  border-top: 1px solid rgba(120,140,130,.25);
+}
+#rp-seerah-timeline .tl-online {
+  margin-top: .4rem;
+  font-size: .8rem;
+  opacity: .9;
+}
+#rp-seerah-family .ft-node {
+  border-radius: 10px;
+  border: 1px solid rgba(201,162,39,.28);
+  background: rgba(0,0,0,.25);
+  padding: .45rem .65rem;
+  margin: .35rem 0;
+  font-size: .88rem;
+}
+#rp-seerah-family .ft-as { color: #7dffb8; font-size: .8rem; }
+#rp-seerah-family .ft-note { font-size: .75rem; opacity: .85; margin-top: .15rem; }
+#rp-seerah-family .ft-line {
+  width: 2px; height: 12px; margin-left: 1.1rem;
+  background: rgba(201,162,39,.45);
+}
+#rp-seerah-block .lecture-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(201,162,39,.3);
+  margin: .5rem 0;
+  aspect-ratio: 16/9;
+  background: #0a0a0a;
+}
+#rp-seerah-block .lecture-frame iframe {
+  width: 100%; height: 100%; border: 0;
+}
+
+/* --- rp-path-named-grid-css --- */
+/* Named-area path isolation · in-tab middle ground · educational only — not a fatwa */
+
+/* ---- Path curriculum syllabus grid (true section isolation) ---- */
+#rp-path-viewer .rps-grid {
+  display: grid;
+  gap: 0.65rem;
+  align-items: stretch;
+  /* mobile: one column, named rows */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "path-seeker"
+    "path-new"
+    "path-daily"
+    "path-dai";
+}
+@media (min-width: 720px) {
+  #rp-path-viewer .rps-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "path-seeker path-new"
+      "path-daily  path-dai";
+  }
+}
+@media (min-width: 1100px) {
+  #rp-path-viewer .rps-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "path-seeker path-new path-daily path-dai";
+  }
+}
+
+#rp-path-viewer .rps-card {
+  min-width: 0;
+  isolation: isolate;
+  contain: layout paint;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+#rp-path-viewer .rps-card[data-path-track="seeker"]     { grid-area: path-seeker; }
+#rp-path-viewer .rps-card[data-path-track="new_muslim"] { grid-area: path-new; }
+#rp-path-viewer .rps-card[data-path-track="practicing"] { grid-area: path-daily; }
+#rp-path-viewer .rps-card[data-path-track="dai"]        { grid-area: path-dai; }
+
+/* Single-path view: keep named slot, hide others without breaking grid template */
+#rp-path-viewer #rpv-seeker:checked ~ .rps-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "path-seeker";
+}
+#rp-path-viewer #rpv-new:checked ~ .rps-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "path-new";
+}
+#rp-path-viewer #rpv-daily:checked ~ .rps-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "path-daily";
+}
+#rp-path-viewer #rpv-dai:checked ~ .rps-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "path-dai";
+}
+
+/* ---- Optional: focus strips stacked as named band ---- */
+#rp-path-focus-wrap {
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "focus-seeker"
+    "focus-new"
+    "focus-daily"
+    "focus-dai";
+  margin: 0.5rem 0 0.75rem;
+}
+#rp-path-focus-wrap .rp-path-focus { min-width: 0; isolation: isolate; }
+#rp-focus-seeker     { grid-area: focus-seeker; }
+#rp-focus-new-muslim { grid-area: focus-new; }
+#rp-focus-practicing { grid-area: focus-daily; }
+#rp-focus-dai        { grid-area: focus-dai; }
+
+/* ---- Path map four doors (if present as cards inside curriculum) ---- */
+#rp-path-curriculum .rp-path {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "door-seeker"
+    "door-new"
+    "door-daily"
+    "door-dai";
+}
+@media (min-width: 720px) {
+  #rp-path-curriculum .rp-path {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "door-seeker door-new"
+      "door-daily  door-dai";
+  }
+}
+@media (min-width: 1100px) {
+  #rp-path-curriculum .rp-path {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "door-seeker door-new door-daily door-dai";
+  }
+}
+#rp-path-curriculum .rp-path-card {
+  min-width: 0;
+  isolation: isolate;
+  contain: layout paint;
+  box-sizing: border-box;
+}
+/* Map by title text order via nth-child as stable fallback */
+#rp-path-curriculum .rp-path-card:nth-child(1) { grid-area: door-seeker; }
+#rp-path-curriculum .rp-path-card:nth-child(2) { grid-area: door-new; }
+#rp-path-curriculum .rp-path-card:nth-child(3) { grid-area: door-daily; }
+#rp-path-curriculum .rp-path-card:nth-child(4) { grid-area: door-dai; }
+
+/* --- rp-path-viewer-css --- */
+/* In-tab path syllabus viewer · verifies curriculum per door without shell path state · educational only */
+#rp-path-viewer { margin: 0.5rem 0 0.75rem; }
+#rp-path-viewer > input.rpv-rad {
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+}
+#rp-path-viewer .rpv-labs {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.35rem 0 0.5rem;
+}
+#rp-path-viewer .rpv-labs label {
+  cursor: pointer; padding: 0.35rem 0.7rem; border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.4); background: rgba(0,0,0,.28);
+  color: #e8d5a3; font-size: 0.8rem; font-weight: 750; user-select: none;
+}
+#rp-path-viewer #rpv-all:checked ~ .rpv-labs label[for="rpv-all"],
+#rp-path-viewer #rpv-seeker:checked ~ .rpv-labs label[for="rpv-seeker"],
+#rp-path-viewer #rpv-new:checked ~ .rpv-labs label[for="rpv-new"],
+#rp-path-viewer #rpv-daily:checked ~ .rpv-labs label[for="rpv-daily"],
+#rp-path-viewer #rpv-dai:checked ~ .rpv-labs label[for="rpv-dai"] {
+  border-color: rgba(212,175,55,.85); background: rgba(40,80,55,.55); color: #f6f1e7;
+}
+#rp-path-viewer .rps-card { display: none; }
+#rp-path-viewer #rpv-all:checked ~ .rps-grid .rps-card { display: block; }
+#rp-path-viewer #rpv-seeker:checked ~ .rps-grid .rps-card[data-path-track="seeker"] { display: block; }
+#rp-path-viewer #rpv-new:checked ~ .rps-grid .rps-card[data-path-track="new_muslim"] { display: block; }
+#rp-path-viewer #rpv-daily:checked ~ .rps-grid .rps-card[data-path-track="practicing"] { display: block; }
+#rp-path-viewer #rpv-dai:checked ~ .rps-grid .rps-card[data-path-track="dai"] { display: block; }
+#rp-path-viewer .rpv-hint {
+  margin: 0 0 0.4rem; font-size: 0.8rem; color: #cfe0d6; opacity: 0.95;
+}
+/* Focus strips: show all lightly when governance shows all; stack cleanly */
+#rp-path-focus-wrap .rp-path-focus { margin-bottom: 0.35rem; }
+
+/* --- rp-path-desk-css --- */
+#rp-path-desk{
+  contain:layout style;
+  margin:0 0 1.15rem;padding:1.1rem 1.05rem 1.2rem;border-radius:18px;
+  border:1.5px solid rgba(201,162,39,.5);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(201,162,39,.11), transparent 52%),
+    linear-gradient(165deg, rgba(11,26,18,.97), rgba(5,12,9,.99));
+  color:#e8f0ea;font-family:Georgia,"Times New Roman",serif
+}
+#rp-path-desk .pd-k{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#c9a227;margin:0 0 .2rem}
+#rp-path-desk .pd-t{margin:0 0 .3rem;font-size:1.22rem;color:#f3e6c0;font-weight:600}
+#rp-path-desk .pd-l{margin:0 0 .75rem;font-size:.86rem;line-height:1.5;color:#d5e0d8}
+#rp-path-desk .pd-nav{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .75rem}
+#rp-path-desk .pd-nav button{
+  border:1px solid rgba(201,162,39,.42);background:rgba(0,0,0,.28);color:#e8d5a3;
+  border-radius:999px;padding:.3rem .7rem;font-size:.74rem;cursor:pointer;font-family:Georgia,serif
+}
+#rp-path-desk .pd-nav button[aria-selected="true"]{
+  background:linear-gradient(135deg,rgba(201,162,39,.38),rgba(201,162,39,.14));
+  border-color:rgba(201,162,39,.75);color:#fff8e7
+}
+#rp-path-desk .pd-panel{display:none}
+#rp-path-desk .pd-panel.is-open{display:block}
+#rp-path-desk .pd-panel h3{margin:0 0 .4rem;font-size:1.02rem;color:#f3e6c0}
+#rp-path-desk .pd-panel p{font-size:.86rem;line-height:1.5;color:#d8e2dc}
+#rp-path-desk .pd-map-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.4rem;margin:.5rem 0
+}
+#rp-path-desk .pd-map-item{
+  border:1px solid rgba(201,162,39,.28);border-radius:12px;padding:.55rem .6rem;background:rgba(0,0,0,.18)
+}
+#rp-path-desk .pd-map-item strong{display:block;color:#e8d5a3;font-size:.82rem;margin-bottom:.2rem}
+#rp-path-desk .pd-map-item span{font-size:.78rem;color:#c5d0c8;line-height:1.4}
+#rp-path-desk .rp-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.45rem}
+#rp-path-desk .rp-path-card{
+  border:1px solid rgba(201,162,39,.3);border-radius:12px;padding:.65rem .7rem;background:rgba(0,0,0,.2)
+}
+#rp-path-desk .rp-path-title{margin:0 0 .3rem;font-size:.9rem;color:#f3e6c0;font-weight:650}
+#rp-path-desk .rp-path-body{margin:0;font-size:.8rem;line-height:1.45;color:#d0dbd4}
+#rp-path-desk .pd-status{font-size:.72rem;color:#c9a227;min-height:1em;margin:.45rem 0 0}
+#rp-path-desk .pd-foot{margin:.55rem 0 0;font-size:.68rem;line-height:1.4;color:#b8c4bc;opacity:.9}
+#rp-path-desk .rp-path-syllabus{margin-top:.35rem}
+#rp-path-desk .rpv-hint{font-size:.8rem;color:#c5d0c8}
+
+/* --- rp-force-dd-only-v1 --- */
+/* Tab mirror of shell HK · dropdown only · not a fatwa */
+#rp-root .rp-chip, #rp-root .rp-path-align, #rp-root .rp-sec-kicker,
+#rp-root .arkan-kicker, #rp-root .cs-ico, #rp-root .rp-lib-tools { display: none !important; }
+#rp-root .cs-plaque, #rp-root .cs-plaque-head, #rp-root [class*="cs-ladder"],
+#rp-root [data-ladder-step], #rp-root .arkan-head {
+  border-left: 0 !important; background-image: none !important; overflow: visible !important;
+}
+#rp-root .cs-plaque::before, #rp-root .cs-plaque::after,
+#rp-root .cs-plaque-head::before, #rp-root .cs-plaque-head::after,
+#rp-root [class*="cs-ladder"]::before, #rp-root [class*="cs-ladder"]::after,
+#rp-root [data-ladder-step]::before, #rp-root [data-ladder-step]::after,
+#rp-root .arkan-head::before, #rp-root .arkan-head::after {
+  content: none !important; display: none !important; width: 0 !important; height: 0 !important;
+  border: none !important; background: none !important; transform: none !important;
+}
+#rp-root .cs-plaque-head, #rp-root .arkan-head { display: block !important; gap: 0 !important; }
+#rp-root .cs-plaque {
+  border-radius: 16px; border: 1px solid rgba(201,162,39,0.26);
+  background: rgba(8,22,18,0.55); padding: 1rem 1.05rem; margin: 0.75rem 0;
+}
+#rp-root h2 {
+  display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+  margin: 0 0 0.3rem !important; font-size: 1.12rem; color: #e8d9a8;
+}
+#rp-root h2 .nuros-icon.rp-h-ico {
+  width: 1.3rem; height: 1.3rem; color: #c9a84c; background-color: currentColor;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
+}
+#rp-root #rp-cmd-lib, #rp-root #rp-sam-lib, #rp-root #rp-verse-lib,
+#rp-root #rp-cmd-lib button, #rp-root #rp-sam-lib button, #rp-root #rp-verse-lib button {
+  display: none !important; visibility: hidden !important; height: 0 !important;
+  overflow: hidden !important; pointer-events: none !important; margin: 0 !important; padding: 0 !important;
+}
+#rp-root .rp-ref-dd {
+  position: relative; z-index: 30; pointer-events: auto; isolation: isolate;
+  display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+  margin: 0.5rem 0 0.65rem; padding: 0.5rem 0.6rem; border-radius: 12px;
+  border: 1px solid rgba(201,162,39,0.28); background: rgba(0,0,0,0.28);
+}
+#rp-root .rp-ref-dd select {
+  pointer-events: auto !important; touch-action: manipulation !important;
+  -webkit-appearance: menulist !important; appearance: menulist !important;
+  position: relative; z-index: 31; flex: 1 1 12rem; min-width: 10rem; min-height: 44px;
+  border-radius: 10px; border: 1px solid rgba(201,162,39,0.4);
+  background: rgba(12,32,26,0.98); color: #e8f0ea; padding: 0.5rem 0.65rem; font-size: 0.9rem;
+}
+#rp-root .rp-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#rp-root .rp-btn {
+  border-radius: 10px; border: 1px solid rgba(201,162,39,0.35);
+  background: rgba(26,107,69,0.28); color: #e8f0ea; padding: 0.4rem 0.7rem;
+  font-size: 0.82rem; cursor: pointer; text-decoration: none;
+}
+
+/* --- rp-tab-only-css --- */
+#fiqh-quiz-card #quiz-seeker-advance {
+  display: block !important; visibility: visible !important;
+  margin: 0.55rem 0 0.75rem; padding: 0.7rem 0.85rem; border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.42);
+  background: linear-gradient(165deg, rgba(30,70,55,.45), rgba(8,20,14,.9));
+}
+#fiqh-quiz-card .quiz-seeker-card:not(#quiz-seeker-advance) {
+  display: none !important; height: 0 !important; overflow: hidden !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important;
+}
+#tafseer-studio-card .ts-css-tabs > input.ts-rad {
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+}
+#tafseer-studio-card .ts-css-labs {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.35rem 0 0.55rem;
+}
+#tafseer-studio-card .ts-css-labs > label {
+  cursor: pointer; padding: 0.32rem 0.65rem; border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.35); background: rgba(0,0,0,.25);
+  color: #e8d5a3; font-size: 0.78rem; font-weight: 700; user-select: none;
+}
+#tafseer-studio-card #ts-rad-live:checked ~ .ts-css-labs label[for="ts-rad-live"],
+#tafseer-studio-card #ts-rad-path:checked ~ .ts-css-labs label[for="ts-rad-path"],
+#tafseer-studio-card #ts-rad-reflect:checked ~ .ts-css-labs label[for="ts-rad-reflect"],
+#tafseer-studio-card #ts-rad-teacher:checked ~ .ts-css-labs label[for="ts-rad-teacher"],
+#tafseer-studio-card #ts-rad-tools:checked ~ .ts-css-labs label[for="ts-rad-tools"] {
+  border-color: rgba(212,175,55,.75); background: rgba(40,80,55,.55); color: #f6f1e7;
+}
+#tafseer-studio-card .ts-css-panel { display: none; margin-top: 0.35rem; }
+#tafseer-studio-card #ts-rad-live:checked ~ .ts-css-panels #ts-panel-live,
+#tafseer-studio-card #ts-rad-path:checked ~ .ts-css-panels #ts-panel-path,
+#tafseer-studio-card #ts-rad-reflect:checked ~ .ts-css-panels #ts-panel-reflect,
+#tafseer-studio-card #ts-rad-teacher:checked ~ .ts-css-panels #ts-panel-teacher,
+#tafseer-studio-card #ts-rad-tools:checked ~ .ts-css-panels #ts-panel-tools { display: block; }
+.rp-yt-open {
+  margin: 0.75rem 0 1rem; padding: 0.55rem 0.65rem 0.7rem; border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.28); background: rgba(0,0,0,.22);
+}
+.rp-yt-title { margin: 0 0 0.4rem; font-weight: 750; color: #f0e6c8; font-size: 0.95rem; }
+.rp-yt-frame {
+  position: relative !important; display: block !important; width: 100% !important;
+  aspect-ratio: 16/9; min-height: 200px; overflow: hidden !important; border-radius: 12px;
+  background: #000; border: 1px solid rgba(201,162,39,.35);
+}
+.rp-yt-frame iframe {
+  position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+  border: 0 !important; display: block !important; background: #000 !important;
+}
+.rp-yt-shelf-h { margin: 0.4rem 0 0.35rem; font-size: 0.9rem; font-weight: 750; color: #e8d5a3; }
+#rp-char-tajalliyat {
+  display: block !important; visibility: visible !important;
+  margin-top: 0.9rem; padding-top: 0.65rem; border-top: 1px solid rgba(201,162,39,.32);
+}
+#rp-char-tajalliyat .rp-yt-frame { min-height: 220px; }
+
+/* --- rp-yt-controller-css --- */
+/* Clarity YT controller · §C1 contain · GOV-20261211 · start collapsed · educational only — not a fatwa */
+.clarity-yt-desk, #rp-tafseer-yt-shelf, #rp-char-tajalliyat{
+  contain:layout style;
+}
+.clarity-yt-desk .rp-yt-shelf-h, .rp-yt-shelf-h{
+  margin:0.35rem 0 0.2rem;font-size:0.88rem;font-weight:650;color:#e8d5a3;
+  font-family:Georgia,"Times New Roman",serif;
+}
+.rp-yt-shelf-note{
+  margin:0 0 0.55rem;font-size:0.75rem;line-height:1.4;color:#b8c4bc;
+}
+details.clarity-embed-fold{
+  margin:0.4rem 0;border-radius:12px;
+  border:1px solid rgba(201,162,39,.34);
+  background:rgba(0,0,0,.2);
+  overflow:hidden;
+}
+details.clarity-embed-fold > summary{
+  list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;
+  gap:0.35rem 0.65rem;padding:0.55rem 0.7rem;
+  color:#f0e6c8;font-family:Georgia,serif;font-size:0.9rem;font-weight:600;
+}
+details.clarity-embed-fold > summary::-webkit-details-marker{display:none}
+details.clarity-embed-fold > summary .yt-sum-hint{
+  margin-left:auto;font-size:0.68rem;font-weight:500;color:#c9a227;
+  border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:0.12rem 0.45rem;
+}
+details.clarity-embed-fold[open] > summary .yt-sum-hint{content:none}
+details.clarity-embed-fold[open] > summary .yt-sum-hint::after{content:none}
+details.clarity-embed-fold[open] > summary .yt-sum-hint{opacity:0.85}
+.clarity-embed-body{padding:0 0.65rem 0.7rem}
+/* Frame only when open — kill prior display:block wars */
+.rp-yt-frame, .cs-yt-frame-box, .clarity-embed-body .rp-yt-frame{
+  position:relative !important;
+  display:none !important;
+  width:100% !important;
+  aspect-ratio:16/9 !important;
+  max-height:min(52vw, 320px) !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+  border-radius:12px !important;
+  background:#0a1218 !important;
+}
+details.clarity-embed-fold[open] .rp-yt-frame,
+details.clarity-embed-fold[open] .cs-yt-frame-box,
+.rp-yt-open.is-yt-loaded .rp-yt-frame,
+.cs-yt-card.is-yt-loaded .cs-yt-frame-box{
+  display:block !important;
+  min-height:180px !important;
+}
+.rp-yt-frame iframe, .cs-yt-frame-box iframe, .clarity-embed-body iframe{
+  position:absolute !important;inset:0 !important;
+  width:100% !important;height:100% !important;
+  border:0 !important;border-radius:12px !important;
+  display:block !important;background:#000 !important;
+}
+/* Hide legacy always-open shells if any remain */
+.rp-yt-open:not(.is-yt-loaded) .rp-yt-frame{display:none !important;min-height:0 !important}
+.edu-chip{font-size:0.72rem;color:#b8c4bc}
+.edu-chip a{color:#e8d5a3}
+
+/* --- char-tajalliyat-css --- */
+/* Character hosts Tajalliyāt · hardened display · educational only */
+#rp-char[data-has-tajalliyat="1"]{display:block!important;visibility:visible!important}
+#rp-char .char-tajalliyat,#rp-char-tajalliyat{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  margin-top:0.75rem;padding-top:0.55rem;border-top:1px solid rgba(201,162,39,.28)}
+#rp-char .lecture-frame{
+  display:block!important;margin:0.35rem 0;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(201,162,39,.45);background:#000;min-height:220px}
+#rp-char .lecture-frame iframe,#rp-char-tajalliyat iframe{
+  display:block!important;width:100%!important;min-height:220px!important;
+  height:min(52vw,280px)!important;border:0!important;background:#000!important;
+  visibility:visible!important;opacity:1!important}
+/* Quiz seeker path + timer */
+#quiz-seeker-advance{
+  display:block!important;margin:0.5rem 0 0.65rem;padding:0.7rem 0.85rem;border-radius:14px;
+  border:1px solid rgba(201,162,39,.42);
+  background:linear-gradient(165deg,rgba(30,70,55,.45),rgba(8,20,14,.9))}
+#quiz-seeker-advance .qsa-kicker{margin:0;font-size:.78rem;font-weight:800;color:#e8d5a3}
+#quiz-seeker-advance .qsa-title{margin:.2rem 0;font-size:1rem;font-weight:750;color:#f6f1e7}
+#quiz-seeker-advance .qsa-prog{margin:.15rem 0;font-size:.9rem;color:#cfe0d6}
+#quiz-seeker-advance .qsa-stages{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 .2rem}
+#quiz-seeker-advance .qsa-stage{
+  font-size:.72rem;font-weight:750;padding:.18rem .5rem;border-radius:999px;
+  border:1px solid rgba(201,162,39,.35);color:#cfe0d6;opacity:.75}
+#quiz-seeker-advance .qsa-stage.is-on{opacity:1;border-color:rgba(212,184,74,.75);color:#f0e6c8;background:rgba(42,157,110,.35)}
+#quiz-seeker-advance .qsa-bar{height:6px;border-radius:999px;background:rgba(0,0,0,.35);margin-top:.4rem;overflow:hidden}
+#quiz-seeker-advance .qsa-bar>span{display:block;height:100%;background:linear-gradient(90deg,#2fad78,#c9a227);width:0%}
+#quiz-seal-timer{
+  display:inline-flex!important;align-items:center;gap:.35rem;margin:.35rem 0;
+  padding:.25rem .65rem;border-radius:999px;font-size:.8rem;font-weight:750;
+  border:1px solid rgba(201,162,39,.45);background:rgba(0,0,0,.3);color:#e8d5a3}
+#quiz-seal-timer.is-low{color:#ffb4a2;border-color:rgba(200,80,60,.55)}
+#quiz-seal-question{margin:.45rem 0;padding:.75rem .85rem;border-radius:14px;
+  border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.25);font-weight:650}
+
+/* --- rp-seerah-tl-enrich-css --- */
+/* §C1 · Seerah timeline enrichment · GOV-20261211 · educational only — not a fatwa */
+#rp-seerah-timeline-card{contain:layout style}
+#rp-seerah-timeline{display:flex;flex-direction:column;gap:.45rem;margin:.35rem 0}
+.seerah-tl-item{
+  border:1px solid rgba(201,162,39,.32);border-radius:12px;
+  background:rgba(0,0,0,.18);overflow:hidden
+}
+.seerah-tl-item.is-seeker{border-color:rgba(201,162,39,.45)}
+.seerah-tl-head{
+  width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;
+  text-align:left;padding:.55rem .65rem;cursor:pointer;
+  background:transparent;border:0;color:#e8f0ea;font-family:Georgia,serif
+}
+.seerah-tl-head .tl-year{font-size:.72rem;color:#c9a227;font-weight:700;min-width:5.2rem}
+.seerah-tl-head .tl-ah{font-size:.68rem;color:#b8c4bc;border:1px solid rgba(201,162,39,.3);
+  border-radius:999px;padding:.1rem .4rem}
+.seerah-tl-head .tl-title{flex:1;font-size:.9rem;color:#f3e6c0;font-weight:600}
+.seerah-tl-head .tl-tog{font-size:.7rem;color:#c9a227}
+.seerah-tl-body{padding:.15rem .7rem .7rem;color:#d5e0d8;font-size:.84rem;line-height:1.5}
+.seerah-tl-body .tl-cite{margin:.4rem 0 0;font-size:.75rem;color:#e8d5a3;
+  border-left:2px solid rgba(201,162,39,.45);padding-left:.5rem}
+.seerah-tl-body .tl-links{margin:.4rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem}
+.seerah-tl-body .tl-links a{
+  font-size:.7rem;color:#e8d5a3;text-decoration:none;border:1px solid rgba(201,162,39,.35);
+  border-radius:999px;padding:.15rem .45rem
+}
+.seerah-tl-track-bar{display:flex;flex-wrap:wrap;gap:.35rem;margin:.35rem 0 .5rem}
+.seerah-tl-track-bar button{
+  border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.25);color:#e8d5a3;
+  border-radius:999px;padding:.25rem .6rem;font-size:.72rem;cursor:pointer;font-family:Georgia,serif
+}
+.seerah-tl-track-bar button[aria-pressed="true"]{
+  background:linear-gradient(135deg,rgba(201,162,39,.35),rgba(201,162,39,.12));
+  border-color:rgba(201,162,39,.7);color:#fff8e7
+}
+#rp-seerah-timeline-card .tl-edu{
+  margin:.4rem 0 0;font-size:.68rem;line-height:1.4;color:#b8c4bc
+}
+
+/* --- rm-all-pills-live-v1 --- */
+/* All Reminder pills · live tabbed style · not ghost white · educational only — not a fatwa */
+#rp-root .rp-btn,
+#rp-root a.rp-btn,
+#rp-root [data-rp].rp-btn,
+#rp-root .rm-pill-live,
+#rp-root button.rp-btn,
+#cs-mount #rp-root .rp-btn,
+#cs-mount #rp-root a.rp-btn,
+#cs-mount #rp-root .rm-pill-live {
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 2.4rem !important;
+  padding: 0.4rem 0.9rem !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,0.55) !important;
+  background: linear-gradient(180deg, rgba(31,122,80,0.78), rgba(18,72,52,0.92)) !important;
+  color: #f5faf6 !important;
+  font-weight: 600 !important;
+  font-size: 0.86rem !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 2px 8px rgba(0,0,0,0.22) !important;
+}
+#rp-root .rp-btn.soft,
+#rp-root a.rp-btn.soft,
+#cs-mount #rp-root .rp-btn.soft {
+  background: linear-gradient(180deg, rgba(26,107,69,0.58), rgba(12,40,30,0.94)) !important;
+  color: #eef6f0 !important;
+  border-color: rgba(201,162,39,0.42) !important;
+}
+#rp-root .rp-btn:active,
+#rp-root .rm-pill-live:active {
+  transform: translateY(1px);
+  filter: brightness(1.06);
+}
+#rp-root .rp-row,
+#rp-root .rp-actions,
+#rp-root .rp-meta {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 2;
+}
+#rp-root .rp-meta a,
+#rp-root a[href^="http"] {
+  color: #e0c56a !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+#rp-root [data-pillar],
+#rp-root [data-pd] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* --- rm-commands-pills-live-v1 --- */
+/* Commands · live tabbed pills — not ghost white · educational only — not a fatwa */
+#rp-commands .rp-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  margin-top: 0.75rem !important;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 5;
+}
+#rp-commands .rp-btn,
+#rp-commands a.rp-btn,
+#rp-commands .rm-pill-live {
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 2.5rem !important;
+  padding: 0.45rem 0.95rem !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,0.55) !important;
+  background: linear-gradient(180deg, rgba(31,122,80,0.75), rgba(18,72,52,0.9)) !important;
+  color: #f5faf6 !important;
+  font-weight: 600 !important;
+  font-size: 0.88rem !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 2px 8px rgba(0,0,0,0.25) !important;
+}
+#rp-commands .rp-btn.soft,
+#rp-commands a.rp-btn.soft {
+  background: linear-gradient(180deg, rgba(26,107,69,0.55), rgba(12,40,30,0.92)) !important;
+  color: #eef6f0 !important;
+  border-color: rgba(201,162,39,0.4) !important;
+}
+#rp-commands .rp-btn:active,
+#rp-commands .rm-pill-live:active {
+  transform: translateY(1px);
+  filter: brightness(1.05);
+}
+#rp-commands .rp-meta a {
+  color: #e0c56a !important;
+  pointer-events: auto !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+}
+#rp-commands select.rp-ref-dd,
+#rp-commands #rp-cmd-lib-dd-sel {
+  min-height: 2.5rem !important;
+  pointer-events: auto !important;
+  z-index: 6;
+}
+
+/* --- rm-pill-live-v1 --- */
+/* Reminder · live link pills · educational only — not a fatwa */
+#rp-root .rp-btn,
+#rp-root a.rp-btn,
+#rp-root .rp-row .rp-btn,
+#rp-root .rp-meta a,
+#cs-mount #rp-root .rp-btn,
+#cs-mount #rp-root a.rp-btn,
+#cs-mount #rp-root .rp-meta a {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative;
+  z-index: 2;
+  opacity: 1 !important;
+}
+#rp-root .rp-btn.soft,
+#cs-mount #rp-root .rp-btn.soft {
+  background: rgba(26,107,69,0.35) !important;
+  color: #f0f7f2 !important;
+  border: 1px solid rgba(201,162,39,0.45) !important;
+}
+#rp-root .rp-btn:active,
+#rp-root a.rp-btn:active {
+  transform: translateY(1px);
+}
+#rp-root .rp-row {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 2;
+}
+/* Arkan pillar pills */
+#rp-root [data-pillar],
+#rp-root [data-pd],
+#cs-mount #rp-root [data-pillar] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* --- rm-containment-pills-v1 --- */
+#reminder-main .rp-btn, main .rp-btn, [data-rp],
+#rp-root .rp-btn, #rp-commands .rp-btn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 5;
+  min-height: 2.4rem;
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,0.55) !important;
+  background: linear-gradient(180deg, rgba(31,122,80,0.8), rgba(18,72,52,0.95)) !important;
+  color: #f5faf6 !important;
+  font-weight: 600 !important;
+}
+main a.rp-btn, #reminder-main a.rp-btn {
+  display: inline-flex !important;
+  text-decoration: none !important;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+}
+
+/* --- rm-tafseer-self-css-v1 --- */
+#tafseer-studio-card .ts-btn,
+#tafseer-studio-card button.ts-btn,
+#tafseer-studio-card a.ts-btn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 4;
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 2.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,0.5) !important;
+  background: linear-gradient(180deg, rgba(31,122,80,0.75), rgba(18,72,52,0.92)) !important;
+  color: #f5faf6 !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+#tafseer-studio-card .ts-btn.ghost,
+#tafseer-studio-card a.ts-btn.ghost {
+  background: rgba(12,40,30,0.85) !important;
+}
+#tafseer-studio-card .ts-css-labs label {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+#tafseer-studio-card .ts-rad {
+  /* keep accessible but visually managed by existing CSS */
+  pointer-events: auto !important;
+}
+
+/* --- rm-tafseer-full-css-v1 --- */
+#tafseer-studio-card .ts-btn,
+#tafseer-studio-card .ts-chip {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  z-index: 5;
+  position: relative;
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,0.5) !important;
+  background: linear-gradient(180deg, rgba(31,122,80,0.75), rgba(18,72,52,0.92)) !important;
+  color: #f5faf6 !important;
+  font-weight: 600 !important;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none !important;
+}
+#tafseer-studio-card .ts-bank {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0;
+}
+#tafseer-studio-card .ts-css-labs label {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+/* radios stay visually hidden but labels activate them */
+#tafseer-studio-card .ts-css-tabs > input.ts-rad {
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+}
+
+/* --- rp-quiz-inline-css --- */
+#fiqh-quiz-card .quiz-seal-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+#fiqh-quiz-card .quiz-seal-tab,#fiqh-quiz-card .quiz-chip{
+  border-radius:999px;border:1px solid rgba(201,162,39,.35);padding:.3rem .65rem;
+  background:rgba(0,0,0,.25);color:#e8d5a3;cursor:pointer;font-size:.8rem
+}
+#fiqh-quiz-card .quiz-seal-tab.is-on,#fiqh-quiz-card .quiz-chip.is-on{
+  border-color:#c9a227;background:rgba(201,162,39,.2)
+}
+#fiqh-quiz-card .quiz-seal-opts{display:flex;flex-direction:column;gap:.4rem;margin:.5rem 0}
+#fiqh-quiz-card .quiz-seal-opts button,#fiqh-quiz-card .quiz-opt{
+  text-align:start;padding:.55rem .75rem;border-radius:10px;
+  border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.28);color:inherit;cursor:pointer
+}
+#fiqh-quiz-card .quiz-seal-q{font-size:1rem;line-height:1.45;margin:.5rem 0;color:#f0e6d0}
+#fiqh-quiz-card .quiz-seal-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+#fiqh-quiz-card .quiz-seal-btn{
+  border-radius:999px;border:1px solid rgba(47,173,120,.45);padding:.4rem .85rem;
+  background:rgba(20,60,45,.4);color:#e8f0ea;cursor:pointer;font-weight:650
+}
+#fiqh-quiz-card .quiz-seal-btn.ghost{border-color:rgba(201,162,39,.35);background:transparent;color:#e8d5a3}
+#fiqh-quiz-card .quiz-pill{display:inline-block;margin:.15rem;padding:.2rem .5rem;border-radius:999px;
+  border:1px solid rgba(120,140,130,.4);font-size:.75rem}
+#fiqh-quiz-card .quiz-seal-panel[hidden]{display:none!important}
+#fiqh-quiz-card .quiz-seal-panel.is-on{display:block!important}
+
+/* --- reminder-seerah-port-css --- */
+/* Ported seerah from Action · home is Reminder · educational only — not a fatwa */
+.card-seerah.cs-plaque, #seerah-mirror-card, .card-seerah {
+  margin: 0.75rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.35);
+  background: linear-gradient(165deg, rgba(12,28,22,.92), rgba(8,16,14,.96));
+}
+.family-tree { font-size: 0.9rem; line-height: 1.45; }
+.family-tree .ft-node { margin: 0.25rem 0; color: #e8f0ea; }
+.family-tree .ft-note { font-size: 0.78rem; opacity: 0.85; color: #a8c4b0; }
+.family-tree .ft-line { height: 0.65rem; border-left: 2px solid rgba(201,162,39,.4); margin-left: 0.55rem; }
+.family-tree .ft-as { color: #c9a227; font-size: 0.8rem; }
+#seerah-mirror-card .phase5-seerah-tone { opacity: 0.9; }
+#sm-title { color: #f0e6c8; }
+
+/* L3 leftover merge */
+/* --- rp-path-named-doors-css --- */
+#rp-path-curriculum .rp-path-card[data-path-track="seeker"]     { grid-area: door-seeker; }
+#rp-path-curriculum .rp-path-card[data-path-track="new_muslim"] { grid-area: door-new; }
+#rp-path-curriculum .rp-path-card[data-path-track="practicing"] { grid-area: door-daily; }
+#rp-path-curriculum .rp-path-card[data-path-track="dai"]        { grid-area: door-dai; }
+
+/* --- rp-ladder-hk --- */
+.rp-ladder-banner{background:rgba(0,0,0,.2)!important}
+.rp-ladder-list li{margin:.25rem 0}
+
+/* --- rp-calm-v1 --- */
+/* Reminder calm pass — less visual noise */
+.rp-ladder-banner{display:none!important}
+#rp-root .edu-chip+p.edu-chip,
+section .edu-chip ~ .edu-chip{opacity:.75}
+#fiqh-quiz-card .quiz-seal-row{flex-wrap:wrap}
+#rp-seerah-lecture .lecture-frame{max-height:220px}
+section.cs-plaque{margin-bottom:.65rem}
+
+/* --- rp-shariah-ladder-note --- */
+/*! Shariah-first ladder · Commands at L02 · educational only — not a fatwa */
+#rp-ladder-toc .toc-k { color:#c9a227; letter-spacing:.04em; text-transform:uppercase; font-size:.72rem; font-weight:800; }
+#rp-commands .rp-chip, #rp-commands .rp-sec-kicker { color:#c9a227; }
+
+/* --- rp-path-unified-css --- */
+#rp-path-unified-intro{margin:.55rem 0 .75rem;padding:.65rem .75rem;border-radius:14px;border:1px solid rgba(201,162,39,.35);background:rgba(0,0,0,.22)}
+#rp-path-desk, #rp-path-desk .rp-path-unified{isolation:isolate}
+
+/* --- rp-shell-coherence-css --- */
+/* Shell mount coherence v2 · educational only — not a fatwa */
+#rp-arkan-islam .pillar-card[hidden],
+#rp-pillar-deep [data-pd-desk][hidden],
+#rp-path-desk [data-pd-panel][hidden],
+#rp-path-desk [data-path-panel][hidden]{
+  display:none !important;
+  visibility:hidden !important;
+  height:0 !important;
+  overflow:hidden !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+#rp-arkan-islam .pillar-card.is-open,
+#rp-pillar-deep [data-pd-desk].is-open,
+#rp-path-desk [data-pd-panel].is-open,
+#rp-path-desk [data-path-panel].is-open{
+  display:block !important;
+  visibility:visible !important;
+  height:auto !important;
+  overflow:visible !important;
+}
+#rp-arkan-islam .arkan-nav button[aria-selected="true"],
+#rp-pillar-deep [data-pd][aria-selected="true"],
+#rp-path-desk [data-pd-tab][aria-selected="true"]{
+  border-color:rgba(201,162,39,.8) !important;
+  background:rgba(201,162,39,.2) !important;
+}
+
+/* --- rp-calm-v2-css --- */
+/* Reminder calm v2 · educational only — not a fatwa */
+#rp-root[data-tab-owned="reminder"] {
+  isolation: isolate;
+}
+#rp-root details.rp-drawer,
+#rp-root details.cs-drawer {
+  margin: 0.45rem 0;
+}
+/* prevent double family-tree visual clash */
+#family-tree-compact {
+  opacity: 0.95;
+}
+/* reduce beacon/layout shift noise */
+#rp-root img, #rp-root iframe {
+  max-width: 100%;
+}
+
+/* --- rp-nuros-heading-css --- */
+#rp-root h2 .nuros-icon.rp-h-ico, h2 .nuros-icon.rp-h-ico {
+  display: inline-block;
+  width: 1.35rem; height: 1.35rem;
+  margin-right: 0.4rem;
+  color: #c9a84c;
+  vertical-align: -0.22em;
+  background-color: currentColor;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+}
+#rp-root h2 .rp-sec-num { font-variant-numeric: tabular-nums; opacity: 0.85; margin-right: 0.25rem; }
+
+/* --- tab-yt-contain-v1 --- */
+/* Companion tab YT containment · same standard as Reality · educational only */
+.rp-yt-open,.cs-yt-card{
+  margin:.55rem 0 .75rem;padding:.55rem .7rem .7rem;border-radius:14px;
+  border:1px solid rgba(201,162,39,.32);background:rgba(0,0,0,.22);overflow:hidden
+}
+.rp-yt-load-btn,.cs-yt-load-btn{
+  display:inline-block!important;margin:.25rem 0 .45rem;padding:.45rem .85rem;border-radius:999px;
+  border:1px solid rgba(201,162,39,.5);background:rgba(30,70,55,.65);color:#f0e6c8!important;
+  font-weight:700;font-size:.82rem;cursor:pointer;position:relative;z-index:2
+}
+.rp-yt-frame,.cs-yt-frame-box{
+  display:none!important;position:relative!important;width:100%!important;
+  aspect-ratio:16/9!important;max-height:min(56vw,360px)!important;
+  background:#0a1218!important;border-radius:12px!important;overflow:hidden!important
+}
+.rp-yt-open.is-yt-loaded .rp-yt-frame,
+.cs-yt-card.is-yt-loaded .cs-yt-frame-box,
+details.clarity-embed-fold[open] .clarity-embed-body{
+  display:block!important
+}
+.rp-yt-frame iframe,.cs-yt-frame-box iframe,.clarity-embed-body iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important
+}
+details.clarity-embed-fold:not([open]) .clarity-embed-body{
+  display:none!important;height:0!important;overflow:hidden!important
+}
+
+/* --- rp-hierarchy-cats-css --- */
+/* Hierarchy categories · §C1 · GOV-20261211 · educational only — not a fatwa */
+.rp-cat-zone{contain:layout style;margin:0 0 1.1rem}
+.rp-cat-label{
+  font-family:Georgia,serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  color:#c9a227;margin:0 0 .45rem;padding:.2rem 0;border-bottom:1px solid rgba(201,162,39,.25)
+}
+#rp-ladder-toc .toc-grid a[href="#rp-path-curriculum"],
+#rp-ladder-toc .toc-grid a[href="#rp-ilm"]{opacity:.95}
