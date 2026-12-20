@@ -1,3 +1,4 @@
+/*! companion-asma-shell-v1.js · CALM · single owner #rp-names · educational only — not a fatwa */
 /*! companion-asma-shell-v1.js · package · educational only — not a fatwa */
 /*! companion-asma-deep-v1 · Falah-depth Asmāʾ card · educational only — not a fatwa
  * Upgrades #rp-names without removing path/adhkār foundations.
@@ -5,8 +6,8 @@
  */
 (function (w, d) {
   "use strict";
-  w.__COMPANION_ASMA_DEEP_V1__ = "20261202ASMA7";
-  w.__COMPANION_ASMA_SHELL_V1__ = "20261202ASMA7";
+  w.__COMPANION_ASMA_DEEP_V1__ = "20261220ASMA-CALM";
+  w.__COMPANION_ASMA_SHELL_V1__ = "20261220ASMA-CALM";
 
   var KEY = "clarity_asma_idx_v1";
 var BANK = [
@@ -485,11 +486,15 @@ var BANK = [
     return false;
   }
 
+  
   function schedule() {
-    var delays = [0, 50, 150, 300, 600, 1000, 2000, 3500];
-    delays.forEach(function (ms) {
-      setTimeout(tryBoot, ms);
-    });
+    /* CALM mount: max two boots — no 8-delay storm */
+    tryBoot();
+    setTimeout(tryBoot, 150);
+  }
+
+  function observe() {
+    /* calm: no MutationObserver */
   }
 
   d.addEventListener("clarity:tab-mounted", function (ev) {
@@ -498,32 +503,13 @@ var BANK = [
     if (!t || t === "reminder") schedule();
   });
 
-  /* When mount injects reminder HTML, scripts may not run — observe #cs-mount */
-  function observe() {
-    var mount = d.getElementById("cs-mount");
-    if (!mount || typeof w.MutationObserver !== "function") return;
-    var t = null;
-    new w.MutationObserver(function () {
-      if (t) clearTimeout(t);
-      t = setTimeout(function () {
-        if (d.getElementById("rp-names")) tryBoot();
-      }, 40);
-    }).observe(mount, { childList: true, subtree: true });
-  }
-
   if (d.readyState === "loading") {
-    d.addEventListener("DOMContentLoaded", function () {
-      observe();
-      schedule();
-    });
+    d.addEventListener("DOMContentLoaded", schedule);
   } else {
-    observe();
     schedule();
   }
-  w.addEventListener("load", schedule);
 
-
-  function loadMedia(val) {
+function loadMedia(val) {
     var frame = d.getElementById("asma-media-frame");
     if (!frame) return;
     val = String(val || "");
@@ -545,12 +531,12 @@ var BANK = [
       '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   }
 
-  w.ClarityAsmaDeep = { version: "20261202ASMA7", paint: paint, bank: BANK, loadMedia: loadMedia };
+  w.ClarityAsmaDeep = { version: "20261220ASMA-CALM", paint: paint, bank: BANK, loadMedia: loadMedia };
   w.ClarityAsmaShell = w.ClarityAsmaDeep;
   if (w.ClarityAsmaEnrich) {
     try {
       w.ClarityAsmaEnrich.paint = paint;
-      w.ClarityAsmaEnrich.version = "20261202ASMA7-shell";
+      w.ClarityAsmaEnrich.version = "20261220ASMA-CALM-shell";
     } catch (e) {}
   }
 })(window, document);
