@@ -1,8 +1,9 @@
-/*! companion-reminder-pillar-deep.js · BUILD_SEAL PILLARS-SECTION-FINAL · educational only — not a fatwa */
+/*! companion-reminder-pillar-deep.js · BUILD_SEAL PILLARS-HARD · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  var VER = "20261220PILLARS";
+  var VER = "20261220PILLARS-HARD";
   var KEY = "clarity_rp_pillar_deep_v1";
+  var booting = false;
   function load() {
     try {
       var raw = w.localStorage && localStorage.getItem(KEY);
@@ -29,22 +30,29 @@
     root.querySelectorAll("[data-pd-desk]").forEach(function (c) {
       var on = c.getAttribute("data-pd-desk") === name;
       c.classList.toggle("is-open", on);
-      if (on) c.removeAttribute("hidden");
-      else c.setAttribute("hidden", "");
+      if (on) {
+        c.removeAttribute("hidden");
+        c.style.display = "";
+      } else {
+        c.setAttribute("hidden", "");
+        c.style.display = "none";
+      }
     });
     root.querySelectorAll("[data-pd]").forEach(function (b) {
-      b.setAttribute("aria-selected", b.getAttribute("data-pd") === name ? "true" : "false");
+      var on = b.getAttribute("data-pd") === name;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.classList.toggle("is-on", on);
     });
     var el = d.getElementById("pd-status");
     if (el) el.textContent = "Desk · " + name + " · banked on device";
   }
   function wire() {
     var root = d.getElementById("rp-pillar-deep");
-    if (!root) return;
-    root.setAttribute("data-build-seal", "PILLARS-SECTION-FINAL-20261220");
+    if (!root) return false;
+    root.setAttribute("data-build-seal", "PILLARS-SECTION-HARD-20261220");
     root.setAttribute("data-wire-live", "1");
-    if (!root.__pdDelegate) {
-      root.__pdDelegate = true;
+    if (root.getAttribute("data-pd-delegate") !== "1") {
+      root.setAttribute("data-pd-delegate", "1");
       root.addEventListener(
         "click",
         function (ev) {
@@ -60,15 +68,18 @@
         true
       );
     }
-    if (root.getAttribute("data-pd-wired") === VER) {
-      open(load().last || "shahadah");
-      return;
-    }
-    root.setAttribute("data-pd-wired", VER);
     open(load().last || "shahadah");
+    root.setAttribute("data-pd-wired", VER);
+    return true;
   }
   function boot() {
-    wire();
+    if (booting) return false;
+    booting = true;
+    try {
+      return wire();
+    } finally {
+      setTimeout(function () { booting = false; }, 400);
+    }
   }
   d.addEventListener("clarity:tab-mounted", function (ev) {
     var t = "";
@@ -76,17 +87,17 @@
       t = String((ev.detail && ev.detail.tab) || "").toLowerCase();
     } catch (e) {}
     if (t && t !== "reminder") return;
-    setTimeout(boot, 90);
+    setTimeout(boot, 110);
   });
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 40); });
-  else setTimeout(boot, 40);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 50); });
+  else setTimeout(boot, 50);
 
   w.ClarityPillarDeep = {
     open: open,
     wire: wire,
     boot: boot,
     section: "five-pillars-desks",
-    seal: "PILLARS-SECTION-FINAL-20261220"
+    seal: "PILLARS-SECTION-HARD-20261220"
   };
   w.clarityReminderPillarDeep = w.ClarityPillarDeep;
   w.__RP_PILLAR_DEEP__ = VER;
