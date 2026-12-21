@@ -893,7 +893,7 @@
   data-upgrade-isolate="1"
   data-engine="ClaritySeerahDesk"
   data-wire="ClaritySeerahDesk"
-  data-build-seal="SEERAH-DESK-CALM-20261221"
+  data-build-seal="SEERAH-DESK-MIRROR-20261221"
   data-gov-clause="GOV-ENG-OWN-1"
   data-pill-registry="sd-tabs,spark-next,seerah-next,seerah-expand,seerah-online,prophet-next,char-next,capture,tree,mirror"
   data-arch-level="1"
@@ -1132,7 +1132,7 @@
     <a id="sm-link" href="https://sunnah.com" target="_blank" rel="noopener" class="btn-soft" style="display:inline-flex;align-items:center;text-decoration:none">Open source</a>
   </div>
   <div class="path-prog" style="margin-top:.65rem"><div class="fill" id="sm-prog-fill" style="width:0%"></div></div>
-  <p style="font-size:.78rem;color:var(--text-muted);margin-top:.35rem" id="sm-progress-text">0 / 7 steps on this device</p>
+  <p style="font-size:.78rem;color:var(--text-muted);margin-top:.35rem" id="sm-progress-text"><span id="sm-progress">0 / 7 steps on this device</span></p>
 </div></div>
   </div>
 
@@ -2318,13 +2318,13 @@
 
 <script id="rm-seerah-desk-wire-v1">
 /*! Seerah desk CALM · self-contained banks + tabs + YT folds · educational only — not a fatwa
- * BUILD_SEAL SEERAH-DESK-CALM-20261221
+ * BUILD_SEAL SEERAH-DESK-MIRROR-20261221
  * Gaps fixed: Peak skipped under shell; Loading… stuck; panels depend on Peak; YT about:blank
  */
 (function(w,d){
   "use strict";
-  if (w.__RM_SEERAH_DESK_WIRE_V1__ === "SEERAH-DESK-CALM-20261221") return;
-  w.__RM_SEERAH_DESK_WIRE_V1__ = "SEERAH-DESK-CALM-20261221";
+  if (w.__RM_SEERAH_DESK_WIRE_V1__ === "SEERAH-DESK-MIRROR-20261221") return;
+  w.__RM_SEERAH_DESK_WIRE_V1__ = "SEERAH-DESK-MIRROR-20261221";
 
   var KEY = "clarity_seerah_desk_tab_v1";
   var TABS = ["spark","deep","timeline","lineage","stories","character","capture","tree","mirror"];
@@ -2435,8 +2435,12 @@
       if (name === "stories") paintStory();
       if (name === "timeline" && w.ClaritySeerahTimeline && w.ClaritySeerahTimeline.boot)
         w.ClaritySeerahTimeline.boot();
-      if (name === "mirror" && w.ClaritySeerahMirror && w.ClaritySeerahMirror.boot)
-        w.ClaritySeerahMirror.boot();
+      if (name === "mirror") {
+        try {
+          if (w.ClaritySeerahMirror && w.ClaritySeerahMirror.boot) w.ClaritySeerahMirror.boot();
+          else if (w.ClaritySeerahMirror && w.ClaritySeerahMirror.paint) w.ClaritySeerahMirror.paint();
+        } catch (eM) {}
+      }
       /* Prefer Peak if it loaded later */
       var p = peak();
       if (name === "character" && p && p.paintChar) p.paintChar(p.st && p.st.char || 0);
@@ -2501,7 +2505,7 @@
     var r = root();
     if (!r) return;
     r.setAttribute("data-wire-live", "1");
-    r.setAttribute("data-build-seal", "SEERAH-DESK-CALM-20261221");
+    r.setAttribute("data-build-seal", "SEERAH-DESK-MIRROR-20261221");
     r.setAttribute("data-shell-hands-off", "1");
     r.querySelectorAll(".sd-panel").forEach(function(p){
       p.setAttribute("data-island", "seerah-panel");
@@ -2555,13 +2559,186 @@
 
   w.ClaritySeerahDesk = {
     openTab: openTab, act: act, wire: wire,
-    section: "seerah-desk", seal: "SEERAH-DESK-CALM-20261221", tabs: TABS
+    section: "seerah-desk", seal: "SEERAH-DESK-MIRROR-20261221", tabs: TABS
   };
 })(window, document);
 </script>
 
 
 
+
+
+<script id="rm-seerah-mirror-engine-v1">
+/*! ClaritySeerahMirror · 7-step character walk · educational only — not a fatwa
+ * BUILD_SEAL SEERAH-MIRROR-20261221
+ * Gap: boot called ClaritySeerahMirror which was never defined → Loading…
+ */
+(function(w,d){
+  "use strict";
+  if (w.__RM_SEERAH_MIRROR_ENGINE_V1__ === "SEERAH-MIRROR-20261221") return;
+  w.__RM_SEERAH_MIRROR_ENGINE_V1__ = "SEERAH-MIRROR-20261221";
+
+  var KEY = "clarity_seerah_mirror_v1";
+  var STEPS = [
+    {
+      title: "Truthfulness — al-Amīn",
+      moment: "Before revelation, the people of Makkah trusted him ﷺ with their deposits and called him the Trustworthy. Character prepared the ground for the message.",
+      src: "Seerah theme · educational wording — verify with trusted teachers · not a fatwa",
+      prompt: "Where is my word weaker than my claim? Name one promise to keep this week.",
+      href: "https://sunnah.com"
+    },
+    {
+      title: "Mercy in ordinary moments",
+      moment: "He ﷺ was described as smiling and gentle in private company. Mercy was not reserved for public speeches alone.",
+      src: "Educational seerah pattern · Qur’ān 21:107 as horizon — not a fatwa",
+      prompt: "Who near me needs a softer tone today? What will I change in one conversation?",
+      href: "https://quran.com/21/107"
+    },
+    {
+      title: "Patience at Taʾif",
+      moment: "After rejection and harm, he ﷺ turned to Allah with a prayer of need and hope rather than a vow of revenge. Leadership under pain.",
+      src: "Seerah · educational wording — verify details with a teacher",
+      prompt: "What pain am I converting into bitterness? Write one duʿāʾ of hope instead.",
+      href: "https://sunnah.com"
+    },
+    {
+      title: "Courage with reliance",
+      moment: "Courage in the seerah is paired with tawakkul — taking means, then relying on Allah, without theatrical pride.",
+      src: "Educational seerah pattern — not a fatwa",
+      prompt: "Where do I need courage that is quiet and sincere, not loud?",
+      href: "https://sunnah.com"
+    },
+    {
+      title: "Forgiveness at the opening of Makkah",
+      moment: "General amnesty taught that victory is not a license for revenge. He ﷺ elevated the moment with humility.",
+      src: "Seerah · educational wording — verify with teachers",
+      prompt: "What small slight can I release today for Allah’s sake?",
+      href: "https://sunnah.com"
+    },
+    {
+      title: "Consistency over bursts",
+      moment: "Beloved deeds are those done regularly even if small. The prophetic path trains steady obedience, not short emotional spikes.",
+      src: "Ṣaḥīḥ reports on consistent deeds · educational reminder — verify on Sunnah.com",
+      prompt: "What one small deed will I protect daily for the next seven days?",
+      href: "https://sunnah.com/bukhari:6464"
+    },
+    {
+      title: "Brotherhood and justice",
+      moment: "The farewell teachings stressed the sanctity of blood, property, and honour, and equality of origin in piety — not lineage pride.",
+      src: "Farewell sermon themes · educational summary — not a fatwa · verify with scholars",
+      prompt: "Have I wronged someone’s honour or right? What repair step can I take?",
+      href: "https://sunnah.com"
+    }
+  ];
+
+  function state(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) return JSON.parse(raw);
+    } catch(e){}
+    return { step: 0, done: {} };
+  }
+  function save(st){
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){}
+  }
+
+  function paint(){
+    var st = state();
+    if (st.step < 0) st.step = 0;
+    if (st.step >= STEPS.length) st.step = STEPS.length - 1;
+    var s = STEPS[st.step];
+    var label = d.getElementById("sm-step-label");
+    var title = d.getElementById("sm-title");
+    var moment = d.getElementById("sm-moment");
+    var src = d.getElementById("sm-src");
+    var prompt = d.getElementById("sm-prompt");
+    var link = d.getElementById("sm-link");
+    var prog = d.getElementById("sm-progress");
+    if (label) label.textContent = "Step " + (st.step + 1) + " of " + STEPS.length;
+    if (title) title.textContent = s.title;
+    if (moment) moment.textContent = s.moment;
+    if (src) src.textContent = s.src;
+    if (prompt) prompt.textContent = s.prompt;
+    if (link && s.href) link.setAttribute("href", s.href);
+    var doneCount = 0;
+    for (var k in st.done) if (st.done[k]) doneCount++;
+    if (prog) prog.textContent = doneCount + " / " + STEPS.length + " steps on this device";
+    else {
+      /* inject progress line if missing */
+      var body = d.getElementById("seerah-mirror-body");
+      if (body && !d.getElementById("sm-progress")) {
+        var p = d.createElement("p");
+        p.id = "sm-progress";
+        p.className = "rp-meta";
+        p.style.marginTop = "0.45rem";
+        p.textContent = doneCount + " / " + STEPS.length + " steps on this device";
+        body.appendChild(p);
+      } else if (d.getElementById("sm-progress")) {
+        d.getElementById("sm-progress").textContent = doneCount + " / " + STEPS.length + " steps on this device";
+      }
+    }
+    save(st);
+  }
+
+  function next(){
+    var st = state();
+    st.step = (st.step + 1) % STEPS.length;
+    save(st);
+    paint();
+  }
+  function done(){
+    var st = state();
+    st.done[String(st.step)] = true;
+    save(st);
+    paint();
+    next();
+  }
+  function note(){
+    try {
+      var st = state();
+      var s = STEPS[st.step];
+      var text = "Seerah Mirror · " + s.title + "
+" + s.prompt + "
+(Educational only — not a fatwa)";
+      if (w.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      }
+      var status = d.getElementById("sd-status");
+      if (status) status.textContent = "Mirror note copied · paste in Notes · educational only";
+    } catch(e){}
+  }
+
+  function boot(){
+    paint();
+  }
+
+  w.ClaritySeerahMirror = { boot: boot, paint: paint, next: next, done: done, note: note, steps: STEPS };
+  w.claritySeerahMirrorNext = next;
+  w.claritySeerahMirrorDone = done;
+  w.claritySeerahMirrorNote = note;
+
+  function onMount(ev){
+    var t=""; try{ t=String((ev.detail&&ev.detail.tab)||"").toLowerCase(); }catch(e){}
+    if (t && t !== "reminder") return;
+    setTimeout(boot, 100);
+  }
+  d.addEventListener("clarity:tab-mounted", onMount);
+  w.addEventListener("clarity:tab-mounted", onMount);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(boot, 50); });
+  else setTimeout(boot, 50);
+
+  /* Also boot when Seerah desk opens mirror tab */
+  try {
+    var prev = w.ClaritySeerahDesk && w.ClaritySeerahDesk.openTab;
+    if (prev) {
+      w.ClaritySeerahDesk.openTab = function(name){
+        prev(name);
+        if (name === "mirror") setTimeout(boot, 30);
+      };
+    }
+  } catch(e){}
+})(window, document);
+</script>
 
 <script id="reminder-seerah-port-boot">
 /*! Seerah mirror boot · desk panel · educational only — not a fatwa */
