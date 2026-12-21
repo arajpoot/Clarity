@@ -718,7 +718,7 @@
   data-upgrade-isolate="1"
   data-engine="ClarityReminderPeakR3"
   data-wire="ClarityVerseSection"
-  data-build-seal="VERSE-SECTION-PILLARS-PARITY-20261220"
+  data-build-seal="VERSE-HARD-VERIFY-20261220"
   data-pill-registry="verse-select,verse-next,verse-fetch,lib[data-ref],quran-link"
   data-gov-clause="GOV-ENG-OWN-1"
   data-arch-level="1"
@@ -1654,7 +1654,7 @@
 <script src="/companion/assets/companion-reminder-tab-engines-subset.js?v=20261220L1" defer data-tab-owned="reminder" data-extracted-from="rm-tab-engines-subset-v1"></script>
 
 <script src="/companion/assets/companion-asma-shell-v1.js?v=20261220ASMA-SECTION-FINAL" defer data-tab-owned="reminder" data-asma-owner="shell"></script>
-<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261220VERSE-PARITY" defer data-tab-owned="reminder" data-extracted-from="companion-reminder-peak-r3-inline"></script>
+<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261220VERSE-HARD" defer data-tab-owned="reminder" data-extracted-from="companion-reminder-peak-r3-inline"></script>
 
 <script src="/companion/assets/companion-reminder-fetch-guard.js?v=20261220L2" defer data-tab-owned="reminder" data-extracted-from="companion-reminder-fetch-guard-inline"></script>
 
@@ -1931,11 +1931,12 @@
 
 
 
+
 <script id="rm-verse-section-wire-v1">
-/*! One āyah path · pillars-parity wire · BUILD_SEAL VERSE-SECTION-PILLARS-PARITY-20261220 · not a fatwa */
+/*! One āyah path · HARD verify · BUILD_SEAL VERSE-HARD-VERIFY-20261220 · not a fatwa */
 (function(w,d){
   "use strict";
-  w.__RM_VERSE_SECTION_WIRE_V1__ = "VERSE-SECTION-PILLARS-PARITY-20261220";
+  w.__RM_VERSE_SECTION_WIRE_V1__ = "VERSE-HARD-VERIFY-20261220";
   var last = 0;
   function peak(){ return w.ClarityReminderPeakR3; }
   function act(a){
@@ -1955,11 +1956,22 @@
     } catch (e) {}
     return false;
   }
+  function ensureSelectFilled(){
+    try {
+      var p = peak();
+      if (p && p.buildVerseLib) p.buildVerseLib();
+      var sel = d.getElementById("rp-verse-select");
+      if (sel && sel.options.length < 2 && p && p.buildVerseLib) {
+        sel.removeAttribute("data-built");
+        p.buildVerseLib();
+      }
+    } catch (e) {}
+  }
   function wire(){
     var root = d.getElementById("rp-verse");
     if (!root) return;
     root.setAttribute("data-wire-live", "1");
-    root.setAttribute("data-build-seal", "VERSE-SECTION-PILLARS-PARITY-20261220");
+    root.setAttribute("data-build-seal", "VERSE-HARD-VERIFY-20261220");
     root.setAttribute("data-shell-hands-off", "1");
     root.querySelectorAll("[data-rp='verse-next'],[data-rp='verse-fetch']").forEach(function(btn){
       if (btn.getAttribute("data-verse-wired") === "1") return;
@@ -1972,27 +1984,30 @@
         act(btn.getAttribute("data-rp"));
       }, true);
     });
+    ensureSelectFilled();
     try {
       var p = peak();
-      if (p && p.buildVerseLib) p.buildVerseLib();
       if (p && p.paintVerse) p.paintVerse(p.st && p.st.verse || 0, false);
     } catch (e2) {}
   }
   d.addEventListener("clarity:tab-mounted", function(ev){
     var t=""; try{ t=String((ev.detail&&ev.detail.tab)||"").toLowerCase(); }catch(e){}
     if (t && t !== "reminder") return;
-    setTimeout(wire, 120);
+    setTimeout(wire, 100);
+    setTimeout(ensureSelectFilled, 350);
   });
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(wire, 60); });
-  else setTimeout(wire, 60);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(wire, 50); });
+  else setTimeout(wire, 50);
   w.ClarityVerseSection = {
     wire: wire,
     act: act,
+    ensureSelectFilled: ensureSelectFilled,
     section: "one-ayah-path",
-    seal: "VERSE-SECTION-PILLARS-PARITY-20261220"
+    seal: "VERSE-HARD-VERIFY-20261220"
   };
 })(window, document);
 </script>
+
 
 
 
