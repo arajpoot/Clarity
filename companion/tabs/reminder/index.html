@@ -2323,8 +2323,7 @@
  */
 (function(w,d){
   "use strict";
-  if (w.__RM_SEERAH_DESK_WIRE_V1__ === "SEERAH-DESK-MIRROR-20261221") return;
-  w.__RM_SEERAH_DESK_WIRE_V1__ = "SEERAH-DESK-MIRROR-20261221";
+  w.__RM_SEERAH_DESK_WIRE_V1__ = "SEERAH-DESK-MIRROR-20261221"; /* re-entry ok under shell asset */
 
   var KEY = "clarity_seerah_desk_tab_v1";
   var TABS = ["spark","deep","timeline","lineage","stories","character","capture","tree","mirror"];
@@ -2757,6 +2756,33 @@
   });
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(bootMirror, 120); });
   else setTimeout(bootMirror, 120);
+})(window, document);
+</script>
+
+
+<script id="rm-seerah-desk-asset-loader">
+/*! Load seerah desk asset when opened under shell · educational only — not a fatwa */
+(function(w,d){
+  "use strict";
+  var SRC = "/companion/assets/companion-seerah-desk-v1.js?v=20261221ASSET1";
+  function load(){
+    if (w.ClaritySeerahDesk && w.ClaritySeerahDesk.openTab) {
+      try { if (w.ClaritySeerahDesk.wire) w.ClaritySeerahDesk.wire(); } catch(e){}
+      return;
+    }
+    if (d.querySelector('script[src*="companion-seerah-desk-v1.js"]')) return;
+    var s = d.createElement("script");
+    s.src = SRC;
+    s.async = true;
+    d.head.appendChild(s);
+  }
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=""; try{ t=String((ev.detail&&ev.detail.tab)||"").toLowerCase(); }catch(e){}
+    if (t && t !== "reminder") return;
+    setTimeout(load, 20);
+    setTimeout(load, 400);
+  });
+  setTimeout(load, 0);
 })(window, document);
 </script>
 
