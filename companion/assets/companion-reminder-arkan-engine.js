@@ -1,7 +1,7 @@
-/*! companion-reminder-arkan-engine.js · BUILD_SEAL PILLARS-HARD · educational only — not a fatwa */
+/*! companion-reminder-arkan-engine.js · BUILD_SEAL PILLARS-DEED-CALM · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  var VER = "20261220PILLARS-HARD";
+  var VER = "20261220PILLARS-DEED";
   var KEY = "clarity_rp_arkan_v1";
   var bank = {
     version: 1,
@@ -33,6 +33,8 @@
       if (w.localStorage) localStorage.setItem(KEY, JSON.stringify(bank));
     } catch (e) {}
   }
+
+  /** One open card only — clear all is-open/hidden/display first */
   function openPillar(name) {
     var root = $("rp-arkan-islam");
     if (!root) return;
@@ -41,12 +43,13 @@
     bank.last = name;
     bank.opened[name] = (bank.opened[name] || 0) + 1;
     saveBank();
+
     root.querySelectorAll(".pillar-card").forEach(function (card) {
       var on = card.getAttribute("data-pillar-section") === name;
       card.classList.toggle("is-open", on);
       if (on) {
         card.removeAttribute("hidden");
-        card.style.display = "";
+        card.style.removeProperty("display");
       } else {
         card.setAttribute("hidden", "");
         card.style.display = "none";
@@ -59,18 +62,30 @@
     });
     status("Studying · " + name + " · banked on this device");
   }
+
   function wire() {
     var root = $("rp-arkan-islam");
     if (!root) return false;
-    root.setAttribute("data-build-seal", "PILLARS-SECTION-HARD-20261220");
+    root.setAttribute("data-build-seal", "PILLARS-SECTION-DEED-CALM-20261220");
     root.setAttribute("data-wire-live", "1");
+
+    /* NAV ONLY — never treat deed/links/ayah as pillar switches */
     if (root.getAttribute("data-arkan-delegate") !== "1") {
       root.setAttribute("data-arkan-delegate", "1");
       root.addEventListener(
         "click",
         function (ev) {
-          var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-pillar]") : null;
-          if (!btn || !root.contains(btn)) return;
+          var t = ev.target;
+          /* Isolate Today's deed + link pills + ayah blocks from capture chaos */
+          if (t && t.closest) {
+            if (t.closest(".deed, .links, .ayah-block, .body, .ar-name, a[href]")) {
+              /* allow native <a> navigation; do not run openPillar */
+              return;
+            }
+          }
+          var nav = root.querySelector(".arkan-nav");
+          var btn = t && t.closest ? t.closest("button[data-pillar]") : null;
+          if (!btn || !nav || !nav.contains(btn)) return;
           try {
             ev.preventDefault();
             if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
@@ -81,11 +96,29 @@
         true
       );
     }
+
+    /* Soft-stop bubble from link row (belt + suspenders) */
+    if (root.getAttribute("data-arkan-links-quiet") !== "1") {
+      root.setAttribute("data-arkan-links-quiet", "1");
+      root.querySelectorAll(".links, .deed").forEach(function (el) {
+        el.addEventListener(
+          "click",
+          function (ev) {
+            try {
+              if (ev.stopPropagation) ev.stopPropagation();
+            } catch (e1) {}
+          },
+          false
+        );
+      });
+    }
+
     loadBank();
     openPillar(bank.last || "shahadah");
     root.setAttribute("data-arkan-wired", VER);
     return true;
   }
+
   function boot() {
     if (booting) return false;
     booting = true;
@@ -95,6 +128,7 @@
       setTimeout(function () { booting = false; }, 400);
     }
   }
+
   d.addEventListener("clarity:tab-mounted", function (ev) {
     var t = "";
     try {
@@ -112,7 +146,7 @@
     wire: wire,
     boot: boot,
     section: "five-pillars-lived",
-    seal: "PILLARS-SECTION-HARD-20261220"
+    seal: "PILLARS-SECTION-DEED-CALM-20261220"
   };
   w.clarityReminderArkan = w.ClarityArkanIslam;
   w.__RP_ARKAN_ISLAM__ = VER;
