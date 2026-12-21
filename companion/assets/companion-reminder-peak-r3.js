@@ -340,16 +340,25 @@
   }
   function buildVerseLib() {
     var lib = el("rp-verse-lib");
-    if (!lib || !LIVE.length) return;
+    /* LIVE must exist — fall back to VERSE_BANK keys */
+    if (!LIVE.length) {
+      try {
+        LIVE = Object.keys(VERSE_BANK || {});
+      } catch (eL) {}
+    }
+    if (!LIVE.length) return;
+
     try {
-      lib.setAttribute("data-island", "verse-lib");
-      lib.setAttribute("data-engine", "ClarityReminderPeakR3");
-      lib.setAttribute("data-shell-hands-off", "1");
+      if (lib) {
+        lib.setAttribute("data-island", "verse-lib");
+        lib.setAttribute("data-engine", "ClarityReminderPeakR3");
+        lib.setAttribute("data-shell-hands-off", "1");
+      }
     } catch (eM) {}
 
-    /* Choose-verse <select> (fills the empty bar in UI) */
+    /* Choose-verse <select> — always ensure options match LIVE */
     var sel = el("rp-verse-select");
-    if (!sel) {
+    if (!sel && lib && lib.parentNode) {
       var wrap = d.createElement("div");
       wrap.className = "rp-verse-choose";
       wrap.innerHTML =
@@ -358,44 +367,56 @@
       lib.parentNode.insertBefore(wrap, lib);
       sel = el("rp-verse-select");
     }
-    if (sel && sel.getAttribute("data-built") !== "1") {
-      sel.setAttribute("data-built", "1");
-      sel.innerHTML = "";
-      var opt0 = d.createElement("option");
-      opt0.value = "";
-      opt0.textContent = "— Select āyah —";
-      sel.appendChild(opt0);
-      LIVE.forEach(function (ref) {
-        var o = d.createElement("option");
-        o.value = ref;
-        o.textContent = ref;
-        sel.appendChild(o);
-      });
-      sel.addEventListener("change", function (ev) {
-        try {
-          if (ev.stopPropagation) ev.stopPropagation();
-        } catch (e0) {}
-        var ref = sel.value;
-        if (!ref) return;
-        var idx = LIVE.indexOf(ref);
-        if (idx < 0) idx = 0;
-        st.verse = idx;
-        paintVerse(idx, false);
-      });
-      ["pointerdown", "mousedown", "click", "focus"].forEach(function (type) {
-        sel.addEventListener(
-          type,
-          function (ev) {
-            try {
-              if (ev.stopPropagation) ev.stopPropagation();
-            } catch (e1) {}
-          },
-          true
-        );
-      });
+    if (sel) {
+      var needFill = sel.getAttribute("data-built") !== "1" || sel.options.length < LIVE.length;
+      if (needFill) {
+        var keep = sel.value;
+        sel.innerHTML = "";
+        var opt0 = d.createElement("option");
+        opt0.value = "";
+        opt0.textContent = "— Select āyah —";
+        sel.appendChild(opt0);
+        LIVE.forEach(function (ref) {
+          var o = d.createElement("option");
+          o.value = ref;
+          o.textContent = "Qurʾān " + ref;
+          sel.appendChild(o);
+        });
+        sel.setAttribute("data-built", "1");
+        if (keep) {
+          try { sel.value = keep; } catch (eK) {}
+        }
+      }
+      if (!sel.__verseSelBound) {
+        sel.__verseSelBound = true;
+        sel.addEventListener("change", function (ev) {
+          try {
+            if (ev.stopPropagation) ev.stopPropagation();
+          } catch (e0) {}
+          var ref = sel.value;
+          if (!ref) return;
+          var idx = LIVE.indexOf(ref);
+          if (idx < 0) idx = 0;
+          st.verse = idx;
+          paintVerse(idx, false);
+        });
+        ["pointerdown", "mousedown", "click", "focus"].forEach(function (type) {
+          sel.addEventListener(
+            type,
+            function (ev) {
+              try {
+                if (ev.stopPropagation) ev.stopPropagation();
+              } catch (e1) {}
+            },
+            true
+          );
+        });
+      }
     }
 
-    /* CALM: delegated pills inside #rp-verse-lib */
+    if (!lib) return;
+
+    /* CALM: delegated pills */
     if (!lib.__verseLibBound) {
       lib.__verseLibBound = true;
       lib.addEventListener(
