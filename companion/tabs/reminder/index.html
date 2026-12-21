@@ -255,11 +255,18 @@
 </style>
 
 
+
+
+
 <style id="rm-seerah-desk-css">
-/* BUILD_SEAL SEERAH-DESK-MERGED · educational only — not a fatwa */
+/* BUILD_SEAL SEERAH-DESK-FORTIFY · educational only — not a fatwa */
 #rp-seerah-desk[data-section="seerah-desk"] {
   isolation: isolate;
   contain: layout style;
+  position: relative;
+}
+#rp-seerah-desk[data-shell-hands-off="1"] {
+  /* shell must not strip panels */
 }
 #rp-seerah-desk .sd-nav {
   display: flex;
@@ -282,11 +289,15 @@
   border-color: rgba(201, 162, 39, 0.5);
 }
 #rp-seerah-desk .sd-panel[hidden] { display: none !important; }
-#rp-seerah-desk .sd-panel.is-open:not([hidden]) { display: block; }
+#rp-seerah-desk .sd-panel:not(.is-open) { display: none !important; }
+#rp-seerah-desk .sd-panel.is-open:not([hidden]) { display: block !important; }
 #rp-seerah-desk .sd-kicker {
   font-size: 0.78rem;
   opacity: 0.82;
   margin: 0 0 0.55rem;
+}
+#rp-seerah-desk .sd-panel-body {
+  isolation: isolate;
 }
 #rp-seerah-desk .sd-panel-body .cs-plaque-head h2 {
   font-size: 1.05rem;
@@ -295,6 +306,11 @@
   margin-top: 0.75rem;
   font-size: 0.78rem;
   opacity: 0.85;
+}
+#rp-seerah-desk .sd-panel-body .card,
+#rp-seerah-desk .sd-panel-body .cs-plaque {
+  box-shadow: none;
+  margin: 0;
 }
 </style>
 
@@ -869,15 +885,17 @@
 <section class="cs-plaque cs-ladder-g2" id="rp-seerah-desk"
   data-section="seerah-desk"
   data-section-title="Seerah desk · path of the Prophet ﷺ"
-  data-section-num="08–15"
+  data-section-num="08–desk"
+  data-section-name="seerah-desk"
+  data-island="seerah-desk"
   data-tab-owned="reminder"
   data-shell-hands-off="1"
   data-upgrade-isolate="1"
   data-engine="ClaritySeerahDesk"
   data-wire="ClaritySeerahDesk"
-  data-build-seal="SEERAH-DESK-FULL-20261221"
-  data-pill-registry="sd-tabs,spark-next,seerah-expand,seerah-online,char-*,capture,tree,mirror"
+  data-build-seal="SEERAH-DESK-FORTIFY-20261221"
   data-gov-clause="GOV-ENG-OWN-1"
+  data-pill-registry="sd-tabs,spark-next,seerah-next,seerah-expand,seerah-online,prophet-next,char-next,capture,tree,mirror"
   data-arch-level="1"
   data-path-min="seeker"
   data-ladder-step="8"
@@ -886,7 +904,7 @@
   <div class="cs-plaque-head">
     <div>
       <h2 id="rm-h-seerah-desk"><span class="nuros-icon nuros-icon-seerah rp-h-ico" data-ico="1"></span>
-        <span class="rp-sec-num">08–15</span> Seerah desk · path of the Prophet ﷺ</h2>
+        <span class="rp-sec-num">08</span> Seerah desk · path of the Prophet ﷺ</h2>
       <p class="lead">One desk for the prophetic path: spark · deep study · timeline · lineage · stories · character. Walk one tab at a time. Educational only — not a fatwa.</p>
     </div>
   </div>
@@ -2277,85 +2295,130 @@
 </script>
 
 
+
 <script id="rm-seerah-desk-wire-v1">
-/*! Seerah desk · BUILD_SEAL SEERAH-DESK-FULL-20261221 · educational only — not a fatwa */
+/*! Seerah desk FORTIFY · BUILD_SEAL SEERAH-DESK-FORTIFY-20261221 · educational only — not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__RM_SEERAH_DESK_WIRE_V1__) return;
-  w.__RM_SEERAH_DESK_WIRE_V1__ = "SEERAH-DESK-FULL-20261221";
+  if (w.__RM_SEERAH_DESK_WIRE_V1__ === "SEERAH-DESK-FORTIFY-20261221") return;
+  w.__RM_SEERAH_DESK_WIRE_V1__ = "SEERAH-DESK-FORTIFY-20261221";
   var KEY = "clarity_seerah_desk_tab_v1";
+  var TABS = ["spark","deep","timeline","lineage","stories","character","capture","tree","mirror"];
+  var LABELS = {
+    spark:"Spark", deep:"Deep learning", timeline:"Timeline", lineage:"Lineage",
+    stories:"Stories", character:"Character", capture:"Capture", tree:"Family tree", mirror:"Mirror walk"
+  };
   var last = 0;
 
+  function root(){ return d.getElementById("rp-seerah-desk"); }
+  function peak(){ return w.ClarityReminderPeakR3; }
   function status(msg){
     var el = d.getElementById("sd-status");
     if (el) el.textContent = msg || "";
   }
 
+  function markPanels(){
+    var r = root();
+    if (!r) return;
+    r.setAttribute("data-wire-live", "1");
+    r.setAttribute("data-build-seal", "SEERAH-DESK-FORTIFY-20261221");
+    r.setAttribute("data-shell-hands-off", "1");
+    r.querySelectorAll(".sd-panel").forEach(function(p){
+      p.setAttribute("data-island", "seerah-panel");
+      p.setAttribute("data-tab-owned", "reminder");
+      p.setAttribute("data-shell-hands-off", "1");
+    });
+  }
+
   function openTab(name){
-    var root = d.getElementById("rp-seerah-desk");
-    if (!root) return;
-    var ok = ["spark","deep","timeline","lineage","stories","character","capture","tree","mirror"];
-    if (ok.indexOf(name) < 0) name = "spark";
+    var r = root();
+    if (!r) return;
+    if (TABS.indexOf(name) < 0) name = "spark";
     try { localStorage.setItem(KEY, name); } catch(e){}
-    root.querySelectorAll(".sd-panel").forEach(function(p){
+    r.querySelectorAll(".sd-panel").forEach(function(p){
       var on = p.getAttribute("data-sd-panel") === name;
       p.classList.toggle("is-open", on);
-      if (on) { p.removeAttribute("hidden"); p.style.removeProperty("display"); }
-      else { p.setAttribute("hidden",""); p.style.display = "none"; }
+      if (on) {
+        p.removeAttribute("hidden");
+        p.style.removeProperty("display");
+      } else {
+        p.setAttribute("hidden", "");
+        p.style.setProperty("display", "none", "important");
+      }
     });
-    root.querySelectorAll(".sd-nav button[data-sd]").forEach(function(b){
+    r.querySelectorAll(".sd-nav button[data-sd]").forEach(function(b){
       var on = b.getAttribute("data-sd") === name;
       b.setAttribute("aria-selected", on ? "true" : "false");
       b.classList.toggle("is-on", on);
     });
-    var labels = {spark:"Spark",deep:"Deep learning",timeline:"Timeline",lineage:"Lineage",stories:"Stories",character:"Character",capture:"Capture",tree:"Family tree",mirror:"Mirror walk"};
-    status("Seerah desk · " + (labels[name]||name) + " · educational only");
-    /* nudge engines that paint into panel */
+    status("Seerah desk · " + (LABELS[name] || name) + " · educational only");
     try {
-      var p = w.ClarityReminderPeakR3;
-      if (name === "spark" && p && p.handleAction) { /* leave current spark */ }
+      var p = peak();
       if (name === "timeline" && w.ClaritySeerahTimeline && w.ClaritySeerahTimeline.boot)
         w.ClaritySeerahTimeline.boot();
-      if (name === "character" && p && p.paintChar) p.paintChar(p.st && p.st.char || 0);
-      if (name === "mirror" && w.ClaritySeerahMirror && w.ClaritySeerahMirror.boot) w.ClaritySeerahMirror.boot();
+      if (name === "character" && p && p.paintChar)
+        p.paintChar(p.st && p.st.char || 0);
+      if (name === "mirror" && w.ClaritySeerahMirror && w.ClaritySeerahMirror.boot)
+        w.ClaritySeerahMirror.boot();
+      if (name === "spark" && p && p.handleAction) { /* keep current */ }
     } catch(e2){}
   }
 
   function act(a){
+    a = String(a || "");
     var now = Date.now();
     if (now - last < 280) return true;
     last = now;
     try {
-      var p = w.ClarityReminderPeakR3;
-      if (!p) return false;
-      if (a === "spark-next" && p.handleAction) { p.handleAction("spark-next"); return true; }
-      if (a === "char-next" && p.handleAction) { p.handleAction("char-next"); return true; }
-      if (p.handleAction) { p.handleAction(a); return true; }
+      var p = peak();
+      if (a === "spark-next" && p && p.handleAction) { p.handleAction("spark-next"); return true; }
+      if (a === "char-next" && p && p.handleAction) { p.handleAction("char-next"); return true; }
+      if (a === "prophet-next" && p && p.handleAction) { p.handleAction("prophet-next"); return true; }
+      if (a === "seerah-next" && p && p.handleAction) { p.handleAction("seerah-next"); return true; }
+      if (a === "seerah-expand") {
+        try {
+          root().querySelectorAll(".sd-panel.is-open details").forEach(function(det){ det.open = true; });
+        } catch(e){}
+        return true;
+      }
+      if (a === "seerah-online") {
+        try { w.open("https://sunnah.com", "_blank", "noopener"); } catch(e){}
+        return true;
+      }
+      if (p && p.handleAction) { p.handleAction(a); return true; }
     } catch(e){}
     return false;
   }
 
   function wire(){
-    var root = d.getElementById("rp-seerah-desk");
-    if (!root) return;
-    root.setAttribute("data-wire-live","1");
-    if (root.getAttribute("data-sd-delegate") !== "1") {
-      root.setAttribute("data-sd-delegate","1");
-      root.addEventListener("click", function(ev){
+    var r = root();
+    if (!r) return;
+    markPanels();
+    if (r.getAttribute("data-sd-delegate") !== "1") {
+      r.setAttribute("data-sd-delegate", "1");
+      r.addEventListener("click", function(ev){
         var t = ev.target;
         if (!t || !t.closest) return;
-        if (t.closest("a[href], select, details, summary")) return;
+        if (t.closest("a[href], select, details, summary, input, textarea, button.btn, button.btn-soft")) {
+          /* allow native + mirror buttons; still stop shell steal on data-rp */
+        }
         var tab = t.closest("button[data-sd]");
-        if (tab && root.querySelector(".sd-nav") && root.querySelector(".sd-nav").contains(tab)) {
-          try { ev.preventDefault(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); } catch(e){}
+        if (tab && r.querySelector(".sd-nav") && r.querySelector(".sd-nav").contains(tab)) {
+          try {
+            ev.preventDefault();
+            if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+          } catch(e){}
           openTab(tab.getAttribute("data-sd"));
           return;
         }
         var btn = t.closest("[data-rp]");
-        if (!btn || !root.contains(btn)) return;
+        if (!btn || !r.contains(btn)) return;
         var a = btn.getAttribute("data-rp");
         if (!a) return;
-        try { ev.preventDefault(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); } catch(e){}
+        try {
+          ev.preventDefault();
+          if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+        } catch(e){}
         act(a);
       }, true);
     }
@@ -2365,16 +2428,25 @@
   }
 
   d.addEventListener("clarity:tab-mounted", function(ev){
-    var t=""; try{ t=String((ev.detail&&ev.detail.tab)||"").toLowerCase(); }catch(e){}
+    var t = "";
+    try { t = String((ev.detail && ev.detail.tab) || "").toLowerCase(); } catch(e){}
     if (t && t !== "reminder") return;
-    setTimeout(wire, 130);
+    setTimeout(wire, 120);
   });
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(wire, 70); });
-  else setTimeout(wire, 70);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(wire, 60); });
+  else setTimeout(wire, 60);
 
-  w.ClaritySeerahDesk = { openTab: openTab, act: act, wire: wire, seal: "SEERAH-DESK-FULL-20261221" };
+  w.ClaritySeerahDesk = {
+    openTab: openTab,
+    act: act,
+    wire: wire,
+    section: "seerah-desk",
+    seal: "SEERAH-DESK-FORTIFY-20261221",
+    tabs: TABS
+  };
 })(window, document);
 </script>
+
 
 
 <script id="reminder-seerah-port-boot">
