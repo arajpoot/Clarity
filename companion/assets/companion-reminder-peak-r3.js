@@ -154,11 +154,87 @@
   }
   function paintPName(i) {
     if (!PNAMES.length) return;
-    st.pname = ((i % PNAMES.length) + PNAMES.length) % PNAMES.length;
-    var n = PNAMES[st.pname];
-    text("rp-pname-ar", n.ar);
-    text("rp-pname-en", n.en);
-    text("rp-pname-note", n.meaning || "");
+    if (w.__PNAME_PAINTING__) return;
+    w.__PNAME_PAINTING__ = true;
+    try {
+      st.pname = ((i % PNAMES.length) + PNAMES.length) % PNAMES.length;
+      var n = PNAMES[st.pname];
+      text("rp-pname-ar", n.ar || "");
+      text("rp-pname-en", n.en || "");
+      text("rp-pname-note", n.meaning || "");
+      text("rp-pname-status", "Name " + (st.pname + 1) + " / " + PNAMES.length + " · educational only");
+      var sel = el("rp-pname-select");
+      if (sel) {
+        try { sel.value = String(st.pname); } catch (eS) {}
+      }
+      var lib = el("rp-pname-lib");
+      if (lib) {
+        lib.querySelectorAll("button[data-pname]").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-pname") === String(st.pname));
+        });
+      }
+    } finally {
+      setTimeout(function () { try { w.__PNAME_PAINTING__ = false; } catch (e) {} }, 0);
+    }
+  }
+  function buildPNameLib() {
+    if (!PNAMES.length) return;
+    var sel = el("rp-pname-select");
+    if (sel) {
+      var need = sel.getAttribute("data-built") !== "1" || sel.options.length < PNAMES.length;
+      if (need) {
+        sel.innerHTML = "";
+        var opt0 = d.createElement("option");
+        opt0.value = "";
+        opt0.textContent = "— Select name —";
+        sel.appendChild(opt0);
+        PNAMES.forEach(function (n, idx) {
+          var o = d.createElement("option");
+          o.value = String(idx);
+          o.textContent = (n.en || n.ar || ("Name " + (idx + 1)));
+          sel.appendChild(o);
+        });
+        sel.setAttribute("data-built", "1");
+      }
+      if (!sel.__pnameSelBound) {
+        sel.__pnameSelBound = true;
+        sel.addEventListener("change", function (ev) {
+          try { if (ev.stopPropagation) ev.stopPropagation(); } catch (e0) {}
+          var v = sel.value;
+          if (v === "") return;
+          paintPName(parseInt(v, 10) || 0);
+        });
+        ["pointerdown", "mousedown", "click"].forEach(function (type) {
+          sel.addEventListener(type, function (ev) {
+            try { if (ev.stopPropagation) ev.stopPropagation(); } catch (e1) {}
+          }, true);
+        });
+      }
+    }
+    var lib = el("rp-pname-lib");
+    if (!lib) return;
+    if (!lib.__pnameLibBound) {
+      lib.__pnameLibBound = true;
+      lib.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("button[data-pname]") : null;
+        if (!b || !lib.contains(b)) return;
+        try {
+          e.preventDefault();
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        } catch (e0) {}
+        paintPName(parseInt(b.getAttribute("data-pname"), 10) || 0);
+      }, true);
+    }
+    if (lib.getAttribute("data-built") === "1" && lib.querySelectorAll("button[data-pname]").length === PNAMES.length) return;
+    lib.setAttribute("data-built", "1");
+    lib.textContent = "";
+    PNAMES.forEach(function (n, idx) {
+      var b = d.createElement("button");
+      b.type = "button";
+      b.textContent = n.en || n.ar || String(idx + 1);
+      b.setAttribute("data-pname", String(idx));
+      lib.appendChild(b);
+    });
   }
   function paintTf(i) {
     if (!TF.length) return;
@@ -528,6 +604,7 @@
     else if (a === "spark-next") paintSpark(st.spark + 1);
     else if (a === "char-next") paintChar(st.char + 1);
     else if (a === "pname-next") paintPName(st.pname + 1);
+    else if (a === "pname-prev") paintPName(st.pname - 1);
     else if (a === "verse-next") paintVerse(st.verse + 1, false);
     else if (a === "verse-fetch") paintVerse(st.verse, true);
     else if (a === "tf-next") paintTf(st.tf + 1);
@@ -588,6 +665,8 @@
     banks: B,
     handleAction: handleAction,
     paintVerse: paintVerse,
+    paintPName: paintPName,
+    buildPNameLib: buildPNameLib,
     paintSam: paintSam,
     buildSamLib: buildSamLib,
     buildVerseLib: buildVerseLib,

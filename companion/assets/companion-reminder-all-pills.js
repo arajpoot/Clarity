@@ -12,7 +12,10 @@
       d.getElementById("reminder-main");
   }
 
-  function peakAction(act){
+  function ((String(act||"").indexOf("pname-")===0 && w.ClarityPNameSection && w.ClarityPNameSection.act(act)) || peakAction(act)){
+    if (String(act||"").indexOf("verse-")===0 && w.ClarityVerseSection) {
+      try { return w.ClarityVerseSection.act(act); } catch(e) {}
+    }
     try {
       if (w.ClarityReminderPeakR3 && typeof w.ClarityReminderPeakR3.handleAction === "function") {
         w.ClarityReminderPeakR3.handleAction(act);
@@ -102,7 +105,7 @@
     ev.preventDefault();
     /* do not stopPropagation so other tab engines can observe if needed */
 
-    if (peakAction(act)) return;
+    if (((String(act||"").indexOf("pname-")===0 && w.ClarityPNameSection && w.ClarityPNameSection.act(act)) || peakAction(act))) return;
     fallback(act, b);
   }
 
