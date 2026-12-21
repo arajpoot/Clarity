@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-campus-calm-target="1" data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-CAMPUS-CALM-GAPS-20261221" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-campus-calm-target="1" data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-REMINDER-PAINT-20261221" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <!-- §C1 ISLANDS SAFE1 · tags + isolation only · NO contain on fixed chrome · NO MO loop
   Owner engines preserved · educational only — not a fatwa
@@ -1479,6 +1479,61 @@ a:focus-visible, button:focus-visible {
 </style>
 
 <script src="/companion/assets/companion-campus-calm-v1.js?v=20261221CALM" defer></script>
+
+<style id="cs-mount-paint-contrast-v1">
+/*! #cs-mount contrast fix · night/dark ink · GOV-SEM-TOPO · educational only — not a fatwa
+ * Root cause: day/light --cs-ink (#1a2e24) applied on dark shell surface → "empty" Reminder.
+ */
+#cs-mount,
+#cs-mount[data-core-shell="mount"],
+#cs-mount [data-cs-mounted] {
+  color: var(--cs-ink, #e8f0ea);
+}
+/* Default / night / auto-dark: light ink on dark surfaces */
+html:not([data-theme="light"]):not([data-theme="day"]):not([data-color-mode="day"]) #cs-mount,
+body:not(.day):not(.light) #cs-mount,
+html[data-theme="night"] #cs-mount,
+html[data-theme="dark"] #cs-mount,
+html[data-color-mode="night"] #cs-mount,
+html[data-color-mode="dark"] #cs-mount {
+  --cs-ink: #e8f0ea;
+  --cs-ink-muted: #c5d4cb;
+  --cs-ink-dim: #a8b5ad;
+  --cs-title: #e6c35c;
+  --cs-title-bright: #f0d78a;
+  --cs-surface-0: #0b1f1a;
+  --cs-surface-1: #0f2a22;
+  color: #e8f0ea;
+}
+html:not([data-theme="light"]):not([data-theme="day"]):not([data-color-mode="day"]) #cs-mount h1,
+html:not([data-theme="light"]):not([data-theme="day"]):not([data-color-mode="day"]) #cs-mount h2,
+html:not([data-theme="light"]):not([data-theme="day"]):not([data-color-mode="day"]) #cs-mount h3,
+body:not(.day):not(.light) #cs-mount h1,
+body:not(.day):not(.light) #cs-mount h2,
+body:not(.day):not(.light) #cs-mount h3 {
+  color: var(--cs-title, #e6c35c) !important;
+}
+html:not([data-theme="light"]):not([data-theme="day"]):not([data-color-mode="day"]) #cs-mount .lead,
+html:not([data-theme="light"]):not([data-theme="day"]):not([data-color-mode="day"]) #cs-mount p,
+body:not(.day):not(.light) #cs-mount .lead,
+body:not(.day):not(.light) #cs-mount p {
+  color: var(--cs-ink-muted, #c5d4cb);
+}
+/* Ensure mounted reminder is not collapsed to zero paint */
+#cs-mount [data-cs-mounted="reminder"],
+#cs-mount #rp-root,
+#cs-mount #reminder-main {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 12rem;
+  color: inherit;
+}
+#cs-mount .cs-mount-status:only-child {
+  color: var(--cs-ink-muted, #c5d4cb);
+}
+</style>
+
 </head>
 
 <script>
@@ -2279,5 +2334,70 @@ a:focus-visible, button:focus-visible {
   companion-shell-core seals permanent chrome via manifest + audit (rail stays light-DOM for fixed layout).
   Educational only — not a fatwa
 -->
+
+<script id="cs-mount-paint-guard-v1">
+/*! Mount paint guard · re-assert contrast + non-empty reminder · educational only — not a fatwa */
+(function(w,d){
+  "use strict";
+  if (w.__CS_MOUNT_PAINT_GUARD_V1__ === "20261221") return;
+  w.__CS_MOUNT_PAINT_GUARD_V1__ = "20261221";
+
+  function isDark(){
+    try {
+      var t = (d.documentElement.getAttribute("data-theme") || d.documentElement.getAttribute("data-color-mode") || "").toLowerCase();
+      if (t === "light" || t === "day") return false;
+      if (t === "night" || t === "dark") return true;
+      if (d.body && (d.body.classList.contains("day") || d.body.classList.contains("light"))) return false;
+    } catch(e) {}
+    return true; /* companion default campus night */
+  }
+
+  function assertContrast(){
+    var mount = d.getElementById("cs-mount");
+    if (!mount) return;
+    if (isDark()) {
+      mount.style.setProperty("--cs-ink", "#e8f0ea");
+      mount.style.setProperty("--cs-ink-muted", "#c5d4cb");
+      mount.style.setProperty("--cs-title", "#e6c35c");
+      mount.style.setProperty("--cs-title-bright", "#f0d78a");
+      if (!mount.style.color) mount.style.color = "#e8f0ea";
+    }
+    mount.setAttribute("data-cs-paint", isDark() ? "night" : "day");
+  }
+
+  function assertReminderVisible(){
+    var mount = d.getElementById("cs-mount");
+    if (!mount) return;
+    var tab = "";
+    try {
+      tab = (d.body && d.body.getAttribute("data-active-tab")) || "";
+      if (!tab) tab = new URLSearchParams(location.search).get("tab") || "";
+    } catch(e) {}
+    tab = String(tab || "").toLowerCase();
+    if (tab && tab !== "reminder") return;
+    var root = mount.querySelector("#rp-root, #reminder-main, [data-cs-mounted='reminder']");
+    if (root) {
+      root.style.visibility = "visible";
+      root.style.opacity = "1";
+      root.style.display = "block";
+    }
+  }
+
+  function run(){
+    assertContrast();
+    assertReminderVisible();
+  }
+
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", run);
+  else run();
+  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(run, 30); setTimeout(run, 200); });
+  w.addEventListener("clarity:tab-mounted", function(){ setTimeout(run, 30); });
+  /* theme toggles */
+  try {
+    new MutationObserver(run).observe(d.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-color-mode", "class"] });
+  } catch(e) {}
+})(window, document);
+</script>
+
 </body>
 </html>
