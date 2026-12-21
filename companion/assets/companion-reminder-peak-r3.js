@@ -174,7 +174,7 @@
         });
       }
     } finally {
-      setTimeout(function () { try { w.__PNAME_PAINTING__ = false; } catch (e) {} }, 0);
+      setTimeout(function () { try { w.__PNAME_PAINTING__ = false; } catch (e) {} }, 60);
     }
   }
   function buildPNameLib() {

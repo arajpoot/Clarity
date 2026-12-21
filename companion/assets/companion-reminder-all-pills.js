@@ -1,22 +1,38 @@
-/*! companion-reminder-all-pills.js · extracted from Reminder tab · educational only — not a fatwa */
-/* Source script id: rm-all-pills-direct-v1 · markup remains source of truth in tab HTML */
-/*! Reminder · all data-rp pills direct bind · standalone + shell · not a fatwa */
+/*! companion-reminder-all-pills.js · CALM · BUILD_SEAL PNAME-NOISE-ROOT-20261221 · not a fatwa
+ * Root cause fixed: triple boot + peakBoot + no stopImmediate → double paint with section wires.
+ * Section owners (pname, verse, sam, asma, quran-path) handle their own pills.
+ */
 (function(w,d){
   "use strict";
-  if (w.__RM_ALL_PILLS_DIRECT_V1__) return;
-  w.__RM_ALL_PILLS_DIRECT_V1__ = true;
+  if (w.__RM_ALL_PILLS_DIRECT_V1__ === "CALM-20261221") return;
+  w.__RM_ALL_PILLS_DIRECT_V1__ = "CALM-20261221";
+
+  var OWNED = {
+    "pname-next": 1, "pname-prev": 1,
+    "verse-next": 1, "verse-fetch": 1,
+    "sam-next": 1, "sam-fetch": 1,
+    "name-next": 1, "name-prev": 1, "name-rand": 1
+  };
 
   function root(){
     return d.getElementById("rp-root") ||
-      d.querySelector("[data-tab-owned='reminder']") ||
-      d.getElementById("reminder-main");
+      d.getElementById("reminder-main") ||
+      d.querySelector("article[data-cs-tab-body]") ||
+      d.querySelector('[data-cs-mounted="reminder"]');
   }
 
-  function ((String(act||"").indexOf("pname-")===0 && w.ClarityPNameSection && w.ClarityPNameSection.act(act)) || peakAction(act)){
-    if (String(act||"").indexOf("verse-")===0 && w.ClarityVerseSection) {
-      try { return w.ClarityVerseSection.act(act); } catch(e) {}
-    }
+  function peakAction(act){
+    act = String(act || "");
+    /* Prefer section owners */
     try {
+      if (OWNED[act]) {
+        if (act.indexOf("pname-") === 0 && w.ClarityPNameSection && w.ClarityPNameSection.act)
+          return !!w.ClarityPNameSection.act(act);
+        if ((act.indexOf("verse-") === 0 || act.indexOf("sam-") === 0) && w.ClarityQuranPath && w.ClarityQuranPath.act)
+          return !!w.ClarityQuranPath.act(act);
+        if (act.indexOf("name-") === 0 && (w.ClarityAsmaShell || w.ClarityAsmaEnrich))
+          return true; /* owned — do not double */
+      }
       if (w.ClarityReminderPeakR3 && typeof w.ClarityReminderPeakR3.handleAction === "function") {
         w.ClarityReminderPeakR3.handleAction(act);
         return true;
@@ -25,118 +41,44 @@
     return false;
   }
 
-  function peakBoot(){
-    try {
-      if (w.ClarityReminderPeakR3 && w.ClarityReminderPeakR3.boot) w.ClarityReminderPeakR3.boot();
-      if (w.ClarityReminderCommands && w.ClarityReminderCommands.boot) w.ClarityReminderCommands.boot();
-    } catch (e) {}
-  }
-
-  /* Lightweight fallbacks when peak not ready */
-  function fallback(act, btn){
-    act = String(act || "");
-    /* Commands handled by ClarityReminderCommands */
-    if (act.indexOf("cmd-") === 0) {
-      try {
-        if (w.ClarityReminderCommands && w.ClarityReminderCommands.show) {
-          var st = w.ClarityReminderCommands.st || { i: 0 };
-          if (act === "cmd-next") w.ClarityReminderCommands.show(st.i + 1, true);
-          else if (act === "cmd-prev") w.ClarityReminderCommands.show(st.i - 1, true);
-          else if (act === "cmd-fetch") w.ClarityReminderCommands.show(st.i, true);
-          return true;
-        }
-      } catch (e) {}
-    }
-    /* Dropdown advance helpers */
-    var map = {
-      "verse-next": "rp-verse-lib-dd-sel",
-      "sam-next": "rp-sam-lib-dd-sel",
-      "name-next": null
-    };
-    if (act === "verse-next" || act === "sam-next") {
-      var id = act === "verse-next" ? "rp-verse-lib-dd-sel" : "rp-sam-lib-dd-sel";
-      var sel = d.getElementById(id);
-      if (sel && sel.options && sel.options.length) {
-        var i = sel.selectedIndex;
-        if (i < 0) i = 0;
-        i = Math.min(i + 1, sel.options.length - 1);
-        sel.selectedIndex = i;
-        try { sel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e2) {}
-        return true;
-      }
-    }
-    if (act === "verse-fetch" || act === "sam-fetch") {
-      var sid = act === "verse-fetch" ? "rp-verse-lib-dd-sel" : "rp-sam-lib-dd-sel";
-      var s2 = d.getElementById(sid);
-      if (s2) {
-        try { s2.dispatchEvent(new Event("change", { bubbles: true })); } catch (e3) {}
-        return true;
-      }
-    }
-    /* Seerah expand: open details */
-    if (act === "seerah-expand") {
-      var det = d.querySelector("#rp-seerah details, #rp-seerah-timeline details, details.seerah-expand");
-      if (det) { det.open = true; return true; }
-    }
-    if (act === "seerah-online") {
-      try { w.open("https://sunnah.com", "_blank", "noopener"); return true; } catch (e4) {}
-    }
-    return false;
-  }
-
   function onClick(ev){
     var t = ev.target;
     if (!t || !t.closest) return;
     var r = root();
     if (!r) return;
-
-    /* External links always allowed */
     var a = t.closest("a[href]");
     if (a && r.contains(a)) {
       var href = a.getAttribute("href") || "";
       if (href && href.charAt(0) !== "#" && href.indexOf("javascript:") !== 0) return;
     }
-
     var b = t.closest("[data-rp]");
     if (!b || !r.contains(b)) return;
     var act = b.getAttribute("data-rp");
     if (!act) return;
-
-    ev.preventDefault();
-    /* do not stopPropagation so other tab engines can observe if needed */
-
-    if (((String(act||"").indexOf("pname-")===0 && w.ClarityPNameSection && w.ClarityPNameSection.act(act)) || peakAction(act))) return;
-    fallback(act, b);
+    /* Let capture-phase section wires win; only handle bubble leftovers */
+    if (OWNED[act] && (w.ClarityPNameSection || w.ClarityQuranPath || w.ClarityAsmaShell)) {
+      return;
+    }
+    try {
+      ev.preventDefault();
+      if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      else ev.stopPropagation();
+    } catch (e0) {}
+    peakAction(act);
   }
 
-  function stylePills(r){
-    r = r || root();
-    if (!r) return;
-    r.querySelectorAll(".rp-btn, a.rp-btn, [data-rp]").forEach(function(el){
-      el.classList.add("rm-pill-live");
-      if (el.tagName === "BUTTON" && !el.getAttribute("type")) el.setAttribute("type", "button");
-    });
-  }
-
+  var wired = false;
   function wire(){
     var r = root();
-    if (!r) return false;
-    if (r.getAttribute("data-all-pills") === "1") {
-      stylePills(r);
-      return true;
-    }
-    r.setAttribute("data-all-pills", "1");
+    if (!r || wired) return !!r;
+    wired = true;
     r.addEventListener("click", onClick, false);
-    stylePills(r);
-    peakBoot();
     return true;
   }
 
   function boot(){
     if (wire()) return;
-    setTimeout(wire, 80);
-    setTimeout(wire, 300);
-    setTimeout(wire, 900);
+    setTimeout(wire, 100);
   }
 
   w.ClarityReminderAllPills = { boot: boot, wire: wire, peakAction: peakAction };
@@ -148,8 +90,7 @@
       var t = (ev && ev.detail && ev.detail.tab) || "";
       if (t && String(t).toLowerCase() !== "reminder") return;
     } catch (e) {}
-    var r = root();
-    if (r) r.removeAttribute("data-all-pills");
-    boot();
+    wired = false;
+    setTimeout(wire, 120);
   });
 })(window, document);
