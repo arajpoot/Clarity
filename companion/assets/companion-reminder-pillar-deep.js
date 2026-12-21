@@ -1,7 +1,7 @@
-/*! companion-reminder-pillar-deep.js · BUILD_SEAL PILLARS-HARD · educational only — not a fatwa */
+/*! companion-reminder-pillar-deep.js · BUILD_SEAL PILLARS-DEED-CALM · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  var VER = "20261220PILLARS-HARD";
+  var VER = "20261220PILLARS-DEED";
   var KEY = "clarity_rp_pillar_deep_v1";
   var booting = false;
   function load() {
@@ -32,13 +32,13 @@
       c.classList.toggle("is-open", on);
       if (on) {
         c.removeAttribute("hidden");
-        c.style.display = "";
+        c.style.removeProperty("display");
       } else {
         c.setAttribute("hidden", "");
         c.style.display = "none";
       }
     });
-    root.querySelectorAll("[data-pd]").forEach(function (b) {
+    root.querySelectorAll(".pd-nav button[data-pd]").forEach(function (b) {
       var on = b.getAttribute("data-pd") === name;
       b.setAttribute("aria-selected", on ? "true" : "false");
       b.classList.toggle("is-on", on);
@@ -49,15 +49,22 @@
   function wire() {
     var root = d.getElementById("rp-pillar-deep");
     if (!root) return false;
-    root.setAttribute("data-build-seal", "PILLARS-SECTION-HARD-20261220");
+    root.setAttribute("data-build-seal", "PILLARS-SECTION-DEED-CALM-20261220");
     root.setAttribute("data-wire-live", "1");
     if (root.getAttribute("data-pd-delegate") !== "1") {
       root.setAttribute("data-pd-delegate", "1");
       root.addEventListener(
         "click",
         function (ev) {
-          var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-pd]") : null;
-          if (!btn || !root.contains(btn)) return;
+          var t = ev.target;
+          if (t && t.closest) {
+            if (t.closest(".pd-live, .pd-block, .pd-ayah, a[href], details, summary")) {
+              return; /* desk content + links: native only */
+            }
+          }
+          var nav = root.querySelector(".pd-nav");
+          var btn = t && t.closest ? t.closest("button[data-pd]") : null;
+          if (!btn || !nav || !nav.contains(btn)) return;
           try {
             ev.preventDefault();
             if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
@@ -67,6 +74,14 @@
         },
         true
       );
+    }
+    if (root.getAttribute("data-pd-links-quiet") !== "1") {
+      root.setAttribute("data-pd-links-quiet", "1");
+      root.querySelectorAll(".pd-live, a[href]").forEach(function (el) {
+        el.addEventListener("click", function (ev) {
+          try { if (ev.stopPropagation) ev.stopPropagation(); } catch (e1) {}
+        }, false);
+      });
     }
     open(load().last || "shahadah");
     root.setAttribute("data-pd-wired", VER);
@@ -97,7 +112,7 @@
     wire: wire,
     boot: boot,
     section: "five-pillars-desks",
-    seal: "PILLARS-SECTION-HARD-20261220"
+    seal: "PILLARS-SECTION-DEED-CALM-20261220"
   };
   w.clarityReminderPillarDeep = w.ClarityPillarDeep;
   w.__RP_PILLAR_DEEP__ = VER;
