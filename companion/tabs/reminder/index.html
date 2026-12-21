@@ -127,8 +127,11 @@
 
 
 
+
+
+
 <style id="rm-pillars-section-isolate-css">
-/* BUILD_SEAL PILLARS-HARD · educational only — not a fatwa */
+/* BUILD_SEAL PILLARS-DEED-CALM · Today's deed + link pills isolated */
 #rp-arkan-islam[data-section="five-pillars-lived"],
 #rp-pillar-deep[data-section="five-pillars-desks"] {
   isolation: isolate;
@@ -138,9 +141,20 @@
 #rp-pillar-deep [data-pd-desk][hidden] {
   display: none !important;
 }
-#rp-arkan-islam .pillar-card.is-open,
-#rp-pillar-deep [data-pd-desk].is-open {
+#rp-arkan-islam .pillar-card.is-open:not([hidden]),
+#rp-pillar-deep [data-pd-desk].is-open:not([hidden]) {
   display: block;
+}
+#rp-arkan-islam .deed,
+#rp-arkan-islam .links,
+#rp-pillar-deep .pd-live {
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+}
+#rp-arkan-islam .links a,
+#rp-pillar-deep a[href] {
+  touch-action: manipulation;
 }
 #rp-arkan-islam .arkan-nav button,
 #rp-pillar-deep .pd-nav button {
@@ -262,7 +276,7 @@
   </div>
   <p class="rp-status" id="rp-cmd-status" aria-live="polite"></p>
 </section>
-<section class="cs-plaque cs-ladder-g1" id="rp-arkan-islam" data-section="five-pillars-lived" data-section-title="Five Pillars · lived reminder" data-section-num="03" data-tab-owned="reminder" data-shell-hands-off="1" data-upgrade-isolate="1" data-engine="ClarityArkanIslam" data-wire="ClarityArkanIslam" data-build-seal="PILLARS-SECTION-HARD-20261220" data-pill-registry="shahadah,salah,sawm,zakat,hajj" data-gov-clause="GOV-ENG-OWN-1"
+<section class="cs-plaque cs-ladder-g1" id="rp-arkan-islam" data-section="five-pillars-lived" data-section-title="Five Pillars · lived reminder" data-section-num="03" data-tab-owned="reminder" data-shell-hands-off="1" data-upgrade-isolate="1" data-engine="ClarityArkanIslam" data-wire="ClarityArkanIslam" data-build-seal="PILLARS-SECTION-DEED-CALM-20261220" data-pill-registry="shahadah,salah,sawm,zakat,hajj" data-gov-clause="GOV-ENG-OWN-1"
   data-notes-section="arkan-islam"
   data-upgrade-isolate="1"
   data-arch-level="1"
@@ -311,7 +325,7 @@
     </div>
   </div>
 
-  <div class="pillar-card is-open" id="pillar-salah" data-pillar-section="salah" role="tabpanel" hidden>
+  <div class="pillar-card" id="pillar-salah" data-pillar-section="salah" role="tabpanel" hidden>
     <h3>Ṣalāh · the prayer</h3>
     <p class="ar-name" lang="ar" dir="rtl">الصَّلَاة</p>
     <p class="body">Five daily appointments with Allah — purity, facing the qiblah, standing, bowing, and prostration. The first deed judged on the Day of Resurrection is the prayer. It anchors the day and softens the heart.</p>
@@ -332,7 +346,7 @@
     </div>
   </div>
 
-  <div class="pillar-card is-open" id="pillar-sawm" data-pillar-section="sawm" role="tabpanel" hidden>
+  <div class="pillar-card" id="pillar-sawm" data-pillar-section="sawm" role="tabpanel" hidden>
     <h3>Ṣawm · fasting Ramaḍān</h3>
     <p class="ar-name" lang="ar" dir="rtl">صَوْمُ رَمَضَان</p>
     <p class="body">Abstaining from food, drink, and marital relations from dawn to sunset in Ramaḍān — for Allah alone — trains taqwā. Fasting is a shield; its reward is with Allah without measure.</p>
@@ -353,7 +367,7 @@
     </div>
   </div>
 
-  <div class="pillar-card is-open" id="pillar-zakat" data-pillar-section="zakat" role="tabpanel" hidden>
+  <div class="pillar-card" id="pillar-zakat" data-pillar-section="zakat" role="tabpanel" hidden>
     <h3>Zakāh · purifying wealth</h3>
     <p class="ar-name" lang="ar" dir="rtl">الزَّكَاة</p>
     <p class="body">An obligatory portion of qualifying wealth given to those Allah named — purifying the giver and the gift. It is a right of the poor upon the rich, and a pillar beside prayer in many āyāt.</p>
@@ -374,7 +388,7 @@
     </div>
   </div>
 
-  <div class="pillar-card is-open" id="pillar-hajj" data-pillar-section="hajj" role="tabpanel" hidden>
+  <div class="pillar-card" id="pillar-hajj" data-pillar-section="hajj" role="tabpanel" hidden>
     <h3>Ḥajj · pilgrimage to the House</h3>
     <p class="ar-name" lang="ar" dir="rtl">حَجُّ الْبَيْت</p>
     <p class="body">Once in a lifetime for those who are able — journey to the Sacred House, answering the call of Ibrāhīm عليه السلام. Ḥajj washes sins for the one who completes it with sincerity, as the Prophet ﷺ taught.</p>
@@ -398,7 +412,7 @@
   <p class="arkan-status" id="arkan-status" aria-live="polite"></p>
   <p class="arkan-foot">Content banked on-device for offline reminder. Optional live āyah refresh uses educational APIs when available. Verify rulings with a qualified teacher. Educational only — <strong>not a fatwa</strong>.</p>
 </section>
-<section class="cs-plaque" id="rp-pillar-deep" data-section="five-pillars-desks" data-section-title="Five Pillars · desks of understanding" data-section-num="04" data-tab-owned="reminder" data-shell-hands-off="1" data-upgrade-isolate="1" data-engine="ClarityPillarDeep" data-wire="ClarityPillarDeep" data-build-seal="PILLARS-SECTION-HARD-20261220" data-pill-registry="shahadah,salah,sawm,zakat,hajj" data-gov-clause="GOV-ENG-OWN-1"
+<section class="cs-plaque" id="rp-pillar-deep" data-section="five-pillars-desks" data-section-title="Five Pillars · desks of understanding" data-section-num="04" data-tab-owned="reminder" data-shell-hands-off="1" data-upgrade-isolate="1" data-engine="ClarityPillarDeep" data-wire="ClarityPillarDeep" data-build-seal="PILLARS-SECTION-DEED-CALM-20261220" data-pill-registry="shahadah,salah,sawm,zakat,hajj" data-gov-clause="GOV-ENG-OWN-1"
   data-notes-section="pillar-deep"
   data-upgrade-isolate="1"
   data-arch-level="1"
@@ -458,7 +472,7 @@
   </div>
 
   <!-- SALAH -->
-  <div class="pd-desk is-open" id="pd-salah" data-pd-desk="salah">
+  <div class="pd-desk" id="pd-salah" data-pd-desk="salah">
     <p class="pd-hero-ar" lang="ar" dir="rtl">الصَّلَاة</p>
     <p class="pd-hero-en">Ṣalāh · establishing the prayer</p>
     <div class="pd-block">
@@ -496,7 +510,7 @@
   </div>
 
   <!-- SAWM -->
-  <div class="pd-desk is-open" id="pd-sawm" data-pd-desk="sawm">
+  <div class="pd-desk" id="pd-sawm" data-pd-desk="sawm">
     <p class="pd-hero-ar" lang="ar" dir="rtl">صَوْمُ رَمَضَان</p>
     <p class="pd-hero-en">Ṣawm · fasting Ramaḍān</p>
     <div class="pd-block">
@@ -533,7 +547,7 @@
   </div>
 
   <!-- ZAKAT -->
-  <div class="pd-desk is-open" id="pd-zakat" data-pd-desk="zakat">
+  <div class="pd-desk" id="pd-zakat" data-pd-desk="zakat">
     <p class="pd-hero-ar" lang="ar" dir="rtl">الزَّكَاة</p>
     <p class="pd-hero-en">Zakāh · purifying wealth</p>
     <div class="pd-block">
@@ -571,7 +585,7 @@
   </div>
 
   <!-- HAJJ -->
-  <div class="pd-desk is-open" id="pd-hajj" data-pd-desk="hajj">
+  <div class="pd-desk" id="pd-hajj" data-pd-desk="hajj">
     <p class="pd-hero-ar" lang="ar" dir="rtl">حَجُّ الْبَيْت</p>
     <p class="pd-hero-en">Ḥajj · pilgrimage to the House</p>
     <div class="pd-block">
@@ -1480,7 +1494,7 @@
 
 
 
-<script src="/companion/assets/companion-reminder-arkan-engine.js?v=20261220PILLARS-HARD" defer data-tab-owned="reminder" data-extracted-from="rp-arkan-islam-engine-v1"></script>
+<script src="/companion/assets/companion-reminder-arkan-engine.js?v=20261220PILLARS-DEED" defer data-tab-owned="reminder" data-extracted-from="rp-arkan-islam-engine-v1"></script>
 
 <script src="/companion/assets/companion-reminder-tab-hardener.js?v=20261220L2" defer data-tab-owned="reminder" data-extracted-from="rp-shell-tab-hardener-v2"></script>
 
@@ -1490,7 +1504,7 @@
 
 
 
-<script src="/companion/assets/companion-reminder-pillar-deep.js?v=20261220PILLARS-HARD" defer data-tab-owned="reminder" data-extracted-from="rp-pillar-deep-engine-v1"></script>
+<script src="/companion/assets/companion-reminder-pillar-deep.js?v=20261220PILLARS-DEED" defer data-tab-owned="reminder" data-extracted-from="rp-pillar-deep-engine-v1"></script>
 
 
 
@@ -1924,10 +1938,10 @@
 
 
 <script id="rm-pillars-section-wire-v1">
-/*! Five Pillars · HARD wire · BUILD_SEAL PILLARS-SECTION-HARD-20261220 · not a fatwa */
+/*! Five Pillars · HARD wire · BUILD_SEAL PILLARS-SECTION-DEED-CALM-20261220 · not a fatwa */
 (function(w,d){
   "use strict";
-  w.__RM_PILLARS_SECTION_WIRE_V1__ = "PILLARS-SECTION-HARD-20261220";
+  w.__RM_PILLARS_SECTION_WIRE_V1__ = "PILLARS-SECTION-DEED-CALM-20261220";
   var last = 0;
   function boot(){
     var now = Date.now();
@@ -1945,7 +1959,7 @@
   });
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(boot, 60); });
   else setTimeout(boot, 60);
-  w.ClarityPillarsSection = { boot: boot, seal: "PILLARS-SECTION-HARD-20261220" };
+  w.ClarityPillarsSection = { boot: boot, seal: "PILLARS-SECTION-DEED-CALM-20261220" };
 })(window, document);
 </script>
 
