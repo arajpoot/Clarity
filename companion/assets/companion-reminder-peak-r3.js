@@ -230,6 +230,10 @@
     var c = SAMINA[st.sam];
     function apply(ar, en, stt) {
       text("rp-sam-ref", "Qurʾān " + c.ref + " · educational only");
+      var ssel = el("rp-sam-select");
+      if (ssel && ssel.value !== c.ref) { try { ssel.value = c.ref; } catch (eS) {} }
+      var lib = el("rp-sam-lib");
+      if (lib) lib.querySelectorAll("button[data-ref]").forEach(function(b){ b.classList.toggle("is-on", b.getAttribute("data-ref")===c.ref); });
       text("rp-sam-ar", ar);
       text("rp-sam-en", en);
       var a = el("rp-sam-link");
@@ -250,24 +254,62 @@
   }
   function buildSamLib() {
     var lib = el("rp-sam-lib");
+    if (!SAMINA.length) return;
+    var sel = el("rp-sam-select");
+    if (sel) {
+      var need = sel.getAttribute("data-built") !== "1" || sel.options.length < SAMINA.length;
+      if (need) {
+        sel.innerHTML = "";
+        var opt0 = d.createElement("option");
+        opt0.value = "";
+        opt0.textContent = "— Select report —";
+        sel.appendChild(opt0);
+        SAMINA.forEach(function (c) {
+          var o = d.createElement("option");
+          o.value = c.ref;
+          o.textContent = "Qurʾān " + c.ref;
+          sel.appendChild(o);
+        });
+        sel.setAttribute("data-built", "1");
+      }
+      if (!sel.__samSelBound) {
+        sel.__samSelBound = true;
+        sel.addEventListener("change", function () {
+          var ref = sel.value;
+          if (!ref) return;
+          var idx = 0;
+          for (var i = 0; i < SAMINA.length; i++) if (SAMINA[i].ref === ref) { idx = i; break; }
+          st.sam = idx;
+          paintSam(idx, false);
+        });
+      }
+    }
     if (!lib) return;
-    if (lib.getAttribute("data-built") === "1" && lib.children.length) return;
+    if (!lib.__samLibBound) {
+      lib.__samLibBound = true;
+      lib.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("button[data-ref]") : null;
+        if (!b || !lib.contains(b)) return;
+        try { e.preventDefault(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); } catch (e0) {}
+        var ref = b.getAttribute("data-ref");
+        var idx = 0;
+        for (var i = 0; i < SAMINA.length; i++) if (SAMINA[i].ref === ref) { idx = i; break; }
+        st.sam = idx;
+        paintSam(idx, false);
+      }, true);
+    }
+    if (lib.getAttribute("data-built") === "1" && lib.querySelectorAll("button[data-ref]").length === SAMINA.length) return;
     lib.setAttribute("data-built", "1");
-    lib.innerHTML = "";
-    SAMINA.forEach(function (c, idx) {
+    lib.textContent = "";
+    SAMINA.forEach(function (c) {
       var b = d.createElement("button");
       b.type = "button";
       b.textContent = c.ref;
       b.setAttribute("data-ref", c.ref);
-      b.addEventListener("click", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        st.sam = idx;
-        paintSam(idx, true);
-      });
       lib.appendChild(b);
     });
   }
+
   function paintVerse(i, doFetch) {
     if (!LIVE.length) return Promise.resolve();
     if (w.__VERSE_PAINTING__ && !doFetch) return Promise.resolve();
@@ -546,6 +588,8 @@
     banks: B,
     handleAction: handleAction,
     paintVerse: paintVerse,
+    paintSam: paintSam,
+    buildSamLib: buildSamLib,
     buildVerseLib: buildVerseLib,
     paintName: paintName,
     st: st
