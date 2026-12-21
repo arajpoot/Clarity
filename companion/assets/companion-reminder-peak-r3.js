@@ -292,6 +292,10 @@
           b.classList.toggle("is-on", b.getAttribute("data-ref") === ref);
         });
       }
+      var vsel = el("rp-verse-select");
+      if (vsel && vsel.value !== ref) {
+        try { vsel.value = ref; } catch (eS) {}
+      }
       if (local && local.ar) {
         text("rp-verse-ref", "Qurʾān " + ref + " · on-device library · educational only");
         text("rp-verse-ar", local.ar);
@@ -340,8 +344,58 @@
     try {
       lib.setAttribute("data-island", "verse-lib");
       lib.setAttribute("data-engine", "ClarityReminderPeakR3");
+      lib.setAttribute("data-shell-hands-off", "1");
     } catch (eM) {}
-    /* CALM: one delegated listener for library pills */
+
+    /* Choose-verse <select> (fills the empty bar in UI) */
+    var sel = el("rp-verse-select");
+    if (!sel) {
+      var wrap = d.createElement("div");
+      wrap.className = "rp-verse-choose";
+      wrap.innerHTML =
+        '<label class="rp-verse-choose-label" for="rp-verse-select">Choose verse</label>' +
+        '<select id="rp-verse-select" aria-label="Choose verse from library"></select>';
+      lib.parentNode.insertBefore(wrap, lib);
+      sel = el("rp-verse-select");
+    }
+    if (sel && sel.getAttribute("data-built") !== "1") {
+      sel.setAttribute("data-built", "1");
+      sel.innerHTML = "";
+      var opt0 = d.createElement("option");
+      opt0.value = "";
+      opt0.textContent = "— Select āyah —";
+      sel.appendChild(opt0);
+      LIVE.forEach(function (ref) {
+        var o = d.createElement("option");
+        o.value = ref;
+        o.textContent = ref;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", function (ev) {
+        try {
+          if (ev.stopPropagation) ev.stopPropagation();
+        } catch (e0) {}
+        var ref = sel.value;
+        if (!ref) return;
+        var idx = LIVE.indexOf(ref);
+        if (idx < 0) idx = 0;
+        st.verse = idx;
+        paintVerse(idx, false);
+      });
+      ["pointerdown", "mousedown", "click", "focus"].forEach(function (type) {
+        sel.addEventListener(
+          type,
+          function (ev) {
+            try {
+              if (ev.stopPropagation) ev.stopPropagation();
+            } catch (e1) {}
+          },
+          true
+        );
+      });
+    }
+
+    /* CALM: delegated pills inside #rp-verse-lib */
     if (!lib.__verseLibBound) {
       lib.__verseLibBound = true;
       lib.addEventListener(
@@ -364,7 +418,7 @@
       );
     }
     if (lib.getAttribute("data-built") === "1" && lib.querySelectorAll("button[data-ref]").length === LIVE.length) {
-      return; /* reuse pills */
+      return;
     }
     lib.setAttribute("data-built", "1");
     lib.textContent = "";
@@ -377,6 +431,7 @@
       lib.appendChild(b);
     });
   }
+
   function bindDeepen() {
     var KEY = "clarity_reminder_deepen_v1";
     var ta = el("rp-deepen-ta"), btn = el("rp-deepen-save"), stEl = el("rp-deepen-status");
