@@ -893,7 +893,7 @@
   data-upgrade-isolate="1"
   data-engine="ClaritySeerahDesk"
   data-wire="ClaritySeerahDesk"
-  data-build-seal="SEERAH-DESK-FORTIFY-20261221"
+  data-build-seal="SEERAH-DESK-CALM-20261221"
   data-gov-clause="GOV-ENG-OWN-1"
   data-pill-registry="sd-tabs,spark-next,seerah-next,seerah-expand,seerah-online,prophet-next,char-next,capture,tree,mirror"
   data-arch-level="1"
@@ -920,7 +920,7 @@
     <button type="button" role="tab" data-sd="mirror" aria-selected="false">⑨ Mirror walk</button>
   </div>
 
-  <div class="sd-panel is-open" id="sd-panel-spark" data-sd-panel="spark" role="tabpanel" >
+  <div class="sd-panel is-open" id="sd-panel-spark" data-sd-panel="spark" role="tabpanel">
     <p class="sd-kicker">Prophetic spark · ḥadīth · educational only — not a fatwa</p>
     <div class="sd-panel-body" data-legacy-id="rp-spark">
 <div class="cs-plaque-head">
@@ -954,7 +954,7 @@
     <a href="https://www.abuaminaelias.com/prophetic-biography/" target="_blank" rel="noopener noreferrer">Prophetic biography notes</a>
   </div>
   <h3 class="story-title" style="font-size:1.05rem;margin:.25rem 0">Daily Seerah moment</h3>
-  <div id="rp-seerah-content"><div class="loading-msg">Loading…</div></div>
+  <div id="rp-seerah-content"><p class="rp-meta">Open this tab · moments load on device · educational only — not a fatwa</p></div>
   <div class="rp-row" style="margin:.5rem 0">
     <button type="button" class="rp-btn" data-rp="seerah-next">Another moment →</button>
   </div>
@@ -2265,50 +2265,104 @@
 </script>
 
 
+
 <script id="rm-standalone-engines-v1">
-/*! Reminder standalone engines · campus housekeep · educational only — not a fatwa */
+/*! Reminder engines · load Peak under shell for Seerah desk · educational only — not a fatwa */
 (function(w,d){
   "use strict";
-  if (w.__RM_STANDALONE_ENGINES_V1__) return;
-  w.__RM_STANDALONE_ENGINES_V1__ = "20261221";
-  /* Under companion shell, CORE/SECONDARY already load these */
-  try {
-    if (d.documentElement.getAttribute("data-clarity-shell") === "1") return;
-    if (w.ClarityShellPowers || w.__COMPANION_SHELL_V1__) return;
-  } catch (e) {}
-  var list = [
-    "/companion/assets/companion-asma-shell-v1.js?v=20261220ASMA-SECTION-FINAL",
-    "/companion/assets/companion-reminder-peak-r3.js?v=20261221PNAME2",
-    "/companion/assets/companion-reminder-all-pills.js?v=20261221CALM",
-    "/companion/assets/companion-reminder-boot.js?v=20261221CALM",
-    "/companion/assets/companion-reminder-arkan-engine.js?v=20261220PILLARS-DEED",
-    "/companion/assets/companion-reminder-pillar-deep.js?v=20261220PILLARS-DESKS",
-    "/companion/assets/companion-reminder-ref-dropdown.js?v=20261221CALM"
-  ];
-  list.forEach(function(src){
+  if (w.__RM_STANDALONE_ENGINES_V1__ === "20261221SEERAH") return;
+  w.__RM_STANDALONE_ENGINES_V1__ = "20261221SEERAH";
+
+  function need(src){
+    var base = src.split("?")[0];
+    var nodes = d.querySelectorAll("script[src]");
+    for (var i=0;i<nodes.length;i++){
+      var s = nodes[i].getAttribute("src") || "";
+      if (s.indexOf(base) !== -1) return false;
+    }
+    return true;
+  }
+  function load(src){
+    if (!need(src)) return;
     var s = d.createElement("script");
     s.src = src;
     s.defer = true;
     d.head.appendChild(s);
-  });
+  }
+
+  /* Always ensure Peak for seerah desk actions (shell used to skip all) */
+  load("/companion/assets/companion-reminder-peak-r3.js?v=20261221SEERAH1");
+
+  /* Optional secondary only when not already provided by shell */
+  var underShell = false;
+  try {
+    underShell = d.documentElement.getAttribute("data-clarity-shell") === "1"
+      || !!(w.ClarityShellPowers || w.__COMPANION_SHELL_V1__);
+  } catch(e) {}
+  if (!underShell) {
+    [
+      "/companion/assets/companion-asma-shell-v1.js?v=20261220ASMA-SECTION-FINAL",
+      "/companion/assets/companion-reminder-all-pills.js?v=20261221CALM",
+      "/companion/assets/companion-reminder-boot.js?v=20261221CALM",
+      "/companion/assets/companion-reminder-arkan-engine.js?v=20261220PILLARS-DEED",
+      "/companion/assets/companion-reminder-pillar-deep.js?v=20261220PILLARS-DESKS",
+      "/companion/assets/companion-reminder-ref-dropdown.js?v=20261221CALM"
+    ].forEach(load);
+  }
 })(window, document);
 </script>
 
 
 
+
+
 <script id="rm-seerah-desk-wire-v1">
-/*! Seerah desk FORTIFY · BUILD_SEAL SEERAH-DESK-FORTIFY-20261221 · educational only — not a fatwa */
+/*! Seerah desk CALM · self-contained banks + tabs + YT folds · educational only — not a fatwa
+ * BUILD_SEAL SEERAH-DESK-CALM-20261221
+ * Gaps fixed: Peak skipped under shell; Loading… stuck; panels depend on Peak; YT about:blank
+ */
 (function(w,d){
   "use strict";
-  if (w.__RM_SEERAH_DESK_WIRE_V1__ === "SEERAH-DESK-FORTIFY-20261221") return;
-  w.__RM_SEERAH_DESK_WIRE_V1__ = "SEERAH-DESK-FORTIFY-20261221";
+  if (w.__RM_SEERAH_DESK_WIRE_V1__ === "SEERAH-DESK-CALM-20261221") return;
+  w.__RM_SEERAH_DESK_WIRE_V1__ = "SEERAH-DESK-CALM-20261221";
+
   var KEY = "clarity_seerah_desk_tab_v1";
   var TABS = ["spark","deep","timeline","lineage","stories","character","capture","tree","mirror"];
   var LABELS = {
     spark:"Spark", deep:"Deep learning", timeline:"Timeline", lineage:"Lineage",
     stories:"Stories", character:"Character", capture:"Capture", tree:"Family tree", mirror:"Mirror walk"
   };
-  var last = 0;
+
+  var SPARKS = [
+    { t:"The strong person is the one who controls himself when angry.", s:"Ṣaḥīḥ · Bukhārī 6114 · Muslim 2609", d:"He ﷺ defined strength as holding the self in anger.", href:"https://sunnah.com/bukhari:6114" },
+    { t:"None of you truly believes until he loves for his brother what he loves for himself.", s:"Ṣaḥīḥ · Bukhārī 13 · Muslim 45", d:"Brotherhood is measured by sincere wanting of good for others.", href:"https://sunnah.com/bukhari:13" },
+    { t:"Make things easy and do not make them difficult; give glad tidings and do not repel people.", s:"Ṣaḥīḥ · Bukhārī 69 · Muslim 1734", d:"His method ﷺ was ease with clarity, not harsh barriers.", href:"https://sunnah.com/bukhari:69" },
+    { t:"The most beloved of deeds to Allah are the most consistent, even if small.", s:"Ṣaḥīḥ · Bukhārī 6464 · Muslim 783", d:"Seerah trains steady steps — not bursts then silence.", href:"https://sunnah.com/bukhari:6464" },
+    { t:"A good word is charity.", s:"Ṣaḥīḥ · Bukhārī 2989 · Muslim 1009", d:"Speech on the prophetic path is weighed and gentle.", href:"https://sunnah.com/bukhari:2989" }
+  ];
+
+  var MOMENTS = [
+    { title:"Cave of Ḥirāʾ", body:"Before prophethood, he ﷺ sought solitude in reflection. The first revelation began with Iqraʾ — Read. Lesson: prepare the heart before the mission.", action:"Read a short passage of Qur’ān with presence today." },
+    { title:"Migration to Madinah", body:"Hijrah was not escape alone — it was building a community of worship, justice, and brotherhood.", action:"Repair one strained relationship with truthfulness and adab." },
+    { title:"Treaty of Ḥudaybiyyah", body:"What looked like loss became a clear opening. Patience with principle can open doors force cannot.", action:"Choose patience in one decision where ego wants haste." },
+    { title:"Conquest of Makkah", body:"He ﷺ entered with humility and general amnesty. Victory without vengeance.", action:"Forgive one small slight for Allah’s sake." },
+    { title:"Farewell sermon", body:"He ﷺ stressed blood, property, and honour; racial equality; and holding to Qur’ān and Sunnah.", action:"Review one right of another person you may have neglected." }
+  ];
+
+  var CHARS = [
+    { title:"Truthfulness (ṣidq)", text:"He ﷺ was known as al-Amīn before revelation. Character preceded the public call.", ref:"Educational summary · verify with seerah teachers", ponder:"Where can I make my word more reliable this week?" },
+    { title:"Mercy", text:"He ﷺ was sent as a mercy to the worlds. Mercy shaped teaching, home, and battlefield ethics.", ref:"Qur’ān 21:107 · educational reminder", ponder:"Who needs a gentle word from me today?" },
+    { title:"Courage with humility", text:"Courage stood with reliance on Allah; humility blocked pride after success.", ref:"Seerah pattern · educational only", ponder:"In success, do I remember the Giver?" },
+    { title:"Patience (ṣabr)", text:"Years in Makkah trained patience before authority in Madinah.", ref:"Educational seerah theme", ponder:"What am I rushing that needs sabr?" }
+  ];
+
+  var STORIES = [
+    { title:"The spider and the cave", body:"During Hijrah, Allah protected His Messenger by means that looked small. Trust is not passivity — it pairs with taking means.", ref:"Seerah · educational wording" },
+    { title:"Taʾif", body:"After rejection and harm, he ﷺ chose a prayer of hope over revenge. Leadership under pain.", ref:"Seerah · educational wording" },
+    { title:"The old woman of Makkah", body:"Reports of his kindness to those who did not know him teach adab in ordinary streets.", ref:"Popular seerah narration · verify with teacher · educational only" }
+  ];
+
+  var si = 0, mi = 0, ci = 0, sti = 0, last = 0;
 
   function root(){ return d.getElementById("rp-seerah-desk"); }
   function peak(){ return w.ClarityReminderPeakR3; }
@@ -2317,17 +2371,39 @@
     if (el) el.textContent = msg || "";
   }
 
-  function markPanels(){
-    var r = root();
-    if (!r) return;
-    r.setAttribute("data-wire-live", "1");
-    r.setAttribute("data-build-seal", "SEERAH-DESK-FORTIFY-20261221");
-    r.setAttribute("data-shell-hands-off", "1");
-    r.querySelectorAll(".sd-panel").forEach(function(p){
-      p.setAttribute("data-island", "seerah-panel");
-      p.setAttribute("data-tab-owned", "reminder");
-      p.setAttribute("data-shell-hands-off", "1");
-    });
+  function paintSpark(){
+    var s = SPARKS[si % SPARKS.length];
+    var t = d.getElementById("rp-spark-text");
+    var src = d.getElementById("rp-spark-src");
+    var deed = d.getElementById("rp-spark-seerah");
+    var link = d.getElementById("rp-spark-link");
+    if (t) t.textContent = s.t;
+    if (src) src.textContent = s.s + " · educational only";
+    if (deed) deed.textContent = s.d;
+    if (link && s.href) link.setAttribute("href", s.href);
+  }
+  function paintMoment(){
+    var host = d.getElementById("rp-seerah-content");
+    if (!host) return;
+    var m = MOMENTS[mi % MOMENTS.length];
+    host.innerHTML = '<article class="seerah-moment"><h4 class="story-title">'+m.title+'</h4><p>'+m.body+'</p><p class="rp-deed"><strong>Action:</strong> '+m.action+'</p><p class="rp-meta">Educational seerah moment — not a fatwa · verify with trusted teachers</p></article>';
+  }
+  function paintChar(){
+    var c = CHARS[ci % CHARS.length];
+    var title = d.getElementById("rp-char-title");
+    var text = d.getElementById("rp-char-text");
+    var ref = d.getElementById("rp-char-ref");
+    var ponder = d.getElementById("rp-char-ponder");
+    if (title) title.textContent = c.title;
+    if (text) text.textContent = c.text;
+    if (ref) ref.textContent = c.ref;
+    if (ponder) ponder.textContent = c.ponder;
+  }
+  function paintStory(){
+    var host = d.getElementById("rp-prophet-story");
+    if (!host) return;
+    var s = STORIES[sti % STORIES.length];
+    host.innerHTML = '<h4>'+s.title+'</h4><p>'+s.body+'</p><p class="rp-meta">'+s.ref+'</p>';
   }
 
   function openTab(name){
@@ -2351,34 +2427,51 @@
       b.setAttribute("aria-selected", on ? "true" : "false");
       b.classList.toggle("is-on", on);
     });
-    status("Seerah desk · " + (LABELS[name] || name) + " · educational only");
+    status("Seerah desk · " + (LABELS[name] || name) + " · educational only — not a fatwa");
     try {
-      var p = peak();
+      if (name === "spark") paintSpark();
+      if (name === "deep") paintMoment();
+      if (name === "character") paintChar();
+      if (name === "stories") paintStory();
       if (name === "timeline" && w.ClaritySeerahTimeline && w.ClaritySeerahTimeline.boot)
         w.ClaritySeerahTimeline.boot();
-      if (name === "character" && p && p.paintChar)
-        p.paintChar(p.st && p.st.char || 0);
       if (name === "mirror" && w.ClaritySeerahMirror && w.ClaritySeerahMirror.boot)
         w.ClaritySeerahMirror.boot();
-      if (name === "spark" && p && p.handleAction) { /* keep current */ }
+      /* Prefer Peak if it loaded later */
+      var p = peak();
+      if (name === "character" && p && p.paintChar) p.paintChar(p.st && p.st.char || 0);
     } catch(e2){}
   }
 
   function act(a){
     a = String(a || "");
     var now = Date.now();
-    if (now - last < 280) return true;
+    if (now - last < 220) return true;
     last = now;
     try {
       var p = peak();
-      if (a === "spark-next" && p && p.handleAction) { p.handleAction("spark-next"); return true; }
-      if (a === "char-next" && p && p.handleAction) { p.handleAction("char-next"); return true; }
-      if (a === "prophet-next" && p && p.handleAction) { p.handleAction("prophet-next"); return true; }
-      if (a === "seerah-next" && p && p.handleAction) { p.handleAction("seerah-next"); return true; }
+      if (a === "spark-next") {
+        if (p && p.handleAction) p.handleAction("spark-next");
+        else { si = (si + 1) % SPARKS.length; paintSpark(); }
+        return true;
+      }
+      if (a === "seerah-next") {
+        if (p && p.handleAction) p.handleAction("seerah-next");
+        else { mi = (mi + 1) % MOMENTS.length; paintMoment(); }
+        return true;
+      }
+      if (a === "char-next") {
+        if (p && p.handleAction) p.handleAction("char-next");
+        else { ci = (ci + 1) % CHARS.length; paintChar(); }
+        return true;
+      }
+      if (a === "prophet-next") {
+        if (p && p.handleAction) p.handleAction("prophet-next");
+        else { sti = (sti + 1) % STORIES.length; paintStory(); }
+        return true;
+      }
       if (a === "seerah-expand") {
-        try {
-          root().querySelectorAll(".sd-panel.is-open details").forEach(function(det){ det.open = true; });
-        } catch(e){}
+        root().querySelectorAll(".sd-panel.is-open details").forEach(function(det){ det.open = true; });
         return true;
       }
       if (a === "seerah-online") {
@@ -2390,24 +2483,45 @@
     return false;
   }
 
+  function wireYt(scope){
+    (scope || d).querySelectorAll("details.clarity-embed-fold").forEach(function(det){
+      if (det.getAttribute("data-yt-wired") === "1") return;
+      det.setAttribute("data-yt-wired", "1");
+      det.addEventListener("toggle", function(){
+        if (!det.open) return;
+        var ifr = det.querySelector("iframe[data-src]");
+        if (ifr && (!ifr.getAttribute("src") || ifr.getAttribute("src") === "about:blank")) {
+          ifr.setAttribute("src", ifr.getAttribute("data-src"));
+        }
+      });
+    });
+  }
+
+  function markPanels(){
+    var r = root();
+    if (!r) return;
+    r.setAttribute("data-wire-live", "1");
+    r.setAttribute("data-build-seal", "SEERAH-DESK-CALM-20261221");
+    r.setAttribute("data-shell-hands-off", "1");
+    r.querySelectorAll(".sd-panel").forEach(function(p){
+      p.setAttribute("data-island", "seerah-panel");
+      p.setAttribute("data-tab-owned", "reminder");
+    });
+  }
+
   function wire(){
     var r = root();
     if (!r) return;
     markPanels();
+    wireYt(r);
     if (r.getAttribute("data-sd-delegate") !== "1") {
       r.setAttribute("data-sd-delegate", "1");
       r.addEventListener("click", function(ev){
         var t = ev.target;
         if (!t || !t.closest) return;
-        if (t.closest("a[href], select, details, summary, input, textarea, button.btn, button.btn-soft")) {
-          /* allow native + mirror buttons; still stop shell steal on data-rp */
-        }
         var tab = t.closest("button[data-sd]");
         if (tab && r.querySelector(".sd-nav") && r.querySelector(".sd-nav").contains(tab)) {
-          try {
-            ev.preventDefault();
-            if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
-          } catch(e){}
+          try { ev.preventDefault(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); } catch(e){}
           openTab(tab.getAttribute("data-sd"));
           return;
         }
@@ -2415,37 +2529,37 @@
         if (!btn || !r.contains(btn)) return;
         var a = btn.getAttribute("data-rp");
         if (!a) return;
-        try {
-          ev.preventDefault();
-          if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
-        } catch(e){}
+        try { ev.preventDefault(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); } catch(e2){}
         act(a);
       }, true);
     }
     var saved = "spark";
     try { saved = localStorage.getItem(KEY) || "spark"; } catch(e){}
     openTab(saved);
+    /* clear Loading… if still present */
+    var host = d.getElementById("rp-seerah-content");
+    if (host && /Loading/i.test(host.textContent || "")) paintMoment();
   }
 
-  d.addEventListener("clarity:tab-mounted", function(ev){
+  function onMount(ev){
     var t = "";
     try { t = String((ev.detail && ev.detail.tab) || "").toLowerCase(); } catch(e){}
     if (t && t !== "reminder") return;
-    setTimeout(wire, 120);
-  });
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(wire, 60); });
-  else setTimeout(wire, 60);
+    setTimeout(wire, 80);
+    setTimeout(wire, 400);
+  }
+  d.addEventListener("clarity:tab-mounted", onMount);
+  w.addEventListener("clarity:tab-mounted", onMount);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(wire, 40); });
+  else setTimeout(wire, 40);
 
   w.ClaritySeerahDesk = {
-    openTab: openTab,
-    act: act,
-    wire: wire,
-    section: "seerah-desk",
-    seal: "SEERAH-DESK-FORTIFY-20261221",
-    tabs: TABS
+    openTab: openTab, act: act, wire: wire,
+    section: "seerah-desk", seal: "SEERAH-DESK-CALM-20261221", tabs: TABS
   };
 })(window, document);
 </script>
+
 
 
 
