@@ -1,9 +1,9 @@
 /*! companion-reminder-tafseer-studio.js · seerah-desk model · educational only — not a fatwa
- * BUILD_SEAL TAFSEER-DESK-20261221
+ * BUILD_SEAL TAFSEER-DESK-CSS-20261221
  */
 (function(w,d){
   "use strict";
-  w.__RM_TAFSEER_SELF_V1__ = "desk-20261221";
+  w.__RM_TAFSEER_SELF_V1__ = "desk-css-20261221";
 
   var KEY = "clarity_tafseer_studio_tab_v1";
   var TABS = ["live","path","reflect","teacher","tools"];
@@ -114,22 +114,20 @@
     var r=card(); if(!r) return;
     if(TABS.indexOf(name)<0) name="live";
     try{ localStorage.setItem(KEY, name); }catch(e){}
-    r.querySelectorAll("[data-ts-panel]").forEach(function(p){
-      var on = p.getAttribute("data-ts-panel")===name;
+    r.querySelectorAll(".ts-css-panel, [data-ts-panel]").forEach(function(p){
+      var n = p.getAttribute("data-ts-panel") || String(p.id||"").replace("ts-panel-","");
+      var on = n === name;
       p.classList.toggle("is-open", on);
-      if(on){ p.removeAttribute("hidden"); p.style.removeProperty("display"); }
-      else { p.setAttribute("hidden",""); p.style.setProperty("display","none","important"); }
+      if(on){
+        p.removeAttribute("hidden");
+        p.style.setProperty("display", "block", "important");
+      } else {
+        p.setAttribute("hidden", "");
+        p.style.setProperty("display", "none", "important");
+      }
     });
-    /* also support legacy class panels */
-    r.querySelectorAll(".ts-css-panel").forEach(function(p){
-      var id=p.id||"";
-      var n = id.replace("ts-panel-","");
-      if(!n) return;
-      var on = n===name;
-      if(on){ p.removeAttribute("hidden"); p.style.removeProperty("display"); }
-      else if(!p.getAttribute("data-ts-panel")){ /* already handled */ }
-    });
-    r.querySelectorAll(".ts-desk-nav [data-ts], .sd-nav [data-ts]").forEach(function(b){
+    r.querySelectorAll(".ts-desk-nav [data-ts], [data-ts]").forEach(function(b){
+      if(b.tagName !== "BUTTON") return;
       var on=b.getAttribute("data-ts")===name;
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-selected", on?"true":"false");
@@ -155,10 +153,20 @@
     });
   }
 
+  
+  function ensureCss(){
+    if(d.getElementById("ts-desk-model-css-v1")) return;
+    var s=d.createElement("style");
+    s.id="ts-desk-model-css-v1";
+    s.textContent = "#tafseer-studio-card .ts-css-panels{display:block!important}#tafseer-studio-card .ts-css-panel,#tafseer-studio-card [data-ts-panel]{display:none!important}#tafseer-studio-card .ts-css-panel.is-open,#tafseer-studio-card [data-ts-panel].is-open{display:block!important}";
+    d.head.appendChild(s);
+  }
+
   function wire(){
+    ensureCss();
     var r=card(); if(!r) return;
     r.setAttribute("data-wire-live","1");
-    r.setAttribute("data-build-seal","TAFSEER-DESK-20261221");
+    r.setAttribute("data-build-seal","TAFSEER-DESK-CSS-20261221");
     wireYt(r);
     if(r.getAttribute("data-ts-delegate")!=="desk-v1"){
       r.setAttribute("data-ts-delegate","desk-v1");
@@ -212,7 +220,7 @@
 
   function boot(){ wire(); }
 
-  w.ClarityTafseerStudio = { openTab:openTab, wire:wire, boot:boot, paintLive:paintLive, tabs:TABS, seal:"TAFSEER-DESK-20261221" };
+  w.ClarityTafseerStudio = { openTab:openTab, wire:wire, boot:boot, paintLive:paintLive, tabs:TABS, seal:"TAFSEER-DESK-CSS-20261221" };
   w.ClarityTafseerSelf = w.ClarityTafseerStudio;
 
   function onMount(ev){
