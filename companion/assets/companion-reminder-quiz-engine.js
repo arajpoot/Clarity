@@ -1,10 +1,10 @@
-/*! companion-reminder-quiz-engine.js · extracted from Reminder tab · educational only — not a fatwa */
-/* Source script id: rp-quiz-inline-engine · markup remains source of truth in tab HTML */
-/* Reminder L4 · full quiz seal inlined — educational only — not a fatwa */
-/*! notes-quiz-seal-v3 · ported from Reminder · isolated · no ayah API · educational only — not a fatwa */
+/*! companion-reminder-quiz-engine.js · quiz desk model · educational only — not a fatwa
+ * BUILD_SEAL QUIZ-DESK-20261221
+ */
 (function (w, d) {
   "use strict";
-  w.__NOTES_QUIZ_SEAL_V3__ = "20261202REM-INLINE";
+  w.__NOTES_QUIZ_SEAL_V3__ = "QUIZ-DESK-20261221";
+  w.__RM_QUIZ_DESK_V1__ = "QUIZ-DESK-20261221";
 
   var BANK = [
     { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh", level: "beginner" },
@@ -26,22 +26,58 @@
   ];
 
   var state = {
-    i: 0, today: 0, best: 0, total: 0, streak: 0,
-    level: "beginner", topic: "all", answered: false,
-    iqScore: 0, iqN: 0, seen: {}
+    tab: "daily",
+    level: "beginner",
+    topic: "All",
+    i: 0,
+    seen: {},
+    answered: false,
+    streak: 0,
+    today: 0,
+    best: 0,
+    total: 0,
+    iqScore: 0,
+    iqN: 0
   };
 
+  try {
+    var saved = JSON.parse(localStorage.getItem("clarity_quiz_desk_v1") || "null");
+    if (saved && typeof saved === "object") {
+      ["streak","today","best","total","level","topic"].forEach(function (k) {
+        if (saved[k] != null) state[k] = saved[k];
+      });
+    }
+  } catch (e) {}
+
+  function save() {
+    try {
+      localStorage.setItem("clarity_quiz_desk_v1", JSON.stringify({
+        streak: state.streak, today: state.today, best: state.best, total: state.total,
+        level: state.level, topic: state.topic
+      }));
+    } catch (e) {}
+  }
+
   function root() { return d.getElementById("fiqh-quiz-card"); }
-  function q$(sel) { var r = root(); return r ? r.querySelector(sel) : null; }
+  function q$(id) { return d.getElementById(id); }
   function q$$(sel) { var r = root(); return r ? Array.prototype.slice.call(r.querySelectorAll(sel)) : []; }
 
+  function ensureCss() {
+    if (d.getElementById("quiz-desk-model-css-v1")) return;
+    var s = d.createElement("style");
+    s.id = "quiz-desk-model-css-v1";
+    s.textContent = "#fiqh-quiz-card .quiz-seal-panel{display:none!important}#fiqh-quiz-card .quiz-seal-panel.is-on,#fiqh-quiz-card .quiz-seal-panel.is-open{display:block!important}";
+    d.head.appendChild(s);
+  }
+
   function filtered() {
-    return BANK.filter(function (x) {
-      var lvlOk = !state.level || state.level === "all" || x.level === state.level ||
-        (state.level === "intermediate" && x.level !== "advanced") ||
-        (state.level === "beginner" && x.level === "beginner");
-      var topOk = state.topic === "all" || x.topic === state.topic;
-      return lvlOk && topOk;
+    return BANK.filter(function (item) {
+      var okL = state.level === "all" || !item.level || item.level === state.level ||
+        (state.level === "beginner" && item.level === "beginner") ||
+        (state.level === "intermediate" && (item.level === "beginner" || item.level === "intermediate")) ||
+        (state.level === "advanced");
+      var okT = state.topic === "All" || !item.topic || item.topic === state.topic;
+      return okL && okT;
     });
   }
 
@@ -49,45 +85,61 @@
     var list = filtered();
     if (!list.length) list = BANK;
     var tries = 0;
-    while (tries < list.length) {
+    while (tries < list.length + 2) {
       var item = list[state.i % list.length];
+      state.i++;
       var key = item.q;
-      if (!state.seen[key] || tries === list.length - 1) {
+      if (!state.seen[key] || tries > list.length) {
         state.seen[key] = true;
         return item;
       }
-      state.i++;
       tries++;
     }
     return list[0];
   }
 
   function showTab(name) {
+    if (name !== "daily" && name !== "iq") name = "daily";
+    state.tab = name;
     q$$("[data-quiz-tab]").forEach(function (b) {
-      b.classList.toggle("is-on", b.getAttribute("data-quiz-tab") === name);
+      var on = b.getAttribute("data-quiz-tab") === name;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
     });
     q$$("[data-quiz-panel]").forEach(function (p) {
       var on = p.getAttribute("data-quiz-panel") === name;
-      p.hidden = !on;
       p.classList.toggle("is-on", on);
+      p.classList.toggle("is-open", on);
+      if (on) {
+        p.removeAttribute("hidden");
+        p.hidden = false;
+        p.style.setProperty("display", "block", "important");
+      } else {
+        p.setAttribute("hidden", "");
+        p.hidden = true;
+        p.style.setProperty("display", "none", "important");
+      }
     });
+    if (name === "daily") renderDaily();
+    if (name === "iq") renderIq();
   }
 
   function stats() {
-    if (q$("#quiz-seal-streak")) q$("#quiz-seal-streak").textContent = "🔥 Streak " + state.streak;
-    if (q$("#quiz-seal-today")) q$("#quiz-seal-today").textContent = "Today " + state.today + "/10";
-    if (q$("#quiz-seal-best")) q$("#quiz-seal-best").textContent = "Best " + state.best;
-    if (q$("#quiz-seal-total")) q$("#quiz-seal-total").textContent = "All-time " + state.total;
-    if (q$("#quiz-iq-score")) q$("#quiz-iq-score").textContent = "Score " + state.iqScore;
-    if (q$("#quiz-iq-qnum")) q$("#quiz-iq-qnum").textContent = "Question " + state.iqN;
+    if (q$("quiz-seal-streak")) q$("quiz-seal-streak").textContent = "Streak " + state.streak;
+    if (q$("quiz-seal-today")) q$("quiz-seal-today").textContent = "Today " + state.today + "/10";
+    if (q$("quiz-seal-best")) q$("quiz-seal-best").textContent = "Best " + state.best;
+    if (q$("quiz-seal-total")) q$("quiz-seal-total").textContent = "All-time " + state.total;
+    if (q$("quiz-iq-score")) q$("quiz-iq-score").textContent = "Score " + state.iqScore;
+    if (q$("quiz-iq-qnum")) q$("quiz-iq-qnum").textContent = "Question " + state.iqN;
+    save();
   }
 
   function renderDaily() {
     var item = pick();
     state.answered = false;
-    var q = q$("#quiz-seal-question");
-    var opts = q$("#quiz-seal-options");
-    var fb = q$("#quiz-seal-feedback");
+    var q = q$("quiz-seal-question");
+    var opts = q$("quiz-seal-options");
+    var fb = q$("quiz-seal-feedback");
     if (!q || !opts) return;
     q.textContent = item.q;
     opts.innerHTML = "";
@@ -98,7 +150,7 @@
       b.textContent = label;
       b.addEventListener("click", function (ev) {
         ev.preventDefault();
-        ev.stopPropagation();
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
         if (state.answered) return;
         state.answered = true;
         var okAns = idx === item.a;
@@ -114,7 +166,7 @@
         if (fb) {
           fb.textContent = okAns
             ? "Correct — educational only, not a fatwa."
-            : "Not quite — review with Qur’an, Sunnah, and a teacher. Educational only — not a fatwa.";
+            : "Not quite — review with Quran, Sunnah, and a teacher. Educational only — not a fatwa.";
         }
         stats();
       });
@@ -128,9 +180,9 @@
     var list = filtered();
     if (!list.length) list = BANK;
     var item = list[(state.i + state.iqN) % list.length];
-    var box = q$("#quiz-seal-iq-box");
-    var opts = q$("#quiz-seal-iq-opts");
-    var fb = q$("#quiz-seal-iq-feedback");
+    var box = q$("quiz-seal-iq-box");
+    var opts = q$("quiz-seal-iq-opts");
+    var fb = q$("quiz-seal-iq-feedback");
     if (!box || !opts) return;
     box.textContent = item.q;
     opts.innerHTML = "";
@@ -141,7 +193,7 @@
       b.textContent = label;
       b.addEventListener("click", function (ev) {
         ev.preventDefault();
-        ev.stopPropagation();
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
         var okAns = idx === item.a;
         b.style.borderColor = okAns ? "#3d9b6e" : "#a55";
         if (okAns) state.iqScore++;
@@ -158,18 +210,18 @@
   }
 
   function setLevel(lvl) {
-    state.level = lvl;
+    state.level = lvl || "beginner";
     q$$("[data-quiz-level]").forEach(function (b) {
-      b.classList.toggle("is-on", b.getAttribute("data-quiz-level") === lvl);
+      b.classList.toggle("is-on", b.getAttribute("data-quiz-level") === state.level);
     });
     state.i = 0;
     state.seen = {};
     renderDaily();
   }
   function setTopic(topic) {
-    state.topic = topic;
+    state.topic = topic || "All";
     q$$("[data-quiz-topic]").forEach(function (b) {
-      b.classList.toggle("is-on", b.getAttribute("data-quiz-topic") === topic);
+      b.classList.toggle("is-on", b.getAttribute("data-quiz-topic") === state.topic);
     });
     state.i = 0;
     state.seen = {};
@@ -178,20 +230,30 @@
 
   function bind() {
     var r = root();
-    if (!r || r._quizSealV3) return;
-    r._quizSealV3 = true;
-    /* UF: no capture stopPropagation on root — was freezing shell clicks */
+    if (!r) return;
+    if (r.getAttribute("data-quiz-delegate") === "desk-v1") return;
+    r.setAttribute("data-quiz-delegate", "desk-v1");
     r.addEventListener("click", function (ev) {
       var t = ev.target;
       if (!t || !t.closest) return;
       var tab = t.closest("[data-quiz-tab]");
-      if (tab) { showTab(tab.getAttribute("data-quiz-tab")); return; }
+      if (tab && r.contains(tab)) {
+        try { ev.preventDefault(); } catch (e) {}
+        showTab(tab.getAttribute("data-quiz-tab"));
+        return;
+      }
       var lvl = t.closest("[data-quiz-level]");
-      if (lvl) { setLevel(lvl.getAttribute("data-quiz-level")); return; }
+      if (lvl && r.contains(lvl)) {
+        setLevel(lvl.getAttribute("data-quiz-level"));
+        return;
+      }
       var topic = t.closest("[data-quiz-topic]");
-      if (topic) { setTopic(topic.getAttribute("data-quiz-topic")); return; }
+      if (topic && r.contains(topic)) {
+        setTopic(topic.getAttribute("data-quiz-topic"));
+        return;
+      }
       var act = t.closest("[data-quiz-act]");
-      if (!act) return;
+      if (!act || !r.contains(act)) return;
       var a = act.getAttribute("data-quiz-act");
       if (a === "next") { state.i++; renderDaily(); }
       else if (a === "reset-today") { state.today = 0; state.streak = 0; stats(); }
@@ -199,7 +261,7 @@
       else if (a === "reset-seen") { state.seen = {}; state.i = 0; state.total = 0; state.today = 0; state.streak = 0; renderDaily(); }
       else if (a === "iq-start") { state.iqScore = 0; state.iqN = 0; renderIq(); }
       else if (a === "iq-next") { renderIq(); }
-    });
+    }, true);
   }
 
   function neutralizeGlobals() {
@@ -210,44 +272,34 @@
     });
   }
 
-  function boot() {
-    if (!root()) return;
+  function wire() {
+    ensureCss();
+    var r = root();
+    if (!r) return;
+    r.setAttribute("data-wire-live", "1");
+    r.setAttribute("data-build-seal", "QUIZ-DESK-20261221");
     neutralizeGlobals();
     bind();
-    showTab("daily");
-    renderDaily();
+    showTab(state.tab || "daily");
   }
 
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
-  else boot();
-  d.addEventListener("clarity:tab-mounted", function (ev) {
+  function boot() { wire(); }
+
+  w.ClarityQuizDesk = {
+    boot: boot, wire: wire, showTab: showTab, renderDaily: renderDaily, renderIq: renderIq,
+    seal: "QUIZ-DESK-20261221"
+  };
+
+  function onMount(ev) {
     var tab = "";
     try { tab = String((ev && ev.detail && ev.detail.tab) || "").toLowerCase(); } catch (e) {}
-    if (!tab || tab === "reminder" || tab === "notes") setTimeout(boot, 50);
-  });
-})(window, document);
-
-(function(){
-  function go(){
-    try {
-      var root=document.getElementById("fiqh-quiz-card");
-      if(!root) return;
-      /* seal self-boots on DOMContentLoaded; nudge if already past */
-      if(window.__NOTES_QUIZ_SEAL_V3__){
-        var q=document.getElementById("quiz-seal-question");
-        if(q && (!q.textContent || /Loading/i.test(q.textContent))){
-          try {
-            var ev=new Event("DOMContentLoaded");
-            document.dispatchEvent(ev);
-          } catch(e){}
-        }
-      }
-    } catch(e){}
+    if (tab && tab !== "reminder" && tab !== "notes") return;
+    setTimeout(boot, 40);
+    setTimeout(boot, 300);
   }
-  go();
-  [80,250,700,1500,3000].forEach(function(ms){ setTimeout(go,ms); });
-  document.addEventListener("clarity:tab-mounted", function(ev){
-    var t=(ev.detail&&ev.detail.tab)||"";
-    if(!t||t==="reminder"){ go(); setTimeout(go,200); setTimeout(go,900); }
-  });
-})();
+  d.addEventListener("clarity:tab-mounted", onMount);
+  w.addEventListener("clarity:tab-mounted", onMount);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 30); });
+  else setTimeout(boot, 0);
+  setTimeout(boot, 200);
+})(window, document);
