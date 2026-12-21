@@ -165,28 +165,57 @@
 </style>
 
 
-<style id="rm-verse-section-isolate-css">
-/* BUILD_SEAL · One āyah path · pillars-parity isolation */
-#rp-verse[data-section="one-ayah-path"] {
+
+
+
+<style id="rm-quran-path-css">
+/* BUILD_SEAL QURAN-PATH-MERGED · educational only — not a fatwa */
+#rp-quran-path[data-section="quran-path"] {
   isolation: isolate;
   contain: layout style;
 }
-#rp-verse .rp-verse-choose {
+#rp-quran-path .qp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0.85rem;
+}
+#rp-quran-path .qp-nav button {
+  touch-action: manipulation;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  background: rgba(10, 32, 24, 0.9);
+  color: inherit;
+  font-size: 0.85rem;
+}
+#rp-quran-path .qp-nav button[aria-selected="true"],
+#rp-quran-path .qp-nav button.is-on {
+  outline: 1px solid rgba(201, 162, 39, 0.55);
+  border-color: rgba(201, 162, 39, 0.5);
+}
+#rp-quran-path .qp-panel[hidden] { display: none !important; }
+#rp-quran-path .qp-panel.is-open:not([hidden]) { display: block; }
+#rp-quran-path .qp-kicker {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin: 0 0 0.5rem;
+}
+#rp-quran-path .rp-verse-choose {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   margin: 0.65rem 0 0.4rem;
 }
-#rp-verse .rp-verse-choose-label {
+#rp-quran-path .rp-verse-choose-label {
   font-size: 0.8rem;
   opacity: 0.85;
-  white-space: nowrap;
 }
-#rp-verse #rp-verse-select {
+#rp-quran-path #rp-verse-select,
+#rp-quran-path #rp-sam-select {
   flex: 1 1 12rem;
   min-width: 10rem;
-  max-width: 100%;
   padding: 0.45rem 0.65rem;
   border-radius: 999px;
   border: 1px solid rgba(201, 162, 39, 0.35);
@@ -194,13 +223,13 @@
   color: inherit;
   touch-action: manipulation;
 }
-#rp-verse #rp-verse-lib {
+#rp-quran-path .rp-lib {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
   margin: 0.35rem 0 0.55rem;
 }
-#rp-verse #rp-verse-lib button[data-ref] {
+#rp-quran-path .rp-lib button[data-ref] {
   touch-action: manipulation;
   border-radius: 999px;
   padding: 0.3rem 0.65rem;
@@ -209,12 +238,8 @@
   color: inherit;
   font-size: 0.8rem;
 }
-#rp-verse #rp-verse-lib button[data-ref].is-on {
+#rp-quran-path .rp-lib button[data-ref].is-on {
   outline: 1px solid rgba(201, 162, 39, 0.55);
-  border-color: rgba(201, 162, 39, 0.55);
-}
-#rp-verse .rp-row .rp-btn {
-  touch-action: manipulation;
 }
 </style>
 
@@ -709,65 +734,82 @@
   <p class="rp-status" id="rp-name-status" aria-live="polite"></p>
   <p class="edu-chip">Educational only — not a fatwa · lists and glosses differ among scholars · inspired by clear study layouts; wording is original to Clarity</p>
 </section>
-<section class="cs-plaque cs-ladder-g2" id="rp-verse"
-  data-section="one-ayah-path"
-  data-section-title="One āyah path · library"
-  data-section-num="06"
+<section class="cs-plaque cs-ladder-g2" id="rp-quran-path"
+  data-section="quran-path"
+  data-section-title="Qurʾān path · āyah &amp; samiʿnā"
+  data-section-num="06–07"
   data-tab-owned="reminder"
   data-shell-hands-off="1"
   data-upgrade-isolate="1"
   data-engine="ClarityReminderPeakR3"
-  data-wire="ClarityVerseSection"
-  data-build-seal="VERSE-HARD-VERIFY-20261220"
-  data-pill-registry="verse-select,verse-next,verse-fetch,lib[data-ref],quran-link"
+  data-wire="ClarityQuranPath"
+  data-build-seal="QURAN-PATH-MERGED-20261220"
+  data-pill-registry="path-tabs,verse-*,sam-*"
   data-gov-clause="GOV-ENG-OWN-1"
   data-arch-level="1"
   data-path-min="seeker"
   data-ladder-step="6"
-  data-ladder-title="One āyah path · library"
-  aria-labelledby="rm-h-06-one-āyah-path-library">
-<div class="cs-plaque-head">
-<div>
-<h2 id="rm-h-06-one-āyah-path-library"><span class="nuros-icon nuros-icon-quran rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">06</span> One āyah path · library</h2>
-      <p class="lead">On-device bank · optional live refresh · verify in a muṣḥaf.</p>
+  data-ladder-title="Qurʾān path · āyah &amp; samiʿnā"
+  aria-labelledby="rm-h-quran-path">
+  <div class="cs-plaque-head">
+    <div>
+      <h2 id="rm-h-quran-path"><span class="nuros-icon nuros-icon-quran rp-h-ico" data-ico="1"></span>
+        <span class="rp-sec-num">06–07</span> Qurʾān path · āyah &amp; samiʿnā</h2>
+      <p class="lead">One on-device path with two desks: a living āyah library, and <em>samiʿnā wa aṭaʿnā</em> — we hear and we obey. Educational only — not a fatwa.</p>
     </div>
   </div>
-  <p class="rp-meta" id="rp-verse-ref">Qurʾān 13:28 · on-device library · educational only</p>
-  <p class="arabic rp-ar" id="rp-verse-ar" lang="ar" dir="rtl">ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
-  <p class="rp-en" id="rp-verse-en">Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured."</p>
-  <p class="rp-meta" id="rp-verse-note">Educational rendering — verify in a muṣḥaf · not a fatwa.</p>
-  <div class="rp-verse-choose">
-    <label class="rp-verse-choose-label" for="rp-verse-select">Choose verse</label>
-    <select id="rp-verse-select" aria-label="Choose verse from library">
-      <option value="">— Select āyah —</option>
-    </select>
+
+  <div class="qp-nav" role="tablist" aria-label="Qurʾān path desks">
+    <button type="button" role="tab" data-qp="verse" aria-selected="true" class="is-on">① One āyah path</button>
+    <button type="button" role="tab" data-qp="sam" aria-selected="false">② Samiʿnā wa aṭaʿnā</button>
   </div>
-  <div class="rp-lib" id="rp-verse-lib" data-island="verse-lib" data-tab-owned="reminder" data-shell-hands-off="1" aria-label="Āyah library"></div>
-  <div class="rp-row">
-    <button type="button" class="rp-btn" data-rp="verse-next">Another āyah →</button>
-    <button type="button" class="rp-btn soft" data-rp="verse-fetch">Fetch online</button>
-    <a class="rp-btn soft" id="rp-verse-quran" href="https://quran.com/13/28" target="_blank" rel="noopener">Quran.com</a>
-  </div>
-  <p class="rp-status" id="rp-verse-status" data-island="verse-status" aria-live="polite" aria-live="polite"></p>
-</section>
-<section class="cs-plaque cs-ladder-g2" id="rp-samina" data-arch-level="1" data-path-min="seeker" data-ladder-step="7" data-ladder-title="Samiʿnā wa aṭaʿnā" data-upgrade-isolate="1" aria-labelledby="rm-h-07-samiʿnā-wa-aṭaʿnā">
-<div class="cs-plaque-head">
-<div>
-<h2 id="rm-h-07-samiʿnā-wa-aṭaʿnā"><span class="nuros-icon nuros-icon-hands rp-h-ico" data-ico="1"></span> <span class="rp-sec-num">07</span> Samiʿnā wa aṭaʿnā</h2>
-      <p class="lead">We hear and we obey — bank enriched from companion-inline <code>samina-verse-v1</code> · educational only.</p>
+
+  <!-- PANEL: One āyah path (keeps engine IDs) -->
+  <div class="qp-panel is-open" id="qp-panel-verse" data-qp-panel="verse" role="tabpanel" data-section="one-ayah-path">
+    <p class="qp-kicker">On-device bank · optional live refresh · verify in a muṣḥaf</p>
+    <p class="rp-meta" id="rp-verse-ref">Qurʾān 13:28 · on-device library · educational only</p>
+    <p class="arabic rp-ar" id="rp-verse-ar" lang="ar" dir="rtl">ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
+    <p class="rp-en" id="rp-verse-en">Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured.</p>
+    <p class="rp-meta" id="rp-verse-note">Educational rendering — verify in a muṣḥaf · not a fatwa.</p>
+    <div class="rp-verse-choose">
+      <label class="rp-verse-choose-label" for="rp-verse-select">Choose verse</label>
+      <select id="rp-verse-select" aria-label="Choose verse from library">
+        <option value="">— Select āyah —</option>
+      </select>
     </div>
+    <div class="rp-lib" id="rp-verse-lib" data-island="verse-lib" data-tab-owned="reminder" data-shell-hands-off="1" aria-label="Āyah library"></div>
+    <div class="rp-row">
+      <button type="button" class="rp-btn" data-rp="verse-next">Another āyah →</button>
+      <button type="button" class="rp-btn soft" data-rp="verse-fetch">Fetch online</button>
+      <a class="rp-btn soft" id="rp-verse-quran" href="https://quran.com/13/28" target="_blank" rel="noopener">Quran.com</a>
+    </div>
+    <p class="rp-status" id="rp-verse-status" data-island="verse-status" aria-live="polite"></p>
   </div>
-  <p class="rp-meta" id="rp-sam-ref">Qurʾān 24:51 · educational only</p>
-  <p class="arabic rp-ar" id="rp-sam-ar" lang="ar" dir="rtl">إِنَّمَا كَانَ قَوْلَ ٱلْمُؤْمِنِينَ إِذَا دُعُوٓا۟ إِلَى ٱللَّهِ وَرَسُولِهِۦ لِيَحْكُمَ بَيْنَهُمْ أَن يَقُولُوا۟ سَمِعْنَا وَأَطَعْنَا</p>
-  <p class="rp-en" id="rp-sam-en">The only statement of the [true] believers when called to Allah and His Messenger to judge between them is that they say, "We hear and we obey."</p>
-  <div class="rp-lib" id="rp-sam-lib" aria-label="Samiʿnā library"></div>
-  <div class="rp-row">
-    <button type="button" class="rp-btn" data-rp="sam-next">Another verse →</button>
-    <button type="button" class="rp-btn soft" data-rp="sam-fetch">Fetch online</button>
-    <a class="rp-btn soft" id="rp-sam-link" href="https://quran.com/24/51" target="_blank" rel="noopener">Quran.com</a>
+
+  <!-- PANEL: Samiʿnā (keeps engine IDs) -->
+  <div class="qp-panel" id="qp-panel-sam" data-qp-panel="sam" role="tabpanel" hidden data-section="samina">
+    <p class="qp-kicker">We hear and we obey — hear · accept · act · educational only</p>
+    <p class="rp-meta" id="rp-sam-ref">Qurʾān 24:51 · educational only</p>
+    <p class="arabic rp-ar" id="rp-sam-ar" lang="ar" dir="rtl">إِنَّمَا كَانَ قَوْلَ ٱلْمُؤْمِنِينَ إِذَا دُعُوٓا۟ إِلَى ٱللَّهِ وَرَسُولِهِۦ لِيَحْكُمَ بَيْنَهُمْ أَن يَقُولُوا۟ سَمِعْنَا وَأَطَعْنَا</p>
+    <p class="rp-en" id="rp-sam-en">The only statement of the [true] believers when called to Allah and His Messenger to judge between them is that they say, "We hear and we obey."</p>
+    <div class="rp-verse-choose">
+      <label class="rp-verse-choose-label" for="rp-sam-select">Choose report</label>
+      <select id="rp-sam-select" aria-label="Choose samiʿnā report">
+        <option value="">— Select report —</option>
+      </select>
+    </div>
+    <div class="rp-lib" id="rp-sam-lib" data-island="sam-lib" data-tab-owned="reminder" data-shell-hands-off="1" aria-label="Samiʿnā library"></div>
+    <div class="rp-row">
+      <button type="button" class="rp-btn" data-rp="sam-next">Another verse →</button>
+      <button type="button" class="rp-btn soft" data-rp="sam-fetch">Fetch online</button>
+      <a class="rp-btn soft" id="rp-sam-link" href="https://quran.com/24/51" target="_blank" rel="noopener">Quran.com</a>
+    </div>
+    <p class="rp-status" id="rp-sam-status" aria-live="polite"></p>
   </div>
-  <p class="rp-status" id="rp-sam-status" aria-live="polite"></p>
+  <p class="edu-chip">Educational only — not a fatwa · verify in a muṣḥaf and with a qualified teacher</p>
 </section>
+
+
 <section class="cs-plaque cs-ladder-g2" id="rp-spark" data-arch-level="1" data-path-min="seeker" data-ladder-step="8" data-ladder-title="Prophetic spark · ḥadīth & seerah" data-upgrade-isolate="1" aria-labelledby="rm-h-08-prophetic-spark-ḥadīth-seerah">
 <div class="cs-plaque-head">
 <div>
@@ -1654,7 +1696,7 @@
 <script src="/companion/assets/companion-reminder-tab-engines-subset.js?v=20261220L1" defer data-tab-owned="reminder" data-extracted-from="rm-tab-engines-subset-v1"></script>
 
 <script src="/companion/assets/companion-asma-shell-v1.js?v=20261220ASMA-SECTION-FINAL" defer data-tab-owned="reminder" data-asma-owner="shell"></script>
-<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261220VERSE-HARD" defer data-tab-owned="reminder" data-extracted-from="companion-reminder-peak-r3-inline"></script>
+<script src="/companion/assets/companion-reminder-peak-r3.js?v=20261220QPATH" defer data-tab-owned="reminder" data-extracted-from="companion-reminder-peak-r3-inline"></script>
 
 <script src="/companion/assets/companion-reminder-fetch-guard.js?v=20261220L2" defer data-tab-owned="reminder" data-extracted-from="companion-reminder-fetch-guard-inline"></script>
 
@@ -1932,81 +1974,7 @@
 
 
 
-<script id="rm-verse-section-wire-v1">
-/*! One āyah path · HARD verify · BUILD_SEAL VERSE-HARD-VERIFY-20261220 · not a fatwa */
-(function(w,d){
-  "use strict";
-  w.__RM_VERSE_SECTION_WIRE_V1__ = "VERSE-HARD-VERIFY-20261220";
-  var last = 0;
-  function peak(){ return w.ClarityReminderPeakR3; }
-  function act(a){
-    var now = Date.now();
-    if (now - last < 280) return true;
-    last = now;
-    try {
-      var p = peak();
-      if (!p) return false;
-      if (a === "verse-next" && p.paintVerse) {
-        p.paintVerse((p.st && p.st.verse || 0) + 1, false); return true;
-      }
-      if (a === "verse-fetch" && p.paintVerse) {
-        p.paintVerse(p.st && p.st.verse || 0, true); return true;
-      }
-      if (p.handleAction) { p.handleAction(a); return true; }
-    } catch (e) {}
-    return false;
-  }
-  function ensureSelectFilled(){
-    try {
-      var p = peak();
-      if (p && p.buildVerseLib) p.buildVerseLib();
-      var sel = d.getElementById("rp-verse-select");
-      if (sel && sel.options.length < 2 && p && p.buildVerseLib) {
-        sel.removeAttribute("data-built");
-        p.buildVerseLib();
-      }
-    } catch (e) {}
-  }
-  function wire(){
-    var root = d.getElementById("rp-verse");
-    if (!root) return;
-    root.setAttribute("data-wire-live", "1");
-    root.setAttribute("data-build-seal", "VERSE-HARD-VERIFY-20261220");
-    root.setAttribute("data-shell-hands-off", "1");
-    root.querySelectorAll("[data-rp='verse-next'],[data-rp='verse-fetch']").forEach(function(btn){
-      if (btn.getAttribute("data-verse-wired") === "1") return;
-      btn.setAttribute("data-verse-wired", "1");
-      btn.addEventListener("click", function(ev){
-        try {
-          ev.preventDefault();
-          if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
-        } catch (e) {}
-        act(btn.getAttribute("data-rp"));
-      }, true);
-    });
-    ensureSelectFilled();
-    try {
-      var p = peak();
-      if (p && p.paintVerse) p.paintVerse(p.st && p.st.verse || 0, false);
-    } catch (e2) {}
-  }
-  d.addEventListener("clarity:tab-mounted", function(ev){
-    var t=""; try{ t=String((ev.detail&&ev.detail.tab)||"").toLowerCase(); }catch(e){}
-    if (t && t !== "reminder") return;
-    setTimeout(wire, 100);
-    setTimeout(ensureSelectFilled, 350);
-  });
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(wire, 50); });
-  else setTimeout(wire, 50);
-  w.ClarityVerseSection = {
-    wire: wire,
-    act: act,
-    ensureSelectFilled: ensureSelectFilled,
-    section: "one-ayah-path",
-    seal: "VERSE-HARD-VERIFY-20261220"
-  };
-})(window, document);
-</script>
+
 
 
 
@@ -2063,6 +2031,103 @@
   });
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(boot, 70); });
   else setTimeout(boot, 70);
+})(window, document);
+</script>
+
+
+<script id="rm-quran-path-wire-v1">
+/*! Qurʾān path merged · BUILD_SEAL QURAN-PATH-MERGED-20261220 · not a fatwa */
+(function(w,d){
+  "use strict";
+  if (w.__RM_QURAN_PATH_WIRE_V1__) return;
+  w.__RM_QURAN_PATH_WIRE_V1__ = "QURAN-PATH-MERGED-20261220";
+  var KEY = "clarity_quran_path_tab_v1";
+  var last = 0;
+
+  function peak(){ return w.ClarityReminderPeakR3; }
+
+  function openTab(name){
+    var root = d.getElementById("rp-quran-path");
+    if (!root) return;
+    name = name === "sam" ? "sam" : "verse";
+    try { localStorage.setItem(KEY, name); } catch(e){}
+    root.querySelectorAll(".qp-panel").forEach(function(p){
+      var on = p.getAttribute("data-qp-panel") === name;
+      p.classList.toggle("is-open", on);
+      if (on) { p.removeAttribute("hidden"); p.style.removeProperty("display"); }
+      else { p.setAttribute("hidden",""); p.style.display="none"; }
+    });
+    root.querySelectorAll(".qp-nav button[data-qp]").forEach(function(b){
+      var on = b.getAttribute("data-qp") === name;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.classList.toggle("is-on", on);
+    });
+    try {
+      var p = peak();
+      if (name === "verse") {
+        if (p && p.buildVerseLib) p.buildVerseLib();
+        if (p && p.paintVerse) p.paintVerse(p.st && p.st.verse || 0, false);
+      } else {
+        if (p && p.buildSamLib) p.buildSamLib();
+        if (p && p.paintSam) p.paintSam(p.st && p.st.sam || 0, false);
+      }
+    } catch(e2){}
+  }
+
+  function act(a){
+    var now = Date.now();
+    if (now - last < 280) return true;
+    last = now;
+    try {
+      var p = peak();
+      if (!p) return false;
+      if (a === "verse-next" && p.paintVerse) { p.paintVerse((p.st&&p.st.verse||0)+1, false); return true; }
+      if (a === "verse-fetch" && p.paintVerse) { p.paintVerse(p.st&&p.st.verse||0, true); return true; }
+      if (a === "sam-next" && p.paintSam) { p.paintSam((p.st&&p.st.sam||0)+1, false); return true; }
+      if (a === "sam-fetch" && p.paintSam) { p.paintSam(p.st&&p.st.sam||0, true); return true; }
+      if (p.handleAction) { p.handleAction(a); return true; }
+    } catch(e){}
+    return false;
+  }
+
+  function wire(){
+    var root = d.getElementById("rp-quran-path");
+    if (!root) return;
+    root.setAttribute("data-wire-live","1");
+    if (root.getAttribute("data-qp-delegate") !== "1") {
+      root.setAttribute("data-qp-delegate","1");
+      root.addEventListener("click", function(ev){
+        var t = ev.target;
+        if (t && t.closest && t.closest("a[href], select, .rp-lib")) return;
+        var tab = t && t.closest ? t.closest("button[data-qp]") : null;
+        if (tab && root.querySelector(".qp-nav") && root.querySelector(".qp-nav").contains(tab)) {
+          try { ev.preventDefault(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); } catch(e){}
+          openTab(tab.getAttribute("data-qp"));
+          return;
+        }
+        var btn = t && t.closest ? t.closest("[data-rp]") : null;
+        if (!btn || !root.contains(btn)) return;
+        var a = btn.getAttribute("data-rp");
+        if (!a || (a.indexOf("verse-")!==0 && a.indexOf("sam-")!==0)) return;
+        try { ev.preventDefault(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); } catch(e){}
+        act(a);
+      }, true);
+    }
+    var saved = "verse";
+    try { saved = localStorage.getItem(KEY) || "verse"; } catch(e){}
+    openTab(saved);
+  }
+
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=""; try{ t=String((ev.detail&&ev.detail.tab)||"").toLowerCase(); }catch(e){}
+    if (t && t !== "reminder") return;
+    setTimeout(wire, 120);
+  });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(wire, 60); });
+  else setTimeout(wire, 60);
+
+  w.ClarityQuranPath = { openTab: openTab, act: act, wire: wire, seal: "QURAN-PATH-MERGED-20261220" };
+  w.ClarityVerseSection = w.ClarityVerseSection || { act: function(a){ return act(a); }, wire: wire };
 })(window, document);
 </script>
 
