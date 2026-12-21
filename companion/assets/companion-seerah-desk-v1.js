@@ -1,5 +1,5 @@
-/*! companion-seerah-desk-v1.js · seerah desk + isolated sources desk · educational only — not a fatwa
- * SEERAH-SOURCES-DESK-20261221
+/*! companion-seerah-desk-v1.js · timeline unfold + enriched sources · educational only — not a fatwa
+ * SEERAH-ENRICH-20261221
  */
 (function(w,d){
   "use strict";
@@ -47,39 +47,77 @@
     { title:"Consistency over bursts", moment:"Beloved deeds are those done regularly even if small.", src:"Sahih reports on consistent deeds · verify on Sunnah.com", prompt:"What one small deed will I protect daily for the next seven days?", href:"https://sunnah.com/bukhari:6464" },
     { title:"Brotherhood and justice", moment:"Farewell teachings stressed sanctity of blood, property, and honour — and equality in piety.", src:"Farewell sermon themes · educational summary — not a fatwa", prompt:"Have I wronged someone's honour or right? What repair step can I take?", href:"https://sunnah.com" }
   ];
-  var AUTHORS = [
-    { name:"Urwa b. al-Zubayr", era:"~d. 94 AH", role:"Early maghazi interest among the Tabiun; link to Companion-era memory.", caution:"Material reaches us mainly through later collectors." },
-    { name:"Ibn Shihab al-Zuhri", era:"~d. 124 AH", role:"Major collector; associated with continuous narrative and combined reports.", caution:"Smooth narrative can hide multiple source voices." },
-    { name:"Ibn Ishaq", era:"~d. 151 AH", role:"Connected chronological life. Model for later sira.", caution:"Critiqued by some hadith critics for method; still central as historian of the life." },
-    { name:"Ibn Hisham", era:"~d. 218 AH", role:"Main surviving recension of Ibn Ishaq; states some omissions openly.", caution:"Edition is filtered — absence is not proof a report never circulated." },
-    { name:"al-Waqidi", era:"~d. 207 AH", role:"Detailed campaign narratives (Kitab al-Maghazi).", caution:"Different job from full cradle-to-grave sira; weigh reports." },
-    { name:"Ibn Sad", era:"~d. 230 AH", role:"Prophet's life plus generational biographies (Tabaqat).", caution:"Broad net — rank still matters for belief and law." },
-    { name:"al-Tabari", era:"~d. 310 AH", role:"Embeds sira in world history; often keeps multiple versions with chains.", caution:"Reporting a version is not endorsing every line." }
+
+  /* Timeline bank · educational summaries · not a fatwa */
+  var MILESTONES = [
+    { id:"m1", year:"c. 570 CE", ah:"pre-AH", title:"Birth in Makkah", seeker:true, body:"Born in Makkah into Banu Hashim. Orphaned early; raised with care in a noble house. Educational orientation only.", quran:"", href:"" },
+    { id:"m2", year:"595 CE", ah:"pre-AH", title:"Marriage to Khadijah (may Allah be pleased with her)", seeker:true, body:"A marriage of trust and support. Her faith and steadiness later sustained the early call.", quran:"", href:"" },
+    { id:"m3", year:"610 CE", ah:"pre-AH", title:"First revelation", seeker:true, body:"In the cave of Hira the command Iqra — Read — began the revelation. Prophethood is a trust, not a claim of self.", quran:"https://quran.com/96", href:"https://quran.com/96" },
+    { id:"m4", year:"613 CE", ah:"pre-AH", title:"Public call in Makkah", seeker:true, body:"The message moved from private circle to public invitation: tawhid, prayer, and moral reform under pressure.", quran:"", href:"" },
+    { id:"m5", year:"619 CE", ah:"pre-AH", title:"Year of Sorrow", seeker:false, body:"Loss of Khadijah and Abu Talib in close succession. Grief met with continued mission and trust in Allah.", quran:"", href:"" },
+    { id:"m6", year:"620–621", ah:"pre-AH", title:"Isra & Miraj · First pledges of Aqabah", seeker:true, body:"Night journey and ascent as a gift of strength; Yathrib pledges prepared a home for the community.", quran:"https://quran.com/17/1", href:"https://quran.com/17/1" },
+    { id:"m7", year:"622 CE", ah:"1 AH", title:"Hijrah to Madinah", seeker:true, body:"Migration by command and wisdom — building a community of worship, brotherhood, and law.", quran:"https://quran.com/9/40", href:"https://quran.com/9/40" },
+    { id:"m8", year:"624–627", ah:"2–5 AH", title:"Badr, Uhud, Khandaq", seeker:true, body:"Trials of battle taught courage, discipline, repentance after setback, and trust when surrounded.", quran:"", href:"" },
+    { id:"m9", year:"628 CE", ah:"6 AH", title:"Hudaybiyyah", seeker:true, body:"A treaty that felt heavy became an opening. Patience with principle can unlock what force cannot.", quran:"https://quran.com/48", href:"https://quran.com/48" },
+    { id:"m10", year:"630 CE", ah:"8 AH", title:"Conquest of Makkah", seeker:true, body:"Entry with humility and wide amnesty. Victory without vengeance is a prophetic standard.", quran:"", href:"" },
+    { id:"m11", year:"631–632", ah:"9–10 AH", title:"Year of Delegations · Farewell Hajj", seeker:true, body:"Tribes entered Islam; the farewell teachings stressed blood, property, honour, and holding to Quran and Sunnah.", quran:"https://quran.com/5/3", href:"https://quran.com/5/3" },
+    { id:"m12", year:"632 CE", ah:"11 AH", title:"Return to Allah", seeker:true, body:"The Messenger completed his trust. The community inherits guidance, not divinity. Educational reminder only.", quran:"", href:"" }
   ];
+
+  var AUTHORS = [
+    { name:"Urwa b. al-Zubayr", era:"~d. 94 AH", role:"Early maghazi interest among the Tabiun; link to Companion-era memory.", caution:"Material reaches us mainly through later collectors.", deep:"Often cited as a bridge from family memory of Aisha's household to written interest in campaigns." },
+    { name:"Ibn Shihab al-Zuhri", era:"~d. 124 AH", role:"Major collector; continuous narrative and combined reports.", caution:"Smooth narrative can hide multiple source voices.", deep:"Classical method: join reports for one readable path — then teachers still rank individual strands." },
+    { name:"Ibn Ishaq", era:"~d. 151 AH", role:"Connected chronological life (beginnings → mission → maghazi).", caution:"Critiqued by some hadith critics for method; central as life-historian.", deep:"Sets the spine later ages retell. Read with rank awareness, not as a single isnad-proof for every line." },
+    { name:"Ibn Hisham", era:"~d. 218 AH", role:"Main surviving recension of Ibn Ishaq; states some omissions.", caution:"Filtered edition — silence is not proof a report never circulated.", deep:"Editorial honesty is itself classical literacy: what is kept, what is cut, and why teachers still check parallel books." },
+    { name:"al-Waqidi", era:"~d. 207 AH", role:"Detailed campaign narratives (Kitab al-Maghazi).", caution:"Different job from full cradle-to-grave sira.", deep:"Useful for sequence of expeditions; still not automatic fiqh proof without grading." },
+    { name:"Ibn Sad", era:"~d. 230 AH", role:"Prophet's life plus generational biographies (Tabaqat).", caution:"Broad net — rank matters for belief and law.", deep:"Pairs sira with people: Companions and Successors as living context of transmission." },
+    { name:"al-Tabari", era:"~d. 310 AH", role:"World history frame; often keeps multiple versions with chains.", caution:"Reporting a version is not endorsing every line.", deep:"Best classroom for multi-voice reading: place reports side by side before choosing a soft lesson." }
+  ];
+
   var MICRO = {
     title:"Hudaybiyyah as a teaching scene",
     spine:"A treaty moment that looked like loss became an opening — patience with principle.",
     variants:"Later historians may preserve more than one wording or emphasis. Tabari-style reading keeps voices side by side.",
-    rank:"Use for character and sabr lessons. For legal rulings, take graded fiqh to a qualified teacher.",
-    quran:"Anchor difficult moments in Quranic guidance and verified reports — not spectacle retellings."
+    rank:"Use for character and sabr lessons. For legal rulings drawn from the episode, take graded fiqh to a qualified teacher.",
+    quran:"Anchor difficult moments in Quranic guidance and verified reports — not spectacle retellings.",
+    online:"Compare a short Quran.com reading of Surah al-Fath with a seerah summary — notice how revelation frames the event."
   };
+
   var GENRES = [
-    { title:"Hadith (proof text)", body:"Words/deeds used as evidence. Demand collection, number, and grade when possible." },
-    { title:"Maghazi (campaign story)", body:"Expeditions and sequence of events. Narrative glue is normal; still not automatic fiqh proof." },
-    { title:"Sira (life path)", body:"Continuous biography for teaching the path. Chronology + character; ranks still apply." }
+    { title:"Hadith (proof text)", body:"Words/deeds used as evidence. Demand collection, number, and grade when possible.", tip:"Sunnah.com is a study aid — still verify with teachers for rulings." },
+    { title:"Maghazi (campaign story)", body:"Expeditions and sequence of events. Narrative glue is normal; still not automatic fiqh proof.", tip:"Ask: is this sequence, character, or law?" },
+    { title:"Sira (life path)", body:"Continuous biography for teaching the path. Chronology + character; ranks still apply inside the story.", tip:"Classical sira sits between literature and history — read both carefully." }
   ];
+
   var WORKSHOP = {
     a:"Report A: The treaty terms felt heavy to many companions at first.",
     b:"Report B: The Quran spoke of a clear opening after the treaty period.",
     merged:"Combined narrative: What looked bitter in the moment was framed as opening — patience before outcome."
   };
+
   var PATHS = {
-    seeker:["Quran with a short tafsir note","Ibn Hisham spine (selected chapters)","3 sahih manners reports on Sunnah.com"],
-    daily:["One campaign summary","One character report with citation","One act of sabr written on device"],
-    dai:["Tabari dual-report habit on one scene","Name the rank of each report","If conflict remains: both to a scholar"]
+    seeker:["Quran with a short tafsir note","Ibn Hisham spine (selected chapters)","3 sahih manners reports on Sunnah.com","One character mirror step on device"],
+    daily:["One timeline milestone expand","One character report with citation","One act of sabr written on device","Optional: 10 min of a graded lecture"],
+    dai:["Tabari dual-report habit on one scene","Name the rank of each report","If conflict remains: both to a scholar","Teach one caution chip to a learner"]
   };
 
-  var si=0, mi=0, ci=0, sti=0, last=0;
+  /* Educational video desks · open on YouTube · not a fatwa · user must use judgement */
+  var VIDEOS = [
+    { title:"Seerah overview orientation", by:"Educational desk", note:"Use for map of the life path — not a substitute for graded books.", yt:"https://www.youtube.com/results?search_query=seerah+ibn+ishaq+introduction+english" },
+    { title:"Prophetic character · manners", by:"Search desk", note:"Prefer teachers who cite collections. Pause and verify.", yt:"https://www.youtube.com/results?search_query=prophetic+character+manners+sahih+hadith" },
+    { title:"Hijrah · lessons", by:"Search desk", note:"Migration as community building — educational reflection only.", yt:"https://www.youtube.com/results?search_query=hijrah+to+madinah+seerah+lessons" },
+    { title:"Hudaybiyyah · patience", by:"Search desk", note:"Pair with Quran 48. Not a legal verdict from a video.", yt:"https://www.youtube.com/results?search_query=treaty+of+hudaybiyyah+seerah" },
+    { title:"Farewell teachings", by:"Search desk", note:"Blood, property, honour — verify wording with classical sources.", yt:"https://www.youtube.com/results?search_query=farewell+sermon+prophet+muhammad+authentic" }
+  ];
+
+  var ONLINE = [
+    { title:"Sunnah.com", href:"https://sunnah.com", note:"Search graded reports · educational aid" },
+    { title:"Quran.com", href:"https://quran.com", note:"Read ayat that frame seerah moments" },
+    { title:"Kalamullah seerah books", href:"https://www.kalamullah.com/books.html", note:"Library pointers · verify editions" },
+    { title:"Abu Amina Elias · prophetic biography notes", href:"https://www.abuaminaelias.com/prophetic-biography/", note:"Contemporary notes · still not a fatwa" }
+  ];
+
+  var si=0, mi=0, ci=0, sti=0, last=0, tlMode="all", tlOpen={};
 
   function deskRoot(){ return d.getElementById("rp-seerah-desk"); }
   function srcRoot(){ return d.getElementById("rp-seerah-sources"); }
@@ -130,9 +168,39 @@
     }catch(e){}
   }
 
+  function paintTimeline(){
+    var host=d.getElementById("rp-seerah-timeline");
+    if(!host) return;
+    var list = MILESTONES.filter(function(m){ return tlMode!=="seeker" || m.seeker; });
+    host.innerHTML = list.map(function(m){
+      var open = !!tlOpen[m.id];
+      var q = m.href ? "<p class=\"rp-meta\"><a href=\""+m.href+"\" target=\"_blank\" rel=\"noopener\">Quran link</a> · educational only</p>" : "";
+      return "<article class=\"cs-plaque seerah-tl-item\" data-tl-id=\""+m.id+"\" style=\"margin:0 0 .45rem;padding:.55rem .75rem\">"+
+        "<div style=\"display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;justify-content:space-between\">"+
+        "<div><span class=\"rp-meta\">"+m.year+"</span> · <span class=\"rp-meta\">"+m.ah+"</span></div>"+
+        "<strong style=\"color:var(--cs-title,#e6c35c)\">"+m.title+"</strong></div>"+
+        "<button type=\"button\" class=\"rp-btn soft\" data-tl-toggle=\""+m.id+"\" style=\"margin-top:.35rem\">"+(open?"Hide":"Show more")+"</button>"+
+        "<div class=\"tl-body\" data-tl-body=\""+m.id+"\" "+(open?"":"hidden")+"><p style=\"margin:.4rem 0 0\">"+m.body+"</p>"+q+
+        "<p class=\"rp-meta\">Educational summary — not a fatwa · verify with classical teachers</p></div></article>";
+    }).join("");
+    /* mode buttons */
+    var bar = d.querySelector(".seerah-tl-track-bar");
+    if(bar){
+      bar.querySelectorAll("[data-tl-mode]").forEach(function(b){
+        var on = b.getAttribute("data-tl-mode")===tlMode;
+        b.setAttribute("aria-pressed", on?"true":"false");
+        b.classList.toggle("is-on", on);
+      });
+    }
+  }
+
+  function expandAllTimeline(open){
+    MILESTONES.forEach(function(m){ tlOpen[m.id] = !!open; });
+    paintTimeline();
+  }
+
   function sstate(){ try{var raw=localStorage.getItem(SKEY); if(raw) return JSON.parse(raw);}catch(e){} return {sub:"authors", author:0, drills:{}}; }
   function ssave(st){ try{localStorage.setItem(SKEY, JSON.stringify(st));}catch(e){} }
-
   function paintPath(which){
     var list=d.getElementById("sd-src-path-list"); if(!list) return;
     var items=PATHS[which]||PATHS.seeker;
@@ -152,21 +220,30 @@
       b.setAttribute("aria-selected", on?"true":"false");
     });
     if(srcSub==="authors"){
-      var ai=(st.author||0)%AUTHORS.length;
-      var a=AUTHORS[ai];
-      stage.innerHTML="<article class=\"cs-plaque\" style=\"padding:.75rem 1rem\"><p class=\"rp-meta\">Author chain · "+(ai+1)+" / "+AUTHORS.length+"</p><h3 style=\"margin:.2rem 0;color:var(--cs-title,#e6c35c)\">"+a.name+"</h3><p class=\"rp-meta\">"+a.era+"</p><p><strong>Role:</strong> "+a.role+"</p><p><strong>Caution:</strong> "+a.caution+"</p><div class=\"rp-row\" style=\"margin-top:.5rem;display:flex;gap:.4rem;flex-wrap:wrap\"><button type=\"button\" class=\"rp-btn\" data-src-act=\"author-prev\">← Prev</button><button type=\"button\" class=\"rp-btn\" data-src-act=\"author-next\">Next author →</button></div><p class=\"rp-meta\" style=\"margin-top:.5rem\">Classical literacy — not a fatwa.</p></article>";
+      var ai=(st.author||0)%AUTHORS.length; var a=AUTHORS[ai];
+      stage.innerHTML="<article class=\"cs-plaque\" style=\"padding:.75rem 1rem\"><p class=\"rp-meta\">Author chain · "+(ai+1)+" / "+AUTHORS.length+"</p><h3 style=\"margin:.2rem 0;color:var(--cs-title,#e6c35c)\">"+a.name+"</h3><p class=\"rp-meta\">"+a.era+"</p><p><strong>Role:</strong> "+a.role+"</p><p><strong>Deep note:</strong> "+a.deep+"</p><p><strong>Caution:</strong> "+a.caution+"</p><div class=\"rp-row\" style=\"margin-top:.5rem;display:flex;gap:.4rem;flex-wrap:wrap\"><button type=\"button\" class=\"rp-btn\" data-src-act=\"author-prev\">← Prev</button><button type=\"button\" class=\"rp-btn\" data-src-act=\"author-next\">Next author →</button></div><p class=\"rp-meta\" style=\"margin-top:.5rem\">Classical literacy — not a fatwa.</p></article>";
       srcStatus("Sources desk · Authors · "+a.name);
     } else if(srcSub==="microscope"){
-      stage.innerHTML="<article class=\"cs-plaque\" style=\"padding:.75rem 1rem\"><h3 style=\"color:var(--cs-title,#e6c35c)\">"+MICRO.title+"</h3><p><strong>Layer A — Spine:</strong> "+MICRO.spine+"</p><p><strong>Layer B — Variants:</strong> "+MICRO.variants+"</p><p><strong>Layer C — Rank:</strong> "+MICRO.rank+"</p><p class=\"rp-meta\">"+MICRO.quran+"</p><button type=\"button\" class=\"rp-btn\" data-src-act=\"drill-micro\">Mark drill done</button></article>";
-      srcStatus("Sources desk · Microscope · three layers");
+      stage.innerHTML="<article class=\"cs-plaque\" style=\"padding:.75rem 1rem\"><h3 style=\"color:var(--cs-title,#e6c35c)\">"+MICRO.title+"</h3><p><strong>Layer A — Spine:</strong> "+MICRO.spine+"</p><p><strong>Layer B — Variants:</strong> "+MICRO.variants+"</p><p><strong>Layer C — Rank:</strong> "+MICRO.rank+"</p><p class=\"rp-meta\">"+MICRO.quran+"</p><p><strong>Online drill:</strong> "+MICRO.online+"</p><p><a href=\"https://quran.com/48\" target=\"_blank\" rel=\"noopener\">Open Quran.com · al-Fath</a></p><button type=\"button\" class=\"rp-btn\" data-src-act=\"drill-micro\">Mark drill done</button></article>";
+      srcStatus("Sources desk · Microscope");
     } else if(srcSub==="genres"){
-      stage.innerHTML=GENRES.map(function(g){return "<article class=\"cs-plaque\" style=\"padding:.65rem .85rem;margin:0 0 .45rem\"><h4 style=\"margin:0 0 .25rem;color:var(--cs-title,#e6c35c)\">"+g.title+"</h4><p style=\"margin:0\">"+g.body+"</p></article>";}).join("")+"<p class=\"rp-meta\">Do not treat a soft story as a proof-text.</p>";
+      stage.innerHTML=GENRES.map(function(g){return "<article class=\"cs-plaque\" style=\"padding:.65rem .85rem;margin:0 0 .45rem\"><h4 style=\"margin:0 0 .25rem;color:var(--cs-title,#e6c35c)\">"+g.title+"</h4><p style=\"margin:0\">"+g.body+"</p><p class=\"rp-meta\">"+g.tip+"</p></article>";}).join("");
       srcStatus("Sources desk · Genres");
     } else if(srcSub==="workshop"){
       stage.innerHTML="<article class=\"cs-plaque\" style=\"padding:.75rem 1rem\"><h3 style=\"color:var(--cs-title,#e6c35c)\">Combined-report workshop</h3><p id=\"sd-ws-a\"><strong>Report A:</strong> "+WORKSHOP.a+"</p><p id=\"sd-ws-b\"><strong>Report B:</strong> "+WORKSHOP.b+"</p><p id=\"sd-ws-merged\" hidden><strong>Merged narrative:</strong> "+WORKSHOP.merged+"</p><div class=\"rp-row\" style=\"display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem\"><button type=\"button\" class=\"rp-btn\" data-src-act=\"ws-merge\">Merge voices</button><button type=\"button\" class=\"rp-btn soft\" data-src-act=\"ws-split\">Show separate</button></div><p class=\"rp-meta\" style=\"margin-top:.5rem\">Combined reports teach flow — and multi-voice honesty.</p></article>";
       srcStatus("Sources desk · Workshop");
+    } else if(srcSub==="videos"){
+      stage.innerHTML="<p class=\"rp-meta\">Curated search desks open on YouTube. Prefer teachers who cite sources. Videos are not fatwa.</p>"+
+        VIDEOS.map(function(v){
+          return "<article class=\"cs-plaque\" style=\"padding:.65rem .85rem;margin:0 0 .45rem\"><h4 style=\"margin:0 0 .25rem;color:var(--cs-title,#e6c35c)\">"+v.title+"</h4><p class=\"rp-meta\">"+v.by+"</p><p>"+v.note+"</p><p><a class=\"rp-btn soft\" href=\""+v.yt+"\" target=\"_blank\" rel=\"noopener\">Open video search →</a></p></article>";
+        }).join("")+
+        "<h4 style=\"margin:.75rem 0 .35rem;color:var(--cs-title,#e6c35c)\">Online deep learning shelves</h4>"+
+        ONLINE.map(function(o){
+          return "<p style=\"margin:.25rem 0\"><a href=\""+o.href+"\" target=\"_blank\" rel=\"noopener\">"+o.title+"</a> · <span class=\"rp-meta\">"+o.note+"</span></p>";
+        }).join("");
+      srcStatus("Sources desk · Video paths · educational only");
     } else {
-      stage.innerHTML="<article class=\"cs-plaque\" style=\"padding:.75rem 1rem\"><h3 style=\"color:var(--cs-title,#e6c35c)\">Reading path · on this device</h3><p class=\"rp-meta\">Not a grade of iman · educational path only</p><div class=\"rp-row\" style=\"display:flex;gap:.35rem;flex-wrap:wrap;margin:.4rem 0\"><button type=\"button\" class=\"rp-btn soft\" data-src-act=\"path-seeker\">Seeker</button><button type=\"button\" class=\"rp-btn soft\" data-src-act=\"path-daily\">Daily</button><button type=\"button\" class=\"rp-btn soft\" data-src-act=\"path-dai\">Dai</button></div><ol id=\"sd-src-path-list\" style=\"margin:.35rem 0 0 1.1rem\"></ol></article>";
+      stage.innerHTML="<article class=\"cs-plaque\" style=\"padding:.75rem 1rem\"><h3 style=\"color:var(--cs-title,#e6c35c)\">Reading path · on this device</h3><p class=\"rp-meta\">Not a grade of iman · educational path only</p><div class=\"rp-row\" style=\"display:flex;gap:.35rem;flex-wrap:wrap;margin:.4rem 0\"><button type=\"button\" class=\"rp-btn soft\" data-src-act=\"path-seeker\">Seeker</button><button type=\"button\" class=\"rp-btn soft\" data-src-act=\"path-daily\">Daily</button><button type=\"button\" class=\"rp-btn soft\" data-src-act=\"path-dai\">Dai</button></div><ol id=\"sd-src-path-list\" style=\"margin:.35rem 0 0 1.1rem\"></ol><h4 style=\"margin:.75rem 0 .35rem\">Online shelves</h4>"+ONLINE.map(function(o){return "<p style=\"margin:.2rem 0\"><a href=\""+o.href+"\" target=\"_blank\" rel=\"noopener\">"+o.title+"</a></p>";}).join("")+"</article>";
       paintPath("seeker");
       srcStatus("Sources desk · Reading path");
     }
@@ -206,6 +283,7 @@
       if(name==="character") paintChar();
       if(name==="stories") paintStory();
       if(name==="mirror") paintMirror();
+      if(name==="timeline") paintTimeline();
     }catch(e){}
   }
 
@@ -216,8 +294,12 @@
     if(a==="seerah-next"){ mi=(mi+1)%MOMENTS.length; paintMoment(); return true; }
     if(a==="char-next"){ ci=(ci+1)%CHARS.length; paintChar(); return true; }
     if(a==="prophet-next"){ sti=(sti+1)%STORIES.length; paintStory(); return true; }
-    if(a==="seerah-expand"){ var r=deskRoot(); if(r) r.querySelectorAll(".sd-panel.is-open details").forEach(function(det){ det.open=true; }); return true; }
-    if(a==="seerah-online"){ try{ w.open("https://sunnah.com","_blank","noopener"); }catch(e){} return true; }
+    if(a==="seerah-expand"){ expandAllTimeline(true); return true; }
+    if(a==="seerah-online"){
+      try{ w.open("https://en.wikipedia.org/wiki/Muhammad","_blank","noopener"); }catch(e){}
+      status("Online abstract opened · encyclopedia extract — not a fatwa");
+      return true;
+    }
     return false;
   }
 
@@ -236,16 +318,29 @@
   function wireDesk(){
     var r=deskRoot(); if(!r) return;
     r.setAttribute("data-wire-live","1");
-    r.setAttribute("data-build-seal","SEERAH-DESK-CALM-20261221");
+    r.setAttribute("data-build-seal","SEERAH-ENRICH-20261221");
     wireYt(r);
-    if(r.getAttribute("data-sd-delegate")!=="desk-v2"){
-      r.setAttribute("data-sd-delegate","desk-v2");
+    if(r.getAttribute("data-sd-delegate")!=="desk-enrich"){
+      r.setAttribute("data-sd-delegate","desk-enrich");
       r.addEventListener("click", function(ev){
         var t=ev.target; if(!t||!t.closest) return;
         var tab=t.closest("button[data-sd]");
         if(tab && r.querySelector(".sd-nav") && r.querySelector(".sd-nav").contains(tab)){
           try{ ev.preventDefault(); if(ev.stopImmediatePropagation) ev.stopImmediatePropagation(); }catch(e){}
           openTab(tab.getAttribute("data-sd")); return;
+        }
+        var mode=t.closest("[data-tl-mode]");
+        if(mode && r.contains(mode)){
+          try{ ev.preventDefault(); }catch(e0){}
+          tlMode=mode.getAttribute("data-tl-mode")||"all";
+          paintTimeline(); return;
+        }
+        var tog=t.closest("[data-tl-toggle]");
+        if(tog && r.contains(tog)){
+          try{ ev.preventDefault(); }catch(e1){}
+          var id=tog.getAttribute("data-tl-toggle");
+          tlOpen[id]=!tlOpen[id];
+          paintTimeline(); return;
         }
         var btn=t.closest("[data-rp]");
         if(!btn||!r.contains(btn)) return;
@@ -261,9 +356,9 @@
   function wireSources(){
     var r=srcRoot(); if(!r) return;
     r.setAttribute("data-wire-live","1");
-    r.setAttribute("data-build-seal","SEERAH-SOURCES-DESK-20261221");
-    if(r.getAttribute("data-src-delegate")!=="src-v1"){
-      r.setAttribute("data-src-delegate","src-v1");
+    r.setAttribute("data-build-seal","SEERAH-SOURCES-ENRICH-20261221");
+    if(r.getAttribute("data-src-delegate")!=="src-enrich"){
+      r.setAttribute("data-src-delegate","src-enrich");
       r.addEventListener("click", function(ev){
         var t=ev.target; if(!t||!t.closest) return;
         var sub=t.closest("[data-src-sub]");
@@ -281,13 +376,11 @@
     paintSources(sstate().sub||"authors");
   }
 
-  function boot(){
-    wireDesk();
-    wireSources();
-  }
+  function boot(){ wireDesk(); wireSources(); }
 
-  w.ClaritySeerahDesk = { openTab:openTab, act:act, wire:wireDesk, boot:boot, tabs:TABS, seal:"SEERAH-DESK-CALM-20261221" };
-  w.ClaritySeerahSources = { wire:wireSources, boot:wireSources, paint:paintSources, seal:"SEERAH-SOURCES-DESK-20261221" };
+  w.ClaritySeerahDesk = { openTab:openTab, act:act, wire:wireDesk, boot:boot, tabs:TABS, seal:"SEERAH-ENRICH-20261221", paintTimeline:paintTimeline };
+  w.ClaritySeerahTimeline = { boot:paintTimeline, paint:paintTimeline };
+  w.ClaritySeerahSources = { wire:wireSources, boot:wireSources, paint:paintSources, seal:"SEERAH-SOURCES-ENRICH-20261221" };
   w.ClaritySeerahMirror = { boot:paintMirror, paint:paintMirror, next:mirrorNext, done:mirrorDone, note:mirrorNote, steps:STEPS };
   w.claritySeerahMirrorNext = mirrorNext;
   w.claritySeerahMirrorDone = mirrorDone;
