@@ -1,26 +1,21 @@
-/*! companion-reminder-peak-rewire · QUIET · BUILD_SEAL VERSE · educational only — not a fatwa
- * Former version called Peak.boot/paintAll on many timers → section noise.
- * Now: single optional boot if peak missing state; never paintAll storm.
- */
+/*! peak-rewire · CALM · BUILD_SEAL NOISE-DIET-20261221 · not a fatwa */
 (function(w,d){
   "use strict";
   if (w.__RM_PEAK_REWIRE_QUIET__) return;
-  w.__RM_PEAK_REWIRE_QUIET__ = "20261220";
+  w.__RM_PEAK_REWIRE_QUIET__ = "20261221";
+  var did = false;
   function once(){
-    if (w.__RM_PEAK_REWIRE_DID__) return;
-    w.__RM_PEAK_REWIRE_DID__ = true;
+    if (did) return;
+    did = true;
     try {
       var p = w.ClarityReminderPeakR3;
-      if (!p) return;
-      if (typeof p.buildVerseLib === "function") p.buildVerseLib();
-      /* do not paintAll — too noisy; section wires own paint */
+      if (p && p.buildVerseLib) p.buildVerseLib();
+      if (p && p.buildSamLib) p.buildSamLib();
     } catch (e) {}
   }
   d.addEventListener("clarity:tab-mounted", function(ev){
     var t=""; try{ t=String((ev.detail&&ev.detail.tab)||"").toLowerCase(); }catch(e){}
     if (t && t !== "reminder") return;
-    setTimeout(once, 220);
+    setTimeout(once, 180);
   });
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(once, 100); });
-  else setTimeout(once, 100);
 })(window, document);
