@@ -3000,12 +3000,7 @@ function hajjMarkDone(){var p=hajjProg();p[hajjId()]=true;hajjSave(p);hajjShowSt
 function hajjMarkUndone(){var p=hajjProg();delete p[hajjId()];hajjSave(p);hajjShowStep(hajjId());try{hajjChecklistRender()}catch(e){}}
 function hajjTalbiyah(d){var n=0;try{n=parseInt(clarityLS.getItem(HAJJ_TALB)||'0',10)||0}catch(e){}if(d===0)n=0;else n=Math.max(0,n+d);try{clarityLS.setItem(HAJJ_TALB,String(n))}catch(e){}var el=document.getElementById('hajj-talbiyah-count');if(el)el.textContent=String(n)}
 function hajjWhereAmI(){var a=prompt('Day? 0=before, 8=Mina, 9=Arafah, 10=Eid, 11-13=Tashriq');if(a===null)return;var map={'0':'prep','8':'tarwiyah','9':'arafah','10':'jamarat10','11':'tashreeq','12':'tashreeq','13':'tashreeq'};hajjShowStep(map[String(a).trim()]||'prep')}
-function hajjPrintChecklist(){var p=hajjProg(),nusk=(document.getElementById('hajj-nusk')||{}).value||'tamattu',h='<html><head><title>Hajj checklist</title></head><body><h1>Hajj checklist</h1><p>Nusk: '+nusk+'</p><ol>';HAJJ_STEPS.forEach(function(s){if(s.id==='mistakes')return;h+='<li>'+(p[s.id]?'[x] ':'[ ] ')+s.title+'</li>'});h+='</ol>';
-
-
-<script src="/companion/assets/companion-notes-visibility-v1.js?v=20261221P3" defer></script>
-<aside data-gov="act-line" style="margin:1rem;padding:.75rem 1rem;border-left:3px solid #c9a227;background:rgba(15,76,58,.2)"><strong>One way to act — not a ruling:</strong> Capture one verified reminder with a source before sharing. Educational only — not a fatwa.</aside>
-</body></html>';var w=window.open('','_blank');if(!w){alert('Allow pop-ups');return}w.document.write(h);w.document.close();try{w.print()}catch(e){}}
+function hajjPrintChecklist(){var p=hajjProg(),nusk=(document.getElementById('hajj-nusk')||{}).value||'tamattu',h='<html><head><title>Hajj checklist</title></head><body><h1>Hajj checklist</h1><p>Nusk: '+nusk+'</p><ol>';HAJJ_STEPS.forEach(function(s){if(s.id==='mistakes')return;h+='<li>'+(p[s.id]?'[x] ':'[ ] ')+s.title+'</li>'});h+='</ol></body></html>';var w=window.open('','_blank');if(!w){alert('Allow pop-ups');return}w.document.write(h);w.document.close();try{w.print()}catch(e){}}
 function hajjInit(){try{hajjChecklistRender()}catch(e){}if(!document.getElementById('hajj-guide-card'))return;hajjFill();try{var el=document.getElementById('hajj-talbiyah-count');if(el)el.textContent=String(parseInt(clarityLS.getItem(HAJJ_TALB)||'0',10)||0)}catch(e){}hajjShowStep(hajjId()||'prep')}
 try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){try{hajjInit();if(typeof renderQuestions==='function')renderQuestions()}catch(e){}});
@@ -6944,7 +6939,9 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
       return "<hr/><h2>Card " + (i + 1) + "</h2>" + oneCardHtml(it);
     });
     var html = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"/><title>Clarity deck</title></head><body>" +
-      parts.join("\n") + "<p style=\"text-align:center\">educational only — not a fatwa</p></body></html>";
+      parts.join("\n") + "<p style=\"text-align:center\">educational only — not a fatwa</p><aside class="cm-gov-act" data-gov="act-line" style="margin:1rem;padding:.75rem 1rem;border-left:3px solid #c9a227;background:rgba(15,76,58,.2)"><strong>One way to act — not a ruling:</strong> Capture one verified reminder with a source before sharing. Educational only — not a fatwa.</aside>
+<script src="/companion/assets/companion-notes-visibility-v1.js?v=20261221P6R2" defer></script>
+</body></html>";
     downloadBlob("clarity-horizon-deck.html", html);
     status("Deck HTML ready");
   }
