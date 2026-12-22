@@ -6,17 +6,17 @@
   "use strict";
 
   function ensureRfrCss() {
-    if (d.getElementById("rfr-css-v8")) return;
+    if (d.getElementById("rfr-css-v9")) return;
     var link = d.createElement("link");
-    link.id = "rfr-css-v8";
+    link.id = "rfr-css-v9";
     link.rel = "stylesheet";
-    link.href = "/companion/assets/companion-reminder-flip-recall.css?v=20261221RFR8";
+    link.href = "/companion/assets/companion-reminder-flip-recall.css?v=20261221RFR9";
     d.head.appendChild(link);
   }
   ensureRfrCss();
 
-  if (w.__RFR_V1__ === "20261221RFR8") return;
-  w.__RFR_V1__ = "20261221RFR8";
+  if (w.__RFR_V1__ === "20261221RFR9") return;
+  w.__RFR_V1__ = "20261221RFR9";
 
   var STORE = "clarity_rfr_v4";
   var BANK = [
@@ -108,7 +108,7 @@
 
   function $(id) { return d.getElementById(id); }
   function resolveCard() {
-    return resolveCard() || $("rfr-card");
+    return $("rfr-flash") || $("rfr-card");
   }
 
   function loadState() {
