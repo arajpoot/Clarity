@@ -1,17 +1,17 @@
 /*! companion-reminder-quiz-engine.js · Quiz desk QD1 · Daily + IQ + Flip
- * BUILD_SEAL QUIZ-DESK-20261221QD1 · educational only — not a fatwa
+ * BUILD_SEAL QUIZ-DESK-20261221QD2 · educational only — not a fatwa
  */
 (function (w, d) {
   "use strict";
-  w.__NOTES_QUIZ_SEAL_V3__ = "QUIZ-DESK-20261221QD1";
-  w.__RM_QUIZ_DESK_V1__ = "QUIZ-DESK-20261221QD1";
+  w.__NOTES_QUIZ_SEAL_V3__ = "QUIZ-DESK-20261221QD2";
+  w.__RM_QUIZ_DESK_V1__ = "QUIZ-DESK-20261221QD2";
 
   function ensureCss() {
     if (d.getElementById("quiz-desk-qd1-css")) return;
     var link = d.createElement("link");
     link.id = "quiz-desk-qd1-css";
     link.rel = "stylesheet";
-    link.href = "/companion/assets/companion-quiz-desk.css?v=20261221QD1";
+    link.href = "/companion/assets/companion-quiz-desk.css?v=20261221QD2";
     d.head.appendChild(link);
   }
 
@@ -115,24 +115,27 @@
 
   function ensureTabs() {
     var r = root(); if (!r) return;
-    var bar = r.querySelector(".quiz-desk-tabs");
+    var bar = r.querySelector(".quiz-seal-tabs") || r.querySelector(".quiz-desk-tabs");
     if (!bar) {
       bar = d.createElement("div");
-      bar.className = "quiz-desk-tabs";
+      bar.className = "quiz-seal-tabs quiz-desk-tabs";
       bar.setAttribute("role", "tablist");
       bar.setAttribute("aria-label", "Quiz desk modes");
-      var host = r.querySelector("h2") || r.firstChild;
-      if (host && host.parentNode === r) host.insertAdjacentElement("afterend", bar);
-      else r.insertBefore(bar, r.firstChild);
+      var panel = q$("quiz-seal-panel-daily");
+      if (panel && panel.parentNode) panel.parentNode.insertBefore(bar, panel);
+      else r.appendChild(bar);
     }
-    [
-      { id: "daily", label: "Daily" },
+    var tabs = [
+      { id: "daily", label: "Daily Fiqh" },
       { id: "iq", label: "Sharia IQ" },
       { id: "flip", label: "Flip recall" }
-    ].forEach(function (t) {
-      if (bar.querySelector('[data-quiz-tab="' + t.id + '"]')) return;
+    ];
+    tabs.forEach(function (t) {
+      var existing = bar.querySelector('[data-quiz-tab="' + t.id + '"]');
+      if (existing) return;
       var b = d.createElement("button");
       b.type = "button";
+      b.className = "quiz-seal-tab";
       b.setAttribute("data-quiz-tab", t.id);
       b.setAttribute("role", "tab");
       b.textContent = t.label;
@@ -206,7 +209,7 @@
 
   function filtered() {
     return BANK.filter(function (item) {
-      var okT = state.topic === "All" || item.topic === state.topic ||
+      var okT = state.topic === "All" || state.topic === "all" || item.topic === state.topic ||
         (state.topic === "Tafseer" && (item.topic === "Tafseer" || item.topic === "Quran"));
       var okL = true;
       if (state.level === "beginner") okL = item.level === "beginner";
@@ -398,10 +401,11 @@
 
   function bind() {
     var r = root(); if (!r) return;
-    if (r.getAttribute("data-quiz-delegate") === "qd1") return;
-    r.setAttribute("data-quiz-delegate", "qd1");
+    if (r.getAttribute("data-quiz-delegate") === "qd2" && q$("quiz-seal-question") && (q$("quiz-seal-question").textContent || "").indexOf("Loading") < 0 && q$("quiz-seal-options") && q$("quiz-seal-options").querySelector("button")) return;
+    r.setAttribute("data-quiz-delegate", "qd2");
+    /* delegate set above */
     r.setAttribute("data-wire-live", "1");
-    r.setAttribute("data-build-seal", "QUIZ-DESK-20261221QD1");
+    r.setAttribute("data-build-seal", "QUIZ-DESK-20261221QD2");
     r.addEventListener("click", function (ev) {
       var t = ev.target; if (!t || !t.closest) return;
       var opt = t.closest("[data-quiz-opt]");
@@ -421,7 +425,7 @@
       }
       var topic = t.closest("[data-quiz-topic]");
       if (topic && r.contains(topic)) {
-        state.topic = topic.getAttribute("data-quiz-topic") || "All";
+        state.topic = (topic.getAttribute("data-quiz-topic") || "All"); if (state.topic === "all") state.topic = "All";
         state.i = 0; state.seen = {}; renderDaily(); return;
       }
       var act = t.closest("[data-quiz-act]");
@@ -464,9 +468,9 @@
   w.ClarityQuizDesk = {
     boot: boot, wire: wire, showTab: showTab,
     renderDaily: renderDaily, renderIq: renderIq, renderFlip: renderFlip,
-    bank: BANK, flipBank: FLIP_BANK, seal: "QUIZ-DESK-20261221QD1"
+    bank: BANK, flipBank: FLIP_BANK, seal: "QUIZ-DESK-20261221QD2"
   };
-  w.ClarityFlipRecall = { boot: boot, bind: wire, seal: "QUIZ-DESK-FLIP-20261221QD1" };
+  w.ClarityFlipRecall = { boot: boot, bind: wire, seal: "QUIZ-DESK-FLIP-20261221QD2" };
 
   function onMount(ev) {
     var tab = "";
