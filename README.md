@@ -1,19 +1,9 @@
-# Clarity Master Governance
+# Contracts · Bismillāh key
 
-**Contract id:** `GOV-20261219-MASTER`  
-**Canonical:** https://clarity-dawah.fyi/docs/governance/  
-**Machine-readable:** [docs/governance/GOVERNANCE.json](./docs/governance/GOVERNANCE.json)
+| File | Role |
+|------|------|
+| `CLARITY_GOVERNANCE_UNIFIED.md` | Human binding contract |
+| `BISMILLAH_KEY.json` | Machine execution key |
+| `index.html` | Invoker UI |
 
-## Invoke
-
-```
-Bismillāh
-```
-
-Aliases: `BUILD_SEAL` · `SEM_TOPO`
-
-Every upgrade and deploy is governed by this contract and must pass: crawl → sim → fix → snapshot → audit.
-
-Room apps may be stricter; they may not be weaker.
-
-Educational only — not a fatwa.
+**Invoke:** say **Bismillāh** — agents and maintainers load the JSON key and follow phase-exit gates.
