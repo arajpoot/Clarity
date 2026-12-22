@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-rfr-shell="RFR9" data-phase-plan="P0-P6-20261221" data-campus-calm-target="1" data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-CHROME1-20261222" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-rfr-shell="RFR9" data-phase-plan="P0-P6-20261221" data-campus-calm-target="1" data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-CHROME2-20261222" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <!-- §C1 ISLANDS SAFE1 · tags + isolation only · NO contain on fixed chrome · NO MO loop
   Owner engines preserved · educational only — not a fatwa
@@ -2472,43 +2472,162 @@ header.cs-top-chrome {
 <script src="/companion/assets/companion-c1-chrome-seal-v1.js?v=20261221P1" defer></script>
 <script src="/companion/assets/companion-path-gov-soft-v1.js?v=20261221P4" defer></script>
 <script src="/companion/assets/companion-engine-allowlist-seal-v1.js?v=20261221P5" defer></script>
-<script id="cs-top-chrome-guard-v1">
-/*! Top chrome persist · re-assert after calm dedupe · educational only — not a fatwa */
+
+<script id="cs-top-chrome-restore-v2">
+/*! Top chrome hard restore · if missing from DOM, reinsert · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__CS_TOP_CHROME_GUARD_V1__) return;
-  w.__CS_TOP_CHROME_GUARD_V1__ = "20261222CHROME1";
-  function paint() {
-    var el = d.getElementById("cs-top-chrome");
+  if (w.__CS_TOP_CHROME_RESTORE_V2__) return;
+  w.__CS_TOP_CHROME_RESTORE_V2__ = "20261222CHROME2";
+
+  var HEADER_HTML = "<header class=\"cs-top-chrome\" id=\"cs-top-chrome\" role=\"banner\" data-core-shell=\"top-chrome\" data-authority=\"federal\" data-shell-island=\"top-chrome\" data-island-locked=\"1\" data-c1-asset=\"1\">\n  <a class=\"cs-top-brand\" href=\"/\" title=\"Clarity \u00b7 Port\">\n    <span class=\"cs-top-mark\" aria-hidden=\"true\">\u0646</span>\n    <span class=\"cs-top-brand-text\"><strong>Clarity</strong><small>NurOS \u00b7 on-device</small></span>\n  </a>\n  \n  \n  <nav class=\"cs-room-nav cs-room-nav-inline\" aria-label=\"Clarity rooms\" data-clarity-room-nav=\"1\">\n    <a href=\"/\" data-room-link=\"port\" title=\"Port\">Port</a>\n    <a href=\"/companion/\" data-room-link=\"companion\" class=\"is-here\" aria-current=\"page\" title=\"Companion\">Companion</a>\n    <a href=\"/daily/\" data-room-link=\"yawm\" title=\"Yawm\">Yawm</a>\n    <a href=\"/campus/\" data-room-link=\"university\" title=\"University \u00b7 Campus\">University</a>\n    <a href=\"/amana/\" data-room-link=\"amana\" title=\"Am\u0101nah\">Am\u0101nah</a>\n    <a href=\"/craft/\" data-room-link=\"craft\" title=\"Craft\">Craft</a>\n  </nav>\n\n\n  <div class=\"cs-theme-pills\" role=\"group\" aria-label=\"Color theme\">\n    <button type=\"button\" class=\"cs-theme-pill\" data-cs-theme=\"light\" title=\"Day\">Day</button>\n    <button type=\"button\" class=\"cs-theme-pill\" data-cs-theme=\"dark\" title=\"Night\">Night</button>\n    <button type=\"button\" class=\"cs-theme-pill\" data-cs-theme=\"system\" title=\"System\">Auto</button>\n  </div>\n</header>";
+  var SEAL_HTML = "<p class=\"crn-seal cs-top-seal\">Five rooms \u00b7 educational only \u00b7 not a fatwa</p>";
+
+  function ensureCss() {
+    if (d.getElementById("cs-top-chrome-fortify-v2")) return;
+    var s = d.createElement("style");
+    s.id = "cs-top-chrome-fortify-v2";
+    s.textContent =
+      "#cs-top-chrome.cs-top-chrome,header.cs-top-chrome{" +
+      "display:flex!important;visibility:visible!important;opacity:1!important;" +
+      "pointer-events:auto!important;position:sticky!important;top:0!important;z-index:200!important;" +
+      "min-height:2.5rem!important;height:auto!important}" +
+      "@media (max-width:899px){" +
+      "#cs-top-chrome.cs-top-chrome{flex-direction:column!important;align-items:stretch!important;" +
+      "flex-wrap:nowrap!important;gap:.4rem!important;padding:.45rem .6rem!important;overflow:visible!important}" +
+      "#cs-top-chrome .cs-room-nav-inline{display:flex!important;flex-wrap:wrap!important;width:100%!important;" +
+      "visibility:visible!important;opacity:1!important}" +
+      "#cs-top-chrome .cs-theme-pills{display:flex!important;flex-wrap:wrap!important;width:100%!important;" +
+      "visibility:visible!important;opacity:1!important}" +
+      ".companion-banner-frame{min-height:28rem!important;height:auto!important;max-height:none!important}" +
+      "}" +
+      "#cs-top-chrome .cs-room-nav-inline a,#cs-top-chrome .cs-theme-pill{pointer-events:auto!important}";
+    d.head.appendChild(s);
+  }
+
+  function wireTheme(root) {
+    if (!root || root.__themeWired) return;
+    root.__themeWired = true;
+    root.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest && ev.target.closest("[data-cs-theme]");
+      if (!b || !root.contains(b)) return;
+      var t = b.getAttribute("data-cs-theme") || "dark";
+      try {
+        if (t === "system") {
+          var dark = w.matchMedia && w.matchMedia("(prefers-color-scheme: dark)").matches;
+          d.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } else {
+          d.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+        }
+        localStorage.setItem("clarity_cs_theme_v1", t);
+      } catch (e) {}
+      root.querySelectorAll("[data-cs-theme]").forEach(function (x) {
+        x.classList.toggle("is-on", x.getAttribute("data-cs-theme") === t);
+      });
+    });
+  }
+
+  function paint(el) {
     if (!el) return;
     try {
       el.style.setProperty("display", "flex", "important");
       el.style.setProperty("visibility", "visible", "important");
       el.style.setProperty("opacity", "1", "important");
       el.style.setProperty("pointer-events", "auto", "important");
+      el.style.setProperty("position", "sticky", "important");
+      el.style.setProperty("top", "0", "important");
+      el.style.setProperty("z-index", "200", "important");
     } catch (e) {}
-    var rooms = el.querySelector(".cs-room-nav-inline");
-    var themes = el.querySelector(".cs-theme-pills");
-    if (rooms) {
-      rooms.style.setProperty("display", "flex", "important");
-      rooms.style.setProperty("visibility", "visible", "important");
-    }
-    if (themes) {
-      themes.style.setProperty("display", "flex", "important");
-      themes.style.setProperty("visibility", "visible", "important");
-    }
+    wireTheme(el);
   }
+
+  function restore() {
+    ensureCss();
+    var el = d.getElementById("cs-top-chrome");
+    if (!el) {
+      var wrap = d.createElement("div");
+      wrap.innerHTML = HEADER_HTML;
+      el = wrap.firstElementChild;
+      if (!el) return false;
+      var banner = d.getElementById("companion-banner-shell");
+      var path = d.querySelector("section.cs-path");
+      var mount = d.getElementById("cs-mount");
+      var anchor = banner || path || mount || d.body.firstChild;
+      if (anchor && anchor.parentNode) {
+        anchor.parentNode.insertBefore(el, anchor);
+      } else if (d.body) {
+        d.body.insertBefore(el, d.body.firstChild);
+      }
+      /* seal line */
+      if (!d.querySelector(".cs-top-seal, .crn-seal")) {
+        var sealWrap = d.createElement("div");
+        sealWrap.innerHTML = SEAL_HTML;
+        if (sealWrap.firstElementChild && el.parentNode) {
+          el.parentNode.insertBefore(sealWrap.firstElementChild, el.nextSibling);
+        }
+      }
+      try { w.__CS_TOP_CHROME_RESTORED__ = (w.__CS_TOP_CHROME_RESTORED__ || 0) + 1; } catch (e2) {}
+    }
+    paint(el || d.getElementById("cs-top-chrome"));
+    return !!d.getElementById("cs-top-chrome");
+  }
+
   function boot() {
-    paint();
-    setTimeout(paint, 50);
-    setTimeout(paint, 300);
-    setTimeout(paint, 900);
+    restore();
+    [0, 50, 200, 600, 1500, 3000].forEach(function (ms) { setTimeout(restore, ms); });
   }
+
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  d.addEventListener("clarity:tab-mounted", function () { setTimeout(paint, 40); setTimeout(paint, 250); });
-  w.addEventListener("resize", function () { setTimeout(paint, 30); });
+  d.addEventListener("clarity:tab-mounted", function () {
+    setTimeout(restore, 30);
+    setTimeout(restore, 200);
+    setTimeout(restore, 800);
+  });
+  w.addEventListener("pageshow", function () { setTimeout(restore, 20); });
+
+  /* Observe body child removals of top chrome */
+  try {
+    var obs = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.type !== "childList" || !m.removedNodes) continue;
+        for (var j = 0; j < m.removedNodes.length; j++) {
+          var n = m.removedNodes[j];
+          if (n && n.id === "cs-top-chrome") {
+            setTimeout(restore, 0);
+            return;
+          }
+        }
+      }
+      if (!d.getElementById("cs-top-chrome")) setTimeout(restore, 0);
+    });
+    if (d.body) obs.observe(d.body, { childList: true, subtree: false });
+    else d.addEventListener("DOMContentLoaded", function () {
+      if (d.body) obs.observe(d.body, { childList: true, subtree: false });
+    });
+  } catch (e3) {}
+
+  w.ClarityTopChrome = { restore: restore, seal: "20261222CHROME2" };
 })(window, document);
 </script>
+
+<script id="cs-campus-calm-chrome-patch">
+/*! Do not dedupe-remove the live top chrome · educational only */
+(function(w,d){
+  "use strict";
+  var _kf = null;
+  function patch(){
+    /* no-op: restore script owns chrome */
+    try {
+      if (w.ClarityTopChrome && w.ClarityTopChrome.restore) w.ClarityTopChrome.restore();
+    } catch(e) {}
+  }
+  d.addEventListener("clarity:tab-mounted", function(){ setTimeout(patch, 60); });
+  setTimeout(patch, 100);
+  setTimeout(patch, 500);
+})(window,document);
+</script>
+
 </body>
 </html>
