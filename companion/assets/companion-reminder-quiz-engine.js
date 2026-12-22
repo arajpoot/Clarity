@@ -1,17 +1,17 @@
 /*! companion-reminder-quiz-engine.js · Quiz desk QD1 · Daily + IQ + Flip
- * BUILD_SEAL QUIZ-DESK-20261221QD2 · educational only — not a fatwa
+ * BUILD_SEAL QUIZ-DESK-20261221QD3 · educational only — not a fatwa
  */
 (function (w, d) {
   "use strict";
-  w.__NOTES_QUIZ_SEAL_V3__ = "QUIZ-DESK-20261221QD2";
-  w.__RM_QUIZ_DESK_V1__ = "QUIZ-DESK-20261221QD2";
+  w.__NOTES_QUIZ_SEAL_V3__ = "QUIZ-DESK-20261221QD3";
+  w.__RM_QUIZ_DESK_V1__ = "QUIZ-DESK-20261221QD3";
 
   function ensureCss() {
     if (d.getElementById("quiz-desk-qd1-css")) return;
     var link = d.createElement("link");
     link.id = "quiz-desk-qd1-css";
     link.rel = "stylesheet";
-    link.href = "/companion/assets/companion-quiz-desk.css?v=20261221QD2";
+    link.href = "/companion/assets/companion-quiz-desk.css?v=20261221QD3";
     d.head.appendChild(link);
   }
 
@@ -190,6 +190,24 @@
       '<button type="button" class="rfr-g" data-g="easy">Easy</button>' +
       '</div>';
     r.appendChild(panel);
+  }
+  function bindFlipDirect() {
+    var b = q$("qd-rfr-flip");
+    if (b && !b._qd3) {
+      b._qd3 = true;
+      b.addEventListener("click", function (ev) {
+        try { ev.preventDefault(); ev.stopPropagation(); } catch (e) {}
+        toggleFlip();
+      });
+    }
+    var c = q$("qd-rfr-flash");
+    if (c && !c._qd3) {
+      c._qd3 = true;
+      c.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest("[data-rfr-opt]")) return;
+        toggleFlip();
+      });
+    }
   }
 
   function quietStandaloneFlip() {
@@ -405,7 +423,7 @@
     r.setAttribute("data-quiz-delegate", "qd2");
     /* delegate set above */
     r.setAttribute("data-wire-live", "1");
-    r.setAttribute("data-build-seal", "QUIZ-DESK-20261221QD2");
+    r.setAttribute("data-build-seal", "QUIZ-DESK-20261221QD3");
     r.addEventListener("click", function (ev) {
       var t = ev.target; if (!t || !t.closest) return;
       var opt = t.closest("[data-quiz-opt]");
@@ -438,7 +456,7 @@
         return;
       }
       /* flip controls */
-      if (t.closest("#qd-rfr-flip")) { toggleFlip(); return; }
+      if (t.closest("#qd-rfr-flip") || (t.id === "qd-rfr-flip")) { try { ev.preventDefault(); ev.stopPropagation(); } catch (eF) {} toggleFlip(); return; }
       if (t.closest("#qd-rfr-next")) { state.flipIdx = (state.flipIdx + 1) % FLIP_BANK.length; renderFlip(); return; }
       if (t.closest("#qd-rfr-prev")) { state.flipIdx = (state.flipIdx - 1 + FLIP_BANK.length) % FLIP_BANK.length; renderFlip(); return; }
       if (t.closest("#qd-rfr-shuffle")) {
@@ -460,7 +478,7 @@
   }
 
   function wire() {
-    ensureCss(); ensureTabs(); ensureFlipPanel(); quietStandaloneFlip(); bind();
+    ensureCss(); ensureTabs(); ensureFlipPanel(); bindFlipDirect(); quietStandaloneFlip(); bind();
     showTab(state.tab || "daily");
   }
   function boot() { wire(); }
@@ -468,9 +486,9 @@
   w.ClarityQuizDesk = {
     boot: boot, wire: wire, showTab: showTab,
     renderDaily: renderDaily, renderIq: renderIq, renderFlip: renderFlip,
-    bank: BANK, flipBank: FLIP_BANK, seal: "QUIZ-DESK-20261221QD2"
+    bank: BANK, flipBank: FLIP_BANK, seal: "QUIZ-DESK-20261221QD3"
   };
-  w.ClarityFlipRecall = { boot: boot, bind: wire, seal: "QUIZ-DESK-FLIP-20261221QD2" };
+  w.ClarityFlipRecall = { boot: boot, bind: wire, seal: "QUIZ-DESK-FLIP-20261221QD3" };
 
   function onMount(ev) {
     var tab = "";
