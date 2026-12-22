@@ -6,17 +6,17 @@
   "use strict";
 
   function ensureRfrCss() {
-    if (d.getElementById("rfr-css-v7")) return;
+    if (d.getElementById("rfr-css-v8")) return;
     var link = d.createElement("link");
-    link.id = "rfr-css-v7";
+    link.id = "rfr-css-v8";
     link.rel = "stylesheet";
-    link.href = "/companion/assets/companion-reminder-flip-recall.css?v=20261221RFR7";
+    link.href = "/companion/assets/companion-reminder-flip-recall.css?v=20261221RFR8";
     d.head.appendChild(link);
   }
   ensureRfrCss();
 
-  if (w.__RFR_V1__ === "20261221RFR7") return;
-  w.__RFR_V1__ = "20261221RFR7";
+  if (w.__RFR_V1__ === "20261221RFR8") return;
+  w.__RFR_V1__ = "20261221RFR8";
 
   var STORE = "clarity_rfr_v4";
   var BANK = [
@@ -107,6 +107,9 @@
   var poolIdx = {}, state = { score: 0, grades: {}, bgMode: "auto", bgUrl: null, bgKind: "blank" };
 
   function $(id) { return d.getElementById(id); }
+  function resolveCard() {
+    return resolveCard() || $("rfr-card");
+  }
 
   function loadState() {
     try {
@@ -215,7 +218,7 @@
 
   function setFlipped(on) {
     flipped = !!on;
-    var c = $("rfr-flash");
+    var c = resolveCard();
     if (c) {
       if (flipped) c.classList.add("is-flipped");
       else c.classList.remove("is-flipped");
@@ -229,6 +232,18 @@
   }
 
   function render() {
+    /* RFR8 vis: ensure flash desk has height even if external CSS lags */
+    var card = resolveCard ? resolveCard() : ($("rfr-flash") || $("rfr-card"));
+    if (card) {
+      try {
+        card.style.minHeight = "16rem";
+        card.style.height = "auto";
+        card.style.display = "block";
+        card.style.visibility = "visible";
+        card.style.opacity = "1";
+      } catch (e) {}
+    }
+
     var item = BANK[idx];
     if (!item) return;
     setFlipped(false);
@@ -332,7 +347,7 @@
         else loadScene(k, null, true);
       });
     });
-    var c = $("rfr-flash");
+    var c = resolveCard();
     if (c && !c._rfr4) {
       c._rfr4 = true;
       c.addEventListener("click", function () { toggleFlip(); });
