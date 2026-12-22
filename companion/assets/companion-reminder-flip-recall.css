@@ -1,14 +1,15 @@
-/* companion-reminder-flip-recall.css · RFR8 visibility fix
- * Root: after #rfr-card → #rfr-flash rename, RFR5 CSS still targeted .rfr-card only → height 0.
- * Target both class names. Educational only — not a fatwa.
- */
+/* companion-reminder-flip-recall.css · RFR9 · visible + centered · educational only — not a fatwa */
 #reminder-flip-recall .rfr-wrap {
-  perspective: 1400px;
-  margin: 1rem 0;
-  min-height: 14rem;
-  display: block !important;
+  display: flex !important;
+  justify-content: center;
+  align-items: stretch;
+  margin: 1.1rem auto;
+  min-height: 16rem;
+  width: 100%;
+  max-width: 28rem;
   visibility: visible !important;
   opacity: 1 !important;
+  box-sizing: border-box;
 }
 #reminder-flip-recall .rfr-card,
 #reminder-flip-recall .rfr-flash,
@@ -20,26 +21,28 @@
   opacity: 1 !important;
   min-height: 16rem !important;
   height: auto !important;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
   border-radius: 16px;
-  border: 1px solid rgba(212, 180, 90, 0.35);
-  background: rgba(11, 31, 26, 0.94);
+  border: 1px solid rgba(212, 180, 90, 0.4);
+  background: rgba(11, 31, 26, 0.96);
   color: #e8f0ea;
   cursor: pointer;
   overflow: visible;
   box-sizing: border-box;
+  box-shadow: 0 8px 28px rgba(0,0,0,.25);
 }
 #reminder-flip-recall .rfr-card:focus-visible,
 #reminder-flip-recall .rfr-flash:focus-visible {
   outline: 2px solid #d4b45a;
   outline-offset: 3px;
 }
-#reminder-flip-recall .rfr-face {
-  box-sizing: border-box;
-}
 #reminder-flip-recall .rfr-front,
 #reminder-flip-recall .rfr-back {
-  padding: 1rem 1.1rem 1.15rem;
+  padding: 1.15rem 1.2rem 1.25rem;
   box-sizing: border-box;
+  text-align: left;
 }
 #reminder-flip-recall .rfr-front {
   display: block !important;
@@ -47,13 +50,9 @@
   opacity: 1 !important;
   min-height: 14rem;
 }
-#reminder-flip-recall .rfr-back {
-  display: none;
-}
+#reminder-flip-recall .rfr-back { display: none; }
 #reminder-flip-recall .rfr-card.is-flipped .rfr-front,
-#reminder-flip-recall .rfr-flash.is-flipped .rfr-front {
-  display: none !important;
-}
+#reminder-flip-recall .rfr-flash.is-flipped .rfr-front { display: none !important; }
 #reminder-flip-recall .rfr-card.is-flipped .rfr-back,
 #reminder-flip-recall .rfr-flash.is-flipped .rfr-back {
   display: block !important;
@@ -79,22 +78,23 @@
 #reminder-flip-recall .rfr-q {
   font-size: 1.05rem;
   font-weight: 650;
-  margin: 0.35rem 0 0.75rem;
+  margin: 0.35rem 0 0.85rem;
   color: #f2f7f3 !important;
   display: block !important;
+  line-height: 1.4;
 }
 #reminder-flip-recall .rfr-opts {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid !important;
-  gap: 0.45rem;
+  gap: 0.5rem;
   visibility: visible !important;
   opacity: 1 !important;
 }
 #reminder-flip-recall .rfr-opts li {
   margin: 0;
-  padding: 0.65rem 0.8rem;
+  padding: 0.7rem 0.85rem;
   border-radius: 12px;
   border: 1px solid rgba(212, 180, 90, 0.4);
   background: rgba(232, 240, 234, 0.12);
@@ -105,8 +105,9 @@
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  min-height: 2.2rem;
+  min-height: 2.35rem;
   line-height: 1.35;
+  text-align: left;
 }
 #reminder-flip-recall .rfr-opts li:hover,
 #reminder-flip-recall .rfr-opts li:focus-visible {
@@ -115,21 +116,22 @@
 }
 #reminder-flip-recall .rfr-opts li.is-pick {
   border-color: #d4b45a;
-  background: rgba(212, 180, 90, 0.2);
+  background: rgba(212, 180, 90, 0.22);
 }
 #reminder-flip-recall .rfr-opts li.is-correct {
   border-color: #1fa67a;
-  background: rgba(31, 166, 122, 0.3);
+  background: rgba(31, 166, 122, 0.32);
   box-shadow: 0 0 0 1px rgba(31, 166, 122, 0.45);
 }
 #reminder-flip-recall .rfr-hint {
   font-size: 0.75rem;
   opacity: 0.75;
-  margin: 0.65rem 0 0;
+  margin: 0.7rem 0 0;
   color: #cfe0d6;
+  text-align: center;
 }
 #reminder-flip-recall .rfr-ans {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #d4b45a;
   margin: 0.4rem 0;
@@ -139,14 +141,8 @@
   line-height: 1.45;
   color: #cfe0d6;
 }
-#reminder-flip-recall .rfr-ref {
-  font-size: 0.78rem;
-  opacity: 0.9;
-  margin-top: 0.5rem;
-}
-#reminder-flip-recall .rfr-ref a {
-  color: #7fd4b0;
-}
+#reminder-flip-recall .rfr-ref { font-size: 0.78rem; opacity: 0.9; margin-top: 0.5rem; }
+#reminder-flip-recall .rfr-ref a { color: #7fd4b0; }
 #reminder-flip-recall .rfr-source {
   margin-top: 0.55rem;
   padding: 0.55rem 0.7rem;
@@ -158,20 +154,22 @@
 #reminder-flip-recall .rfr-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
   align-items: center;
-  margin: 0.75rem 0;
+  justify-content: center;
+  margin: 0.85rem auto 0.35rem;
+  max-width: 28rem;
 }
 #reminder-flip-recall .rfr-grade {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   align-items: center;
-  margin: 0.5rem 0 0;
+  justify-content: center;
+  margin: 0.5rem auto 0;
+  max-width: 28rem;
 }
-#reminder-flip-recall .rfr-grade[hidden] {
-  display: none !important;
-}
+#reminder-flip-recall .rfr-grade[hidden] { display: none !important; }
 #reminder-flip-recall .rfr-g {
   border-radius: 999px;
   border: 1px solid rgba(212, 180, 90, 0.35);
@@ -180,7 +178,21 @@
   padding: 0.4rem 0.75rem;
   cursor: pointer;
 }
+#reminder-flip-recall .rfr-scene-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem auto;
+  max-width: 32rem;
+}
 #reminder-flip-recall .rfr-chip.is-on {
   border-color: #d4b45a;
   background: rgba(212, 180, 90, 0.2);
+}
+#reminder-flip-recall .rfr-path {
+  max-width: 28rem;
+  margin-left: auto;
+  margin-right: auto;
 }
