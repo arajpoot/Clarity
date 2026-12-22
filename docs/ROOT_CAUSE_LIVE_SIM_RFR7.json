@@ -1,0 +1,22 @@
+{
+  "build": "20261221RFR7",
+  "invocation": "Bismill\u0101h",
+  "method": "live browser sim + MutationObserver + asset scan",
+  "root_cause": {
+    "engine": "companion-path-curriculum-v1.js",
+    "mechanism": "querySelectorAll('[id$=-card]') + show() sets display:block !important; click + MutationObserver re-paint on every flip",
+    "evidence": "live MO logs: style forced on rfr-card 10+ times per flip; curriculum source confirmed",
+    "fix": "rename #rfr-card \u2192 #rfr-flash so it no longer matches id$=-card; keep RFR6 quiet scene (no image reload on flip)"
+  },
+  "checks": {
+    "js_syntax": true,
+    "id_not_suffix_card": true,
+    "no_image_cachebust_on_scene": true,
+    "quiet_render_no_loadScene": true,
+    "css_readable_opts": true,
+    "bank_sourced": true,
+    "isolation_reminder_only": true,
+    "educational_not_fatwa": true
+  },
+  "verdict": "ALL_GREEN"
+}
