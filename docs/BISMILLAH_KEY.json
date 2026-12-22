@@ -1,0 +1,173 @@
+{
+  "id": "CLARITY_GOVERNANCE_UNIFIED",
+  "version": "20261221U1",
+  "invocation_key": "Bismillāh",
+  "invocation_aliases": [
+    "Bismillah",
+    "bismillah",
+    "BISMILLAH",
+    "بسم الله"
+  ],
+  "binding": true,
+  "educational_only": true,
+  "not_a_fatwa": true,
+  "not_legal_advice": true,
+  "not_a_bank": true,
+  "site": "https://clarity-dawah.fyi",
+  "purpose": "Help users furnish the grave through daily practice and private amānah / legacy preparation.",
+  "documents": {
+    "human": "/docs/contracts/CLARITY_GOVERNANCE_UNIFIED.md",
+    "machine": "/docs/contracts/BISMILLAH_KEY.json",
+    "board": "/docs/governance/",
+    "legacy_longform": "/docs/GOVERNANCE_CONTRACT.md"
+  },
+  "rooms": {
+    "isolation_domains": [
+      "companion",
+      "yawm",
+      "university",
+      "amana"
+    ],
+    "soft_surfaces": [
+      "craft"
+    ],
+    "port": "/",
+    "jobs": {
+      "port": "Wayfinding · castle map · PWA entry",
+      "companion": "Reminder · path · multi-hub tools · six-tab shell",
+      "yawm": "Calm today’s portion · /daily/ SoT",
+      "university": "Ordered curriculum · Campus",
+      "amana": "Trust · legacy desk · optional vault",
+      "craft": "Atelier soft fifth · meme · tajweed · calligraphy"
+    }
+  },
+  "chrome": {
+    "five_room_rail": true,
+    "craft_is_soft_tile": true,
+    "single_rail_only": true,
+    "room_nav_selectors": [
+      ".clarity-room-nav",
+      ".cs-room-nav",
+      "[data-clarity-room-nav]"
+    ],
+    "no_second_rail": true,
+    "no_cross_room_module_imports": true
+  },
+  "clauses": {
+    "castle": "Each room has a job. Prefer cache and progressive disclosure over deletion.",
+    "enrichment_hold": "Do not strip room enrichment without explicit decision. Migration requires equal-or-better destination and clear link.",
+    "visibility": {
+      "id": "V1-V4",
+      "must": [
+        "mounted_work_seeable",
+        "no_hard_wipe_of_active_markup",
+        "media_min_height",
+        "details_access_preserved"
+      ]
+    },
+    "sources": {
+      "id": "SRC1",
+      "quran": "Prefer Quran.com",
+      "hadith": "Prefer Sunnah.com with collection · number · grade",
+      "must_not": [
+        "present_machine_translation_as_official_tafsir",
+        "free_type_scripture_as_revelation"
+      ]
+    },
+    "privacy": {
+      "id": "P1",
+      "on_device_first": true,
+      "no_server_vault_passphrases": true
+    },
+    "upgrades": {
+      "id": "U1",
+      "must": [
+        "additive_first",
+        "soft_noop_over_delete",
+        "no_work_loss",
+        "stricter_ok_weaker_not"
+      ]
+    },
+    "shariah_posture": [
+      "arabic_on_top_for_quran_text",
+      "translation_is_bridge_not_replacement",
+      "citation_required_on_practice_cards",
+      "name_the_report_not_the_sunnah_blanket",
+      "one_way_to_act_not_a_ruling",
+      "acceptance_is_with_Allah"
+    ]
+  },
+  "companion": {
+    "foundation_seal": "v1",
+    "governance_stamp": "GOV-20261213",
+    "shell_owns": [
+      "door_rail",
+      "adhkar_rail",
+      "help_map_rail_label",
+      "learning_path_chrome",
+      "cs_mount_host",
+      "top_chrome_banner",
+      "room_nav"
+    ],
+    "tabs": [
+      "reminder",
+      "reality",
+      "reflection",
+      "action",
+      "notes",
+      "about"
+    ],
+    "tab_owns": "curriculum_authority_and_deep_learning_engines",
+    "mount_lifecycle": [
+      "bootstrap",
+      "mount",
+      "unmount"
+    ],
+    "phase_plan": "P0-P6-20261221"
+  },
+  "execution": {
+    "when_key_invoked": [
+      "Load this JSON as binding machine contract",
+      "Treat CLARITY_GOVERNANCE_UNIFIED.md as human binding text",
+      "Scope work to named room only unless key says castle-wide",
+      "Refuse silent enrichment thinning",
+      "Require visibility:seen or fold-open on phase exit",
+      "Keep educational only — not a fatwa stamp",
+      "Do not touch isolation boundaries without explicit ticket"
+    ],
+    "phase_exit_requires": [
+      "enrichment_hold_ok",
+      "visibility_ok",
+      "isolation_ok",
+      "sources_ok",
+      "smoke_green"
+    ],
+    "default_changelog": {
+      "enrichment": "held",
+      "visibility": "seen",
+      "scope": "named-room-only"
+    }
+  },
+  "amana_isolation": {
+    "must_not_from_other_rooms": [
+      "dayn_mutators",
+      "passphrase_unlock_logic",
+      "ledger_writes"
+    ]
+  },
+  "yawm_isolation": {
+    "owns": [
+      "/daily/",
+      "/daily/modules/*"
+    ],
+    "must_not": [
+      "amana_mutators",
+      "live_salah_calculator_as_mosque_timetable"
+    ]
+  },
+  "craft_isolation": {
+    "soft_fifth": true,
+    "self_contained_preferred": true,
+    "campus_lab_optional_bridge_only": true
+  }
+}

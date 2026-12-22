@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html data-gov-build="GOV-20261213-C1" lang="en">
+<html data-gov-build="GOV-20261213-C1" data-invocation-key="Bismillāh" data-unified-contract="20261221U1" lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clarity · Governance contract</title>
+  <title>Clarity · Docs · Bismillāh Governance</title>
   <meta name="description" content="Binding Clarity governance GOV-20261213: submission, sources, privacy, visibility, foundation, Build Seal, upgrade preserve, ClarityTabModel. Educational only — not a fatwa.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://clarity-dawah.fyi/docs/governance/">
@@ -334,5 +334,23 @@
     </div>
 
   </div>
+
+<script>
+(function(){
+  fetch("/docs/contracts/BISMILLAH_KEY.json?v=20261221U1",{cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("x"); return r.json(); })
+    .then(function(k){
+      window.__CLARITY_BISMILLAH_KEY__ = k;
+      document.documentElement.setAttribute("data-bismillah-key", k.version||"ok");
+      var s=document.getElementById("bismillah-key-status");
+      if(s) s.textContent = "Key loaded · " + (k.version||"") + " · rooms: isolation + Craft soft fifth · educational only — not a fatwa.";
+    })
+    .catch(function(){
+      var s=document.getElementById("bismillah-key-status");
+      if(s) s.textContent = "Deploy /docs/contracts/BISMILLAH_KEY.json to activate machine key.";
+    });
+})();
+</script>
+
 </body>
 </html>
