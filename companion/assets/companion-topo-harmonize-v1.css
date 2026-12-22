@@ -1,0 +1,173 @@
+/*! companion-topo-harmonize-v1 · Quiz-desk typography companion-wide · NurOS v3 · educational only — not a fatwa */
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;650;700&display=swap");
+
+:root {
+  --cs-font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cs-font-display: "Amiri", "Times New Roman", serif;
+  --cs-font-ar: "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
+  --cs-title: #e6c35c;
+  --cs-title-bright: #f0d78a;
+  --cs-ink: #e8f0ea;
+  --cs-ink-muted: #c5d4cb;
+  --cs-plaque-border: rgba(201, 162, 39, 0.38);
+  --cs-h2-size: 1.08rem;
+  --cs-lead-size: 0.86rem;
+  --cs-body-size: 0.92rem;
+  --cs-small-size: 0.8rem;
+  --cs-num-size: 0.78rem;
+}
+
+/* Mount + all tab bodies inherit Quiz-desk rhythm */
+#cs-mount,
+#cs-mount [data-cs-mounted],
+#cs-mount .cs-plaque,
+#cs-mount section,
+main[data-cs-tab-body],
+.cs-topo-paint {
+  font-family: var(--cs-font-ui) !important;
+  color: var(--cs-ink);
+  font-size: var(--cs-body-size);
+  line-height: 1.45;
+}
+
+/* Headings — match Quiz seal h2 */
+#cs-mount h2,
+#cs-mount .cs-plaque > h2,
+#cs-mount .cs-plaque-head h2,
+#cs-mount .quiz-seal-head h2,
+#cs-mount .td-head h2,
+#cs-mount [id^="rm-h-"],
+#fiqh-quiz-card h2,
+#reminder-aakhira-desk h2,
+#rp-seerah-desk h2,
+#rp-tafseer-desk h2 {
+  font-family: var(--cs-font-ui) !important;
+  font-size: var(--cs-h2-size) !important;
+  font-weight: 650 !important;
+  color: var(--cs-title) !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.35rem 0 !important;
+}
+
+/* Section numbers — compact gold chip */
+#cs-mount .rp-sec-num,
+#cs-mount .sec-num {
+  display: inline-block;
+  font-size: var(--cs-num-size) !important;
+  font-weight: 700;
+  color: #0c1a14;
+  background: linear-gradient(135deg, #e6c35c, #c9a227);
+  border-radius: 999px;
+  padding: 0.12rem 0.45rem;
+  margin-inline-end: 0.35rem;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+
+/* Lead / subcopy — Quiz .td-src / .siq-sub scale */
+#cs-mount .lead,
+#cs-mount .td-src,
+#cs-mount .siq-sub,
+#cs-mount .cs-plaque > p.lead,
+#cs-mount .cs-plaque-head .lead {
+  font-size: var(--cs-lead-size) !important;
+  line-height: 1.45 !important;
+  color: var(--cs-ink-muted) !important;
+  margin: 0.25rem 0 0.5rem !important;
+}
+
+#cs-mount p,
+#cs-mount .ak-card p,
+#cs-mount article p {
+  font-size: var(--cs-body-size);
+  line-height: 1.45;
+}
+
+#cs-mount .disc,
+#cs-mount .disclaimer,
+#cs-mount [class*="disclaimer"] {
+  font-size: var(--cs-small-size) !important;
+  opacity: 0.9;
+}
+
+/* Arabic — Amiri, calm size */
+#cs-mount [dir="rtl"],
+#cs-mount [lang="ar"],
+#cs-mount .ak-ar,
+#cs-mount .quran-ar,
+#cs-mount .ayah-ar {
+  font-family: var(--cs-font-ar) !important;
+  font-size: 1.15rem !important;
+  line-height: 1.85 !important;
+  color: #f3e6c0;
+}
+
+/* NurOS v3 icons — one size site-wide in plaques */
+#cs-mount .nuros-icon.rp-h-ico,
+#cs-mount h2 .nuros-icon,
+#cs-mount .cs-plaque-head .nuros-icon {
+  width: 1.7rem !important;
+  height: 1.7rem !important;
+  margin-inline-end: 0.4rem !important;
+  vertical-align: middle !important;
+  flex-shrink: 0;
+}
+
+/* Hide non-NurOS icon slots */
+#cs-mount span.cs-ico:not(.nuros-icon) {
+  display: none !important;
+}
+
+/* Tab pills / desk chips — Quiz tab rhythm */
+#cs-mount .quiz-seal-tab,
+#cs-mount .ak-tab,
+#cs-mount .ts-tab,
+#cs-mount .sd-tab,
+#cs-mount [role="tablist"] > button {
+  font-family: var(--cs-font-ui) !important;
+  font-size: 0.82rem !important;
+  font-weight: 500;
+  border-radius: 999px !important;
+  padding: 0.35rem 0.75rem !important;
+}
+
+/* Cards inside desks */
+#cs-mount .ak-card,
+#cs-mount .akhirah-card,
+#cs-mount .cs-plaque article {
+  font-size: var(--cs-body-size);
+}
+#cs-mount .ak-card strong,
+#cs-mount article strong {
+  color: #e8d5a3;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Path tiles — slightly tighter to match */
+.cs-path .path-tile h3,
+.cs-path [data-cs-path] strong {
+  font-size: 0.92rem !important;
+  font-weight: 650;
+  color: var(--cs-title);
+}
+.cs-path .path-tile p,
+.cs-path [data-cs-path] p {
+  font-size: 0.8rem !important;
+  line-height: 1.4;
+}
+
+/* Hero / foundation titles */
+#cs-mount .cs-foundation-hero h1,
+#cs-mount .cs-foundation-hero .fh-title {
+  font-family: var(--cs-font-ui) !important;
+  font-size: 1.2rem !important;
+  font-weight: 650;
+  color: var(--cs-title-bright) !important;
+}
+
+/* Soft gold plaque border harmony */
+#cs-mount .cs-plaque {
+  border-color: var(--cs-plaque-border);
+}
