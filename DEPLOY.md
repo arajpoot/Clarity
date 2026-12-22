@@ -1,11 +1,14 @@
-# Master governance deploy
+# GOV-TOPO-ICON-1 · binding topography + NurOS customization
 
-Upload:
+Upload to root:
   docs/governance/index.html
   docs/governance/GOVERNANCE.json
-  docs/GOVERNANCE.json
-  README.md
 
-Invoke: Bismillāh
+Upload to companion:
+  companion/index.html
+  companion/assets/nuros-icons-v3-extend.css
+  companion/assets/companion-topo-harmonize-v1.css
 
+Invoke key: Bismillāh · alias TOPO_ICON
+Core pack remains: /assets/css/nuros-icons-v3.css
 Educational only — not a fatwa.
