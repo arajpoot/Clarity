@@ -1,21 +1,22 @@
-/*! companion-reminder-flip-recall.js · extracted from Reminder tab · educational only — not a fatwa */
+/*! companion-reminder-flip-recall.js · RFR7 root-cause: avoid id$=-card (path-curriculum show war)
+ * · extracted from Reminder tab · educational only — not a fatwa */
 /* Source script id: reminder-flip-recall-v1 · markup remains source of truth in tab HTML */
 /*! Flip recall final · persist scene · two-way flip · local path · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
 
   function ensureRfrCss() {
-    if (d.getElementById("rfr-css-v5")) return;
+    if (d.getElementById("rfr-css-v7")) return;
     var link = d.createElement("link");
-    link.id = "rfr-css-v5";
+    link.id = "rfr-css-v7";
     link.rel = "stylesheet";
-    link.href = "/companion/assets/companion-reminder-flip-recall.css?v=20261221RFR5";
+    link.href = "/companion/assets/companion-reminder-flip-recall.css?v=20261221RFR7";
     d.head.appendChild(link);
   }
   ensureRfrCss();
 
-  if (w.__RFR_V1__ === "20261221RFR5") return;
-  w.__RFR_V1__ = "20261221RFR5";
+  if (w.__RFR_V1__ === "20261221RFR7") return;
+  w.__RFR_V1__ = "20261221RFR7";
 
   var STORE = "clarity_rfr_v4";
   var BANK = [
@@ -167,7 +168,10 @@
     });
   }
 
-  function loadScene(kind, persistUrl) {
+  function loadScene(kind, persistUrl, forcePhoto) {
+    /* Quiet scene: gradients by default. Photos only when user picks a scene chip (not on every flip). */
+    var prevKind = bgKind;
+    var prevUrl = bgUrl;
     if (kind === "auto") {
       bgMode = "auto";
       var topic = (BANK[idx] && BANK[idx].topic) || "Fiqh";
@@ -177,12 +181,20 @@
     }
     d.querySelectorAll("#reminder-flip-recall [data-rfr-bg]").forEach(function (b) {
       var v = b.getAttribute("data-rfr-bg");
-      b.classList.toggle("is-on", v === bgMode);
+      b.classList.toggle("is-on", v === bgMode || (bgMode === "auto" && v === "auto"));
     });
     if (kind === "blank") {
       bgUrl = null; bgKind = "blank"; applyBg(); saveState(); return;
     }
     bgKind = kind;
+    /* Soft mode: use gradients only unless forcePhoto or explicit persistUrl */
+    if (!forcePhoto && !persistUrl) {
+      bgUrl = null;
+      if (prevKind === bgKind && !prevUrl) { /* no-op paint */ saveState(); return; }
+      applyBg();
+      saveState();
+      return;
+    }
     if (persistUrl) {
       bgUrl = persistUrl;
       applyBg();
@@ -191,22 +203,29 @@
     }
     var pool = POOLS[kind] || POOLS.nature || [];
     if (!pool.length) { bgUrl = null; applyBg(); saveState(); return; }
-    poolIdx[kind] = ((poolIdx[kind] || 0) + 1) % pool.length;
-    var url = pool[poolIdx[kind]];
+    /* Stable pick — no Date.now cache-bust (was causing flip noise) */
+    if (poolIdx[kind] == null) poolIdx[kind] = 0;
+    var url = pool[poolIdx[kind] % pool.length];
+    if (url === prevUrl && bgKind === prevKind) { applyBg(); saveState(); return; }
     var img = new Image();
-    img.crossOrigin = "anonymous";
     img.onload = function () { bgUrl = url; applyBg(); saveState(); };
     img.onerror = function () { bgUrl = null; applyBg(); saveState(); };
-    img.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
+    img.src = url;
   }
 
   function setFlipped(on) {
     flipped = !!on;
-    var c = $("rfr-card");
-    if (c) c.classList.toggle("is-flipped", flipped);
-    if ($("rfr-grade")) $("rfr-grade").hidden = !flipped;
+    var c = $("rfr-flash");
+    if (c) {
+      if (flipped) c.classList.add("is-flipped");
+      else c.classList.remove("is-flipped");
+    }
     if ($("rfr-reveal")) $("rfr-reveal").textContent = flipped ? "Flip back" : "Flip";
-    var g = $("rfr-grade"); if (g) { if (flipped) g.removeAttribute("hidden"); else g.setAttribute("hidden", ""); }
+    var g = $("rfr-grade");
+    if (g) {
+      if (flipped) g.removeAttribute("hidden");
+      else g.setAttribute("hidden", "");
+    }
   }
 
   function render() {
@@ -257,8 +276,8 @@
       });
       ul.appendChild(li);
     });
-    if (bgMode === "auto") loadScene("auto");
-    else applyBg();
+    /* Quiet: do not re-fetch scene photos on every card paint */
+    applyBg();
     paintPath();
   }
 
@@ -307,10 +326,13 @@
     });
     d.querySelectorAll("#reminder-flip-recall [data-rfr-bg]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        loadScene(btn.getAttribute("data-rfr-bg"));
+        var k = btn.getAttribute("data-rfr-bg");
+        /* Soft/blank/auto stay on gradients; named scenes may load one stable photo once */
+        if (k === "auto" || k === "blank") loadScene(k, null, false);
+        else loadScene(k, null, true);
       });
     });
-    var c = $("rfr-card");
+    var c = $("rfr-flash");
     if (c && !c._rfr4) {
       c._rfr4 = true;
       c.addEventListener("click", function () { toggleFlip(); });
