@@ -1,12 +1,15 @@
-/* companion-reminder-flip-recall.css · RFR9 · visible + centered · educational only — not a fatwa */
+/* RFR10 · fonts + full options + scene paint · educational only — not a fatwa */
+#reminder-flip-recall {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
 #reminder-flip-recall .rfr-wrap {
   display: flex !important;
   justify-content: center;
   align-items: stretch;
   margin: 1.1rem auto;
-  min-height: 16rem;
+  min-height: 18rem;
   width: 100%;
-  max-width: 28rem;
+  max-width: 26rem;
   visibility: visible !important;
   opacity: 1 !important;
   box-sizing: border-box;
@@ -19,177 +22,192 @@
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  min-height: 16rem !important;
+  min-height: 18rem !important;
   height: auto !important;
   width: 100%;
-  max-width: 28rem;
+  max-width: 26rem;
   margin: 0 auto;
   border-radius: 16px;
-  border: 1px solid rgba(212, 180, 90, 0.4);
-  background: rgba(11, 31, 26, 0.96);
-  color: #e8f0ea;
+  border: 1px solid rgba(212, 180, 90, 0.45);
+  background: linear-gradient(165deg, #0f2a22, #0a1812);
+  color: #f2f7f3;
   cursor: pointer;
-  overflow: visible;
+  overflow: visible !important;
   box-sizing: border-box;
-  box-shadow: 0 8px 28px rgba(0,0,0,.25);
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-#reminder-flip-recall .rfr-card:focus-visible,
-#reminder-flip-recall .rfr-flash:focus-visible {
-  outline: 2px solid #d4b45a;
-  outline-offset: 3px;
+#reminder-flip-recall .rfr-flash[data-scene="nature"],
+#reminder-flip-recall .rfr-card[data-scene="nature"] {
+  background: linear-gradient(165deg, #1a3a28, #0c1810) !important;
+  border-color: rgba(80, 160, 110, 0.5);
+}
+#reminder-flip-recall .rfr-flash[data-scene="holy"],
+#reminder-flip-recall .rfr-card[data-scene="holy"] {
+  background: linear-gradient(165deg, #2a3a28, #121a14) !important;
+  border-color: rgba(212, 180, 90, 0.55);
+}
+#reminder-flip-recall .rfr-flash[data-scene="spirit"],
+#reminder-flip-recall .rfr-card[data-scene="spirit"] {
+  background: linear-gradient(165deg, #1a2838, #0c1018) !important;
+  border-color: rgba(140, 170, 220, 0.45);
+}
+#reminder-flip-recall .rfr-flash[data-scene="night"],
+#reminder-flip-recall .rfr-card[data-scene="night"] {
+  background: linear-gradient(165deg, #0c1420, #060a12) !important;
+  border-color: rgba(100, 120, 180, 0.4);
+}
+#reminder-flip-recall .rfr-flash[data-scene="blank"],
+#reminder-flip-recall .rfr-card[data-scene="blank"] {
+  background: linear-gradient(165deg, #0f2a22, #0a1812) !important;
 }
 #reminder-flip-recall .rfr-front,
 #reminder-flip-recall .rfr-back {
-  padding: 1.15rem 1.2rem 1.25rem;
+  padding: 1.15rem 1.15rem 1.25rem;
   box-sizing: border-box;
-  text-align: left;
 }
 #reminder-flip-recall .rfr-front {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  min-height: 14rem;
+  min-height: 16rem;
 }
 #reminder-flip-recall .rfr-back { display: none; }
-#reminder-flip-recall .rfr-card.is-flipped .rfr-front,
-#reminder-flip-recall .rfr-flash.is-flipped .rfr-front { display: none !important; }
-#reminder-flip-recall .rfr-card.is-flipped .rfr-back,
-#reminder-flip-recall .rfr-flash.is-flipped .rfr-back {
+#reminder-flip-recall .rfr-flash.is-flipped .rfr-front,
+#reminder-flip-recall .rfr-card.is-flipped .rfr-front { display: none !important; }
+#reminder-flip-recall .rfr-flash.is-flipped .rfr-back,
+#reminder-flip-recall .rfr-card.is-flipped .rfr-back {
   display: block !important;
-  min-height: 14rem;
+  min-height: 16rem;
 }
-#reminder-flip-recall .rfr-content {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
+#reminder-flip-recall .rfr-content { display: block !important; }
 #reminder-flip-recall .rfr-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  display: inline-block !important;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #0b1f1a;
+  color: #0b1f1a !important;
   background: #d4b45a;
   border-radius: 999px;
-  padding: 0.2rem 0.55rem;
-  margin-bottom: 0.55rem;
+  padding: 0.22rem 0.6rem;
+  margin-bottom: 0.6rem;
+  font-family: inherit;
 }
 #reminder-flip-recall .rfr-q {
-  font-size: 1.05rem;
-  font-weight: 650;
-  margin: 0.35rem 0 0.85rem;
-  color: #f2f7f3 !important;
+  font-size: 1.08rem !important;
+  font-weight: 650 !important;
+  margin: 0.35rem 0 0.9rem;
+  color: #f7faf8 !important;
   display: block !important;
-  line-height: 1.4;
+  line-height: 1.45;
+  font-family: inherit;
 }
 #reminder-flip-recall .rfr-opts {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
   display: grid !important;
-  gap: 0.5rem;
+  gap: 0.5rem !important;
   visibility: visible !important;
   opacity: 1 !important;
 }
 #reminder-flip-recall .rfr-opts li {
-  margin: 0;
-  padding: 0.7rem 0.85rem;
+  margin: 0 !important;
+  padding: 0.72rem 0.9rem !important;
   border-radius: 12px;
-  border: 1px solid rgba(212, 180, 90, 0.4);
-  background: rgba(232, 240, 234, 0.12);
-  color: #f2f7f3 !important;
-  font-size: 0.95rem;
-  font-weight: 550;
+  border: 1px solid rgba(212, 180, 90, 0.42);
+  background: rgba(232, 240, 234, 0.14) !important;
+  color: #f7faf8 !important;
+  font-size: 0.98rem !important;
+  font-weight: 560 !important;
+  font-family: inherit !important;
   cursor: pointer;
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  min-height: 2.35rem;
-  line-height: 1.35;
-  text-align: left;
+  min-height: 2.5rem;
+  line-height: 1.4;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
 }
 #reminder-flip-recall .rfr-opts li:hover,
 #reminder-flip-recall .rfr-opts li:focus-visible {
-  background: rgba(31, 166, 122, 0.28);
+  background: rgba(31, 166, 122, 0.3) !important;
   border-color: #1fa67a;
 }
 #reminder-flip-recall .rfr-opts li.is-pick {
-  border-color: #d4b45a;
-  background: rgba(212, 180, 90, 0.22);
+  border-color: #d4b45a !important;
+  background: rgba(212, 180, 90, 0.24) !important;
 }
 #reminder-flip-recall .rfr-opts li.is-correct {
-  border-color: #1fa67a;
-  background: rgba(31, 166, 122, 0.32);
-  box-shadow: 0 0 0 1px rgba(31, 166, 122, 0.45);
+  border-color: #1fa67a !important;
+  background: rgba(31, 166, 122, 0.34) !important;
 }
 #reminder-flip-recall .rfr-hint {
   font-size: 0.75rem;
-  opacity: 0.75;
-  margin: 0.7rem 0 0;
-  color: #cfe0d6;
+  opacity: 0.8;
+  margin: 0.75rem 0 0;
+  color: #cfe0d6 !important;
   text-align: center;
 }
 #reminder-flip-recall .rfr-ans {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #d4b45a;
-  margin: 0.4rem 0;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #d4b45a !important;
+  margin: 0.45rem 0;
+  font-family: inherit;
 }
 #reminder-flip-recall .rfr-guide {
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: #cfe0d6;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #d5e6dc !important;
+  font-family: inherit;
 }
-#reminder-flip-recall .rfr-ref { font-size: 0.78rem; opacity: 0.9; margin-top: 0.5rem; }
-#reminder-flip-recall .rfr-ref a { color: #7fd4b0; }
+#reminder-flip-recall .rfr-ref { font-size: 0.8rem; color: #b8cfc2 !important; margin-top: 0.5rem; }
+#reminder-flip-recall .rfr-ref a { color: #7fd4b0 !important; }
 #reminder-flip-recall .rfr-source {
   margin-top: 0.55rem;
   padding: 0.55rem 0.7rem;
   border-radius: 10px;
   border-left: 3px solid #d4b45a;
-  background: rgba(15, 76, 58, 0.35);
+  background: rgba(15, 76, 58, 0.4);
   font-size: 0.8rem;
+  color: #e8f0ea !important;
 }
-#reminder-flip-recall .rfr-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  align-items: center;
-  justify-content: center;
-  margin: 0.85rem auto 0.35rem;
-  max-width: 28rem;
-}
-#reminder-flip-recall .rfr-grade {
+#reminder-flip-recall .rfr-bar,
+#reminder-flip-recall .rfr-grade,
+#reminder-flip-recall .rfr-scene-rail {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   align-items: center;
   justify-content: center;
-  margin: 0.5rem auto 0;
+  margin-left: auto;
+  margin-right: auto;
   max-width: 28rem;
 }
+#reminder-flip-recall .rfr-bar { margin-top: 0.85rem; }
 #reminder-flip-recall .rfr-grade[hidden] { display: none !important; }
 #reminder-flip-recall .rfr-g {
   border-radius: 999px;
   border: 1px solid rgba(212, 180, 90, 0.35);
-  background: rgba(15, 42, 34, 0.9);
+  background: rgba(15, 42, 34, 0.92);
   color: #e8f0ea;
   padding: 0.4rem 0.75rem;
   cursor: pointer;
+  font-family: inherit;
 }
-#reminder-flip-recall .rfr-scene-rail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  align-items: center;
-  justify-content: center;
-  margin: 0.5rem auto;
-  max-width: 32rem;
+#reminder-flip-recall .rfr-chip {
+  font-family: inherit;
+  cursor: pointer;
 }
 #reminder-flip-recall .rfr-chip.is-on {
-  border-color: #d4b45a;
-  background: rgba(212, 180, 90, 0.2);
+  border-color: #d4b45a !important;
+  background: rgba(212, 180, 90, 0.25) !important;
+  color: #f7faf8 !important;
 }
 #reminder-flip-recall .rfr-path {
   max-width: 28rem;

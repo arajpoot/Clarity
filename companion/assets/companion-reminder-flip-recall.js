@@ -6,17 +6,17 @@
   "use strict";
 
   function ensureRfrCss() {
-    if (d.getElementById("rfr-css-v9")) return;
+    if (d.getElementById("rfr-css-v10")) return;
     var link = d.createElement("link");
-    link.id = "rfr-css-v9";
+    link.id = "rfr-css-v10";
     link.rel = "stylesheet";
-    link.href = "/companion/assets/companion-reminder-flip-recall.css?v=20261221RFR9";
+    link.href = "/companion/assets/companion-reminder-flip-recall.css?v=20261221RFR10";
     d.head.appendChild(link);
   }
   ensureRfrCss();
 
-  if (w.__RFR_V1__ === "20261221RFR9") return;
-  w.__RFR_V1__ = "20261221RFR9";
+  if (w.__RFR_V1__ === "20261221RFR10") return;
+  w.__RFR_V1__ = "20261221RFR10";
 
   var STORE = "clarity_rfr_v4";
   var BANK = [
@@ -163,12 +163,29 @@
   }
 
   function applyBg() {
+    var g = GRADIENTS[bgKind] || GRADIENTS.blank;
     ["rfr-bg-front", "rfr-bg-back"].forEach(function (id) {
       var el = $(id);
       if (!el) return;
       if (bgUrl) el.style.backgroundImage = "url('" + bgUrl + "')";
-      else el.style.backgroundImage = GRADIENTS[bgKind] || GRADIENTS.blank;
+      else el.style.backgroundImage = g;
     });
+    /* Visible scene on the flash desk itself */
+    var card = resolveCard();
+    if (card) {
+      card.setAttribute("data-scene", bgKind || "blank");
+      try {
+        if (bgUrl) {
+          card.style.backgroundImage = "linear-gradient(165deg,rgba(11,31,26,.88),rgba(11,31,26,.92)), url('" + bgUrl + "')";
+          card.style.backgroundSize = "cover";
+          card.style.backgroundPosition = "center";
+        } else {
+          card.style.backgroundImage = g;
+          card.style.backgroundSize = "";
+          card.style.backgroundPosition = "";
+        }
+      } catch (e) {}
+    }
   }
 
   function loadScene(kind, persistUrl, forcePhoto) {
@@ -340,11 +357,17 @@
       btn.onclick = function (e) { e.stopPropagation(); grade(btn.getAttribute("data-g")); };
     });
     d.querySelectorAll("#reminder-flip-recall [data-rfr-bg]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var k = btn.getAttribute("data-rfr-bg");
-        /* Soft/blank/auto stay on gradients; named scenes may load one stable photo once */
+      if (btn._rfr10chip) return;
+      btn._rfr10chip = true;
+      btn.addEventListener("click", function (ev) {
+        try { ev.preventDefault(); ev.stopPropagation(); } catch (e) {}
+        var k = btn.getAttribute("data-rfr-bg") || "auto";
+        d.querySelectorAll("#reminder-flip-recall [data-rfr-bg]").forEach(function (b) {
+          b.classList.toggle("is-on", b.getAttribute("data-rfr-bg") === k);
+        });
         if (k === "auto" || k === "blank") loadScene(k, null, false);
-        else loadScene(k, null, true);
+        else loadScene(k, null, false); /* gradients only — reliable, no network noise */
+        applyBg();
       });
     });
     var c = resolveCard();
