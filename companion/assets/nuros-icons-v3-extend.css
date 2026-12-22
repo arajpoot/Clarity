@@ -1,0 +1,102 @@
+/*! nuros-icons-v3-extend · customization layer on NurOS v3 · educational only — not a fatwa
+ * Does not replace /assets/css/nuros-icons-v3.css — extends tokens, sizes, section aliases.
+ */
+:root {
+  --nuros-plaque-size: 1.7rem;
+  --nuros-plaque-size-sm: 1.35rem;
+  --nuros-plaque-size-lg: 2.2rem;
+  --nuros-plaque-size-xl: 2.7rem;
+  --nuros-gold: #e6c35c;
+  --nuros-gold-deep: #c9a227;
+  --nuros-ink-night: #e8f0ea;
+  --nuros-ring: rgba(201, 162, 39, 0.45);
+}
+
+/* Base plaque — honor upstream .nuros-icon */
+.nuros-icon {
+  display: inline-block !important;
+  width: var(--nuros-plaque-size) !important;
+  height: var(--nuros-plaque-size) !important;
+  flex-shrink: 0;
+  vertical-align: middle;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+.nuros-icon.sm { width: var(--nuros-plaque-size-sm) !important; height: var(--nuros-plaque-size-sm) !important; }
+.nuros-icon.lg { width: var(--nuros-plaque-size-lg) !important; height: var(--nuros-plaque-size-lg) !important; }
+.nuros-icon.xl { width: var(--nuros-plaque-size-xl) !important; height: var(--nuros-plaque-size-xl) !important; }
+
+/* Heading icons companion-wide */
+h2 .nuros-icon,
+.rp-h-ico.nuros-icon,
+.cs-plaque-head .nuros-icon {
+  width: var(--nuros-plaque-size) !important;
+  height: var(--nuros-plaque-size) !important;
+  margin-inline-end: 0.4rem !important;
+}
+
+/* Soft gold ring option for night campus */
+.nuros-icon.ring {
+  box-shadow: 0 0 0 1px var(--nuros-ring);
+  border-radius: 50%;
+}
+
+/* Section alias map — same glyph, many desk names */
+.nuros-icon-commands,
+.nuros-icon-allahs-commands { /* alias → quran */ }
+.nuros-icon-commands,
+.nuros-icon-allahs-commands {
+  background-image: inherit;
+}
+/* Prefer explicit class copies via dual-class in markup: nuros-icon-quran nuros-icon-commands */
+
+/* Semantic aliases as dual-purpose utility (map onto core pack) */
+.nuros-icon-aakhira,
+.nuros-icon-akhirah,
+.nuros-icon-grave { /* star / shield family — use with nuros-icon-star */ }
+.nuros-icon-quiz,
+.nuros-icon-fiqh { /* shield */ }
+.nuros-icon-hadith { /* scroll */ }
+.nuros-icon-asma { /* star */ }
+.nuros-icon-pillars { /* kaaba or salah */ }
+.nuros-icon-iman,
+.nuros-icon-eemaan { /* seed */ }
+.nuros-icon-hajj { /* kaaba */ }
+.nuros-icon-zakat { /* hands */ }
+.nuros-icon-sawm,
+.nuros-icon-siyam { /* water or star */ }
+.nuros-icon-shahada,
+.nuros-icon-tawhid { /* star */ }
+
+/* If core pack defines the base, alias classes share size only.
+   Markup pattern (binding):
+   <span class="nuros-icon nuros-icon-quran rp-h-ico" data-ico="1" data-nuros="commands" aria-hidden="true"></span>
+*/
+
+/* Night / day ink-safe filter for monochrome plaques if needed */
+[data-theme="light"] .nuros-icon.ink-adapt,
+html[data-color-mode="light"] .nuros-icon.ink-adapt {
+  filter: none;
+}
+[data-theme="dark"] .nuros-icon.ink-adapt,
+html:not([data-theme="light"]) .nuros-icon.ink-adapt {
+  filter: none;
+}
+
+/* Hide legacy emoji / non-NurOS slots */
+span.cs-ico:not(.nuros-icon),
+.emoji-ico,
+[data-legacy-emoji-ico] {
+  display: none !important;
+}
+
+/* Desk chip icons */
+.ak-tab .nuros-icon,
+.quiz-seal-tab .nuros-icon,
+[role="tab"] .nuros-icon {
+  width: var(--nuros-plaque-size-sm) !important;
+  height: var(--nuros-plaque-size-sm) !important;
+  margin-inline-end: 0.25rem;
+}
