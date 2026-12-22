@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-gov-build="20261221U1" data-invocation-key="Bismillāh">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Bismillāh · Clarity Unified Governance</title>
+  <meta name="description" content="Unified Clarity governance contract. Invoke with Bismillāh. Educational only — not a fatwa."/>
+  <link rel="canonical" href="https://clarity-dawah.fyi/docs/contracts/"/>
+  <style>
+    :root { --bg:#0b1f1a; --card:#0f2a22; --text:#e8f0ea; --muted:#9bb5a8; --gold:#d4b45a; --border:rgba(212,180,90,.28); --accent:#1fa67a; }
+    body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    .wrap{max-width:44rem;margin:0 auto;padding:1.25rem 1.1rem 3rem}
+    h1{color:var(--gold);font-size:1.45rem}
+    .stamp{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--gold);border:1px solid var(--border);border-radius:999px;padding:.28rem .65rem;background:rgba(15,76,58,.45)}
+    .card{border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin:1rem 0;background:var(--card)}
+    a{color:var(--accent)}
+    code,kbd{background:rgba(0,0,0,.25);padding:.1rem .35rem;border-radius:6px;font-size:.88em}
+    .key{font-size:1.2rem;color:var(--gold);font-weight:800}
+    #key-status{font-size:.85rem;opacity:.9}
+    ul{padding-left:1.2rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="stamp">Binding · 20261221U1</p>
+    <h1>Unified Governance Contract</h1>
+    <p class="key" lang="ar" dir="rtl">بِسْمِ اللَّهِ</p>
+    <p>Invocation key: <kbd>Bismillāh</kbd></p>
+    <p id="key-status">Loading machine key…</p>
+
+    <div class="card">
+      <h2>Documents</h2>
+      <ul>
+        <li><a href="/docs/contracts/CLARITY_GOVERNANCE_UNIFIED.md"><strong>Human contract</strong> (Markdown)</a></li>
+        <li><a href="/docs/contracts/BISMILLAH_KEY.json"><strong>Machine key</strong> (JSON)</a></li>
+        <li><a href="/docs/governance/">Governance board</a></li>
+        <li><a href="/docs/GOVERNANCE_CONTRACT.md">Legacy long-form</a></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>When Bismillāh is invoked</h2>
+      <ul id="when-list"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Phase exit requires</h2>
+      <ul id="exit-list"></ul>
+    </div>
+
+    <p style="font-size:.85rem;opacity:.85">Educational only — not a fatwa · not legal advice · acceptance is with Allah.</p>
+    <p class="stamp"><a href="/docs/" style="color:inherit;text-decoration:none">← Docs</a></p>
+  </div>
+  <script>
+  (function () {
+    fetch("/docs/contracts/BISMILLAH_KEY.json?v=20261221U1", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("key"); return r.json(); })
+      .then(function (k) {
+        window.__CLARITY_BISMILLAH_KEY__ = k;
+        document.documentElement.setAttribute("data-bismillah-key", k.version || "loaded");
+        var st = document.getElementById("key-status");
+        if (st) st.textContent = "Machine key loaded · " + (k.version || "") + " · binding=" + !!k.binding;
+        var when = document.getElementById("when-list");
+        (k.execution && k.execution.when_key_invoked || []).forEach(function (line) {
+          var li = document.createElement("li"); li.textContent = line; when.appendChild(li);
+        });
+        var ex = document.getElementById("exit-list");
+        (k.execution && k.execution.phase_exit_requires || []).forEach(function (line) {
+          var li = document.createElement("li"); li.textContent = line; ex.appendChild(li);
+        });
+      })
+      .catch(function () {
+        var st = document.getElementById("key-status");
+        if (st) st.textContent = "Machine key not reachable — open BISMILLAH_KEY.json directly.";
+      });
+  })();
+  </script>
+</body>
+</html>
