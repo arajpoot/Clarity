@@ -1,108 +1,101 @@
-/* RFR10 · fonts + full options + scene paint · educational only — not a fatwa */
+/* RFR11 · Islamic topography · deep back · share · sizes · educational only — not a fatwa */
 #reminder-flip-recall {
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Naskh Arabic", sans-serif;
+}
+#reminder-flip-recall .rfr-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0.65rem auto 0.35rem;
+  max-width: 32rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 180, 90, 0.28);
+  background: rgba(8, 22, 18, 0.55);
+}
+#reminder-flip-recall .rfr-toolbar .rfr-rail-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #c9a227;
+  margin-right: 0.15rem;
+}
+#reminder-flip-recall .rfr-chip,
+#reminder-flip-recall [data-rfr-size] {
+  border-radius: 999px;
+  border: 1px solid rgba(212, 180, 90, 0.32);
+  background: rgba(15, 42, 34, 0.85);
+  color: #e8f0ea;
+  padding: 0.32rem 0.7rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+#reminder-flip-recall .rfr-chip.is-on,
+#reminder-flip-recall [data-rfr-size].is-on {
+  border-color: #d4b45a !important;
+  background: rgba(212, 180, 90, 0.28) !important;
+  color: #fff8e8 !important;
 }
 #reminder-flip-recall .rfr-wrap {
   display: flex !important;
   justify-content: center;
-  align-items: stretch;
-  margin: 1.1rem auto;
-  min-height: 18rem;
+  margin: 1rem auto;
   width: 100%;
-  max-width: 26rem;
-  visibility: visible !important;
-  opacity: 1 !important;
-  box-sizing: border-box;
+  max-width: 28rem;
+  min-height: 16rem;
 }
-#reminder-flip-recall .rfr-card,
 #reminder-flip-recall .rfr-flash,
-#reminder-flip-recall #rfr-card,
-#reminder-flip-recall #rfr-flash {
-  position: relative;
+#reminder-flip-recall .rfr-card {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  min-height: 18rem !important;
-  height: auto !important;
   width: 100%;
-  max-width: 26rem;
   margin: 0 auto;
-  border-radius: 16px;
-  border: 1px solid rgba(212, 180, 90, 0.45);
+  border-radius: 18px;
+  border: 1px solid rgba(212, 180, 90, 0.48);
   background: linear-gradient(165deg, #0f2a22, #0a1812);
-  color: #f2f7f3;
+  color: #f7faf8;
   cursor: pointer;
   overflow: visible !important;
   box-sizing: border-box;
-  box-shadow: 0 10px 28px rgba(0,0,0,.28);
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-  -webkit-font-smoothing: antialiased;
+  box-shadow: 0 12px 32px rgba(0,0,0,.3);
+  min-height: 18rem !important;
+  transition: min-height .2s ease, box-shadow .2s ease;
 }
-#reminder-flip-recall .rfr-flash[data-scene="nature"],
-#reminder-flip-recall .rfr-card[data-scene="nature"] {
-  background: linear-gradient(165deg, #1a3a28, #0c1810) !important;
-  border-color: rgba(80, 160, 110, 0.5);
-}
-#reminder-flip-recall .rfr-flash[data-scene="holy"],
-#reminder-flip-recall .rfr-card[data-scene="holy"] {
-  background: linear-gradient(165deg, #2a3a28, #121a14) !important;
-  border-color: rgba(212, 180, 90, 0.55);
-}
-#reminder-flip-recall .rfr-flash[data-scene="spirit"],
-#reminder-flip-recall .rfr-card[data-scene="spirit"] {
-  background: linear-gradient(165deg, #1a2838, #0c1018) !important;
-  border-color: rgba(140, 170, 220, 0.45);
-}
-#reminder-flip-recall .rfr-flash[data-scene="night"],
-#reminder-flip-recall .rfr-card[data-scene="night"] {
-  background: linear-gradient(165deg, #0c1420, #060a12) !important;
-  border-color: rgba(100, 120, 180, 0.4);
-}
-#reminder-flip-recall .rfr-flash[data-scene="blank"],
-#reminder-flip-recall .rfr-card[data-scene="blank"] {
-  background: linear-gradient(165deg, #0f2a22, #0a1812) !important;
-}
+#reminder-flip-recall .rfr-flash[data-size="s"] { min-height: 14rem !important; max-width: 22rem; }
+#reminder-flip-recall .rfr-flash[data-size="m"] { min-height: 18rem !important; max-width: 26rem; }
+#reminder-flip-recall .rfr-flash[data-size="l"] { min-height: 22rem !important; max-width: 30rem; }
+#reminder-flip-recall .rfr-flash[data-scene="nature"] { background: linear-gradient(165deg,#1a3a28,#0c1810) !important; }
+#reminder-flip-recall .rfr-flash[data-scene="holy"] { background: linear-gradient(165deg,#2a3a28,#121a14) !important; border-color: rgba(212,180,90,.6); }
+#reminder-flip-recall .rfr-flash[data-scene="spirit"] { background: linear-gradient(165deg,#1a2838,#0c1018) !important; }
+#reminder-flip-recall .rfr-flash[data-scene="night"] { background: linear-gradient(165deg,#0c1420,#060a12) !important; }
 #reminder-flip-recall .rfr-front,
-#reminder-flip-recall .rfr-back {
-  padding: 1.15rem 1.15rem 1.25rem;
-  box-sizing: border-box;
-}
-#reminder-flip-recall .rfr-front {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  min-height: 16rem;
-}
+#reminder-flip-recall .rfr-back { padding: 1.15rem 1.2rem 1.3rem; box-sizing: border-box; }
+#reminder-flip-recall .rfr-front { display: block !important; min-height: 14rem; }
 #reminder-flip-recall .rfr-back { display: none; }
-#reminder-flip-recall .rfr-flash.is-flipped .rfr-front,
-#reminder-flip-recall .rfr-card.is-flipped .rfr-front { display: none !important; }
-#reminder-flip-recall .rfr-flash.is-flipped .rfr-back,
-#reminder-flip-recall .rfr-card.is-flipped .rfr-back {
-  display: block !important;
-  min-height: 16rem;
-}
-#reminder-flip-recall .rfr-content { display: block !important; }
+#reminder-flip-recall .rfr-flash.is-flipped .rfr-front { display: none !important; }
+#reminder-flip-recall .rfr-flash.is-flipped .rfr-back { display: block !important; min-height: 14rem; }
 #reminder-flip-recall .rfr-tag {
   display: inline-block !important;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #0b1f1a !important;
   background: #d4b45a;
   border-radius: 999px;
   padding: 0.22rem 0.6rem;
-  margin-bottom: 0.6rem;
-  font-family: inherit;
+  margin-bottom: 0.55rem;
 }
 #reminder-flip-recall .rfr-q {
   font-size: 1.08rem !important;
   font-weight: 650 !important;
-  margin: 0.35rem 0 0.9rem;
-  color: #f7faf8 !important;
-  display: block !important;
   line-height: 1.45;
-  font-family: inherit;
+  color: #f7faf8 !important;
+  margin: 0.35rem 0 0.9rem;
 }
 #reminder-flip-recall .rfr-opts {
   list-style: none !important;
@@ -110,104 +103,126 @@
   padding: 0 !important;
   display: grid !important;
   gap: 0.5rem !important;
-  visibility: visible !important;
-  opacity: 1 !important;
 }
 #reminder-flip-recall .rfr-opts li {
   margin: 0 !important;
   padding: 0.72rem 0.9rem !important;
   border-radius: 12px;
-  border: 1px solid rgba(212, 180, 90, 0.42);
-  background: rgba(232, 240, 234, 0.14) !important;
+  border: 1px solid rgba(212,180,90,.42);
+  background: rgba(232,240,234,.14) !important;
   color: #f7faf8 !important;
   font-size: 0.98rem !important;
   font-weight: 560 !important;
-  font-family: inherit !important;
-  cursor: pointer;
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  min-height: 2.5rem;
   line-height: 1.4;
+  cursor: pointer;
   white-space: normal !important;
   overflow: visible !important;
-  text-overflow: clip !important;
 }
-#reminder-flip-recall .rfr-opts li:hover,
-#reminder-flip-recall .rfr-opts li:focus-visible {
-  background: rgba(31, 166, 122, 0.3) !important;
-  border-color: #1fa67a;
-}
-#reminder-flip-recall .rfr-opts li.is-pick {
-  border-color: #d4b45a !important;
-  background: rgba(212, 180, 90, 0.24) !important;
-}
-#reminder-flip-recall .rfr-opts li.is-correct {
-  border-color: #1fa67a !important;
-  background: rgba(31, 166, 122, 0.34) !important;
-}
-#reminder-flip-recall .rfr-hint {
-  font-size: 0.75rem;
-  opacity: 0.8;
-  margin: 0.75rem 0 0;
-  color: #cfe0d6 !important;
-  text-align: center;
-}
+#reminder-flip-recall .rfr-opts li.is-pick { border-color: #d4b45a !important; background: rgba(212,180,90,.24) !important; }
+#reminder-flip-recall .rfr-opts li.is-correct { border-color: #1fa67a !important; background: rgba(31,166,122,.34) !important; }
+#reminder-flip-recall .rfr-hint { font-size: .75rem; opacity: .8; margin-top: .75rem; text-align: center; color: #cfe0d6; }
 #reminder-flip-recall .rfr-ans {
-  font-size: 1.15rem !important;
-  font-weight: 700 !important;
+  font-size: 1.2rem !important;
+  font-weight: 750 !important;
   color: #d4b45a !important;
-  margin: 0.45rem 0;
-  font-family: inherit;
+  margin: 0.35rem 0 0.55rem;
 }
-#reminder-flip-recall .rfr-guide {
-  font-size: 0.92rem;
+#reminder-flip-recall .rfr-guide { font-size: .92rem; line-height: 1.5; color: #d5e6dc !important; margin: 0.35rem 0; }
+#reminder-flip-recall .rfr-deep {
+  font-size: .88rem;
   line-height: 1.5;
-  color: #d5e6dc !important;
-  font-family: inherit;
+  color: #cfe0d6 !important;
+  margin: 0.55rem 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(212,180,90,.22);
+  background: rgba(0,0,0,.18);
 }
-#reminder-flip-recall .rfr-ref { font-size: 0.8rem; color: #b8cfc2 !important; margin-top: 0.5rem; }
-#reminder-flip-recall .rfr-ref a { color: #7fd4b0 !important; }
+#reminder-flip-recall .rfr-deep:empty { display: none; }
 #reminder-flip-recall .rfr-source {
-  margin-top: 0.55rem;
+  margin-top: 0.5rem;
   padding: 0.55rem 0.7rem;
   border-radius: 10px;
   border-left: 3px solid #d4b45a;
-  background: rgba(15, 76, 58, 0.4);
-  font-size: 0.8rem;
+  background: rgba(15,76,58,.42);
+  font-size: .8rem;
   color: #e8f0ea !important;
 }
+#reminder-flip-recall .rfr-source a { color: #7fd4b0 !important; }
+#reminder-flip-recall .rfr-disc-line { font-size: .72rem; opacity: .85; margin: .35rem 0 0; }
 #reminder-flip-recall .rfr-bar,
-#reminder-flip-recall .rfr-grade,
-#reminder-flip-recall .rfr-scene-rail {
+#reminder-flip-recall .rfr-grade {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   align-items: center;
   justify-content: center;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0.75rem auto 0.25rem;
   max-width: 28rem;
 }
-#reminder-flip-recall .rfr-bar { margin-top: 0.85rem; }
-#reminder-flip-recall .rfr-grade[hidden] { display: none !important; }
+#reminder-flip-recall .rfr-grade[hidden],
+#reminder-flip-recall #rfr-share-desk[hidden] { display: none !important; }
 #reminder-flip-recall .rfr-g {
   border-radius: 999px;
-  border: 1px solid rgba(212, 180, 90, 0.35);
-  background: rgba(15, 42, 34, 0.92);
+  border: 1px solid rgba(212,180,90,.35);
+  background: rgba(15,42,34,.92);
   color: #e8f0ea;
   padding: 0.4rem 0.75rem;
   cursor: pointer;
-  font-family: inherit;
 }
-#reminder-flip-recall .rfr-chip {
+#reminder-flip-recall .rfr-share-desk {
+  max-width: 28rem;
+  margin: 0.75rem auto 0.5rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(212,180,90,.3);
+  background: rgba(8, 22, 18, 0.72);
+}
+#reminder-flip-recall .rfr-share-desk h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.92rem;
+  color: #d4b45a;
+  font-weight: 700;
+}
+#reminder-flip-recall .rfr-share-desk p.lead {
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+  color: #b8cfc2;
+}
+#reminder-flip-recall #rfr-share-text {
+  width: 100%;
+  min-height: 6.5rem;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid rgba(212,180,90,.28);
+  background: rgba(0,0,0,.25);
+  color: #e8f0ea;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
   font-family: inherit;
+  resize: vertical;
+}
+#reminder-flip-recall .rfr-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+#reminder-flip-recall .rfr-share-actions button {
+  border-radius: 999px;
+  border: 1px solid rgba(212,180,90,.35);
+  background: rgba(15,42,34,.95);
+  color: #e8f0ea;
+  padding: 0.4rem 0.8rem;
   cursor: pointer;
+  font-size: 0.8rem;
+  font-family: inherit;
 }
-#reminder-flip-recall .rfr-chip.is-on {
-  border-color: #d4b45a !important;
-  background: rgba(212, 180, 90, 0.25) !important;
-  color: #f7faf8 !important;
+#reminder-flip-recall #rfr-share-status {
+  font-size: 0.75rem;
+  color: #9bb5a8;
+  margin: 0.35rem 0 0;
 }
 #reminder-flip-recall .rfr-path {
   max-width: 28rem;
