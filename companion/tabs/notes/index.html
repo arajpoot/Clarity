@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-NUKE-FL1">
+<html data-cm-phase="P3" lang="en" data-clarity-room="companion" data-cs-tab="notes" data-tab-build="CM-NOTES-MEME-NUKE-FL1">
 <head>
 
 <!-- Notes hygiene v1 · 2026-12-04
@@ -389,6 +389,7 @@ html.beginner-mode .deep-learn { display: none !important; }
 
 <link rel="stylesheet" href="/companion/assets/companion-notes-directory-v1.css?v=20261208DIR1"/>
 <script src="/companion/assets/companion-notes-directory-v1.js?v=20261208DIR1" defer></script>
+<style id="cm-notes-vis-css">canvas{min-height:12rem;max-width:100%;height:auto;display:block}[data-vis-restored="1"]{display:block!important}</style>
 </head>
 <body data-tab-owned="notes" data-notes-seal="v1" class="cs-rich-tab notes-solo" data-notes-hygiene="v1" data-notes-repair="v1" data-notes-rich="v1" data-cs-tab="notes" data-notes-solo="1" data-shell-hands-off="true">
 <div id="cs-tab-owned-notes" data-tab-owned="notes" data-shell-hands-off="true" data-cs-tab-owned="notes" hidden aria-hidden="true"></div>
@@ -3002,6 +3003,8 @@ function hajjWhereAmI(){var a=prompt('Day? 0=before, 8=Mina, 9=Arafah, 10=Eid, 1
 function hajjPrintChecklist(){var p=hajjProg(),nusk=(document.getElementById('hajj-nusk')||{}).value||'tamattu',h='<html><head><title>Hajj checklist</title></head><body><h1>Hajj checklist</h1><p>Nusk: '+nusk+'</p><ol>';HAJJ_STEPS.forEach(function(s){if(s.id==='mistakes')return;h+='<li>'+(p[s.id]?'[x] ':'[ ] ')+s.title+'</li>'});h+='</ol>';
 
 
+<script src="/companion/assets/companion-notes-visibility-v1.js?v=20261221P3" defer></script>
+<aside data-gov="act-line" style="margin:1rem;padding:.75rem 1rem;border-left:3px solid #c9a227;background:rgba(15,76,58,.2)"><strong>One way to act — not a ruling:</strong> Capture one verified reminder with a source before sharing. Educational only — not a fatwa.</aside>
 </body></html>';var w=window.open('','_blank');if(!w){alert('Allow pop-ups');return}w.document.write(h);w.document.close();try{w.print()}catch(e){}}
 function hajjInit(){try{hajjChecklistRender()}catch(e){}if(!document.getElementById('hajj-guide-card'))return;hajjFill();try{var el=document.getElementById('hajj-talbiyah-count');if(el)el.textContent=String(parseInt(clarityLS.getItem(HAJJ_TALB)||'0',10)||0)}catch(e){}hajjShowStep(hajjId()||'prep')}
 try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
