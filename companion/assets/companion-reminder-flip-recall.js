@@ -3,28 +3,72 @@
 /*! Flip recall final · persist scene · two-way flip · local path · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  if (w.__RFR_V1__ === "20261207RFR4") return;
-  w.__RFR_V1__ = "20261207RFR4";
+
+  function ensureRfrCss() {
+    if (d.getElementById("rfr-css-v5")) return;
+    var link = d.createElement("link");
+    link.id = "rfr-css-v5";
+    link.rel = "stylesheet";
+    link.href = "/companion/assets/companion-reminder-flip-recall.css?v=20261221RFR5";
+    d.head.appendChild(link);
+  }
+  ensureRfrCss();
+
+  if (w.__RFR_V1__ === "20261221RFR5") return;
+  w.__RFR_V1__ = "20261221RFR5";
 
   var STORE = "clarity_rfr_v4";
   var BANK = [
-    { q: "How many obligatory prayers are there each day?", opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh",
-      guide: "The five daily prayers are the backbone of the day. Build them gently." },
-    { q: "What is the first pillar of Islam?", opts: ["Shahāda", "Zakāh", "Hajj", "Ṣawm"], a: 0, topic: "Fiqh",
-      guide: "Shahāda is the door of entry and renewal." },
-    { q: "Zakāh is primarily…", opts: ["Optional tip only", "Worship and purification of wealth", "A secular tax", "Only in Ramadan"], a: 1, topic: "Fiqh",
-      guide: "Zakāh is worship and purification of wealth — details need a teacher." },
-    { q: "Al-Fātiḥah is recited in…", opts: ["Only Jumuʿah", "Every unit of the prayer", "Once a year", "Only in Ramadan"], a: 1, topic: "Fiqh",
-      guide: "Al-Fātiḥah opens the prayer in each unit." },
-    { q: "Niyyah (intention) for worship is…", opts: ["Irrelevant", "In the heart; essential to sincerity", "Must always be shouted", "Only for Hajj"], a: 1, topic: "Daily",
-      guide: "Intention lives in the heart. Renew sincerity before small deeds." },
-    { q: "Educational quizzes on this page are…", opts: ["A grade of īmān", "Self-check only — not a fatwa", "An ijāzah", "Legal advice"], a: 1, topic: "Daily",
-      guide: "Self-check only. Never treat a card as a grade of faith." },
-    { q: "The Prophet ﷺ is described as a mercy to…", opts: ["One tribe only", "The worlds", "Traders only", "Scholars only"], a: 1, topic: "Seerah",
-      guide: "Mercy to the worlds — mirror one trait today." },
-    { q: "Translation of the Qur’an is…", opts: ["Equal to full tafsīr", "A door to meaning — not the whole house", "A fatwa", "Unnecessary"], a: 1, topic: "Tafseer",
-      guide: "Use translation as a bridge, then short tafsīr, then one deed." }
+    { q: "How many obligatory prayers are there each day and night?",
+      opts: ["3", "4", "5", "6"], a: 2, topic: "Fiqh",
+      guide: "Allah enjoined five prayers. Optional nawāfil are extra — not a substitute for the farḍ.",
+      source: "Ṣaḥīḥ · an-Nasāʾī 459 · https://sunnah.com/nasai:459" },
+    { q: "What is the first pillar of Islam?",
+      opts: ["Shahāda", "Zakāh", "Hajj", "Ṣawm"], a: 0, topic: "Fiqh",
+      guide: "Shahāda is the door of entry. The remaining pillars rest on it.",
+      source: "Ṣaḥīḥ · al-Bukhārī 8 · https://sunnah.com/bukhari:8" },
+    { q: "Zakāh is primarily…",
+      opts: ["Optional tip only", "Worship and purification of wealth", "A secular tax", "Only in Ramadan"], a: 1, topic: "Fiqh",
+      guide: "Zakāh is worship. Thresholds and rates need a qualified teacher for your case.",
+      source: "See pillars context · al-Bukhārī 8 · https://sunnah.com/bukhari:8" },
+    { q: "Al-Fātiḥah is recited in…",
+      opts: ["Only Jumuʿah", "Every unit (rakʿah) of the prayer", "Once a year", "Only in Ramadan"], a: 1, topic: "Fiqh",
+      guide: "Al-Fātiḥah opens the prayer in each unit. Educational self-check only.",
+      source: "Qur’an 1 · https://quran.com/1" },
+    { q: "Niyyah (intention) for worship is…",
+      opts: ["Irrelevant", "In the heart; essential to sincerity", "Must always be shouted", "Only for Hajj"], a: 1, topic: "Daily",
+      guide: "Intention lives in the heart. Renew sincerity before ordinary deeds.",
+      source: "Educational summary — verify details with a teacher" },
+    { q: "Educational quizzes on this page are…",
+      opts: ["A grade of īmān", "Self-check only — not a fatwa", "An ijāzah", "Legal advice"], a: 1, topic: "Daily",
+      guide: "Self-check only. Never treat a card as a grade of faith or a ruling.",
+      source: "Clarity governance · educational only — not a fatwa" },
+    { q: "The Prophet ﷺ is described as a mercy to…",
+      opts: ["One tribe only", "The worlds", "Traders only", "Scholars only"], a: 1, topic: "Seerah",
+      guide: "Mercy to the worlds — mirror one trait today with calm.",
+      source: "Qur’an 21:107 · https://quran.com/21/107" },
+    { q: "Translation of the Qur’an is…",
+      opts: ["Equal to full tafsīr", "A door to meaning — not the whole house", "A fatwa", "Unnecessary"], a: 1, topic: "Tafseer",
+      guide: "Arabic is the source text. Translation is a bridge; tafsīr and teachers deepen.",
+      source: "Prefer Quran.com · educational posture" },
+    { q: "Five daily prayers were reduced from fifty during the Miʿrāj narrative. The final obligation is…",
+      opts: ["Fifty", "Ten", "Five (with reward of fifty)", "One"], a: 2, topic: "Fiqh",
+      guide: "They are five in practice with the reward of fifty — a mercy. Educational only.",
+      source: "Ṣaḥīḥ · an-Nasāʾī 449 · https://sunnah.com/nasai:449" },
+    { q: "Seeking knowledge is described in a well-known report as…",
+      opts: ["Optional for scholars only", "An obligation upon every Muslim", "Forbidden for laypeople", "Only in Ramadan"], a: 1, topic: "Daily",
+      guide: "Obligatory knowledge is what you need for belief and daily worship; the rest is virtue with teachers.",
+      source: "Ibn Mājah 224 · verify grade with a teacher · https://sunnah.com/ibnmajah:224" },
+    { q: "Wudūʾ is required before…",
+      opts: ["Eating only", "The formal prayer (among other cases)", "Sleeping only", "Travel only"], a: 1, topic: "Fiqh",
+      guide: "Purification before ṣalāh is foundational. Details of nullifiers need a teacher.",
+      source: "Educational self-check — confirm with local fiqh guidance" },
+    { q: "The direction of prayer (qiblah) is toward…",
+      opts: ["Jerusalem today", "The Kaʿbah in Makkah", "Madinah only", "Wherever is convenient"], a: 1, topic: "Fiqh",
+      guide: "Face the Kaʿbah. When unsure of direction, do your honest best then ask a local guide.",
+      source: "Qur’an 2:144 · https://quran.com/2/144" }
   ];
+
 
   var POOLS = {
     nature: [
@@ -162,6 +206,7 @@
     if (c) c.classList.toggle("is-flipped", flipped);
     if ($("rfr-grade")) $("rfr-grade").hidden = !flipped;
     if ($("rfr-reveal")) $("rfr-reveal").textContent = flipped ? "Flip back" : "Flip";
+    var g = $("rfr-grade"); if (g) { if (flipped) g.removeAttribute("hidden"); else g.setAttribute("hidden", ""); }
   }
 
   function render() {
@@ -172,6 +217,33 @@
     $("rfr-q").textContent = item.q;
     $("rfr-ans").textContent = (item.opts && item.opts[item.a]) || "";
     $("rfr-guide").textContent = item.guide || "Educational self-check — not a fatwa.";
+    var refEl = $("rfr-ref");
+    if (refEl) {
+      var srcLine = item.source || "Educational only — not a fatwa";
+      refEl.innerHTML = "";
+      var box = d.createElement("div");
+      box.className = "rfr-source";
+      // parse trailing URL
+      var urlMatch = srcLine.match(/https?:\/\/\S+/);
+      if (urlMatch) {
+        var before = srcLine.replace(urlMatch[0], "").replace(/·\s*$/, "").trim();
+        box.appendChild(d.createTextNode(before + (before ? " · " : "")));
+        var a = d.createElement("a");
+        a.href = urlMatch[0];
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = "Open source";
+        box.appendChild(a);
+      } else {
+        box.textContent = srcLine;
+      }
+      refEl.appendChild(box);
+      var disc = d.createElement("p");
+      disc.style.margin = ".35rem 0 0";
+      disc.style.fontSize = ".75rem";
+      disc.textContent = "Educational only — not a fatwa · verify with a teacher";
+      refEl.appendChild(disc);
+    }
     $("rfr-prog").textContent = (idx + 1) + " / " + BANK.length;
     var ul = $("rfr-opts");
     ul.innerHTML = "";
