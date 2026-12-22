@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-rfr-shell="RFR9" data-phase-plan="P0-P6-20261221" data-campus-calm-target="1" data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-QD3-20261221" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
+<html data-rfr-shell="RFR9" data-phase-plan="P0-P6-20261221" data-campus-calm-target="1" data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-CHROME1-20261222" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion">
 <head>
 <!-- §C1 ISLANDS SAFE1 · tags + isolation only · NO contain on fixed chrome · NO MO loop
   Owner engines preserved · educational only — not a fatwa
@@ -186,44 +186,88 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 
 
 <style id="cs-top-chrome-r3j-mobile">
-/* R3J: force horizontal compact chrome on mobile (was stacking vertically) */
-.cs-top-chrome{
-  display:flex !important;
-  flex-direction:row !important;
-  flex-wrap:nowrap !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:0.35rem !important;
-  padding:0.4rem 0.55rem !important;
-  overflow-x:auto !important;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
+/* R3K: mobile stacks brand · rooms · theme vertically (restore prior UX) */
+@media (max-width: 899px) {
+  .cs-top-chrome {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0.4rem !important;
+    padding: 0.45rem 0.6rem !important;
+    overflow: visible !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 120 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: auto !important;
+    height: auto !important;
+  }
+  .cs-top-brand {
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+  .cs-top-brand-text small { display: block !important; }
+  .cs-room-nav-inline {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    gap: 0.25rem !important;
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    justify-content: flex-start !important;
+    min-width: 0 !important;
+  }
+  .cs-room-nav-inline a {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    font-size: 0.72rem !important;
+    padding: 0.28rem 0.5rem !important;
+  }
+  .cs-theme-pills {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.25rem !important;
+    width: 100% !important;
+    flex-shrink: 0 !important;
+    justify-content: flex-start !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .cs-theme-pill {
+    font-size: 0.72rem !important;
+    padding: 0.28rem 0.55rem !important;
+  }
+  /* Banner iframe: allow full stacked Hijri · center · Salah on mobile */
+  .companion-banner-shell {
+    width: 100% !important;
+    overflow: visible !important;
+  }
+  .companion-banner-frame {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 28rem !important;
+    max-height: none !important;
+    border: 0 !important;
+  }
 }
-.cs-top-chrome::-webkit-scrollbar{display:none}
-.cs-top-brand{flex-shrink:0 !important}
-.cs-top-brand-text small{display:none !important}
-.cs-room-nav-inline{
-  display:flex !important;
-  flex-direction:row !important;
-  flex-wrap:nowrap !important;
-  overflow-x:auto !important;
-  gap:0.2rem !important;
-  flex:1 1 auto !important;
-  justify-content:flex-start !important;
-  min-width:0 !important;
-}
-.cs-room-nav-inline a{
-  flex-shrink:0 !important;
-  white-space:nowrap !important;
-  font-size:0.7rem !important;
-  padding:0.28rem 0.5rem !important;
-}
-.cs-theme-pills{flex-shrink:0 !important; gap:0.15rem !important}
-.cs-theme-pill{font-size:0.65rem !important; padding:0.25rem 0.45rem !important}
-@media(min-width:900px){
-  .cs-top-chrome{flex-wrap:wrap !important; overflow-x:visible !important}
-  .cs-room-nav-inline{justify-content:center !important; overflow-x:visible !important}
-  .cs-top-brand-text small{display:block !important}
+@media (min-width: 900px) {
+  .cs-top-chrome {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    overflow-x: visible !important;
+  }
+  .cs-room-nav-inline { justify-content: center !important; overflow-x: visible !important; flex: 1; }
+  .cs-top-brand-text small { display: block !important; }
+  .companion-banner-frame {
+    height: min(42vh, 320px);
+  }
 }
 </style>
 
@@ -1542,6 +1586,22 @@ body:not(.day):not(.light) #cs-mount p {
 
   <meta name="cm-phase-build" content="20261221P6R1"/>
 <link rel="stylesheet" href="/companion/assets/companion-quiz-desk.css?v=20261221QD3">
+<style id="cs-top-chrome-fortify-v1">
+/* Keep top chrome painted — do not flash-hide */
+#cs-top-chrome.cs-top-chrome,
+header.cs-top-chrome {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+#cs-top-chrome .cs-room-nav-inline,
+#cs-top-chrome .cs-theme-pills {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+</style>
 </head>
 
 <script>
@@ -2412,5 +2472,43 @@ body:not(.day):not(.light) #cs-mount p {
 <script src="/companion/assets/companion-c1-chrome-seal-v1.js?v=20261221P1" defer></script>
 <script src="/companion/assets/companion-path-gov-soft-v1.js?v=20261221P4" defer></script>
 <script src="/companion/assets/companion-engine-allowlist-seal-v1.js?v=20261221P5" defer></script>
+<script id="cs-top-chrome-guard-v1">
+/*! Top chrome persist · re-assert after calm dedupe · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  if (w.__CS_TOP_CHROME_GUARD_V1__) return;
+  w.__CS_TOP_CHROME_GUARD_V1__ = "20261222CHROME1";
+  function paint() {
+    var el = d.getElementById("cs-top-chrome");
+    if (!el) return;
+    try {
+      el.style.setProperty("display", "flex", "important");
+      el.style.setProperty("visibility", "visible", "important");
+      el.style.setProperty("opacity", "1", "important");
+      el.style.setProperty("pointer-events", "auto", "important");
+    } catch (e) {}
+    var rooms = el.querySelector(".cs-room-nav-inline");
+    var themes = el.querySelector(".cs-theme-pills");
+    if (rooms) {
+      rooms.style.setProperty("display", "flex", "important");
+      rooms.style.setProperty("visibility", "visible", "important");
+    }
+    if (themes) {
+      themes.style.setProperty("display", "flex", "important");
+      themes.style.setProperty("visibility", "visible", "important");
+    }
+  }
+  function boot() {
+    paint();
+    setTimeout(paint, 50);
+    setTimeout(paint, 300);
+    setTimeout(paint, 900);
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  d.addEventListener("clarity:tab-mounted", function () { setTimeout(paint, 40); setTimeout(paint, 250); });
+  w.addEventListener("resize", function () { setTimeout(paint, 30); });
+})(window, document);
+</script>
 </body>
 </html>
