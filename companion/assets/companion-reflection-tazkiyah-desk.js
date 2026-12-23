@@ -6,7 +6,7 @@
     return;
   }
   /* fallback: load behavior identical to inline — re-exec path if inline missing */
-  w.__RF_TAZKIYAH_DESK__ = "20261222TAZ3";
+  w.__RF_TAZKIYAH_DESK__ = "20261222TAZ4";
   var KEY = "clarity_reflection_taz_daily_v1";
   function root() { return d.getElementById("reflection-tazkiyah-desk"); }
   function showTab(name) {
