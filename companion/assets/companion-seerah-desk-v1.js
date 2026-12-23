@@ -1,5 +1,5 @@
 /*! companion-seerah-desk-v1.js · timeline unfold + enriched sources · educational only — not a fatwa
- * SEERAH-ENRICH-20261221
+ * SEERAH-MIRROR-SOURCES-20261222M1
  */
 (function(w,d){
   "use strict";
@@ -7,10 +7,10 @@
   var KEY = "clarity_seerah_desk_tab_v1";
   var MKEY = "clarity_seerah_mirror_v1";
   var SKEY = "clarity_seerah_sources_v1";
-  var TABS = ["spark","deep","timeline","lineage","stories","character","capture","tree","mirror"];
+  var TABS = ["spark","deep","timeline","lineage","stories","character","capture","tree"]; /* mirror → sources desk */
   var LABELS = {
     spark:"Spark", deep:"Deep learning", timeline:"Timeline", lineage:"Lineage",
-    stories:"Stories", character:"Character", capture:"Capture", tree:"Family tree", mirror:"Mirror walk"
+    stories:"Stories", character:"Character", capture:"Capture", tree:"Family tree"
   };
 
   var SPARKS = [
@@ -219,6 +219,24 @@
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-selected", on?"true":"false");
     });
+    /* Mirror walk · hosted on Sources desk (before Video paths) */
+    var mirrorPanel=d.getElementById("sd-panel-mirror");
+    if(srcSub==="mirror"){
+      if(mirrorPanel){
+        mirrorPanel.hidden=false;
+        mirrorPanel.classList.add("is-open");
+        mirrorPanel.style.display="block";
+      }
+      stage.innerHTML="<p class=\"rp-meta\">Seerah Mirror Walk · character in motion · educational only — not a fatwa. Prefer Qurʾān and graded reports.</p>";
+      try{ paintMirror(); }catch(e){}
+      var status=d.getElementById("sd-src-status");
+      if(status) status.textContent="Sources desk · Mirror walk · educational only — not a fatwa";
+      return;
+    } else if(mirrorPanel){
+      mirrorPanel.hidden=true;
+      mirrorPanel.classList.remove("is-open");
+      mirrorPanel.style.display="none";
+    }
     if(srcSub==="authors"){
       var ai=(st.author||0)%AUTHORS.length; var a=AUTHORS[ai];
       stage.innerHTML="<article class=\"cs-plaque\" style=\"padding:.75rem 1rem\"><p class=\"rp-meta\">Author chain · "+(ai+1)+" / "+AUTHORS.length+"</p><h3 style=\"margin:.2rem 0;color:var(--cs-title,#e6c35c)\">"+a.name+"</h3><p class=\"rp-meta\">"+a.era+"</p><p><strong>Role:</strong> "+a.role+"</p><p><strong>Deep note:</strong> "+a.deep+"</p><p><strong>Caution:</strong> "+a.caution+"</p><div class=\"rp-row\" style=\"margin-top:.5rem;display:flex;gap:.4rem;flex-wrap:wrap\"><button type=\"button\" class=\"rp-btn\" data-src-act=\"author-prev\">← Prev</button><button type=\"button\" class=\"rp-btn\" data-src-act=\"author-next\">Next author →</button></div><p class=\"rp-meta\" style=\"margin-top:.5rem\">Classical literacy — not a fatwa.</p></article>";
@@ -282,7 +300,7 @@
       if(name==="deep") paintMoment();
       if(name==="character") paintChar();
       if(name==="stories") paintStory();
-      if(name==="mirror") paintMirror();
+      if(name==="mirror"){ try{ paintSources("mirror"); }catch(e){ paintMirror(); } }
       if(name==="timeline") paintTimeline();
     }catch(e){}
   }
@@ -318,7 +336,7 @@
   function wireDesk(){
     var r=deskRoot(); if(!r) return;
     r.setAttribute("data-wire-live","1");
-    r.setAttribute("data-build-seal","SEERAH-ENRICH-20261221");
+    r.setAttribute("data-build-seal","SEERAH-MIRROR-SOURCES-20261222M1");
     wireYt(r);
     if(r.getAttribute("data-sd-delegate")!=="desk-enrich"){
       r.setAttribute("data-sd-delegate","desk-enrich");
@@ -378,7 +396,7 @@
 
   function boot(){ wireDesk(); wireSources(); }
 
-  w.ClaritySeerahDesk = { openTab:openTab, act:act, wire:wireDesk, boot:boot, tabs:TABS, seal:"SEERAH-ENRICH-20261221", paintTimeline:paintTimeline };
+  w.ClaritySeerahDesk = { openTab:openTab, act:act, wire:wireDesk, boot:boot, tabs:TABS, seal:"SEERAH-MIRROR-SOURCES-20261222M1", paintTimeline:paintTimeline };
   w.ClaritySeerahTimeline = { boot:paintTimeline, paint:paintTimeline };
   w.ClaritySeerahSources = { wire:wireSources, boot:wireSources, paint:paintSources, seal:"SEERAH-SOURCES-ENRICH-20261221" };
   w.ClaritySeerahMirror = { boot:paintMirror, paint:paintMirror, next:mirrorNext, done:mirrorDone, note:mirrorNote, steps:STEPS };
