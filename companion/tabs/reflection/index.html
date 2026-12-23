@@ -241,6 +241,108 @@ h2 .rf-h-ico, h2 .nuros-icon {
 img { max-width: 100%; height: auto; }
 </style>
 
+
+<style id="rf-polish-topo-v1">
+/* Reflection Islamic topography · modeled on #heart-work-tazkiyah · DHK2 */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap");
+
+#cs-mount .cs-plaque,
+#room-content .cs-plaque,
+body.tab-reflection .cs-plaque,
+#reflection-dhikr-desk,
+#reflection-tazkiyah-desk {
+  font-family: Georgia, "Times New Roman", serif !important;
+  color: #e6ece8 !important;
+}
+#cs-mount .cs-plaque h2,
+#cs-mount .cs-plaque h3,
+#room-content .cs-plaque h2,
+#room-content .cs-plaque h3,
+#reflection-dhikr-desk h2,
+#reflection-tazkiyah-desk h2,
+#cs-mount .cs-plaque .qt,
+#cs-mount .hw-kicker + h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  color: #f6e7b2 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+}
+#cs-mount .cs-plaque h2 { font-size: 1.35rem !important; line-height: 1.25 !important; }
+#cs-mount .cs-plaque h3 { font-size: 1.08rem !important; color: #f3e6c0 !important; }
+#cs-mount .cs-plaque .lead,
+#cs-mount .cs-plaque .hw-lead,
+#cs-mount .cs-plaque .ql,
+#cs-mount .cs-plaque p.body {
+  font-size: .92rem !important;
+  line-height: 1.55 !important;
+  color: rgba(230,236,232,.9) !important;
+}
+#cs-mount .cs-plaque .arabic,
+#cs-mount .cs-plaque [lang="ar"],
+#cs-mount .cs-plaque .dhk-ar,
+#cs-mount .cs-plaque .taz-ar {
+  font-family: Amiri, "Scheherazade New", "Noto Naskh Arabic", serif !important;
+  color: #f3e6c0 !important;
+  line-height: 1.85 !important;
+}
+#cs-mount .cs-plaque {
+  border-radius: 16px !important;
+  border: 1px solid rgba(201,162,39,.28) !important;
+  background: linear-gradient(165deg, rgba(12,28,22,.97), rgba(8,16,12,.95)) !important;
+  padding: 1rem 1rem 1.1rem !important;
+  margin: 1rem 0 1.2rem !important;
+}
+#cs-mount .cs-plaque a { color: #d4b45a !important; }
+#cs-mount .hw-card,
+#cs-mount .dhk-card,
+#cs-mount .taz-card,
+#cs-mount .q-card {
+  border-radius: 16px !important;
+  border: 1px solid rgba(201,162,39,.22) !important;
+  background: rgba(0,0,0,.22) !important;
+  padding: .75rem .8rem !important;
+}
+#cs-mount .hw-kicker,
+#cs-mount .qk,
+#cs-mount .rf-arkan-kicker {
+  font-size: .72rem !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  color: rgba(232,197,71,.95) !important;
+  font-weight: 700 !important;
+}
+#cs-mount .hw-chip,
+#cs-mount .dhk-tab,
+#cs-mount .taz-tab,
+#cs-mount .taz-qh-btn {
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,.35) !important;
+  font-family: Georgia, serif !important;
+}
+#cs-mount .hw-chip,
+#cs-mount a.hw-chip {
+  display: inline-block;
+  padding: .2rem .55rem;
+  background: rgba(42,157,110,.18);
+  color: #f0e6c8 !important;
+  text-decoration: none;
+  font-size: .78rem;
+}
+#cs-mount .hw-chip.ghost { background: transparent; }
+/* Dhikr panel visibility */
+#reflection-dhikr-desk .dhk-panel { display: none !important; }
+#reflection-dhikr-desk .dhk-panel.is-on { display: block !important; visibility: visible !important; }
+#reflection-dhikr-desk .dhk-tab { pointer-events: auto !important; cursor: pointer !important; }
+#heart-work-tazkiyah[data-merged-into] { display: none !important; }
+/* Nested polish gates inside dhikr */
+#reflection-dhikr-desk .hw-grid { display: grid; gap: .65rem; grid-template-columns: 1fr; }
+@media (min-width: 720px) {
+  #reflection-dhikr-desk .hw-grid { grid-template-columns: 1.1fr .9fr; }
+}
+#reflection-dhikr-desk .hw-check { display: flex; gap: .45rem; align-items: flex-start; margin: .35rem 0; font-size: .88rem; }
+#reflection-dhikr-desk .hw-foot { font-size: .78rem; opacity: .88; margin-top: .65rem; color: #b8c4bc; }
+</style>
+
 </head>
 <body data-gov-sem-topo="1" class="cs-rich-tab" data-cs-tab="reflection">
 <div id="cs-tab-owned-reflection" data-tab-owned="reflection" data-shell-hands-off="true" data-cs-tab-owned="reflection" hidden aria-hidden="true"></div>
@@ -903,11 +1005,12 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p class="lead dhk-lead">Small, consistent, with presence. Qurʾān · Sunnah · morning &amp; evening shield. Educational only — not a fatwa.</p>
 
   <div class="dhk-tabs" role="tablist" aria-label="Dhikr desk">
-    <button type="button" class="dhk-tab is-on" data-dhk-tab="message">Message</button>
-    <button type="button" class="dhk-tab" data-dhk-tab="morning">Morning</button>
-    <button type="button" class="dhk-tab" data-dhk-tab="evening">Evening</button>
-    <button type="button" class="dhk-tab" data-dhk-tab="salah">After ṣalāh</button>
-    <button type="button" class="dhk-tab" data-dhk-tab="calm">Daily calm</button>
+    <button type="button" class="dhk-tab is-on" data-dhk-tab="message" onclick="try{window.ClarityDhikrDesk&&ClarityDhikrDesk.showTab('message')}catch(e){}">Message</button>
+    <button type="button" class="dhk-tab" data-dhk-tab="morning" onclick="try{window.ClarityDhikrDesk&&ClarityDhikrDesk.showTab('morning')}catch(e){}">Morning</button>
+    <button type="button" class="dhk-tab" data-dhk-tab="evening" onclick="try{window.ClarityDhikrDesk&&ClarityDhikrDesk.showTab('evening')}catch(e){}">Evening</button>
+    <button type="button" class="dhk-tab" data-dhk-tab="salah" onclick="try{window.ClarityDhikrDesk&&ClarityDhikrDesk.showTab('salah')}catch(e){}">After ṣalāh</button>
+    <button type="button" class="dhk-tab" data-dhk-tab="calm" onclick="try{window.ClarityDhikrDesk&&ClarityDhikrDesk.showTab('calm')}catch(e){}">Daily calm</button>
+    <button type="button" class="dhk-tab" data-dhk-tab="polish" onclick="try{window.ClarityDhikrDesk&&ClarityDhikrDesk.showTab('polish')}catch(e){}">Polish</button>
   </div>
 
   <!-- MESSAGE -->
@@ -1018,7 +1121,240 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
     <p class="disc">Educational checklist — not a certificate of piety.</p>
   </div>
 
-  <p class="disc" style="margin-top:.75rem">Educational only — not a fatwa · prefer Hisn al-Muslim and verified collections · verify with a teacher you trust.</p>
+  
+  <div class="dhk-panel" data-dhk-panel="polish" id="dhk-panel-polish" hidden>
+    <p class="lead" style="font-size:.9rem">Polish the heart — only by what Allah and His Messenger taught. Not a ṭarīqa card.</p>
+    
+<div class="hw-kicker"><span aria-hidden="true"></span> Heart work · tazkiyah</div>
+  <h2 id="rf-h-polish-the-heart-only-by-what-allah-and-his-mess">Polish the heart — only by what Allah and His Messenger taught</h2>
+  <p class="hw-lead">Not a ṭarīqa card. A daily return: Qur’an, prophetic remembrance, honest self-accounting, and one cleaner character trait. Educational only — not a fatwa.</p>
+
+  <div class="hw-grid">
+    <div class="hw-card">
+      <h3>Frame from revelation</h3>
+      <p class="arabic" lang="ar">قَدْ أَفْلَحَ مَن زَكَّاهَا</p>
+      <p class="hw-ayah">“He has succeeded who purifies it.” — <a href="https://quran.com/91/9" target="_blank" rel="noopener">Qur’an 91:9</a></p>
+      <p class="arabic" lang="ar" style="font-size:1.1rem">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
+      <p class="hw-ayah">“Verily, in the remembrance of Allah do hearts find rest.” — <a href="https://quran.com/13/28" target="_blank" rel="noopener">Qur’an 13:28</a></p>
+      <div class="hw-chips">
+        <a class="hw-chip" href="https://quran.com/91" target="_blank" rel="noopener">Sūrat al-Shams</a>
+        <a class="hw-chip ghost" href="https://sunnah.com/search?q=dhikr" target="_blank" rel="noopener">Dhikr on Sunnah.com</a>
+      </div>
+    </div>
+
+    <div class="hw-card">
+      <h3>Prophetic adhkār · keep them plain</h3>
+      <ul class="hw-list">
+        <li><strong>Istighfār</strong> — seek forgiveness often (day and night).</li>
+        <li><strong>Morning &amp; evening adhkār</strong> — fixed prophetic words, not invented litanies.</li>
+        <li><strong>After ṣalāh</strong> — subḥānallāh, al-ḥamdu lillāh, Allāhu akbar as taught.</li>
+        <li><strong>Ṣalawāt</strong> on the Prophet ﷺ — with calm, not performance.</li>
+      </ul>
+      <div class="hw-chips">
+        <a class="hw-chip ghost" href="https://sunnah.com/hisn" target="_blank" rel="noopener">Hisn / fortress corpus</a>
+        <a class="hw-chip ghost" href="/companion/" data-rail-go="reminder">Reminder tab</a>
+      </div>
+    </div>
+
+    <div class="hw-card" style="grid-column:1/-1">
+      <h3>Tonight’s four gates · muḥāsabah</h3>
+      <p class="hw-progress">Marked on this device only: <span id="hw-progress">0/4</span></p>
+      <div id="hw-gates">
+        <label class="hw-check"><input type="checkbox" data-hw="tongue"/> <span><strong>Tongue</strong> — Did I harm with speech? Repair if I can.</span></label>
+        <label class="hw-check"><input type="checkbox" data-hw="eye"/> <span><strong>Gaze &amp; screen</strong> — What did I feed the heart today?</span></label>
+        <label class="hw-check"><input type="checkbox" data-hw="duty"/> <span><strong>Duties</strong> — Prayer, honesty, trusts — any gap left open?</span></label>
+        <label class="hw-check"><input type="checkbox" data-hw="deed"/> <span><strong>One cleaner deed</strong> — A small act of ṣabr, ṣidq, or kindness before sleep.</span></label>
+      </div>
+      <div class="hw-chips" style="margin-top:.55rem">
+        <button type="button" class="hw-chip ghost" id="hw-reset">Reset gates</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="hw-foot">Iḥsān is to worship Allah as though you see Him — and though you do not see Him, He sees you. Character is worship’s companion. No secret chain, no substitute for Sharīʿah. Prefer a local teacher for personal guidance.</p>
+</section>
+
+<script id="dhk-desk-engine-inline">
+/*! ClarityDhikrDesk · DHK2 · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  w.__DHK2_ENGINE__ = "20261222DHK2";
+  var KEY = "clarity_reflection_dhikr_daily_v1";
+  function root() { return d.getElementById("reflection-dhikr-desk"); }
+  function showTab(name) {
+    var r = root(); if (!r) return false;
+    name = name || "message";
+    r.querySelectorAll("[data-dhk-tab]").forEach(function (b) {
+      var on = b.getAttribute("data-dhk-tab") === name;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    r.querySelectorAll("[data-dhk-panel]").forEach(function (p) {
+      var on = p.getAttribute("data-dhk-panel") === name;
+      p.classList.toggle("is-on", on);
+      if (on) {
+        p.removeAttribute("hidden"); p.hidden = false;
+        p.style.setProperty("display", "block", "important");
+        p.style.setProperty("visibility", "visible", "important");
+      } else {
+        p.setAttribute("hidden", ""); p.hidden = true;
+        p.style.setProperty("display", "none", "important");
+      }
+    });
+    return true;
+  }
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || "{}");
+      var day = new Date().toISOString().slice(0, 10);
+      if (o.day !== day) return { day: day, c: {} };
+      return o;
+    } catch (e) { return { day: new Date().toISOString().slice(0, 10), c: {} }; }
+  }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function paint() {
+    var o = load(), n = 0;
+    for (var i = 1; i <= 5; i++) {
+      var el = d.getElementById("dhk-c" + i);
+      if (!el) continue;
+      el.checked = !!(o.c && o.c[i]);
+      if (el.checked) n++;
+    }
+    var p = d.getElementById("dhk-progress");
+    if (p) p.textContent = n + " / 5 marked · local only";
+  }
+  function onClick(ev) {
+    var t = ev.target; if (!t || !t.closest) return;
+    var r = root(); if (!r) return;
+    var tab = t.closest("[data-dhk-tab]");
+    if (tab && r.contains(tab)) {
+      ev.preventDefault(); ev.stopPropagation();
+      showTab(tab.getAttribute("data-dhk-tab"));
+      return;
+    }
+    if (t.id === "dhk-reset-day" || (t.closest && t.closest("#dhk-reset-day"))) {
+      save({ day: new Date().toISOString().slice(0, 10), c: {} }); paint();
+    }
+    // polish gates reset if merged
+    if (t.id === "hw-reset" || (t.closest && t.closest("#hw-reset"))) {
+      try {
+        r.querySelectorAll("#hw-gates input[type=checkbox]").forEach(function (el) { el.checked = false; });
+        var hp = d.getElementById("hw-progress");
+        if (hp) hp.textContent = "Marked on this device only: 0/4";
+      } catch (e) {}
+    }
+  }
+  function bindChecks() {
+    var r = root(); if (!r) return;
+    r.querySelectorAll("input[data-dhk]").forEach(function (el) {
+      if (el.getAttribute("data-dhk-bound") === "1") return;
+      el.setAttribute("data-dhk-bound", "1");
+      el.addEventListener("change", function () {
+        var o = load(); if (!o.c) o.c = {};
+        o.c[el.getAttribute("data-dhk")] = !!el.checked;
+        o.day = new Date().toISOString().slice(0, 10); save(o); paint();
+      });
+    });
+  }
+  function ensureCss() {
+    if (d.getElementById("dhk-desk-css-link")) return;
+    var link = d.createElement("link");
+    link.id = "dhk-desk-css-link";
+    link.rel = "stylesheet";
+    link.href = "/companion/assets/companion-reflection-dhikr-desk.css?v=20261222DHK2";
+    (d.head || d.documentElement).appendChild(link);
+  }
+  function hideMerged() {
+    var el = d.getElementById("heart-work-tazkiyah");
+    if (el) { el.setAttribute("hidden", ""); el.style.setProperty("display", "none", "important"); }
+  }
+  function boot() {
+    ensureCss();
+    if (!w.__DHK2_CLICK__) { w.__DHK2_CLICK__ = true; d.addEventListener("click", onClick, true); }
+    var r = root(); if (!r) return;
+    r.setAttribute("data-wire-live", "1");
+    bindChecks(); hideMerged();
+    var on = r.querySelector(".dhk-panel.is-on");
+    showTab(on ? on.getAttribute("data-dhk-panel") : "message");
+    paint();
+  }
+  w.ClarityDhikrDesk = { boot: boot, showTab: showTab, seal: "DHK2-20261222DHK2" };
+  function schedule() { boot(); setTimeout(boot, 30); setTimeout(boot, 250); setTimeout(boot, 900); }
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = ""; try { tab = String((ev && ev.detail && ev.detail.tab) || "").toLowerCase(); } catch (e) {}
+    if (tab && tab !== "reflection") return;
+    schedule();
+  });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", schedule);
+  else schedule();
+  try {
+    new MutationObserver(function () {
+      if (root() && root().getAttribute("data-wire-live") !== "1") boot();
+    }).observe(d.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+})(window, document);
+</script>
+
+
+<script>
+(function(){
+  var KEY="cu_heart_work_gates_v1";
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return{};}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+  function paint(){
+    var s=load(),n=0,total=0;
+    document.querySelectorAll("#heart-work-tazkiyah [data-hw]").forEach(function(cb){
+      total++; var k=cb.getAttribute("data-hw"); cb.checked=!!s[k]; if(cb.checked)n++;
+    });
+    var el=document.getElementById("hw-progress"); if(el) el.textContent=n+"/"+total;
+  }
+  function boot(){
+    document.querySelectorAll("#heart-work-tazkiyah [data-hw]").forEach(function(cb){
+      cb.addEventListener("change",function(){
+        var s=load(); s[cb.getAttribute("data-hw")]=cb.checked; save(s); paint();
+      });
+    });
+    var r=document.getElementById("hw-reset");
+    if(r) r.addEventListener("click",function(){save({});paint();});
+    paint();
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
+})();
+</script>
+
+<section class="cs-plaque cs-ladder-g2" data-g2-ladder="reflection" data-cs-primary="0" data-visibility-hold="1" data-path-keep="all" data-path-min="seeker">
+  <p class="lead" style="margin:0;font-size:.9rem"><strong>Reflection ladder</strong> · Tawbah · the grave · character · honest self-audit · Educational only — not a fatwa.</p>
+</section>
+<section id="reflection-deep-learning" class="cs-plaque" data-visibility-hold="1" data-path-keep="all" data-deep-learning="1" data-path-min="new_muslim" aria-labelledby="rf-h-reflection-content-glory">
+<section class="p4-glory-rail" data-p4-tab="reflection" data-enrichment="added">
+  <h2 id="rf-h-reflection-content-glory">Reflection · content glory</h2>
+  <p class="lead">Soul compass, tawbah, grave light, deep learning — single quiet set. Educational only — not a fatwa.</p>
+</section>
+<h2>Deep learning · Reflection</h2>
+  <p class="lead">Pinned richness — Soul Compass, Names, live tafsīr, dhikr. Path changes must not strip this shelf. <strong>Educational only — not a fatwa.</strong></p>
+  <div class="reflection-deep-stack">
+r Walk — character in motion</h2>
+  <p class="td-src" style="font-size:.82rem;margin:.2rem 0 .5rem">Deep learning: one Prophetic quality per step. Read the moment, then answer the mirror prompt in Notes. Progress saved on this device only.</p>
+  <div id="seerah-mirror-body">
+    <p style="font-weight:700;color:var(--gold);margin:0 0 .25rem" id="sm-step-label">Step 1 of 7</p>
+    <h3 style="font-size:1.05rem;margin:.15rem 0" id="sm-title">Scholar mirror · educational</h3>
+    <p style="font-size:.92rem;line-height:1.5" id="sm-moment"></p>
+    <p class="td-src" id="sm-src"></p>
+    <div class="ponder-box" style="margin-top:.5rem">
+      <strong>Mirror prompt</strong>
+      <p style="margin:.25rem 0 0;font-size:.9rem" id="sm-prompt"></p>
+    </div>
+  </div>
+  <div style="margin-top:.65rem;display:flex;flex-wrap:wrap;gap:.4rem">
+    <button type="button" class="btn" onclick="claritySeerahMirrorDone()">Mark step done</button>
+    <button type="button" class="btn-soft" onclick="claritySeerahMirrorNext()">Next step →</button>
+    <button type="button" class="btn-soft" onclick="claritySeerahMirrorNote()">＋ Note my mirror</button>
+    <a id="sm-link" href="https://sunnah.com" target="_blank" rel="noopener" class="btn-soft" style="display:inline-flex;align-items:center;text-decoration:none">Open source</a>
+  </div>
+  <div class="path-prog" style="margin-top:.65rem"><div class="fill" id="sm-prog-fill" style="wid
+  </div>
+
+<p class="disc" style="margin-top:.75rem">Educational only — not a fatwa · prefer Hisn al-Muslim and verified collections · verify with a teacher you trust.</p>
 </section>
 
 
@@ -1501,7 +1837,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 </script>
 
 
-<section class="cs-plaque" id="heart-work-tazkiyah" data-enrichment="tazkiyah-quran-sunnah" data-rrra="reflection" data-path-min="seeker" aria-labelledby="rf-h-polish-the-heart-only-by-what-allah-and-his-mess">
+<section class="cs-plaque" id="heart-work-tazkiyah" hidden data-merged-into="reflection-dhikr-desk" style="display:none!important" data-enrichment="tazkiyah-quran-sunnah" data-rrra="reflection" data-path-min="seeker" aria-labelledby="rf-h-polish-the-heart-only-by-what-allah-and-his-mess">
 <div class="hw-kicker"><span aria-hidden="true"></span> Heart work · tazkiyah</div>
   <h2 id="rf-h-polish-the-heart-only-by-what-allah-and-his-mess">Polish the heart — only by what Allah and His Messenger taught</h2>
   <p class="hw-lead">Not a ṭarīqa card. A daily return: Qur’an, prophetic remembrance, honest self-accounting, and one cleaner character trait. Educational only — not a fatwa.</p>
@@ -2344,8 +2680,8 @@ r Walk — character in motion</h2>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/companion/assets/companion-reflection-tazkiyah-desk.css?v=20261222TAZ4">
 <script src="/companion/assets/companion-reflection-tazkiyah-desk.js?v=20261222TAZ4" defer></script>
-<link rel="stylesheet" href="/companion/assets/companion-reflection-dhikr-desk.css?v=20261222DHK1">
-<script src="/companion/assets/companion-reflection-dhikr-desk.js?v=20261222DHK1" defer></script>
+<link rel="stylesheet" href="/companion/assets/companion-reflection-dhikr-desk.css?v=20261222DHK2">
+<script src="/companion/assets/companion-reflection-dhikr-desk.js?v=20261222DHK2" defer></script>
 </body>
 </html>
 
