@@ -1,0 +1,163 @@
+/*! companion-islamic-topo.css · TOPO1 · site-wide Islamic topography
+ * Cormorant headings · Georgia body · Amiri Arabic · gold pills · dark green plaques
+ * Educational only — not a fatwa
+ */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap");
+
+/* Mount surfaces */
+#cs-mount,
+#room-content,
+#tab-root,
+main.tab-body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #e6ece8;
+}
+
+/* Plaques / cards */
+#cs-mount .cs-plaque,
+#room-content .cs-plaque,
+#cs-mount section[class*="plaque"],
+#room-content section[class*="plaque"],
+#cs-mount .hep-card,
+#cs-mount .hw-card,
+#cs-mount .dhk-card,
+#cs-mount .taz-card,
+#cs-mount .wel-card,
+#cs-mount .q-card,
+#room-content .cs-plaque {
+  border-radius: 16px !important;
+  border: 1px solid rgba(201,162,39,.28) !important;
+  background: linear-gradient(165deg, rgba(12,28,22,.97), rgba(8,16,12,.95)) !important;
+  color: #e6ece8 !important;
+}
+
+#cs-mount .cs-plaque h1,
+#cs-mount .cs-plaque h2,
+#cs-mount .cs-plaque h3,
+#room-content .cs-plaque h1,
+#room-content .cs-plaque h2,
+#room-content .cs-plaque h3,
+#cs-mount h2.rf-arkan-title,
+#cs-mount [id$="-title"] {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  color: #f6e7b2 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+}
+#cs-mount .cs-plaque h2,
+#room-content .cs-plaque h2 {
+  font-size: 1.32rem !important;
+  line-height: 1.25 !important;
+}
+#cs-mount .cs-plaque h3,
+#room-content .cs-plaque h3 {
+  font-size: 1.08rem !important;
+  color: #f3e6c0 !important;
+}
+
+#cs-mount .cs-plaque .lead,
+#cs-mount .cs-plaque p,
+#cs-mount .cs-plaque li,
+#room-content .cs-plaque .lead,
+#room-content .cs-plaque p,
+#room-content .cs-plaque li {
+  font-family: Georgia, "Times New Roman", serif !important;
+  color: rgba(230,236,232,.92) !important;
+  line-height: 1.55 !important;
+}
+
+#cs-mount .cs-plaque [lang="ar"],
+#cs-mount .cs-plaque .arabic,
+#cs-mount .cs-plaque .dhk-ar,
+#cs-mount .cs-plaque .taz-ar,
+#cs-mount .cs-plaque .hep-ar,
+#room-content [lang="ar"] {
+  font-family: Amiri, "Scheherazade New", "Noto Naskh Arabic", serif !important;
+  color: #f3e6c0 !important;
+  line-height: 1.85 !important;
+}
+
+#cs-mount .cs-plaque a,
+#room-content .cs-plaque a {
+  color: #d4b45a !important;
+}
+
+/* Kickers */
+#cs-mount .hw-kicker,
+#cs-mount .wel-kicker,
+#cs-mount .qk,
+#cs-mount .rf-arkan-kicker,
+#cs-mount [class*="-kicker"] {
+  font-size: .72rem !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  color: rgba(232,197,71,.95) !important;
+  font-weight: 700 !important;
+}
+
+/* Pills / tabs */
+#cs-mount .hep-tab,
+#cs-mount .dhk-tab,
+#cs-mount .taz-tab,
+#cs-mount .wel-tab,
+#cs-mount .taz-qh-btn,
+#cs-mount .hw-chip,
+#cs-mount button[data-hep-tab],
+#cs-mount button[data-taz-tab],
+#cs-mount button[data-dhk-tab],
+#cs-mount button[data-wel-tab],
+#cs-mount .cs-plaque button.pill,
+#cs-mount .cs-plaque .chip {
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,.35) !important;
+  font-family: Georgia, serif !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+#cs-mount .hep-tab.is-on,
+#cs-mount .dhk-tab.is-on,
+#cs-mount .taz-tab.is-on,
+#cs-mount .wel-tab.is-on,
+#cs-mount .taz-qh-btn.is-on,
+#cs-mount button[aria-selected="true"].hep-tab,
+#cs-mount button[aria-selected="true"].taz-tab {
+  border-color: #d4b45a !important;
+  background: rgba(212,180,90,.22) !important;
+  color: #f7faf8 !important;
+  font-weight: 650 !important;
+}
+
+/* Nested cards inside plaques */
+#cs-mount .hep-card,
+#cs-mount .taz-card,
+#cs-mount .dhk-card,
+#cs-mount .wel-card,
+#cs-mount .hw-card,
+#cs-mount .taz-vid-card {
+  border-radius: 14px !important;
+  border: 1px solid rgba(201,162,39,.24) !important;
+  background: rgba(0,0,0,.22) !important;
+}
+
+/* Video play button harden */
+#reflection-tazkiyah-desk .taz-vid-play,
+#cs-mount .taz-vid-play {
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,.5) !important;
+  background: rgba(212,180,90,.25) !important;
+  color: #f7faf8 !important;
+  padding: .4rem .9rem !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  z-index: 2;
+  position: relative;
+  font-family: Georgia, serif !important;
+}
+#reflection-tazkiyah-desk .taz-vid-frame iframe {
+  width: 100%;
+  aspect-ratio: 9/16;
+  max-height: 420px;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+}
