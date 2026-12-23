@@ -1,7 +1,7 @@
 /*! companion-action-hereafter-path.js · HEP2 · educational only — not a fatwa */
 (function (w, d) {
   "use strict";
-  w.__ACTION_HEP__ = "20261222HEP3";
+  w.__ACTION_HEP__ = "20261222HEP4";
   var KEY = "clarity_action_hep_daily_v1";
 
   function root() { return d.getElementById("action-hereafter-path-desk"); }
@@ -11,7 +11,7 @@
     var link = d.createElement("link");
     link.id = "hep-desk-css-link";
     link.rel = "stylesheet";
-    link.href = "/companion/assets/companion-action-hereafter-path.css?v=20261222HEP3";
+    link.href = "/companion/assets/companion-action-hereafter-path.css?v=20261222HEP4";
     d.head.appendChild(link);
   }
 
@@ -106,7 +106,7 @@
   w.ClarityHereafterPath = {
     boot: boot,
     showTab: showTab,
-    seal: "HEP3-20261222HEP3"
+    seal: "HEP4-20261222HEP4"
   };
 
   function onMount(ev) {
