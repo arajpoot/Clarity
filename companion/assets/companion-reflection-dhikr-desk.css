@@ -1,0 +1,82 @@
+/* Dhikr desk · Reflection · DHK1 · educational only — not a fatwa */
+#reflection-dhikr-desk {
+  margin: 1rem 0 1.25rem;
+  padding: 1rem 1rem 1.1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(201,162,39,.42);
+  background: linear-gradient(165deg, rgba(12,28,22,.98), rgba(8,16,12,.96));
+  font-family: Georgia, "Times New Roman", serif;
+  color: #e8f0ea;
+}
+#reflection-dhikr-desk h2 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #f0d78a !important;
+  margin: 0 0 .35rem !important;
+}
+#reflection-dhikr-desk .dhk-lead {
+  font-size: .92rem !important;
+  color: #c5d4cb !important;
+  line-height: 1.45 !important;
+}
+#reflection-dhikr-desk .dhk-tabs {
+  display: flex; flex-wrap: wrap; gap: .35rem; margin: .65rem 0 .75rem;
+}
+#reflection-dhikr-desk .dhk-tab {
+  border-radius: 999px; border: 1px solid rgba(201,162,39,.35);
+  background: rgba(15,42,34,.9); color: #e8f0ea;
+  padding: .38rem .8rem; cursor: pointer; font-size: .9rem;
+  font-family: Georgia, serif;
+}
+#reflection-dhikr-desk .dhk-tab.is-on {
+  border-color: #d4b45a; background: rgba(212,180,90,.22); font-weight: 650; color: #f7faf8;
+}
+#reflection-dhikr-desk .dhk-panel { display: none !important; }
+#reflection-dhikr-desk .dhk-panel.is-on { display: block !important; }
+#reflection-dhikr-desk .dhk-ayah {
+  margin: .35rem 0 .75rem; padding: .75rem .85rem; border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.35); background: rgba(0,0,0,.28);
+}
+#reflection-dhikr-desk .dhk-ar {
+  font-family: Amiri, "Scheherazade New", serif !important;
+  font-size: 1.15rem !important; line-height: 1.85 !important;
+  color: #f3e6c0; text-align: right; margin: 0 0 .35rem;
+}
+#reflection-dhikr-desk .dhk-en { font-size: .9rem; color: #c5d4cb; margin: 0; }
+#reflection-dhikr-desk .dhk-card {
+  margin: .45rem 0; padding: .7rem .8rem; border-radius: 12px;
+  border: 1px solid rgba(201,162,39,.28); background: rgba(0,0,0,.2);
+}
+#reflection-dhikr-desk .dhk-card strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: #e8d5a3; font-size: 1.05rem; display: block; margin-bottom: .25rem;
+}
+#reflection-dhikr-desk .dhk-card p,
+#reflection-dhikr-desk .dhk-card li {
+  font-size: .95rem; line-height: 1.45; color: #d5e6dc; margin: .2rem 0;
+}
+#reflection-dhikr-desk .dhk-card ul { padding-inline-start: 1.15rem; margin: .35rem 0; }
+#reflection-dhikr-desk .dhk-check {
+  display: flex; gap: .5rem; align-items: flex-start; margin: .4rem 0;
+  font-size: .92rem; line-height: 1.4; cursor: pointer;
+}
+#reflection-dhikr-desk .dhk-progress { color: #c9a227; font-size: .88rem; margin: .5rem 0; }
+#reflection-dhikr-desk .dhk-reset {
+  border-radius: 999px; border: 1px solid rgba(201,162,39,.4);
+  background: rgba(42,157,110,.2); color: #f0e6c8; padding: .35rem .8rem; cursor: pointer;
+}
+#reflection-dhikr-desk a { color: #d4b45a; }
+/* Hide legacy duplicate dhikr cards once desk is present */
+#reflection-dhikr-desk ~ #rf-daily-dhikr-card,
+#rf-daily-dhikr-card:has(+ *),
+section#rf-daily-dhikr-card,
+[id="rf-h-daily-dhikr-quality-over-count"],
+[id="rf-a-rust-and-the-polish-of-dhikr"] {
+  /* soft-hide via companion class if mounted; CSS alone as backup */
+}
+body.dhk-desk-on [id="rf-h-daily-dhikr-quality-over-count"],
+body.dhk-desk-on [id="rf-a-rust-and-the-polish-of-dhikr"],
+body.dhk-desk-on #rf-daily-dhikr-card {
+  display: none !important;
+}
