@@ -1,5 +1,5 @@
 /*! companion-seerah-desk-v1.js · timeline unfold + enriched sources · educational only — not a fatwa
- * SEERAH-MIRROR-SOURCES-20261222M1
+ * SEERAH-MIRROR-SOURCES-20261222M2
  */
 (function(w,d){
   "use strict";
@@ -149,12 +149,13 @@
   function paintMirror(){
     var st=mstate(); if(st.step<0) st.step=0; if(st.step>=STEPS.length) st.step=STEPS.length-1;
     var s=STEPS[st.step];
-    var label=d.getElementById("sm-step-label"), title=d.getElementById("sm-title"), moment=d.getElementById("sm-moment"), src=d.getElementById("sm-src"), prompt=d.getElementById("sm-prompt"), link=d.getElementById("sm-link"), prog=d.getElementById("sm-progress");
+    var label=d.getElementById("sm-step-label"), title=d.getElementById("sm-title"), moment=d.getElementById("sm-moment"), src=d.getElementById("sm-src"), prompt=d.getElementById("sm-prompt"), link=d.getElementById("sm-link"), prog=d.getElementById("sm-progress"), fill=d.getElementById("sm-prog-fill");
     if(label) label.textContent="Step "+(st.step+1)+" of "+STEPS.length;
     if(title) title.textContent=s.title; if(moment) moment.textContent=s.moment; if(src) src.textContent=s.src; if(prompt) prompt.textContent=s.prompt;
-    if(link&&s.href) link.setAttribute("href",s.href);
+    if(link&&s.href){ link.setAttribute("href",s.href); link.style.display="inline-flex"; }
     var doneCount=0; for(var k in st.done) if(st.done[k]) doneCount++;
     if(prog) prog.textContent=doneCount+" / "+STEPS.length+" steps on this device";
+    if(fill) fill.style.width=Math.round((doneCount/STEPS.length)*100)+"%";
     msave(st);
   }
   function mirrorNext(){ var st=mstate(); st.step=(st.step+1)%STEPS.length; msave(st); paintMirror(); }
@@ -219,24 +220,38 @@
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-selected", on?"true":"false");
     });
-    /* Mirror walk · hosted on Sources desk (before Video paths) */
+    /* Mirror walk · hardened on Sources stage (not seerah panel) */
     var mirrorPanel=d.getElementById("sd-panel-mirror");
+    if(mirrorPanel){ try{ mirrorPanel.hidden=true; mirrorPanel.classList.remove("is-open"); mirrorPanel.style.display="none"; }catch(e0){} }
     if(srcSub==="mirror"){
-      if(mirrorPanel){
-        mirrorPanel.hidden=false;
-        mirrorPanel.classList.add("is-open");
-        mirrorPanel.style.display="block";
-      }
-      stage.innerHTML="<p class=\"rp-meta\">Seerah Mirror Walk · character in motion · educational only — not a fatwa. Prefer Qurʾān and graded reports.</p>";
-      try{ paintMirror(); }catch(e){}
-      var status=d.getElementById("sd-src-status");
-      if(status) status.textContent="Sources desk · Mirror walk · educational only — not a fatwa";
+      stage.innerHTML =
+        "<article class=\"cs-plaque card-seerah\" id=\"seerah-mirror-card-src\" data-mirror-host=\"sources\" style=\"padding:.85rem 1rem;border-top:3px solid var(--sky,#3d8ab5)\">"+
+        "<p class=\"rp-meta\" style=\"margin:0 0 .35rem\">Seerah Mirror Walk · character in motion · educational only — not a fatwa</p>"+
+        "<h3 style=\"margin:.15rem 0 .35rem;color:var(--cs-title,#e6c35c)\">Character walk — not spectacle</h3>"+
+        "<p class=\"rp-meta\" style=\"margin:0 0 .55rem\">One Prophetic quality per step. Prefer Qurʾān and graded reports. Progress on this device only.</p>"+
+        "<p style=\"font-weight:700;color:var(--gold,#d4b45a);margin:0 0 .25rem\" id=\"sm-step-label\">Step 1 of 7</p>"+
+        "<h4 style=\"font-size:1.05rem;margin:.15rem 0\" id=\"sm-title\">Loading…</h4>"+
+        "<p style=\"font-size:.92rem;line-height:1.5\" id=\"sm-moment\"></p>"+
+        "<p class=\"td-src rp-meta\" id=\"sm-src\"></p>"+
+        "<div class=\"ponder-box\" style=\"margin-top:.55rem;padding:.55rem .7rem;border-radius:10px;border:1px solid rgba(212,180,90,.25);background:rgba(0,0,0,.18)\">"+
+        "<strong>Mirror prompt</strong>"+
+        "<p style=\"margin:.25rem 0 0;font-size:.9rem\" id=\"sm-prompt\"></p></div>"+
+        "<div style=\"margin-top:.65rem;display:flex;flex-wrap:wrap;gap:.4rem\">"+
+        "<button type=\"button\" class=\"rp-btn\" data-sm-act=\"done\">Mark step done</button>"+
+        "<button type=\"button\" class=\"rp-btn soft\" data-sm-act=\"next\">Next step →</button>"+
+        "<button type=\"button\" class=\"rp-btn soft\" data-sm-act=\"note\">＋ Note my mirror</button>"+
+        "<a id=\"sm-link\" href=\"https://sunnah.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"rp-btn soft\" style=\"display:inline-flex;align-items:center;text-decoration:none\">Open source</a>"+
+        "</div>"+
+        "<div class=\"path-prog\" style=\"margin-top:.65rem;height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden\">"+
+        "<div class=\"fill\" id=\"sm-prog-fill\" style=\"height:100%;width:0%;background:linear-gradient(90deg,#c9a227,#1fa67a)\"></div></div>"+
+        "<p style=\"font-size:.78rem;opacity:.85;margin-top:.35rem\" id=\"sm-progress-text\"><span id=\"sm-progress\">0 / 7 steps on this device</span></p>"+
+        "<p class=\"edu-chip\" style=\"margin-top:.55rem;font-size:.75rem;opacity:.85\">Educational only — not a fatwa · verify with a teacher when it matters</p>"+
+        "</article>";
+      try{ paintMirror(); }catch(e1){}
+      srcStatus("Sources desk · Mirror walk · educational only — not a fatwa");
       return;
-    } else if(mirrorPanel){
-      mirrorPanel.hidden=true;
-      mirrorPanel.classList.remove("is-open");
-      mirrorPanel.style.display="none";
     }
+
     if(srcSub==="authors"){
       var ai=(st.author||0)%AUTHORS.length; var a=AUTHORS[ai];
       stage.innerHTML="<article class=\"cs-plaque\" style=\"padding:.75rem 1rem\"><p class=\"rp-meta\">Author chain · "+(ai+1)+" / "+AUTHORS.length+"</p><h3 style=\"margin:.2rem 0;color:var(--cs-title,#e6c35c)\">"+a.name+"</h3><p class=\"rp-meta\">"+a.era+"</p><p><strong>Role:</strong> "+a.role+"</p><p><strong>Deep note:</strong> "+a.deep+"</p><p><strong>Caution:</strong> "+a.caution+"</p><div class=\"rp-row\" style=\"margin-top:.5rem;display:flex;gap:.4rem;flex-wrap:wrap\"><button type=\"button\" class=\"rp-btn\" data-src-act=\"author-prev\">← Prev</button><button type=\"button\" class=\"rp-btn\" data-src-act=\"author-next\">Next author →</button></div><p class=\"rp-meta\" style=\"margin-top:.5rem\">Classical literacy — not a fatwa.</p></article>";
@@ -336,7 +351,7 @@
   function wireDesk(){
     var r=deskRoot(); if(!r) return;
     r.setAttribute("data-wire-live","1");
-    r.setAttribute("data-build-seal","SEERAH-MIRROR-SOURCES-20261222M1");
+    r.setAttribute("data-build-seal","SEERAH-MIRROR-SOURCES-20261222M2");
     wireYt(r);
     if(r.getAttribute("data-sd-delegate")!=="desk-enrich"){
       r.setAttribute("data-sd-delegate","desk-enrich");
@@ -374,7 +389,7 @@
   function wireSources(){
     var r=srcRoot(); if(!r) return;
     r.setAttribute("data-wire-live","1");
-    r.setAttribute("data-build-seal","SEERAH-SOURCES-ENRICH-20261221");
+    r.setAttribute("data-build-seal","SEERAH-SOURCES-MIRROR-HARD-20261222M2");
     if(r.getAttribute("data-src-delegate")!=="src-enrich"){
       r.setAttribute("data-src-delegate","src-enrich");
       r.addEventListener("click", function(ev){
@@ -389,6 +404,15 @@
           try{ ev.preventDefault(); if(ev.stopImmediatePropagation) ev.stopImmediatePropagation(); }catch(e2){}
           srcAct(sa.getAttribute("data-src-act")); return;
         }
+        var sm=t.closest("[data-sm-act]");
+        if(sm && r.contains(sm)){
+          try{ ev.preventDefault(); if(ev.stopImmediatePropagation) ev.stopImmediatePropagation(); }catch(e3){}
+          var a=sm.getAttribute("data-sm-act");
+          if(a==="done") mirrorDone();
+          else if(a==="next") mirrorNext();
+          else if(a==="note") mirrorNote();
+          return;
+        }
       }, true);
     }
     paintSources(sstate().sub||"authors");
@@ -396,9 +420,9 @@
 
   function boot(){ wireDesk(); wireSources(); }
 
-  w.ClaritySeerahDesk = { openTab:openTab, act:act, wire:wireDesk, boot:boot, tabs:TABS, seal:"SEERAH-MIRROR-SOURCES-20261222M1", paintTimeline:paintTimeline };
+  w.ClaritySeerahDesk = { openTab:openTab, act:act, wire:wireDesk, boot:boot, tabs:TABS, seal:"SEERAH-MIRROR-SOURCES-20261222M2", paintTimeline:paintTimeline };
   w.ClaritySeerahTimeline = { boot:paintTimeline, paint:paintTimeline };
-  w.ClaritySeerahSources = { wire:wireSources, boot:wireSources, paint:paintSources, seal:"SEERAH-SOURCES-ENRICH-20261221" };
+  w.ClaritySeerahSources = { wire:wireSources, boot:wireSources, paint:paintSources, seal:"SEERAH-SOURCES-MIRROR-HARD-20261222M2" };
   w.ClaritySeerahMirror = { boot:paintMirror, paint:paintMirror, next:mirrorNext, done:mirrorDone, note:mirrorNote, steps:STEPS };
   w.claritySeerahMirrorNext = mirrorNext;
   w.claritySeerahMirrorDone = mirrorDone;
