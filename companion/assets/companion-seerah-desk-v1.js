@@ -1,5 +1,5 @@
 /*! companion-seerah-desk-v1.js · timeline unfold + enriched sources · educational only — not a fatwa
- * SEERAH-MIRROR-SOURCES-20261222M3
+ * SEERAH-MIRROR-SOURCES-20261222M4
  */
 (function(w,d){
   "use strict";
@@ -233,8 +233,6 @@
       b.setAttribute("aria-selected", on?"true":"false");
     });
     /* Mirror walk · hardened on Sources stage (not seerah panel) */
-    var mirrorPanel=d.getElementById("sd-panel-mirror");
-    if(mirrorPanel){ try{ mirrorPanel.hidden=true; mirrorPanel.classList.remove("is-open"); mirrorPanel.style.display="none"; }catch(e0){} }
     if(srcSub==="mirror"){
       stage.innerHTML =
         "<article class=\"cs-plaque card-seerah\" id=\"seerah-mirror-card-src\" data-mirror-host=\"sources\" style=\"padding:.85rem 1rem;border-top:3px solid var(--sky,#3d8ab5)\">"+
@@ -363,7 +361,7 @@
   function wireDesk(){
     var r=deskRoot(); if(!r) return;
     r.setAttribute("data-wire-live","1");
-    r.setAttribute("data-build-seal","SEERAH-MIRROR-SOURCES-20261222M3");
+    r.setAttribute("data-build-seal","SEERAH-MIRROR-SOURCES-20261222M4");
     wireYt(r);
     if(r.getAttribute("data-sd-delegate")!=="desk-enrich"){
       r.setAttribute("data-sd-delegate","desk-enrich");
@@ -432,7 +430,7 @@
 
   function boot(){ wireDesk(); wireSources(); }
 
-  w.ClaritySeerahDesk = { openTab:openTab, act:act, wire:wireDesk, boot:boot, tabs:TABS, seal:"SEERAH-MIRROR-SOURCES-20261222M3", paintTimeline:paintTimeline };
+  w.ClaritySeerahDesk = { openTab:openTab, act:act, wire:wireDesk, boot:boot, tabs:TABS, seal:"SEERAH-MIRROR-SOURCES-20261222M4", paintTimeline:paintTimeline };
   w.ClaritySeerahTimeline = { boot:paintTimeline, paint:paintTimeline };
   w.ClaritySeerahSources = { wire:wireSources, boot:wireSources, paint:paintSources, seal:"SEERAH-SOURCES-MIRROR-HARD-20261222M2" };
   w.ClaritySeerahMirror = { boot:paintMirror, paint:paintMirror, next:mirrorNext, done:mirrorDone, note:mirrorNote, steps:STEPS };
