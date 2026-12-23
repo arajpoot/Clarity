@@ -1,5 +1,5 @@
 /*! companion-seerah-desk-v1.js · timeline unfold + enriched sources · educational only — not a fatwa
- * SEERAH-MIRROR-SOURCES-20261222M2
+ * SEERAH-MIRROR-SOURCES-20261222M3
  */
 (function(w,d){
   "use strict";
@@ -146,10 +146,22 @@
   }
   function mstate(){ try{var raw=localStorage.getItem(MKEY); if(raw) return JSON.parse(raw);}catch(e){} return {step:0,done:{}}; }
   function msave(st){ try{localStorage.setItem(MKEY, JSON.stringify(st));}catch(e){} }
+  function smHost(){ return d.getElementById("seerah-mirror-card-src") || d.getElementById("sd-src-stage") || null; }
+  function smEl(id){
+    var host=smHost();
+    if(host){ try{ var el=host.querySelector("#"+id); if(el) return el; }catch(e){} }
+    var all=d.querySelectorAll("#"+id);
+    for(var i=0;i<all.length;i++){
+      var n=all[i], hide=false;
+      try{ var p=n.closest("#sd-panel-mirror"); if(p && (p.hidden || p.style.display==="none" || !p.classList.contains("is-open"))) hide=true; }catch(e2){}
+      if(!hide) return n;
+    }
+    return all.length?all[all.length-1]:null;
+  }
   function paintMirror(){
     var st=mstate(); if(st.step<0) st.step=0; if(st.step>=STEPS.length) st.step=STEPS.length-1;
     var s=STEPS[st.step];
-    var label=d.getElementById("sm-step-label"), title=d.getElementById("sm-title"), moment=d.getElementById("sm-moment"), src=d.getElementById("sm-src"), prompt=d.getElementById("sm-prompt"), link=d.getElementById("sm-link"), prog=d.getElementById("sm-progress"), fill=d.getElementById("sm-prog-fill");
+    var label=smEl("sm-step-label"), title=smEl("sm-title"), moment=smEl("sm-moment"), src=smEl("sm-src"), prompt=smEl("sm-prompt"), link=smEl("sm-link"), prog=smEl("sm-progress"), fill=smEl("sm-prog-fill");
     if(label) label.textContent="Step "+(st.step+1)+" of "+STEPS.length;
     if(title) title.textContent=s.title; if(moment) moment.textContent=s.moment; if(src) src.textContent=s.src; if(prompt) prompt.textContent=s.prompt;
     if(link&&s.href){ link.setAttribute("href",s.href); link.style.display="inline-flex"; }
@@ -351,7 +363,7 @@
   function wireDesk(){
     var r=deskRoot(); if(!r) return;
     r.setAttribute("data-wire-live","1");
-    r.setAttribute("data-build-seal","SEERAH-MIRROR-SOURCES-20261222M2");
+    r.setAttribute("data-build-seal","SEERAH-MIRROR-SOURCES-20261222M3");
     wireYt(r);
     if(r.getAttribute("data-sd-delegate")!=="desk-enrich"){
       r.setAttribute("data-sd-delegate","desk-enrich");
@@ -420,7 +432,7 @@
 
   function boot(){ wireDesk(); wireSources(); }
 
-  w.ClaritySeerahDesk = { openTab:openTab, act:act, wire:wireDesk, boot:boot, tabs:TABS, seal:"SEERAH-MIRROR-SOURCES-20261222M2", paintTimeline:paintTimeline };
+  w.ClaritySeerahDesk = { openTab:openTab, act:act, wire:wireDesk, boot:boot, tabs:TABS, seal:"SEERAH-MIRROR-SOURCES-20261222M3", paintTimeline:paintTimeline };
   w.ClaritySeerahTimeline = { boot:paintTimeline, paint:paintTimeline };
   w.ClaritySeerahSources = { wire:wireSources, boot:wireSources, paint:paintSources, seal:"SEERAH-SOURCES-MIRROR-HARD-20261222M2" };
   w.ClaritySeerahMirror = { boot:paintMirror, paint:paintMirror, next:mirrorNext, done:mirrorDone, note:mirrorNote, steps:STEPS };
