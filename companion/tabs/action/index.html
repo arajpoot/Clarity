@@ -64,6 +64,95 @@
 
   <link rel="stylesheet" href="/companion/assets/companion-hajj-ihram-panel-v1.css?v=20261126H">
   <link rel="stylesheet" href="/companion/assets/companion-hajj-steps-v1.css?v=20261126H2SS">
+
+<style id="action-polish-topo-v1">
+/* Action Islamic topography · harmonized with Reflection polish · HEP5 */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap");
+
+#cs-mount .cs-plaque,
+#room-content .cs-plaque,
+#action-hereafter-path-desk {
+  font-family: Georgia, "Times New Roman", serif !important;
+  color: #e6ece8 !important;
+}
+#cs-mount .cs-plaque h2,
+#cs-mount .cs-plaque h3,
+#action-hereafter-path-desk h2,
+#action-hereafter-path-desk h3 {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  color: #f6e7b2 !important;
+  font-weight: 600 !important;
+}
+#cs-mount .cs-plaque h2,
+#action-hereafter-path-desk h2 {
+  font-size: 1.35rem !important;
+  line-height: 1.25 !important;
+}
+#cs-mount .cs-plaque h3 { font-size: 1.08rem !important; color: #f3e6c0 !important; }
+#cs-mount .cs-plaque .lead,
+#action-hereafter-path-desk .hep-lead,
+#cs-mount .cs-plaque p {
+  font-size: .92rem !important;
+  line-height: 1.55 !important;
+  color: rgba(230,236,232,.9) !important;
+}
+#cs-mount .cs-plaque [lang="ar"],
+#cs-mount .cs-plaque .arabic,
+#action-hereafter-path-desk .hep-ar {
+  font-family: Amiri, "Scheherazade New", "Noto Naskh Arabic", serif !important;
+  color: #f3e6c0 !important;
+  line-height: 1.85 !important;
+}
+#cs-mount .cs-plaque,
+#action-hereafter-path-desk {
+  border-radius: 16px !important;
+  border: 1px solid rgba(201,162,39,.28) !important;
+  background: linear-gradient(165deg, rgba(12,28,22,.97), rgba(8,16,12,.95)) !important;
+}
+#cs-mount .cs-plaque a,
+#action-hereafter-path-desk a { color: #d4b45a !important; }
+
+#action-hereafter-path-desk .hep-tabs {
+  display: flex; flex-wrap: wrap; gap: .35rem; margin: .65rem 0 .75rem;
+}
+#action-hereafter-path-desk .hep-tab {
+  border-radius: 999px !important;
+  border: 1px solid rgba(201,162,39,.35) !important;
+  background: rgba(15,42,34,.9) !important;
+  color: #e8f0ea !important;
+  padding: .38rem .8rem !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  font-size: .9rem !important;
+  font-family: Georgia, serif !important;
+}
+#action-hereafter-path-desk .hep-tab.is-on {
+  border-color: #d4b45a !important;
+  background: rgba(212,180,90,.22) !important;
+  font-weight: 650 !important;
+  color: #f7faf8 !important;
+}
+#action-hereafter-path-desk .hep-panel { display: none !important; visibility: hidden !important; }
+#action-hereafter-path-desk .hep-panel.is-on {
+  display: block !important;
+  visibility: visible !important;
+}
+#action-hereafter-path-desk .hep-card,
+#cs-mount .hep-card {
+  margin: .45rem 0; padding: .7rem .8rem; border-radius: 16px;
+  border: 1px solid rgba(201,162,39,.22);
+  background: rgba(0,0,0,.22);
+}
+#action-hereafter-path-desk .hep-card strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: #e8d5a3; font-size: 1.05rem; display: block; margin-bottom: .25rem;
+}
+#action-hereafter-path-desk .hep-ayah {
+  margin: .35rem 0 .75rem; padding: .75rem .85rem; border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.35); background: rgba(0,0,0,.28);
+}
+</style>
+
 </head>
 <!-- ROLLBACK snapshot: pre-experiment REPAIR-V3 baseline · educational only -->
 <body data-tab-owned="action" class="cs-rich-tab" data-cs-tab="action" data-shell-hands-off="true">
@@ -146,11 +235,11 @@
   <h2 id="hep-title"><span class="nuros-icon nuros-icon-star rp-h-ico" data-ico="1" aria-hidden="true"></span> Path to success in the Hereafter · race to mercy</h2>
   <p class="lead hep-lead">Hope that moves the feet — not empty wishful thinking. Qurʾān · Sunnah · practical playbook. Educational only — not a fatwa · not a grade of īmān.</p>
   <div class="hep-tabs" role="tablist" aria-label="Path to success in the Hereafter">
-    <button type="button" class="hep-tab is-on" data-hep-tab="message">Message</button>
-    <button type="button" class="hep-tab" data-hep-tab="learn">Deep learn</button>
-    <button type="button" class="hep-tab" data-hep-tab="playbook">Playbook</button>
-    <button type="button" class="hep-tab" data-hep-tab="steps">Action path</button>
-    <button type="button" class="hep-tab" data-hep-tab="daily">Daily tasks</button>
+    <button type="button" class="hep-tab is-on" data-hep-tab="message" onclick="try{window.ClarityHereafterPath&&ClarityHereafterPath.showTab('message')}catch(e){}">Message</button>
+    <button type="button" class="hep-tab" data-hep-tab="learn" onclick="try{window.ClarityHereafterPath&&ClarityHereafterPath.showTab('learn')}catch(e){}">Deep learn</button>
+    <button type="button" class="hep-tab" data-hep-tab="playbook" onclick="try{window.ClarityHereafterPath&&ClarityHereafterPath.showTab('playbook')}catch(e){}">Playbook</button>
+    <button type="button" class="hep-tab" data-hep-tab="steps" onclick="try{window.ClarityHereafterPath&&ClarityHereafterPath.showTab('steps')}catch(e){}">Action path</button>
+    <button type="button" class="hep-tab" data-hep-tab="daily" onclick="try{window.ClarityHereafterPath&&ClarityHereafterPath.showTab('daily')}catch(e){}">Daily tasks</button>
   </div>
   <div class="hep-panel is-on" data-hep-panel="message" id="hep-panel-message">
     <div class="hep-ayah">
@@ -244,6 +333,117 @@
   </div>
   <p class="disc" style="margin-top:.75rem">Educational only — not a fatwa · not legal advice · verify with Qurʾān, Sunnah, and a teacher you trust.</p>
 </section>
+
+<script id="hep-desk-engine-inline">
+/*! ClarityHereafterPath · HEP5 · shell-mount safe · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  w.__HEP5_ENGINE__ = "20261222HEP5";
+  var KEY = "clarity_action_hep_daily_v1";
+  function root() { return d.getElementById("action-hereafter-path-desk"); }
+  function showTab(name) {
+    var r = root(); if (!r) return false;
+    name = name || "message";
+    r.querySelectorAll("[data-hep-tab]").forEach(function (b) {
+      var on = b.getAttribute("data-hep-tab") === name;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    r.querySelectorAll("[data-hep-panel]").forEach(function (p) {
+      var on = p.getAttribute("data-hep-panel") === name;
+      p.classList.toggle("is-on", on);
+      if (on) {
+        p.removeAttribute("hidden"); p.hidden = false;
+        p.style.setProperty("display", "block", "important");
+        p.style.setProperty("visibility", "visible", "important");
+      } else {
+        p.setAttribute("hidden", ""); p.hidden = true;
+        p.style.setProperty("display", "none", "important");
+      }
+    });
+    return true;
+  }
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || "{}");
+      var day = new Date().toISOString().slice(0, 10);
+      if (o.day !== day) return { day: day, c: {} };
+      return o;
+    } catch (e) { return { day: new Date().toISOString().slice(0, 10), c: {} }; }
+  }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function paint() {
+    var o = load(), n = 0;
+    for (var i = 1; i <= 7; i++) {
+      var el = d.getElementById("hep-c" + i);
+      if (!el) continue;
+      el.checked = !!(o.c && o.c[i]);
+      if (el.checked) n++;
+    }
+    var p = d.getElementById("hep-progress");
+    if (p) p.textContent = n + " / 7 marked · local only";
+  }
+  function onClick(ev) {
+    var t = ev.target; if (!t || !t.closest) return;
+    var r = root(); if (!r) return;
+    var tab = t.closest("[data-hep-tab]");
+    if (tab && r.contains(tab)) {
+      ev.preventDefault(); ev.stopPropagation();
+      showTab(tab.getAttribute("data-hep-tab"));
+      return;
+    }
+    if (t.id === "hep-reset-day" || (t.closest && t.closest("#hep-reset-day"))) {
+      save({ day: new Date().toISOString().slice(0, 10), c: {} }); paint();
+    }
+  }
+  function bindChecks() {
+    var r = root(); if (!r) return;
+    r.querySelectorAll("input[data-hep]").forEach(function (el) {
+      if (el.getAttribute("data-hep-bound") === "1") return;
+      el.setAttribute("data-hep-bound", "1");
+      el.addEventListener("change", function () {
+        var o = load(); if (!o.c) o.c = {};
+        o.c[el.getAttribute("data-hep")] = !!el.checked;
+        o.day = new Date().toISOString().slice(0, 10); save(o); paint();
+      });
+    });
+  }
+  function ensureCss() {
+    if (d.getElementById("hep-desk-css-link")) return;
+    var link = d.createElement("link");
+    link.id = "hep-desk-css-link";
+    link.rel = "stylesheet";
+    link.href = "/companion/assets/companion-action-hereafter-path.css?v=20261222HEP5";
+    (d.head || d.documentElement).appendChild(link);
+  }
+  function boot() {
+    ensureCss();
+    if (!w.__HEP5_CLICK__) { w.__HEP5_CLICK__ = true; d.addEventListener("click", onClick, true); }
+    var r = root(); if (!r) return;
+    r.setAttribute("data-wire-live", "1");
+    bindChecks();
+    var on = r.querySelector(".hep-panel.is-on");
+    showTab(on ? on.getAttribute("data-hep-panel") : "message");
+    paint();
+  }
+  w.ClarityHereafterPath = { boot: boot, showTab: showTab, seal: "HEP5-20261222HEP5" };
+  function schedule() { boot(); setTimeout(boot, 30); setTimeout(boot, 250); setTimeout(boot, 900); }
+  d.addEventListener("clarity:tab-mounted", function (ev) {
+    var tab = ""; try { tab = String((ev && ev.detail && ev.detail.tab) || "").toLowerCase(); } catch (e) {}
+    if (tab && tab !== "action") return;
+    schedule();
+  });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", schedule);
+  else schedule();
+  try {
+    new MutationObserver(function () {
+      if (root() && root().getAttribute("data-wire-live") !== "1") boot();
+    }).observe(d.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+})(window, document);
+</script>
+
+
 
 
 
@@ -1293,8 +1493,8 @@
   <p>Prefer <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a> and <a href="https://sunnah.com" target="_blank" rel="noopener">Sunnah.com</a> (collection · number · grade). Educational only — not a fatwa · not legal advice · acceptance is with Allah.</p>
 </footer>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/companion/assets/companion-action-hereafter-path.css?v=20261222HEP4">
-<script src="/companion/assets/companion-action-hereafter-path.js?v=20261222HEP4" defer></script>
+<link rel="stylesheet" href="/companion/assets/companion-action-hereafter-path.css?v=20261222HEP5">
+<script src="/companion/assets/companion-action-hereafter-path.js?v=20261222HEP5" defer></script>
 </body>
 </html>
 
