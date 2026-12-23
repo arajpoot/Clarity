@@ -10,7 +10,10 @@
     "BUILD_SEAL",
     "SEM_TOPO",
     "TOPO_ICON",
-    "GOV-TOPO-ICON-1"
+    "GOV-TOPO-ICON-1",
+    "TOPO_CHROME",
+    "GOV-TOPO-CHROME-1",
+    "ISLAMIC_TOPO"
   ],
   "canonical": "https://clarity-dawah.fyi/docs/governance/",
   "supersedes": [
@@ -88,7 +91,9 @@
       "stricter_ok_weaker_not",
       "preserve_GOV_TOPO_ICON_1",
       "preserve_nuros_v3_and_topo_css",
-      "no_emoji_icon_regression"
+      "no_emoji_icon_regression",
+      "preserve_GOV_TOPO_CHROME_1",
+      "preserve_companion_islamic_topo_css"
     ]
   },
   "foundation_board": {
@@ -102,7 +107,13 @@
       "top_chrome_banner",
       "room_nav"
     ],
-    "tab_owns": "curriculum_authority_and_deep_learning_engines"
+    "tab_owns": "curriculum_authority_and_deep_learning_engines",
+    "do_not_remove": [
+      "/companion/assets/companion-islamic-topo.css",
+      "/companion/assets/companion-topo-harmonize-v1.css",
+      "/assets/css/nuros-icons-v3.css"
+    ],
+    "topo_chrome_clause": "GOV-TOPO-CHROME-1"
   },
   "shell_chrome": {
     "C1": "shell_core_permanent_dom",
@@ -206,13 +217,17 @@
       "C1E",
       "C1-RAIL",
       "mount_protocol",
-      "disclaimer"
+      "disclaimer",
+      "GOV-TOPO-CHROME-1",
+      "GOV-TOPO-ICON-1",
+      "topo_css_present",
+      "nuros_v3_present"
     ]
   },
-  "captured_at": "2026-12-22T21:49:31.833379+00:00",
+  "captured_at": "2026-12-23T18:17:30.024050+00:00",
   "topo_icons": {
     "id": "GOV-TOPO-ICON-1",
-    "title": "Topography & NurOS icons — binding on every upgrade",
+    "title": "Islamic topography chrome · NurOS icons — binding foundation",
     "binding": true,
     "invoke": "TOPO_ICON",
     "must": [
@@ -228,18 +243,33 @@
       "cormorant_garamond_display_headings",
       "georgia_body_text",
       "amiri_arabic",
-      "quiz_desk_type_scale_as_reference"
+      "quiz_desk_type_scale_as_reference",
+      "site_wide_islamic_topo_chrome_on_companion_mount",
+      "load_companion_islamic_topo_css_once",
+      "gold_plaque_border_dark_green_fill",
+      "gold_pill_controls_on_state",
+      "scope_topo_to_cs_mount_and_room_content",
+      "do_not_override_shell_chrome_tokens",
+      "apply_to_all_companion_tabs_and_future_desks"
     ],
     "must_not": [
       "introduce_font_awesome_material_icons_as_primary",
       "mixed_emoji_and_nuros_on_same_heading",
       "silent_removal_of_topo_css",
-      "resize_section_icons_inconsistently_without_token"
+      "resize_section_icons_inconsistently_without_token",
+      "remove_companion_islamic_topo_css_without_replacement",
+      "scope_topo_over_shell_nav_rail",
+      "introduce_foreign_type_scale_as_default"
     ],
     "assets": {
       "core": "/assets/css/nuros-icons-v3.css",
       "extend": "/companion/assets/nuros-icons-v3-extend.css",
-      "topo": "/companion/assets/companion-topo-harmonize-v1.css"
+      "topo": "/companion/assets/companion-islamic-topo.css",
+      "core_icons": "/assets/css/nuros-icons-v3.css",
+      "extend_icons": "/companion/assets/nuros-icons-v3-extend.css",
+      "topo_legacy": "/companion/assets/companion-topo-harmonize-v1.css",
+      "topo_chrome": "/companion/assets/companion-islamic-topo.css",
+      "topo_chrome_alt": "/companion/assets/companion-topo-harmonize-v1.css"
     },
     "reference_desk": "#fiqh-quiz-card",
     "icon_pack": {
@@ -279,6 +309,104 @@
       ],
       "markup_pattern": "<span class=\"nuros-icon nuros-icon-{name} rp-h-ico\" data-ico=\"1\" aria-hidden=\"true\"></span>"
     },
-    "upgrade_gate": "BUILD_SEAL fails if topo_icons assets missing on Companion shell or emoji reintroduced on Reminder section heads"
+    "upgrade_gate": "BUILD_SEAL / Bismillāh fails if companion-islamic-topo.css (or topo-harmonize equivalent) missing on Companion shell/tabs, or emoji reintroduced as primary section icons, or Cormorant/Georgia/Amiri type scale regresses on desk plaques.",
+    "chrome_standard_id": "GOV-TOPO-CHROME-1",
+    "invoke_aliases": [
+      "TOPO_CHROME",
+      "GOV-TOPO-CHROME-1",
+      "ISLAMIC_TOPO",
+      "TOPO_ICON"
+    ],
+    "chrome_tokens": {
+      "heading_font": "Cormorant Garamond",
+      "body_font": "Georgia",
+      "arabic_font": "Amiri",
+      "plaque_bg": "linear-gradient(165deg, rgba(12,28,22,.97), rgba(8,16,12,.95))",
+      "plaque_border": "rgba(201,162,39,.28)",
+      "gold": "#d4b45a",
+      "heading_color": "#f6e7b2",
+      "body_color": "rgba(230,236,232,.92)",
+      "pill_radius": "999px",
+      "scope": [
+        "#cs-mount",
+        "#room-content",
+        "#tab-root"
+      ]
+    },
+    "foundation": true
+  },
+  "revision": "20261223GOV-TOPO-CHROME-1",
+  "topo_chrome": {
+    "id": "GOV-TOPO-CHROME-1",
+    "title": "Site-wide Islamic topography chrome standard",
+    "binding": true,
+    "foundation": true,
+    "invoke_with": "Bismillāh",
+    "aliases": [
+      "TOPO_CHROME",
+      "GOV-TOPO-CHROME-1",
+      "ISLAMIC_TOPO"
+    ],
+    "parent": "GOV-TOPO-ICON-1",
+    "harmonizes_with": [
+      "GOV-SEM-TOPO-1",
+      "GOV-TOPO-ICON-1",
+      "C1G",
+      "F1"
+    ],
+    "required_asset": "/companion/assets/companion-islamic-topo.css",
+    "load_from": [
+      "companion/index.html",
+      "each companion/tabs/*/index.html"
+    ],
+    "must": [
+      "load_nuros_icons_v3_once_site_wide",
+      "use_nuros_icon_classes_on_section_headings",
+      "apply_companion_topo_harmonize_type_scale",
+      "lead_approx_0_86rem",
+      "body_approx_0_92rem",
+      "section_number_gold_chip",
+      "arabic_amiri_rtl",
+      "hide_legacy_cs_ico_emoji_slots",
+      "future_upgrades_must_not_replace_nuros_with_emoji_or_foreign_icon_packs",
+      "cormorant_garamond_display_headings",
+      "georgia_body_text",
+      "amiri_arabic",
+      "quiz_desk_type_scale_as_reference",
+      "site_wide_islamic_topo_chrome_on_companion_mount",
+      "load_companion_islamic_topo_css_once",
+      "gold_plaque_border_dark_green_fill",
+      "gold_pill_controls_on_state",
+      "scope_topo_to_cs_mount_and_room_content",
+      "do_not_override_shell_chrome_tokens",
+      "apply_to_all_companion_tabs_and_future_desks"
+    ],
+    "must_not": [
+      "introduce_font_awesome_material_icons_as_primary",
+      "mixed_emoji_and_nuros_on_same_heading",
+      "silent_removal_of_topo_css",
+      "resize_section_icons_inconsistently_without_token",
+      "remove_companion_islamic_topo_css_without_replacement",
+      "scope_topo_over_shell_nav_rail",
+      "introduce_foreign_type_scale_as_default"
+    ],
+    "chrome_tokens": {
+      "heading_font": "Cormorant Garamond",
+      "body_font": "Georgia",
+      "arabic_font": "Amiri",
+      "plaque_bg": "linear-gradient(165deg, rgba(12,28,22,.97), rgba(8,16,12,.95))",
+      "plaque_border": "rgba(201,162,39,.28)",
+      "gold": "#d4b45a",
+      "heading_color": "#f6e7b2",
+      "body_color": "rgba(230,236,232,.92)",
+      "pill_radius": "999px",
+      "scope": [
+        "#cs-mount",
+        "#room-content",
+        "#tab-root"
+      ]
+    },
+    "educational_only": true,
+    "not_a_fatwa": true
   }
 }

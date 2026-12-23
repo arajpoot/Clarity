@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-gov-build="GOV-20261219-MASTER">
+<html lang="en" data-gov-build="GOV-20261219-MASTER" data-gov-revision="20261223GOV-TOPO-CHROME-1" data-topo-chrome="GOV-TOPO-CHROME-1">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -31,7 +31,7 @@
   <header class="hero">
     <p class="kicker">Binding · GOV-20261219-MASTER · supersedes GOV-20261210…13</p>
     <h1>Clarity Master Governance Contract</h1>
-    <p class="kicker">One contract: foundation · mount · tab assets · chrome · Islamic topography.</p>
+    <p class="kicker">One contract: foundation · mount · tab assets · chrome · Islamic topography · site-wide topo chrome (§GOV-TOPO-CHROME-1).</p>
     <p class="invoke">Invoke: <strong>Bismillāh</strong></p>
     <p class="kicker">Aliases: <code>BUILD_SEAL</code> · <code>SEM_TOPO</code></p>
   </header>
@@ -100,16 +100,43 @@
       </ul>
     </section>
     
-    <section aria-labelledby="s10b"><h2 id="s10b">10b. Topography &amp; NurOS icons (§GOV-TOPO-ICON-1) · binding</h2>
-      <p class="kicker" style="color:var(--gold)">Invoke alias: <code>TOPO_ICON</code> · applies to every future upgrade</p>
+    <section aria-labelledby="s10b" data-clause="GOV-TOPO-ICON-1" data-binding="true">
+      <h2 id="s10b">10b. Topography &amp; NurOS icons (§GOV-TOPO-ICON-1) · binding</h2>
+      <p class="kicker" style="color:var(--gold)">Invoke aliases: <code>TOPO_ICON</code> · <code>TOPO_CHROME</code> · under <strong>Bismillāh</strong> · every future upgrade</p>
       <ul>
-        <li><strong>Type scale (Quiz desk reference):</strong> Display <code>Cormorant Garamond</code> · body <code>Georgia</code> · Arabic <code>Amiri</code> · h2 ≈ 1.22rem gold · lead ≈ 0.86rem · body ≈ 0.92rem · section numbers as gold chips.</li>
-        <li><strong>Icon pack:</strong> NurOS v3 only (<code>/assets/css/nuros-icons-v3.css</code>). Extension tokens: <code>/companion/assets/nuros-icons-v3-extend.css</code>. Topography: <code>/companion/assets/companion-topo-harmonize-v1.css</code>.</li>
+        <li><strong>Type scale (Quiz / desk reference):</strong> Display <code>Cormorant Garamond</code> · body <code>Georgia</code> · Arabic <code>Amiri</code> · h2 gold · lead ≈ 0.86–0.92rem · body ≈ 0.92rem · section numbers as gold chips.</li>
+        <li><strong>Icon pack:</strong> NurOS v3 only (<code>/assets/css/nuros-icons-v3.css</code>). Extension: <code>/companion/assets/nuros-icons-v3-extend.css</code>.</li>
         <li><strong>Markup:</strong> <code>&lt;span class="nuros-icon nuros-icon-quran rp-h-ico" data-ico="1" aria-hidden="true"&gt;&lt;/span&gt;</code> on section heads — never emoji as primary icons.</li>
         <li><strong>Must not:</strong> Font Awesome / Material as primary · mix emoji + NurOS on the same heading · silent removal of topo CSS · inconsistent icon sizes without tokens.</li>
-        <li><strong>Upgrade gate:</strong> <code>BUILD_SEAL</code> fails if topo/icon assets missing on Companion shell or emoji reintroduced on Reminder section heads.</li>
+        <li><strong>Upgrade gate:</strong> <code>BUILD_SEAL</code> / <code>Bismillāh</code> fails if topo/icon assets missing on Companion shell or emoji reintroduced on section heads.</li>
       </ul>
       <p>Educational only — not a fatwa. Harmonizes with §GOV-SEM-TOPO-1 landmarks.</p>
+    </section>
+
+    <section aria-labelledby="s10c" data-clause="GOV-TOPO-CHROME-1" data-binding="true" data-foundation="true">
+      <h2 id="s10c">10c. Site-wide Islamic topography chrome (§GOV-TOPO-CHROME-1) · foundation</h2>
+      <p class="kicker" style="color:var(--gold)">Foundation chrome standard · invoke with <strong>Bismillāh</strong> · aliases <code>TOPO_CHROME</code> · <code>ISLAMIC_TOPO</code> · <code>GOV-TOPO-CHROME-1</code></p>
+      <p>Companion desks and plaques share one chrome so Reflection, Action, Reality, Notes, About, and future rooms paint the same spiritual topography.</p>
+      <table>
+        <thead><tr><th>Token</th><th>Standard</th></tr></thead>
+        <tbody>
+          <tr><td>Headings</td><td><code>Cormorant Garamond</code> · color <code>#f6e7b2</code></td></tr>
+          <tr><td>Body</td><td><code>Georgia</code> · <code>rgba(230,236,232,.92)</code></td></tr>
+          <tr><td>Arabic</td><td><code>Amiri</code> (Scheherazade fallback)</td></tr>
+          <tr><td>Plaque</td><td>Dark green gradient · gold border <code>rgba(201,162,39,.28)</code> · radius 16px</td></tr>
+          <tr><td>Pills</td><td>Gold outline · on-state gold fill · radius 999px</td></tr>
+          <tr><td>Scope</td><td><code>#cs-mount</code> · <code>#room-content</code> · <code>#tab-root</code> only — shell rail/nav tokens stay C1</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Required asset (do not remove):</strong> <code>/companion/assets/companion-islamic-topo.css</code> (canonical). Acceptable alternate while migrating: <code>/companion/assets/companion-topo-harmonize-v1.css</code>.</li>
+        <li><strong>Load order:</strong> link from Companion shell <code>index.html</code> and each <code>companion/tabs/*/index.html</code> (or inject once via shell for mounted tabs).</li>
+        <li><strong>Must:</strong> apply to all Companion tabs and new desks · preserve gold plaque + Cormorant/Georgia/Amiri · keep NurOS section icons.</li>
+        <li><strong>Must not:</strong> override shell C1 chrome · delete topo CSS without equivalent · introduce a competing default type scale · wrap shell chrome inside tab <code>main</code>.</li>
+        <li><strong>Parents:</strong> §GOV-TOPO-ICON-1 · §GOV-SEM-TOPO-1 · §C1G · Foundation Board (§F1).</li>
+        <li><strong>Upgrade gate:</strong> under invoke <strong>Bismillāh</strong>, BUILD_SEAL fails if the required topo chrome asset is missing on shell/tabs or the type scale regresses on desk plaques.</li>
+      </ul>
+      <p>Educational only — not a fatwa. This clause is foundation-grade: future upgrades must preserve it.</p>
     </section>
 
 <section aria-labelledby="s11"><h2 id="s11">11. Script model (§M1) &amp; rooms</h2>
@@ -124,7 +151,7 @@
         <li>snapshot</li>
         <li>audit</li>
       </ol>
-      <p>Blocks on fail: C1G · C1E · C1-RAIL · mount · disclaimer.</p>
+      <p>Blocks on fail: C1G · C1E · C1-RAIL · mount · disclaimer · GOV-TOPO-CHROME-1 · GOV-TOPO-ICON-1 · topo CSS present.</p>
       <p><strong>Done:</strong> each tab paints on hard refresh; adhkār switch; room nav works; path chips gate without wipe; disclaimers present; seal green.</p>
     </section>
   </main>
