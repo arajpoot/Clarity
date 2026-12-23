@@ -339,6 +339,17 @@
 }
 #rp-seerah-sources #sd-src-stage .path-prog .fill{ transition: width .25s ease; }
 </style>
+
+<style id="sd-mirror-src-hard-m3">
+#rp-seerah-sources .sd-src-nav [data-src-sub].is-on,
+#rp-seerah-sources .sd-src-nav [data-src-sub][aria-selected="true"]{
+  outline:1px solid rgba(201,162,39,.55);
+  border-color:rgba(201,162,39,.55)!important;
+  background:rgba(212,180,90,.22)!important;
+}
+#rp-seerah-sources #seerah-mirror-card-src{display:block!important;visibility:visible!important}
+#sd-panel-mirror{display:none!important}
+</style>
 </head>
 <body data-gov-sem-topo="1" class="cs-rich-tab" data-cs-tab="reminder" data-peak-inline="1">
 
@@ -1176,28 +1187,28 @@
   </div>
   <div class="sd-panel" id="sd-panel-mirror" data-sd-panel="mirror" role="tabpanel" hidden>
     <p class="sd-kicker">Seerah Mirror Walk · character in motion · device progress only</p>
-    <div class="sd-panel-body"><div data-rrra="reminder" data-ported-from="action-seerah" class="card card-seerah" id="seerah-mirror-card" style="border-top:3px solid var(--sky,#3d8ab5)" data-path-min="seeker">
+    <div class="sd-panel-body"><div data-rrra="reminder" data-ported-from="action-seerah" class="card card-seerah" data-sm-retired="seerah-mirror-card" style="border-top:3px solid var(--sky,#3d8ab5)" data-path-min="seeker">
   <h2><span class="nuros-icon nuros-icon-character rp-h-ico" data-ico="1"></span> Seerah Mirror Walk — character in motion</h2>
   <p class="td-src" style="font-size:.82rem;margin:.2rem 0 .5rem">Deep learning: one Prophetic quality per step. Read the moment, then answer the mirror prompt in Notes. Progress saved on this device only.</p>
   <p class="phase5-seerah-tone" style="font-size:.8rem;opacity:.9;margin:0 0 .45rem">Character walk — not entertainment sīrah. Prefer Qurʾān and graded reports; when two reports need fiqh, take both to a scholar. Night tone: death, istighfār, and obedience — not spectacle.</p>
-  <div id="seerah-mirror-body">
-    <p style="font-weight:700;color:var(--gold);margin:0 0 .25rem" id="sm-step-label">Step 1 of 7</p>
-    <h3 style="font-size:1.05rem;margin:.15rem 0" id="sm-title">Loading…</h3>
-    <p style="font-size:.92rem;line-height:1.5" id="sm-moment"></p>
-    <p class="td-src" id="sm-src"></p>
+  <div data-sm-retired="seerah-mirror-body">
+    <p style="font-weight:700;color:var(--gold);margin:0 0 .25rem" data-sm-retired="sm-step-label">Step 1 of 7</p>
+    <h3 style="font-size:1.05rem;margin:.15rem 0" data-sm-retired="sm-title">Loading…</h3>
+    <p style="font-size:.92rem;line-height:1.5" data-sm-retired="sm-moment"></p>
+    <p class="td-src" data-sm-retired="sm-src"></p>
     <div class="ponder-box" style="margin-top:.5rem">
       <strong>Mirror prompt</strong>
-      <p style="margin:.25rem 0 0;font-size:.9rem" id="sm-prompt"></p>
+      <p style="margin:.25rem 0 0;font-size:.9rem" data-sm-retired="sm-prompt"></p>
     </div>
   </div>
   <div style="margin-top:.65rem;display:flex;flex-wrap:wrap;gap:.4rem">
     <button type="button" class="btn" onclick="claritySeerahMirrorDone()">Mark step done</button>
     <button type="button" class="btn-soft" onclick="claritySeerahMirrorNext()">Next step →</button>
     <button type="button" class="btn-soft" onclick="claritySeerahMirrorNote()">＋ Note my mirror</button>
-    <a id="sm-link" href="https://sunnah.com" target="_blank" rel="noopener" class="btn-soft" style="display:inline-flex;align-items:center;text-decoration:none">Open source</a>
+    <a data-sm-retired="sm-link" href="https://sunnah.com" target="_blank" rel="noopener" class="btn-soft" style="display:inline-flex;align-items:center;text-decoration:none">Open source</a>
   </div>
-  <div class="path-prog" style="margin-top:.65rem"><div class="fill" id="sm-prog-fill" style="width:0%"></div></div>
-  <p style="font-size:.78rem;color:var(--text-muted);margin-top:.35rem" id="sm-progress-text"><span id="sm-progress">0 / 7 steps on this device</span></p>
+  <div class="path-prog" style="margin-top:.65rem"><div class="fill" data-sm-retired="sm-prog-fill" style="width:0%"></div></div>
+  <p style="font-size:.78rem;color:var(--text-muted);margin-top:.35rem" data-sm-retired="sm-progress-text"><span data-sm-retired="sm-progress">0 / 7 steps on this device</span></p>
 </div></div>
   </div>
 
@@ -2937,7 +2948,7 @@
 /*! Load seerah desk asset when opened under shell · educational only — not a fatwa */
 (function(w,d){
   "use strict";
-  var SRC = "/companion/assets/companion-seerah-desk-v1.js?v=20261222M2";
+  var SRC = "/companion/assets/companion-seerah-desk-v1.js?v=20261222M3";
   function load(){
     if (w.ClaritySeerahDesk && w.ClaritySeerahDesk.openTab) {
       try { if (w.ClaritySeerahDesk.wire) w.ClaritySeerahDesk.wire(); } catch(e){}
@@ -2978,6 +2989,7 @@
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="/companion/assets/companion-seerah-mirror-d1.js?v=20261222S1" defer></script>
 <script src="/companion/assets/companion-action-phase5-seerah-search-v1.js?v=20261222S1" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
