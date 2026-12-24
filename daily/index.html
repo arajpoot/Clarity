@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-clarity-room="yawm" data-gov-build="YAWM-DESK-RESTORE-20261223" data-invocation-key="Bismillāh" data-room="yawm" data-clarity-room="yawm">
+<html lang="en" data-theme="dark" data-clarity-room="yawm" data-gov-build="YAWM-WRITE-CLARITY-20261223" data-invocation-key="Bismillāh" data-room="yawm" data-clarity-room="yawm">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -123,6 +123,37 @@ a.yawm-door[data-door="hijri"] .door-chip { color: #e0c898 !important; }
 }
 </style>
 
+
+<style id="yawm-write-clarity-css">
+/* 20261223YAWM-WTC1 · Write to Clarity on Yawm hub */
+.yawm-write-clarity .yawm-wtc-stamp{font-size:.75rem;opacity:.88;margin:.25rem 0 .65rem;color:#b8c4bc}
+.yawm-wtc-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .65rem}
+.yawm-wtc-chip{
+  border:1px solid rgba(201,162,39,.4);background:rgba(0,0,0,.28);color:#e8d5a3;
+  border-radius:999px;padding:.28rem .7rem;font-size:.78rem;cursor:pointer;font-family:Georgia,serif;
+}
+.yawm-wtc-chip.is-on{
+  background:linear-gradient(135deg,rgba(201,162,39,.35),rgba(201,162,39,.1));
+  border-color:rgba(201,162,39,.75);color:#fff8e7;
+}
+.yawm-wtc-label{display:block;font-size:.78rem;color:#c9a227;margin:0 0 .3rem}
+.yawm-wtc-msg{
+  display:block;width:100%;box-sizing:border-box;min-height:6.5rem;
+  padding:.75rem .85rem;border-radius:12px;border:1px solid rgba(201,162,39,.45);
+  background:rgba(0,0,0,.35);color:#e8f0ea;font-family:Georgia,serif;font-size:.95rem;line-height:1.5;
+  resize:vertical;
+}
+.yawm-wtc-meta{font-size:.72rem;opacity:.8;margin:.25rem 0 .5rem}
+.yawm-wtc-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+.yawm-wtc-send,.yawm-wtc-copy{
+  border-radius:999px;border:1px solid rgba(201,162,39,.45);padding:.4rem .9rem;
+  font-family:Georgia,serif;cursor:pointer;font-size:.88rem;
+}
+.yawm-wtc-send{background:rgba(212,180,90,.22);color:#f6e7b2}
+.yawm-wtc-copy{background:rgba(15,42,34,.9);color:#e8f0ea}
+.yawm-wtc-status{font-size:.82rem;color:#c9b27a;min-height:1.2em;margin:.4rem 0 0}
+</style>
+
 </head>
 <body data-yawm-hub="1" data-yawm="1">
 <nav class="clarity-room-nav" data-room="yawm" aria-label="Clarity rooms">
@@ -154,18 +185,25 @@ a.yawm-door[data-door="hijri"] .door-chip { color: #e0c898 !important; }
 <main class="yawm-main">
     <p class="yawm-note">Yawm is today’s portion for daily modules on this site. Private vault tools live in Amānah. Educational only — not a fatwa.</p>
 
-    <section class="yawm-plaque" aria-label="Paths">
-      <h2 class="yawm-emboss"><img class="yawm-ico" src="/daily/assets/icons/nuros-today.svg" alt=""/>Paths</h2>
-      <div class="yawm-dual">
-        <a href="/companion/">
-          <strong>Companion path</strong>
-          <small>Reminder · Reality · Reflection · Action</small>
-        </a>
-        <a href="/campus/">
-          <strong>Campus path</strong>
-          <small>Desk · Lab · Library</small>
-        </a>
+    <section class="yawm-plaque yawm-write-clarity" id="yawm-write-clarity" data-named-section="yawm-write-clarity" data-isolate="1" aria-label="Write to Clarity">
+      <h2 class="yawm-emboss"><img class="yawm-ico" src="/daily/assets/icons/nuros-scroll.svg" alt="" width="22" height="22"/> Write to Clarity</h2>
+      <p class="yawm-note">Suggestions · questions · gentle reports · <strong>not a fatwa desk</strong>. Room doors above already open Companion, Campus, and the rest — this box is for a message to the builders.</p>
+      <p class="yawm-wtc-stamp">Educational only — not a fatwa · not legal advice · verify rulings with a teacher you trust · mistakes in the site remain ours</p>
+      <div class="yawm-wtc-chips" role="group" aria-label="Message type">
+        <button type="button" class="yawm-wtc-chip is-on" data-wtc-type="suggestion">Suggestion</button>
+        <button type="button" class="yawm-wtc-chip" data-wtc-type="question">Question</button>
+        <button type="button" class="yawm-wtc-chip" data-wtc-type="report">Gentle report</button>
+        <button type="button" class="yawm-wtc-chip" data-wtc-type="thanks">Thanks · duʿāʾ</button>
       </div>
+      <label class="yawm-wtc-label" for="yawm-wtc-msg">Your message</label>
+      <textarea id="yawm-wtc-msg" class="yawm-wtc-msg" maxlength="1200" rows="4" placeholder="e.g. Hijri desk · white days note could be clearer · barakAllahu fik"></textarea>
+      <div class="yawm-wtc-meta"><span id="yawm-wtc-count">0 / 1200</span></div>
+      <div class="yawm-wtc-actions">
+        <button type="button" class="yawm-wtc-send" id="yawm-wtc-send">Send to Clarity</button>
+        <button type="button" class="yawm-wtc-copy" id="yawm-wtc-copy">Copy message</button>
+      </div>
+      <p id="yawm-wtc-status" class="yawm-wtc-status" role="status"></p>
+      <p class="yawm-note" style="font-size:.78rem;margin:.5rem 0 0">Opens your mail app with a pre-filled note (or copies if mail is unavailable). Nothing is stored as Amānah. Private trusts live in Amānah room.</p>
     </section>
 
 
@@ -334,7 +372,7 @@ a.yawm-door[data-door="hijri"] .door-chip { color: #e0c898 !important; }
     <section class="yawm-sources" id="yawm-sources" aria-label="Sourced materials and thanks">
       <h2><img class="yawm-ico" src="/daily/assets/icons/nuros-tree.svg" alt="" width="22" height="22"/> Thanks · by door</h2>
       <p class="yawm-note" style="margin:0 0 .35rem">
-        May Allāh reward those whose open work enriched Yawm. Mistakes remain ours.
+        May Allāh reward those whose open work enriched Yawm. <strong>Errors and shortcomings on this site remain ours</strong> — not the sources we learned from. Educational only — not a fatwa.
         Educational only — not a fatwa.
       </p>
       <div class="yawm-thanks-desk" data-named-section="yawm-thanks-tabs" data-isolate="1">
@@ -362,9 +400,9 @@ a.yawm-door[data-door="hijri"] .door-chip { color: #e0c898 !important; }
           <p><strong>Deed bank</strong> · <code>deed-bank.json</code>. <strong>Send light / protection</strong> · on-site JSON; continuous-charity themes (often Muslim 1631 — verify). Memory aids only.</p>
         </div>
         <div class="yawm-thanks-panel" data-thanks-panel="shared" role="tabpanel">
-          <p><strong>Qur’an</strong> · <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a> · <strong>Ḥadīth links</strong> · <a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a>. Toolkit UX inspiration from open patterns (e.g. <a href="https://falah.io/en/" target="_blank" rel="noopener">Falah.io</a>) — no code copy. Banner &amp; Nuros icons · on-site assets. Manifesto reflection by Bilal Shaukat Azad · educational framing only.</p>
+          <p><strong>Qur’an</strong> · <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a> · <strong>Ḥadīth</strong> · <a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a>. Toolkit UX inspiration from open patterns (e.g. <a href="https://falah.io/en/" target="_blank" rel="noopener">Falah.io</a>) — no code copy. Banner &amp; Nuros icons · on-site assets. Manifesto reflection by Bilal Shaukat Azad · educational framing only.</p>
+          <p><strong>Transparency:</strong> if a credit is missing or a line is wrong, use <em>Write to Clarity</em> above — we will correct it. Mistakes remain ours.</p>
         </div>
-      </div>
       <p class="yawm-note" style="margin:.65rem 0 0;font-size:.8rem" dir="rtl" lang="ar">اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا قَدَّمُوا</p>
     </section>
   <p class="yawm-gov-seal" data-gov-seal="20261223YAWM-GOV1" style="font-size:.72rem;opacity:.75;margin:1rem 0 .5rem;text-align:center">
@@ -398,6 +436,55 @@ a.yawm-door[data-door="hijri"] .door-chip { color: #e0c898 !important; }
   d.querySelectorAll(".yawm-thanks-tabs button").forEach(function(b){
     b.addEventListener("click", function(){ show(b.getAttribute("data-thanks")); });
   });
+})(document);
+</script>
+
+
+<script id="yawm-write-clarity-js">
+(function(d){
+  if (window.__YAWM_WTC_V1__) return;
+  window.__YAWM_WTC_V1__ = true;
+  var type = "suggestion";
+  var labels = {suggestion:"Suggestion",question:"Question",report:"Gentle report",thanks:"Thanks · duʿāʾ"};
+  function $(id){ return d.getElementById(id); }
+  function paintCount(){
+    var t = ($("yawm-wtc-msg")||{}).value || "";
+    if ($("yawm-wtc-count")) $("yawm-wtc-count").textContent = t.length + " / 1200";
+  }
+  d.querySelectorAll(".yawm-wtc-chip").forEach(function(b){
+    b.addEventListener("click", function(){
+      type = b.getAttribute("data-wtc-type") || "suggestion";
+      d.querySelectorAll(".yawm-wtc-chip").forEach(function(x){ x.classList.toggle("is-on", x===b); });
+    });
+  });
+  var msg = $("yawm-wtc-msg");
+  if (msg) msg.addEventListener("input", paintCount);
+  paintCount();
+  function bodyText(){
+    var t = (msg && msg.value || "").trim();
+    return "Type: " + (labels[type]||type) + "\nRoom: Yawm\n\n" + t + "\n\n— sent from clarity-dawah.fyi/daily/ (educational only — not a fatwa)";
+  }
+  function send(){
+    var t = (msg && msg.value || "").trim();
+    var st = $("yawm-wtc-status");
+    if (!t){ if (st) st.textContent = "Write a short message first."; return; }
+    var sub = encodeURIComponent("[Clarity · Yawm] " + (labels[type]||type));
+    var body = encodeURIComponent(bodyText());
+    var href = "mailto:clarity@clarity-dawah.fyi?subject=" + sub + "&body=" + body;
+    try { window.location.href = href; if (st) st.textContent = "Opening your mail app…"; }
+    catch (e) { if (st) st.textContent = "Could not open mail — use Copy message."; }
+  }
+  function copy(){
+    var t = bodyText();
+    var st = $("yawm-wtc-status");
+    if (!(msg && msg.value.trim())){ if (st) st.textContent = "Write a short message first."; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ if (st) st.textContent = "Copied — paste into mail or a note."; })
+        .catch(function(){ if (st) st.textContent = "Copy failed — select and copy manually."; });
+    } else if (st) st.textContent = "Clipboard unavailable — select the text manually.";
+  }
+  var s = $("yawm-wtc-send"); if (s) s.addEventListener("click", send);
+  var c = $("yawm-wtc-copy"); if (c) c.addEventListener("click", copy);
 })(document);
 </script>
 
