@@ -1,21 +1,58 @@
 
-/* YAWM-HIJRI1 · door desk symmetry (port-castle calm) */
+
+/* 20261223YAWM-SYM2 · castle-calm door desk */
 .yawm-tile-grid{
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:.75rem!important;
+  gap:.85rem!important;
   align-items:stretch!important;
+  width:100%!important;
+  box-sizing:border-box!important;
 }
 @media(min-width:720px){
   .yawm-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
-@media(min-width:1100px){
+@media(min-width:1080px){
   .yawm-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 a.yawm-door{
-  display:flex!important;flex-direction:column!important;
-  min-height:11.5rem!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  min-height:13.5rem!important;
   height:100%!important;
   box-sizing:border-box!important;
+  padding:1rem 1.05rem!important;
+  border-radius:16px!important;
 }
-a.yawm-door .door-en{flex:1}
+a.yawm-door .door-title{
+  display:flex!important;align-items:center!important;gap:.4rem!important;
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-size:1.15rem!important;color:#f6e7b2!important;margin-bottom:.25rem!important;
+}
+a.yawm-door .door-sub{font-size:.82rem!important;opacity:.88!important;margin-bottom:.45rem!important}
+a.yawm-door .door-ar{
+  font-family:Amiri,"Noto Naskh Arabic",serif!important;direction:rtl!important;
+  font-size:1.05rem!important;line-height:1.75!important;color:#f3e6c0!important;
+  margin:.25rem 0!important;flex:0 0 auto!important;
+}
+a.yawm-door .door-en{
+  flex:1 1 auto!important;font-size:.88rem!important;line-height:1.45!important;
+  opacity:.92!important;margin:.2rem 0 .5rem!important;
+}
+a.yawm-door .door-ref{font-size:.72rem!important;opacity:.8!important;margin-top:auto!important}
+a.yawm-door .door-chip{
+  align-self:flex-start!important;margin-top:.55rem!important;
+  font-size:.72rem!important;padding:.22rem .65rem!important;border-radius:999px!important;
+  border:1px solid rgba(201,162,39,.35)!important;color:#e8d5a3!important;
+}
+/* Paths + how-works cards also even */
+.yawm-plaque .path-grid,
+.yawm-paths-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.75rem!important;
+}
+@media(max-width:560px){
+  .yawm-tile-grid{grid-template-columns:1fr!important}
+  a.yawm-door{min-height:0!important}
+}
+
