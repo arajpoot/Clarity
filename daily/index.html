@@ -61,6 +61,56 @@
       </div>
     </section>
 
+<section class="yawm-toolkit cs-plaque" id="yawm-toolkit" data-named-section="yawm-toolkit" data-isolate="1" data-gov-seal="20261223YAWM-FALAH1" aria-labelledby="yawm-toolkit-title">
+  <p class="yawm-toolkit-kicker">Yawm · daily toolkit</p>
+  <h2 id="yawm-toolkit-title">Today’s tools · ready in the browser</h2>
+  <p class="lead" style="font-size:.92rem;color:rgba(230,236,232,.9)">Client-side helpers for the day’s portion — prayer map, dhikr, direction, and Hijri awareness. Inspired by open toolkit patterns (e.g. <a href="https://falah.io/en/" target="_blank" rel="noopener">Falah.io</a>); Clarity keeps the Wal-‘Aṣr frame and educational boundaries.</p>
+  <div class="yawm-today-strip" id="yawm-today-strip">
+    <div class="yawm-today-chip"><div class="lbl">Hijri (approx.)</div><div class="val" id="yt-hijri">…</div></div>
+    <div class="yawm-today-chip"><div class="lbl">Gregorian</div><div class="val" id="yt-greg">…</div></div>
+    <div class="yawm-today-chip"><div class="lbl">Next prayer</div><div class="val" id="yt-next">Open Ṣalāh</div></div>
+  </div>
+  <div class="yawm-tool-grid" role="list">
+    <a class="yawm-tool-card" role="listitem" href="/daily/modules/now/"><strong>Now</strong><span>Presence · this hour’s intention</span></a>
+    <a class="yawm-tool-card" role="listitem" href="/daily/modules/salah/"><strong>Ṣalāh</strong><span>Farḍ map · times · qiblah note</span></a>
+    <a class="yawm-tool-card" role="listitem" href="/daily/modules/adhkar/"><strong>Adhkār</strong><span>Morning · evening · after ṣalāh</span></a>
+    <a class="yawm-tool-card" role="listitem" href="/daily/modules/tasbeeh/"><strong>Tasbeeh</strong><span>Counter · targets · presets</span></a>
+    <a class="yawm-tool-card" role="listitem" href="/daily/modules/qibla/"><strong>Qiblah</strong><span>Bearing to the Kaʿbah (device)</span></a>
+    <a class="yawm-tool-card" role="listitem" href="/daily/modules/hijri/"><strong>Hijri</strong><span>Date · white days awareness</span></a>
+    <a class="yawm-tool-card" role="listitem" href="/daily/modules/deed/"><strong>Deed</strong><span>One action for today</span></a>
+    <a class="yawm-tool-card" role="listitem" href="/daily/modules/light/"><strong>Send light</strong><span>Duʿāʾ for others</span></a>
+  </div>
+  <p class="yawm-tool-credit">Educational toolkit only — not a fatwa · not a prayer-time authority for your masjid · verify local times · open-source inspiration acknowledged; Clarity does not copy third-party codebases · seal 20261223YAWM-FALAH1</p>
+</section>
+<script id="yawm-toolkit-boot">
+(function(w,d){
+  "use strict";
+  function pad(n){ return n<10?"0"+n:""+n; }
+  function boot(){
+    var g=d.getElementById("yt-greg");
+    var h=d.getElementById("yt-hijri");
+    if(g){
+      var now=new Date();
+      g.textContent=now.toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"});
+    }
+    // approximate Hijri via Aladhan (network optional)
+    if(h){
+      var now=new Date();
+      var url="https://api.aladhan.com/v1/gToH/"+pad(now.getDate())+"-"+pad(now.getMonth()+1)+"-"+now.getFullYear();
+      fetch(url).then(function(r){return r.json();}).then(function(j){
+        try{
+          var hij=j.data.hijri;
+          h.textContent=hij.day+" "+hij.month.en+" "+hij.year;
+        }catch(e){ h.textContent="Open Hijri module"; }
+      }).catch(function(){ h.textContent="Open Hijri module"; });
+    }
+  }
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot); else boot();
+})(window, document);
+</script>
+
+
+
     <section class="yawm-plaque" aria-label="Yawm modules">
       <h2 class="yawm-emboss"><img class="yawm-ico" src="/daily/assets/icons/nuros-seed.svg" alt=""/>Six doors · today’s map</h2>
       <p class="yawm-note">Open a door for the full workbench. Hub stays a map — modules own the deep tools.</p>
