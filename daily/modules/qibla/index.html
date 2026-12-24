@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-clarity-room="yawm" data-yawm-module="qibla" data-gov-build="YAWM-FALAH-20261223" data-invocation-key="Bismillāh" data-room="yawm">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="gov-seal" content="20261223YAWM-FALAH1"/>
+<title>Qiblah · bearing · Yawm · Clarity</title>
+<meta name="description" content="Qiblah · bearing — Yawm daily toolkit. Educational only — not a fatwa."/>
+<link rel="stylesheet" href="/daily/assets/yawm-room-v1.css?v=20261223YAWM-FALAH1"/>
+<link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+body{margin:0;background:#0a1812;color:#e8f0ea;font-family:Georgia,serif;line-height:1.55}
+.wrap{max-width:40rem;margin:0 auto;padding:1rem 1rem 3rem}
+a.back{color:#d4b45a;font-size:.9rem;text-decoration:none}
+h1{font-family:"Cormorant Garamond",Georgia,serif;color:#f6e7b2;font-size:1.45rem;margin:.5rem 0}
+.lead{color:rgba(230,236,232,.9);font-size:.95rem}
+.disc{font-size:.75rem;opacity:.85;margin-top:1.5rem;color:#b8c4bc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a class="back" href="/daily/">← Yawm · Daily</a></p>
+  <h1>Qiblah · bearing</h1>
+  <p class="lead">Educational module · client-side · not a fatwa · not a substitute for your local masjid timetable.</p>
+  
+<section class="yt-widget">
+  <h3>Qiblah bearing (on-device)</h3>
+  <p style="font-size:.9rem">Kaʿbah reference ≈ 21.4225°N, 39.8262°E. Bearing is computed in your browser from your location. Compass heading needs device sensors and HTTPS.</p>
+  <p><button type="button" class="yt-btn" id="qb-loc">Get bearing from my location</button></p>
+  <p id="qb-out" style="font-size:1.2rem;color:#f6e7b2;font-family:Cormorant Garamond,Georgia,serif"></p>
+  <p style="font-size:.85rem;opacity:.9">For precision, cross-check a trusted local qiblah method. Educational only.</p>
+</section>
+
+  <p class="disc">Educational only — not a fatwa. Toolkit patterns inspired by open projects such as Falah.io (MIT); Clarity does not redistribute their codebase. Seal 20261223YAWM-FALAH1.</p>
+</div>
+<script src="/daily/assets/yawm-isolation-guard-v1.js" defer></script>
+
+<script>
+(function(d){
+  function toRad(x){return x*Math.PI/180;}
+  function toDeg(x){return x*180/Math.PI;}
+  function bearing(lat1,lng1,lat2,lng2){
+    var φ1=toRad(lat1),φ2=toRad(lat2),Δλ=toRad(lng2-lng1);
+    var y=Math.sin(Δλ)*Math.cos(φ2);
+    var x=Math.cos(φ1)*Math.sin(φ2)-Math.sin(φ1)*Math.cos(φ2)*Math.cos(Δλ);
+    return (toDeg(Math.atan2(y,x))+360)%360;
+  }
+  d.getElementById("qb-loc").onclick=function(){
+    var out=d.getElementById("qb-out");
+    if(!navigator.geolocation){out.textContent="Geolocation unavailable.";return;}
+    out.textContent="Locating…";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var b=bearing(pos.coords.latitude,pos.coords.longitude,21.4225,39.8262);
+      out.textContent="Qiblah bearing ≈ "+b.toFixed(1)+"° from true north";
+    },function(){out.textContent="Location permission denied.";});
+  };
+})(document);
+</script>
+
+</body>
+</html>
