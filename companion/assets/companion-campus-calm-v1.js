@@ -1,10 +1,10 @@
-/*! companion-campus-calm-v1 · Campus-parity foundation for Companion · educational only — not a fatwa
- * Gaps filled vs Campus: once-guard foundation, chrome dedupe, no MutationObserver, no setInterval.
+/*! companion-campus-calm-v1 · chrome dedupe only · NO MO patch · educational only — not a fatwa
+ * 20261224: MO guard caused blank Reminder until refresh (path-vis + shell reattach never fired).
  */
 (function (w, d) {
   "use strict";
-  if (w.__COMPANION_CAMPUS_CALM_V1__) return;
-  w.__COMPANION_CAMPUS_CALM_V1__ = "20261221";
+  if (w.__COMPANION_CAMPUS_CALM_V1__ === "20261224") return;
+  w.__COMPANION_CAMPUS_CALM_V1__ = "20261224";
 
   function keepFirst(sel) {
     try {
@@ -19,23 +19,51 @@
     keepFirst("header.cs-banner, header[data-c1-banner], .cs-top-chrome");
     keepFirst("nav.cs-door-rail, nav[data-c1-rail], .cs-bottom-nav");
     keepFirst("#cs-banner, [data-core-shell='banner']");
-    keepFirst("[data-c1-permanent='1']");
   }
 
-  function markShellCalm() {
+  function mark() {
     try {
       d.documentElement.setAttribute("data-clarity-shell", "1");
       d.documentElement.setAttribute("data-campus-calm", "1");
-      d.body && d.body.setAttribute("data-campus-calm", "1");
     } catch (e) {}
   }
 
-  function boot() {
-    markShellCalm();
-    dedupeChrome();
+  function forceMountVisible() {
+    var mount = d.getElementById("cs-mount");
+    if (!mount) return;
+    try {
+      mount.style.removeProperty("display");
+      mount.style.removeProperty("height");
+      mount.style.removeProperty("min-height");
+      mount.removeAttribute("hidden");
+      mount.querySelectorAll("section, .cs-plaque, [data-path-min], [id^='rp-']").forEach(function (el) {
+        /* Do not fight intentional path soft-hide when locked; only clear stuck paint */
+        if (el.getAttribute("data-force-hide") === "1" && el.classList.contains("is-path-soft")) return;
+        el.style.removeProperty("display");
+        if (el.getAttribute("hidden") === "" && el.getAttribute("data-path-visible") !== "0") {
+          el.removeAttribute("hidden");
+        }
+      });
+    } catch (e) {}
   }
 
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 0); });
-  else setTimeout(boot, 0);
-  d.addEventListener("clarity:tab-mounted", function () { setTimeout(dedupeChrome, 40); });
+  function afterMount() {
+    forceMountVisible();
+    try {
+      if (w.ClarityPathVisibility && typeof w.ClarityPathVisibility.apply === "function") {
+        w.ClarityPathVisibility.apply();
+      }
+    } catch (e2) {}
+    forceMountVisible();
+  }
+
+  mark();
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function () { setTimeout(dedupeChrome, 0); });
+  else setTimeout(dedupeChrome, 0);
+
+  d.addEventListener("clarity:tab-mounted", function () {
+    setTimeout(dedupeChrome, 30);
+    setTimeout(afterMount, 50);
+    setTimeout(afterMount, 250);
+  });
 })(window, document);
