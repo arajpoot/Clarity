@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-yawm-module="deed" lang="en" data-theme="dark" data-gov-build="YAWM-DEED-SUCCESS-20261224" data-invocation-key="Bismillāh" data-room="yawm">
+<html data-yawm-module="deed" lang="en" data-theme="dark" data-gov-build="YAWM-DAYN-IHSAN-20261224" data-invocation-key="Bismillāh" data-room="yawm">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
@@ -173,6 +173,142 @@
   a:hover { color: #f6e7b2 !important; text-decoration: underline !important; }
   </style>
 
+
+<section id="yawm-dayn-ledger-desk"
+  class="glass-plaque yawm-dayn-ledger-desk"
+  data-section="yawm-dayn-ledger"
+  data-section-name="dayn-ledger-desk"
+  data-island="yawm-dayn"
+  data-shell-hands-off="1"
+  data-upgrade-isolate="1"
+  data-build-seal="YAWM-DAYN-IHSAN-20261224"
+  data-engine="YawmDaynLedger"
+  data-store="clarity_dayn_ledger_v1"
+  aria-label="Qard hasan Dayn ledger on Deeds path">
+  <p class="yd-k">Deeds desk · Amānah Dayn</p>
+  <h2 class="yd-title">Dayn ledger · Qard ḥasan</h2>
+  <p class="yd-lead">Same on-device store as Companion Notes (<code>clarity_dayn_ledger_v1</code>). Principal only · no ribā fields. Educational memory aid — not a fatwa · not legal or financial advice.</p>
+  <div class="yd-badge">✓ Qard ḥasan only · shared with Notes</div>
+
+  <details class="yd-edu" open>
+    <summary>Iḥsān path · forgive a loan (deep learning)</summary>
+    <div class="yd-edu-body">
+      <p class="yt-ar" dir="rtl" lang="ar" style="text-align:center;font-size:1.05rem;line-height:1.85;color:#f3e6c0;margin:.25rem 0">
+        وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ ۖ وَأَن تَصَدَّقُوا خَيْرٌ لَّكُمْ ۖ إِن كُنتُمْ تَعْلَمُونَ
+      </p>
+      <p style="font-size:.9rem;line-height:1.5;margin:0 0 .55rem">
+        If the debtor is in hardship, grant respite until ease. <strong>And that you remit it as charity is better for you — if you only knew.</strong>
+        — Qurʾān 2:280 · educational reading · confirm tafsīr with a teacher.
+      </p>
+      <ul style="margin:.2rem 0 .55rem;padding-inline-start:1.1rem;font-size:.88rem;line-height:1.45">
+        <li><strong>Respite</strong> for one in difficulty is commanded; full forgiveness is described as superior charity (ṣadaqah).</li>
+        <li><strong>Iḥsān</strong>: writing off what is owed to you for Allah’s sake is excellence — not weakness of claim, but height of character.</li>
+        <li>Reports of immense reward for easing the hard-pressed (ease in this world and the Hereafter; shade on the Day when there is no shade but His) are widely taught — treat them as educational prompts to mercy, not as a calculator of points.</li>
+        <li>A loan given as <em>qard ḥasan</em> is itself a great good; forgiving it when hardship is real is a further peak of iḥsān.</li>
+        <li>Debts you <em>owe</em> remain a serious trust — intend repayment and settle what you can. Forgiveness applies to what others owe <em>you</em>.</li>
+      </ul>
+      <p style="font-size:.82rem;opacity:.9;margin:0">Educational only — not a fatwa. Personal cases need a local qualified scholar. Data stays on this device.</p>
+    </div>
+  </details>
+
+  <div class="yd-form" data-yd-form>
+    <label class="yd-qh"><input type="checkbox" id="yd-qh" checked /> This entry is <strong>Qard ḥasan only</strong></label>
+    <div class="yd-row">
+      <label>Direction
+        <select id="yd-dir" aria-label="Direction">
+          <option value="i_owe">I owe</option>
+          <option value="owed_to_me">Owed to me</option>
+        </select>
+      </label>
+      <label>Currency
+        <input id="yd-currency" type="text" value="CAD" maxlength="8" aria-label="Currency" />
+      </label>
+    </div>
+    <div class="yd-row">
+      <label>Amount
+        <input id="yd-amount" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount" />
+      </label>
+      <label>Who
+        <input id="yd-who" type="text" maxlength="80" placeholder="Name" aria-label="Who" />
+      </label>
+    </div>
+    <div class="yd-row">
+      <label>Due (optional)
+        <input id="yd-due" type="date" aria-label="Due date" />
+      </label>
+      <label>Note
+        <input id="yd-note" type="text" maxlength="160" placeholder="Optional note" aria-label="Note" />
+      </label>
+    </div>
+    <div class="yd-actions">
+      <button type="button" class="yt-btn" id="yd-save">Save line</button>
+      <button type="button" class="yt-btn" id="yd-refresh">Refresh</button>
+      <button type="button" class="yt-btn" id="yd-export">Export text</button>
+    </div>
+    <p class="yd-msg" id="yd-msg" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="yd-list" id="yd-list" aria-live="polite"></div>
+  <p class="yd-foot">Storage · on this device · shared with Companion Notes · Qard ḥasan · educational only.</p>
+</section>
+
+
+<style id="yawm-dayn-ledger-css">
+#yawm-dayn-ledger-desk { isolation: isolate; contain: layout style; }
+#yawm-dayn-ledger-desk .yd-k {
+  margin: 0 0 .25rem; font-size: .72rem; letter-spacing: .06em;
+  text-transform: uppercase; color: #c9a227;
+}
+#yawm-dayn-ledger-desk .yd-title {
+  margin: 0 0 .35rem; font-family: Cormorant Garamond, Georgia, serif;
+  color: #f6e7b2; font-size: 1.35rem;
+}
+#yawm-dayn-ledger-desk .yd-lead { font-size: .9rem; line-height: 1.5; margin: 0 0 .55rem; }
+#yawm-dayn-ledger-desk .yd-badge {
+  display: inline-block; padding: .25rem .55rem; border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.4); background: rgba(212,180,90,.12);
+  font-size: .78rem; margin-bottom: .65rem; color: #e8d5a3;
+}
+#yawm-dayn-ledger-desk .yd-edu {
+  margin: 0 0 .75rem; border: 1px solid rgba(201,162,39,.28);
+  border-radius: 12px; padding: .55rem .7rem; background: rgba(0,0,0,.16);
+}
+#yawm-dayn-ledger-desk .yd-edu summary {
+  cursor: pointer; color: #f6e7b2; font-weight: 600; list-style: none;
+}
+#yawm-dayn-ledger-desk .yd-edu summary::-webkit-details-marker { display: none; }
+#yawm-dayn-ledger-desk .yd-form label { display: block; font-size: .82rem; margin-bottom: .35rem; }
+#yawm-dayn-ledger-desk .yd-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .45rem;
+}
+#yawm-dayn-ledger-desk input, #yawm-dayn-ledger-desk select {
+  width: 100%; box-sizing: border-box; margin-top: .2rem;
+  background: rgba(0,0,0,.28); border: 1px solid rgba(201,162,39,.35);
+  color: #f6e7b2; border-radius: 8px; padding: .4rem .5rem;
+}
+#yawm-dayn-ledger-desk .yd-qh { margin-bottom: .5rem; font-size: .88rem; }
+#yawm-dayn-ledger-desk .yd-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .35rem 0; }
+#yawm-dayn-ledger-desk .yd-msg { min-height: 1.2em; font-size: .85rem; color: #c9b27a; }
+#yawm-dayn-ledger-desk .yd-line {
+  border: 1px solid rgba(201,162,39,.25); border-radius: 12px;
+  padding: .65rem .75rem; margin: .45rem 0; background: rgba(0,0,0,.18);
+  font-size: .9rem; line-height: 1.45;
+}
+#yawm-dayn-ledger-desk .yd-line-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem; }
+#yawm-dayn-ledger-desk .yd-line-actions button {
+  font-size: .78rem; padding: .3rem .55rem; border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.4); background: rgba(212,180,90,.12);
+  color: #f6e7b2; cursor: pointer;
+}
+#yawm-dayn-ledger-desk .yd-line-actions button.yd-forgive {
+  border-color: rgba(120,180,120,.5); background: rgba(80,140,90,.18);
+}
+#yawm-dayn-ledger-desk .yd-foot { font-size: .78rem; opacity: .85; margin-top: .55rem; }
+@media (max-width: 520px) {
+  #yawm-dayn-ledger-desk .yd-row { grid-template-columns: 1fr; }
+}
+</style>
+
 <p class="disc" style="margin:1.25rem 0;font-size:.78rem;opacity:.88">Educational only — not a fatwa. Acceptance is with Allah. Data stays on this device.</p>
   <p style="text-align:center;font-size:.75rem"><a href="/daily/" style="color:#e8d5a3">← Yawm hub</a></p>
 </div>
@@ -183,5 +319,6 @@
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="/daily/assets/yawm-deed-success-v1.js?v=20261224" defer></script>
+<script src="/daily/assets/yawm-dayn-ledger-v1.js?v=20261224" defer></script>
 </body>
 </html>
