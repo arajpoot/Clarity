@@ -1,27 +1,43 @@
 <!DOCTYPE html>
-<html data-yawm-module="hijri" lang="en" data-theme="dark" data-gov-build="YAWM-REENRICH-20261223" data-invocation-key="Bismillāh" data-room="yawm">
+<html data-yawm-module="hijri" lang="en" data-theme="dark" data-gov-build="YAWM-HIJRI-DEEP-20261223" data-invocation-key="Bismillāh" data-room="yawm">
 <head>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<title>Hijri · lunar awareness · Yawm · Clarity</title>
-<meta name="description" content="Hijri · lunar awareness — Yawm educational module. Not a fatwa."/>
-<meta name="gov-seal" content="20261223YAWM-REENRICH1"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<title>Hijri · lunar desk · Yawm · Clarity</title>
+<meta name="description" content="Hijri calendar awareness, history of the Hijrah era, upcoming sacred days — educational only, not a fatwa."/>
+<meta name="gov-seal" content="20261223YAWM-HIJRI1"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../../assets/daily.css?v=20261029R1"/>
-<link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261223YAWM-REENRICH1"/>
-<link rel="stylesheet" href="/daily/assets/yawm-room-v1.css?v=20261223YAWM-REENRICH1"/>
-<style id="yawm-mod-top-gold">
-.mod-top a,.mod-top nav a{color:#e8d5a3!important;text-decoration:none!important}
+<link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261223YAWM-HIJRI1"/>
+<link rel="stylesheet" href="/daily/assets/yawm-room-v1.css?v=20261223YAWM-HIJRI1"/>
+<style id="hijri-desk-css">
+.mod-top a{color:#e8d5a3!important;text-decoration:none!important}
 .yawm-mini-banner img{height:clamp(200px,32vw,280px)!important;object-fit:cover;width:100%}
-.gap-card a,a.yawm-deepen{color:#e8d5a3!important}
-.yt-widget{margin:.75rem 0;padding:.85rem;border-radius:14px;border:1px solid rgba(201,162,39,.28);background:rgba(0,0,0,.18)}
-.yt-widget h3{font-family:"Cormorant Garamond",Georgia,serif;color:#f6e7b2;margin:0 0 .4rem;font-size:1.1rem}
-.yt-btn{border-radius:999px;border:1px solid rgba(201,162,39,.4);background:rgba(15,42,34,.9);color:#e8f0ea;padding:.4rem .85rem;cursor:pointer;font-family:Georgia,serif;margin:.2rem .25rem .2rem 0}
-.yt-btn.is-on{background:rgba(212,180,90,.25);border-color:#d4b45a}
-.yt-count{font-size:2.4rem;font-weight:700;color:#f6e7b2;text-align:center;font-family:"Cormorant Garamond",Georgia,serif}
-.yt-pray-row{display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px solid rgba(201,162,39,.15);font-size:.92rem}
-.yt-ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl;font-size:1.15rem;color:#f3e6c0;line-height:1.85}
+.hj-cal-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:.75rem 0}
+@media(max-width:520px){.hj-cal-strip{grid-template-columns:1fr}}
+.hj-chip{border:1px solid rgba(201,162,39,.32);border-radius:14px;padding:.7rem .85rem;background:rgba(0,0,0,.22)}
+.hj-chip .lbl{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;opacity:.8;color:#c9b27a}
+.hj-chip .val{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;color:#f6e7b2;margin-top:.2rem}
+.hj-month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:.5rem 0 1rem}
+.hj-month-grid .hd{text-align:center;font-size:.68rem;opacity:.75;padding:.25rem 0}
+.hj-month-grid .day{text-align:center;padding:.4rem 0;border-radius:8px;font-size:.85rem;border:1px solid transparent;background:rgba(15,42,34,.55)}
+.hj-month-grid .day.is-today{border-color:#d4b45a;background:rgba(212,180,90,.22);color:#f6e7b2;font-weight:700}
+.hj-month-grid .day.is-white{box-shadow:inset 0 0 0 1px rgba(232,213,163,.45)}
+.hj-month-grid .day.is-event{background:rgba(80,40,20,.45);border-color:rgba(201,162,39,.4)}
+.hj-month-nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.5rem 0}
+.hj-month-nav h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;color:#f6e7b2;font-size:1.2rem}
+.yt-btn{border-radius:999px;border:1px solid rgba(201,162,39,.4);background:rgba(15,42,34,.9);color:#e8f0ea;padding:.35rem .8rem;cursor:pointer;font-family:Georgia,serif}
+.hj-event{border:1px solid rgba(201,162,39,.28);border-radius:14px;padding:.85rem;margin:.5rem 0;background:rgba(0,0,0,.18)}
+.hj-event.is-next{border-color:#d4b45a;background:rgba(212,180,90,.12)}
+.hj-event .when{font-size:.78rem;color:#c9b27a;letter-spacing:.03em}
+.hj-event h4{margin:.2rem 0;font-family:"Cormorant Garamond",Georgia,serif;color:#f6e7b2;font-size:1.15rem}
+.hj-event .note{font-size:.9rem;line-height:1.5;opacity:.95}
+.hj-months-ring{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin:.75rem 0}
+.hj-months-ring span{font-size:.72rem;padding:.25rem .5rem;border-radius:999px;border:1px solid rgba(201,162,39,.25);opacity:.9}
+.hj-months-ring span.sacred{border-color:#d4b45a;color:#f6e7b2}
+.hj-months-ring span.current{background:rgba(212,180,90,.2)}
+.yt-ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl;font-size:1.2rem;color:#f3e6c0;line-height:1.85}
 </style>
 </head>
 <body data-yawm="1">
@@ -37,12 +53,12 @@
 <div class="mod-shell yawm-mod-wide">
   <header class="mod-top">
     <a class="brand" href="/daily/">Clarity · Yawm</a>
-    <nav style="font-size:.85rem"><a style="color:#e8d5a3;text-decoration:none" href="/daily/">Hub</a> · <a style="color:#e8d5a3;text-decoration:none" href="/">Port</a> · <a style="color:#e8d5a3;text-decoration:none" href="/campus/">Campus</a></nav>
+    <nav style="font-size:.85rem"><a href="/daily/">Hub</a> · <a href="/">Port</a> · <a href="/campus/">Campus</a></nav>
   </header>
   <figure class="yawm-mini-banner">
     <img src="/daily/assets/daily-banner.jpg?v=20261029R1" alt="" width="1600" height="754" loading="eager"/>
     <div class="yawm-mini-plaque">
-      <p class="mp-title">Hijri · lunar awareness</p>
+      <p class="mp-title">Hijri · lunar desk</p>
       <p class="mp-sub">Know the day in Allah’s months</p>
     </div>
   </figure>
@@ -50,7 +66,7 @@
     <h2><img class="yawm-ico" src="/daily/assets/icons/nuros-today.svg" alt="" width="22" height="22"/> Workbench cue</h2>
     <p class="ar" dir="rtl" lang="ar">يَسْأَلُونَكَ عَنِ الْأَهِلَّةِ</p>
     <p class="en">They ask you about the new moons…</p>
-    <p class="ref">Qur'an 2:189 · educational meaning</p>
+    <p class="ref">Qur’an 2:189 · educational meaning</p>
   </section>
 <nav class="yawm-mod-pills" aria-label="Yawm modules">
   <a href="/daily/modules/now/">Now</a>
@@ -62,52 +78,200 @@
   <a href="/daily/modules/hijri/" class="is-here">Hijri</a>
   <a href="/daily/modules/light/">Light</a>
 </nav>
-  <div class="yawm-quill-rule">Yawm · Hijri</div>
+  <div class="yawm-quill-rule">Yawm · Hijri desk</div>
 
-  <section class="glass-plaque">
-    <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem">
-      <img src="/daily/assets/icons/nuros-today.svg" width="40" height="40" alt=""/>
-      <h1 style="margin:0">Hijri · know the lunar day</h1>
+  <!-- 1. Opening calendar strip -->
+  <section class="glass-plaque" aria-label="Today in Hijri">
+    <h1 style="margin:0 0 .5rem;font-family:Cormorant Garamond,Georgia,serif;color:#f6e7b2">Today · lunar banner</h1>
+    <p style="line-height:1.55;margin:0 0 .75rem">A live Hijri read of this device’s date (Umm al-Qura style via Aladhan). Local moonsighting may differ — educational only.</p>
+    <div class="hj-cal-strip">
+      <div class="hj-chip"><div class="lbl">Hijri</div><div class="val" id="hj-full">…</div></div>
+      <div class="hj-chip"><div class="lbl">Gregorian</div><div class="val" id="hj-greg">…</div></div>
+      <div class="hj-chip"><div class="lbl">White days?</div><div class="val" id="hj-white">…</div></div>
     </div>
-    <p style="line-height:1.55">Awareness of the Hijri date anchors worship seasons and recommended days. Conversion below uses a public calendar API (Umm al-Qura style via Aladhan) — local moonsighting practice may differ.</p>
-  </section>
-  <div class="enrich-block">
-    <h2>Educational enrichment · white days</h2>
-    <p>Ayyām al-Bīḍ (the white days) are often noted as the 13th–15th of the lunar month. Fasting questions are for a teacher you trust — this module only marks awareness.</p>
-  </div>
-  <section class="yt-widget">
-    <h3>Today (approx.)</h3>
-    <p id="hj-out" style="font-size:1.15rem;color:#f6e7b2">Loading…</p>
-  </section>
-  <section class="glass-plaque">
-    <h2 style="font-size:1rem;color:#e8d5a3">Sources</h2>
-    <p><a href="https://www.aladhan.com/" target="_blank" rel="noopener" style="color:#e8d5a3">Aladhan</a> · calendar API<br/>
-    Local masjid · moonsighting and fiqh of fasting</p>
-    <p style="font-size:.8rem;opacity:.85">Not a fatwa · not a court calendar.</p>
+    <div class="hj-month-nav">
+      <button type="button" class="yt-btn" id="hj-prev" aria-label="Previous month">←</button>
+      <h3 id="hj-month-title">…</h3>
+      <button type="button" class="yt-btn" id="hj-next" aria-label="Next month">→</button>
+    </div>
+    <div class="hj-month-grid" id="hj-grid" aria-label="Hijri month grid"></div>
+    <div class="hj-months-ring" id="hj-ring" aria-label="Twelve months"></div>
   </section>
 
+  <!-- 2. Upcoming events toolkit -->
+  <section class="glass-plaque" aria-label="Upcoming Hijri days">
+    <h2 style="font-family:Cormorant Garamond,Georgia,serif;color:#f6e7b2;margin:0 0 .4rem">Coming on the lunar path</h2>
+    <p style="font-size:.9rem;opacity:.92;line-height:1.5">Fixed Hijri observances ordered from <em>today</em>. Dates convert with the same calendar API. Fasting, Eid, and Hajj rulings need a local teacher or masjid — this is a reminder desk, not a fatwa.</p>
+    <div id="hj-upcoming"></div>
+  </section>
+
+  <!-- 3. History -->
+  <div class="enrich-block">
+    <h2>Educational enrichment · why “Hijri”?</h2>
+    <p>The twelve lunar months were known to the Arabs; Allah says their number with Him is twelve (Qurʾān 9:36). What Islam fixed was the <strong>era</strong>: counting years from the <strong>Hijrah</strong> — the Prophet’s ﷺ migration from Makkah to Madinah in 622 CE.</p>
+    <p>In the caliphate of <strong>ʿUmar ibn al-Khaṭṭāb</strong> (around 16–18 AH), the Companions agreed to date from the Hijrah rather than from the Prophet’s birth, mission, or death. The Hijrah marked the community’s shift from persecution to an open polity in Madinah. The year was made to open in <strong>Muḥarram</strong> (a sacred month), even though the arrival in Madinah was in Rabīʿ al-Awwal.</p>
+    <p class="yt-ar" style="text-align:center;margin:.75rem 0">إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ اثْنَا عَشَرَ شَهْرًا</p>
+    <p style="font-size:.88rem;opacity:.9">“Indeed, the number of months with Allah is twelve months…” — Qurʾān 9:36 · educational wording</p>
+  </div>
+
+  <section class="glass-plaque">
+    <h2 style="font-family:Cormorant Garamond,Georgia,serif;color:#f6e7b2;margin:0 0 .4rem">The Hijrah · origin of the count</h2>
+    <p style="line-height:1.55">The Prophet ﷺ left Makkah under pressure and entered Madinah, where the mosque was built and brotherhood formed between the Muhājirūn and the Anṣār. Sahīh al-Bukhārī (3934) records that the Companions dated from his arrival in Madinah — not from the start of revelation or from his death.</p>
+    <p style="line-height:1.55">Year 1 AH begins in the summer of 622 CE. Because the Hijri year is purely lunar (~354 days), seasons drift about eleven days earlier each Gregorian year — which is why Ramadan travels through the solar year.</p>
+  </section>
+
+  <section class="glass-plaque">
+    <h2 style="font-family:Cormorant Garamond,Georgia,serif;color:#f6e7b2;margin:0 0 .4rem">Sacred months &amp; white days</h2>
+    <p style="line-height:1.55">Four months are sacred: <strong>Muḥarram, Rajab, Dhū al-Qaʿdah, Dhū al-Ḥijjah</strong>. <strong>Ayyām al-Bīḍ</strong> (white days) are often noted as the 13th–15th of each lunar month — many teachers encourage voluntary fasting then. Confirm practice with someone you trust.</p>
+  </section>
+
+  <section class="glass-plaque">
+    <h2 style="font-size:1rem;color:#e8d5a3;margin:0 0 .35rem">Sources to deepen</h2>
+    <p style="font-size:.9rem;line-height:1.55">
+      <a href="https://sunnah.com/bukhari:3934" target="_blank" rel="noopener" style="color:#e8d5a3">Sahīh al-Bukhārī 3934</a> · dating from Madinah<br/>
+      <a href="https://quran.com/9/36" target="_blank" rel="noopener" style="color:#e8d5a3">Qurʾān 9:36</a> · twelve months<br/>
+      <a href="https://www.aladhan.com/" target="_blank" rel="noopener" style="color:#e8d5a3">Aladhan</a> · calendar API (Umm al-Qura style)<br/>
+      Local masjid · moonsighting and fiqh of fasting
+    </p>
+    <p style="font-size:.78rem;opacity:.85">Educational only — not a fatwa · not a court calendar · not a moonsighting authority.</p>
+  </section>
 
   <p class="disc" style="margin:1.25rem 0;font-size:.78rem;opacity:.88">Educational only — not a fatwa. Acceptance is with Allah. Data stays on this device.</p>
   <p style="text-align:center;font-size:.75rem"><a href="/daily/" style="color:#e8d5a3">← Yawm hub</a> · educational only — not a fatwa</p>
 </div>
-<script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261223YAWM-REENRICH1" defer></script>
+<script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261223YAWM-HIJRI1" defer></script>
 <script src="/daily/assets/yawm-isolation-guard-v1.js" defer></script>
 <script src="/daily/assets/yawm-theme-v1.js" defer></script>
-
-
 <script>
-(function(d){
-  function pad(n){return n<10?"0"+n:""+n;}
-  var now=new Date();
-  var url="https://api.aladhan.com/v1/gToH/"+pad(now.getDate())+"-"+pad(now.getMonth()+1)+"-"+now.getFullYear();
-  fetch(url).then(function(r){return r.json();}).then(function(j){
-    var h=j.data.hijri;
-    var day=+h.day;
-    var white=day>=13&&day<=15?" · white-days window (verify locally)":"";
-    d.getElementById("hj-out").textContent=h.weekday.en+", "+h.day+" "+h.month.en+" "+h.year+" AH"+white;
-  }).catch(function(){d.getElementById("hj-out").textContent="Could not load Hijri date (network).";});
-})(document);
-</script>
+(function(w,d){
+  "use strict";
+  var MONTHS=["Muḥarram","Ṣafar","Rabīʿ I","Rabīʿ II","Jumādā I","Jumādā II","Rajab","Shaʿbān","Ramaḍān","Shawwāl","Dhū al-Qaʿdah","Dhū al-Ḥijjah"];
+  var SACRED={1:1,7:1,11:1,12:1};
+  /* Recurring observances by Hijri month, day — educational labels only */
+  var EVENTS=[
+    {m:1,d:1,title:"Islamic New Year",note:"1 Muḥarram — start of the Hijri year; recalls the Hijrah. Not a prescribed festival."},
+    {m:1,d:9,title:"Tāsūʿāʾ",note:"9 Muḥarram — often paired with fasting before ʿĀshūrāʾ (Sunni practice)."},
+    {m:1,d:10,title:"ʿĀshūrāʾ",note:"10 Muḥarram — recommended fast in authentic reports (Mūsā and gratitude). Practices differ by tradition."},
+    {m:3,d:12,title:"Mawlid (commonly noted)",note:"12 Rabīʿ I — birth of the Prophet ﷺ is widely associated with this month; scholarly views on observance differ."},
+    {m:7,d:27,title:"Isrāʾ & Miʿrāj (commonly noted)",note:"27 Rajab — Night Journey and Ascension; exact date is historically discussed."},
+    {m:8,d:15,title:"Niṣf Shaʿbān",note:"15 Shaʿbān — middle of Shaʿbān; practices vary. Ask a teacher for guidance."},
+    {m:9,d:1,title:"Ramaḍān begins",note:"1 Ramaḍān — obligatory fasting month. Confirm start with your community."},
+    {m:9,d:27,title:"Laylat al-Qadr (often sought)",note:"Last ten nights — many seek the 27th; search the odd nights as taught."},
+    {m:10,d:1,title:"ʿĪd al-Fiṭr",note:"1 Shawwāl — festival after Ramaḍān."},
+    {m:12,d:9,title:"Day of ʿArafah",note:"9 Dhū al-Ḥijjah — peak of Ḥajj; fasting for non-pilgrims is widely taught."},
+    {m:12,d:10,title:"ʿĪd al-Aḍḥā",note:"10 Dhū al-Ḥijjah — Festival of Sacrifice."},
+    {m:12,d:11,title:"Days of Tashrīq begin",note:"11–13 Dhū al-Ḥijjah — days of remembrance after ʿĪd."}
+  ];
+  var state={hy:null,hm:null,hd:null, viewY:null, viewM:null};
 
+  function pad(n){return n<10?"0"+n:""+n;}
+  function gToH(day,month,year){
+    return fetch("https://api.aladhan.com/v1/gToH/"+pad(day)+"-"+pad(month)+"-"+year).then(function(r){return r.json();});
+  }
+  function hToG(day,month,year){
+    return fetch("https://api.aladhan.com/v1/hToG/"+pad(day)+"-"+pad(month)+"-"+year).then(function(r){return r.json();});
+  }
+
+  function paintRing(){
+    var el=d.getElementById("hj-ring");
+    if(!el||!state.hm) return;
+    el.innerHTML=MONTHS.map(function(name,i){
+      var n=i+1;
+      var cls=(SACRED[n]?" sacred":"")+(n===state.viewM?" current":"");
+      return '<span class="'+cls.trim()+'">'+n+' · '+name+'</span>';
+    }).join("");
+  }
+
+  function eventOn(day,month){
+    return EVENTS.filter(function(e){return e.m===month&&e.d===day;});
+  }
+
+  function paintGrid(daysInMonth){
+    var grid=d.getElementById("hj-grid");
+    if(!grid) return;
+    var heads=["S","M","T","W","T","F","S"];
+    var html=heads.map(function(h){return '<div class="hd">'+h+'</div>';}).join("");
+    /* Aladhan does not always give weekday of 1st; simple sequential cells */
+    for(var day=1; day<=daysInMonth; day++){
+      var cls="day";
+      if(state.viewY===state.hy && state.viewM===state.hm && day===state.hd) cls+=" is-today";
+      if(day>=13&&day<=15) cls+=" is-white";
+      if(eventOn(day,state.viewM).length) cls+=" is-event";
+      html+='<div class="'+cls+'" title="'+day+'">'+day+'</div>';
+    }
+    grid.innerHTML=html;
+  }
+
+  function loadMonth(){
+    if(!state.viewY||!state.viewM) return;
+    d.getElementById("hj-month-title").textContent=MONTHS[state.viewM-1]+" "+state.viewY+" AH";
+    paintRing();
+    /* probe length: try day 30 then 29 */
+    hToG(30,state.viewM,state.viewY).then(function(j){
+      if(j&&j.data&&j.data.gregorian) paintGrid(30);
+      else return hToG(29,state.viewM,state.viewY).then(function(){paintGrid(29);});
+    }).catch(function(){paintGrid(30);});
+  }
+
+  function upcoming(){
+    var box=d.getElementById("hj-upcoming");
+    if(!box||!state.hy) return;
+    var list=[];
+    /* Build candidates for this year and next for each event */
+    EVENTS.forEach(function(e){
+      var years=[state.hy, state.hy+1];
+      years.forEach(function(y){
+        list.push({e:e,y:y});
+      });
+    });
+    /* Convert and sort by Gregorian */
+    var jobs=list.map(function(item){
+      return hToG(item.e.d,item.e.m,item.y).then(function(j){
+        var g=j&&j.data&&j.data.gregorian;
+        if(!g) return null;
+        var dt=new Date(g.year, g.month.number-1, +g.day);
+        return {title:item.e.title, note:item.e.note, hy:item.y, hm:item.e.m, hd:item.e.d, dt:dt, gstr:g.day+" "+g.month.en+" "+g.year};
+      }).catch(function(){return null;});
+    });
+    Promise.all(jobs).then(function(rows){
+      var now=new Date(); now.setHours(0,0,0,0);
+      rows=rows.filter(Boolean).filter(function(r){return r.dt>=now;});
+      rows.sort(function(a,b){return a.dt-b.dt;});
+      rows=rows.slice(0,6);
+      if(!rows.length){box.innerHTML="<p>Could not load upcoming dates (network).</p>";return;}
+      box.innerHTML=rows.map(function(r,i){
+        return '<article class="hj-event'+(i===0?" is-next":"")+'"><div class="when">'+(i===0?"NEXT · ":"")+r.gstr+" · "+r.hd+" "+MONTHS[r.hm-1]+" "+r.hy+' AH</div><h4>'+r.title+'</h4><p class="note">'+r.note+'</p></article>';
+      }).join("");
+    });
+  }
+
+  function boot(){
+    var now=new Date();
+    d.getElementById("hj-greg").textContent=now.toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"});
+    gToH(now.getDate(), now.getMonth()+1, now.getFullYear()).then(function(j){
+      var h=j.data.hijri;
+      state.hy=+h.year; state.hm=+h.month.number; state.hd=+h.day;
+      state.viewY=state.hy; state.viewM=state.hm;
+      d.getElementById("hj-full").textContent=h.weekday.en+", "+h.day+" "+h.month.en+" "+h.year+" AH";
+      var white=state.hd>=13&&state.hd<=15;
+      d.getElementById("hj-white").textContent=white?"Yes · 13–15 window":"No · next 13–15";
+      loadMonth();
+      upcoming();
+    }).catch(function(){
+      d.getElementById("hj-full").textContent="Network needed for live Hijri";
+    });
+  }
+
+  d.getElementById("hj-prev").onclick=function(){
+    state.viewM--; if(state.viewM<1){state.viewM=12;state.viewY--;}
+    loadMonth();
+  };
+  d.getElementById("hj-next").onclick=function(){
+    state.viewM++; if(state.viewM>12){state.viewM=1;state.viewY++;}
+    loadMonth();
+  };
+  boot();
+})(window,document);
+</script>
 </body>
 </html>
