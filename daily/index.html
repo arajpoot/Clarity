@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-clarity-room="yawm" data-gov-build="YAWM-PORT-RAIL-20261223" data-invocation-key="Bismillāh" data-room="yawm" data-clarity-room="yawm">
+<html lang="en" data-theme="dark" data-clarity-room="yawm" data-gov-build="YAWM-DOORS-ENRICH-20261223" data-invocation-key="Bismillāh" data-room="yawm" data-clarity-room="yawm">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -34,57 +34,7 @@
       <p class="tag">Furnish Your Grave · Yawm</p>
     </div>
   </figure>
-<section class="yawm-toolkit cs-plaque" id="yawm-toolkit" data-named-section="yawm-toolkit" data-isolate="1" data-gov-seal="20261223YAWM-FALAH1" aria-labelledby="yawm-toolkit-title">
-  <p class="yawm-toolkit-kicker">Yawm · daily toolkit</p>
-  <h2 id="yawm-toolkit-title">Today’s tools · ready in the browser</h2>
-  <p class="lead" style="font-size:.92rem;color:rgba(230,236,232,.9)">Client-side helpers for the day’s portion — prayer map, dhikr, direction, and Hijri awareness. Inspired by open toolkit patterns (e.g. <a href="https://falah.io/en/" target="_blank" rel="noopener">Falah.io</a>); Clarity keeps the Wal-‘Aṣr frame and educational boundaries.</p>
-  <div class="yawm-today-strip" id="yawm-today-strip">
-    <div class="yawm-today-chip"><div class="lbl">Hijri (approx.)</div><div class="val" id="yt-hijri">…</div></div>
-    <div class="yawm-today-chip"><div class="lbl">Gregorian</div><div class="val" id="yt-greg">…</div></div>
-    <div class="yawm-today-chip"><div class="lbl">Next prayer</div><div class="val" id="yt-next">Open Ṣalāh</div></div>
-  </div>
-  <div class="yawm-tool-grid" role="list">
-    <a class="yawm-tool-card" role="listitem" href="/daily/modules/now/"><strong>Now</strong><span>Presence · this hour’s intention</span></a>
-    <a class="yawm-tool-card" role="listitem" href="/daily/modules/salah/"><strong>Ṣalāh</strong><span>Farḍ map · times · qiblah note</span></a>
-    <a class="yawm-tool-card" role="listitem" href="/daily/modules/adhkar/"><strong>Adhkār</strong><span>Morning · evening · after ṣalāh</span></a>
-    <a class="yawm-tool-card" role="listitem" href="/daily/modules/tasbeeh/"><strong>Tasbeeh</strong><span>Counter · targets · presets</span></a>
-    <a class="yawm-tool-card" role="listitem" href="/daily/modules/qibla/"><strong>Qiblah</strong><span>Bearing to the Kaʿbah (device)</span></a>
-    <a class="yawm-tool-card" role="listitem" href="/daily/modules/hijri/"><strong>Hijri</strong><span>Date · white days awareness</span></a>
-    <a class="yawm-tool-card" role="listitem" href="/daily/modules/deed/"><strong>Deed</strong><span>One action for today</span></a>
-    <a class="yawm-tool-card" role="listitem" href="/daily/modules/light/"><strong>Send light</strong><span>Duʿāʾ for others</span></a>
-  </div>
-  <p class="yawm-tool-credit">Educational toolkit only — not a fatwa · not a prayer-time authority for your masjid · verify local times · open-source inspiration acknowledged; Clarity does not copy third-party codebases · seal 20261223YAWM-FALAH1</p>
-</section>
-<script id="yawm-toolkit-boot">
-(function(w,d){
-  "use strict";
-  function pad(n){ return n<10?"0"+n:""+n; }
-  function boot(){
-    var g=d.getElementById("yt-greg");
-    var h=d.getElementById("yt-hijri");
-    if(g){
-      var now=new Date();
-      g.textContent=now.toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"});
-    }
-    // approximate Hijri via Aladhan (network optional)
-    if(h){
-      var now=new Date();
-      var url="https://api.aladhan.com/v1/gToH/"+pad(now.getDate())+"-"+pad(now.getMonth()+1)+"-"+now.getFullYear();
-      fetch(url).then(function(r){return r.json();}).then(function(j){
-        try{
-          var hij=j.data.hijri;
-          h.textContent=hij.day+" "+hij.month.en+" "+hij.year;
-        }catch(e){ h.textContent="Open Hijri module"; }
-      }).catch(function(){ h.textContent="Open Hijri module"; });
-    }
-  }
-  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot); else boot();
-})(window, document);
-</script>
-
-
-  
-  <section class="yawm-asr-pinnacle" aria-label="Sūrat al-ʿAṣr — pinnacle of the day">
+<section class="yawm-asr-pinnacle" aria-label="Sūrat al-ʿAṣr — pinnacle of the day">
     <div class="yawm-asr-glass">
       <p class="asr-kicker">Pinnacle of Yawm · the balance sheet of time</p>
       <p class="asr-ar" dir="rtl" lang="ar">وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ</p>
@@ -115,7 +65,7 @@
 
 
     <section class="yawm-plaque" aria-label="Yawm modules">
-      <h2 class="yawm-emboss"><img class="yawm-ico" src="/daily/assets/icons/nuros-seed.svg" alt=""/>Six doors · today’s map</h2>
+      <h2 class="yawm-emboss"><img class="yawm-ico" src="/daily/assets/icons/nuros-seed.svg" alt=""/>Today’s map · workbench doors</h2>
       <p class="yawm-note">Open a door for the full workbench. Hub stays a map — modules own the deep tools.</p>
       <div class="yawm-tile-grid">
         <a class="yawm-door" data-door="now" href="/daily/modules/now/">
@@ -166,12 +116,29 @@
           <span class="door-ref">Qur’an 2:261 · educational · ongoing good theme</span>
           <span class="door-chip">Ongoing good</span>
         </a>
+        <a class="yawm-door" data-door="qibla" href="/daily/modules/qibla/">
+          <span class="door-title"><img class="yawm-ico" src="/daily/assets/icons/nuros-salah.svg" alt="" width="22" height="22"/>Qiblah</span>
+          <span class="door-sub">Bearing to the Kaʿbah</span>
+          <span class="door-ar" dir="rtl" lang="ar">فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ</span>
+          <span class="door-en">So turn your face toward the Sacred Mosque…</span>
+          <span class="door-ref">Qur’an 2:144 · educational</span>
+          <span class="door-chip">On-device bearing</span>
+        </a>
+        <a class="yawm-door" data-door="hijri" href="/daily/modules/hijri/">
+          <span class="door-title"><img class="yawm-ico" src="/daily/assets/icons/nuros-today.svg" alt="" width="22" height="22"/>Hijri</span>
+          <span class="door-sub">Lunar date · white days</span>
+          <span class="door-ar" dir="rtl" lang="ar">يَسْأَلُونَكَ عَنِ الْأَهِلَّةِ</span>
+          <span class="door-en">They ask you about the new moons…</span>
+          <span class="door-ref">Qur’an 2:189 · educational</span>
+          <span class="door-chip">Calendar awareness</span>
+        </a>
+
       </div>
     </section>
 
     <section class="yawm-plaque" aria-label="How to use Yawm">
       <h2 class="yawm-emboss"><img class="yawm-ico" src="/daily/assets/icons/nuros-dua.svg" alt=""/>How Yawm works</h2>
-      <p class="yawm-note"><strong>Now</strong> — time-of-day cue. <strong>Deed</strong> — one action. <strong>Adhkār / Tasbeeh</strong> — remembrance on this device. <strong>Farḍ map</strong> — rakʿah literacy, wuḍūʾ &amp; prayer outlines, deepen cards. <strong>Send light</strong> — protection reminders and ongoing good (Muslim 1631 educational theme). Full tools open inside each door — not stacked again on this hub.</p>
+      <p class="yawm-note"><strong>Now</strong> — time-of-day cue. <strong>Deed</strong> — one action. <strong>Adhkār / Tasbeeh</strong> — remembrance on this device. <strong>Farḍ map</strong> — times &amp; outline. <strong>Qiblah</strong> — bearing helper. <strong>Hijri</strong> — lunar awareness. <strong>Send light</strong> — ongoing good. Full tools open inside each door — not stacked again on this hub.</p>
       <p class="yawm-note">Educational only — not a fatwa · not a prayer timetable · acceptance is with Allāh.</p>
     </section>
 
