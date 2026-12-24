@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-yawm-module="adhkar" lang="en" data-theme="dark" data-gov-build="YAWM-ADHKAR-PACK-20261223" data-invocation-key="Bismillāh" data-room="yawm">
+<html data-yawm-module="adhkar" lang="en" data-theme="dark" data-gov-build="YAWM-ADHKAR-ENRICH-20261224" data-invocation-key="Bismillāh" data-room="yawm">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
@@ -71,34 +71,79 @@
   </nav>
   <div class="yawm-quill-rule">Yawm · Adhkār desk</div>
 
-  <section class="glass-plaque">
-    <h1 style="margin:0;font-family:Cormorant Garamond,Georgia,serif;color:#f6e7b2">Live pack · morning &amp; evening</h1>
-    <p style="line-height:1.55">Lines load from <code>/daily/assets/adhkar-data/</code> (same packs as <code>adhkar/</code>). Each line shows Arabic, meaning, count, and a graded source link when available. Presence over speed — educational only, not a fatwa.</p>
+  
+  <section class="glass-plaque" data-named-section="yawm-adhkar-windows-cue">
+    <h2 style="margin:0 0 .4rem;font-family:Cormorant Garamond,Georgia,serif;color:#f6e7b2">Preferred windows · scholars differ</h2>
+    <ul style="margin:.35rem 0 0;padding-left:1.15rem;line-height:1.55;font-size:.92rem">
+      <li><strong>Morning</strong> — after Fajr until sunrise (wider: until near Ẓuhr if missed).</li>
+      <li><strong>Evening</strong> — after ʿAṣr until Maghrib (wider: into early night).</li>
+    </ul>
+    <p style="font-size:.82rem;opacity:.9;margin:.55rem 0 0">Content policy: Qurʾān + strong reports preferred; collection · number · grade when citing. Where graders differ, note that the text does not settle the dispute. Local progress only. Acceptance is with Allah. Educational only — not a fatwa.</p>
   </section>
 
-  <div class="pack-shell" data-named-section="yawm-adhkar-pack" data-isolate="1">
+  <div class="pack-shell" id="yawm-adhkar-desk" data-named-section="yawm-adhkar-pack" data-isolate="1" data-build-seal="YAWM-ADHKAR-ENRICH-20261224" data-shell-hands-off="1">
     <div class="pack-windows" role="tablist" aria-label="Adhkār window">
-      <button type="button" class="active" data-adhkar-window="morning">Morning · الصباح</button>
-      <button type="button" data-adhkar-window="evening">Evening · المساء</button>
+      <button type="button" class="active is-on" data-adhkar-window="morning" aria-selected="true">Morning · الصباح</button>
+      <button type="button" data-adhkar-window="evening" aria-selected="false">Evening · المساء</button>
     </div>
-    <p id="pack-window-label" style="font-family:Cormorant Garamond,Georgia,serif;color:#e8d5a3;margin:0 0 .35rem">Morning adhkār</p>
-    <p id="pack-progress" style="font-size:.85rem;opacity:.9">…</p>
-    <div id="pack-ar" class="yt-ar" dir="rtl" lang="ar"></div>
-    <p id="pack-en"></p>
-    <p id="pack-report"></p>
-    <p id="pack-note"></p>
-    <div class="pack-meter">
-      <div>Count <strong id="pack-tally">0</strong> / <span id="pack-need">1</span></div>
-      <div>
-        <button type="button" class="yt-btn" id="pack-plus">+1</button>
-        <button type="button" class="yt-btn" id="pack-next">Next dhikr →</button>
+    <div class="pack-windows pack-modes" role="tablist" aria-label="Study mode">
+      <button type="button" class="active is-on" data-adhkar-mode="focus" aria-selected="true">Focus · one line</button>
+      <button type="button" data-adhkar-mode="library" aria-selected="false">Library · full pack</button>
+    </div>
+    <p id="pack-window-label" style="font-family:Cormorant Garamond,Georgia,serif;color:#e8d5a3;margin:0 0 .35rem">Morning adhkār · أذكار الصباح</p>
+
+    <div id="pack-focus-shell">
+      <p id="pack-progress" style="font-size:.85rem;opacity:.9">…</p>
+      <div id="pack-ar" class="yt-ar" dir="rtl" lang="ar"></div>
+      <p id="pack-en"></p>
+      <p id="pack-report"></p>
+      <p id="pack-note"></p>
+      <div class="pack-meter">
+        <div>Count <strong id="pack-tally">0</strong> / <span id="pack-need">1</span></div>
+        <div>
+          <button type="button" class="yt-btn" id="pack-plus">+1</button>
+          <button type="button" class="yt-btn" id="pack-next">Next dhikr →</button>
+        </div>
       </div>
     </div>
+
+    <div id="pack-library-shell" hidden>
+      <p class="pack-lib-lead">Full pack from on-site JSON (same as root <code>adhkar/data/</code>). Arabic on top · meaning · graded source. Tap <em>Focus this line</em> to count with presence.</p>
+      <div id="pack-library" class="pack-library"></div>
+    </div>
+
     <p id="pack-status" class="pack-status">Loading pack…</p>
-    <p style="font-size:.8rem;margin:.5rem 0 0"><a href="/daily/modules/tasbeeh/" style="color:#e8d5a3">Open Tasbeeh counter →</a></p>
+    <p style="font-size:.8rem;margin:.5rem 0 0"><a href="/daily/modules/tasbeeh/" style="color:#e8d5a3">Open Tasbeeh counter →</a> · <a href="/adhkar/" style="color:#e8d5a3">Root adhkār guide →</a></p>
   </div>
 
-  <div class="enrich-block">
+  <style id="yawm-adhkar-enrich-css">
+  /* YAWM-ADHKAR-ENRICH-20261224 · Islamic topography · educational only */
+  #yawm-adhkar-desk { isolation:isolate; }
+  #yawm-adhkar-desk .pack-modes { margin-top:.35rem; }
+  #pack-library { display:grid; gap:.75rem; margin-top:.65rem; }
+  .pack-card {
+    border:1px solid rgba(201,162,39,.32);
+    border-radius:14px;
+    padding:.85rem .9rem;
+    background:rgba(0,0,0,.22);
+  }
+  .pack-card-ar {
+    font-family:Amiri,"Noto Naskh Arabic",serif;
+    direction:rtl;
+    font-size:1.25rem;
+    line-height:1.9;
+    color:#f3e6c0;
+    text-align:center;
+    margin:.35rem 0;
+  }
+  .pack-card-en { font-size:.95rem; line-height:1.5; margin:.25rem 0; }
+  .pack-card-report { font-size:.8rem; color:#c9b27a; }
+  .pack-card-note { font-size:.82rem; opacity:.9; }
+  .pack-card-meta { font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:#c9a227; margin:0 0 .25rem; }
+  .pack-lib-lead { font-size:.88rem; line-height:1.45; opacity:.92; }
+  .pack-empty { opacity:.85; font-size:.9rem; }
+  </style>
+class="enrich-block">
     <h2>Educational enrichment · two windows</h2>
     <p>Morning after Fajr and evening after ʿAṣr (or into the night if delayed) are the classic shield times. The packs on this site are short graded lines for presence — complete collections such as Hisn al-Muslim remain the fuller library with a teacher you trust.</p>
   </div>
@@ -128,6 +173,7 @@
 <script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261223YAWM-ADHKAR1" defer></script>
 <script src="/daily/assets/yawm-isolation-guard-v1.js" defer></script>
 <script src="/daily/assets/yawm-theme-v1.js" defer></script>
-<script src="/daily/assets/yawm-adhkar-pack-v1.js?v=20261223YAWM-ADHKAR1" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="/daily/assets/yawm-adhkar-pack-v2.js?v=20261224" defer></script>
 </body>
 </html>
