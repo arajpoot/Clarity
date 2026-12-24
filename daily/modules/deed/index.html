@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-yawm-module="deed" lang="en" data-theme="dark" data-gov-build="YAWM-DAYN-IHSAN-20261224" data-invocation-key="Bismillāh" data-room="yawm">
+<html data-yawm-module="deed" lang="en" data-theme="dark" data-gov-build="YAWM-ZAKAT-DAYN-20261224" data-invocation-key="Bismillāh" data-room="yawm">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
@@ -309,6 +309,156 @@
 }
 </style>
 
+<section id="yawm-zakat-desk"
+  class="glass-plaque yawm-zakat-desk"
+  data-section="yawm-zakat-estimate"
+  data-section-name="zakat-estimate-desk"
+  data-island="yawm-zakat"
+  data-shell-hands-off="1"
+  data-upgrade-isolate="1"
+  data-build-seal="YAWM-ZAKAT-DAYN-20261224"
+  data-engine="YawmZakatDesk"
+  data-store="clarity_zakat_estimate_v1"
+  aria-label="Zakat estimate desk with Dayn bridge">
+  <p class="zk-k">Deeds desk · Zakāh estimate</p>
+  <h2 class="zk-title">Zakāh calculator · Dayn-aware</h2>
+  <p class="zk-lead">On-device estimate only. Pulls open lines from your <strong>Dayn ledger</strong> (same store as Notes). Educational scaffold — <strong>not a fatwa</strong> · not accounting or legal advice. Confirm with a local qualified scholar before you pay.</p>
+
+  <details class="zk-edu" open>
+    <summary>Scholarly process · short map (educational)</summary>
+    <div class="zk-edu-body">
+      <ol style="margin:.35rem 0;padding-inline-start:1.15rem;font-size:.88rem;line-height:1.5">
+        <li><strong>Hawl</strong> — a lunar year on wealth above niṣāb (your school may refine the start).</li>
+        <li><strong>Niṣāb</strong> — commonly valued as ~85 g gold or ~595 g silver (jamhūr pair). Silver is often lower → more people reach the threshold; follow your teacher.</li>
+        <li><strong>Rate</strong> — 2.5% (1/40) on zakatable net for most monetary wealth (lunar year framing).</li>
+        <li><strong>Debts you owe</strong> — schools differ. Many Hanafī applications deduct immediate / near-term liabilities; many Shāfiʿī applications do not deduct debts from the zakat base. This desk offers both as <em>estimate modes</em>.</li>
+        <li><strong>Debts owed to you</strong> — strong receivables (likely to be repaid) are often treated as part of your wealth; weak / disputed debts may wait until receipt. Schools differ on when to pay.</li>
+        <li><strong>Long mortgages</strong> — contemporary guidance often limits deductible instalments to what is due soon (e.g. next payment or up to a year), not the entire principal. Ask a scholar for your case.</li>
+      </ol>
+      <p style="font-size:.82rem;opacity:.9;margin:0">Inspired by patterns in open tools (e.g. Falah.io-style client-side calculators, silver/gold niṣāb choice, liability toggles) — rebuilt here for Clarity privacy and Dayn bridge. Always verify rulings.</p>
+    </div>
+  </details>
+
+  <div class="zk-mode">
+    <label>Estimate mode
+      <select id="zk-mode" aria-label="Zakat estimate mode">
+        <option value="hanafi_like">Deduct near liabilities (Hanafī-leaning estimate)</option>
+        <option value="shafi_like">Do not deduct debts (Shāfiʿī-leaning estimate)</option>
+      </select>
+    </label>
+    <label>Niṣāb metal
+      <select id="zk-nisab-metal" aria-label="Nisab metal">
+        <option value="silver">Silver ~595 g (often lower threshold)</option>
+        <option value="gold">Gold ~85 g</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="zk-grid">
+    <label>Cash &amp; bank (local currency)
+      <input id="zk-cash" type="number" min="0" step="0.01" inputmode="decimal" value="0" aria-label="Cash" />
+    </label>
+    <label>Gold grams (zakatable)
+      <input id="zk-gold-g" type="number" min="0" step="0.01" inputmode="decimal" value="0" aria-label="Gold grams" />
+    </label>
+    <label>Silver grams (zakatable)
+      <input id="zk-silver-g" type="number" min="0" step="0.01" inputmode="decimal" value="0" aria-label="Silver grams" />
+    </label>
+    <label>Investments / trade goods (market value)
+      <input id="zk-invest" type="number" min="0" step="0.01" inputmode="decimal" value="0" aria-label="Investments" />
+    </label>
+    <label>Gold price / gram (same currency)
+      <input id="zk-gold-price" type="number" min="0" step="0.01" inputmode="decimal" value="90" aria-label="Gold price per gram" />
+    </label>
+    <label>Silver price / gram (same currency)
+      <input id="zk-silver-price" type="number" min="0" step="0.01" inputmode="decimal" value="1.1" aria-label="Silver price per gram" />
+    </label>
+  </div>
+
+  <div class="zk-dayn-bridge">
+    <p class="zk-k">Dayn bridge · from ledger on this device</p>
+    <p id="zk-dayn-summary" class="zk-dayn-sum">Loading ledger…</p>
+    <label class="zk-check"><input type="checkbox" id="zk-use-owe" checked /> Deduct remaining <strong>I owe</strong> (liabilities) when mode allows</label>
+    <label class="zk-check"><input type="checkbox" id="zk-use-recv" checked /> Include remaining <strong>Owed to me</strong> as strong receivables</label>
+    <button type="button" class="yt-btn" id="zk-pull-dayn">Refresh from Dayn</button>
+  </div>
+
+  <div class="zk-manual-debt">
+    <label>Extra liabilities due soon (manual)
+      <input id="zk-debt-extra" type="number" min="0" step="0.01" inputmode="decimal" value="0" aria-label="Extra liabilities" />
+    </label>
+    <label>Extra receivables (manual)
+      <input id="zk-recv-extra" type="number" min="0" step="0.01" inputmode="decimal" value="0" aria-label="Extra receivables" />
+    </label>
+  </div>
+
+  <div class="zk-actions">
+    <button type="button" class="yt-btn" id="zk-calc">Calculate estimate</button>
+    <button type="button" class="yt-btn" id="zk-copy">Copy summary</button>
+    <button type="button" class="yt-btn" id="zk-save">Save on device</button>
+  </div>
+  <p class="zk-msg" id="zk-msg" role="status" aria-live="polite"></p>
+
+  <div class="zk-result" id="zk-result" hidden>
+    <p class="zk-k">Result · estimate only</p>
+    <div id="zk-result-body"></div>
+  </div>
+</section>
+
+
+<style id="yawm-zakat-desk-css">
+#yawm-zakat-desk { isolation: isolate; contain: layout style; margin-top: 1rem; }
+#yawm-zakat-desk .zk-k {
+  margin: 0 0 .25rem; font-size: .72rem; letter-spacing: .06em;
+  text-transform: uppercase; color: #c9a227;
+}
+#yawm-zakat-desk .zk-title {
+  margin: 0 0 .35rem; font-family: Cormorant Garamond, Georgia, serif;
+  color: #f6e7b2; font-size: 1.35rem;
+}
+#yawm-zakat-desk .zk-lead { font-size: .9rem; line-height: 1.5; margin: 0 0 .55rem; }
+#yawm-zakat-desk .zk-edu {
+  margin: 0 0 .75rem; border: 1px solid rgba(201,162,39,.28);
+  border-radius: 12px; padding: .55rem .7rem; background: rgba(0,0,0,.16);
+}
+#yawm-zakat-desk .zk-edu summary { cursor: pointer; color: #f6e7b2; font-weight: 600; list-style: none; }
+#yawm-zakat-desk .zk-edu summary::-webkit-details-marker { display: none; }
+#yawm-zakat-desk .zk-mode,
+#yawm-zakat-desk .zk-grid,
+#yawm-zakat-desk .zk-manual-debt {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .55rem;
+}
+#yawm-zakat-desk label { display: block; font-size: .82rem; }
+#yawm-zakat-desk input, #yawm-zakat-desk select {
+  width: 100%; box-sizing: border-box; margin-top: .2rem;
+  background: rgba(0,0,0,.28); border: 1px solid rgba(201,162,39,.35);
+  color: #f6e7b2; border-radius: 8px; padding: .4rem .5rem;
+}
+#yawm-zakat-desk .zk-dayn-bridge {
+  border: 1px solid rgba(201,162,39,.28); border-radius: 12px;
+  padding: .65rem .75rem; margin: .55rem 0; background: rgba(0,0,0,.14);
+}
+#yawm-zakat-desk .zk-dayn-sum { font-size: .88rem; line-height: 1.45; margin: .25rem 0 .45rem; }
+#yawm-zakat-desk .zk-check { display: block; font-size: .86rem; margin: .25rem 0; }
+#yawm-zakat-desk .zk-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .45rem 0; }
+#yawm-zakat-desk .zk-msg { min-height: 1.2em; font-size: .85rem; color: #c9b27a; }
+#yawm-zakat-desk .zk-result {
+  margin-top: .65rem; padding: .75rem; border-radius: 12px;
+  border: 1px solid rgba(212,180,90,.35); background: rgba(212,180,90,.08);
+}
+#yawm-zakat-desk .zk-result table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+#yawm-zakat-desk .zk-result td { padding: .28rem 0; border-bottom: 1px solid rgba(201,162,39,.15); }
+#yawm-zakat-desk .zk-result td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+#yawm-zakat-desk .zk-due { font-size: 1.25rem; color: #f6e7b2; font-weight: 600; }
+@media (max-width: 560px) {
+  #yawm-zakat-desk .zk-mode,
+  #yawm-zakat-desk .zk-grid,
+  #yawm-zakat-desk .zk-manual-debt { grid-template-columns: 1fr; }
+}
+</style>
+
+
+
 <p class="disc" style="margin:1.25rem 0;font-size:.78rem;opacity:.88">Educational only — not a fatwa. Acceptance is with Allah. Data stays on this device.</p>
   <p style="text-align:center;font-size:.75rem"><a href="/daily/" style="color:#e8d5a3">← Yawm hub</a></p>
 </div>
@@ -320,5 +470,6 @@
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="/daily/assets/yawm-deed-success-v1.js?v=20261224" defer></script>
 <script src="/daily/assets/yawm-dayn-ledger-v1.js?v=20261224" defer></script>
+<script src="/daily/assets/yawm-zakat-desk-v1.js?v=20261224" defer></script>
 </body>
 </html>
