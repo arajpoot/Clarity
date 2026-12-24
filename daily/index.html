@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-clarity-room="yawm" data-gov-build="YAWM-SYM-SOURCES-20261223" data-invocation-key="Bismillāh" data-room="yawm" data-clarity-room="yawm">
+<html lang="en" data-theme="dark" data-clarity-room="yawm" data-gov-build="YAWM-DESK-RESTORE-20261223" data-invocation-key="Bismillāh" data-room="yawm" data-clarity-room="yawm">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -17,61 +17,109 @@
   <meta name="gov-invoke" content="Bismillāh"/>
 
 
+
+
+
 <style id="yawm-doors-symmetry">
-/* 20261223YAWM-SYM2 · castle-calm door desk */
-.yawm-tile-grid{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:.85rem!important;
-  align-items:stretch!important;
-  width:100%!important;
-  box-sizing:border-box!important;
+/* 20261223YAWM-DESK3 · restore enriched tiles · calm symmetry without flattening */
+.yawm-tile-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)) !important;
+  gap: 0.85rem !important;
+  align-items: stretch !important;
 }
-@media(min-width:720px){
-  .yawm-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+a.yawm-door {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.35rem !important;
+  min-height: 12.75rem !important;
+  height: auto !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  padding: 0.95rem 1rem !important;
+  border-radius: 16px !important;
+  /* keep room border colors — do not force one border */
+  background: rgba(8, 24, 20, 0.55) !important;
 }
-@media(min-width:1080px){
-  .yawm-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+a.yawm-door .door-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  color: var(--yawm-gold, #e8d5a3) !important;
+  font-weight: 700 !important;
+  font-size: 1.08rem !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
 }
-a.yawm-door{
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:flex-start!important;
-  min-height:13.5rem!important;
-  height:100%!important;
-  box-sizing:border-box!important;
-  padding:1rem 1.05rem!important;
-  border-radius:16px!important;
+a.yawm-door .door-sub { font-size: 0.78rem !important; opacity: 0.88 !important; }
+a.yawm-door .door-ar {
+  font-family: "Noto Naskh Arabic", Amiri, serif !important;
+  direction: rtl !important;
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+  color: #f3e6c0 !important;
+  margin-top: 0.2rem !important;
 }
-a.yawm-door .door-title{
-  display:flex!important;align-items:center!important;gap:.4rem!important;
-  font-family:"Cormorant Garamond",Georgia,serif!important;
-  font-size:1.15rem!important;color:#f6e7b2!important;margin-bottom:.25rem!important;
+a.yawm-door .door-en {
+  font-size: 0.8rem !important;
+  line-height: 1.4 !important;
+  opacity: 0.9 !important;
+  flex: 1 1 auto !important;
 }
-a.yawm-door .door-sub{font-size:.82rem!important;opacity:.88!important;margin-bottom:.45rem!important}
-a.yawm-door .door-ar{
-  font-family:Amiri,"Noto Naskh Arabic",serif!important;direction:rtl!important;
-  font-size:1.05rem!important;line-height:1.75!important;color:#f3e6c0!important;
-  margin:.25rem 0!important;flex:0 0 auto!important;
+a.yawm-door .door-ref {
+  font-size: 0.68rem !important;
+  color: var(--yawm-gold, #e8d5a3) !important;
+  opacity: 0.92 !important;
+  margin-top: 0.15rem !important;
 }
-a.yawm-door .door-en{
-  flex:1 1 auto!important;font-size:.88rem!important;line-height:1.45!important;
-  opacity:.92!important;margin:.2rem 0 .5rem!important;
+a.yawm-door .door-chip {
+  display: inline-block !important;
+  margin-top: auto !important;
+  padding: 0.18rem 0.6rem !important;
+  border-radius: 999px !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.03em !important;
+  border: 1px solid currentColor !important;
+  align-self: flex-start !important;
 }
-a.yawm-door .door-ref{font-size:.72rem!important;opacity:.8!important;margin-top:auto!important}
-a.yawm-door .door-chip{
-  align-self:flex-start!important;margin-top:.55rem!important;
-  font-size:.72rem!important;padding:.22rem .65rem!important;border-radius:999px!important;
-  border:1px solid rgba(201,162,39,.35)!important;color:#e8d5a3!important;
+/* color accents restored for all eight doors */
+a.yawm-door[data-door="now"] { border-color: rgba(61,155,110,.55) !important; }
+a.yawm-door[data-door="deed"] { border-color: rgba(201,162,39,.55) !important; }
+a.yawm-door[data-door="adhkar"] { border-color: rgba(107,155,209,.55) !important; }
+a.yawm-door[data-door="tasbeeh"] { border-color: rgba(176,124,198,.55) !important; }
+a.yawm-door[data-door="salah"] { border-color: rgba(42,111,155,.55) !important; }
+a.yawm-door[data-door="light"] { border-color: rgba(212,165,116,.55) !important; }
+a.yawm-door[data-door="qibla"] { border-color: rgba(90,160,140,.55) !important; }
+a.yawm-door[data-door="hijri"] { border-color: rgba(180,140,90,.55) !important; }
+a.yawm-door[data-door="now"] .door-chip { color: #7dcea0 !important; }
+a.yawm-door[data-door="deed"] .door-chip { color: #e8d5a3 !important; }
+a.yawm-door[data-door="adhkar"] .door-chip { color: #a8c8e8 !important; }
+a.yawm-door[data-door="tasbeeh"] .door-chip { color: #d2b4e0 !important; }
+a.yawm-door[data-door="salah"] .door-chip { color: #8eb8d4 !important; }
+a.yawm-door[data-door="light"] .door-chip { color: #e0c4a0 !important; }
+a.yawm-door[data-door="qibla"] .door-chip { color: #9fd4c0 !important; }
+a.yawm-door[data-door="hijri"] .door-chip { color: #e0c898 !important; }
+/* tabbed thanks desk */
+.yawm-thanks-desk { margin-top: 0.5rem; }
+.yawm-thanks-tabs {
+  display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0 0.75rem;
 }
-/* Paths + how-works cards also even */
-.yawm-plaque .path-grid,
-.yawm-paths-grid{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.75rem!important;
+.yawm-thanks-tabs button {
+  border-radius: 999px; border: 1px solid rgba(201,162,39,.35);
+  background: rgba(15,42,34,.85); color: #e8f0ea;
+  padding: 0.35rem 0.75rem; cursor: pointer; font-family: Georgia, serif; font-size: 0.82rem;
 }
-@media(max-width:560px){
-  .yawm-tile-grid{grid-template-columns:1fr!important}
-  a.yawm-door{min-height:0!important}
+.yawm-thanks-tabs button.is-on {
+  border-color: #d4b45a; background: rgba(212,180,90,.2); color: #f6e7b2;
+}
+.yawm-thanks-panel {
+  display: none; padding: 0.75rem 0.85rem; border-radius: 14px;
+  border: 1px solid rgba(201,162,39,.25); background: rgba(0,0,0,.18);
+  font-size: 0.9rem; line-height: 1.5;
+}
+.yawm-thanks-panel.is-on { display: block; }
+.yawm-thanks-panel a { color: #e8d5a3; }
+@media (max-width: 420px) {
+  .yawm-tile-grid { grid-template-columns: 1fr !important; }
 }
 </style>
 
@@ -284,30 +332,40 @@ a.yawm-door .door-chip{
     </section>
 
     <section class="yawm-sources" id="yawm-sources" aria-label="Sourced materials and thanks">
-      <h2><img class="yawm-ico" src="/daily/assets/icons/nuros-tree.svg" alt="" width="22" height="22"/> Sourced materials · thanks</h2>
-      <p class="yawm-note" style="margin:0 0 .5rem">
-        May Allāh reward everyone who published open educational resources used to enrich Yawm —
-        for His sake alone. Credits below are for transparency; mistakes remain ours.
+      <h2><img class="yawm-ico" src="/daily/assets/icons/nuros-tree.svg" alt="" width="22" height="22"/> Thanks · by door</h2>
+      <p class="yawm-note" style="margin:0 0 .35rem">
+        May Allāh reward those whose open work enriched Yawm. Mistakes remain ours.
         Educational only — not a fatwa.
       </p>
-      <ul>
-        <li><strong>Adhkār packs</strong> — morning/evening lines in <code>/daily/assets/adhkar-data/</code>, drawn from well-known compilations with classical citations (e.g. Bukhārī, Muslim, Abū Dāwūd, Tirmidhī where labeled). Verify wording with a teacher; grades are educational summaries.</li>
-        <li><strong>Farḍ · wuḍūʾ · qaḍāʾ tools</strong> — rakʿah map from on-site <code>fard-map.json</code>; times helper via public Aladhan API (not a masjid authority); private qaḍāʾ log is an on-device aid only — long neglect is for a local teacher.</li>
-        <li><strong>Qiblah</strong> — on-device bearing engine in Yawm assets; Kaʿbah reference coordinates are standard geographic helpers. Cross-check a trusted local method for precision.</li>
-        <li><strong>Hijri desk</strong> — calendar conversion via Aladhan (Umm al-Qura style). Historical notes on the Hijrah era and ʿUmar’s dating practice are educational summaries of widely taught reports (e.g. themes around Bukhārī 3934). Moonsighting and fiqh of fasting stay with your community.</li>
-        <li><strong>Deed bank · send light · protection</strong> — on-site JSON banks for daily action cues, ongoing-good themes (including the continuous-charity report often cited as Muslim 1631 — verify), and protection reminders (Āyat al-Kursī, muʿawwidhāt) as memory aids only.</li>
-        <li><strong>Qur’an on tiles &amp; cues</strong> — āyāt for reflection (17:78, 99:7, 13:28, 33:41, 4:103, 2:261, 2:144, 2:189, 103:1–3, 9:36). Full context: <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a>.</li>
-        <li><strong>Ḥadīth links</strong> — numbered citations open toward <a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a> where the pack engine can match a number. Always confirm grade and wording with a scholar.</li>
-        <li><strong>Toolkit UX inspiration</strong> — client-side prayer/dhikr patterns publicly demonstrated by open projects such as <a href="https://falah.io/en/" target="_blank" rel="noopener">Falah.io</a> (MIT ecosystem). Clarity does not redistribute their codebase; Wal-ʿAṣr framing and educational boundaries remain ours.</li>
-        <li><strong>Manifesto / quill reflection</strong> — long-form reflection on Sūrat al-ʿAṣr by Bilal Shaukat Azad, published on this Yawm page for educational reflection — not a fatwa, not a tafsīr substitute.</li>
-        <li><strong>Banner · icons</strong> — existing Yawm “Furnish Your Grave” banner; Nuros icon set in Yawm assets · educational UI only.</li>
-        <li><strong>Sister rooms</strong> — deeper Companion desks (Reminder, Reality, Reflection, Action) and Craft tools remain separate rooms; Yawm only maps today’s portion. Shared governance: educational only — not a fatwa.</li>
-      </ul>
-      <details>
-        <summary>How we cite · transparency</summary>
-        <p class="yawm-note">We prefer primary references (Qur’an, well-known ḥadīth numbers) and name open APIs or repos we benefit from. We do not claim scholarly authority. If a credit is missing or mistaken, write to Clarity — we will correct it. O Allah, bless them in what they offered and place it in their scale of good deeds.</p>
-        <p class="yawm-note" dir="rtl" lang="ar" style="font-family:Amiri,serif">اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا قَدَّمُوا وَاجْعَلْهُ فِي مِيزَانِ حَسَنَاتِهِمْ</p>
-      </details>
+      <div class="yawm-thanks-desk" data-named-section="yawm-thanks-tabs" data-isolate="1">
+        <div class="yawm-thanks-tabs" role="tablist">
+          <button type="button" class="is-on" data-thanks="adhkar" role="tab">Adhkār</button>
+          <button type="button" data-thanks="salah" role="tab">Farḍ</button>
+          <button type="button" data-thanks="qibla" role="tab">Qiblah</button>
+          <button type="button" data-thanks="hijri" role="tab">Hijri</button>
+          <button type="button" data-thanks="deed" role="tab">Deed · Light</button>
+          <button type="button" data-thanks="shared" role="tab">Shared</button>
+        </div>
+        <div class="yawm-thanks-panel is-on" data-thanks-panel="adhkar" role="tabpanel">
+          <p><strong>Packs</strong> in <code>adhkar-data/</code> · classical labels (Bukhārī, Muslim, Abū Dāwūd, Tirmidhī where shown). Verify with a teacher. Engine: <code>yawm-adhkar-pack-v1.js</code>.</p>
+        </div>
+        <div class="yawm-thanks-panel" data-thanks-panel="salah" role="tabpanel">
+          <p><strong>Farḍ map</strong> · <code>fard-map.json</code>. Times via <a href="https://aladhan.com/" target="_blank" rel="noopener">Aladhan</a> (not a masjid authority). Qaḍāʾ log is private on-device aid only.</p>
+        </div>
+        <div class="yawm-thanks-panel" data-thanks-panel="qibla" role="tabpanel">
+          <p><strong>Compass</strong> · <code>yawm-qibla-v1.js</code>. Geographic Kaʿbah reference only — cross-check a trusted local method.</p>
+        </div>
+        <div class="yawm-thanks-panel" data-thanks-panel="hijri" role="tabpanel">
+          <p><strong>Calendar</strong> · Aladhan conversion (Umm al-Qura style). Hijrah-era notes are educational summaries. Moonsighting/fiqh stay with your community.</p>
+        </div>
+        <div class="yawm-thanks-panel" data-thanks-panel="deed" role="tabpanel">
+          <p><strong>Deed bank</strong> · <code>deed-bank.json</code>. <strong>Send light / protection</strong> · on-site JSON; continuous-charity themes (often Muslim 1631 — verify). Memory aids only.</p>
+        </div>
+        <div class="yawm-thanks-panel" data-thanks-panel="shared" role="tabpanel">
+          <p><strong>Qur’an</strong> · <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a> · <strong>Ḥadīth links</strong> · <a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a>. Toolkit UX inspiration from open patterns (e.g. <a href="https://falah.io/en/" target="_blank" rel="noopener">Falah.io</a>) — no code copy. Banner &amp; Nuros icons · on-site assets. Manifesto reflection by Bilal Shaukat Azad · educational framing only.</p>
+        </div>
+      </div>
+      <p class="yawm-note" style="margin:.65rem 0 0;font-size:.8rem" dir="rtl" lang="ar">اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا قَدَّمُوا</p>
     </section>
   <p class="yawm-gov-seal" data-gov-seal="20261223YAWM-GOV1" style="font-size:.72rem;opacity:.75;margin:1rem 0 .5rem;text-align:center">
     Yawm · Daily · contract-aligned · invoke <strong>Bismillāh</strong> · educational only — not a fatwa · seal 20261223YAWM-GOV1
@@ -324,5 +382,24 @@ a.yawm-door .door-chip{
   <script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261223YAWM-PORT1" defer></script>
   <script src="/daily/assets/yawm-theme-v1.js?v=20261109Y7" defer></script>
   <script src="/daily/assets/yawm-isolation-guard-v1.js?v=20261109Y7" defer></script>
+
+<script id="yawm-thanks-tabs-js">
+(function(d){
+  if (d.getElementById("yawm-thanks-bound")) return;
+  var mark=d.createElement("meta"); mark.id="yawm-thanks-bound"; d.head.appendChild(mark);
+  function show(name){
+    d.querySelectorAll(".yawm-thanks-tabs button").forEach(function(b){
+      b.classList.toggle("is-on", b.getAttribute("data-thanks")===name);
+    });
+    d.querySelectorAll(".yawm-thanks-panel").forEach(function(p){
+      p.classList.toggle("is-on", p.getAttribute("data-thanks-panel")===name);
+    });
+  }
+  d.querySelectorAll(".yawm-thanks-tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-thanks")); });
+  });
+})(document);
+</script>
+
 </body>
 </html>
