@@ -1,14 +1,21 @@
-# GOV-TOPO-ICON-1 · binding topography + NurOS customization
+# Yawm · Bismillāh governance audit · 20261223YAWM-GOV1
 
-Upload to root:
-  docs/governance/index.html
-  docs/governance/GOVERNANCE.json
+Canonical: https://clarity-dawah.fyi/daily/
+Door: https://clarity-dawah.fyi/yawm/ → /daily/
 
-Upload to companion:
-  companion/index.html
-  companion/assets/nuros-icons-v3-extend.css
-  companion/assets/companion-topo-harmonize-v1.css
+## Upload
+```
+yawm/index.html
+daily/index.html
+daily/assets/yawm-room-v1.css
+daily/assets/yawm-theme-v1.js
+daily/assets/yawm-isolation-guard-v1.js
+daily/modules/adhkar/index.html
+daily/modules/deed/index.html
+daily/modules/light/index.html
+daily/modules/now/index.html
+daily/modules/salah/index.html
+daily/modules/tasbeeh/index.html
+```
 
-Invoke key: Bismillāh · alias TOPO_ICON
-Core pack remains: /assets/css/nuros-icons-v3.css
 Educational only — not a fatwa.
