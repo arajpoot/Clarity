@@ -221,6 +221,86 @@ body.cs-rich-tab[data-cs-tab="about"] .caf-btn.caf-primary {
 .about-page-seal strong { color: var(--about-gold); }
 </style>
 
+
+<style id="about-path-doors-fortify-css">
+/* ABOUT-PATH-DOORS-20261224 · shell-mount safe pills · educational only — not a fatwa */
+#rp-path-studies-shelf[data-section="about-path-doors"],
+#rp-path-desk {
+  isolation: isolate;
+  contain: layout style;
+}
+#rp-path-studies-shelf .ps-nav,
+#rp-path-desk .pd-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.55rem 0 0.75rem;
+}
+#rp-path-studies-shelf .ps-tab,
+#rp-path-desk .pd-nav button {
+  touch-action: manipulation;
+  border-radius: 999px;
+  padding: 0.38rem 0.75rem;
+  border: 1px solid rgba(201,162,39,.32);
+  background: rgba(10, 32, 24, 0.92);
+  color: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+#rp-path-studies-shelf .ps-tab.is-on,
+#rp-path-studies-shelf .ps-tab[aria-selected="true"],
+#rp-path-desk .pd-nav button.is-on,
+#rp-path-desk .pd-nav button[aria-selected="true"] {
+  outline: 1px solid rgba(201,162,39,.55);
+  border-color: rgba(201,162,39,.5);
+}
+#rp-path-studies-shelf [data-ps-panel][hidden],
+#rp-path-studies-shelf [data-ps-panel]:not(.is-open),
+#rp-path-desk .pd-panel[hidden],
+#rp-path-desk .pd-panel:not(.is-open) {
+  display: none !important;
+}
+#rp-path-studies-shelf [data-ps-panel].is-open:not([hidden]),
+#rp-path-desk .pd-panel.is-open:not([hidden]) {
+  display: block !important;
+}
+#ps-status, #pd-status {
+  font-size: 0.78rem;
+  opacity: 0.85;
+  margin: 0.25rem 0 0.5rem;
+}
+/* Curriculum viewer · radio tabs */
+#rp-path-viewer .rpv-labs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0.75rem;
+}
+#rp-path-viewer .rpv-labs label {
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid rgba(201,162,39,.28);
+  background: rgba(10, 32, 24, 0.9);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+#rp-path-viewer input[name="rpv-path"] { position: absolute; opacity: 0; pointer-events: none; }
+#rp-path-viewer input#rpv-all:checked ~ .rpv-labs label[for="rpv-all"],
+#rp-path-viewer input#rpv-seeker:checked ~ .rpv-labs label[for="rpv-seeker"],
+#rp-path-viewer input#rpv-new:checked ~ .rpv-labs label[for="rpv-new"],
+#rp-path-viewer input#rpv-daily:checked ~ .rpv-labs label[for="rpv-daily"],
+#rp-path-viewer input#rpv-dai:checked ~ .rpv-labs label[for="rpv-dai"] {
+  outline: 1px solid rgba(201,162,39,.55);
+  border-color: rgba(201,162,39,.5);
+}
+#rp-path-viewer input#rpv-seeker:checked ~ .rps-grid .rps-card:not([data-path-track="seeker"]),
+#rp-path-viewer input#rpv-new:checked ~ .rps-grid .rps-card:not([data-path-track="new_muslim"]),
+#rp-path-viewer input#rpv-daily:checked ~ .rps-grid .rps-card:not([data-path-track="practicing"]),
+#rp-path-viewer input#rpv-dai:checked ~ .rps-grid .rps-card:not([data-path-track="dai"]) {
+  display: none !important;
+}
+</style>
+
 </head>
 <body data-gov-sem-topo="1" class="cs-rich-tab" data-cs-tab="about">
 <div id="cs-tab-owned-about" data-tab-owned="about" data-shell-hands-off="1" data-cs-tab-owned="about" hidden aria-hidden="true"></div>
@@ -968,10 +1048,10 @@ body.cs-rich-tab[data-cs-tab="about"] .caf-btn.caf-primary {
 </article>
 
 
-<section id="rp-path-studies-shelf" class="cs-plaque card" data-upgrade-isolate="1" data-rrra="about" data-ps-root="1" data-shell-visible="1" aria-labelledby="ps-title">
+<section id="rp-path-studies-shelf" class="cs-plaque card" data-upgrade-isolate="1" data-rrra="about" data-ps-root="1" data-shell-visible="1" aria-labelledby="ps-title" data-section="about-path-doors" data-section-name="path-doors-desk" data-island="about-path-doors" data-shell-hands-off="1" data-tab-owned="about" data-build-seal="ABOUT-PATH-DOORS-20261224" data-engine="ClarityAboutPathDoors">
   <p class="rp-sec-kicker" style="font-size:.72rem;color:#c9a227;letter-spacing:.06em;text-transform:uppercase">About · path &amp; studies</p>
   <h2 id="ps-title" style="color:#f3e6c0;font-family:Georgia,serif;margin:.2rem 0 .35rem">Path, doors &amp; study tools</h2>
-  <p class="lead" style="color:#c5d4cb;font-size:.9rem;line-height:1.5">One panel at a time — full pathway content restored. Educational only — not a fatwa.</p>
+  <p class="lead" style="color:#c5d4cb;font-size:.9rem;line-height:1.5">Path doors atelier · one panel at a time · pills work under shell mount · educational only — not a fatwa.</p>
   <nav class="ps-nav" role="tablist" aria-label="Path and studies panels" style="display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0">
     <button type="button" class="ps-tab" data-ps="position" aria-selected="true">Positioning</button>
     <button type="button" class="ps-tab" data-ps="rooms" aria-selected="false">Five rooms</button>
@@ -1017,7 +1097,7 @@ body.cs-rich-tab[data-cs-tab="about"] .caf-btn.caf-primary {
   data-arch-level="1"
   data-path-min="seeker"
   data-enrichment="path-desk-tabbed-v1"
-  aria-label="Path and curriculum desk">
+  aria-label="Path and curriculum desk" data-section="about-path-desk" data-island="about-path-desk" data-shell-hands-off="1" data-tab-owned="about" data-build-seal="ABOUT-PATH-DOORS-20261224">
   <p class="pd-k">Section A · Path &amp; curriculum</p>
 
 <div id="rp-path-unified-intro" class="rp-path-unified" data-upgrade-isolate="1">
@@ -1559,49 +1639,144 @@ body.cs-rich-tab[data-cs-tab="about"] .caf-btn.caf-primary {
 #cs-mount #rp-path-studies-shelf{display:block!important;visibility:visible!important}
 #cs-mount #rp-path-studies-shelf .ps-panel.is-open{display:block!important;visibility:visible!important;opacity:1!important}
 </style>
+
 <script id="rp-path-studies-tabs-engine">
+/*! About Path doors · ABOUT-PATH-DOORS-20261224 · shell-mount safe · educational only — not a fatwa */
 (function(w,d){
   "use strict";
-  var VER="20261217RICH1";
-  function root(){ return d.getElementById("rp-path-studies-shelf"); }
-  function open(name){
-    var r=root(); if(!r) return;
+  if (w.__ABOUT_PATH_DOORS_V1__ === "20261224") return;
+  w.__ABOUT_PATH_DOORS_V1__ = "20261224";
+  var VER = "20261224";
+
+  function psRoot(){ return d.getElementById("rp-path-studies-shelf"); }
+  function pdRoot(){ return d.getElementById("rp-path-desk"); }
+
+  function openPs(name){
+    var r = psRoot();
+    if (!r) return false;
     name = name || "position";
     r.querySelectorAll("[data-ps-panel]").forEach(function(p){
       var on = p.getAttribute("data-ps-panel") === name;
       p.classList.toggle("is-open", on);
-      if(on){ p.removeAttribute("hidden"); p.style.display="block"; }
-      else { p.setAttribute("hidden",""); p.style.display="none"; }
+      if (on) { p.removeAttribute("hidden"); p.style.removeProperty("display"); }
+      else { p.setAttribute("hidden",""); p.style.setProperty("display","none","important"); }
     });
     r.querySelectorAll("[data-ps]").forEach(function(b){
-      b.setAttribute("aria-selected", b.getAttribute("data-ps")===name ? "true" : "false");
+      var on = b.getAttribute("data-ps") === name;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    var st=d.getElementById("ps-status");
-    if(st) st.textContent = "Panel · " + name + " · on this device";
-    try { localStorage.setItem("clarity_rp_path_studies_v1", JSON.stringify({v:1,last:name})); } catch(e) {}
+    var st = d.getElementById("ps-status");
+    if (st) st.textContent = "Path & studies · " + name + " · educational only";
+    try { localStorage.setItem("clarity_rp_path_studies_v1", JSON.stringify({v:2,last:name})); } catch(e){}
+    return false;
   }
-  function wire(){
-    var r=root(); if(!r) return;
-    if(r.getAttribute("data-ps-wired")===VER) return;
-    r.setAttribute("data-ps-wired", VER);
-    r.querySelectorAll("[data-ps]").forEach(function(btn){
-      btn.addEventListener("click", function(ev){
+
+  function openPd(name){
+    var r = pdRoot();
+    if (!r) return false;
+    name = name || "overview";
+    r.querySelectorAll("[data-pd-panel]").forEach(function(p){
+      var on = p.getAttribute("data-pd-panel") === name;
+      p.classList.toggle("is-open", on);
+      if (on) { p.removeAttribute("hidden"); p.style.removeProperty("display"); }
+      else { p.setAttribute("hidden",""); p.style.setProperty("display","none","important"); }
+    });
+    r.querySelectorAll("[data-pd]").forEach(function(b){
+      var on = b.getAttribute("data-pd") === name;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    var st = d.getElementById("pd-status");
+    if (!st) {
+      st = d.createElement("p");
+      st.id = "pd-status";
+      st.className = "pd-status";
+      var nav = r.querySelector(".pd-nav");
+      if (nav && nav.parentNode) nav.parentNode.insertBefore(st, nav.nextSibling);
+    }
+    if (st) st.textContent = "Path desk · " + name + " · orientation only — not a grade of īmān";
+    try { localStorage.setItem("clarity_rp_path_desk_v1", JSON.stringify({v:1,last:name})); } catch(e){}
+    return false;
+  }
+
+  function wirePs(){
+    var r = psRoot();
+    if (!r) return;
+    r.setAttribute("data-wire-live", "1");
+    if (r.getAttribute("data-ps-delegate") === VER) return;
+    r.setAttribute("data-ps-delegate", VER);
+    r.addEventListener("click", function(ev){
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var btn = t.closest("[data-ps]");
+      if (!btn || !r.contains(btn)) return;
+      try {
         ev.preventDefault();
-        open(btn.getAttribute("data-ps"));
-      });
-    });
-    var last="position";
-    try { var o=JSON.parse(localStorage.getItem("clarity_rp_path_studies_v1")||"{}"); if(o&&o.last) last=o.last; } catch(e) {}
-    open(last);
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      } catch(e){}
+      openPs(btn.getAttribute("data-ps"));
+    }, true);
+    var last = "position";
+    try {
+      var o = JSON.parse(localStorage.getItem("clarity_rp_path_studies_v1") || "{}");
+      if (o && o.last) last = o.last;
+    } catch(e){}
+    openPs(last);
   }
-  function boot(){ wire(); setTimeout(wire, 80); setTimeout(wire, 400); }
-  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot);
-  else boot();
-  try { d.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot, 50); }); } catch(e) {}
-  try { w.addEventListener("clarity:tab-mounted", function(){ setTimeout(boot, 50); }); } catch(e) {}
-  w.clarityPathStudies = { open: open, wire: wire };
+
+  function wirePd(){
+    var r = pdRoot();
+    if (!r) return;
+    r.setAttribute("data-wire-live", "1");
+    if (r.getAttribute("data-pd-delegate") === VER) return;
+    r.setAttribute("data-pd-delegate", VER);
+    r.addEventListener("click", function(ev){
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var btn = t.closest("[data-pd]");
+      if (!btn || !r.contains(btn)) return;
+      try {
+        ev.preventDefault();
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      } catch(e){}
+      openPd(btn.getAttribute("data-pd"));
+    }, true);
+    var last = "overview";
+    try {
+      var o = JSON.parse(localStorage.getItem("clarity_rp_path_desk_v1") || "{}");
+      if (o && o.last) last = o.last;
+    } catch(e){}
+    openPd(last);
+  }
+
+  function boot(){
+    wirePs();
+    wirePd();
+  }
+
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t = "";
+    try { t = String((ev.detail && ev.detail.tab) || "").toLowerCase(); } catch(e){}
+    if (t && t !== "about") return;
+    setTimeout(boot, 40);
+    setTimeout(boot, 220);
+  });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(boot, 30); });
+  else setTimeout(boot, 30);
+
+  w.clarityPathStudies = { open: openPs, wire: wirePs };
+  w.ClarityAboutPathDoors = {
+    openPs: openPs,
+    openPd: openPd,
+    wire: boot,
+    seal: "ABOUT-PATH-DOORS-20261224"
+  };
+  w.__aboutPathShow = openPs;
+  w.__aboutPathDeskShow = openPd;
 })(window, document);
 </script>
+
 
 
 
