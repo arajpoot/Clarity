@@ -35,7 +35,7 @@
     var g = grade ? grade.charAt(0).toUpperCase() + grade.slice(1) : "verify grade";
     var line = "<strong>" + g + "</strong>";
     if (source) line += " · " + source;
-    if (url) line += ' · <a href="' + url + '" target="_blank" rel="noopener">' + url.replace("https://", "") + "</a>";
+    if (url) line += ' · <a class="adhkar-src-link" href="' + url + '" target="_blank" rel="noopener">' + url.replace("https://", "") + "</a>";
     else if (source) line += " · verify with a teacher";
     else line = "verify with a teacher · ask a local scholar";
     return line;
