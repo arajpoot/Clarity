@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-clarity-room="yawm" data-yawm-module="hijri" data-gov-build="YAWM-FALAH-20261223" data-invocation-key="Bismillāh" data-room="yawm">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="gov-seal" content="20261223YAWM-FALAH1"/>
+<title>Hijri · date awareness · Yawm · Clarity</title>
+<meta name="description" content="Hijri · date awareness — Yawm daily toolkit. Educational only — not a fatwa."/>
+<link rel="stylesheet" href="/daily/assets/yawm-room-v1.css?v=20261223YAWM-FALAH1"/>
+<link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+body{margin:0;background:#0a1812;color:#e8f0ea;font-family:Georgia,serif;line-height:1.55}
+.wrap{max-width:40rem;margin:0 auto;padding:1rem 1rem 3rem}
+a.back{color:#d4b45a;font-size:.9rem;text-decoration:none}
+h1{font-family:"Cormorant Garamond",Georgia,serif;color:#f6e7b2;font-size:1.45rem;margin:.5rem 0}
+.lead{color:rgba(230,236,232,.9);font-size:.95rem}
+.disc{font-size:.75rem;opacity:.85;margin-top:1.5rem;color:#b8c4bc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a class="back" href="/daily/">← Yawm · Daily</a></p>
+  <h1>Hijri · date awareness</h1>
+  <p class="lead">Educational module · client-side · not a fatwa · not a substitute for your local masjid timetable.</p>
+  
+<section class="yt-widget">
+  <h3>Hijri date (Umm al-Qura via Aladhan)</h3>
+  <p id="hj-out" style="font-size:1.15rem;color:#f6e7b2">Loading…</p>
+  <p style="font-size:.88rem;opacity:.9">White days (Ayyām al-Bīḍ) are often noted as the 13th–15th of the lunar month — confirm fasting questions with a teacher.</p>
+</section>
+
+  <p class="disc">Educational only — not a fatwa. Toolkit patterns inspired by open projects such as Falah.io (MIT); Clarity does not redistribute their codebase. Seal 20261223YAWM-FALAH1.</p>
+</div>
+<script src="/daily/assets/yawm-isolation-guard-v1.js" defer></script>
+
+<script>
+(function(d){
+  function pad(n){return n<10?"0"+n:""+n;}
+  var now=new Date();
+  var url="https://api.aladhan.com/v1/gToH/"+pad(now.getDate())+"-"+pad(now.getMonth()+1)+"-"+now.getFullYear();
+  fetch(url).then(function(r){return r.json();}).then(function(j){
+    var h=j.data.hijri;
+    var day=+h.day;
+    var white=day>=13&&day<=15?" · white-days window (verify locally)":"";
+    d.getElementById("hj-out").textContent=h.weekday.en+", "+h.day+" "+h.month.en+" "+h.year+" AH"+white;
+  }).catch(function(){d.getElementById("hj-out").textContent="Could not load Hijri date (network).";});
+})(document);
+</script>
+
+</body>
+</html>
