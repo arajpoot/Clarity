@@ -634,6 +634,422 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <p class="fh-lead">Meme studio and study doors — craft that serves clarity, not spectacle.</p>
   </header>
 
+<section id="notes-dayn-ledger-desk"
+  class="cs-plaque notes-dayn-ledger-desk"
+  data-section="notes-dayn-ledger"
+  data-section-name="dayn-ledger-desk"
+  data-island="notes-dayn"
+  data-shell-hands-off="1"
+  data-tab-owned="notes"
+  data-upgrade-isolate="1"
+  data-build-seal="NOTES-DAYN-LEDGER-20261224"
+  data-engine="ClarityNotesDayn"
+  data-wire="ClarityNotesDayn"
+  data-store="clarity_dayn_ledger_v1"
+  aria-label="Qard ḥasan Dayn ledger">
+  <p class="nd-k">Notes · Amānah Dayn</p>
+  <h2 class="nd-title">Dayn ledger · Qard ḥasan only</h2>
+  <p class="nd-lead">Principal-only cash-flow memory on this device. Same store as sealed Dayn ledger (<code>clarity_dayn_ledger_v1</code>). Educational only — not a fatwa · not legal or financial advice.</p>
+
+  <div class="nd-badge">✓ Qard ḥasan only · no ribā / interest fields</div>
+
+  <details class="nd-edu">
+    <summary>Before you record · short guidance</summary>
+    <ul>
+      <li>Debts are serious — settle what you can.</li>
+      <li>Write it down — memory aid, not a court paper.</li>
+      <li><strong>Qard ḥasan only</strong> — no interest schedule.</li>
+      <li>Log what you owe and what is owed to you.</li>
+      <li>When unsure — ask a local qualified scholar.</li>
+    </ul>
+  </details>
+
+  <div class="nd-form" data-nd-form>
+    <label class="nd-qh"><input type="checkbox" id="nd-qh" checked /> This entry is <strong>Qard ḥasan only</strong></label>
+    <div class="nd-row">
+      <label>Direction
+        <select id="nd-dir" aria-label="Direction">
+          <option value="i_owe">I owe</option>
+          <option value="owed_to_me">Owed to me</option>
+        </select>
+      </label>
+      <label>Currency
+        <input id="nd-currency" type="text" value="CAD" maxlength="8" aria-label="Currency" />
+      </label>
+    </div>
+    <div class="nd-row">
+      <label>Amount
+        <input id="nd-amount" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount" />
+      </label>
+      <label>Who
+        <input id="nd-who" type="text" maxlength="80" placeholder="Name" aria-label="Who" />
+      </label>
+    </div>
+    <div class="nd-row">
+      <label>Due (optional)
+        <input id="nd-due" type="date" aria-label="Due date" />
+      </label>
+      <label>Note
+        <input id="nd-note" type="text" maxlength="160" placeholder="Optional note" aria-label="Note" />
+      </label>
+    </div>
+    <div class="nd-actions">
+      <button type="button" class="nd-btn" id="nd-save">Save line</button>
+      <button type="button" class="nd-btn secondary" id="nd-refresh">Refresh</button>
+      <button type="button" class="nd-btn secondary" id="nd-export">Export text</button>
+    </div>
+    <p class="nd-msg" id="nd-msg" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="nd-list" id="nd-list" aria-live="polite"></div>
+  <p class="nd-foot">Storage · on this device only · Qard ḥasan · sealed architecture revived for Notes · educational only.</p>
+</section>
+<style id="notes-dayn-ledger-css">
+#notes-dayn-ledger-desk {
+  isolation: isolate;
+  contain: layout style;
+  margin: 0.85rem 0 1.15rem;
+  padding: 1rem 1rem 1.15rem;
+  border-radius: 18px;
+  border: 1.5px solid rgba(201,162,39,.48);
+  background:
+    radial-gradient(ellipse at top right, rgba(201,162,39,.08), transparent 55%),
+    rgba(8, 28, 20, 0.94);
+}
+#notes-dayn-ledger-desk .nd-k {
+  margin: 0 0 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #c9a227;
+}
+#notes-dayn-ledger-desk .nd-title {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 1.1rem;
+  color: #f3e6c0;
+  font-family: Georgia, serif;
+}
+#notes-dayn-ledger-desk .nd-lead {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  opacity: 0.92;
+}
+#notes-dayn-ledger-desk .nd-badge {
+  display: inline-block;
+  margin: 0 0 0.55rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.4);
+  font-size: 0.75rem;
+  color: #e8d7a0;
+}
+#notes-dayn-ledger-desk .nd-edu {
+  margin: 0 0 0.75rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201,162,39,.28);
+  background: rgba(0,0,0,.22);
+  font-size: 0.85rem;
+}
+#notes-dayn-ledger-desk .nd-form .nd-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin: 0.4rem 0;
+}
+@media (max-width: 520px) {
+  #notes-dayn-ledger-desk .nd-form .nd-row { grid-template-columns: 1fr; }
+}
+#notes-dayn-ledger-desk label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+  opacity: 0.95;
+}
+#notes-dayn-ledger-desk input,
+#notes-dayn-ledger-desk select {
+  border-radius: 10px;
+  border: 1px solid rgba(201,162,39,.3);
+  background: rgba(0,0,0,.28);
+  color: inherit;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.9rem;
+}
+#notes-dayn-ledger-desk .nd-qh {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.86rem;
+}
+#notes-dayn-ledger-desk .nd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.55rem 0 0.35rem;
+}
+#notes-dayn-ledger-desk .nd-btn {
+  touch-action: manipulation;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(201,162,39,.45);
+  background: rgba(201,162,39,.18);
+  color: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+#notes-dayn-ledger-desk .nd-btn.secondary {
+  background: rgba(0,0,0,.25);
+  border-color: rgba(201,162,39,.28);
+}
+#notes-dayn-ledger-desk .nd-msg {
+  min-height: 1.1rem;
+  font-size: 0.8rem;
+  color: #c9d5cc;
+}
+#notes-dayn-ledger-desk .nd-line {
+  margin: 0.4rem 0;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201,162,39,.25);
+  background: rgba(0,0,0,.2);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+#notes-dayn-ledger-desk .nd-line .nd-line-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+#notes-dayn-ledger-desk .nd-line button {
+  touch-action: manipulation;
+  border-radius: 999px;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid rgba(201,162,39,.3);
+  background: rgba(10,32,24,.9);
+  color: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+#notes-dayn-ledger-desk .nd-foot {
+  margin: 0.75rem 0 0;
+  font-size: 0.76rem;
+  opacity: 0.85;
+}
+</style>
+<script id="notes-dayn-ledger-js">
+/*! Notes Dayn ledger desk · NOTES-DAYN-LEDGER-20261224
+ * Architecture from companion/sealed dayn-ledger-v2 + section-bridge
+ * STORE clarity_dayn_ledger_v1 · Qard ḥasan only · educational only — not a fatwa
+ */
+(function(w,d){
+  "use strict";
+  if (w.__NOTES_DAYN_LEDGER_V1__ === "20261224") return;
+  w.__NOTES_DAYN_LEDGER_V1__ = "20261224";
+
+  var STORE = "clarity_dayn_ledger_v1";
+  var TUT = "clarity_dayn_tutorial_v1";
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (!raw) return { lines: [], repayments: [] };
+      var o = JSON.parse(raw);
+      if (!o.lines) o.lines = [];
+      if (!o.repayments) o.repayments = [];
+      return o;
+    } catch(e) {
+      return { lines: [], repayments: [] };
+    }
+  }
+  function save(data){
+    try { localStorage.setItem(STORE, JSON.stringify(data)); return true; }
+    catch(e){ return false; }
+  }
+  function uid(){ return "d" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function money(n){
+    var x = Number(n);
+    if (!isFinite(x)) return "0.00";
+    return (Math.round(x * 100) / 100).toFixed(2);
+  }
+  function remaining(line, data){
+    var paid = 0;
+    (data.repayments || []).forEach(function(r){
+      if (r.lineId === line.id) paid += Number(r.amount) || 0;
+    });
+    var rem = (Number(line.amount) || 0) - paid;
+    return rem > 0 ? rem : 0;
+  }
+  function msg(t){
+    var el = d.getElementById("nd-msg");
+    if (el) el.textContent = t || "";
+  }
+  function root(){ return d.getElementById("notes-dayn-ledger-desk"); }
+
+  function render(){
+    var list = d.getElementById("nd-list");
+    if (!list) return;
+    var data = load();
+    if (!data.lines.length) {
+      list.innerHTML = '<p class="nd-foot">No open Qard ḥasan lines on this device yet.</p>';
+      return;
+    }
+    var html = "";
+    data.lines.slice().reverse().forEach(function(l){
+      var rem = remaining(l, data);
+      var dir = l.direction === "owed_to_me" ? "Owed to me" : "I owe";
+      html += '<div class="nd-line" data-line-id="' + l.id + '">' +
+        "<strong>" + dir + "</strong> · " + (l.who || "?") +
+        " · principal " + money(l.amount) +
+        " · remaining " + money(rem) + " " + (l.currency || "") +
+        " · " + (l.status || "open") +
+        (l.qardHasan ? " · ✓ QH" : "") +
+        (l.due ? " · due " + l.due : "") +
+        (l.note ? "<br/><span class='nd-foot'>" + l.note + "</span>" : "") +
+        '<div class="nd-line-actions">' +
+        (l.status !== "settled" && rem > 0
+          ? '<button type="button" data-nd-repay="' + l.id + '">Record repayment</button>' +
+            '<button type="button" data-nd-settle="' + l.id + '">Mark settled</button>'
+          : "") +
+        "</div></div>";
+    });
+    list.innerHTML = html;
+  }
+
+  function saveLine(){
+    var qh = d.getElementById("nd-qh");
+    if (qh && !qh.checked) {
+      msg("Only Qard ḥasan entries are accepted here.");
+      return;
+    }
+    var amount = Number((d.getElementById("nd-amount") || {}).value);
+    var who = ((d.getElementById("nd-who") || {}).value || "").trim();
+    if (!isFinite(amount) || amount <= 0) { msg("Enter a valid amount."); return; }
+    if (!who) { msg("Enter who."); return; }
+    var data = load();
+    data.lines.push({
+      id: uid(),
+      direction: (d.getElementById("nd-dir") || {}).value || "i_owe",
+      amount: amount,
+      currency: ((d.getElementById("nd-currency") || {}).value || "CAD").trim() || "CAD",
+      who: who,
+      due: ((d.getElementById("nd-due") || {}).value || ""),
+      note: ((d.getElementById("nd-note") || {}).value || "").trim(),
+      qardHasan: true,
+      status: "open",
+      createdAt: new Date().toISOString()
+    });
+    if (!save(data)) { msg("Could not save on this device."); return; }
+    msg("Saved on this device.");
+    try {
+      var a = d.getElementById("nd-amount"); if (a) a.value = "";
+      var n = d.getElementById("nd-note"); if (n) n.value = "";
+    } catch(e){}
+    render();
+  }
+
+  function recordRepay(lineId){
+    var amt = w.prompt("Repayment amount (principal only):");
+    if (amt == null) return;
+    var n = Number(amt);
+    if (!isFinite(n) || n <= 0) { msg("Invalid repayment."); return; }
+    var data = load();
+    data.repayments.push({
+      id: uid(),
+      lineId: lineId,
+      amount: n,
+      at: new Date().toISOString()
+    });
+    var line = data.lines.filter(function(l){ return l.id === lineId; })[0];
+    if (line && remaining(line, data) <= 0) line.status = "settled";
+    save(data);
+    msg("Repayment recorded.");
+    render();
+  }
+
+  function settleLine(lineId){
+    var data = load();
+    data.lines.forEach(function(l){
+      if (l.id === lineId) l.status = "settled";
+    });
+    save(data);
+    msg("Marked settled.");
+    render();
+  }
+
+  function exportText(){
+    var data = load();
+    var lines = ["Amānah Dayn · Qard ḥasan only · educational · on-device"];
+    data.lines.forEach(function(l){
+      lines.push([l.createdAt, l.direction, l.who, l.amount, l.currency, l.status, l.due, l.note].join("\t"));
+    });
+    var text = lines.join("\n");
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ msg("Copied export text."); });
+        return;
+      }
+    } catch(e){}
+    w.prompt("Copy export:", text);
+  }
+
+  function wire(){
+    var r = root();
+    if (!r) return;
+    r.setAttribute("data-wire-live", "1");
+    if (r.getAttribute("data-nd-delegate") === "1") return;
+    r.setAttribute("data-nd-delegate", "1");
+    r.addEventListener("click", function(ev){
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest("#nd-save")) { try{ev.preventDefault();}catch(e){} saveLine(); return; }
+      if (t.closest("#nd-refresh")) { try{ev.preventDefault();}catch(e){} render(); msg("Refreshed."); return; }
+      if (t.closest("#nd-export")) { try{ev.preventDefault();}catch(e){} exportText(); return; }
+      var repay = t.closest("[data-nd-repay]");
+      if (repay) { try{ev.preventDefault();}catch(e){} recordRepay(repay.getAttribute("data-nd-repay")); return; }
+      var settle = t.closest("[data-nd-settle]");
+      if (settle) { try{ev.preventDefault();}catch(e){} settleLine(settle.getAttribute("data-nd-settle")); return; }
+    }, true);
+    render();
+  }
+
+  function boot(){
+    wire();
+    render();
+  }
+
+  d.addEventListener("clarity:tab-mounted", function(ev){
+    var t=""; try{ t=String((ev.detail&&ev.detail.tab)||"").toLowerCase(); }catch(e){}
+    if (t && t !== "notes") return;
+    setTimeout(boot, 40);
+    setTimeout(boot, 200);
+  });
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", function(){ setTimeout(boot, 30); });
+  else setTimeout(boot, 30);
+
+  w.ClarityNotesDayn = {
+    render: render,
+    wire: wire,
+    load: load,
+    store: STORE,
+    seal: "NOTES-DAYN-LEDGER-20261224"
+  };
+  w.clarityDaynExportText = w.clarityDaynExportText || function(){
+    var data = load();
+    var lines = ["Amānah Dayn · Qard ḥasan only · educational · on-device"];
+    data.lines.forEach(function(l){
+      lines.push([l.createdAt, l.direction, l.who, l.amount, l.currency, l.status, l.due, l.note].join("\t"));
+    });
+    return lines.join("\n");
+  };
+})(window, document);
+</script>
+
+
+
 
 <!-- dir moved -->
 
@@ -6839,6 +7255,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 
 
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
