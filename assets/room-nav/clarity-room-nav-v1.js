@@ -7,12 +7,19 @@
  */
 (function () {
   "use strict";
-  if (window.__CLARITY_ROOM_NAV_V1_C8__) return;
-  window.__CLARITY_ROOM_NAV_V1_C8__ = true;
+  if (window.__CLARITY_ROOM_NAV_V1_C9__) return;
+  window.__CLARITY_ROOM_NAV_V1_C9__ = true;
   /* Allow re-upgrade even if an older v1 flag was set by a prior script */
   window.__CLARITY_ROOM_NAV_V1__ = true;
 
   var ROOMS = {
+    port: {
+      href: "/",
+      match: function (p) {
+        p = p || "";
+        return p === "/" || p === "/index.html";
+      }
+    },
     companion: {
       href: "/companion/",
       match: function (p) {
@@ -46,6 +53,15 @@
     }
   };
 
+  function ensurePort(nav) {
+    if (!nav || nav.querySelector('[data-room-link="port"]')) return;
+    var a = document.createElement("a");
+    a.href = "/"; a.setAttribute("data-room-link", "port");
+    a.innerHTML = '<span class="crn-label">Port</span>';
+    nav.insertBefore(a, nav.firstChild);
+    var seal = nav.querySelector(".crn-seal");
+    if (seal) seal.textContent = "Six doors · educational only · not a fatwa";
+  }
   function path() {
     try {
       return location.pathname || "/";
@@ -95,6 +111,9 @@
 
   function fullNavHtml() {
     return (
+      '<a href="/" data-room-link="port">' +
+        '<span class="crn-ico" aria-hidden="true">🏰</span>' +
+        '<span class="crn-label">Port<span class="crn-sub">castle · doors</span></span></a>' +
       '<a href="/companion/" data-room-link="companion">' +
         '<span class="crn-ico" aria-hidden="true">🏠</span>' +
         '<span class="crn-label">Companion<span class="crn-sub">tools · reminder</span></span></a>' +
@@ -110,7 +129,7 @@
       '<a href="/craft/" data-room-link="craft">' +
         '<span class="crn-ico" aria-hidden="true">✒️</span>' +
         '<span class="crn-label">Craft<span class="crn-sub">meme · tajweed · desks</span></span></a>' +
-      '<p class="crn-seal">Five rooms · educational only · not a fatwa</p>'
+      '<p class="crn-seal">Six doors · educational only · not a fatwa</p>'
     );
   }
 
@@ -123,21 +142,21 @@
       var seal = nav.querySelector(".crn-seal");
       if (seal) {
         nav.insertBefore(link, seal);
-        seal.textContent = "Five rooms · educational only · not a fatwa";
+        seal.textContent = "Six doors · educational only · not a fatwa";
       } else {
         nav.appendChild(link);
         /* optional seal for rails that never had one */
         if (!simple) {
           var p = document.createElement("p");
           p.className = "crn-seal";
-          p.textContent = "Five rooms · educational only · not a fatwa";
+          p.textContent = "Six doors · educational only · not a fatwa";
           nav.appendChild(p);
         }
       }
     } else {
       var seal2 = nav.querySelector(".crn-seal");
       if (seal2 && /Four rooms/i.test(seal2.textContent || "")) {
-        seal2.textContent = "Five rooms · educational only · not a fatwa";
+        seal2.textContent = "Six doors · educational only · not a fatwa";
       }
     }
     mark(nav);
