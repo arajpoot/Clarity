@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-yawm-module="tasbeeh" lang="en" data-theme="dark" data-gov-build="YAWM-REENRICH-20261223" data-invocation-key="Bismillāh" data-room="yawm">
+<html data-yawm-module="tasbeeh" lang="en" data-theme="dark" data-gov-build="YAWM-TASBEEH-ENRICH-20261224" data-invocation-key="Bismillāh" data-room="yawm">
 <head>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta charset="utf-8"/>
@@ -64,37 +64,189 @@
 </nav>
   <div class="yawm-quill-rule">Yawm · Tasbeeh</div>
 
-  <section class="glass-plaque">
+  <section class="glass-plaque" id="yawm-tasbeeh-intro">
     <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem">
       <img src="/daily/assets/icons/nuros-tasbih.svg" width="40" height="40" alt=""/>
-      <h1 style="margin:0">Tasbeeh · count with presence</h1>
+      <h1 style="margin:0;font-family:Cormorant Garamond,Georgia,serif;color:#f6e7b2;font-size:1.45rem">Tasbeeh · count with presence</h1>
     </div>
-    <p style="line-height:1.55">A simple counter for Subḥānallāh, Alḥamdulillāh, Allāhu akbar and other authentic phrases. The goal is ḥuḍūr — not a scoreboard.</p>
+    <p style="line-height:1.55;margin:0">A calm counter for Subḥānallāh, Alḥamdulillāh, Allāhu akbar and other authentic phrases. The goal is <strong>ḥuḍūr</strong> — not a scoreboard. Educational only — not a fatwa.</p>
   </section>
-  <div class="enrich-block">
-    <h2>Educational enrichment · why count?</h2>
-    <p>Authentic reports encourage regular tasbīḥ, especially after ṣalāh (often 33/33/34). Start smaller if needed; the most beloved deeds are those that are consistent.</p>
-  </div>
-  <section class="yt-widget">
-    <h3>Counter</h3>
-    <div class="yt-count" id="tb-count">0</div>
-    <p style="text-align:center;font-size:.85rem;opacity:.9">Target: <span id="tb-target">33</span></p>
-    <p style="text-align:center">
+
+  <section class="glass-plaque" data-named-section="yawm-tasbeeh-why">
+    <p class="tb-kicker">Educational enrichment · why count?</p>
+    <p style="line-height:1.55;margin:0;font-size:.92rem">Authentic reports encourage regular tasbīḥ, especially after ṣalāh (often <strong>33 / 33 / 34</strong>). Start smaller if needed; the most beloved deeds are those that are consistent. Presence over speed.</p>
+  </section>
+
+  <section id="yawm-tasbeeh-desk"
+    class="glass-plaque tb-desk"
+    data-section="yawm-tasbeeh-desk"
+    data-named-section="yawm-tasbeeh-desk"
+    data-build-seal="YAWM-TASBEEH-ENRICH-20261224"
+    data-isolate="1"
+    data-shell-hands-off="1"
+    aria-label="Tasbeeh counter">
+
+    <p class="tb-kicker">Phrase · choose a dhikr</p>
+    <div class="tb-phrases" role="group" aria-label="Dhikr phrases">
+      <button type="button" class="tb-chip is-on" data-tb-phrase="subhan" aria-pressed="true">سُبْحَانَ اللَّهِ</button>
+      <button type="button" class="tb-chip" data-tb-phrase="hamd" aria-pressed="false">الْحَمْدُ لِلَّهِ</button>
+      <button type="button" class="tb-chip" data-tb-phrase="akbar" aria-pressed="false">اللَّهُ أَكْبَرُ</button>
+      <button type="button" class="tb-chip" data-tb-phrase="tahlil" aria-pressed="false">لَا إِلَهَ إِلَّا اللَّهُ</button>
+      <button type="button" class="tb-chip" data-tb-phrase="istighfar" aria-pressed="false">أَسْتَغْفِرُ اللَّهَ</button>
+      <button type="button" class="tb-chip" data-tb-phrase="salawat" aria-pressed="false">صَلِّ عَلَى مُحَمَّدٍ</button>
+    </div>
+
+    <p id="tb-ar" class="tb-ar" dir="rtl" lang="ar">سُبْحَانَ اللَّهِ</p>
+    <p id="tb-en" class="tb-en">Glory be to Allah</p>
+
+    <div class="tb-ring-wrap" id="tb-pad" role="button" tabindex="0" aria-label="Tap to count">
+      <svg class="tb-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" class="tb-ring-bg"/>
+        <circle id="tb-ring-progress" cx="60" cy="60" r="54" class="tb-ring-fg"
+          transform="rotate(-90 60 60)"/>
+      </svg>
+      <div class="tb-ring-center">
+        <div id="tb-count" class="tb-count">0</div>
+        <div class="tb-target-line">Target · <span id="tb-target">33</span></div>
+      </div>
+    </div>
+    <p class="tb-hint">Tap the ring · Space / Enter also counts</p>
+
+    <div class="tb-actions">
       <button type="button" class="yt-btn" id="tb-inc">+1</button>
       <button type="button" class="yt-btn" id="tb-reset">Reset</button>
-    </p>
-    <p style="text-align:center">
-      <button type="button" class="yt-btn tb-preset" data-n="33">33</button>
-      <button type="button" class="yt-btn tb-preset" data-n="34">34</button>
-      <button type="button" class="yt-btn tb-preset" data-n="100">100</button>
-      <button type="button" class="yt-btn tb-preset" data-n="1000">1000</button>
-    </p>
-    <p class="yt-ar" style="text-align:center">سُبْحَانَ اللّٰهِ · الْحَمْدُ لِلّٰهِ · اللّٰهُ أَكْبَرُ</p>
-    <p style="font-size:.85rem;opacity:.9">Counts save on this device only.</p>
+    </div>
+
+    <p class="tb-kicker">Target</p>
+    <div class="tb-targets" role="group" aria-label="Count targets">
+      <button type="button" class="tb-chip is-on" data-tb-target="33">33</button>
+      <button type="button" class="tb-chip" data-tb-target="34">34</button>
+      <button type="button" class="tb-chip" data-tb-target="99">99</button>
+      <button type="button" class="tb-chip" data-tb-target="100">100</button>
+      <button type="button" class="tb-chip" data-tb-target="1000">1000</button>
+    </div>
+
+    <div class="tb-stats">
+      <div><span class="tb-stat-l">Cycles</span> <strong id="tb-cycles">0</strong></div>
+      <div><span class="tb-stat-l">Today</span> <strong id="tb-today">0</strong></div>
+    </div>
+
+    <div class="tb-opts">
+      <label class="tb-opt"><input type="checkbox" id="tb-vibrate" checked /> Haptic pulse (if device supports)</label>
+      <label class="tb-opt"><input type="checkbox" id="tb-auto" /> Auto-advance 33→33→34 (post-ṣalāh set)</label>
+    </div>
+
+    <p class="tb-foot">Counts save on this device only · educational only — not a fatwa · <a href="/daily/modules/adhkar/">Open Adhkār desk →</a></p>
   </section>
 
+  <section class="glass-plaque">
+    <h2 style="margin:0 0 .4rem;font-family:Cormorant Garamond,Georgia,serif;color:#f6e7b2;font-size:1.1rem">After ṣalāh · classic outline</h2>
+    <p style="font-size:.9rem;line-height:1.5;margin:0">A widely taught pattern is <strong>33 × Subḥānallāh</strong>, <strong>33 × Alḥamdulillāh</strong>, <strong>34 × Allāhu akbar</strong> (or 33 takbīr with a closing phrase — scholars differ on exact closing forms). Enable <em>Auto-advance</em> above to walk that outline gently. Confirm full wordings with a trusted teacher.</p>
+  </section>
 
-  <p class="disc" style="margin:1.25rem 0;font-size:.78rem;opacity:.88">Educational only — not a fatwa. Acceptance is with Allah. Data stays on this device.</p>
+  <style id="yawm-tasbeeh-enrich-css">
+  /* YAWM-TASBEEH-ENRICH-20261224 */
+  #yawm-tasbeeh-desk { isolation: isolate; }
+  .tb-kicker {
+    margin: 0.75rem 0 0.35rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #c9a227;
+  }
+  .tb-phrases, .tb-targets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0 0 0.65rem;
+  }
+  .tb-chip {
+    touch-action: manipulation;
+    border-radius: 999px;
+    border: 1px solid rgba(201,162,39,.35);
+    background: rgba(15,42,34,.92);
+    color: #e8f0ea;
+    padding: 0.38rem 0.75rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: Amiri, "Noto Naskh Arabic", Georgia, serif;
+  }
+  .tb-chip.is-on {
+    background: rgba(212,180,90,.22);
+    border-color: #d4b45a;
+    color: #f6e7b2;
+  }
+  .tb-ar {
+    font-family: Amiri, "Noto Naskh Arabic", serif;
+    direction: rtl;
+    text-align: center;
+    font-size: 1.55rem;
+    line-height: 1.9;
+    color: #f3e6c0;
+    margin: 0.35rem 0 0.15rem;
+  }
+  .tb-en {
+    text-align: center;
+    font-size: 0.95rem;
+    opacity: 0.92;
+    margin: 0 0 0.75rem;
+  }
+  .tb-ring-wrap {
+    position: relative;
+    width: min(220px, 70vw);
+    margin: 0.5rem auto 0.35rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .tb-ring { width: 100%; height: auto; display: block; }
+  .tb-ring-bg {
+    fill: none;
+    stroke: rgba(201,162,39,.18);
+    stroke-width: 8;
+  }
+  .tb-ring-fg {
+    fill: none;
+    stroke: #d4b45a;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.15s ease;
+  }
+  .tb-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .tb-count {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #f6e7b2;
+    line-height: 1;
+  }
+  .tb-target-line { font-size: 0.78rem; opacity: 0.85; margin-top: 0.25rem; }
+  .tb-hint { text-align: center; font-size: 0.78rem; opacity: 0.8; margin: 0 0 0.55rem; }
+  .tb-actions { display: flex; justify-content: center; gap: 0.4rem; margin: 0.35rem 0 0.5rem; }
+  .tb-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 0.65rem 0;
+    font-size: 0.92rem;
+  }
+  .tb-stat-l { opacity: 0.8; margin-right: 0.25rem; }
+  .tb-opts { display: grid; gap: 0.35rem; margin: 0.5rem 0; font-size: 0.85rem; }
+  .tb-opt { display: flex; align-items: center; gap: 0.4rem; }
+  .tb-foot { font-size: 0.78rem; opacity: 0.88; margin: 0.75rem 0 0; }
+  .tb-foot a { color: #e8d5a3 !important; text-decoration: none !important; }
+  .tb-foot a:hover { color: #f6e7b2 !important; text-decoration: underline !important; }
+  </style>
+
+<p class="disc" style="margin:1.25rem 0;font-size:.78rem;opacity:.88">Educational only — not a fatwa. Acceptance is with Allah. Data stays on this device.</p>
   <p style="text-align:center;font-size:.75rem"><a href="/daily/" style="color:#e8d5a3">← Yawm hub</a> · educational only — not a fatwa</p>
 </div>
 <script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261223YAWM-REENRICH1" defer></script>
@@ -102,18 +254,7 @@
 <script src="/daily/assets/yawm-theme-v1.js" defer></script>
 
 
-<script>
-(function(d){
-  var KEY="yawm_tasbeeh_v1";
-  var state={n:0,t:33};
-  try{state=Object.assign(state,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
-  function paint(){d.getElementById("tb-count").textContent=state.n;d.getElementById("tb-target").textContent=state.t;try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-  d.getElementById("tb-inc").onclick=function(){state.n++;if(navigator.vibrate)navigator.vibrate(12);if(state.n===state.t&&navigator.vibrate)navigator.vibrate([20,40,20]);paint();};
-  d.getElementById("tb-reset").onclick=function(){state.n=0;paint();};
-  d.querySelectorAll(".tb-preset").forEach(function(b){b.onclick=function(){state.t=+b.getAttribute("data-n");state.n=0;paint();};});
-  paint();
-})(document);
-</script>
-
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="/daily/assets/yawm-tasbeeh-desk-v2.js?v=20261224" defer></script>
 </body>
 </html>
