@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-clarity-room="amana">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Family tree · Amānah hub · Clarity</title>
+<meta name="description" content="Pedigree with free pan/zoom, vertical layout, 3D flip member cards. Educational only."/>
+<link rel="canonical" href="https://clarity-dawah.fyi/amana/tree/"/>
+<link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261224T4"/>
+<script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261224T4" defer></script>
+<style>
+:root{color-scheme:dark;--gold:#d4b45a;--gold-soft:rgba(212,180,90,.28);--ink:#e8f0ec;--panel:rgba(15,76,58,.16)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);
+background:radial-gradient(1100px 520px at 50% -10%,rgba(30,125,94,.24),transparent),linear-gradient(180deg,#0c1c16,#0a1410)}
+.wrap{max-width:60rem;margin:0 auto;padding:.75rem 1rem 2.75rem}
+.subnav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.45rem 0 .7rem}
+.subnav a{text-decoration:none;color:inherit;font-size:.75rem;font-weight:700;padding:.35rem .7rem;border-radius:999px;border:1px solid var(--gold-soft);background:rgba(0,0,0,.25)}
+.subnav a.is-here{background:rgba(30,125,94,.5);border-color:rgba(212,180,90,.6)}
+.banner{margin:.45rem 0 .8rem;padding:1rem;border-radius:16px;border:1px solid rgba(212,180,90,.42);
+background:radial-gradient(ellipse at 18% 0%,rgba(30,125,94,.3),transparent 55%),linear-gradient(165deg,#0f2a20,#0a1812 55%,#0c1c16);text-align:center}
+.banner .k{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 .3rem;font-weight:700}
+.banner h1{margin:0 0 .35rem;font-family:Georgia,serif;font-size:1.5rem;color:#f0e6c8}
+.banner .ar{font-size:1.05rem;line-height:1.75;margin:.3rem 0;color:#e8d5a3}
+.banner .en{font-size:.8rem;line-height:1.45;opacity:.92;margin:0 auto;max-width:38rem}
+.banner a{color:#c9a84c}
+.flow{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.55rem 0 .15rem}
+.flow a,.flow span{font-size:.72rem;font-weight:700;padding:.3rem .65rem;border-radius:999px;border:1px solid rgba(212,180,90,.3);background:rgba(0,0,0,.22);text-decoration:none;color:inherit}
+.flow a.is-centre{background:rgba(212,180,90,.18);border-color:rgba(212,180,90,.55);color:#f6e7b2}
+.card{margin:.7rem 0;padding:.95rem 1rem;border-radius:14px;border:1px solid var(--gold-soft);background:var(--panel)}
+.card h2{margin:0 0 .3rem;font-size:1.05rem;color:#e8d5a3;font-family:Georgia,serif}
+.disc{font-size:.78rem;line-height:1.45;padding:.5rem .65rem;border-radius:10px;border-left:3px solid rgba(212,180,90,.55);background:rgba(0,0,0,.22);margin:.35rem 0 .6rem}
+.kicker{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#c9a227;margin:0 0 .2rem}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.35rem 0;align-items:center}
+.btn{padding:.4rem .8rem;border-radius:999px;border:1px solid rgba(212,180,90,.4);background:rgba(30,125,94,.45);color:inherit;font-weight:700;cursor:pointer;font-size:.78rem}
+.btn.soft{background:rgba(0,0,0,.28)}
+.btn.gold{background:rgba(212,180,90,.2);border-color:rgba(212,180,90,.55)}
+.btn.is-on{background:rgba(212,180,90,.28);border-color:rgba(212,180,90,.65)}
+label{display:block;font-size:.78rem;margin:.28rem 0 .1rem;opacity:.9}
+input,select,textarea{width:100%;padding:.42rem .55rem;border-radius:8px;border:1px solid var(--gold-soft);background:#0c1c16;color:inherit;font:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.chrome{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.4rem 0 .5rem;padding:.45rem .55rem;border-radius:12px;border:1px solid rgba(212,180,90,.22);background:rgba(0,0,0,.2)}
+.chrome .lab{font-size:.72rem;opacity:.85;margin-right:.15rem}
+
+/* Viewport: free pan X+Y even when zoomed */
+.viewport-shell{position:relative;border-radius:14px;border:1px solid rgba(212,180,90,.3);overflow:hidden;background:rgba(0,0,0,.35)}
+.viewport{
+  height:min(74vh,42rem);overflow:scroll;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
+  padding:1.25rem;cursor:grab;position:relative;
+  background:radial-gradient(circle at 10% 15%,rgba(30,125,94,.14),transparent 42%),rgba(0,0,0,.2);
+}
+.viewport:active{cursor:grabbing}
+.viewport[data-skin="night"]{background:radial-gradient(circle at 80% 20%,rgba(40,60,120,.18),transparent 40%),#070b10}
+.viewport[data-skin="parchment"]{background:radial-gradient(circle at 30% 0%,rgba(180,140,60,.12),transparent 45%),#1a1710}
+.viewport[data-skin="garden"]{background:radial-gradient(circle at 50% 80%,rgba(30,125,94,.2),transparent 50%),#0a1612}
+.pedigree-world{
+  display:inline-block;min-width:100%;min-height:100%;
+  transform-origin:0 0;will-change:transform;
+  padding:2rem 2.5rem 3rem;
+}
+/* Horizontal ancestry */
+.pedigree.layout-h{display:flex;flex-direction:row-reverse;align-items:stretch;gap:1.35rem;min-width:max-content}
+.pedigree.layout-h .gen{display:flex;flex-direction:column;justify-content:center;gap:1rem;min-height:100%}
+.pedigree.layout-h .hh{display:flex;flex-direction:column;gap:.55rem;padding-right:.65rem;border-right:1px dashed rgba(212,180,90,.28)}
+/* Vertical top-down */
+.pedigree.layout-v{display:flex;flex-direction:column;align-items:center;gap:1.25rem;min-width:max(100%,22rem)}
+.pedigree.layout-v .gen{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;width:100%}
+.pedigree.layout-v .hh{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;padding-top:.5rem;border-top:1px dashed rgba(212,180,90,.28);width:100%}
+
+/* 3D flip cards */
+.flip{perspective:900px;min-width:8.4rem;max-width:10.4rem;height:7.6rem}
+.flip-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform .55s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d;cursor:pointer;
+}
+.flip.is-flipped .flip-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:12px;border:1px solid rgba(212,180,90,.35);background:rgba(12,40,32,.96);
+  box-shadow:0 6px 18px rgba(0,0,0,.32);padding:.55rem .55rem;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.face.back{
+  transform:rotateY(180deg);
+  background:linear-gradient(160deg,rgba(20,50,40,.98),rgba(10,28,22,.98));
+  border-color:rgba(232,213,163,.35);font-size:.72rem;line-height:1.35;text-align:left;
+  align-items:stretch;justify-content:flex-start;padding:.5rem .55rem;
+}
+.flip.focus .face.front{border-color:#e8d5a3;box-shadow:0 0 0 2px rgba(232,213,163,.28)}
+.flip.pat .face.front{border-left:3px solid #5b8def}
+.flip.mat .face.front{border-left:3px solid #e89bb5}
+.flip.deceased .face.front{opacity:.75;filter:grayscale(.2)}
+.flip .nm{font-size:.8rem;font-weight:700;color:#f6e7b2;line-height:1.25}
+.flip .meta{font-size:.66rem;opacity:.85;margin-top:.1rem}
+.flip .av{width:1.75rem;height:1.75rem;border-radius:50%;margin:0 auto .25rem;display:flex;align-items:center;justify-content:center;
+  background:rgba(212,180,90,.15);border:1px solid rgba(212,180,90,.35);font-size:.68rem;font-weight:700;color:#e8d5a3}
+.flip .icons{display:flex;justify-content:center;gap:.2rem;margin-top:.2rem;font-size:.7rem}
+.face.back .bt{font-weight:700;color:#e8d5a3;margin-bottom:.25rem;font-size:.74rem}
+.face.back .rowi{opacity:.92;margin:.12rem 0}
+.face.back .hint-flip{margin-top:auto;font-size:.62rem;opacity:.65;text-align:center}
+.ghost{min-width:8.4rem;max-width:10.4rem;height:7.6rem;border-radius:12px;border:1px dashed rgba(212,180,90,.2);
+  opacity:.35;display:flex;align-items:center;justify-content:center}
+
+.status{font-size:.78rem;min-height:1.15em;opacity:.9;margin:.3rem 0}
+.registry table{width:100%;border-collapse:collapse;font-size:.8rem}
+.registry th,.registry td{padding:.35rem .4rem;border-bottom:1px solid rgba(212,180,90,.15);text-align:left;vertical-align:top}
+.registry th{color:#d4b45a}
+details.io{margin:.45rem 0;padding:.5rem .65rem;border-radius:12px;border:1px solid rgba(212,180,90,.25);background:rgba(0,0,0,.16)}
+details.io summary{cursor:pointer;font-weight:700;color:#f6e7b2;font-size:.86rem}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.4rem 0}
+.filters select,.filters input{width:auto;min-width:7rem;max-width:12rem}
+.foot{text-align:center;font-size:.72rem;margin:1.2rem 0;opacity:.8}
+.foot a{color:#c9a84c}
+.hint{font-size:.74rem;opacity:.85}
+.legend{display:flex;flex-wrap:wrap;gap:.55rem;font-size:.72rem;opacity:.9;margin:.25rem 0 .4rem}
+.legend span{display:inline-flex;align-items:center;gap:.25rem}
+.sw{width:.7rem;height:.7rem;border-radius:2px;display:inline-block}
+.sw.pat{background:#5b8def}.sw.mat{background:#e89bb5}.sw.focus{background:#e8d5a3}
+.import-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.4rem;margin:.4rem 0}
+.pan-hint{font-size:.72rem;opacity:.8;margin:.2rem 0 .35rem}
+</style>
+
+
+<style id="uft-vp-fortify-css">
+
+#uft-viewport.uft-vp-fortified{overflow:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain}
+#uft-world.uft-world-fortified{transform-origin:0 0!important;display:inline-block!important}
+#uft-pedigree .flip{touch-action:manipulation;position:relative}
+#uft-pedigree .flip .card-del{
+  position:absolute;bottom:6px;right:6px;z-index:6;min-width:4.2rem;height:1.55rem;padding:0 .45rem;
+  border-radius:999px;border:1px solid rgba(200,80,80,.55);background:rgba(80,20,20,.85);
+  color:#f8d0d0;font-size:.68rem;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;
+}
+#uft-pedigree .flip.is-flipped .card-del{display:inline-flex}
+.uft-tutorial{margin:.35rem 0 .85rem;padding:.55rem .75rem;border-radius:12px;border:1px solid rgba(212,180,90,.28);background:rgba(0,0,0,.18)}
+.uft-tutorial summary{cursor:pointer;font-weight:700;color:#f6e7b2}
+.uft-tutorial ol{font-size:.82rem;line-height:1.5;margin:.4rem 0 0;padding-left:1.2rem}
+.uft-dir-panel{margin:.75rem 0;padding:1rem;border-radius:14px;border:1px solid rgba(212,180,90,.4);background:linear-gradient(165deg,rgba(15,76,58,.28),rgba(0,0,0,.2))}
+.uft-dir-panel h2{margin:0 0 .3rem;font-size:1.08rem;color:#e8d5a3;font-family:Georgia,serif}
+.uft-dir-panel .kicker{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#c9a227;margin:0 0 .25rem}
+.uft-dir-search{
+  width:100%;padding:.55rem .75rem;margin:.35rem 0 .55rem;border-radius:12px;
+  border:1px solid rgba(212,180,90,.45);background:#0a1612;color:#e8f0ec;font-size:.9rem;
+  box-shadow:inset 0 0 0 1px rgba(212,180,90,.08);
+}
+.uft-dir-search:focus{outline:2px solid rgba(212,180,90,.45);outline-offset:1px}
+.uft-dir-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+@media(max-width:560px){.uft-dir-grid{grid-template-columns:1fr}}
+.uft-search-wrap{position:relative}
+.uft-search-res{display:none;position:absolute;z-index:40;left:0;right:0;top:100%;max-height:10rem;overflow:auto;background:#0c1c16;border:1px solid rgba(212,180,90,.35);border-radius:8px}
+.uft-search-res button{display:block;width:100%;text-align:left;background:transparent;border:0;color:inherit;padding:.4rem .55rem;cursor:pointer;font-size:.78rem}
+.uft-search-res button:hover{background:rgba(30,125,94,.35)}
+.uft-chips{display:flex;flex-wrap:wrap;gap:.3rem;max-height:9rem;overflow:auto;margin:.4rem 0}
+.uft-chip{font-size:.7rem;padding:.2rem .45rem;border-radius:999px;border:1px solid rgba(212,180,90,.28);background:rgba(0,0,0,.22);cursor:pointer;color:inherit}
+.uft-chip.is-hide{display:none}
+.uft-auto-bar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0;padding:.55rem .65rem;border-radius:12px;border:1px solid rgba(212,180,90,.35);background:rgba(212,180,90,.08)}
+.uft-heir-card{margin:.5rem 0;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(30,125,94,.4);background:rgba(0,0,0,.22);font-size:.78rem;line-height:1.45}
+.uft-heir-card h3{margin:0 0 .35rem;font-size:.88rem;color:#e8d5a3}
+.uft-heir-card .tag{display:inline-block;margin:.1rem .2rem .1rem 0;padding:.12rem .4rem;border-radius:999px;border:1px solid rgba(212,180,90,.3);font-size:.7rem}
+.uft-persist-pill{font-size:.72rem;opacity:.9;margin:.25rem 0}
+select.uft-filtered option.is-hide{display:none}
+
+</style>
+</head>
+<body>
+<nav class="clarity-room-nav" data-room="amana" aria-label="Clarity rooms">
+  <a href="/companion/" data-room-link="companion"><span class="crn-ico">🏠</span><span class="crn-label">Companion</span></a>
+  <a href="/daily/" data-room-link="yawm"><span class="crn-ico">🌅</span><span class="crn-label">Yawm</span></a>
+  <a href="/campus/" data-room-link="university"><span class="crn-ico">🎓</span><span class="crn-label">University</span></a>
+  <a href="/amana/" data-room-link="amana" class="is-here" aria-current="page"><span class="crn-ico">🔐</span><span class="crn-label">Amānah</span></a>
+  <p class="crn-seal">Educational only · not a fatwa</p>
+</nav>
+
+<main class="wrap">
+  <nav class="subnav" aria-label="Amānah sections">
+    <a href="/amana/">Home</a>
+    <a href="/amana/dayn/">Dayn</a>
+    <a href="/amana/heirs/">Heirs</a>
+    <a href="/amana/tree/" class="is-here" aria-current="page">Family tree</a>
+    <a href="/amana/fiqh/">Farāʾiḍ</a>
+    <a href="/amana/wasiyyah/">Wasiyyah</a>
+  </nav>
+
+  <header class="banner">
+    <p class="k">Bayt al-Amānah · centre of the trust flow</p>
+    <h1>Family tree · pedigree hub</h1>
+    <p class="ar" lang="ar" dir="rtl">لِّلرِّجَالِ نَصِيبٌ مِّمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ وَلِلنِّسَاءِ نَصِيبٌ</p>
+    <p class="en">Men and women have a determined share of what parents and near relatives leave.
+      — Qurʾān 4:7 · <a href="https://quran.com/4/7" target="_blank" rel="noopener noreferrer">Quran.com</a>
+      · <a href="https://quran.com/4/11" target="_blank" rel="noopener noreferrer">4:11</a>–
+      <a href="https://quran.com/4/12" target="_blank" rel="noopener noreferrer">4:12</a>
+    </p>
+    <div class="flow">
+      <a href="/amana/dayn/">1 · Dayn</a><span>→</span>
+      <a class="is-centre" href="/amana/tree/">2 · Tree (hub)</a><span>→</span>
+      <a href="/amana/heirs/">3 · Heirs letter</a><span>→</span>
+      <a href="/amana/fiqh/">4 · Farāʾiḍ</a><span>→</span>
+      <a href="/amana/wasiyyah/">5 · Wasiyyah</a>
+    </div>
+  </header>
+
+  <section class="card" id="uft-workspace" data-build-seal="AMANA-TREE-FARAID-GRAPH-20261225">
+    <p class="kicker">Pedigree viewport · pan · flip cards</p>
+    <h2>Drag to pan · zoom freely · tap a card to flip vitals</h2>
+    <p class="disc">Educational map only. Cards are 3D flash cards: front = name/role · back = living, age, phone, city, note from the registry.</p>
+    <div class="legend">
+      <span><i class="sw focus"></i> Focus</span>
+      <span><i class="sw pat"></i> Paternal</span>
+      <span><i class="sw mat"></i> Maternal</span>
+      <span>💚 living · 🖤 deceased · 🎂 age · tap card to flip</span>
+    </div>
+    <p class="pan-hint">Tip: at high zoom, drag inside the viewport (or two-finger scroll) to pan <strong>horizontally and vertically</strong>.</p>
+
+    <div class="chrome" aria-label="Viewport controls">
+      <span class="lab">Layout</span>
+      <button type="button" class="btn soft is-on" id="lay-h">Horizontal</button>
+      <button type="button" class="btn soft" id="lay-v">Vertical</button>
+      <span class="lab">Zoom</span>
+      <button type="button" class="btn soft" id="uft-zoom-out">−</button>
+      <button type="button" class="btn soft" id="uft-zoom-reset">100%</button>
+      <button type="button" class="btn soft" id="uft-zoom-in">+</button>
+      <span class="lab">Skin</span>
+      <button type="button" class="btn soft" data-skin="green">Garden</button>
+      <button type="button" class="btn soft" data-skin="night">Night</button>
+      <button type="button" class="btn soft" data-skin="parchment">Parchment</button>
+      <button type="button" class="btn soft" id="uft-paint">Paint</button>
+      <button type="button" class="btn" id="uft-save">Save</button>
+      <button type="button" class="btn soft" id="uft-center">Centre on focus</button>
+    </div>
+
+    <div class="viewport-shell">
+      <div class="viewport" id="uft-viewport" data-skin="green" aria-label="Pedigree workspace — drag to pan">
+        <div class="pedigree-world" id="uft-world">
+          <div class="pedigree layout-h" id="uft-pedigree"></div>
+        </div>
+      </div>
+    </div>
+    <p class="status" id="uft-status" role="status"></p>
+
+    <details class="io" open>
+      <summary>💾 Save · download · richest import sources</summary>
+      <p class="hint">JSON pack = tree + registry (age / living). Import CSV, legacy UFT, member cards, heirs, Farāʾiḍ outline.</p>
+      <div class="row">
+        <button type="button" class="btn gold" id="uft-dl-json">Download JSON pack</button>
+        <button type="button" class="btn soft" id="uft-dl-csv">Download CSV</button>
+        <button type="button" class="btn soft" id="uft-dl-png">Snapshot PNG</button>
+        <label class="btn soft" style="display:inline-block;cursor:pointer;margin:0">Upload JSON
+          <input type="file" id="uft-upload-json" accept="application/json,.json" hidden/></label>
+        <label class="btn soft" style="display:inline-block;cursor:pointer;margin:0">Upload CSV
+          <input type="file" id="uft-upload-csv" accept=".csv,text/csv" hidden/></label>
+      </div>
+      <div class="import-grid">
+        <button type="button" class="btn soft" id="imp-legacy">Import legacy UFT key</button>
+        <button type="button" class="btn soft" id="imp-cards">Import member cards key</button>
+        <button type="button" class="btn soft" id="imp-heirs">Import from Heirs outline</button>
+        <button type="button" class="btn soft" id="imp-fiqh">Import Farāʾiḍ outline</button>
+        <button type="button" class="btn soft" id="imp-all">★ Import all sources</button>
+        <button type="button" class="btn soft" id="uft-fresh">Start fresh tree</button>
+        <button type="button" class="btn soft" id="uft-clear">Clear all</button>
+      </div>
+      <p class="status" id="uft-io-status"></p>
+    </details>
+
+    <div class="row">
+      <button type="button" class="btn gold" id="uft-to-fiqh">Send outline → Farāʾiḍ + Heirs</button>
+      <a class="btn soft" href="/amana/fiqh/" style="text-decoration:none">Open Farāʾiḍ →</a>
+      <a class="btn soft" href="/amana/heirs/" style="text-decoration:none">Heirs letter →</a>
+      <a class="btn soft" href="/amana/dayn/" style="text-decoration:none">Dayn →</a>
+      <a class="btn soft" href="/amana/wasiyyah/" style="text-decoration:none">Wasiyyah →</a>
+    </div>
+  </section>
+
+  <section class="card" id="uft-edit">
+    <p class="kicker">Quick edit · core relations</p>
+    <h2>Focus &amp; near kin</h2>
+    <div class="grid2">
+      <div><label for="uft-self">You (focus)</label><input id="uft-self"/></div>
+      <div><label for="uft-spouse">Spouse</label><input id="uft-spouse"/></div>
+      <div><label for="uft-father">Father</label><input id="uft-father"/></div>
+      <div><label for="uft-mother">Mother</label><input id="uft-mother"/></div>
+      <div><label for="uft-pgf">Paternal grandfather</label><input id="uft-pgf"/></div>
+      <div><label for="uft-pgm">Paternal grandmother</label><input id="uft-pgm"/></div>
+      <div><label for="uft-mgf">Maternal grandfather</label><input id="uft-mgf"/></div>
+      <div><label for="uft-mgm">Maternal grandmother</label><input id="uft-mgm"/></div>
+    </div>
+    <label for="uft-siblings">Siblings</label>
+    <textarea id="uft-siblings" rows="2"></textarea>
+    <label for="uft-children">Children</label>
+    <textarea id="uft-children" rows="2"></textarea>
+    <label for="uft-grandchildren">Grandchildren</label>
+    <textarea id="uft-grandchildren" rows="2"></textarea>
+  </section>
+
+  <section class="card registry" id="uft-registry">
+    <p class="kicker">Member registry · filters · vitals for flip backs</p>
+    <h2>Unique people · age · living · contacts</h2>
+    <p class="disc">Flip-card backs read living, age, phone, city, note from here.</p>
+    <div class="grid3">
+      <div><label for="reg-name">Name</label><input id="reg-name"/></div>
+      <div><label for="reg-role">Role</label><input id="reg-role"/></div>
+      <div>
+        <label for="reg-living">Living status</label>
+        <select id="reg-living">
+          <option value="living">Living</option>
+          <option value="deceased">Deceased</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </div>
+      <div><label for="reg-age">Age or year</label><input id="reg-age"/></div>
+      <div><label for="reg-phone">Phone</label><input id="reg-phone"/></div>
+      <div><label for="reg-city">City</label><input id="reg-city"/></div>
+    </div>
+    <label for="reg-note">Note</label>
+    <input id="reg-note"/>
+    <div class="row">
+      <button type="button" class="btn" id="reg-save">＋ Save member</button>
+      <button type="button" class="btn soft" id="reg-pull">Pull names from tree</button>
+    </div>
+    <div class="filters">
+      <input id="flt-q" type="search" placeholder="Search…"/>
+      <select id="flt-role"><option value="">All roles</option></select>
+      <select id="flt-living">
+        <option value="">All</option>
+        <option value="living">Living</option>
+        <option value="deceased">Deceased</option>
+        <option value="unknown">Unknown</option>
+      </select>
+      <button type="button" class="btn soft" id="flt-clear">Reset filters</button>
+    </div>
+    <div id="reg-table-host" style="margin-top:.55rem;overflow:auto"></div>
+  </section>
+
+  <p class="foot"><a href="/amana/">Amānah home</a> · educational only — not a fatwa</p>
+</main>
+<script src="/amana/assets/amana-tree-flip-v1.js?v=20261224T4" defer></script>
+<script src="/amana/assets/amana-tree-viewport-fortify-v4.js?v=20261225F4" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
