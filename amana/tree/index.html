@@ -123,86 +123,38 @@ details.io summary{cursor:pointer;font-weight:700;color:#f6e7b2;font-size:.86rem
 .import-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.4rem;margin:.4rem 0}
 .pan-hint{font-size:.72rem;opacity:.8;margin:.2rem 0 .35rem}
 </style>
+
 <style id="uft-vp-fortify-css">
 
-/* Viewport fortify · scale must expand scroll metrics */
-#uft-viewport.uft-vp-fortified {
-  overflow: auto !important;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x pan-y;
-  overscroll-behavior: contain;
+#uft-viewport.uft-vp-fortified{overflow:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain}
+#uft-world.uft-world-fortified{transform-origin:0 0!important;display:inline-block!important}
+#uft-pedigree .flip{touch-action:manipulation;position:relative}
+/* Delete lives on BACK face only — no accidental front-tap delete */
+#uft-pedigree .flip .card-del{
+  position:absolute;bottom:6px;right:6px;z-index:6;
+  min-width:4.2rem;height:1.55rem;padding:0 .45rem;border-radius:999px;
+  border:1px solid rgba(200,80,80,.55);background:rgba(80,20,20,.85);
+  color:#f8d0d0;font-size:.68rem;font-weight:700;cursor:pointer;
+  display:none;align-items:center;justify-content:center;gap:.2rem;
 }
-#uft-world.uft-world-fortified {
-  transform-origin: 0 0 !important;
-  display: inline-block !important;
-  will-change: transform;
-}
-/* spacer keeps scrollWidth/Height in sync with visual scale */
-#uft-scale-spacer {
-  pointer-events: none;
-  position: relative;
-  width: 1px;
-  height: 1px;
-}
-#uft-pedigree .flip {
-  /* prevent mobile browser zoom hijack on double-tap */
-  touch-action: manipulation;
-}
-.uft-dir-panel {
-  margin: 0.75rem 0;
-  padding: 0.95rem 1rem;
-  border-radius: 14px;
-  border: 1px solid rgba(212,180,90,0.3);
-  background: rgba(15,76,58,0.16);
-}
-.uft-dir-panel h2 {
-  margin: 0 0 0.3rem;
-  font-size: 1.05rem;
-  color: #e8d5a3;
-  font-family: Georgia, serif;
-}
-.uft-dir-panel .kicker {
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #c9a227;
-  margin: 0 0 0.2rem;
-}
-.uft-dir-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.45rem;
-}
-@media (max-width: 560px) {
-  .uft-dir-grid { grid-template-columns: 1fr; }
-}
-.uft-search-wrap { position: relative; }
-.uft-search-res {
-  display: none;
-  position: absolute;
-  z-index: 30;
-  left: 0; right: 0; top: 100%;
-  max-height: 10rem;
-  overflow: auto;
-  background: #0c1c16;
-  border: 1px solid rgba(212,180,90,0.35);
-  border-radius: 8px;
-}
-.uft-search-res button {
-  display: block; width: 100%; text-align: left;
-  background: transparent; border: 0; color: inherit;
-  padding: 0.4rem 0.55rem; cursor: pointer; font-size: 0.78rem;
-}
-.uft-search-res button:hover { background: rgba(30,125,94,0.35); }
-.uft-chips {
-  display: flex; flex-wrap: wrap; gap: 0.3rem;
-  max-height: 8rem; overflow: auto; margin: 0.4rem 0;
-}
-.uft-chip {
-  font-size: 0.7rem; padding: 0.2rem 0.45rem; border-radius: 999px;
-  border: 1px solid rgba(212,180,90,0.28); background: rgba(0,0,0,0.22);
-  cursor: pointer; color: inherit;
-}
+#uft-pedigree .flip.is-flipped .card-del{display:inline-flex}
+#uft-pedigree .flip .card-del:hover{background:rgba(140,30,30,.95)}
+.uft-tutorial{margin:.35rem 0 .85rem;padding:.55rem .75rem;border-radius:12px;border:1px solid rgba(212,180,90,.28);background:rgba(0,0,0,.18)}
+.uft-tutorial summary{cursor:pointer;font-weight:700;color:#f6e7b2}
+.uft-tutorial ol{font-size:.82rem;line-height:1.5;margin:.4rem 0 0;padding-left:1.2rem}
+.uft-dir-panel{margin:.75rem 0;padding:1rem;border-radius:14px;border:1px solid rgba(212,180,90,.4);background:linear-gradient(165deg,rgba(15,76,58,.28),rgba(0,0,0,.2));box-shadow:0 0 0 1px rgba(212,180,90,.12)}
+.uft-dir-panel h2{margin:0 0 .3rem;font-size:1.08rem;color:#e8d5a3;font-family:Georgia,serif}
+.uft-dir-panel .kicker{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#c9a227;margin:0 0 .25rem}
+.uft-dir-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+@media(max-width:560px){.uft-dir-grid{grid-template-columns:1fr}}
+.uft-search-wrap{position:relative}
+.uft-search-res{display:none;position:absolute;z-index:40;left:0;right:0;top:100%;max-height:10rem;overflow:auto;background:#0c1c16;border:1px solid rgba(212,180,90,.35);border-radius:8px}
+.uft-search-res button{display:block;width:100%;text-align:left;background:transparent;border:0;color:inherit;padding:.4rem .55rem;cursor:pointer;font-size:.78rem}
+.uft-search-res button:hover{background:rgba(30,125,94,.35)}
+.uft-chips{display:flex;flex-wrap:wrap;gap:.3rem;max-height:9rem;overflow:auto;margin:.4rem 0}
+.uft-chip{font-size:.7rem;padding:.2rem .45rem;border-radius:999px;border:1px solid rgba(212,180,90,.28);background:rgba(0,0,0,.22);cursor:pointer;color:inherit}
+.uft-auto-bar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0;padding:.55rem .65rem;border-radius:12px;border:1px solid rgba(212,180,90,.35);background:rgba(212,180,90,.08)}
+.uft-persist-pill{font-size:.72rem;opacity:.9;margin:.25rem 0}
 
 </style>
 </head>
@@ -243,7 +195,7 @@ details.io summary{cursor:pointer;font-weight:700;color:#f6e7b2;font-size:.86rem
     </div>
   </header>
 
-  <section class="card" id="uft-workspace" data-build-seal="AMANA-TREE-PERSIST-20261225">
+  <section class="card" id="uft-workspace" data-build-seal="AMANA-TREE-AUTO-20261225">
     <p class="kicker">Pedigree viewport · pan · flip cards</p>
     <h2>Drag to pan · zoom freely · tap a card to flip vitals</h2>
     <p class="disc">Educational map only. Cards are 3D flash cards: front = name/role · back = living, age, phone, city, note from the registry.</p>
@@ -377,7 +329,8 @@ details.io summary{cursor:pointer;font-weight:700;color:#f6e7b2;font-size:.86rem
   <p class="foot"><a href="/amana/">Amānah home</a> · educational only — not a fatwa</p>
 </main>
 <script src="/amana/assets/amana-tree-flip-v1.js?v=20261224T4" defer></script>
-<script src="/amana/assets/amana-tree-viewport-fortify-v2.js?v=20261225P2" defer></script>
+<script src="/amana/assets/amana-tree-viewport-fortify-v3.js?v=20261225A3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
