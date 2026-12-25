@@ -1,4 +1,4 @@
-# Amānah NAV CONTRACT
+# Amānah NAV CONTRACT · HK 20261224
 
 | Door | URL |
 |------|-----|
@@ -10,10 +10,6 @@
 | Farāʾiḍ | `/amana/fiqh/` |
 | Wasiyyah | `/amana/wasiyyah/` |
 
-Five-room chrome: Companion · Yawm · University · Amānah · Craft
-
-Seal: **Five rooms · educational only · not a fatwa**
-
----
-
-*Phase 0–1 pack*
+Chrome: **one** room nav · **one** `amana-subnav` (chrome JS dedupes).
+Living-centre secondary rails: suppressed.
+Seal: Five rooms · educational only · not a fatwa
