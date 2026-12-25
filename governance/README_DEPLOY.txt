@@ -1,14 +1,9 @@
-Bismillāh · AMANA-TREE-FIQH-FINAL-20261225 · GREEN
+Bismillāh · HK6 + Chart preview
 
-Deploy (overwrite):
+Deploy:
   amana/tree/index.html
-  amana/fiqh/index.html
-  amana/assets/amana-tree-flip-v1.js
-  amana/assets/amana-tree-viewport-fortify-v4.js
-  amana/assets/amana-fiqh-case-classifier-v1.js
-  amana/assets/amana-faraid-calculator-v3.js
-  amana/assets/amana-uft-fiqh-bridge-v1.js
+  amana/assets/amana-tree-housekeep-v6.js
 
-Smoke tree: layout persist, auto-build, directory search, flip, remove on back only.
-Smoke fiqh: case classifier flags + calculator.
-Educational only — not a fatwa.
+After Clear: tap 💧 Hydrate registry (pulls names from slots/cards into registry).
+Then Auto-build all · Chart panel shows hourglass SVG.
+Vitals member list should no longer be empty when tree has people.
