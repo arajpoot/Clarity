@@ -1,4 +1,4 @@
-/*! amana-security-baseline-v1 · 20261225AMANA-R4R6
+/*! amana-security-baseline-v1 · 20261225AMANA-F0F6
  * Visibility/pagehide lock · ClarityVaultGate · DeskGate · sealed dayn boot helper
  * Educational only — not a fatwa · not legal advice
  */
