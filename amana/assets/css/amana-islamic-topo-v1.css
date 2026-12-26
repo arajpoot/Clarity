@@ -1,14 +1,19 @@
-/* 20261225AMANA-TOPO-WIDE1 · Amānah Islamic topography + viewport width · GOV-TOPO-CHROME-1 */
+/* 20261225AMANA-GOLD1 · green fortress + gold accents */
 :root {
   --amana-gold: #e8d5a3;
   --amana-gold-bright: #f6e7b2;
+  --amana-gold-deep: #b8922a;
   --amana-gold-dim: #c9a227;
+  --amana-gold-line: rgba(212, 180, 90, 0.55);
+  --amana-gold-glow: rgba(212, 180, 90, 0.18);
   --amana-ink: #e8f0ea;
   --amana-muted: #c5d0c9;
   --amana-bg: #071410;
   --amana-bg-deep: #050c0a;
+  --amana-green: #1e7d5e;
+  --amana-green-deep: #0f2a22;
   --amana-plaque: linear-gradient(165deg, rgba(11,26,18,.98), rgba(5,12,9,.99));
-  --amana-border: rgba(201,162,39,.5);
+  --amana-border: rgba(201,162,39,.55);
   --amana-max: min(72rem, 100%);
   --amana-gutter: clamp(0.75rem, 2.5vw, 1.75rem);
 }
@@ -23,56 +28,36 @@ html, body {
   overflow-x: hidden;
   font-family: Georgia, "Times New Roman", serif !important;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(30,80,60,.25), transparent 55%),
+    radial-gradient(ellipse at 50% -10%, var(--amana-gold-glow), transparent 42%),
+    radial-gradient(ellipse at 50% 0%, rgba(30,80,60,.28), transparent 55%),
     var(--amana-bg) !important;
   color: var(--amana-ink) !important;
 }
 
-/* ---- Viewport shell: sections breathe full width ---- */
-body > nav.clarity-room-nav,
+/* Gold hairline under room nav */
 .clarity-room-nav {
   width: 100% !important;
-  max-width: 100% !important;
+  border-bottom: 1px solid var(--amana-gold-line) !important;
+  box-shadow: 0 1px 0 rgba(246, 231, 178, 0.08);
+}
+.clarity-room-nav a.is-here,
+.clarity-room-nav a[aria-current="page"] {
+  color: var(--amana-gold-bright) !important;
+  box-shadow: inset 0 -2px 0 var(--amana-gold-dim);
+}
+.clarity-room-nav .crn-seal {
+  color: var(--amana-gold-dim) !important;
 }
 
-main,
-.amana-main,
-.am-main,
-.am-shell,
-.am-chamber,
-.am-gate,
-.amana-desk-root,
-[data-amana-surface],
-.amana-page {
+main, .amana-main, .am-main, .am-shell, .am-chamber, .am-gate,
+.amana-desk-root, [data-amana-surface], .amana-page {
   width: 100% !important;
   max-width: 100% !important;
 }
 
-/* Content rails: wide but readable */
-.amana-rail,
-.amana-chamber-map,
-.amana-page-seal,
-.amana-disc-box,
-.amana-desk-hero-banner,
-.am-banner,
-.am-card,
-.am-plaque,
-.cs-plaque,
-.glass-plaque,
-.amana-map-grid,
-.fard-row,
-.yawm-tools {
-  width: auto !important;
-  max-width: var(--amana-max) !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
-/* Force common narrow max-widths open */
-.amana-desk-hero-banner,
-.amana-chamber-map,
-.amana-page-seal,
-.amana-disc-box {
+.amana-rail, .amana-chamber-map, .amana-page-seal, .amana-disc-box,
+.amana-desk-hero-banner, .am-banner, .am-card, .am-plaque,
+.cs-plaque, .glass-plaque {
   max-width: var(--amana-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
@@ -80,11 +65,8 @@ main,
   padding-right: var(--amana-gutter) !important;
 }
 
-/* Generic section/article widening inside chambers */
 body[data-clarity-room="amana"] section,
-body[data-clarity-room="amana"] article,
 html[data-clarity-room="amana"] section,
-html[data-clarity-room="amana"] article,
 html[data-amana-chamber] section,
 html[data-amana-chamber] article {
   max-width: var(--amana-max) !important;
@@ -94,31 +76,20 @@ html[data-amana-chamber] article {
   padding-right: var(--amana-gutter);
 }
 
-/* Full-bleed work surfaces (tree / registry) */
-.uft-workspace,
-.amana-uft-workspace,
-.tree-viewport,
-.am-tree-viewport,
-[data-tree-viewport],
-.registry-shell {
+.uft-workspace, .amana-uft-workspace, .tree-viewport, .am-tree-viewport,
+[data-tree-viewport], .registry-shell {
   width: 100% !important;
   max-width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
   padding-left: var(--amana-gutter) !important;
   padding-right: var(--amana-gutter) !important;
 }
 
-/* ---- Typography chrome ---- */
 h1, h2, h3, h4,
-.amana-map-title,
-.amana-desk-hero-banner h1,
-.am-title,
-.am-heading {
+.amana-map-title, .amana-desk-hero-banner h1, .am-title, .am-heading {
   font-family: "Cormorant Garamond", Georgia, serif !important;
   color: var(--amana-gold-bright) !important;
   font-weight: 600 !important;
-  letter-spacing: 0.01em;
+  text-shadow: 0 0 24px rgba(212, 180, 90, 0.15);
 }
 
 p, li, label, input, textarea, button, .am-note, .amana-map-note {
@@ -130,7 +101,7 @@ p, li, label, input, textarea, button, .am-note, .amana-map-note {
   color: #f3e6c0;
 }
 
-/* ---- Plaque topography ---- */
+/* Plaques: green body + gold rim + soft gold wash */
 .amana-chamber-map,
 .amana-disc-box,
 .amana-page-seal,
@@ -141,8 +112,13 @@ p, li, label, input, textarea, button, .am-note, .amana-map-note {
 .amana-desk-hero-banner {
   border-radius: 18px !important;
   border: 1.5px solid var(--amana-border) !important;
-  background: var(--amana-plaque) !important;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 12px 40px rgba(0,0,0,.35);
+  background:
+    linear-gradient(180deg, rgba(212,180,90,0.07), transparent 40%),
+    var(--amana-plaque) !important;
+  box-shadow:
+    0 0 0 1px rgba(184, 146, 42, 0.2),
+    0 0 32px rgba(212, 180, 90, 0.06),
+    0 12px 40px rgba(0,0,0,.35);
 }
 
 .amana-chamber-map {
@@ -150,13 +126,24 @@ p, li, label, input, textarea, button, .am-note, .amana-map-note {
   margin-bottom: 1.35rem !important;
   padding-top: 1.15rem !important;
   padding-bottom: 1.25rem !important;
+  position: relative;
+}
+.amana-chamber-map::before {
+  content: "";
+  display: block;
+  height: 2px;
+  margin: 0 0 0.85rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--amana-gold-dim), var(--amana-gold-bright), var(--amana-gold-dim), transparent);
 }
 
 .amana-map-title {
   margin: 0 0 0.4rem !important;
   font-size: clamp(1.15rem, 2.2vw, 1.45rem) !important;
 }
-
+.amana-map-surprise {
+  color: var(--amana-gold-dim) !important;
+}
 .amana-map-note {
   margin: 0 0 0.9rem !important;
   font-size: 0.88rem !important;
@@ -169,7 +156,6 @@ p, li, label, input, textarea, button, .am-note, .amana-map-note {
   grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)) !important;
   gap: 0.65rem !important;
   max-width: 100% !important;
-  padding: 0 !important;
 }
 
 .amana-map-door {
@@ -180,12 +166,13 @@ p, li, label, input, textarea, button, .am-note, .amana-map-note {
   color: inherit !important;
   padding: 0.85rem 0.9rem !important;
   border-radius: 16px !important;
-  border: 1px solid rgba(201,162,39,.38) !important;
+  border: 1px solid rgba(201,162,39,.42) !important;
   background:
-    radial-gradient(ellipse at 20% 0%, rgba(201,162,39,.12), transparent 55%),
-    rgba(0,0,0,.28) !important;
+    radial-gradient(ellipse at 20% 0%, rgba(201,162,39,.16), transparent 55%),
+    linear-gradient(160deg, rgba(30,125,94,.12), rgba(0,0,0,.28)) !important;
   min-height: 5rem !important;
-  transition: border-color .15s ease, background .15s ease;
+  box-shadow: inset 0 1px 0 rgba(246,231,178,.12);
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
 }
 .amana-map-door strong {
   color: var(--amana-gold-bright) !important;
@@ -194,30 +181,23 @@ p, li, label, input, textarea, button, .am-note, .amana-map-note {
 }
 .amana-map-door span {
   font-size: 0.78rem !important;
-  opacity: 0.9 !important;
-  line-height: 1.35 !important;
   color: var(--amana-muted) !important;
+  line-height: 1.35 !important;
 }
 .amana-map-door:hover {
-  border-color: rgba(201,162,39,.75) !important;
-  background: rgba(30,125,94,.2) !important;
+  border-color: rgba(246, 231, 178, 0.75) !important;
+  background: rgba(30,125,94,.22) !important;
+  box-shadow: 0 0 0 1px rgba(212,180,90,.25), inset 0 1px 0 rgba(246,231,178,.2);
 }
 
-/* Gold pills / chips / buttons */
-button,
-.am-btn,
-.caf-chip,
-.amana-map-door,
-input[type="submit"] {
-  border-radius: 999px;
-}
-button.primary,
-.am-btn-primary,
-.caf-btn.caf-primary {
-  background: linear-gradient(135deg, rgba(201,162,39,.38), rgba(201,162,39,.12)) !important;
-  border: 1px solid rgba(201,162,39,.7) !important;
+button.primary, .am-btn-primary, .caf-btn.caf-primary,
+.amana-desk-hero-banner a.cta {
+  background: linear-gradient(135deg, rgba(201,162,39,.42), rgba(30,125,94,.2)) !important;
+  border: 1px solid rgba(201,162,39,.75) !important;
   color: #fff8e7 !important;
+  border-radius: 999px !important;
   font-family: Georgia, serif !important;
+  box-shadow: 0 0 20px rgba(212,180,90,.12);
 }
 
 .amana-disc-box {
@@ -227,6 +207,7 @@ button.primary,
   font-size: 0.86rem !important;
   line-height: 1.5 !important;
   color: var(--amana-muted) !important;
+  border-color: var(--amana-gold-line) !important;
 }
 .amana-disc-box strong { color: var(--amana-gold-bright) !important; }
 
@@ -237,15 +218,19 @@ button.primary,
   font-size: 0.82rem !important;
   text-align: center !important;
   color: #b8c4bc !important;
+  border-color: rgba(201,162,39,.35) !important;
 }
 .amana-page-seal strong { color: var(--amana-gold) !important; }
 
-/* Hero banner: wide */
 .amana-desk-hero-banner {
   min-height: clamp(140px, 22vw, 220px) !important;
   margin-top: 0.5rem !important;
   margin-bottom: 0.85rem !important;
-  overflow: hidden !important;
+  border-color: rgba(212,180,90,.55) !important;
+  box-shadow:
+    0 0 0 1px rgba(184,146,42,.25),
+    0 0 40px rgba(212,180,90,.08),
+    0 12px 40px rgba(0,0,0,.35) !important;
 }
 .amana-desk-hero-banner .hero-inner {
   padding: clamp(0.85rem, 2.5vw, 1.5rem) !important;
@@ -256,8 +241,14 @@ button.primary,
 .amana-desk-hero-banner .ayah {
   font-size: clamp(1rem, 2.2vw, 1.25rem) !important;
 }
+.amana-desk-hero-banner .ayah-ref a {
+  color: var(--amana-gold-dim) !important;
+}
 
-/* Override legacy 40rem / 42rem clamps */
+/* Links */
+a { color: var(--amana-gold); }
+a:hover { color: var(--amana-gold-bright); }
+
 [style*="max-width:40rem"],
 [style*="max-width: 40rem"],
 [style*="max-width:42rem"],
@@ -266,12 +257,8 @@ button.primary,
 }
 
 @media (max-width: 560px) {
-  .amana-map-grid {
-    grid-template-columns: 1fr 1fr !important;
-  }
+  .amana-map-grid { grid-template-columns: 1fr 1fr !important; }
 }
 @media (max-width: 380px) {
-  .amana-map-grid {
-    grid-template-columns: 1fr !important;
-  }
+  .amana-map-grid { grid-template-columns: 1fr !important; }
 }
