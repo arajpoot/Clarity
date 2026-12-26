@@ -112,3 +112,35 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })(window);
+
+
+/* R3 desk gate helper · 20261225AMANA-R3 */
+(function(w){
+  "use strict";
+  w.ClarityAmanaDeskGate = {
+    unlocked: function(){
+      try {
+        if (w.ClarityAmanaEngine && w.ClarityAmanaEngine.isUnlocked) return !!w.ClarityAmanaEngine.isUnlocked();
+      } catch(e){}
+      try { return sessionStorage.getItem("clarity_amana_session_unlocked_v1")==="1"; } catch(e2){ return false; }
+    },
+    paintHint: function(){
+      if (!/\/amana\/?$/.test(location.pathname||"")) return;
+      if (this.unlocked()) return;
+      if (document.getElementById("amana-r3-unlock-hint")) return;
+      var main = document.querySelector("main") || document.body;
+      var d = document.createElement("aside");
+      d.id = "amana-r3-unlock-hint";
+      d.setAttribute("data-gov-section","AMANA-R3-HINT");
+      d.style.cssText = "max-width:min(72rem,100%);margin:0.75rem auto;padding:0.85rem 1rem;border-radius:14px;border:1px solid rgba(212,180,90,.45);background:rgba(0,0,0,.25);color:#d5e0d8;font-family:Georgia,serif;font-size:0.88rem;line-height:1.45";
+      d.innerHTML = '<strong style="color:#f6e7b2">Chamber tools</strong> stay locked until you unlock at the gate. Educational only — not a fatwa. <a href="/amana/unlock/" style="color:#e8d5a3">Open unlock</a>';
+      if (main.firstChild) main.insertBefore(d, main.firstChild);
+      else main.appendChild(d);
+    }
+  };
+  function bootHint(){
+    try { w.ClarityAmanaDeskGate.paintHint(); } catch(e){}
+  }
+  if (document.readyState==="loading") document.addEventListener("DOMContentLoaded", bootHint);
+  else bootHint();
+})(window);
