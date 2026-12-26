@@ -1,62 +1,277 @@
-/* 20261225AMANA-P0P7 · Amānah Islamic topography · GOV-TOPO-CHROME-1 scoped */
+/* 20261225AMANA-TOPO-WIDE1 · Amānah Islamic topography + viewport width · GOV-TOPO-CHROME-1 */
 :root {
   --amana-gold: #e8d5a3;
+  --amana-gold-bright: #f6e7b2;
   --amana-gold-dim: #c9a227;
   --amana-ink: #e8f0ea;
-  --amana-muted: #d5e0d8;
+  --amana-muted: #c5d0c9;
   --amana-bg: #071410;
+  --amana-bg-deep: #050c0a;
   --amana-plaque: linear-gradient(165deg, rgba(11,26,18,.98), rgba(5,12,9,.99));
-  --amana-border: rgba(201,162,39,.48);
+  --amana-border: rgba(201,162,39,.5);
+  --amana-max: min(72rem, 100%);
+  --amana-gutter: clamp(0.75rem, 2.5vw, 1.75rem);
 }
+
+*, *::before, *::after { box-sizing: border-box; }
+
 html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden;
   font-family: Georgia, "Times New Roman", serif !important;
-  background: var(--amana-bg);
-  color: var(--amana-ink);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(30,80,60,.25), transparent 55%),
+    var(--amana-bg) !important;
+  color: var(--amana-ink) !important;
 }
-h1, h2, h3, .amana-map-title, .amana-desk-hero-banner h1 {
-  font-family: "Cormorant Garamond", Georgia, serif !important;
-  color: var(--amana-gold) !important;
-  font-weight: 600;
+
+/* ---- Viewport shell: sections breathe full width ---- */
+body > nav.clarity-room-nav,
+.clarity-room-nav {
+  width: 100% !important;
+  max-width: 100% !important;
 }
-[lang="ar"], .arabic, .ayah {
-  font-family: Amiri, "Noto Naskh Arabic", serif !important;
+
+main,
+.amana-main,
+.am-main,
+.am-shell,
+.am-chamber,
+.am-gate,
+.amana-desk-root,
+[data-amana-surface],
+.amana-page {
+  width: 100% !important;
+  max-width: 100% !important;
 }
-.amana-chamber-map {
-  max-width: 42rem;
-  margin: 0.75rem auto 1.25rem;
-  padding: 1rem 1.05rem 1.15rem;
-  border-radius: 18px;
-  border: 1.5px solid var(--amana-border);
-  background: var(--amana-plaque);
-  box-sizing: border-box;
+
+/* Content rails: wide but readable */
+.amana-rail,
+.amana-chamber-map,
+.amana-page-seal,
+.amana-disc-box,
+.amana-desk-hero-banner,
+.am-banner,
+.am-card,
+.am-plaque,
+.cs-plaque,
+.glass-plaque,
+.amana-map-grid,
+.fard-row,
+.yawm-tools {
+  width: auto !important;
+  max-width: var(--amana-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
-.amana-map-title { margin: 0 0 0.35rem; font-size: 1.2rem; }
-.amana-map-note { margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--amana-muted); line-height: 1.45; }
-.amana-map-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-  gap: 0.55rem;
-}
-.amana-map-door {
-  display: flex; flex-direction: column; gap: 0.2rem;
-  text-decoration: none; color: inherit;
-  padding: 0.65rem 0.7rem; border-radius: 14px;
-  border: 1px solid rgba(201,162,39,.35);
-  background: rgba(0,0,0,.22);
-  min-height: 4.2rem;
-}
-.amana-map-door strong { color: var(--amana-gold); font-family: "Cormorant Garamond", Georgia, serif; font-size: 0.98rem; }
-.amana-map-door span { font-size: 0.72rem; opacity: 0.88; line-height: 1.3; }
-.amana-map-door:hover { border-color: rgba(201,162,39,.7); background: rgba(30,125,94,.18); }
-.amana-page-seal {
-  max-width: 42rem; margin: 1.25rem auto 2rem; padding: 0.75rem 1rem;
-  border-radius: 14px; border: 1px solid rgba(201,162,39,.28);
-  background: rgba(0,0,0,.18); font-size: 0.78rem; line-height: 1.45;
-  color: #b8c4bc; text-align: center;
-}
-.amana-page-seal strong { color: var(--amana-gold); }
+
+/* Force common narrow max-widths open */
+.amana-desk-hero-banner,
+.amana-chamber-map,
+.amana-page-seal,
 .amana-disc-box {
-  max-width: 42rem; margin: 0.5rem auto 0.75rem; padding: 0.65rem 0.85rem;
-  border-radius: 12px; border: 1px solid rgba(201,162,39,.3);
-  background: rgba(0,0,0,.2); font-size: 0.8rem; line-height: 1.45; color: #d5e0d8;
+  max-width: var(--amana-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--amana-gutter) !important;
+  padding-right: var(--amana-gutter) !important;
+}
+
+/* Generic section/article widening inside chambers */
+body[data-clarity-room="amana"] section,
+body[data-clarity-room="amana"] article,
+html[data-clarity-room="amana"] section,
+html[data-clarity-room="amana"] article,
+html[data-amana-chamber] section,
+html[data-amana-chamber] article {
+  max-width: var(--amana-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--amana-gutter);
+  padding-right: var(--amana-gutter);
+}
+
+/* Full-bleed work surfaces (tree / registry) */
+.uft-workspace,
+.amana-uft-workspace,
+.tree-viewport,
+.am-tree-viewport,
+[data-tree-viewport],
+.registry-shell {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: var(--amana-gutter) !important;
+  padding-right: var(--amana-gutter) !important;
+}
+
+/* ---- Typography chrome ---- */
+h1, h2, h3, h4,
+.amana-map-title,
+.amana-desk-hero-banner h1,
+.am-title,
+.am-heading {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  color: var(--amana-gold-bright) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+}
+
+p, li, label, input, textarea, button, .am-note, .amana-map-note {
+  font-family: Georgia, "Times New Roman", serif !important;
+}
+
+[lang="ar"], .arabic, .ayah, .ar-line, .bismillah {
+  font-family: Amiri, "Noto Naskh Arabic", serif !important;
+  color: #f3e6c0;
+}
+
+/* ---- Plaque topography ---- */
+.amana-chamber-map,
+.amana-disc-box,
+.amana-page-seal,
+.am-card,
+.am-plaque,
+.cs-plaque,
+.glass-plaque,
+.amana-desk-hero-banner {
+  border-radius: 18px !important;
+  border: 1.5px solid var(--amana-border) !important;
+  background: var(--amana-plaque) !important;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 12px 40px rgba(0,0,0,.35);
+}
+
+.amana-chamber-map {
+  margin-top: 0.85rem !important;
+  margin-bottom: 1.35rem !important;
+  padding-top: 1.15rem !important;
+  padding-bottom: 1.25rem !important;
+}
+
+.amana-map-title {
+  margin: 0 0 0.4rem !important;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem) !important;
+}
+
+.amana-map-note {
+  margin: 0 0 0.9rem !important;
+  font-size: 0.88rem !important;
+  color: var(--amana-muted) !important;
+  line-height: 1.5 !important;
+}
+
+.amana-map-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)) !important;
+  gap: 0.65rem !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.amana-map-door {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.25rem !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  padding: 0.85rem 0.9rem !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(201,162,39,.38) !important;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(201,162,39,.12), transparent 55%),
+    rgba(0,0,0,.28) !important;
+  min-height: 5rem !important;
+  transition: border-color .15s ease, background .15s ease;
+}
+.amana-map-door strong {
+  color: var(--amana-gold-bright) !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 1.05rem !important;
+}
+.amana-map-door span {
+  font-size: 0.78rem !important;
+  opacity: 0.9 !important;
+  line-height: 1.35 !important;
+  color: var(--amana-muted) !important;
+}
+.amana-map-door:hover {
+  border-color: rgba(201,162,39,.75) !important;
+  background: rgba(30,125,94,.2) !important;
+}
+
+/* Gold pills / chips / buttons */
+button,
+.am-btn,
+.caf-chip,
+.amana-map-door,
+input[type="submit"] {
+  border-radius: 999px;
+}
+button.primary,
+.am-btn-primary,
+.caf-btn.caf-primary {
+  background: linear-gradient(135deg, rgba(201,162,39,.38), rgba(201,162,39,.12)) !important;
+  border: 1px solid rgba(201,162,39,.7) !important;
+  color: #fff8e7 !important;
+  font-family: Georgia, serif !important;
+}
+
+.amana-disc-box {
+  margin-top: 0.65rem !important;
+  margin-bottom: 0.85rem !important;
+  padding: 0.85rem 1rem !important;
+  font-size: 0.86rem !important;
+  line-height: 1.5 !important;
+  color: var(--amana-muted) !important;
+}
+.amana-disc-box strong { color: var(--amana-gold-bright) !important; }
+
+.amana-page-seal {
+  margin-top: 1.5rem !important;
+  margin-bottom: 2.25rem !important;
+  padding: 0.9rem 1.1rem !important;
+  font-size: 0.82rem !important;
+  text-align: center !important;
+  color: #b8c4bc !important;
+}
+.amana-page-seal strong { color: var(--amana-gold) !important; }
+
+/* Hero banner: wide */
+.amana-desk-hero-banner {
+  min-height: clamp(140px, 22vw, 220px) !important;
+  margin-top: 0.5rem !important;
+  margin-bottom: 0.85rem !important;
+  overflow: hidden !important;
+}
+.amana-desk-hero-banner .hero-inner {
+  padding: clamp(0.85rem, 2.5vw, 1.5rem) !important;
+}
+.amana-desk-hero-banner h1 {
+  font-size: clamp(1.25rem, 3vw, 1.75rem) !important;
+}
+.amana-desk-hero-banner .ayah {
+  font-size: clamp(1rem, 2.2vw, 1.25rem) !important;
+}
+
+/* Override legacy 40rem / 42rem clamps */
+[style*="max-width:40rem"],
+[style*="max-width: 40rem"],
+[style*="max-width:42rem"],
+[style*="max-width: 42rem"] {
+  max-width: var(--amana-max) !important;
+}
+
+@media (max-width: 560px) {
+  .amana-map-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+@media (max-width: 380px) {
+  .amana-map-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
