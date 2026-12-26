@@ -50,3 +50,9 @@ Redirects only: `/amana/desk/`, `/amana/welcome/` → `/amana/`.
 ## Thanks · transparency
 
 Sources for farāʾiḍ literacy and classical outlines are educational summaries. Mistakes remain ours. Prefer a local teacher and qualified counsel.
+
+
+## NurOS v3 · 20261225AMANA-FINAL-HARMONY
+- Room nav + chamber doors use `/assets/css/nuros-icons-v3.css`
+- Chrome harmonize: `amana/assets/css/amana-chrome-harmonize-v1.css`
+- Icons: vault, companion, today, campus, callig, shield, scroll, hands, legacy, quran, tree, seed
