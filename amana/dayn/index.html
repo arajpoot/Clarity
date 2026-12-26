@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-clarity-room="amana" data-gov-build="AMANA-FINAL-HARMONY-20261225" data-nuros="v3" data-invocation-key="Bismillāh" data-clarity-room="amana" data-amana-chamber="dayn">
+<html lang="en" data-theme="dark" data-clarity-room="amana" data-gov-build="AMANA-R0-R2-GREEN-20261225" data-nuros="v3" data-invocation-key="Bismillāh" data-clarity-room="amana" data-amana-chamber="dayn">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261102M5"/>
 <script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261102M5" defer></script>
 <script src="/amana/assets/clarity-amana-engine-v1.js?v=20261102M5"></script>
+<script src="/amana/assets/amana-security-baseline-v1.js?v=20261225AMANA-R0R2"></script>
 <script src="/amana/assets/amana-engine-unlock-patch-v1.js?v=20261102F2"></script>
 <link rel="stylesheet" href="/amana/assets/css/am-critical-v1.css?v=20261102M5"/>
 <link rel="stylesheet" href="/amana/assets/css/am-banner-v1.css?v=20261102M5"/>
@@ -92,11 +93,22 @@
 </main>
 <script src="/amana/assets/amana-fortify-boot-gate-v2.js?v=20261102F2" defer></script>
 <script src="/amana/assets/amana-export-desk-v1.js?v=20261102M5" defer></script>
-<script>
+<script data-gov-section="AMANA-R2-SEALED-BOOT">
 (function(){
   function trySealed(){
     try {
-      if (window.ClarityAmanaEngine && window.ClarityAmanaEngine.isUnlocked() && window.ClarityLoadAmanaSealed) {
+      var unlocked = false;
+      if (window.ClarityAmanaEngine && typeof window.ClarityAmanaEngine.isUnlocked === "function") {
+        unlocked = !!window.ClarityAmanaEngine.isUnlocked();
+      } else {
+        try { unlocked = sessionStorage.getItem("clarity_amana_session_unlocked_v1") === "1"; } catch(e) {}
+      }
+      if (!unlocked) return;
+      if (typeof window.ClarityAmanaTrySealed === "function") {
+        window.ClarityAmanaTrySealed();
+        return;
+      }
+      if (typeof window.ClarityLoadAmanaSealed === "function") {
         window.ClarityLoadAmanaSealed();
       }
     } catch(e) {}
@@ -105,6 +117,11 @@
   else window.addEventListener("load", function(){ setTimeout(trySealed, 100); });
   document.addEventListener("clarity-amana-unlock-change", function(ev){
     if (ev.detail && ev.detail.unlocked) setTimeout(trySealed, 50);
+  });
+  document.addEventListener("clarity-amana-sealed-ready", function(){
+    try {
+      if (window.ClarityDaynLedgerBoot) window.ClarityDaynLedgerBoot();
+    } catch(e) {}
   });
 })();
 </script>
