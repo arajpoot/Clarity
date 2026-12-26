@@ -56,3 +56,9 @@ Sources for farāʾiḍ literacy and classical outlines are educational summarie
 - Room nav + chamber doors use `/assets/css/nuros-icons-v3.css`
 - Chrome harmonize: `amana/assets/css/amana-chrome-harmonize-v1.css`
 - Icons: vault, companion, today, campus, callig, shield, scroll, hands, legacy, quran, tree, seed
+
+
+## R0–R2 · 20261225AMANA-R0R2
+- LOAD_MAP includes sealed dayn chain + archive candidates
+- Security baseline: visibility/pagehide lock · ClarityVaultGate
+- Dayn loads sealed ledger-v3 only when unlocked
