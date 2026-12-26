@@ -1,5 +1,5 @@
-/*! amana-security-baseline-v1 · 20261225AMANA-R0R2
- * Visibility lock · VaultGate for dayn · sealed load only when unlocked
+/*! amana-security-baseline-v1 · 20261225AMANA-R4R6
+ * Visibility/pagehide lock · ClarityVaultGate · DeskGate · sealed dayn boot helper
  * Educational only — not a fatwa · not legal advice
  */
 (function (w) {
@@ -15,11 +15,9 @@
     try { return sessionStorage.getItem("clarity_amana_session_unlocked_v1") === "1"; } catch (e2) { return false; }
   }
 
-  /* ClarityVaultGate — dayn ledger asks this before painting vault UI */
   w.ClarityVaultGate = w.ClarityVaultGate || {
     allowDaynVault: function () { return unlocked(); },
     allowDaynLanding: function () {
-      /* landing form on dayn chamber only when unlocked */
       return unlocked() && /\/amana\/dayn\/?/.test(location.pathname || "");
     },
     allowSealed: function () { return unlocked(); }
@@ -41,19 +39,13 @@
     } catch (e4) {}
   }
 
-  /* R1: lock when tab hidden (shared-device residual) */
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden" && unlocked()) {
-      lockNow();
-    }
+    if (document.visibilityState === "hidden" && unlocked()) lockNow();
   });
-
-  /* pagehide for mobile Safari */
   w.addEventListener("pagehide", function () {
     if (unlocked()) lockNow();
   }, { capture: true });
 
-  /* Ensure sealed load helper exists even if fortify order is late */
   if (typeof w.ClarityLoadAmanaSealed !== "function") {
     w.ClarityLoadAmanaSealed = function () {
       if (!unlocked()) return Promise.resolve("locked");
@@ -69,12 +61,9 @@
         chain = chain.then(function () {
           return new Promise(function (resolve) {
             var name = src.split("/").pop();
-            if (document.querySelector('script[src*="' + name + '"]')) {
-              resolve(src);
-              return;
-            }
+            if (document.querySelector('script[src*="' + name + '"]')) { resolve(src); return; }
             var s = document.createElement("script");
-            s.src = src + "?v=20261225AMANA-R0R2";
+            s.src = src + "?v=20261225AMANA-R4R6";
             s.async = false;
             s.onload = function () { resolve(src); };
             s.onerror = function () { resolve(src); };
@@ -83,9 +72,7 @@
         });
       });
       w.__AMANA_SEALED_LOADING__ = chain.then(function () {
-        try {
-          document.dispatchEvent(new CustomEvent("clarity-amana-sealed-ready"));
-        } catch (e) {}
+        try { document.dispatchEvent(new CustomEvent("clarity-amana-sealed-ready")); } catch (e) {}
         return "ready";
       });
       return w.__AMANA_SEALED_LOADING__;
@@ -95,52 +82,36 @@
   w.ClarityAmanaTrySealed = function () {
     if (!unlocked()) return;
     if (!/\/amana\/dayn\/?/.test(location.pathname || "")) return;
-    try {
-      if (typeof w.ClarityLoadAmanaSealed === "function") w.ClarityLoadAmanaSealed();
-    } catch (e) {}
+    try { if (typeof w.ClarityLoadAmanaSealed === "function") w.ClarityLoadAmanaSealed(); } catch (e) {}
   };
 
   document.addEventListener("clarity-amana-unlock-change", function (ev) {
-    if (ev.detail && ev.detail.unlocked) {
-      setTimeout(function () { w.ClarityAmanaTrySealed(); }, 60);
-    }
+    if (ev.detail && ev.detail.unlocked) setTimeout(function () { w.ClarityAmanaTrySealed(); }, 60);
   });
 
-  function boot() {
-    if (unlocked()) setTimeout(function () { w.ClarityAmanaTrySealed(); }, 120);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
-})(window);
-
-
-/* R3 desk gate helper · 20261225AMANA-R3 */
-(function(w){
-  "use strict";
+  /* R3 desk hint */
   w.ClarityAmanaDeskGate = {
-    unlocked: function(){
-      try {
-        if (w.ClarityAmanaEngine && w.ClarityAmanaEngine.isUnlocked) return !!w.ClarityAmanaEngine.isUnlocked();
-      } catch(e){}
-      try { return sessionStorage.getItem("clarity_amana_session_unlocked_v1")==="1"; } catch(e2){ return false; }
-    },
-    paintHint: function(){
-      if (!/\/amana\/?$/.test(location.pathname||"")) return;
-      if (this.unlocked()) return;
+    unlocked: unlocked,
+    paintHint: function () {
+      var path = location.pathname || "";
+      if (!/\/amana\/?$/.test(path) && path.indexOf("/amana/index") === -1) return;
+      if (unlocked()) return;
       if (document.getElementById("amana-r3-unlock-hint")) return;
       var main = document.querySelector("main") || document.body;
       var d = document.createElement("aside");
       d.id = "amana-r3-unlock-hint";
-      d.setAttribute("data-gov-section","AMANA-R3-HINT");
-      d.style.cssText = "max-width:min(72rem,100%);margin:0.75rem auto;padding:0.85rem 1rem;border-radius:14px;border:1px solid rgba(212,180,90,.45);background:rgba(0,0,0,.25);color:#d5e0d8;font-family:Georgia,serif;font-size:0.88rem;line-height:1.45";
+      d.setAttribute("data-gov-section", "AMANA-R3-HINT");
+      d.style.cssText = "max-width:min(72rem,100%);margin:0.75rem auto;padding:0.85rem 1rem;border-radius:14px;border:1px solid rgba(212,180,90,.45);background:rgba(0,0,0,.25);color:#d5e0d8;font-family:Georgia,serif;font-size:0.88rem;line-height:1.45;box-sizing:border-box";
       d.innerHTML = '<strong style="color:#f6e7b2">Chamber tools</strong> stay locked until you unlock at the gate. Educational only — not a fatwa. <a href="/amana/unlock/" style="color:#e8d5a3">Open unlock</a>';
       if (main.firstChild) main.insertBefore(d, main.firstChild);
       else main.appendChild(d);
     }
   };
-  function bootHint(){
-    try { w.ClarityAmanaDeskGate.paintHint(); } catch(e){}
+
+  function boot() {
+    if (unlocked()) setTimeout(function () { w.ClarityAmanaTrySealed(); }, 120);
+    try { w.ClarityAmanaDeskGate.paintHint(); } catch (e) {}
   }
-  if (document.readyState==="loading") document.addEventListener("DOMContentLoaded", bootHint);
-  else bootHint();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })(window);
