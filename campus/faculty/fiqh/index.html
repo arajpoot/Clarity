@@ -4,58 +4,40 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Fiqh · Faculty track · Clarity University</title>
-<meta name="description" content="Fiqh faculty track — educational path at Clarity University. Not a fatwa service."/>
-<link rel="stylesheet" href="/campus/lab/shared/lab-shell.css?v=20261226DE"/>
+<meta name="description" content="Fiqh faculty track — wired to Campus sequence. Educational only — not a fatwa."/>
+<link rel="stylesheet" href="/campus/lab/shared/lab-shell.css?v=20261226W"/>
 <style>
-.track-hero{
-  margin:0 0 1rem;padding:1rem 1.05rem 1.15rem;border-radius:16px;
-  border:1px solid var(--lab-line);
-  background:
-    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(212,180,90,0.12), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(30,125,94,0.18), transparent 50%),
-    linear-gradient(165deg, rgba(15,76,58,0.35), rgba(0,0,0,0.15));
-  position:relative;overflow:hidden;
-}
-.track-hero::before{
-  content:"";position:absolute;inset:0;opacity:0.07;pointer-events:none;
-  background-image:repeating-linear-gradient(60deg, transparent, transparent 12px, rgba(212,180,90,0.35) 12px, rgba(212,180,90,0.35) 13px),
-    repeating-linear-gradient(-60deg, transparent, transparent 12px, rgba(212,180,90,0.25) 12px, rgba(212,180,90,0.25) 13px);
-}
-.track-hero > *{position:relative}
-.track-ar{font-family:Amiri,"Scheherazade New",serif;font-size:1.65rem;color:var(--lab-gold);margin:0 0 .2rem}
+.track-hero{margin:0 0 1rem;padding:1rem 1.05rem 1.15rem;border-radius:16px;border:1px solid var(--lab-line);
+background:radial-gradient(ellipse 80% 60% at 100% 0%,rgba(212,180,90,.12),transparent 55%),
+radial-gradient(ellipse 50% 40% at 0% 100%,rgba(30,125,94,.18),transparent 50%),
+linear-gradient(165deg,rgba(15,76,58,.35),rgba(0,0,0,.15));position:relative;overflow:hidden}
+.track-hero::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+background-image:repeating-linear-gradient(60deg,transparent,transparent 12px,rgba(212,180,90,.35) 12px,rgba(212,180,90,.35) 13px),
+repeating-linear-gradient(-60deg,transparent,transparent 12px,rgba(212,180,90,.25) 12px,rgba(212,180,90,.25) 13px)}
+.track-hero>*{position:relative}
+.track-ar{font-family:Amiri,serif;font-size:1.65rem;color:var(--lab-gold);margin:0 0 .2rem}
 .track-hero h1{margin:0;font-size:1.35rem;color:var(--lab-gold)}
 .track-hero .lead{margin:.35rem 0 0;color:var(--lab-muted);font-size:.92rem}
-.track-verse{
-  margin:.75rem 0 0;padding:.65rem .75rem;border-radius:12px;
-  border:1px solid rgba(212,180,90,0.28);background:rgba(0,0,0,0.22);
-}
+.track-verse{margin:.75rem 0 0;padding:.65rem .75rem;border-radius:12px;border:1px solid rgba(212,180,90,.28);background:rgba(0,0,0,.22)}
 .track-verse .ar{font-family:Amiri,serif;font-size:1.15rem;line-height:1.9;direction:rtl;text-align:right;color:#f0e6c8}
 .track-verse .en{font-size:.78rem;color:var(--lab-muted);margin-top:.35rem}
 .track-rail{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1rem}
-.track-rail a{
-  font-size:.72rem;font-weight:700;padding:.28rem .55rem;border-radius:999px;
-  border:1px solid var(--lab-line);background:rgba(30,125,94,0.25);color:inherit;text-decoration:none;
-}
-.track-rail a[aria-current="page"]{border-color:var(--lab-gold);background:rgba(212,180,90,0.18)}
-.track-card{
-  margin:0 0 .85rem;padding:.85rem;border-radius:14px;
-  border:1px solid var(--lab-line);background:var(--lab-panel);
-}
+.track-rail a{font-size:.72rem;font-weight:700;padding:.28rem .55rem;border-radius:999px;border:1px solid var(--lab-line);background:rgba(30,125,94,.25);color:inherit;text-decoration:none}
+.track-rail a[aria-current="page"]{border-color:var(--lab-gold);background:rgba(212,180,90,.18)}
+.track-card{margin:0 0 .85rem;padding:.85rem;border-radius:14px;border:1px solid var(--lab-line);background:var(--lab-panel)}
 .track-card h2{margin:0 0 .45rem;font-size:1rem;color:var(--lab-gold)}
-.mod{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;
-  padding:.45rem 0;border-bottom:1px solid var(--lab-line)}
+.mod{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.45rem;padding:.55rem 0;border-bottom:1px solid var(--lab-line)}
 .mod:last-child{border-bottom:0}
-.mod code{color:var(--lab-gold);font-size:.72rem;margin-right:.35rem}
-.mod strong{font-size:.85rem;font-weight:600}
-.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:.28rem .6rem;border-radius:999px;
-  border:1px solid rgba(212,180,90,0.4);background:rgba(30,125,94,0.35);color:inherit;
-  text-decoration:none;cursor:pointer}
-.pill.deep{background:rgba(201,162,39,0.22)}
-.pill:disabled{opacity:.5}
+.mod.is-done{opacity:.92}
+.mod code{color:var(--lab-gold);font-size:.7rem;margin-right:.35rem}
+.mod strong{font-size:.88rem;font-weight:600;display:inline}
+.mod .aim{display:block;font-size:.75rem;color:var(--lab-muted);margin-top:.2rem;line-height:1.35}
+.mod-actions{display:flex;flex-wrap:wrap;gap:.3rem}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:.28rem .6rem;border-radius:999px;border:1px solid rgba(212,180,90,.4);background:rgba(30,125,94,.35);color:inherit;text-decoration:none;cursor:pointer}
+.pill.deep{background:rgba(201,162,39,.22)}
+.pill:disabled{opacity:.55;cursor:default}
 .track-note{font-size:.75rem;color:var(--lab-muted);margin:.5rem 0 0}
 .lab-main{max-width:42rem;margin:0 auto;padding:1rem 1.1rem 2.5rem}
-#track-toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);padding:.5rem .9rem;
-  border-radius:999px;background:rgba(30,125,94,0.95);color:#fff;font-size:.8rem;display:none;z-index:40}
 </style>
 </head>
 <body class="lab-surface" data-campus-page="faculty-track" data-track="fiqh">
@@ -90,7 +72,7 @@
 <main class="lab-main">
   <nav class="track-rail" aria-label="Faculty tracks"><a href="/campus/faculty/quran/">Qur’an</a><a href="/campus/faculty/tajweed/">Tajweed</a><a href="/campus/faculty/arabic/">Arabic</a><a href="/campus/faculty/fiqh/" aria-current="page">Fiqh</a><a href="/campus/faculty/seerah/">Sīrah</a><a href="/campus/faculty/aqidah/">ʿAqīdah & Akhlāq</a></nav>
 
-  <section class="track-hero" data-build-seal="CAMPUS-PHASE-D-ENRICH-20261226">
+  <section class="track-hero" data-build-seal="CAMPUS-PHASE-D-WIRE-20261226">
     <p class="track-ar">الفقه</p>
     <h1>Fiqh track</h1>
     <p class="lead">Daily ʿibādāt with evidence links — educational, not a fatwa desk.</p>
@@ -102,47 +84,30 @@
 
   <section class="track-card">
     <h2>How to walk this track</h2>
-    <ol style="margin:.3rem 0 .3rem 1.1rem;font-size:.88rem"><li>Practice desk modules</li><li>Craft quiz for retrieval</li><li>Confirm with local scholar for personal cases</li><li>Log completion on device only</li></ol>
-    <p class="track-note">Educational path only — not certification · not a fatwa · progress stays on this device.</p>
+    <ol style="margin:.3rem 0 .3rem 1.1rem;font-size:.88rem"><li>Study module on Practice desk</li><li>Retrieval via Craft quiz (optional)</li><li>Personal cases → local scholar</li><li>Mark complete on device</li></ol>
+    <p class="track-note">Open on desk loads the real sequence unit. Mark complete writes to the same progress bus as grading (CuSeq).</p>
   </section>
 
   <section class="track-card">
-    <h2>Modules</h2>
-    <ul style="list-style:none;margin:0;padding:0"><li class="mod"><div><code>practice.m5</code><strong>Ṭahārah & ṣalāh essentials</strong></div><button type="button" class="pill" data-mod="practice.m5" data-act="practiced">Mark practiced</button></li><li class="mod"><div><code>practice.m6</code><strong>Sawm · zakāh awareness</strong></div><button type="button" class="pill" data-mod="practice.m6" data-act="practiced">Mark practiced</button></li><li class="mod"><div><code>practice.m7</code><strong>Daily manners of worship</strong></div><button type="button" class="pill" data-mod="practice.m7" data-act="practiced">Mark practiced</button></li><li class="mod"><div><code>consistency.m2</code><strong>Habit stack for consistency</strong></div><button type="button" class="pill" data-mod="consistency.m2" data-act="practiced">Mark practiced</button></li></ul>
+    <h2>Modules · wired to sequence</h2>
+    <ul id="track-module-list" class="track-module-list" style="list-style:none;margin:0;padding:0"
+        data-modules='["practice.m5", "practice.m6", "practice.m7", "consistency.m2"]'></ul>
+    <p class="track-note">Titles load from curriculum catalog when available. Progress key: cu_uni_seq_v1.</p>
   </section>
 
   <section class="track-card">
     <h2>Practice doors</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:.35rem"><a class="pill" href="/campus/desk/practice/">Desk</a> <a class="pill" href="/campus/lab/">Lab</a> <a class="pill deep" href="/craft/quiz/">Craft deep</a> <a class="pill" href="/campus/faculty/">Faculty hub</a> <a class="pill" href="/campus/grading/">Progress</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:.35rem"><a class="pill" href="/campus/desk/practice/">Desk hub</a> <a class="pill" href="/campus/lab/">Lab</a> <a class="pill deep" href="/craft/quiz/">Craft deep</a> <a class="pill" href="/campus/faculty/">Faculty hub</a> <a class="pill" href="/campus/grading/">Progress</a></div>
   </section>
 
-  <p class="track-note">Educational only — not a fatwa · not living scholars · not a grade of īmān. Surface · Phase D enrich.</p>
+  <p class="track-note">Educational only — not a fatwa · not living scholars · not a grade of īmān.</p>
 </main>
-<div id="track-toast" role="status"></div>
 
-<script defer src="/campus/lab/shared/lab-theme.js?v=20261226DE"></script>
-<script defer src="/campus/assets/js/cu-campus-kernel-v1.js?v=20261226DE"></script>
-<script>
-(function(){
-  function toast(msg){
-    var el=document.getElementById("track-toast");
-    if(!el) return;
-    el.textContent=msg; el.style.display="block";
-    setTimeout(function(){ el.style.display="none"; }, 1800);
-  }
-  document.addEventListener("click", function(e){
-    var btn=e.target && e.target.closest && e.target.closest('button[data-act="practiced"]');
-    if(!btn) return;
-    var id=btn.getAttribute("data-mod");
-    try {
-      if(window.ClarityCampusKernel && ClarityCampusKernel.record)
-        ClarityCampusKernel.record("practiced", id, { completion:false });
-    } catch(err) {}
-    btn.textContent="✓ Logged";
-    btn.disabled=true;
-    toast("Practiced · local only · " + id);
-  });
-})();
-</script>
+<script defer src="/campus/lab/shared/lab-theme.js?v=20261226W"></script>
+<script defer src="/campus/assets/js/cu-seq-modules-v1.js?v=20261226W"></script>
+<script defer src="/campus/assets/js/cu-seq-progress-v1.js?v=20261226W"></script>
+<script defer src="/campus/assets/js/cu-campus-kernel-v1.js?v=20261226W"></script>
+<script defer src="/campus/assets/js/cu-campus-space-v1.js?v=20261226W"></script>
+<script defer src="/campus/assets/js/cu-faculty-track-wire-v1.js?v=20261226W"></script>
 </body>
 </html>
