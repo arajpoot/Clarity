@@ -1,0 +1,82 @@
+/*! Campus landing final — write unfold + chrome order. Educational only — not a fatwa. */
+#cu-write-clarity {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  margin: 1.25rem 0 1rem;
+  padding: 0 clamp(0.75rem, 2.5vw, 1.35rem);
+  position: relative;
+  z-index: 6;
+}
+#cu-write-clarity .cuw-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 16px;
+  border: 1.5px solid rgba(201, 162, 39, 0.55);
+  background: linear-gradient(165deg, rgba(11, 26, 18, 0.98), rgba(5, 12, 9, 0.99));
+  padding: 1rem 1.05rem;
+}
+#cu-write-clarity .cuw-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+#cu-write-clarity .cuw-toggle {
+  flex-shrink: 0;
+  cursor: pointer;
+  pointer-events: auto !important;
+  z-index: 7;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.5);
+  background: #0d4f3c;
+  color: #f6e7b2;
+  padding: 0.35rem 0.9rem;
+  font-family: Georgia, serif;
+}
+/* CRITICAL: prior land-hk forced display:block on [hidden] — override */
+#cu-write-clarity #cuw-body[hidden],
+#cu-write-clarity .cuw-body[hidden] {
+  display: none !important;
+}
+#cu-write-clarity #cuw-body:not([hidden]),
+#cu-write-clarity .cuw-body:not([hidden]) {
+  display: block !important;
+  margin-top: 0.75rem;
+}
+#cu-write-clarity .cuw-input {
+  display: block;
+  width: 100%;
+  min-height: 7.5rem;
+  box-sizing: border-box;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  background: rgba(0, 0, 0, 0.28);
+  color: inherit;
+  font-family: Georgia, serif;
+}
+#cu-write-clarity .cuw-send {
+  background: linear-gradient(135deg, #0d4f3c, #0a3d2f);
+  color: #f6e7b2;
+  border: 1px solid #c9a227;
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  cursor: pointer;
+  font-family: Georgia, serif;
+}
+/* Banner first */
+#cu-banner, header.cu-banner {
+  order: -20;
+}
+html[data-campus-page="admit"] body {
+  display: flex;
+  flex-direction: column;
+}
+#cu-command-strip {
+  position: static !important;
+  order: 50;
+}
+#cu-write-clarity { order: 40; }
+footer, .cu-footer, #cu-niyyah-footer { order: 60; }
