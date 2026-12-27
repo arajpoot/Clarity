@@ -2,7 +2,7 @@
  * Phase A: curriculum module schema + local xAPI-lite LRS + vault bridge.
  * ADDITIVE only — does not remove existing engines, chrome, or content.
  * Educational only — not a fatwa, not accreditation.
- * Governance: GOV-20261219-MASTER · invoke Bismillāh
+ * Governance: GOV-20261226-MASTER · invoke Bismillāh
  */
 (function (w, d) {
   "use strict";
