@@ -1,0 +1,270 @@
+/*! Campus D8 Chrome Harmony — header/footer order, full viewport, dedupe rails.
+   Islamic topography · educational only — not a fatwa. */
+:root {
+  --cu-hk-max: 100%;
+  --cu-hk-pad: clamp(0.75rem, 2.5vw, 1.35rem);
+  --cu-hk-gold: #c9a227;
+  --cu-hk-green: #0d4f3c;
+  --cu-hk-green-deep: #0a3d2f;
+  --cu-hk-ink: #e8f0ea;
+  --cu-hk-muted: #b8c4bc;
+  --cu-hk-plaque: #12261c;
+  --cu-hk-radius: 14px;
+  --cu-hk-font-head: "Cormorant Garamond", Georgia, serif;
+  --cu-hk-font-body: Georgia, "Times New Roman", serif;
+  --cu-hk-font-ar: Amiri, "Times New Roman", serif;
+}
+
+html[data-campus-hk="D8"] body {
+  margin: 0;
+  font-family: var(--cu-hk-font-body);
+  background: #0b1a12;
+  color: var(--cu-hk-ink);
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+html[data-theme="light"][data-campus-hk="D8"] body {
+  background: #f7f3eb;
+  color: #1a2a22;
+}
+
+/* Hide legacy command strip if JS relocates; style when docked */
+.cu-command-strip,
+#cu-command-strip {
+  position: static !important;
+  top: auto !important;
+  z-index: 5;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 0 0 var(--cu-hk-radius) var(--cu-hk-radius);
+  margin: 0;
+}
+
+/* === TOP BANNER: single row rooms + settings === */
+html[data-campus-hk="D8"] .cu-banner,
+html[data-campus-hk="D8"] .lab-banner,
+html[data-campus-hk="D8"] header.cu-banner,
+html[data-campus-hk="D8"] [data-cu-banner] {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem var(--cu-hk-pad);
+  background: linear-gradient(180deg, var(--cu-hk-green) 0%, var(--cu-hk-green-deep) 100%);
+  border-bottom: 2px solid var(--cu-hk-gold);
+  color: #f6e7b2;
+}
+html[data-campus-hk="D8"] .cu-banner a,
+html[data-campus-hk="D8"] .lab-banner a {
+  color: #f6e7b2;
+}
+
+/* Room nav: one horizontal rail inside banner */
+html[data-campus-hk="D8"] .clarity-room-nav,
+html[data-campus-hk="D8"] nav.clarity-room-nav,
+html[data-campus-hk="D8"] #clarity-room-nav {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  position: static !important;
+}
+html[data-campus-hk="D8"] .clarity-room-nav a {
+  font-size: 0.78rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 231, 178, 0.35);
+  text-decoration: none;
+  white-space: nowrap;
+}
+html[data-campus-hk="D8"] .clarity-room-nav a[aria-current="page"],
+html[data-campus-hk="D8"] .clarity-room-nav a.is-active {
+  background: rgba(246, 231, 178, 0.18);
+  border-color: var(--cu-hk-gold);
+}
+
+/* Theme pills stay on same banner row */
+html[data-campus-hk="D8"] .cu-banner-actions,
+html[data-campus-hk="D8"] .lab-banner-actions {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* Dedupe: hide second room-nav clones outside banner */
+html[data-campus-hk="D8"] body > .clarity-room-nav:not(.cu-banner .clarity-room-nav),
+html[data-campus-hk="D8"] footer .clarity-room-nav,
+html[data-campus-hk="D8"] .cu-footer-rooms.cu-hk-dup,
+html[data-campus-hk="D8"] [data-cu-hk-dup="1"] {
+  display: none !important;
+}
+
+/* === HERO === */
+html[data-campus-hk="D8"] .cu-hero,
+html[data-campus-hk="D8"] [data-cu-hero] {
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0.75rem 0;
+  padding: 1.25rem var(--cu-hk-pad);
+  border-radius: var(--cu-hk-radius);
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  background: linear-gradient(165deg, #12261c, #0d1f16);
+  text-align: center;
+}
+html[data-theme="light"][data-campus-hk="D8"] .cu-hero {
+  background: linear-gradient(165deg, #fffcf5, #f5efe0);
+  color: #1a2a22;
+}
+html[data-campus-hk="D8"] .cu-hero h1 {
+  font-family: var(--cu-hk-font-head);
+  color: var(--cu-hk-gold);
+  margin: 0.2rem 0 0.4rem;
+}
+
+/* === CAMPUS PATH RAIL (Map Desk Lab…) === */
+html[data-campus-hk="D8"] .cu-path-rail,
+html[data-campus-hk="D8"] .lab-pills,
+html[data-campus-hk="D8"] .stage-nav,
+html[data-campus-hk="D8"] nav[aria-label="Campus"],
+html[data-campus-hk="D8"] [data-cu-path-rail] {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem var(--cu-hk-pad);
+  margin: 0 0 0.75rem;
+  background: rgba(13, 79, 60, 0.35);
+  border-top: 1px solid rgba(201, 162, 39, 0.25);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.25);
+}
+html[data-campus-hk="D8"] .cu-path-rail a,
+html[data-campus-hk="D8"] .lab-pills a,
+html[data-campus-hk="D8"] .stage-nav a,
+html[data-campus-hk="D8"] nav[aria-label="Campus"] a {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  text-decoration: none;
+  color: #f6e7b2;
+  background: rgba(18, 38, 28, 0.6);
+}
+html[data-theme="light"][data-campus-hk="D8"] .cu-path-rail a,
+html[data-theme="light"][data-campus-hk="D8"] .lab-pills a {
+  color: #0d4f3c;
+  background: #fff;
+}
+
+/* === FULL VIEWPORT CONTENT === */
+html[data-campus-hk="D8"] main,
+html[data-campus-hk="D8"] .cu-page,
+html[data-campus-hk="D8"] .campus-main,
+html[data-campus-hk="D8"] #campus-root,
+html[data-campus-hk="D8"] .cu-content-shell {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  padding-left: var(--cu-hk-pad);
+  padding-right: var(--cu-hk-pad);
+  margin-left: 0;
+  margin-right: 0;
+}
+html[data-campus-hk="D8"] .cu-plaque,
+html[data-campus-hk="D8"] .study-loop,
+html[data-campus-hk="D8"] [data-cu-study-loop],
+html[data-campus-hk="D8"] .cu-review-theater,
+html[data-campus-hk="D8"] #cu-review-theater {
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 1px solid rgba(201, 162, 39, 0.5);
+  border-radius: var(--cu-hk-radius);
+  background: var(--cu-hk-plaque);
+  padding: 1rem var(--cu-hk-pad);
+  margin: 0.85rem 0;
+}
+
+/* Docked loop strip under path / before footer content */
+html[data-campus-hk="D8"] #cu-hk-loop-dock .cu-command-strip {
+  border-radius: var(--cu-hk-radius);
+  margin: 0.5rem 0;
+}
+
+/* Write to Clarity block */
+html[data-campus-hk="D8"] [data-cu-write],
+html[data-campus-hk="D8"] .cu-write-card {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.85rem 0;
+  padding: 0.9rem var(--cu-hk-pad);
+  border-radius: var(--cu-hk-radius);
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  background: linear-gradient(120deg, #0d3d32, #12261c);
+}
+
+/* === FOOTER harmony === */
+html[data-campus-hk="D8"] footer,
+html[data-campus-hk="D8"] .cu-footer,
+html[data-campus-hk="D8"] [data-cu-footer] {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 1.5rem;
+  padding: 1.25rem var(--cu-hk-pad) 2rem;
+  border-top: 2px solid var(--cu-hk-gold);
+  background: linear-gradient(0deg, #07140e, #0b1a12);
+  text-align: center;
+  color: var(--cu-hk-muted);
+  font-size: 0.88rem;
+}
+html[data-campus-hk="D8"] footer .bismillah,
+html[data-campus-hk="D8"] footer .cu-footer-ar {
+  font-family: var(--cu-hk-font-ar);
+  color: var(--cu-hk-gold);
+  font-size: 1.15rem;
+}
+/* Single compact room row in footer (if not dup-hidden) */
+html[data-campus-hk="D8"] footer .cu-footer-rooms:not(.cu-hk-dup) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0.75rem 0;
+}
+html[data-campus-hk="D8"] footer .cu-footer-rooms a {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  color: #f6e7b2;
+  text-decoration: none;
+}
+
+/* Hide lab-topstrip legacy if banner present */
+html[data-campus-hk="D8"] .lab-topstrip {
+  display: none !important;
+}
+
+/* Mobile: stack banner brand then rails cleanly */
+@media (max-width: 720px) {
+  html[data-campus-hk="D8"] .cu-banner,
+  html[data-campus-hk="D8"] .lab-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html[data-campus-hk="D8"] .cu-banner-actions {
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+}
