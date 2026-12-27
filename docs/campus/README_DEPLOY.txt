@@ -1,0 +1,9 @@
+campus/assets/js/cu-campus-module-enrich-v1.js
+campus/assets/js/cu-campus-amal-bridge-v1.js
+campus/lab/quiz/index.html
+campus/desk/seeker/index.html
+campus/desk/practice/index.html
+campus/desk/consistency/index.html
+campus/desk/transmission/index.html
+campus/grading/index.html
+campus/lab/index.html
