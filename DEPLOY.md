@@ -1,24 +1,29 @@
-# 20261227-SEO-CONTRACT
+# 20261227-SEO-PAGES
 
-## Deploy
+## Root SEO single pages (deploy each folder to site root)
 ```
-assets/js/clarity-seo-website-v1.js
-assets/js/PORT_SEO_SNIPPET.html   ← add script tag to Port </head>
-docs/seo/index.html
-docs/seo/AUDIT.html
-docs/privacy/index.html
-docs/rooms/index.html
-docs/sources/index.html
-docs/start/index.html
+about/index.html
+adhkar/index.html
+charter/index.html
+debts-and-trusts/index.html
+dua-for-the-deceased/index.html
+hajj-checklist/index.html
+islamic-inheritance-calculator/index.html
+islamic-will/index.html
+janazah-prayer/index.html
+prepare-for-death/index.html
+sadaqah-jariyah/index.html
+wasiyyah/index.html
+what-benefits-the-deceased/index.html
+library/index.html
 sitemap.xml
-robots.txt
-docs/governance/snapshots/SEO_CONTRACT_AUDIT.json
 ```
 
-## Port (required for Google search box)
-In root `index.html` `<head>`, add:
-```html
-<script src="/assets/js/clarity-seo-website-v1.js?v=SEO-SEARCHBOX-GREEN-20261227" defer></script>
-```
+## Contract work done
+- Present-day room links (Port · Companion · Yawm · University · Amānah · Craft)
+- /docs/governance/ + /docs/seo/ + Charter
+- companion/?tab=* → /companion/tabs/*/
+- not a fatwa stamp
+- sitemap updated
 
 Educational only — not a fatwa.
