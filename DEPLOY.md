@@ -1,29 +1,29 @@
-# 20261227-SEO-PAGES
+# Full deploy package — no code editing needed
 
-## Root SEO single pages (deploy each folder to site root)
-```
-about/index.html
-adhkar/index.html
-charter/index.html
-debts-and-trusts/index.html
-dua-for-the-deceased/index.html
-hajj-checklist/index.html
-islamic-inheritance-calculator/index.html
-islamic-will/index.html
-janazah-prayer/index.html
-prepare-for-death/index.html
-sadaqah-jariyah/index.html
-wasiyyah/index.html
-what-benefits-the-deceased/index.html
-library/index.html
-sitemap.xml
-```
+**SCHEMA-FULL-DEPLOY-GREEN-20261227**
 
-## Contract work done
-- Present-day room links (Port · Companion · Yawm · University · Amānah · Craft)
-- /docs/governance/ + /docs/seo/ + Charter
-- companion/?tab=* → /companion/tabs/*/
-- not a fatwa stamp
-- sitemap updated
+## What to upload (GitHub / host)
 
-Educational only — not a fatwa.
+Upload **keeping the same folder names**:
+
+| This package file/folder | Upload to |
+|--------------------------|-----------|
+| `index.html` | **Site root** (replaces Port homepage) |
+| `assets/js/` | **Root** `assets/js/` (create folder if missing) |
+| `docs/seo/index.html` | `docs/seo/index.html` |
+| `about/index.html` | `about/index.html` |
+| `islamic-will/index.html` | `islamic-will/` … (same for each guide folder) |
+| `charter/index.html` | `charter/index.html` |
+| `library/index.html` | `library/index.html` |
+| `sitemap.xml` | Site root |
+| `robots.txt` | Site root |
+
+### Educational guide folders included
+about, islamic-will, wasiyyah, janazah-prayer, prepare-for-death, debts-and-trusts, sadaqah-jariyah, what-benefits-the-deceased, dua-for-the-deceased, hajj-checklist, adhkar, islamic-inheritance-calculator
+
+## After upload
+1. Visit https://clarity-dawah.fyi/ (hard refresh)
+2. Visit https://clarity-dawah.fyi/docs/seo/?q=charter
+3. Optional: Google Rich Results Test on the homepage
+
+Educational only — **not a fatwa**.
