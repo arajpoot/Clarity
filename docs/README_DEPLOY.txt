@@ -1,0 +1,11 @@
+campus/assets/js/cu-campus-page-ui-v1.js
+campus/desk/index.html
+campus/desk/seeker/index.html
+campus/desk/practice/index.html
+campus/desk/consistency/index.html
+campus/desk/transmission/index.html
+campus/desk/foundation/index.html
+campus/desk/pillars/index.html
+campus/lab/index.html
+campus/lab/recite/index.html
+campus/journey/index.html
