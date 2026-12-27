@@ -1,108 +1,135 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="system" data-gov-build="CHARTER-WELCOME-GREEN-20261227" data-invocation-key="Bismillāh" data-clarity-room="port">
+<html lang="en" data-theme="system" data-gov-build="CHARTER-OATH-GUIDE-GREEN-20261227" data-invocation-key="Bismillāh">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Charter · Clarity</title>
 <link rel="canonical" href="https://clarity-dawah.fyi/charter/"/>
-<meta name="description" content="Clarity Charter — educational limits, welcome for seekers. Not a fatwa. Not a degree."/>
-<meta name="theme-color" content="#0a1210"/>
-<meta name="robots" content="index,follow"/>
+<meta name="description" content="Clarity Charter — seeker intention, Qurʾān and Sunnah guidance, educational limits. Not a fatwa."/>
+<meta name="theme-color" content="#0a2e24"/>
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Georgia&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&display=swap");
 :root {
-  --bg: #0a1210; --panel: #0f1c16; --line: rgba(201,162,39,.42);
+  --bg: #070f0c; --panel: rgba(12, 28, 20, 0.92); --line: rgba(201,162,39,.48);
   --gold: #c9a227; --text: #e8f0ea; --muted: #a8b8ae; --green: #0d4f3c;
 }
 html[data-theme="light"] {
-  --bg: #f4f1e8; --panel: #fffcf5; --line: rgba(30,80,60,.22);
+  --bg: #f3efe4; --panel: #fffcf5; --line: rgba(30,80,60,.22);
   --gold: #8a6a20; --text: #1a221c; --muted: #5a6a60; --green: #1e7d5e;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; font-family: Georgia, "Times New Roman", serif;
-  background: var(--bg); color: var(--text); line-height: 1.55;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(201,162,39,.12), transparent 45%),
+    radial-gradient(ellipse at 100% 40%, rgba(13,79,60,.25), transparent 40%),
+    var(--bg);
+  color: var(--text); line-height: 1.55; min-height: 100vh;
 }
 a { color: var(--gold); }
+
+/* Reflective banner — single rooms row, no second strip */
 .cu-banner {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: .5rem; padding: .55rem clamp(.75rem,2.5vw,1.35rem);
-  background: linear-gradient(180deg,#0d4f3c,#0a3d2f); border-bottom: 2px solid var(--gold);
+  gap: .55rem; padding: .65rem clamp(.75rem, 2.5vw, 1.35rem);
+  background:
+    linear-gradient(135deg, rgba(201,162,39,.18) 0%, transparent 42%),
+    linear-gradient(180deg, #0f3d30 0%, #0a2e24 48%, #081f18 100%);
+  border-bottom: 2px solid var(--gold);
+  box-shadow: inset 0 1px 0 rgba(255,248,220,.12), 0 8px 24px rgba(0,0,0,.35);
   color: #f6e7b2; width: 100%;
+  backdrop-filter: blur(6px);
 }
 .cu-banner a { color: #f6e7b2; text-decoration: none; }
 .cu-brand { display: flex; gap: .55rem; align-items: center; }
 .cu-brand-mark {
-  width: 2rem; height: 2rem; border-radius: 50%; background: #0a3d2f;
-  border: 1px solid var(--gold); display: grid; place-items: center; font-weight: 700;
+  width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #1a6b52, #0a3d2f);
+  border: 1px solid var(--gold); display: grid; place-items: center;
+  font-weight: 700; box-shadow: 0 0 12px rgba(201,162,39,.25);
 }
-.cu-brand small { display: block; font-size: .65rem; opacity: .85; }
-.cu-brand strong { font-family: "Cormorant Garamond", Georgia, serif; color: #f6e7b2; }
-.cu-banner-actions { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
-.cu-banner-actions a, .cu-theme-pill {
-  border: 1px solid rgba(201,162,39,.45); border-radius: 999px;
-  padding: .28rem .65rem; font-size: .78rem; background: rgba(0,0,0,.2); color: #f6e7b2;
-  cursor: pointer; font-family: Georgia, serif;
+.cu-brand small { display: block; font-size: .62rem; opacity: .88; letter-spacing: .04em; }
+.cu-brand strong { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.05rem; color: #f6e7b2; }
+.room-pills {
+  display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; justify-content: center;
+  flex: 1 1 auto;
 }
-.cu-path-rail {
-  display: flex; flex-wrap: wrap; gap: .35rem;
-  padding: .55rem clamp(.75rem,2.5vw,1.35rem);
-  border-bottom: 1px solid var(--line); width: 100%;
+.room-pills a {
+  border: 1px solid rgba(201,162,39,.4); border-radius: 999px;
+  padding: .32rem .72rem; font-size: .78rem;
+  background: rgba(0,0,0,.22); color: #f6e7b2 !important;
+  transition: border-color .15s, background .15s;
 }
-.cu-path-rail a {
-  text-decoration: none; color: inherit; border: 1px solid var(--line);
-  border-radius: 999px; padding: .25rem .7rem; font-size: .82rem;
+.room-pills a:hover, .room-pills a[aria-current="page"] {
+  border-color: var(--gold); background: rgba(201,162,39,.22); color: #fff8e7 !important;
 }
-.cu-path-rail a[aria-current="page"] {
-  background: rgba(13,79,60,.45); border-color: var(--gold); color: #f6e7b2;
+.cu-banner-actions { display: flex; flex-wrap: wrap; gap: .3rem; }
+.cu-theme-pill {
+  border: 1px solid rgba(201,162,39,.4); border-radius: 999px;
+  padding: .28rem .6rem; font-size: .74rem; background: rgba(0,0,0,.25);
+  color: #f6e7b2; cursor: pointer; font-family: Georgia, serif;
 }
+
 main.ch-main {
-  width: 100%; max-width: 100%;
-  padding: 1.25rem clamp(.75rem,2.5vw,1.5rem) 3rem;
-  margin: 0 auto;
+  width: 100%; max-width: 48rem; margin: 0 auto;
+  padding: 1.15rem clamp(.75rem, 2.5vw, 1.5rem) 3rem;
 }
 .ch-hero {
-  text-align: center; padding: 1.35rem 1rem 1.2rem;
+  text-align: center; padding: 1.4rem 1.1rem 1.25rem;
   border-radius: 18px; border: 1px solid var(--line);
-  background: linear-gradient(165deg, rgba(16,28,22,.95), rgba(12,22,18,.85));
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201,162,39,.14), transparent 55%),
+    linear-gradient(165deg, rgba(14,32,24,.96), rgba(8,18,14,.92));
   margin-bottom: 1rem;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
 }
-html[data-theme="light"] .ch-hero { background: linear-gradient(165deg,#fffcf5,#f3ecdd); }
+html[data-theme="light"] .ch-hero {
+  background: linear-gradient(165deg, #fffcf5, #f0e8d4);
+}
 .ch-bismillah {
-  font-family: Amiri, serif; font-size: clamp(1.35rem, 4vw, 1.85rem);
-  color: var(--gold); margin: 0 0 .25rem;
+  font-family: Amiri, serif; font-size: clamp(1.4rem, 4.2vw, 1.95rem);
+  color: var(--gold); margin: 0 0 .2rem;
 }
-.ch-bismillah-en { font-size: .82rem; opacity: .88; margin: 0 0 .85rem; }
+.ch-bismillah-en { font-size: .8rem; opacity: .88; margin: 0 0 .85rem; }
 .ch-shahadah {
-  font-family: Amiri, serif; font-size: clamp(1.05rem, 3vw, 1.35rem);
-  color: #e8d5a3; margin: 0 0 .35rem; line-height: 1.7;
+  font-family: Amiri, serif; font-size: clamp(1.05rem, 3vw, 1.32rem);
+  color: #e8d5a3; margin: 0 0 .3rem; line-height: 1.75;
 }
-.ch-shahadah-en { font-size: .88rem; opacity: .9; margin: 0 0 1rem; }
+.ch-shahadah-en { font-size: .86rem; opacity: .9; margin: 0 0 1rem; }
 .ch-hero h1 {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.6rem, 4vw, 2.1rem); color: var(--gold); margin: .2rem 0 .4rem;
+  font-size: clamp(1.65rem, 4vw, 2.15rem); color: var(--gold); margin: .15rem 0 .4rem;
 }
-.ch-lead { max-width: 36rem; margin: 0 auto; font-size: .95rem; }
+.ch-lead { max-width: 34rem; margin: 0 auto; font-size: .93rem; }
 .ch-card {
   border: 1px solid var(--line); border-radius: 16px;
   background: var(--panel); padding: 1.1rem 1.15rem; margin: 0 0 1rem;
-  width: 100%; max-width: 100%; box-sizing: border-box;
+  width: 100%; box-sizing: border-box;
 }
 .ch-card h2 {
   font-family: "Cormorant Garamond", Georgia, serif;
-  color: var(--gold); font-size: 1.2rem; margin: 0 0 .5rem;
+  color: var(--gold); font-size: 1.22rem; margin: 0 0 .5rem;
 }
 .ch-card ul, .ch-card ol { margin: .35rem 0 0; padding-left: 1.15rem; }
-.ch-path-list li { margin: .35rem 0; }
-.ch-ayah {
-  font-family: Amiri, serif; font-size: 1.25rem; color: var(--gold);
-  text-align: center; margin: 1rem 0 .25rem;
+.ch-quote {
+  margin: .75rem 0; padding: .75rem .9rem;
+  border-left: 3px solid var(--gold);
+  background: rgba(201,162,39,.07); border-radius: 0 12px 12px 0;
 }
-.ch-ayah-ref { text-align: center; font-size: .82rem; opacity: .9; margin: 0; }
+.ch-quote .ch-ar {
+  font-family: Amiri, serif; font-size: 1.15rem; color: var(--gold);
+  margin: 0 0 .35rem; line-height: 1.7;
+}
+.ch-quote p { margin: .25rem 0; }
+.ch-quote cite { display: block; font-size: .78rem; opacity: .88; margin-top: .35rem; font-style: normal; }
+.ch-oath-list li { margin: .4rem 0; }
+.ch-oath-text { margin: .75rem 0 .35rem; }
+.ch-note { font-size: .84rem; opacity: .9; margin-top: .75rem; }
+.ch-path-list li { margin: .35rem 0; }
 .ch-links { margin: .75rem 0 0; font-size: .9rem; }
 .ch-stamp { font-size: .88rem; }
 .ch-footer {
-  margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line);
+  margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line);
   font-size: .78rem; opacity: .9; text-align: center;
 }
 </style>
@@ -115,11 +142,12 @@ html[data-theme="light"] .ch-hero { background: linear-gradient(165deg,#fffcf5,#
     <div><small>Clarity</small><strong>Clarity</strong></div>
   </a>
   
-<nav class="clarity-room-nav" aria-label="Clarity rooms" style="display:flex;flex-wrap:wrap;gap:.3rem">
+<nav class="room-pills" aria-label="Clarity rooms">
+  <a href="/">Port</a>
+  <a href="/charter/" aria-current="page">Charter</a>
+  <a href="/campus/">University</a>
   <a href="/companion/">Companion</a>
   <a href="/daily/">Yawm</a>
-  <a href="/">Port</a>
-  <a href="/campus/">University</a>
   <a href="/amana/">Amānah</a>
   <a href="/craft/">Craft</a>
 </nav>
@@ -129,14 +157,6 @@ html[data-theme="light"] .ch-hero { background: linear-gradient(165deg,#fffcf5,#
     <button type="button" class="cu-theme-pill" data-cu-theme="system">System</button>
   </div>
 </header>
-
-<nav class="cu-path-rail" aria-label="Charter doors">
-  <a href="/">Port</a>
-  <a href="/charter/" aria-current="page">Charter</a>
-  <a href="/campus/">University</a>
-  <a href="/companion/">Companion</a>
-  <a href="/about/">About</a>
-</nav>
 <main class="ch-main">
 
 <header class="ch-hero" aria-label="Charter welcome">
@@ -147,16 +167,43 @@ html[data-theme="light"] .ch-hero { background: linear-gradient(165deg,#fffcf5,#
   </div>
   <p class="ch-shahadah-en">I bear witness that there is no god but Allah, and I bear witness that Muhammad is the Messenger of Allah ﷺ</p>
   <h1>Charter</h1>
-  <p class="ch-lead">A blessed welcome for every seeker who enters this path of learning. Educational only — <strong>not a fatwa</strong> · not a grade of īmān · not a seminary certificate.</p>
+  <p class="ch-lead">A covenant of intention for every seeker who enters Clarity and Campus — guidance, inspiration, and honest limits. Educational only — <strong>not a fatwa</strong> · not a grade of īmān · not a seminary certificate.</p>
 </header>
+
+<section class="ch-card ch-oath" aria-labelledby="ch-oath">
+  <h2 id="ch-oath">The seeker’s intention (niyyah)</h2>
+  <p>Before modules and maps, set the heart. Classical teachers began with intention so that study does not become performance.</p>
+  <blockquote class="ch-quote">
+    <p lang="ar" dir="rtl" class="ch-ar">إِنَّمَا ٱلْأَعْمَالُ بِٱلنِّيَّاتِ</p>
+    <p>“Actions are but by intentions, and every person will have only what they intended.”</p>
+    <cite>Prophet Muhammad ﷺ · <a href="https://sunnah.com/bukhari:1" rel="noopener" target="_blank">Ṣaḥīḥ al-Bukhārī 1</a> · <a href="https://sunnah.com/muslim:1907" rel="noopener" target="_blank">Muslim 1907</a></cite>
+  </blockquote>
+  <p class="ch-oath-text"><strong>In that spirit, the one who enters this path may hold:</strong></p>
+  <ul class="ch-oath-list">
+    <li>I seek knowledge for Allah’s face, not for argument or status.</li>
+    <li>I will prefer Qurʾān and authentic Sunnah over noise.</li>
+    <li>I will verify what I apply in life with a trusted teacher of flesh and blood.</li>
+    <li>I accept that progress on this device is a study mirror — not a grade of īmān.</li>
+    <li>I will keep small, consistent steps, and return after I slip.</li>
+  </ul>
+  <p class="ch-note">This is educational inspiration — <strong>not a binding legal oath</strong> and <strong>not a fatwa</strong>.</p>
+</section>
 
 <section class="ch-card" aria-labelledby="ch-welcome">
   <h2 id="ch-welcome">Welcome, new student</h2>
-  <p>You are not alone on the road of knowledge. Clarity is a private, on-device learning companion meant to support study with adab: one step at a time, sources linked, progress kept on <em>your</em> device.</p>
-  <p>Acceptance of deeds is with Allah. Teachers of flesh and blood remain the guide for rulings and personal circumstances.</p>
+  <p>You are not alone on the road of knowledge. Clarity is a private, on-device learning companion: one step at a time, sources linked, progress kept on <em>your</em> device. Acceptance of deeds is with Allah.</p>
+  <blockquote class="ch-quote">
+    <p lang="ar" dir="rtl" class="ch-ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
+    <p>“And say: My Lord, increase me in knowledge.”</p>
+    <cite>Qurʾān 20:114 · <a href="https://quran.com/20/114" rel="noopener" target="_blank">quran.com/20/114</a></cite>
+  </blockquote>
+  <blockquote class="ch-quote">
+    <p>“Whoever travels a path in search of knowledge, Allah will make easy for him a path to Paradise.”</p>
+    <cite>Prophet Muhammad ﷺ · <a href="https://sunnah.com/muslim:2699" rel="noopener" target="_blank">Ṣaḥīḥ Muslim 2699</a></cite>
+  </blockquote>
   <ul>
     <li>Begin with sincerity — seek Allah’s pleasure, not display.</li>
-    <li>Prefer authentic sources; verify what you apply in life with a trusted local teacher.</li>
+    <li>Prefer authentic sources; verify application with a local teacher.</li>
     <li>Small consistent study beats rare long sessions.</li>
   </ul>
 </section>
@@ -171,6 +218,11 @@ html[data-theme="light"] .ch-hero { background: linear-gradient(165deg,#fffcf5,#
     <li><strong>Not a seminary affiliation.</strong> Clarity does not certify imams or issue ijāzah.</li>
     <li><strong>Amānah Vault</strong> is a personal organization aid. Data stays on the device unless you export it. Do not store secrets you cannot afford to lose on a shared phone.</li>
   </ul>
+  <blockquote class="ch-quote">
+    <p lang="ar" dir="rtl" class="ch-ar">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَخُونُوا۟ ٱللَّهَ وَٱلرَّسُولَ وَتَخُونُوٓا۟ أَمَٰنَٰتِكُمْ</p>
+    <p>“O you who believe, do not betray Allah and the Messenger, or betray your trusts while you know.”</p>
+    <cite>Qurʾān 8:27 · <a href="https://quran.com/8/27" rel="noopener" target="_blank">quran.com/8/27</a> · educational reminder on amānah — not a fatwa</cite>
+  </blockquote>
 </section>
 
 <section class="ch-card" aria-labelledby="ch-path">
@@ -183,27 +235,48 @@ html[data-theme="light"] .ch-hero { background: linear-gradient(165deg,#fffcf5,#
     <li><strong>Transmission</strong> — share with humility, not performance</li>
   </ol>
   <p>One module at a time. Spark checks unlock the next step — educational scaffolding, not a spiritual rank.</p>
+  <blockquote class="ch-quote">
+    <p>“The most beloved of deeds to Allah are those that are most consistent, even if small.”</p>
+    <cite>Prophet Muhammad ﷺ · <a href="https://sunnah.com/bukhari:6465" rel="noopener" target="_blank">Ṣaḥīḥ al-Bukhārī 6465</a> · <a href="https://sunnah.com/muslim:783" rel="noopener" target="_blank">Muslim 783</a></cite>
+  </blockquote>
   <p class="ch-links"><a href="/campus/">Open Campus map</a> · <a href="/campus/desk/seeker/">Seeker desk</a> · <a href="/campus/orientation/">Orientation</a></p>
 </section>
 
 <section class="ch-card" aria-labelledby="ch-adab">
   <h2 id="ch-adab">Adab of seeking knowledge</h2>
-  <p>Classical teachers emphasized intention, humility, and acting on what one learns. In that spirit:</p>
+  <p>Classical teachers emphasized intention, humility, and acting on what one learns.</p>
+  <blockquote class="ch-quote">
+    <p lang="ar" dir="rtl" class="ch-ar">ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ</p>
+    <p>“Read in the name of your Lord who created.”</p>
+    <cite>Qurʾān 96:1 · <a href="https://quran.com/96/1" rel="noopener" target="_blank">quran.com/96/1</a></cite>
+  </blockquote>
   <ul>
     <li>Make a short duʿāʾ before study; end with gratitude.</li>
     <li>Guard the tongue from arguing for ego; ask to understand.</li>
     <li>When a text is unclear, pause and ask a living teacher — the screen is a tool, not a shaykh.</li>
     <li>Let Qurʾān and authentic Sunnah weigh more than opinions online.</li>
   </ul>
-  <p class="ch-ayah" lang="ar" dir="rtl">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
-  <p class="ch-ayah-ref">“And say: My Lord, increase me in knowledge.” — Qurʾān 20:114 · <a href="https://quran.com/20/114" rel="noopener" target="_blank">quran.com/20/114</a></p>
+  <blockquote class="ch-quote">
+    <p>“Whoever is asked about knowledge and conceals it will be bridled with a bridle of fire on the Day of Resurrection.”</p>
+    <cite>Prophet Muhammad ﷺ · <a href="https://sunnah.com/abudawud:3658" rel="noopener" target="_blank">Abū Dāwūd 3658</a> · reported widely; educational caution on honesty in teaching — not a fatwa</cite>
+  </blockquote>
+</section>
+
+<section class="ch-card" aria-labelledby="ch-two-sources">
+  <h2 id="ch-two-sources">Two sources of light</h2>
+  <p>Clarity and Campus orient study around the two primary sources, then trusted explanation:</p>
+  <ul>
+    <li><strong>Qurʾān</strong> — the Speech of Allah. Read with meaning; return often. Open text: <a href="https://quran.com" rel="noopener" target="_blank">quran.com</a></li>
+    <li><strong>Authentic Sunnah</strong> — the way of the Prophet ﷺ preserved in ṣaḥīḥ reports. Open collections: <a href="https://sunnah.com" rel="noopener" target="_blank">sunnah.com</a></li>
+  </ul>
+  <p>Secondary books, apps, and this site are helpers. When something touches ḥalāl and ḥarām in your life, ask a qualified teacher near you.</p>
 </section>
 
 <section class="ch-card" aria-labelledby="ch-rooms">
   <h2 id="ch-rooms">Continue in the Clarity rooms</h2>
   <p>These doors open existing rooms; they do not replace this guide.</p>
   <ul>
-    <li><a href="/companion/"><strong>Companion</strong></a> — daily reminder, reflection, action pathways</li>
+    <li><a href="/companion/"><strong>Companion</strong></a> — reminder, reflection, action pathways</li>
     <li><a href="/daily/"><strong>Yawm</strong></a> — day toolkit, adhkār, Hijri awareness</li>
     <li><a href="/campus/"><strong>University</strong></a> — sequential on-device path</li>
     <li><a href="/amana/"><strong>Amānah</strong></a> — personal vault boundary</li>
@@ -214,11 +287,12 @@ html[data-theme="light"] .ch-hero { background: linear-gradient(165deg,#fffcf5,#
 
 <section class="ch-card ch-stamp" role="note">
   <h2>Honest limits (again)</h2>
-  <p>Errors on this site remain ours. Sources we cite are not responsible for our mistakes. For fiqh, medical, or legal matters, consult qualified people in your locality. Educational only — <strong>not a fatwa</strong>.</p>
+  <p>Errors on this site remain ours. Sources we cite are not responsible for our mistakes. Translations are approximate aids. For fiqh, medical, or legal matters, consult qualified people in your locality. Educational only — <strong>not a fatwa</strong>.</p>
 </section>
 
 <footer class="ch-footer">
   <p>Educational only — not a fatwa · not a court · not a bank · not a grade of īmān</p>
+  <p>Sources for further reading: <a href="https://quran.com" rel="noopener" target="_blank">quran.com</a> · <a href="https://sunnah.com" rel="noopener" target="_blank">sunnah.com</a></p>
   <p><a href="/">Port</a> · <a href="/campus/">University</a> · <a href="/companion/">Companion</a> · <a href="/amana/">Amānah</a></p>
 </footer>
 </main>
@@ -231,10 +305,7 @@ html[data-theme="light"] .ch-hero { background: linear-gradient(165deg,#fffcf5,#
   document.querySelectorAll("[data-cu-theme]").forEach(function(btn){
     btn.addEventListener("click", function(){ apply(btn.getAttribute("data-cu-theme")||"system"); });
   });
-  try{
-    var s=localStorage.getItem("clarity.theme");
-    if(s) apply(s);
-  }catch(e){}
+  try{ var s=localStorage.getItem("clarity.theme"); if(s) apply(s); }catch(e){}
 })();
 </script>
 </body>
