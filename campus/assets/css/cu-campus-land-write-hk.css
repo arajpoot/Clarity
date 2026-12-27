@@ -1,0 +1,69 @@
+/*! Campus land write HK — collapsed OK · full width · above footer. Educational only — not a fatwa. */
+#cu-write-clarity {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  margin: 1.25rem 0 0.5rem;
+  padding: 0 clamp(0.75rem, 2.5vw, 1.35rem);
+  clear: both;
+  position: relative;
+  z-index: 4;
+}
+#cu-write-clarity .cuw-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  border-radius: 16px;
+  border: 1.5px solid rgba(201, 162, 39, 0.55);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(201, 162, 39, 0.1), transparent 55%),
+    linear-gradient(165deg, rgba(11, 26, 18, 0.98), rgba(5, 12, 9, 0.99));
+  padding: 1rem 1.05rem 1.15rem;
+}
+/* Collapsed by default — only show when not hidden */
+#cu-write-clarity .cuw-body[hidden] {
+  display: none !important;
+}
+#cu-write-clarity .cuw-body:not([hidden]) {
+  display: block !important;
+}
+#cu-write-clarity .cuw-input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 7.5rem;
+  box-sizing: border-box;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  background: rgba(0, 0, 0, 0.28);
+  color: inherit;
+  font-family: Georgia, serif;
+}
+#cu-write-clarity .cuw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+#cu-write-clarity .cuw-send {
+  background: linear-gradient(135deg, #0d4f3c, #0a3d2f);
+  color: #f6e7b2;
+  border: 1px solid #c9a227;
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+/* Escape parent landing wrap width trap */
+.cu-landing-wrap #cu-write-clarity,
+main #cu-write-clarity,
+body > #cu-write-clarity {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+/* Reduce top noise: command strip not sticky over banner */
+html[data-campus-page="admit"] #cu-command-strip {
+  position: static !important;
+}
