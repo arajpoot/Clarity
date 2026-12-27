@@ -1,9 +1,7 @@
-# Contracts · Bismillāh key
+# Clarity Governance
 
-| File | Role |
-|------|------|
-| `CLARITY_GOVERNANCE_UNIFIED.md` | Human binding contract |
-| `BISMILLAH_KEY.json` | Machine execution key |
-| `index.html` | Invoker UI |
+Canonical: [GOVERNANCE.json](./GOVERNANCE.json) · Human: [index.html](./index.html)
 
-**Invoke:** say **Bismillāh** — agents and maintainers load the JSON key and follow phase-exit gates.
+Revision **20261226GOV-PAGE-UI-1**. Invoke: **Bismillāh**.
+
+Opens with Bismillāh and Shahādah. Foundation clause **§GOV-PAGE-UI-1** standardises page chrome stack (system settings → rooms nav with Port center → banner → desk rail → benches rail → tutorial → body).
