@@ -1,0 +1,35 @@
+/* Campus D2 + D4 + D7 styles. Educational only. */
+:root { --cu-diet-max: 72rem; }
+html[data-campus-diet] .cu-page, html[data-campus-diet] main, html[data-campus-diet] #campus-root {
+  max-width: var(--cu-diet-max); margin-left: auto; margin-right: auto;
+}
+.cu-command-strip {
+  position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; gap: 0.5rem;
+  align-items: center; justify-content: space-between; padding: 0.55rem 0.85rem;
+  background: linear-gradient(180deg, #0d4f3c 0%, #0a3d2f 100%); color: #f6e7b2;
+  border-bottom: 2px solid #c9a227; font-family: Georgia, serif; font-size: 0.92rem;
+}
+.cu-command-strip a {
+  color: #f6e7b2; text-decoration: none; border: 1px solid rgba(246,231,178,.45);
+  padding: 0.25rem 0.55rem; border-radius: 999px; font-size: 0.85rem;
+}
+.cu-command-strip a:hover { background: rgba(246,231,178,.12); }
+.cu-command-strip .cu-cmd-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.cu-review-theater {
+  margin: 1rem 0; padding: 1rem; border: 1px solid #c9a227; border-radius: 12px;
+  background: #0b1a12; color: #e8f0ea;
+}
+.cu-review-theater h2 { font-family: "Cormorant Garamond", Georgia, serif; color: #f6e7b2; margin: 0 0 0.5rem; }
+.cu-flash-card { perspective: 1000px; min-height: 8rem; margin: 0.75rem 0; }
+.cu-flash-inner { position: relative; min-height: 8rem; transition: transform .5s; transform-style: preserve-3d; }
+.cu-flash-card.is-flipped .cu-flash-inner { transform: rotateY(180deg); }
+.cu-flash-face {
+  position: absolute; inset: 0; backface-visibility: hidden; border-radius: 10px;
+  padding: 1rem; background: #12261c; border: 1px solid #2a4a3a;
+}
+.cu-flash-back { transform: rotateY(180deg); background: #1a3328; }
+.cu-flash-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.cu-flash-actions button {
+  font-family: Georgia, serif; background: #0d4f3c; color: #f6e7b2;
+  border: 1px solid #c9a227; border-radius: 999px; padding: 0.35rem 0.75rem; cursor: pointer;
+}
