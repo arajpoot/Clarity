@@ -1,30 +1,12 @@
-/*! clarity-seo-website-v1 · WebSite + SearchAction for Google search box.
- * Educational only — not a fatwa. Load once on Port (and optionally all doors).
+/*! Global WebSite + Organization + SearchAction
+ * Build SCHEMA-FULL-DEPLOY-GREEN-20261227 · Educational only — not a fatwa.
  */
 (function (d) {
   "use strict";
   if (d.documentElement.getAttribute("data-seo-website-ld") === "1") return;
   d.documentElement.setAttribute("data-seo-website-ld", "1");
-  var ld = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Clarity — Furnish Your Grave",
-    "alternateName": "Clarity Dawah",
-    "url": "https://clarity-dawah.fyi/",
-    "description": "Educational companion: Companion, Yawm, University, Amānah, Craft. Educational only — not a fatwa.",
-    "inLanguage": ["en", "ar"],
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://clarity-dawah.fyi/docs/seo/?q={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
-  };
   var s = d.createElement("script");
   s.type = "application/ld+json";
-  s.setAttribute("data-seo-website", "1");
-  s.textContent = JSON.stringify(ld);
+  s.textContent = "{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"WebSite\", \"@id\": \"https://clarity-dawah.fyi/#website\", \"url\": \"https://clarity-dawah.fyi/\", \"name\": \"Clarity \u2014 Furnish Your Grave\", \"description\": \"Private, on-device educational companion for Islamic learning and remembrance. Educational only \u2014 not a fatwa.\", \"publisher\": {\"@id\": \"https://clarity-dawah.fyi/#organization\"}, \"inLanguage\": [\"en\", \"ar\"], \"significantLink\": [\"https://clarity-dawah.fyi/companion/\", \"https://clarity-dawah.fyi/daily/\", \"https://clarity-dawah.fyi/campus/\", \"https://clarity-dawah.fyi/amana/\", \"https://clarity-dawah.fyi/craft/\"], \"potentialAction\": {\"@type\": \"SearchAction\", \"target\": {\"@type\": \"EntryPoint\", \"urlTemplate\": \"https://clarity-dawah.fyi/docs/seo/?q={search_term_string}\"}, \"query-input\": \"required name=search_term_string\"}}, {\"@type\": [\"Organization\", \"EducationalOrganization\"], \"@id\": \"https://clarity-dawah.fyi/#organization\", \"name\": \"Clarity Dawah\", \"url\": \"https://clarity-dawah.fyi/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://clarity-dawah.fyi/favicon.svg\"}, \"description\": \"Educational Islamic learning companion. Not a fatwa desk, seminary, accredited university, or legal service.\", \"disambiguatingDescription\": \"On-device educational tools only \u2014 not a grade of \u012bm\u0101n and not a substitute for a living teacher.\"}]}";
   (d.head || d.documentElement).appendChild(s);
 })(document);
