@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html data-campus-hk="D8" lang="en" data-theme="dark" data-clarity-room="university" data-gov-build="CAMPUS-D8-CHROME-HARMONY-GREEN-20261227" data-campus-diet="D1" data-campus-hall="library" data-invocation-key="Bismillāh">
+<html data-campus-hk="D8" lang="en" data-theme="dark" data-clarity-room="university" data-gov-build="CAMPUS-LIB-ONE-PATH-GREEN-20261227" data-campus-diet="D1" data-campus-hall="library" data-invocation-key="Bismillāh">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>University Library · Clarity University</title>
+<link rel="canonical" href="https://clarity-dawah.fyi/campus/library/"/>
 <meta name="clarity-build" content="U48CF16"/>
 
 
@@ -17,6 +18,44 @@
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-chrome-hk-d8.css?v=20261227CAMPUS-D8"/>
 </head>
 <body class="cu-page" data-campus-page="library">
+
+<header class="cu-banner" data-cu-banner="1" role="banner">
+  <div class="cu-banner-brand">
+    <a href="/campus/" style="color:#f6e7b2;text-decoration:none;font-family:Georgia,serif">
+      <span style="opacity:.85;font-size:.7rem;display:block">UNIVERSITY</span>
+      <strong>Clarity University</strong>
+    </a>
+  </div>
+  <nav class="clarity-room-nav" aria-label="Clarity rooms">
+    <a href="/">Port</a>
+    <a href="/companion/">Companion</a>
+    <a href="/daily/">Yawm</a>
+    <a href="/campus/" aria-current="page">University</a>
+    <a href="/amana/">Amānah</a>
+    <a href="/craft/">Craft</a>
+  </nav>
+  <div class="cu-banner-actions" data-theme-pills>
+    <button type="button" class="cu-theme-pill" data-theme-set="day">Day</button>
+    <button type="button" class="cu-theme-pill" data-theme-set="night">Night</button>
+    <button type="button" class="cu-theme-pill" data-theme-set="system">System</button>
+  </div>
+</header>
+<div class="cu-hero" data-cu-hero="1">
+  <p class="bismillah" style="font-family:Amiri,serif;color:#c9a227;margin:0">بِسْمِ اللَّهِ</p>
+  <h1>Clarity University</h1>
+  <p>Sequential on-device path · Library hall · Educational only — not a fatwa · not a grade of īmān</p>
+</div>
+<nav class="cu-path-rail" data-cu-path-rail="1" aria-label="Campus">
+  <a href="/campus/">Map</a>
+  <a href="/campus/desk/">Desk</a>
+  <a href="/campus/lab/">Lab</a>
+  <a href="/campus/library/" aria-current="page">Library</a>
+  <a href="/campus/faculty/">Faculty</a>
+  <a href="/campus/journey/">Progress</a>
+  <a href="/campus/vault/">Vault</a>
+  <a href="/campus/charter/">Charter</a>
+</nav>
+
 
 <main class="lib-shell">
   <header class="lib-hero-plaque">
@@ -80,7 +119,7 @@
     <header class="cuw-head">
       <div>
         <h2 class="cuw-title">Write to Clarity</h2>
-        <p class="cuw-sub">Library · shelf notes · <strong>not a fatwa desk</strong><strong>not a fatwa desk</strong></p>
+        <p class="cuw-sub">Library · shelf notes · <strong>not a fatwa desk</strong></p>
       </div>
       <button type="button" class="cuw-toggle" aria-expanded="false" aria-controls="cuw-body">Open</button>
     </header>
@@ -116,5 +155,45 @@
 <script src="/campus/assets/js/cu-campus-services-c4.js?v=20261227CAMPUS-D0D7" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="/campus/assets/js/cu-campus-chrome-hk-d8.js?v=20261227CAMPUS-D8" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script>
+(function(){
+  function apply(t){
+    if(t==="system"){
+      var dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark?"dark":"light");
+    } else if(t==="day") document.documentElement.setAttribute("data-theme","light");
+    else document.documentElement.setAttribute("data-theme","dark");
+    try{ localStorage.setItem("cu_theme_v1", t); }catch(e){}
+  }
+  document.addEventListener("click", function(e){
+    var b=e.target.closest("[data-theme-set]");
+    if(!b) return;
+    apply(b.getAttribute("data-theme-set"));
+  });
+  try{
+    var t=localStorage.getItem("cu_theme_v1");
+    if(t) apply(t);
+  }catch(e){}
+})();
+</script>
+
+
+<script>
+(function(){
+  function paint(){
+    var host=document.getElementById("lib-staff");
+    if(!host) return;
+    if(host.children.length) return;
+    host.innerHTML=
+      '<div class="lib-staff-card"><span class="badge">◇</span><strong>Kashshaf al-Masadir</strong><p>Crawl allowlisted authentic resources; propose daily module upgrades</p></div>'+
+      '<div class="lib-staff-card"><span class="badge">📚</span><strong>Amin al-Maktabah</strong><p>Gather scout findings + authenticity notes; curriculum backup; issue rotation briefs to Ops &amp; Scout</p></div>';
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(paint,800); });
+  else setTimeout(paint,800);
+})();
+</script>
+
 </body>
 </html>
