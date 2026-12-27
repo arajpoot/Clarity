@@ -3,47 +3,146 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>ʿAqīdah & Akhlāq · Faculty · Clarity University</title>
-<meta name="description" content="Educational faculty track — ʿAqīdah & Akhlāq. Not a fatwa service."/>
-<link rel="stylesheet" href="/campus/assets/css/cu-campus-critical-v1.css"/>
-<link rel="stylesheet" href="/campus/assets/css/cu-shell-n1.css"/>
+<title>ʿAqīdah & Akhlāq · Faculty track · Clarity University</title>
+<meta name="description" content="ʿAqīdah & Akhlāq faculty track — educational path at Clarity University. Not a fatwa service."/>
+<link rel="stylesheet" href="/campus/lab/shared/lab-shell.css?v=20261226DE"/>
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#0b1f1a;color:#e8f0ea;line-height:1.5}
-.wrap{max-width:40rem;margin:0 auto;padding:1rem 1.1rem 2.5rem}
-.top{font-size:.8rem;opacity:.85;margin-bottom:.75rem}
-.top a{color:#7dcea0;margin-right:.5rem}
-h1{color:#d4b45a;font-size:1.35rem;margin:.2rem 0}
-.ar{font-family:Amiri,serif;font-size:1.4rem;color:#c9a227}
-.lead{opacity:.9;font-size:.92rem}
-.card{margin:1rem 0;padding:.85rem;border-radius:14px;border:1px solid rgba(212,180,90,.35);background:rgba(15,76,58,.22)}
-.pill{display:inline-block;margin:.2rem .25rem 0 0;padding:.28rem .65rem;border-radius:999px;border:1px solid rgba(212,180,90,.4);
-background:rgba(30,125,94,.35);color:inherit;text-decoration:none;font-size:.78rem;font-weight:700}
-ul{margin:.4rem 0 .4rem 1.1rem} code{color:#d4b45a}
-.note{font-size:.78rem;opacity:.8}
+.track-hero{
+  margin:0 0 1rem;padding:1rem 1.05rem 1.15rem;border-radius:16px;
+  border:1px solid var(--lab-line);
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(212,180,90,0.12), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(30,125,94,0.18), transparent 50%),
+    linear-gradient(165deg, rgba(15,76,58,0.35), rgba(0,0,0,0.15));
+  position:relative;overflow:hidden;
+}
+.track-hero::before{
+  content:"";position:absolute;inset:0;opacity:0.07;pointer-events:none;
+  background-image:repeating-linear-gradient(60deg, transparent, transparent 12px, rgba(212,180,90,0.35) 12px, rgba(212,180,90,0.35) 13px),
+    repeating-linear-gradient(-60deg, transparent, transparent 12px, rgba(212,180,90,0.25) 12px, rgba(212,180,90,0.25) 13px);
+}
+.track-hero > *{position:relative}
+.track-ar{font-family:Amiri,"Scheherazade New",serif;font-size:1.65rem;color:var(--lab-gold);margin:0 0 .2rem}
+.track-hero h1{margin:0;font-size:1.35rem;color:var(--lab-gold)}
+.track-hero .lead{margin:.35rem 0 0;color:var(--lab-muted);font-size:.92rem}
+.track-verse{
+  margin:.75rem 0 0;padding:.65rem .75rem;border-radius:12px;
+  border:1px solid rgba(212,180,90,0.28);background:rgba(0,0,0,0.22);
+}
+.track-verse .ar{font-family:Amiri,serif;font-size:1.15rem;line-height:1.9;direction:rtl;text-align:right;color:#f0e6c8}
+.track-verse .en{font-size:.78rem;color:var(--lab-muted);margin-top:.35rem}
+.track-rail{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1rem}
+.track-rail a{
+  font-size:.72rem;font-weight:700;padding:.28rem .55rem;border-radius:999px;
+  border:1px solid var(--lab-line);background:rgba(30,125,94,0.25);color:inherit;text-decoration:none;
+}
+.track-rail a[aria-current="page"]{border-color:var(--lab-gold);background:rgba(212,180,90,0.18)}
+.track-card{
+  margin:0 0 .85rem;padding:.85rem;border-radius:14px;
+  border:1px solid var(--lab-line);background:var(--lab-panel);
+}
+.track-card h2{margin:0 0 .45rem;font-size:1rem;color:var(--lab-gold)}
+.mod{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;
+  padding:.45rem 0;border-bottom:1px solid var(--lab-line)}
+.mod:last-child{border-bottom:0}
+.mod code{color:var(--lab-gold);font-size:.72rem;margin-right:.35rem}
+.mod strong{font-size:.85rem;font-weight:600}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:.28rem .6rem;border-radius:999px;
+  border:1px solid rgba(212,180,90,0.4);background:rgba(30,125,94,0.35);color:inherit;
+  text-decoration:none;cursor:pointer}
+.pill.deep{background:rgba(201,162,39,0.22)}
+.pill:disabled{opacity:.5}
+.track-note{font-size:.75rem;color:var(--lab-muted);margin:.5rem 0 0}
+.lab-main{max-width:42rem;margin:0 auto;padding:1rem 1.1rem 2.5rem}
+#track-toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);padding:.5rem .9rem;
+  border-radius:999px;background:rgba(30,125,94,0.95);color:#fff;font-size:.8rem;display:none;z-index:40}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <div class="top">
-    <a href="/campus/">Campus</a>
+<body class="lab-surface" data-campus-page="faculty-track" data-track="aqidah">
+<div class="lab-topstrip">
+  <div><span>Campus</span>
+    <a href="/campus/">University map</a>
     <a href="/campus/faculty/">Faculty</a>
-    <a href="/campus/lab/">Lab</a>
     <a href="/campus/desk/">Desk</a>
+    <a href="/campus/lab/">Lab</a>
   </div>
-  <p class="ar">العقيدة والأخلاق</p>
-  <h1>ʿAqīdah & Akhlāq track</h1>
-  <p class="lead">Foundations of belief and manners — seeker through transmission.</p>
-  <div class="card">
-    <strong>Modules in this track</strong>
-    <ul><li><code>seeker.m5</code> · linked in sequence engine</li><li><code>seeker.m6</code> · linked in sequence engine</li><li><code>consistency.m5</code> · linked in sequence engine</li><li><code>transmission.m2</code> · linked in sequence engine</li></ul>
-    <p class="note">Open the sequence from Desk or Progress mirror. Module ids match the on-device curriculum kernel.</p>
-  </div>
-  <div class="card">
-    <strong>Practice doors</strong>
-    <div><a class="pill" href="/campus/desk/foundation/">Desk</a> <a class="pill" href="/campus/faculty/">All faculty</a> <a class="pill" href="/campus/grading/">Progress</a></div>
-  </div>
-  <p class="note">Educational only — not a fatwa · not living scholars · not a grade of īmān. Progress stays on this device.</p>
+  <div><a href="/">Companion home</a></div>
 </div>
-<script defer src="/campus/assets/js/cu-campus-kernel-v1.js?v=20261226D"></script>
+<header class="lab-banner">
+  <a class="lab-brand" href="/campus/"><span class="lab-brand-mark" aria-hidden="true">ن</span>
+  <span><small>UNIVERSITY</small><strong>Clarity University</strong></span></a>
+  <div class="lab-banner-actions">
+    <button type="button" class="lab-theme-pill" data-lab-theme="light">Day</button>
+    <button type="button" class="lab-theme-pill" data-lab-theme="dark">Night</button>
+    <button type="button" class="lab-theme-pill" data-lab-theme="system">System</button>
+    <a class="lab-link" href="/">Companion</a>
+  </div>
+</header>
+<nav class="lab-pills" aria-label="Campus">
+  <a href="/campus/">Map</a>
+  <a href="/campus/desk/">Desk</a>
+  <a href="/campus/lab/">Lab</a>
+  <a href="/campus/faculty/" aria-current="page">Faculty</a>
+  <a href="/campus/grading/">Progress</a>
+  <a href="/library/">Library</a>
+</nav>
+
+<main class="lab-main">
+  <nav class="track-rail" aria-label="Faculty tracks"><a href="/campus/faculty/quran/">Qur’an</a><a href="/campus/faculty/tajweed/">Tajweed</a><a href="/campus/faculty/arabic/">Arabic</a><a href="/campus/faculty/fiqh/">Fiqh</a><a href="/campus/faculty/seerah/">Sīrah</a><a href="/campus/faculty/aqidah/" aria-current="page">ʿAqīdah & Akhlāq</a></nav>
+
+  <section class="track-hero" data-build-seal="CAMPUS-PHASE-D-ENRICH-20261226">
+    <p class="track-ar">العقيدة والأخلاق</p>
+    <h1>ʿAqīdah & Akhlāq track</h1>
+    <p class="lead">Foundations of belief and manners — seeker through transmission.</p>
+    <div class="track-verse">
+      <div class="ar">آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ</div>
+      <div class="en">The Messenger has believed in what was revealed to him from his Lord, and [so have] the believers. (2:285)</div>
+    </div>
+  </section>
+
+  <section class="track-card">
+    <h2>How to walk this track</h2>
+    <ol style="margin:.3rem 0 .3rem 1.1rem;font-size:.88rem"><li>Foundation desk</li><li>Read evidence-linked modules</li><li>Practice one akhlāq act</li><li>Avoid debate — seek clarity</li></ol>
+    <p class="track-note">Educational path only — not certification · not a fatwa · progress stays on this device.</p>
+  </section>
+
+  <section class="track-card">
+    <h2>Modules</h2>
+    <ul style="list-style:none;margin:0;padding:0"><li class="mod"><div><code>seeker.m5</code><strong>Tawḥīd pillars — educational outline</strong></div><button type="button" class="pill" data-mod="seeker.m5" data-act="practiced">Mark practiced</button></li><li class="mod"><div><code>seeker.m6</code><strong>Names & attributes — with adab</strong></div><button type="button" class="pill" data-mod="seeker.m6" data-act="practiced">Mark practiced</button></li><li class="mod"><div><code>consistency.m5</code><strong>Akhlāq in the home</strong></div><button type="button" class="pill" data-mod="consistency.m5" data-act="practiced">Mark practiced</button></li><li class="mod"><div><code>transmission.m2</code><strong>Teaching with gentleness</strong></div><button type="button" class="pill" data-mod="transmission.m2" data-act="practiced">Mark practiced</button></li></ul>
+  </section>
+
+  <section class="track-card">
+    <h2>Practice doors</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:.35rem"><a class="pill" href="/campus/desk/foundation/">Desk</a> <a class="pill" href="/campus/faculty/">Faculty hub</a> <a class="pill" href="/campus/grading/">Progress</a></div>
+  </section>
+
+  <p class="track-note">Educational only — not a fatwa · not living scholars · not a grade of īmān. Surface · Phase D enrich.</p>
+</main>
+<div id="track-toast" role="status"></div>
+
+<script defer src="/campus/lab/shared/lab-theme.js?v=20261226DE"></script>
+<script defer src="/campus/assets/js/cu-campus-kernel-v1.js?v=20261226DE"></script>
+<script>
+(function(){
+  function toast(msg){
+    var el=document.getElementById("track-toast");
+    if(!el) return;
+    el.textContent=msg; el.style.display="block";
+    setTimeout(function(){ el.style.display="none"; }, 1800);
+  }
+  document.addEventListener("click", function(e){
+    var btn=e.target && e.target.closest && e.target.closest('button[data-act="practiced"]');
+    if(!btn) return;
+    var id=btn.getAttribute("data-mod");
+    try {
+      if(window.ClarityCampusKernel && ClarityCampusKernel.record)
+        ClarityCampusKernel.record("practiced", id, { completion:false });
+    } catch(err) {}
+    btn.textContent="✓ Logged";
+    btn.disabled=true;
+    toast("Practiced · local only · " + id);
+  });
+})();
+</script>
 </body>
 </html>
