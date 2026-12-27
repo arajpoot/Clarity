@@ -1,11 +1,5 @@
-campus/assets/js/cu-campus-page-ui-v1.js
-campus/desk/index.html
-campus/desk/seeker/index.html
-campus/desk/practice/index.html
-campus/desk/consistency/index.html
-campus/desk/transmission/index.html
-campus/desk/foundation/index.html
-campus/desk/pillars/index.html
-campus/lab/index.html
-campus/lab/recite/index.html
-campus/journey/index.html
+Phase B2 + I Seal
+1. campus/assets/js/cu-campus-micro-v1.js
+2. pages listed in BUILD_SEAL.json (grading + desks + faculty)
+3. optional docs/campus/CAMPUS_BUILD_SEAL_20261226.json
+Hard-refresh. Mark complete on a track/desk → exit ticket → 1-2-7 schedule.
