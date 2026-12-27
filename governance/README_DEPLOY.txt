@@ -1,2 +1,7 @@
-Phase D deploy list in BUILD_SEAL.json
-Hub shows Learning tracks; /campus/faculty/{id}/ no longer 404.
+Deploy only these 6 files (replace thin tracks):
+campus/faculty/quran/index.html
+campus/faculty/tajweed/index.html
+campus/faculty/arabic/index.html
+campus/faculty/fiqh/index.html
+campus/faculty/seerah/index.html
+campus/faculty/aqidah/index.html
