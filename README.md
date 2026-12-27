@@ -1,70 +1,34 @@
-# Clarity Master Foundation Contract
+# Clarity
 
-**Seal:** `20261227-GOV-MODEL` · **Build:** `GOV-20261227-TAWHEED-MODEL`  
-**Invoke:** `Bismillāh` · **Axis:** Tawḥīd  
+**بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ**
 
-Educational only — **not a fatwa** · not a court · not a grade of īmān.
+Private, on-device-friendly learning companion for remembrance and study.
 
-## What this is
+Educational only — **not a fatwa** · not a court · not a bank · not a grade of īmān.
 
-The **center pillar** governance document for all of Clarity (Port, Companion, Yawm, University/Campus, Amānah, Craft, Charter, docs). Lesser room boards inherit it; they may be stricter, never weaker on honesty or richness.
+## Rooms
 
-## Files
-
-| Path | Role |
+| Door | Path |
 |------|------|
-| `docs/governance/index.html` | Human-readable **model contract** |
-| `docs/governance/TAWHEED_PILLAR.html` | Alias of the same body |
-| `docs/governance/GOVERNANCE.json` | Machine mirror (keep in sync) |
-| `docs/governance/snapshots/GOV_MASTER_MODEL.json` | Audit snapshot |
-| `docs/governance/README.md` | This file |
+| Port | [/](https://clarity-dawah.fyi/) |
+| Companion | [/companion/](https://clarity-dawah.fyi/companion/) |
+| Yawm | [/daily/](https://clarity-dawah.fyi/daily/) |
+| University | [/campus/](https://clarity-dawah.fyi/campus/) |
+| Amānah | [/amana/](https://clarity-dawah.fyi/amana/) |
+| Craft | [/craft/](https://clarity-dawah.fyi/craft/) |
+| Charter | [/charter/](https://clarity-dawah.fyi/charter/) |
 
-## Invoke keys
+## Governance
 
-- **`Bismillāh`** — apply the **whole** pillar on an upgrade  
-- **`BUILD_SEAL`** — crawl · sim · fix · snapshot · audit before “green”  
-- **`TAWHEED_PILLAR` / `GOV-T0`** — Tawḥīd axis gate  
-- **`SEM_TOPO` / `GOV-PAGE-UI-1`** — Islamic topography + chrome order  
+Clarity-wide foundation (Tawḥīd pillar, sources, upgrades, Build Seal):
 
-## Clause map (quick)
+**→ [Master Foundation Contract](https://clarity-dawah.fyi/docs/governance/)**  
+Machine mirror: [GOVERNANCE.json](https://clarity-dawah.fyi/docs/governance/GOVERNANCE.json) · [README](https://clarity-dawah.fyi/docs/governance/README.md)
 
-| ID | Name |
-|----|------|
-| §T0 | Tawḥīd axis |
-| §1 | Identity |
-| §S1 | Sources hierarchy |
-| §N1 | Niyyah |
-| §A1 | Amānah & privacy |
-| §V1–V4 | Visibility |
-| §R1–R2 | Richness |
-| §U1 | Upgrades |
-| §F1 | Foundation ownership |
-| §C1 | Topography & chrome |
-| §CH1 | Charter alignment |
-| §M1 | Mount isolation |
-| §D1 | Daʿwah honesty |
-| §P1 | Build Seal |
-| §B1 | Binding force |
+Invoke on upgrades: **Bismillāh**
 
-## Deploy
+## Sources
 
-```
-docs/governance/index.html
-docs/governance/TAWHEED_PILLAR.html
-docs/governance/GOVERNANCE.json
-docs/governance/README.md
-docs/governance/snapshots/GOV_MASTER_MODEL.json
-```
+Further reading: [quran.com](https://quran.com) · [sunnah.com](https://sunnah.com)
 
-## Upgrade checklist (short)
-
-1. Does this serve **§T0** (Allah alone — not the product as idol)?  
-2. Still **not a fatwa / not a grade of īmān**?  
-3. **§S1** sources named honestly?  
-4. **§R2** no silent de-enrichment?  
-5. **§C1** topography if chrome touched?  
-6. **§P1** Build Seal before claiming green?
-
-## License of use
-
-Internal governance for clarity-dawah.fyi. Content is educational. Qurʾān and ḥadīth citations point to public sources (quran.com, sunnah.com); translations are approximate aids.
+Teachers of flesh and blood remain the guide for rulings.
