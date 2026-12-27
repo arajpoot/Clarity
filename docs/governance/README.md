@@ -1,11 +1,7 @@
+# Clarity Governance
 
+Canonical: [GOVERNANCE.json](./GOVERNANCE.json) · Human: [index.html](./index.html)
 
-## Build Seal (§P1)
+Revision **20261226GOV-PAGE-UI-1**. Invoke: **Bismillāh**.
 
-Invoke key: **`BUILD_SEAL`** (or “Bismillāh · Build Seal”).
-
-```
-docs/governance/build-seal/index.html
-```
-
-Contract anchor: `/docs/governance/#build-seal`
+Opens with Bismillāh and Shahādah. Foundation clause **§GOV-PAGE-UI-1** standardises page chrome stack (system settings → rooms nav with Port center → banner → desk rail → benches rail → tutorial → body).

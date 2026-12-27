@@ -1,5 +1,15 @@
 {
-  "id": "GOV-20261219-MASTER",
+  "bismillah": {
+    "ar": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+    "note": "Every upgrade and seal begins with Bismillāh."
+  },
+  "shahadah": {
+    "ar": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
+    "en": "I bear witness that there is no god but Allah, and I bear witness that Muhammad is the Messenger of Allah.",
+    "note": "Identity of the project remains under tawḥīd and risālah — educational companion only."
+  },
+  "id": "GOV-20261226-MASTER",
   "title": "Clarity · Binding Governance",
   "binding": true,
   "educational_only": true,
@@ -13,7 +23,11 @@
     "GOV-TOPO-ICON-1",
     "TOPO_CHROME",
     "GOV-TOPO-CHROME-1",
-    "ISLAMIC_TOPO"
+    "ISLAMIC_TOPO",
+    "PAGE_UI",
+    "GOV-PAGE-UI-1",
+    "CHROME_STACK",
+    "GOV-20261226-MASTER"
   ],
   "canonical": "https://clarity-dawah.fyi/docs/governance/",
   "supersedes": [
@@ -23,7 +37,9 @@
     "GOV-20261213-sem-topo-html5",
     "GOV-MOUNT-1",
     "GOV-SEM-TOPO-1",
-    "shell-streamline-S1"
+    "shell-streamline-S1",
+    "GOV-20261219-MASTER",
+    "GOV-20261223GOV-TOPO-CHROME-1"
   ],
   "disclaimer": "Educational only — not a fatwa · not legal advice · not a grade of īmān · prefer a local teacher for rulings.",
   "identity": {
@@ -105,7 +121,10 @@
       "learning_path_chrome",
       "cs_mount_host",
       "top_chrome_banner",
-      "room_nav"
+      "room_nav",
+      "system_settings_bar",
+      "rooms_nav_port_center",
+      "page_ui_stack"
     ],
     "tab_owns": "curriculum_authority_and_deep_learning_engines",
     "do_not_remove": [
@@ -113,7 +132,8 @@
       "/companion/assets/companion-topo-harmonize-v1.css",
       "/assets/css/nuros-icons-v3.css"
     ],
-    "topo_chrome_clause": "GOV-TOPO-CHROME-1"
+    "topo_chrome_clause": "GOV-TOPO-CHROME-1",
+    "page_ui_clause": "GOV-PAGE-UI-1"
   },
   "shell_chrome": {
     "C1": "shell_core_permanent_dom",
@@ -224,7 +244,7 @@
       "nuros_v3_present"
     ]
   },
-  "captured_at": "2026-12-23T18:17:30.024050+00:00",
+  "captured_at": "2026-12-26T18:54:00-06:00",
   "topo_icons": {
     "id": "GOV-TOPO-ICON-1",
     "title": "Islamic topography chrome · NurOS icons — binding foundation",
@@ -335,7 +355,7 @@
     },
     "foundation": true
   },
-  "revision": "20261223GOV-TOPO-CHROME-1",
+  "revision": "20261226GOV-PAGE-UI-1",
   "topo_chrome": {
     "id": "GOV-TOPO-CHROME-1",
     "title": "Site-wide Islamic topography chrome standard",
@@ -408,5 +428,68 @@
     },
     "educational_only": true,
     "not_a_fatwa": true
+  },
+  "page_ui": {
+    "id": "GOV-PAGE-UI-1",
+    "title": "Site-wide page UI standard (chrome stack)",
+    "binding": true,
+    "foundation": true,
+    "invoke_with": "Bismillāh",
+    "aliases": [
+      "PAGE_UI",
+      "GOV-PAGE-UI-1",
+      "CHROME_STACK"
+    ],
+    "harmonizes_with": [
+      "F1",
+      "C1",
+      "C1G",
+      "GOV-TOPO-CHROME-1",
+      "GOV-SEM-TOPO-1"
+    ],
+    "port": {
+      "path": "/",
+      "role": "center_of_clarity",
+      "must": "Every room and page offers a clear return to Port (/) — home of Clarity."
+    },
+    "stack_order_top_to_bottom": [
+      "1_system_settings_bar",
+      "2_rooms_nav_with_port_center",
+      "3_banner",
+      "4_university_or_room_desk_rail",
+      "5_benches_or_track_rail",
+      "6_tutorial_section_campus",
+      "7_page_body"
+    ],
+    "must": [
+      "system_settings_bar_at_very_top_day_night_system",
+      "rooms_nav_includes_Port_Companion_Yawm_University_Amanah_Craft",
+      "Port_slash_is_return_center",
+      "banner_always_below_top_bars_never_above_system_settings",
+      "university_desk_nav_rail_below_banner_on_campus_pages",
+      "benches_or_track_rail_below_desk_rail_when_applicable",
+      "campus_pages_include_tutorial_section_before_or_as_first_body_card",
+      "do_not_strip_existing_C1_rails_when_applying_stack",
+      "educational_only_disclaimer_retained",
+      "future_faculty_and_desk_pages_follow_this_stack"
+    ],
+    "must_not": [
+      "banner_above_system_settings",
+      "orphan_pages_without_Port_return",
+      "remove_room_nav_without_migration",
+      "emoji_regression_against_GOV_TOPO_ICON_1"
+    ],
+    "applies_to": [
+      "campus/faculty/*",
+      "campus/desk/*",
+      "campus/lab/*",
+      "new_campus_pages",
+      "recommended_site_wide_when_touching_chrome"
+    ],
+    "faculty_tracks": {
+      "must_use_stack": true,
+      "benches_rail": "six_track_pills",
+      "tutorial_required": true
+    }
   }
 }
