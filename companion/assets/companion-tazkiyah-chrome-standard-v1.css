@@ -1,219 +1,282 @@
-/*! companion-tazkiyah-chrome-standard-v1.css · TAZKIYAH-CHROME-STD-GREEN-20261228
- * Companion-wide chrome standard modeled on Reflection · Tazkiyah desk.
- * Lettering · fonts · plaques · pills · nested cards.
+/*! companion-tazkiyah-chrome-standard-v1.css · CHROME-THEME-HARMONY-GREEN-20261228
+ * Tazkiyah desk chrome · theme tokens · readable Islamic topography
  * Educational only — not a fatwa.
  */
 
-/* —— Tokens (Tazkiyah desk) —— */
-:root {
-  --clarity-gold: #c9a227;
-  --clarity-gold-soft: rgba(201, 162, 39, 0.28);
-  --clarity-gold-mid: rgba(201, 162, 39, 0.4);
-  --clarity-gold-text: #f6e7b2;
-  --clarity-gold-link: #d4b45a;
-  --clarity-gold-kicker: rgba(232, 197, 71, 0.95);
-  --clarity-body: #e6ece8;
-  --clarity-body-soft: rgba(230, 236, 232, 0.9);
-  --clarity-arabic: #f3e6c0;
-  --clarity-plaque-bg: linear-gradient(165deg, rgba(12, 28, 22, 0.97), rgba(8, 16, 12, 0.95));
-  --clarity-card-bg: rgba(0, 0, 0, 0.22);
-  --clarity-pill-bg: rgba(42, 157, 110, 0.18);
-  --clarity-pill-active: rgba(42, 157, 110, 0.45);
-  --clarity-radius: 16px;
-  --clarity-font-head: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --clarity-font-body: Georgia, "Times New Roman", serif;
-  --clarity-font-ar: Amiri, "Scheherazade New", "Noto Naskh Arabic", serif;
+/* ========== TOKENS · dark (night) default ========== */
+:root,
+html[data-theme="dark"],
+html[data-color-mode="night"] {
+  color-scheme: dark;
+  --c-gold: #c9a227;
+  --c-gold-soft: rgba(201, 162, 39, 0.30);
+  --c-gold-mid: rgba(201, 162, 39, 0.45);
+  --c-gold-text: #f6e7b2;
+  --c-gold-link: #d4b45a;
+  --c-kicker: rgba(232, 197, 71, 0.95);
+  --c-ink: #e6ece8;
+  --c-ink-soft: rgba(230, 236, 232, 0.92);
+  --c-ink-mute: rgba(230, 236, 232, 0.68);
+  --c-arabic: #f3e6c0;
+  --c-plaque: linear-gradient(165deg, rgba(12, 28, 22, 0.98), rgba(8, 16, 12, 0.96));
+  --c-card: rgba(0, 0, 0, 0.28);
+  --c-pill: rgba(42, 157, 110, 0.20);
+  --c-pill-on: rgba(42, 157, 110, 0.48);
+  --c-radius: 16px;
+  --c-font-head: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --c-font-body: Georgia, "Times New Roman", serif;
+  --c-font-ar: Amiri, "Scheherazade New", "Noto Naskh Arabic", serif;
+  --c-fs-h1: 1.45rem;
+  --c-fs-h2: 1.28rem;
+  --c-fs-h3: 1.08rem;
+  --c-fs-body: 0.95rem;
+  --c-fs-ar: 1.35rem;
+  --c-fs-kicker: 0.72rem;
+  --c-lh-body: 1.58;
+  --c-lh-ar: 1.9;
 }
 
-/* Ensure head fonts (idempotent if already linked) */
-/* Consumers should have Google fonts Cormorant + Amiri in document head */
+/* ========== TOKENS · light (day) ========== */
+html[data-theme="light"],
+html[data-color-mode="day"] {
+  color-scheme: light;
+  --c-gold: #9a7b1a;
+  --c-gold-soft: rgba(154, 123, 26, 0.35);
+  --c-gold-mid: rgba(154, 123, 26, 0.5);
+  --c-gold-text: #5c4a12;
+  --c-gold-link: #7a6210;
+  --c-kicker: #8a7020;
+  --c-ink: #1a241c;
+  --c-ink-soft: rgba(26, 36, 28, 0.92);
+  --c-ink-mute: rgba(26, 36, 28, 0.65);
+  --c-arabic: #2a3320;
+  --c-plaque: linear-gradient(165deg, #fffcf5, #f3ecdd);
+  --c-card: rgba(255, 255, 255, 0.72);
+  --c-pill: rgba(42, 157, 110, 0.14);
+  --c-pill-on: rgba(42, 157, 110, 0.32);
+}
 
-/* —— Plaques / desks (site-wide under mount + room) —— */
+/* system follows prefers-color-scheme when mode=system and theme not forced */
+@media (prefers-color-scheme: light) {
+  html[data-color-mode="system"]:not([data-theme="dark"]) {
+    color-scheme: light;
+    --c-gold: #9a7b1a;
+    --c-gold-soft: rgba(154, 123, 26, 0.35);
+    --c-gold-mid: rgba(154, 123, 26, 0.5);
+    --c-gold-text: #5c4a12;
+    --c-gold-link: #7a6210;
+    --c-kicker: #8a7020;
+    --c-ink: #1a241c;
+    --c-ink-soft: rgba(26, 36, 28, 0.92);
+    --c-ink-mute: rgba(26, 36, 28, 0.65);
+    --c-arabic: #2a3320;
+    --c-plaque: linear-gradient(165deg, #fffcf5, #f3ecdd);
+    --c-card: rgba(255, 255, 255, 0.72);
+    --c-pill: rgba(42, 157, 110, 0.14);
+    --c-pill-on: rgba(42, 157, 110, 0.32);
+  }
+}
+
+/* ========== PLAQUES / DESKS ========== */
 #cs-mount section.cs-plaque,
 #cs-mount [data-named-section],
 #cs-mount [id$="-desk"],
+#cs-mount #fiqh-quiz-card,
+#cs-mount #reminder-flip-recall,
 #room-content section.cs-plaque,
-#room-content [data-named-section],
-#room-content [id$="-desk"],
-body.tab-reminder section.cs-plaque,
-body.tab-reality section.cs-plaque,
-body.tab-reflection section.cs-plaque,
-body.tab-action section.cs-plaque,
-body.tab-notes section.cs-plaque,
-body.tab-about section.cs-plaque {
-  font-family: var(--clarity-font-body) !important;
-  color: var(--clarity-body) !important;
-  border-radius: var(--clarity-radius) !important;
-  border: 1px solid var(--clarity-gold-soft) !important;
-  background: var(--clarity-plaque-bg) !important;
-  padding: 1rem 1rem 1.1rem !important;
+#room-content [id$="-desk"] {
+  font-family: var(--c-font-body) !important;
+  color: var(--c-ink) !important;
+  border-radius: var(--c-radius) !important;
+  border: 1px solid var(--c-gold-soft) !important;
+  background: var(--c-plaque) !important;
+  padding: 1rem 1rem 1.15rem !important;
   margin: 1rem 0 1.2rem !important;
   box-sizing: border-box;
-  max-width: 100%;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
-/* Headings — Cormorant gold */
-#cs-mount section.cs-plaque h2,
-#cs-mount [data-named-section] h2,
-#cs-mount [id$="-desk"] h2,
-#cs-mount section.cs-plaque .qt,
-#room-content section.cs-plaque h2,
-#room-content [id$="-desk"] h2 {
-  font-family: var(--clarity-font-head) !important;
-  color: var(--clarity-gold-text) !important;
+/* ========== TYPE HIERARCHY (readable Islamic topography) ========== */
+#cs-mount h1,
+#cs-mount .fh-title,
+#cs-mount .cs-plaque h1 {
+  font-family: var(--c-font-head) !important;
+  color: var(--c-gold-text) !important;
   font-weight: 600 !important;
-  letter-spacing: 0.01em;
-  font-size: 1.35rem !important;
+  font-size: var(--c-fs-h1) !important;
   line-height: 1.25 !important;
-  margin: 0.35rem 0 0.5rem !important;
+  letter-spacing: 0.01em;
 }
 
-#cs-mount section.cs-plaque h3,
-#cs-mount [data-named-section] h3,
-#cs-mount [id$="-desk"] h3,
-#room-content section.cs-plaque h3 {
-  font-family: var(--clarity-font-head) !important;
-  color: #f3e6c0 !important;
+#cs-mount h2,
+#cs-mount .cs-plaque h2,
+#cs-mount [id$="-desk"] h2 {
+  font-family: var(--c-font-head) !important;
+  color: var(--c-gold-text) !important;
   font-weight: 600 !important;
-  font-size: 1.08rem !important;
+  font-size: var(--c-fs-h2) !important;
+  line-height: 1.28 !important;
+  margin: 0.35rem 0 0.55rem !important;
+}
+
+#cs-mount h3,
+#cs-mount .cs-plaque h3 {
+  font-family: var(--c-font-head) !important;
+  color: var(--c-gold-text) !important;
+  font-weight: 600 !important;
+  font-size: var(--c-fs-h3) !important;
   line-height: 1.3 !important;
 }
 
-/* Body copy */
-#cs-mount section.cs-plaque p,
-#cs-mount section.cs-plaque li,
-#cs-mount section.cs-plaque .lead,
-#cs-mount section.cs-plaque .hw-lead,
-#cs-mount section.cs-plaque .ql,
-#cs-mount [id$="-desk"] p,
-#cs-mount [id$="-desk"] li {
-  font-family: var(--clarity-font-body) !important;
-  font-size: 0.92rem !important;
-  line-height: 1.55 !important;
-  color: var(--clarity-body-soft) !important;
+#cs-mount p,
+#cs-mount li,
+#cs-mount .lead,
+#cs-mount .fh-lead,
+#cs-mount .cs-plaque p,
+#cs-mount .cs-plaque li {
+  font-family: var(--c-font-body) !important;
+  font-size: var(--c-fs-body) !important;
+  line-height: var(--c-lh-body) !important;
+  color: var(--c-ink-soft) !important;
 }
 
-/* Arabic */
+#cs-mount .hw-kicker,
+#cs-mount .fh-kicker,
+#cs-mount .desk-kicker,
+#cs-mount .qk {
+  font-family: var(--c-font-body) !important;
+  font-size: var(--c-fs-kicker) !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--c-kicker) !important;
+  font-weight: 700 !important;
+}
+
+/* ========== ARABIC · centered for short āyah / banner harmony ========== */
 #cs-mount .arabic,
 #cs-mount [lang="ar"],
 #cs-mount .taz-ar,
 #cs-mount .dhk-ar,
 #cs-mount .asma-ar,
-#cs-mount .qt-ar {
-  font-family: var(--clarity-font-ar) !important;
-  color: var(--clarity-arabic) !important;
-  line-height: 1.85 !important;
+#cs-mount .pd-hero-ar,
+#cs-mount .fh-bismillah,
+#cs-mount .qt-ar,
+#cs-mount .ayah-ar,
+#cs-mount [data-ar-block] {
+  font-family: var(--c-font-ar) !important;
+  color: var(--c-arabic) !important;
+  font-size: var(--c-fs-ar) !important;
+  line-height: var(--c-lh-ar) !important;
   direction: rtl;
-  text-align: right;
+  text-align: center !important;
+  display: block;
+  width: 100%;
+  margin: 0.45rem auto !important;
+  max-width: 40rem;
 }
 
-/* Nested cards (inner panels) */
+/* Hero / foundation banner — center stack */
+#cs-mount .cs-foundation-hero,
+#cs-mount #reminder-hero,
+#cs-mount header[data-tab-hero],
+#cs-mount .cs-hero-standard {
+  text-align: center !important;
+  border-radius: var(--c-radius) !important;
+  border: 1px solid var(--c-gold-soft) !important;
+  background: var(--c-plaque) !important;
+  padding: 1.15rem 1rem 1.25rem !important;
+  margin: 0.75rem 0 1.15rem !important;
+}
+#cs-mount .cs-foundation-hero .fh-bismillah,
+#cs-mount #reminder-hero .fh-bismillah {
+  text-align: center !important;
+  font-size: 1.45rem !important;
+  margin: 0.5rem auto 0.65rem !important;
+}
+#cs-mount .cs-foundation-hero .fh-title,
+#cs-mount #reminder-hero .fh-title {
+  text-align: center !important;
+}
+#cs-mount .cs-foundation-hero .fh-lead,
+#cs-mount .cs-foundation-hero .fh-disc,
+#cs-mount .cs-foundation-hero .fh-kicker {
+  text-align: center !important;
+  max-width: 36rem;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Evidence / ayah cards: Arabic centered above English */
+#cs-mount .taz-card,
 #cs-mount .hw-card,
 #cs-mount .dhk-card,
-#cs-mount .taz-card,
 #cs-mount .q-card,
 #cs-mount .desk-card,
-#cs-mount .cs-plaque > article,
 #cs-mount .cs-plaque .card,
 #cs-mount [id$="-desk"] .card {
-  border-radius: var(--clarity-radius) !important;
-  border: 1px solid rgba(201, 162, 39, 0.22) !important;
-  background: var(--clarity-card-bg) !important;
-  padding: 0.75rem 0.8rem !important;
-  margin: 0.45rem 0 !important;
+  border-radius: var(--c-radius) !important;
+  border: 1px solid var(--c-gold-soft) !important;
+  background: var(--c-card) !important;
+  padding: 0.85rem 0.9rem !important;
+  margin: 0.5rem 0 !important;
+  text-align: start;
+}
+#cs-mount .taz-card [lang="ar"],
+#cs-mount .hw-card [lang="ar"],
+#cs-mount .card [lang="ar"],
+#cs-mount .taz-card .arabic,
+#cs-mount .card .arabic {
+  text-align: center !important;
+  margin-bottom: 0.55rem !important;
 }
 
-/* Kickers */
-#cs-mount .hw-kicker,
-#cs-mount .qk,
-#cs-mount .rf-arkan-kicker,
-#cs-mount .desk-kicker,
-#cs-mount .cs-sec-kicker {
-  font-size: 0.72rem !important;
-  letter-spacing: 0.14em !important;
-  text-transform: uppercase !important;
-  color: var(--clarity-gold-kicker) !important;
-  font-weight: 700 !important;
-  font-family: var(--clarity-font-body) !important;
-}
-
-/* Tab pills — Tazkiyah Message/Diseases style */
+/* Pills */
 #cs-mount .taz-tab,
 #cs-mount .dhk-tab,
 #cs-mount .hw-chip,
 #cs-mount .desk-tab,
 #cs-mount [data-td-tab],
-#cs-mount [data-desk-tab],
 #cs-mount .td-tab,
 #cs-mount .path-pill {
   display: inline-block !important;
   border-radius: 999px !important;
-  border: 1px solid var(--clarity-gold-mid) !important;
-  background: var(--clarity-pill-bg) !important;
-  color: var(--clarity-gold-text) !important;
-  font-family: var(--clarity-font-body) !important;
-  font-size: 0.82rem !important;
-  padding: 0.32rem 0.75rem !important;
+  border: 1px solid var(--c-gold-mid) !important;
+  background: var(--c-pill) !important;
+  color: var(--c-gold-text) !important;
+  font-family: var(--c-font-body) !important;
+  font-size: 0.84rem !important;
+  padding: 0.34rem 0.78rem !important;
   margin: 0.15rem 0.2rem 0.15rem 0 !important;
   cursor: pointer;
   text-decoration: none !important;
-  transition: background 0.15s ease, border-color 0.15s ease;
 }
 #cs-mount .taz-tab.is-active,
 #cs-mount .dhk-tab.is-active,
 #cs-mount .desk-tab.is-active,
 #cs-mount [data-td-tab].is-active,
-#cs-mount [data-td-tab][aria-selected="true"],
-#cs-mount .td-tab.is-active {
-  background: var(--clarity-pill-active) !important;
-  border-color: rgba(201, 162, 39, 0.55) !important;
-  color: #fff8e7 !important;
+#cs-mount [data-td-tab][aria-selected="true"] {
+  background: var(--c-pill-on) !important;
+  border-color: var(--c-gold-mid) !important;
+  color: var(--c-ink) !important;
 }
 
-/* Links / refs */
-#cs-mount section.cs-plaque a,
-#cs-mount [id$="-desk"] a,
+#cs-mount a,
 #cs-mount .ref {
-  color: var(--clarity-gold-link) !important;
+  color: var(--c-gold-link) !important;
 }
-#cs-mount .ref {
-  font-size: 0.78rem !important;
-}
+#cs-mount .ref { font-size: 0.8rem !important; }
 
-/* Disclaimer line */
 #cs-mount .edu-only,
-#cs-mount .disclaimer,
-#cs-mount .cs-edu-note {
-  font-size: 0.78rem !important;
-  color: rgba(230, 236, 232, 0.65) !important;
-  font-family: var(--clarity-font-body) !important;
+#cs-mount .fh-disc,
+#cs-mount .disclaimer {
+  font-size: 0.8rem !important;
+  color: var(--c-ink-mute) !important;
+  text-align: center;
 }
 
-/* Full width within viewport */
-#cs-mount section.cs-plaque,
-#cs-mount [id$="-desk"] {
-  width: 100% !important;
-  max-width: 100% !important;
-}
-
-/* Quiz / flip inherit same chrome without fighting layout */
-#cs-mount #fiqh-quiz-card,
-#cs-mount #reminder-flip-recall {
-  border-radius: var(--clarity-radius) !important;
-  border: 1px solid var(--clarity-gold-soft) !important;
-  background: var(--clarity-plaque-bg) !important;
-}
-#cs-mount #fiqh-quiz-card h2,
-#cs-mount #reminder-flip-recall h2 {
-  font-family: var(--clarity-font-head) !important;
-  color: var(--clarity-gold-text) !important;
-}
-
-/* Prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  #cs-mount .taz-tab,
-  #cs-mount .desk-tab,
-  #cs-mount [data-td-tab] {
-    transition: none !important;
-  }
+/* Top chrome theme pills stay legible */
+.cs-theme-pill.is-on {
+  background: var(--c-pill-on) !important;
+  border-color: var(--c-gold-mid) !important;
 }
