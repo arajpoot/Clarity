@@ -1,12 +1,14 @@
-/*! companion-quiz-paint-only-v1.js · QUIZ-PAINT-ONLY-GREEN-20261228
- * Paint-only for Reminder §16 quiz + §17 flip after shell mount.
- * Does NOT touch mount bridge, paths, chrome, or other desks.
+/*! companion-quiz-paint-only-v1.js · QUIZ-PAINT-QUIET-GREEN-20261228
+ * Single quiet painter for Reminder §16 quiz + §17 flip.
+ * One authority · no poll storm · no mutation re-paint loop.
  * Educational only — not a fatwa.
  */
 (function (w, d) {
   "use strict";
-  if (w.__CLARITY_QUIZ_PAINT_ONLY__ === "QUIZ-PAINT-ONLY-GREEN-20261228") return;
-  w.__CLARITY_QUIZ_PAINT_ONLY__ = "QUIZ-PAINT-ONLY-GREEN-20261228";
+  if (w.__CLARITY_QUIZ_PAINT_QUIET__) return;
+  w.__CLARITY_QUIZ_PAINT_QUIET__ = "QUIZ-PAINT-QUIET-GREEN-20261228";
+  /* supersede older paint-only flags */
+  w.__CLARITY_QUIZ_PAINT_ONLY__ = w.__CLARITY_QUIZ_PAINT_QUIET__;
 
   var BANK = [
     { q: "How many pillars of Islam are classically taught?", opts: ["3", "4", "5", "7"], a: 2, g: "Five: shahāda, ṣalāh, zakāh, ṣawm, ḥajj." },
@@ -28,20 +30,18 @@
   ];
 
   var iQ = 0, iF = 0, cur = null, flipped = false;
+  var paintedQ = false, paintedF = false;
+  var scheduled = false;
+  var cssReady = false;
 
   function $(id) { return d.getElementById(id); }
-  function stuckQ() {
-    var q = $("quiz-seal-question");
-    if (!q) return false;
-    var t = (q.textContent || "").trim();
+
+  function isPlaceholder(el) {
+    if (!el) return true;
+    var t = (el.textContent || "").trim();
     return !t || /loading/i.test(t) || t === "…" || t === "...";
   }
-  function stuckF() {
-    var q = $("rfr-q");
-    if (!q) return false;
-    var t = (q.textContent || "").trim();
-    return !t || t === "…" || t === "..." || /loading/i.test(t);
-  }
+
   function paintOpts(el, opts, attr) {
     el.innerHTML = "";
     opts.forEach(function (label, idx) {
@@ -54,23 +54,33 @@
     });
   }
 
+  function ensureCss() {
+    if (cssReady || $("qf-paint-only-css")) { cssReady = true; return; }
+    var s = d.createElement("style");
+    s.id = "qf-paint-only-css";
+    s.textContent = "#rfr-card.is-flipped .rfr-front{display:none!important}#rfr-card.is-flipped .rfr-back{display:block!important}#rfr-card .rfr-back{display:none}#rfr-card:not(.is-flipped) .rfr-front{display:block}";
+    (d.head || d.documentElement).appendChild(s);
+    cssReady = true;
+  }
+
   function renderQuiz(force) {
     var q = $("quiz-seal-question"), o = $("quiz-seal-options");
     if (!q || !o) return false;
-    if (!force && !stuckQ() && o.querySelector("button")) return true;
+    if (!force && paintedQ && !isPlaceholder(q) && o.querySelector("button")) return true;
     cur = BANK[iQ % BANK.length];
     iQ++;
     q.textContent = cur.q;
     paintOpts(o, cur.opts, "data-quiz-opt");
     var fb = $("quiz-seal-feedback");
     if (fb) fb.textContent = "";
+    paintedQ = true;
     return true;
   }
 
   function renderFlip(force) {
     var q = $("rfr-q"), o = $("rfr-opts");
     if (!q || !o) return false;
-    if (!force && !stuckF() && o.querySelector("button")) return true;
+    if (!force && paintedF && !isPlaceholder(q) && o.querySelector("button")) return true;
     var item = FLIP[iF % FLIP.length];
     var topic = $("rfr-topic"), ans = $("rfr-ans"), guide = $("rfr-guide"), prog = $("rfr-prog"), card = $("rfr-card");
     if (topic) topic.textContent = "Fiqh";
@@ -91,23 +101,25 @@
     if (prog) prog.textContent = ((iF % FLIP.length) + 1) + " / " + FLIP.length;
     flipped = false;
     if (card) card.classList.remove("is-flipped");
+    paintedF = true;
     return true;
   }
 
   function boot(force) {
-    try {
-      if (w.ClarityQuizDesk && typeof w.ClarityQuizDesk.boot === "function") w.ClarityQuizDesk.boot();
-    } catch (e) {}
+    ensureCss();
+    /* soft: try legacy desk once only if placeholders remain */
+    if (force || isPlaceholder($("quiz-seal-question"))) {
+      try {
+        if (w.ClarityQuizDesk && typeof w.ClarityQuizDesk.boot === "function") {
+          w.ClarityQuizDesk.boot();
+        }
+      } catch (e) {}
+    }
     renderQuiz(!!force);
     renderFlip(!!force);
-    if (!$("qf-paint-only-css")) {
-      var s = d.createElement("style");
-      s.id = "qf-paint-only-css";
-      s.textContent = "#rfr-card.is-flipped .rfr-front{display:none!important}#rfr-card.is-flipped .rfr-back{display:block!important}#rfr-card .rfr-back{display:none}#rfr-card:not(.is-flipped) .rfr-front{display:block}";
-      (d.head || d.documentElement).appendChild(s);
-    }
   }
 
+  /* clicks: user-driven only — no auto noise */
   d.addEventListener("click", function (ev) {
     var t = ev.target;
     if (!t || !t.closest) return;
@@ -121,7 +133,10 @@
     var act = t.closest("[data-quiz-act]");
     if (act) {
       var a = act.getAttribute("data-quiz-act");
-      if (a === "next" || a === "new-deck" || a === "reset-seen" || a === "reset-today") renderQuiz(true);
+      if (a === "next" || a === "new-deck" || a === "reset-seen" || a === "reset-today") {
+        paintedQ = false;
+        renderQuiz(true);
+      }
       if (a === "iq-start" || a === "iq-next") {
         var box = $("quiz-seal-iq-box"), iopts = $("quiz-seal-iq-opts");
         if (box && iopts) {
@@ -133,15 +148,15 @@
       }
       return;
     }
-    if (t.closest("#rfr-reveal") || t.closest("#rfr-card")) {
+    if (t.closest("#rfr-reveal") || (t.closest("#rfr-card") && !t.closest("[data-rfr-opt]"))) {
       flipped = !flipped;
       var card = $("rfr-card");
       if (card) card.classList.toggle("is-flipped", flipped);
       return;
     }
-    if (t.closest("#rfr-next")) { iF = (iF + 1) % FLIP.length; renderFlip(true); return; }
-    if (t.closest("#rfr-prev")) { iF = (iF - 1 + FLIP.length) % FLIP.length; renderFlip(true); return; }
-    if (t.closest("#rfr-shuffle")) { iF = Math.floor(Math.random() * FLIP.length); renderFlip(true); return; }
+    if (t.closest("#rfr-next")) { paintedF = false; iF = (iF + 1) % FLIP.length; renderFlip(true); return; }
+    if (t.closest("#rfr-prev")) { paintedF = false; iF = (iF - 1 + FLIP.length) % FLIP.length; renderFlip(true); return; }
+    if (t.closest("#rfr-shuffle")) { paintedF = false; iF = Math.floor(Math.random() * FLIP.length); renderFlip(true); return; }
     if (t.closest("[data-rfr-opt]")) {
       flipped = true;
       var c2 = $("rfr-card");
@@ -149,38 +164,55 @@
     }
   }, true);
 
-  function schedule() {
+  /* One schedule burst after mount — not a loop */
+  function scheduleOnce() {
+    if (scheduled) {
+      /* only re-run if still placeholder */
+      if (isPlaceholder($("quiz-seal-question")) || isPlaceholder($("rfr-q"))) boot(false);
+      return;
+    }
+    scheduled = true;
     boot(false);
-    [80, 250, 600, 1200, 2500].forEach(function (ms) {
-      setTimeout(function () {
-        if (stuckQ() || stuckF()) boot(true);
-      }, ms);
-    });
+    setTimeout(function () { if (isPlaceholder($("quiz-seal-question")) || isPlaceholder($("rfr-q"))) boot(false); }, 400);
+    setTimeout(function () { if (isPlaceholder($("quiz-seal-question")) || isPlaceholder($("rfr-q"))) boot(true); }, 1200);
   }
 
-  d.addEventListener("clarity:tab-mounted", schedule);
-  w.addEventListener("clarity:tab-mounted", schedule);
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", schedule);
-  else schedule();
-  w.addEventListener("load", function () { setTimeout(function () { boot(true); }, 200); });
+  d.addEventListener("clarity:tab-mounted", function () {
+    scheduled = false; /* allow one burst per mount */
+    paintedQ = false;
+    paintedF = false;
+    scheduleOnce();
+  });
+  w.addEventListener("clarity:tab-mounted", function () {
+    scheduled = false;
+    paintedQ = false;
+    paintedF = false;
+    scheduleOnce();
+  });
 
-  var n = 0;
-  var iv = setInterval(function () {
-    n++;
-    if (stuckQ() || stuckF()) boot(true);
-    if (n > 36) clearInterval(iv);
-  }, 500);
+  if (d.readyState === "loading") {
+    d.addEventListener("DOMContentLoaded", scheduleOnce);
+  } else {
+    scheduleOnce();
+  }
 
-  function watch() {
+  /* Watch mount once — first time nodes appear, paint once; disconnect */
+  function watchOnce() {
     var m = $("cs-mount") || d.querySelector("[data-cs-mount]");
-    if (!m || m.getAttribute("data-qf-po-mo") === "1") return;
-    m.setAttribute("data-qf-po-mo", "1");
+    if (!m || m.getAttribute("data-qf-quiet-mo") === "1") return;
+    m.setAttribute("data-qf-quiet-mo", "1");
     try {
-      new MutationObserver(function () {
-        if ($("quiz-seal-question") || $("rfr-q")) schedule();
-      }).observe(m, { childList: true, subtree: true });
+      var mo = new MutationObserver(function () {
+        if ($("quiz-seal-question") || $("rfr-q")) {
+          scheduleOnce();
+          try { mo.disconnect(); } catch (e) {}
+        }
+      });
+      mo.observe(m, { childList: true, subtree: true });
+      /* safety disconnect */
+      setTimeout(function () { try { mo.disconnect(); } catch (e) {} }, 8000);
     } catch (e) {}
   }
-  watch();
-  setTimeout(watch, 400);
+  watchOnce();
+  setTimeout(watchOnce, 300);
 })(window, document);
