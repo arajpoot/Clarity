@@ -1,22 +1,62 @@
-/*! companion-edu-plaque-v1.js · T4 enrichment
- * Shared educational disclaimer using semantic tokens
- * GOV D1 honesty · C1 plaque · R2 no derichment of tab body
- * Inserts once under room nav / theme pills — not inside tab engines
+/*! companion-edu-plaque-v1.js · T4b About-only
+ * Educational disclaimer lives on About tab — not above companion banner
+ * Removes any top-level plaque left by older builds
+ * Educational only — not a fatwa
  */
 (function (g, d) {
   "use strict";
-  if (g.__CU_EDU_PLAQUE_V1__) return;
+  if (g.__CU_EDU_PLAQUE_V1__) {
+    /* continue — re-bind */
+  }
   g.__CU_EDU_PLAQUE_V1__ = true;
 
-  function inject() {
-    if (d.getElementById("cu-companion-edu-plaque")) return;
+  function removeTopPlaques() {
+    d.querySelectorAll("#cu-companion-edu-plaque").forEach(function (el) {
+      /* keep if inside about tab root */
+      var about =
+        el.closest('[data-clarity-tab="about"]') ||
+        el.closest('[data-tab-owned="about"]') ||
+        el.closest('[data-cs-tab-panel="about"]') ||
+        el.closest("#tab-about") ||
+        el.closest('[data-self-contained="about"]');
+      if (!about && el.parentNode) el.parentNode.removeChild(el);
+    });
+  }
+
+  function aboutRoot() {
+    return (
+      d.querySelector('[data-clarity-tab="about"]') ||
+      d.querySelector('[data-tab-owned="about"]') ||
+      d.querySelector('[data-self-contained="about"]') ||
+      d.querySelector("#tab-about") ||
+      d.querySelector('[data-cs-tab-panel="about"]') ||
+      null
+    );
+  }
+
+  function isAbout() {
+    var t = (d.body && d.body.getAttribute("data-cs-tab")) || "";
+    if (t === "about") return true;
+    if (aboutRoot()) {
+      var root = aboutRoot();
+      if (root.offsetParent !== null || root.querySelector) return t === "about" || !!root.closest("#cs-mount");
+    }
+    return t === "about";
+  }
+
+  function injectAbout() {
+    removeTopPlaques();
+    if (!isAbout()) return;
+    var root = aboutRoot() || d.querySelector("#cs-mount") || d.body;
+    if (!root) return;
+    if (root.querySelector("#cu-companion-edu-plaque")) return;
     var el = d.createElement("aside");
     el.id = "cu-companion-edu-plaque";
     el.setAttribute("role", "note");
     el.setAttribute("data-gov-clause", "D1 C1");
-    el.setAttribute("data-build-seal", "COMPANION-T4-EDU-20261228");
+    el.setAttribute("data-build-seal", "COMPANION-T4B-ABOUT-20261228");
     el.style.cssText =
-      "max-width:42rem;margin:0.55rem auto 0.75rem;padding:0.75rem 1rem;" +
+      "max-width:42rem;margin:0.75rem auto 1rem;padding:0.75rem 1rem;" +
       "border-radius:var(--cs-radius-plaque,16px);" +
       "border:1px solid var(--cs-edge-soft,rgba(201,162,39,.28));" +
       "background:var(--cs-plaque,linear-gradient(165deg,rgba(12,28,22,.97),rgba(7,16,13,.99)));" +
@@ -33,24 +73,27 @@
       '<a href="/" style="color:var(--cs-gold-deep,#c9a227)">Port</a> · ' +
       '<a href="/docs/governance/" style="color:var(--cs-gold-deep,#c9a227)">Governance</a>' +
       "</p>";
-    var anchor =
-      d.getElementById("cu-companion-theme-pills") ||
-      d.querySelector(".cs-room-nav") ||
-      d.querySelector(".companion-banner-shell") ||
-      null;
-    if (anchor && anchor.parentNode) {
-      if (anchor.nextSibling) anchor.parentNode.insertBefore(el, anchor.nextSibling);
-      else anchor.parentNode.appendChild(el);
-    } else if (d.body) {
-      d.body.insertBefore(el, d.body.firstChild);
-    }
+    var h1 = root.querySelector("h1");
+    if (h1 && h1.parentNode) h1.parentNode.insertBefore(el, h1.nextSibling);
+    else root.insertBefore(el, root.firstChild);
   }
 
   function boot() {
-    inject();
-    setTimeout(inject, 400);
+    removeTopPlaques();
+    injectAbout();
+    setTimeout(function () {
+      removeTopPlaques();
+      injectAbout();
+    }, 400);
+    setTimeout(function () {
+      removeTopPlaques();
+      injectAbout();
+    }, 1200);
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  g.ClarityCompanionEduPlaque = { version: "20261228T4" };
+  g.addEventListener("clarity:tab-mounted", boot);
+  g.addEventListener("clarity:tabchange", boot);
+  g.addEventListener("hashchange", boot);
+  g.ClarityCompanionEduPlaque = { version: "20261228T4B", place: "about-only" };
 })(typeof window !== "undefined" ? window : this, document);
