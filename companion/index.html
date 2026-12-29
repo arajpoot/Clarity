@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-campus-calm-target="1" data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-NOTES-DAYN-20261224" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion" data-gov-build="COMPANION-GOV-AUDIT-GREEN-20261228" data-tawheed-shell="TAWHEED-SHELL-WIRE-GREEN-20261228">
+<html data-gov-model="GOV-20261228-TAWHEED-FORTRESS" data-campus-calm-target="1" data-gov-clause="GOV-SEM-TOPO-1 GOV-ENG-OWN-1" data-gov-sem-topo="1" data-shell-build="CM-COMPANION-SHELL-MOUNT-V2-20261229" data-governance="GOV-20261213" data-clause-c1="1" data-shell-core="1" data-companion-foundation-seal="v1" data-path-legacy-clean="1" lang="en" data-clarity-room="companion" data-shell-mode="companion" data-gov-build="COMPANION-GOV-AUDIT-GREEN-20261228" data-tawheed-shell="TAWHEED-SHELL-WIRE-GREEN-20261228">
 <head>
 <!-- §C1 ISLANDS SAFE1 · tags + isolation only · NO contain on fixed chrome · NO MO loop
   Owner engines preserved · educational only — not a fatwa
@@ -239,7 +239,7 @@ html[data-theme="light"] .cs-theme-pill{background:#fff;color:#2a332c}
 <script src="/companion/assets/companion-phase-d-craft-isolation-v1.js?v=20261201SOS" defer></script>
 
 <script src="/companion/assets/companion-shell-v1.js?v=20261208STICKY1" defer></script>
-<script src="/companion/assets/companion-mount-fortify-v1.js?v=20261208STICKY1" defer></script>
+<script src="/companion/assets/companion-mount-fortify-v2.js?v=SHELL-MOUNT-FIX-20261229" defer></script>
 <script src="/companion/assets/companion-mount-text-leak-guard-v1.js?v=20261216G1" defer></script>
 
 <!-- Companion foundation fortify F2 · auto-wired · no manual edit -->
@@ -2353,5 +2353,26 @@ a:focus-visible, button:focus-visible {
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="/companion/assets/companion-action-hereafter-path.js?v=20261222HEP5" defer></script>
 <script src="/companion/assets/companion-action-mount-wire-v1.js?v=ACTION-MOUNT-FIX-GREEN-20261228" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script id="cs-mount-v2-inline-nudge">
+/*! Ensure mount fortify v2 patches even if defer order races */
+(function(w,d){
+  function tryPatch(){
+    try{
+      if(w.ClarityCompanionShell && w.ClarityCompanionShell.__fortifiedV2) return true;
+      /* v2 file sets patch on load; just re-dispatch if already mounted */
+      var m=d.getElementById("cs-mount");
+      if(m && m.querySelector("[data-cs-mounted]")){
+        var tab=(m.querySelector("[data-cs-mounted]").getAttribute("data-cs-mounted"))||"reminder";
+        d.dispatchEvent(new CustomEvent("clarity:tab-mounted",{detail:{tab:tab,root:m}}));
+      }
+    }catch(e){}
+    return false;
+  }
+  [100,400,1000].forEach(function(ms){ setTimeout(tryPatch, ms); });
+})(window,document);
+</script>
+
 </body>
 </html>
