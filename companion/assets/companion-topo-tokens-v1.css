@@ -1,0 +1,132 @@
+/*! companion-topo-tokens-v1.css · P5-TOPO-TOKENS-GREEN-20261229
+ * §C1 Islamic topography tokens — shell-wide, tabs not stripped
+ * Aligns with GOV-SEM-TOPO-1 / Tazkiyah chrome
+ * Educational only — not a fatwa
+ */
+@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap");
+
+:root,
+[data-theme="dark"],
+[data-color-mode="night"] {
+  --c-bg: #0b1f1a;
+  --c-card: #0f2a22;
+  --c-ink: #e8f0ea;
+  --c-muted: #9bb5a8;
+  --c-gold: #d4b45a;
+  --c-gold-soft: rgba(201, 162, 39, 0.35);
+  --c-accent: #1fa67a;
+  --c-plaque: linear-gradient(165deg, rgba(12, 28, 22, 0.97), rgba(8, 16, 12, 0.95));
+  --c-font-en: Georgia, "Times New Roman", serif;
+  --c-font-display: "Cormorant Garamond", Georgia, serif;
+  --c-font-ar: Amiri, "Scheherazade New", "Noto Naskh Arabic", serif;
+  --c-ar-size: 1.35rem;
+  --c-ar-line: 2.05;
+}
+
+[data-theme="light"],
+[data-color-mode="day"] {
+  --c-bg: #f4f7f5;
+  --c-card: #ffffff;
+  --c-ink: #1a2e28;
+  --c-muted: #5a7268;
+  --c-gold: #9a7b2c;
+  --c-gold-soft: rgba(154, 123, 44, 0.35);
+  --c-accent: #0d7a58;
+  --c-plaque: linear-gradient(165deg, #f7faf8, #eef5f1);
+}
+
+/* Mount host + plaques */
+#cs-mount,
+#room-content,
+.cs-rich-tab {
+  color: var(--c-ink);
+  font-family: var(--c-font-en);
+}
+
+#cs-mount .cs-plaque,
+#room-content .cs-plaque,
+section.cs-plaque,
+[data-section].cs-plaque,
+[data-x1-owner] {
+  border-radius: 16px;
+  border: 1px solid var(--c-gold-soft);
+  background: var(--c-plaque);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+#cs-mount h1,
+#cs-mount h2,
+#cs-mount .fh-title,
+#cs-mount .cs-tab-title,
+#room-content h1,
+#room-content h2 {
+  font-family: var(--c-font-display);
+  color: var(--c-gold);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#cs-mount h3,
+#room-content h3 {
+  font-family: var(--c-font-display);
+  color: var(--c-gold);
+  font-weight: 600;
+}
+
+/* Arabic / RTL blocks — readable Amiri */
+#cs-mount [lang="ar"],
+#cs-mount .arabic,
+#cs-mount .rp-ar,
+#cs-mount .hep-ar,
+#cs-mount .cd-ar,
+#cs-mount .fh-bismillah,
+#room-content [lang="ar"],
+#room-content .arabic {
+  font-family: var(--c-font-ar) !important;
+  font-size: var(--c-ar-size);
+  line-height: var(--c-ar-line);
+  direction: rtl;
+  text-align: center;
+  color: var(--c-gold);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Gold pills / tabs */
+#cs-mount .rp-btn,
+#cs-mount .hep-tab,
+#cs-mount .cd-nav button,
+#cs-mount [data-td-tab],
+#cs-mount .cs-door-btn {
+  border-radius: 999px;
+  border: 1px solid var(--c-gold-soft);
+  font-family: var(--c-font-en);
+}
+
+#cs-mount .hep-tab.is-on,
+#cs-mount .cd-nav button.is-on,
+#cs-mount .cd-nav button[aria-selected="true"],
+#cs-mount [data-td-tab][aria-selected="true"] {
+  border-color: var(--c-gold);
+  background: rgba(201, 162, 39, 0.12);
+}
+
+/* Lead / body */
+#cs-mount .lead,
+#cs-mount .fh-lead,
+#cs-mount .cs-tab-sub {
+  color: var(--c-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* Full width content */
+#cs-mount main,
+#cs-mount [data-tab-owned] main,
+#action-main,
+#notes-main,
+#reality-main {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
