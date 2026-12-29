@@ -1,0 +1,118 @@
+{
+  "version": "P4-X1-OWNERSHIP-GREEN-20261229",
+  "clause": "X1",
+  "contract": "GOV-20261228-TAWHEED-FORTRESS",
+  "islands": {
+    "rp-commands": {
+      "tab": "reminder",
+      "attrs": {
+        "data-rp": [
+          "cmd-prev",
+          "cmd-next",
+          "cmd-fetch"
+        ]
+      },
+      "engine": "ClarityCommandsWire"
+    },
+    "rp-tawheed-desk": {
+      "tab": "reminder",
+      "attrs": {
+        "data-td-tab": [
+          "message",
+          "rububiyyah",
+          "uluhiyyah",
+          "asma",
+          "live",
+          "sources"
+        ]
+      },
+      "engine": "ClarityTawheedDesk"
+    },
+    "rp-names": {
+      "tab": "reminder",
+      "attrs": {
+        "data-rp": [
+          "name-prev",
+          "name-next",
+          "name-rand"
+        ]
+      },
+      "engine": "ClarityAsmaShell"
+    },
+    "rp-pname": {
+      "tab": "reminder",
+      "attrs": {
+        "data-rp": [
+          "pname-next",
+          "pname-prev",
+          "prophet-next"
+        ]
+      },
+      "engine": "ClarityAsmaShell"
+    },
+    "rp-seerah-desk": {
+      "tab": "reminder",
+      "attrs": {
+        "data-rp": [
+          "seerah-next",
+          "seerah-expand",
+          "seerah-online"
+        ]
+      },
+      "engine": "ClaritySeerahDesk"
+    },
+    "fiqh-quiz-card": {
+      "tab": "reminder",
+      "attrs": {
+        "data-rp": []
+      },
+      "engine": "ClarityQuizPaint"
+    },
+    "action-commanders-desk": {
+      "tab": "action",
+      "attrs": {
+        "data-cd-tab": [
+          "message",
+          "limits",
+          "prophet",
+          "early",
+          "west",
+          "later",
+          "live",
+          "media",
+          "sources"
+        ]
+      },
+      "engine": "ClarityCommandersDesk"
+    },
+    "action-hereafter-path-desk": {
+      "tab": "action",
+      "attrs": {
+        "data-hep-tab": [
+          "message",
+          "learn",
+          "playbook",
+          "steps",
+          "daily"
+        ]
+      },
+      "engine": "ClarityHereafterPath"
+    },
+    "reflection-tazkiyah-desk": {
+      "tab": "reflection",
+      "attrs": {},
+      "engine": "ClarityTazkiyahDesk"
+    },
+    "meme-section": {
+      "tab": "notes",
+      "attrs": {},
+      "engine": "NotesMeme"
+    }
+  },
+  "rules": [
+    "X1.1 Document-level listeners require ownership matrix entry",
+    "X1.2 Island exclusive: stopImmediatePropagation only inside owner root for owned attr values",
+    "X1.3 No dual capture+bubble on same global action without distinct jobs",
+    "X1.4 Handler in island A must not repaint island B as side effect"
+  ]
+}
