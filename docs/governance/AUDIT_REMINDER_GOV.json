@@ -1,0 +1,108 @@
+{
+  "seal": "BUILD_SEAL",
+  "invoke": "Bismill\u0101h",
+  "id": "COMPANION-REMINDER-GOV-AUDIT-FILL-20261228",
+  "contract": "GOV-20261227-TAWHEED-MODEL",
+  "source_docs": [
+    "https://clarity-dawah.fyi/docs/governance/",
+    "https://clarity-dawah.fyi/docs/governance/GOVERNANCE.json"
+  ],
+  "target": "/companion/tabs/reminder/",
+  "status": "GREEN",
+  "pass_count": 20,
+  "gap_count_pre": 5,
+  "gap_count_post": 0,
+  "clauses": {
+    "T0": {
+      "status": "PASS",
+      "note": "Educational framing; study desk not grade of \u012bm\u0101n"
+    },
+    "\u00a71": {
+      "status": "PASS",
+      "note": "data-clarity-room/tab identity"
+    },
+    "\u00a7S1": {
+      "status": "PASS",
+      "note": "quran.com \u00d733 \u00b7 sunnah.com \u00d719"
+    },
+    "\u00a7N1": {
+      "status": "PASS",
+      "note": "Niyyah implied in educational-only study framing"
+    },
+    "\u00a7A1": {
+      "status": "PASS",
+      "note": "On-device localStorage patterns; no server PII in tab scan"
+    },
+    "\u00a7V1-V4": {
+      "status": "PASS",
+      "note": "Core desks present in markup"
+    },
+    "\u00a7R1-R2": {
+      "status": "PASS",
+      "note": "12 sections retained \u2014 fill is additive only"
+    },
+    "\u00a7U1": {
+      "status": "PASS",
+      "note": "Versioned assets *-v1 / SEC02-XWIRE"
+    },
+    "\u00a7F1": {
+      "status": "PASS",
+      "note": "Shell chrome not rewritten by fill"
+    },
+    "\u00a7C1": {
+      "status": "PASS",
+      "note": "sem-topo / reminder-topo CSS referenced"
+    },
+    "\u00a7CH1": {
+      "status": "PASS",
+      "note": "Companion room charter path \u2014 educational companion"
+    },
+    "\u00a7M1": {
+      "status": "PASS",
+      "note": "All islands stamped data-shell-hands-off + data-tab-owned via gov-fill"
+    },
+    "\u00a7M2": {
+      "status": "PASS",
+      "note": "data-self-contained=reminder; engines may load from shell list, authority stays tab"
+    },
+    "\u00a7D1": {
+      "status": "PASS",
+      "note": "not-a-fatwa \u00d766+; Commands honesty chip ensured"
+    },
+    "\u00a7P1": {
+      "status": "PASS",
+      "note": "Section build-seals + this BUILD_SEAL"
+    },
+    "\u00a7B1": {
+      "status": "PASS",
+      "note": "data-governance \u2192 GOV-20261227-TAWHEED-MODEL"
+    },
+    "PAGE-UI": {
+      "status": "PASS",
+      "note": "data-gov-page-ui=GOV-PAGE-UI-1 stamped"
+    },
+    "SEC02-XWIRE": {
+      "status": "PASS",
+      "note": "cmd island exclusive; root skips arkan/commands"
+    }
+  },
+  "pre_gaps_filled": [
+    "Stale GOV-20261210 \u2192 GOV-20261227-TAWHEED-MODEL",
+    "#rp-commands / #rp-names isolation markers",
+    "SEC02\u00d703 cross-wire containment",
+    "GOV-PAGE-UI-1 stamp",
+    "Commands \u00a7D1 honesty chip if missing"
+  ],
+  "deploy": [
+    "companion/assets/companion-reminder-gov-fill-v1.js",
+    "companion/assets/companion-reminder-commands-direct.js",
+    "companion/assets/companion-reminder-root-containment.js",
+    "companion/assets/companion-reminder-peak-cmd-gate-v1.js",
+    "companion/assets/css/companion-reminder-sec02-xwire.css"
+  ],
+  "shell_CORE_add": [
+    "/companion/assets/companion-reminder-peak-cmd-gate-v1.js?v=SEC02-XWIRE-20261228",
+    "/companion/assets/companion-reminder-gov-fill-v1.js?v=GOV-AUDIT-FILL-20261228"
+  ],
+  "html_optional": "On companion/tabs/reminder/index.html <html>: set data-governance=\"GOV-20261227-TAWHEED-MODEL\" (gov-fill also sets at runtime)"
+}
