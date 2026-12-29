@@ -634,6 +634,8 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
   <h1 class="fh-title">Notes · craft on this device</h1>
   <p class="fh-lead">Meme studio and study doors — craft that serves clarity, not spectacle.</p>
   </header>
+<main id="notes-main" data-tab-owned="notes" data-gov-sem-topo="1" data-gov-p3="P3-SEMANTIC-ISLANDS-GREEN-20261229" role="main">
+
 
 <section id="notes-dayn-ledger-desk"
   class="cs-plaque notes-dayn-ledger-desk"
@@ -1079,7 +1081,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 
 
 
-<section class="cs-plaque" id="notes-flashcards" data-notes-section="flashcards-horizon" data-upgrade-isolate="1" data-path-min="seeker">
+<section class="cs-plaque" id="notes-flashcards" data-notes-section="flashcards-horizon" data-upgrade-isolate="1" data-path-min="seeker" data-section="notes-flashcards" data-gov-sem="P3">
   <p class="rp-chip">Horizon · guidance cards · 16:9 share</p>
   <h2>Flash cards · scenery · share</h2>
   <p class="lead">Visible face only → PNG. Default <strong>16:9</strong> for X/Facebook. Educational only — not a fatwa.</p>
@@ -1407,7 +1409,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 </style>
 
 
-<section id="notes-shared-scenery" data-notes-section="shared-scenery" data-upgrade-isolate="1">
+<section id="notes-shared-scenery" data-notes-section="shared-scenery" data-upgrade-isolate="1" data-section="notes-shared-scenery" data-gov-sem="P3">
   <p class="rp-chip">Shared · cards &amp; meme · one scenery desk</p>
   <h2>Scenery desk · paint both</h2>
   <p class="lead">One pick paints <strong>flash cards</strong> and <strong>Meme Studio</strong>. Re-tap cycles the pool. Educational only — not a fatwa.</p>
@@ -2107,7 +2109,7 @@ details.clarity-embed-fold:not([open]) .clarity-embed-body{
 #meme-section p.disc:not(#notes-tab-edu-footer){display:none!important}
 #meme-section .meme-enrich-banner p{opacity:.92}
 </style>
-<section id="meme-section" data-governance="GOV-20261210" data-clause-m1="ClarityTabModel" data-educational="1" class="cs-plaque meme-atelier-live" data-module="notes-meme-studio" data-isolated="1" data-path-min="seeker" data-notes-section="meme-studio" data-upgrade-isolate="1" aria-label="Meme Studio">
+<section id="meme-section" data-governance="GOV-20261210" data-clause-m1="ClarityTabModel" data-educational="1" class="cs-plaque meme-atelier-live" data-module="notes-meme-studio" data-isolated="1" data-path-min="seeker" data-notes-section="meme-studio" data-upgrade-isolate="1" aria-label="Meme Studio" data-section="meme-section" data-gov-sem="P3">
 
 <style id="notes-meme-hk-rails-css">
 #meme-section .meme-bg-top-rail{
@@ -2771,7 +2773,7 @@ label.meme-field{display:none!important}
 
 
 </section>
-<section class="cs-plaque" id="notes-doors" data-path-min="seeker">
+<section class="cs-plaque" id="notes-doors" data-path-min="seeker" data-section="notes-doors" data-gov-sem="P3">
   <h2 class="cs-plaque-title">Open elsewhere</h2>
   <p class="lead">Same tools, quieter Notes.</p>
   <div class="nl-doors">
@@ -3388,7 +3390,7 @@ function hajjMarkDone(){var p=hajjProg();p[hajjId()]=true;hajjSave(p);hajjShowSt
 function hajjMarkUndone(){var p=hajjProg();delete p[hajjId()];hajjSave(p);hajjShowStep(hajjId());try{hajjChecklistRender()}catch(e){}}
 function hajjTalbiyah(d){var n=0;try{n=parseInt(clarityLS.getItem(HAJJ_TALB)||'0',10)||0}catch(e){}if(d===0)n=0;else n=Math.max(0,n+d);try{clarityLS.setItem(HAJJ_TALB,String(n))}catch(e){}var el=document.getElementById('hajj-talbiyah-count');if(el)el.textContent=String(n)}
 function hajjWhereAmI(){var a=prompt('Day? 0=before, 8=Mina, 9=Arafah, 10=Eid, 11-13=Tashriq');if(a===null)return;var map={'0':'prep','8':'tarwiyah','9':'arafah','10':'jamarat10','11':'tashreeq','12':'tashreeq','13':'tashreeq'};hajjShowStep(map[String(a).trim()]||'prep')}
-function hajjPrintChecklist(){var p=hajjProg(),nusk=(document.getElementById('hajj-nusk')||{}).value||'tamattu',h='<html><head><title>Hajj checklist</title></head><body><h1>Hajj checklist</h1><p>Nusk: '+nusk+'</p><ol>';HAJJ_STEPS.forEach(function(s){if(s.id==='mistakes')return;h+='<li>'+(p[s.id]?'[x] ':'[ ] ')+s.title+'</li>'});h+='</ol></body></html>';var w=window.open('','_blank');if(!w){alert('Allow pop-ups');return}w.document.write(h);w.document.close();try{w.print()}catch(e){}}
+function hajjPrintChecklist(){var p=hajjProg(),nusk=(document.getElementById('hajj-nusk')||{}).value||'tamattu',h='<html><head><title>Hajj checklist</title></head><div class="cs-embed-fragment" data-was-body="1" data-gov-p3="P3-SEMANTIC-ISLANDS-GREEN-20261229"><h1>Hajj checklist</h1><p>Nusk: '+nusk+'</p><ol>';HAJJ_STEPS.forEach(function(s){if(s.id==='mistakes')return;h+='<li>'+(p[s.id]?'[x] ':'[ ] ')+s.title+'</li>'});h+='</ol></div></html>';var w=window.open('','_blank');if(!w){alert('Allow pop-ups');return}w.document.write(h);w.document.close();try{w.print()}catch(e){}}
 function hajjInit(){try{hajjChecklistRender()}catch(e){}if(!document.getElementById('hajj-guide-card'))return;hajjFill();try{var el=document.getElementById('hajj-talbiyah-count');if(el)el.textContent=String(parseInt(clarityLS.getItem(HAJJ_TALB)||'0',10)||0)}catch(e){}hajjShowStep(hajjId()||'prep')}
 try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}}catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){try{hajjInit();if(typeof renderQuestions==='function')renderQuestions()}catch(e){}});
@@ -3437,9 +3439,9 @@ function hajjChecklistPrint(){
   var p=(typeof hajjProg==='function')?hajjProg():{};
   var nusk='tamattu';
   try{nusk=clarityLS.getItem('clarity_hajj_nusk')||'tamattu';}catch(e){}
-  var h='<html><head><title>Hajj checklist</title></head><body><h1>Hajj checklist</h1><p>Nusk: '+nusk+'</p><ol>';
+  var h='<html><head><title>Hajj checklist</title></head><div class="cs-embed-fragment" data-was-body="1" data-gov-p3="P3-SEMANTIC-ISLANDS-GREEN-20261229"><h1>Hajj checklist</h1><p>Nusk: '+nusk+'</p><ol>';
   HAJJ_STEPS.forEach(function(s){if(s.id==='mistakes')return;h+='<li>'+(p[s.id]?'[x] ':'[ ] ')+s.title+' — '+(s.day||'')+'</li>';});
-  h+='</ol></body></html>';
+  h+='</ol></div></html>';
   var w=window.open('','_blank');if(!w){alert('Allow pop-ups');return;}
   w.document.write(h);w.document.close();try{w.print()}catch(e){}
 }
@@ -3969,7 +3971,7 @@ function memeSurpriseMe(){
       '.box{border:1px solid #d4c4a0;border-radius:10px;padding:.85rem 1rem;margin:.6rem 0;background:#faf7ef}' +
       '.note{font-size:.85rem;color:#555;margin-top:1.5rem}' +
       '@media print{body{margin:0}}' +
-      '</style></head><body>' +
+      '</style></head><div class="cs-embed-fragment" data-was-body="1" data-gov-p3="P3-SEMANTIC-ISLANDS-GREEN-20261229">' +
       '<h1>Clarity · Legacy One-Pager</h1>' +
       '<p class="meta">Prepared for: <strong>' + (name || '—') + '</strong> · ' + today + '</p>' +
       '<div class="box"><strong>Intention</strong><br>I am preparing my affairs and sending light ahead for the long stay. This page is a personal reminder, not a legal document.</div>' +
@@ -3983,7 +3985,7 @@ function memeSurpriseMe(){
       '<p style="direction:rtl;font-size:1.25rem;text-align:right">رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ</p>' +
       '<p>Our Lord, accept from us. Indeed You are the Hearing, the Knowing. (2:127)</p>' +
       '<p class="note">Educational summary only. For inheritance and will rulings consult a qualified scholar in your jurisdiction. Generated by Clarity – Furnish Your Grave.</p>' +
-      '</body></html>';
+      '</div></html>';
     var w = window.open('', '_blank');
     if (!w) { alert('Allow pop-ups to print the legacy page.'); return; }
     w.document.write(html);
@@ -6169,7 +6171,7 @@ try {
 <!-- CASTLE: notes-meme-studio END -->
 <!-- CASTLE: notes-local-directory BEGIN -->
 <section id="notes-local-directory" class="nd-shell nd-castle" data-module="notes-local-directory" data-isolated="1" data-path-min="seeker" data-enrichment="local-directory-v13-dual" data-notes-self-contained="1" 
-<p id="notes-tab-edu-footer" class="disc" style="text-align:center;margin:1.5rem .75rem 1rem;opacity:.9;font-size:.78rem">Educational only — not a fatwa. Verify with Qurʾān, Sunnah, and a qualified teacher.</p>
+<p id="notes-tab-edu-footer" class="disc" style="text-align:center;margin:1.5rem .75rem 1rem;opacity:.9;font-size:.78rem" data-section="notes-local-directory" data-gov-sem="P3">Educational only — not a fatwa. Verify with Qurʾān, Sunnah, and a qualified teacher.</p>
 data-notes-section="local-directory" aria-label="Local directory · masjid schools and halal">
   <div class="nd-head">
     <span class="nd-kicker">Notes · local directory</span>
@@ -7235,7 +7237,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
   </div>
   
 </section>
-<section class="cs-plaque" id="notes-overview" data-path-min="seeker" data-notes-section="overview" data-upgrade-isolate="1" data-notes-bottom-stack="1" data-build-seal="NOTES-BOTTOM-STACK-20261224">
+<section class="cs-plaque" id="notes-overview" data-path-min="seeker" data-notes-section="overview" data-upgrade-isolate="1" data-notes-bottom-stack="1" data-build-seal="NOTES-BOTTOM-STACK-20261224" data-section="notes-overview" data-gov-sem="P3">
   <h2 class="cs-plaque-title">Notes · light shelf</h2>
   <p class="lead">This tab keeps <strong>Meme Studio</strong> fully on-device. Quiz moved to <strong>Reminder · L4</strong>. Verse · ḥadīth · command · Asmāʾ pills load on this tab (no Journey tab needed).</p>
   <ul style="margin:.5rem 0;padding-inline-start:1.1rem;line-height:1.5;font-size:.9rem">
@@ -7277,6 +7279,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
 </script>
 
 </article>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 
@@ -7334,7 +7337,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
       "border:1px solid rgba(201,162,39,.45);background:linear-gradient(165deg,#12302a,#0a1812);overflow:auto}" +
       ".back{transform:rotateY(180deg)}.tag{font-size:.7rem;color:#e8d5a3;text-transform:uppercase}" +
       ".q{font-weight:700;margin:.45rem 0}.wm{text-align:center;font-size:.72rem;opacity:.75;margin-top:1rem}" +
-      "</style></head><body><div class=\"wrap\"><p class=\"hint\">Tap card to flip · educational only — not a fatwa</p>" +
+      "</style></head><div class="cs-embed-fragment" data-was-body="1" data-gov-p3="P3-SEMANTIC-ISLANDS-GREEN-20261229"><div class=\"wrap\"><p class=\"hint\">Tap card to flip · educational only — not a fatwa</p>" +
       "<input type=\"checkbox\" id=\"flip\"/><label for=\"flip\"><div class=\"inner\">" +
       "<div class=\"face\"><span class=\"tag\">" + escapeHtml(item.topic || "Guidance") + "</span>" +
       "<p class=\"q\">" + escapeHtml(item.q) + "</p><ul>" + opts + "</ul></div>" +
@@ -7342,7 +7345,7 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
       "<p class=\"q\">" + escapeHtml(item.ans || "") + "</p>" +
       "<p>" + escapeHtml(item.guide || "") + "</p>" +
       "<p style=\"color:#e8d5a3;font-size:.8rem\">" + escapeHtml(item.ref || "") + "</p></div>" +
-      "</div></label><p class=\"wm\">clarity-dawah.fyi · educational only — not a fatwa</p></div></body></html>";
+      "</div></label><p class=\"wm\">clarity-dawah.fyi · educational only — not a fatwa</p></div></div></html>";
   }
 
   function downloadBlob(filename, text, mime) {
@@ -7374,6 +7377,8 @@ data-notes-section="local-directory" aria-label="Local directory · masjid schoo
     var html = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"/><title>Clarity deck</title></head><body>" +
       parts.join("\n") + "<p style=\"text-align:center\">educational only — not a fatwa</p><aside class="cm-gov-act" data-gov="act-line" style="margin:1rem;padding:.75rem 1rem;border-left:3px solid #c9a227;background:rgba(15,76,58,.2)"><strong>One way to act — not a ruling:</strong> Capture one verified reminder with a source before sharing. Educational only — not a fatwa.</aside>
 <script src="/companion/assets/companion-notes-visibility-v1.js?v=20261221P6R2" defer></script>
+
+</main>
 </body></html>";
     downloadBlob("clarity-horizon-deck.html", html);
     status("Deck HTML ready");
