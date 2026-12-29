@@ -1,372 +1,312 @@
 <!DOCTYPE html>
-<html lang="en" data-gov-build="GOV-20261227-TAWHEED-MODEL" data-invocation-key="Bismillāh" data-contract-axis="tawhid" data-contract-model="1" data-gov-build="GOV-M2-ENGINES-SHELL-GREEN-20261228">
+<html lang="en" data-gov-build="GOV-20261228-TAWHEED-FORTRESS" data-invocation-key="Bismillāh" data-unified-contract="20261228F1" data-axis="tawhid">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Master Foundation Contract · Tawḥīd Pillar · Model · Clarity</title>
-<meta name="description" content="Clarity-wide binding Master Foundation Contract, Tawḥīd-centered. Model document for all rooms and upgrades. Educational only — not a fatwa."/>
-<meta name="theme-color" content="#0a1210"/>
-<link rel="canonical" href="https://clarity-dawah.fyi/docs/governance/"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="dark light"/>
+<title>Master Foundation Contract · Tawḥīd Fortress · Clarity</title>
+<meta name="description" content="Clarity Master Foundation Contract — Tawḥīd Fortress. Educational only — not a fatwa."/>
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&display=swap");
 :root {
-  --bg: #070f0c; --panel: rgba(12,28,20,.96); --line: rgba(201,162,39,.5);
-  --gold: #c9a227; --text: #e8f0ea; --muted: #a8b8ae; --pad: clamp(.85rem, 3vw, 2rem);
+  --bg: #0b1f1a; --card: #0f2a22; --text: #e8f0ea; --muted: #9bb5a8;
+  --gold: #d4b45a; --border: rgba(212,180,90,.28); --accent: #1fa67a;
+  --soft: rgba(15,76,58,.45); --bind: #c45c26; --fort: #6b8cae;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f1e7; --card: #fffdf8; --text: #1c2a22; --muted: #5a6358;
+    --gold: #8a6a1a; --border: #e1dacb; --accent: #0d4f3c;
+    --soft: #e6f2ec; --bind: #9a3f12; --fort: #3d5a80;
+  }
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0; font-family: Georgia, "Times New Roman", serif;
-  background: radial-gradient(ellipse at 50% -8%, rgba(201,162,39,.11), transparent 44%), var(--bg);
-  color: var(--text); line-height: 1.58;
-}
-a { color: var(--gold); }
-.wrap { width: 100%; max-width: 100%; padding: 1.2rem var(--pad) 3rem; }
-.hero {
-  text-align: center; padding: 1.55rem 1.15rem 1.35rem;
-  border: 1.5px solid var(--line); border-radius: 18px; margin-bottom: 1rem;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(201,162,39,.15), transparent 55%),
-    linear-gradient(165deg, rgba(14,36,28,.98), rgba(8,18,14,.95));
-  box-shadow: 0 12px 32px rgba(0,0,0,.3);
-}
-.hero .ar { font-family: Amiri, serif; color: var(--gold); font-size: clamp(1.35rem, 4vw, 1.95rem); margin: 0 0 .2rem; }
-.hero .en { font-size: .8rem; opacity: .9; margin: 0 0 .7rem; }
-.hero h1 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  color: var(--gold); font-size: clamp(1.4rem, 3.5vw, 2rem); margin: .45rem 0 .3rem;
-}
-.hero .meta { font-size: .78rem; opacity: .88; max-width: 36rem; margin: 0 auto; }
-.toc {
-  border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1rem;
-  background: var(--panel); margin-bottom: 1rem; font-size: .88rem;
-}
-.toc h2 {
-  font-family: "Cormorant Garamond", Georgia, serif; color: var(--gold);
-  font-size: 1.05rem; margin: 0 0 .45rem;
-}
-.toc ol { margin: 0; padding-left: 1.2rem; columns: 1; }
-@media (min-width: 640px) { .toc ol { columns: 2; } }
-.toc li { margin: .2rem 0; break-inside: avoid; }
-.card {
-  border: 1.5px solid var(--line); border-radius: 16px;
-  background: var(--panel); padding: 1.1rem 1.2rem; margin: 0 0 1rem; width: 100%;
-}
-.card h2 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  color: var(--gold); font-size: 1.22rem; margin: 0 0 .5rem;
-}
-.card h3 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  color: #e8d5a3; font-size: 1.02rem; margin: 1rem 0 .35rem;
-}
-.pill {
-  display: inline-block; border: 1px solid rgba(201,162,39,.45); border-radius: 999px;
-  padding: .18rem .5rem; font-size: .7rem; margin: .12rem .15rem .12rem 0;
-  background: rgba(0,0,0,.28); color: #f6e7b2;
-}
-table { width: 100%; border-collapse: collapse; font-size: .86rem; margin: .5rem 0; }
-th, td { border: 1px solid rgba(201,162,39,.28); padding: .4rem .55rem; text-align: left; vertical-align: top; }
-th { color: var(--gold); }
-.quote {
-  margin: .65rem 0; padding: .65rem .85rem; border-left: 3px solid var(--gold);
-  background: rgba(201,162,39,.07); border-radius: 0 12px 12px 0;
-}
-.quote .ar { font-family: Amiri, serif; color: var(--gold); margin: 0 0 .3rem; font-size: 1.12rem; }
-cite { font-size: .76rem; opacity: .88; font-style: normal; display: block; margin-top: .3rem; }
-.nav { margin: 0 0 .85rem; font-size: .86rem; }
-.stamp { font-size: .76rem; opacity: .88; text-align: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-ul, ol { margin: .35rem 0; padding-left: 1.15rem; }
-code { font-size: .82rem; color: #e8d5a3; }
-.check { list-style: none; padding-left: 0; }
-.check li { margin: .35rem 0; padding-left: 1.4rem; position: relative; }
-.check li::before { content: "☐"; position: absolute; left: 0; color: var(--gold); }
-@media print {
-  body { background: #fff; color: #111; }
-  .card, .hero, .toc { border-color: #999; background: #fff; box-shadow: none; }
-  a { color: #000; }
-}
+body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.55; font-size: 1rem; }
+a { color: var(--accent); }
+.wrap { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
+.crumb { font-size: .82rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--muted); text-decoration: none; }
+h1 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 .4rem; color: var(--gold); font-weight: 800; }
+.lede { color: var(--muted); font-size: .95rem; margin: 0 0 1.25rem; }
+.stamp { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .03em;
+  text-transform: uppercase; color: var(--gold); border: 1px solid var(--border);
+  border-radius: 999px; padding: .28rem .65rem; margin-bottom: .75rem; background: var(--soft); }
+.bind-banner { border: 1px solid var(--gold); border-left: 4px solid var(--bind);
+  background: var(--soft); border-radius: 12px; padding: .75rem .9rem; margin: 0 0 1.25rem; font-size: .88rem; }
+.bind-banner strong { color: var(--gold); }
+.fort-banner { border: 1px solid var(--fort); border-left: 4px solid var(--fort);
+  background: rgba(107,140,174,.12); border-radius: 12px; padding: .75rem .9rem; margin: 0 0 1.25rem; font-size: .88rem; }
+.fort-banner strong { color: var(--fort); }
+h2 { font-size: 1.08rem; margin: 1.65rem 0 .55rem; color: var(--gold); font-weight: 700; }
+h3 { font-size: .95rem; margin: 1rem 0 .35rem; font-weight: 700; }
+p, li { font-size: .94rem; }
+p { margin: .45rem 0; }
+ul, ol { margin: .35rem 0 .75rem; padding-left: 1.2rem; }
+li { margin: .28rem 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: .95rem 1rem; margin: .85rem 0; }
+.rule { border-left: 3px solid var(--gold); padding-left: .75rem; margin: .65rem 0; }
+.rule.fort { border-left-color: var(--fort); }
+.ayah { font-family: Georgia, "Times New Roman", serif; margin: .75rem 0; padding: .75rem .9rem;
+  background: var(--card); border-radius: 12px; border: 1px solid var(--border); }
+.ayah .ar { font-size: 1.15rem; direction: rtl; text-align: right; line-height: 1.85; margin-bottom: .35rem; }
+.ayah .en { font-size: .92rem; color: var(--muted); font-style: italic; }
+.ayah .ref { font-size: .78rem; color: var(--gold); margin-top: .35rem; }
+.new { display: inline-block; font-size: .65rem; font-weight: 800; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--bg); background: var(--fort); padding: .12rem .4rem;
+  border-radius: 6px; margin-left: .35rem; vertical-align: middle; }
+.key { font-size: 1.05rem; font-weight: 800; letter-spacing: .06em; color: var(--bg);
+  background: var(--gold); display: inline-block; padding: .4rem .8rem; border-radius: 10px; margin: .35rem 0 .75rem; }
+.toc { font-size: .88rem; }
+.toc a { text-decoration: none; }
+.foot { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+code { font-size: .86em; background: var(--soft); padding: .08rem .3rem; border-radius: 4px; }
+.grid { display: grid; gap: .55rem; margin: .75rem 0; }
+@media (min-width: 640px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+.pill { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: .7rem .8rem; font-size: .88rem; }
+.pill b { display: block; color: var(--gold); margin-bottom: .2rem; }
+.pill.fort b { color: var(--fort); }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <p class="crumb"><a href="/docs/">Docs</a> · <a href="/docs/governance/">Governance</a> · Tawḥīd Fortress</p>
 
-<header class="hero" id="top">
-  <p class="ar" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-  <p class="en">In the name of Allah, the Most Gracious, the Most Merciful</p>
-  <p class="ar" lang="ar" dir="rtl" style="font-size:clamp(1.05rem,3vw,1.35rem)">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا ٱللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ ٱللَّهِ</p>
-  <p class="en">I bear witness that there is no god but Allah, and that Muhammad is the Messenger of Allah ﷺ</p>
+  <p class="ayah" style="text-align:center;border-color:var(--gold)">
+    <span class="ar" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>
+    <span class="en">In the name of Allah, the Most Gracious, the Most Merciful</span>
+  </p>
+  <p class="ayah" style="text-align:center">
+    <span class="ar" lang="ar" dir="rtl">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا ٱللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ ٱللَّهِ</span>
+    <span class="en">I bear witness that there is no god but Allah, and that Muhammad is the Messenger of Allah ﷺ</span>
+  </p>
+
+  <span class="stamp">Binding · GOV-20261228-TAWHEED-FORTRESS</span>
   <h1>Master Foundation Contract</h1>
-  <p><strong>Tawḥīd Pillar · Model document</strong></p>
-  <p class="meta">Binding for all Clarity · <code>GOV-20261227-TAWHEED-MODEL</code><br/>
-  Invoke <strong>Bismillāh</strong> · Machine mirror <a href="./GOVERNANCE.json">GOVERNANCE.json</a> · <a href="./README.md">README</a><br/>
-  Educational only — <strong>not a fatwa</strong> · not a court · not a grade of īmān</p>
-</header>
+  <p class="lede"><strong>Tawḥīd Fortress</strong> · Model document — fortifies the Tawḥīd pillar with island, heart, citation, and offline dignity clauses.</p>
 
-<p class="nav">
-  <a href="/docs/">Docs hub</a> ·
-  <a href="/charter/">Charter</a> ·
-  <a href="/campus/">University</a> ·
-  <a href="/companion/">Companion</a> ·
-  <a href="/">Port</a>
-</p>
+  <div class="bind-banner">
+    <strong>Binding for all Clarity.</strong> Invoke <code>Bismillāh</code> · Machine mirror
+    <a href="/docs/governance/GOVERNANCE.json"><code>GOVERNANCE.json</code></a>.
+    Educational only — <strong>not a fatwa</strong> · not a court · not a grade of īmān.
+  </div>
 
-<nav class="toc" aria-label="Table of clauses">
-  <h2>Contents</h2>
-  <ol>
-    <li><a href="#t0">§T0 Tawḥīd axis</a></li>
-    <li><a href="#identity">§1 Identity</a></li>
-    <li><a href="#s1">§S1 Sources</a></li>
-    <li><a href="#niyyah">§N1 Niyyah</a></li>
-    <li><a href="#privacy">§A1 Amānah</a></li>
-    <li><a href="#visibility">§V / §R Visibility &amp; richness</a></li>
-    <li><a href="#upgrades">§U1 Upgrades</a></li>
-    <li><a href="#foundation">§F1 Foundation ownership</a></li>
-    <li><a href="#chrome">§C1 Topography &amp; chrome</a></li>
-    <li><a href="#charter">§CH1 Charter alignment</a></li>
-    <li><a href="#mount">§M1 Mount isolation</a></li>
-    <li><a href="#mount-engines">§M2 Engine load vs authority</a></li>
-    <li><a href="#dawah">§D1 Daʿwah honesty</a></li>
-    <li><a href="#build-seal">§P1 Build Seal</a></li>
-    <li><a href="#binding">§B1 Binding force</a></li>
-    <li><a href="#checklist">Upgrade checklist</a></li>
-    <li><a href="#invoke">Invoke keys</a></li>
-  </ol>
-</nav>
+  <div class="fort-banner">
+    <strong>Fortress layer (new).</strong> Clauses marked <span class="new">Fortress</span> harden the foundation:
+    Shahādah gate · worship-first test · citation integrity · living teacher · heart-safety ·
+    named islands · cross-wire ban · offline dignity · error ownership.
+  </div>
 
-<section class="card" id="t0">
-  <h2>§T0 · Tawḥīd axis (center pillar)</h2>
+  <p class="key">Bismillāh</p>
+
+  <div class="card toc">
+    <h2 style="margin-top:0">Contents</h2>
+    <ol>
+      <li><a href="#t0">§T0 Tawḥīd axis</a></li>
+      <li><a href="#t1">§T1 Shahādah gate</a> <span class="new">Fortress</span></li>
+      <li><a href="#t2">§T2 Worship-first test</a> <span class="new">Fortress</span></li>
+      <li><a href="#id1">§1 Identity</a></li>
+      <li><a href="#s1">§S1 Sources</a> · <a href="#s2">§S2 Citation integrity</a> <span class="new">Fortress</span></li>
+      <li><a href="#n1">§N1 Niyyah</a> · <a href="#l1">§L1 Living teacher</a> <span class="new">Fortress</span></li>
+      <li><a href="#a1">§A1 Amānah</a> · <a href="#h1">§H1 Heart-safety</a> <span class="new">Fortress</span></li>
+      <li><a href="#vr">§V / §R Visibility &amp; richness</a></li>
+      <li><a href="#u1">§U1 Upgrades</a> · <a href="#f1">§F1 Foundation</a></li>
+      <li><a href="#c1">§C1 Topography</a> · <a href="#ch1">§CH1 Charter</a></li>
+      <li><a href="#m1">§M1 Mount</a> · <a href="#m2">§M2 Engines</a></li>
+      <li><a href="#i1">§I1 Named islands</a> <span class="new">Fortress</span></li>
+      <li><a href="#x1">§X1 Cross-wire ban</a> <span class="new">Fortress</span></li>
+      <li><a href="#g1">§G1 Offline dignity</a> <span class="new">Fortress</span></li>
+      <li><a href="#d1">§D1 Daʿwah honesty</a> · <a href="#e1">§E1 Error ownership</a> <span class="new">Fortress</span></li>
+      <li><a href="#p1">§P1 Build Seal</a> · <a href="#b1">§B1 Binding force</a></li>
+      <li><a href="#checklist">Upgrade checklist</a> · <a href="#keys">Invoke keys</a></li>
+    </ol>
+  </div>
+
+  <h2 id="t0">§T0 · Tawḥīd axis (center pillar)</h2>
   <p>Every room, module, upgrade, and public claim on Clarity exists to serve the worship of <strong>Allah alone</strong> — not the product, path badges, metrics, or the builder’s ego.</p>
-  <div class="quote">
-    <p class="ar" lang="ar" dir="rtl">وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ</p>
-    <p>“And I did not create the jinn and mankind except to worship Me.”</p>
-    <cite>Qurʾān 51:56 · <a href="https://quran.com/51/56" rel="noopener" target="_blank">quran.com/51/56</a> · educational orientation — not a fatwa</cite>
+  <div class="ayah">
+    <div class="ar" lang="ar" dir="rtl">وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ</div>
+    <div class="en">“And I did not create the jinn and mankind except to worship Me.”</div>
+    <div class="ref">Qurʾān 51:56 · <a href="https://quran.com/51/56" target="_blank" rel="noopener">quran.com/51/56</a> · educational — not a fatwa</div>
   </div>
-  <div class="quote">
-    <p class="ar" lang="ar" dir="rtl">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</p>
-    <p>“You alone we worship, and You alone we ask for help.”</p>
-    <cite>Qurʾān 1:5 · <a href="https://quran.com/1/5" rel="noopener" target="_blank">quran.com/1/5</a></cite>
+  <div class="ayah">
+    <div class="ar" lang="ar" dir="rtl">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div>
+    <div class="en">“You alone we worship, and You alone we ask for help.”</div>
+    <div class="ref">Qurʾān 1:5 · <a href="https://quran.com/1/5" target="_blank" rel="noopener">quran.com/1/5</a></div>
   </div>
-  <h3>Binding sub-clauses</h3>
-  <ul>
-    <li><strong>T0.1</strong> Tools must not claim to replace Allah’s guidance, the Sunnah of the Prophet ﷺ, or a living teacher.</li>
-    <li><strong>T0.2</strong> Progress mirrors, streaks, and desks are study aids — never a grade of īmān or spiritual rank.</li>
-    <li><strong>T0.3</strong> Features that farm riyaʾ, despair, or blind following of the app over revelation are out of contract.</li>
-    <li><strong>T0.4</strong> Upgrades are judged first by whether they protect or erode this axis — then by beauty, speed, or novelty.</li>
-  </ul>
-  <p><span class="pill">TAWHEED_PILLAR</span><span class="pill">GOV-T0</span></p>
-</section>
+  <div class="rule">
+    <p><strong>T0.1</strong> Tools must not claim to replace Allah’s guidance, the Sunnah of the Prophet ﷺ, or a living teacher.</p>
+    <p><strong>T0.2</strong> Progress mirrors, streaks, and desks are study aids — never a grade of īmān or spiritual rank.</p>
+    <p><strong>T0.3</strong> Features that farm riyāʾ, despair, or blind following of the app over revelation are out of contract.</p>
+    <p><strong>T0.4</strong> Upgrades are judged first by whether they protect or erode this axis — then by beauty, speed, or novelty.</p>
+  </div>
 
-<section class="card" id="identity">
-  <h2>§1 · Identity (Clarity-wide)</h2>
+  <h2 id="t1">§T1 · Shahādah gate <span class="new">Fortress</span></h2>
+  <p>The testimony <strong>lā ilāha illā Allāh, Muḥammadur-rasūlullāh</strong> is a door of faith between the servant and Allah — not a checkbox the product may claim to validate.</p>
+  <div class="rule fort">
+    <p><strong>T1.1</strong> No UI may present completion of a desk, quiz, or streak as <em>proof</em> of īmān, acceptance of deeds, or spiritual rank.</p>
+    <p><strong>T1.2</strong> Shahādah text may appear for <em>study and remembrance</em> only; it must sit beside educational-only language.</p>
+    <p><strong>T1.3</strong> Path badges describe <em>curriculum progress on-device</em>, never “levels of faith.”</p>
+  </div>
+
+  <h2 id="t2">§T2 · Worship-first feature test <span class="new">Fortress</span></h2>
+  <p>Before any feature ships, the builder answers in writing (commit message, seal note, or board):</p>
+  <div class="rule fort">
+    <p><strong>T2.1</strong> Does this make it easier to remember Allah, learn revelation, or act with adab — or mainly to grow engagement?</p>
+    <p><strong>T2.2</strong> If engagement wins and worship is incidental, the feature is redesigned or refused.</p>
+    <p><strong>T2.3</strong> Surprise and delight are welcome when they serve the axis; gamification that outshouts the Qurʾān is refused.</p>
+  </div>
+
+  <h2 id="id1">§1 · Identity (Clarity-wide)</h2>
   <p><strong>Is:</strong> a private, educational companion for learning and remembrance (on-device friendly), spanning Port, Companion, Yawm, University (Campus), Amānah, Craft, Charter, and docs.</p>
-  <p><strong>Is not:</strong> fatwa desk · court · bank · seminary · grade of īmān · substitute for a living teacher · ijāzah body · emergency service.</p>
-  <p>Room apps may be stricter on limits; they must not be weaker on honesty.</p>
-</section>
+  <p><strong>Is not:</strong> fatwa desk · court · bank · certificate of īmān · replacement for a local teacher or scholarly council.</p>
 
-<section class="card" id="s1">
-  <h2>§S1 · Submission hierarchy (sources)</h2>
-  <ol>
-    <li><strong>Qurʾān</strong> — Speech of Allah; Arabic primary for Qurʾān text; translation is a bridge, not a second revelation.</li>
-    <li><strong>Authentic Sunnah</strong> — name collection and number; prefer ṣaḥīḥ; do not blur ranks with weak or fabricated reports.</li>
-    <li><strong>Trusted explanation</strong> — living teachers and recognized scholarship; conflicting ṣaḥīḥ → present both and seek a scholar.</li>
-    <li><strong>Secondary media</strong> — optional enrichment; never labeled as revelation or fatwa.</li>
-  </ol>
-  <p>Primary open references: <a href="https://quran.com" rel="noopener" target="_blank">quran.com</a> · <a href="https://sunnah.com" rel="noopener" target="_blank">sunnah.com</a></p>
-  <div class="quote">
-    <p class="ar" lang="ar" dir="rtl">ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ</p>
-    <p>“Read in the name of your Lord who created.”</p>
-    <cite>Qurʾān 96:1 · <a href="https://quran.com/96/1" rel="noopener" target="_blank">quran.com/96/1</a></cite>
+  <h2 id="s1">§S1 · Submission hierarchy (sources)</h2>
+  <p>Revelation first. Name collections and numbers where hadith or rulings are cited. Prefer stable public references (e.g. Quran.com, Sunnah.com) as educational pointers — not as a claim that Clarity is their publisher.</p>
+
+  <h2 id="s2">§S2 · Citation integrity <span class="new">Fortress</span></h2>
+  <div class="rule fort">
+    <p><strong>S2.1</strong> Arabic of the Qurʾān is not paraphrased as if it were the Arabic; translations are labeled approximate aids.</p>
+    <p><strong>S2.2</strong> Live API fetches (ayah text, etc.) must degrade to on-device seeds without inventing attribution.</p>
+    <p><strong>S2.3</strong> “Verify on [source]” links are required near instructional religious content where practical.</p>
   </div>
-</section>
 
-<section class="card" id="niyyah">
-  <h2>§N1 · Intention of builders and seekers</h2>
-  <div class="quote">
-    <p class="ar" lang="ar" dir="rtl">إِنَّمَا ٱلْأَعْمَالُ بِٱلنِّيَّاتِ</p>
-    <p>“Actions are but by intentions, and every person will have only what they intended.”</p>
-    <cite>Prophet Muhammad ﷺ · <a href="https://sunnah.com/bukhari:1" rel="noopener" target="_blank">Bukhārī 1</a> · <a href="https://sunnah.com/muslim:1907" rel="noopener" target="_blank">Muslim 1907</a></cite>
+  <h2 id="n1">§N1 · Intention of builders and seekers</h2>
+  <p>Builders work for Allah’s pleasure as far as they are able. Seekers are invited to purify niyyah; the product does not police hearts.</p>
+
+  <h2 id="l1">§L1 · Living teacher preference <span class="new">Fortress</span></h2>
+  <div class="rule fort">
+    <p><strong>L1.1</strong> Personal rulings, complex inheritance edge-cases, and sensitive disputes are directed outward: trusted local teachers and qualified scholarship.</p>
+    <p><strong>L1.2</strong> Calculators and desks are study scaffolds — the user is told this in plain language near the tool.</p>
+    <p><strong>L1.3</strong> No chatbot or path AI may be branded as a mufti or shaykh.</p>
   </div>
-  <ul>
-    <li><strong>Builders:</strong> ship for Allah’s face; refuse dark patterns that farm vanity or despair.</li>
-    <li><strong>Seekers:</strong> study for understanding and action; the screen is a tool, not a shaykh.</li>
-    <li>Charter “seeker’s intention” is educational inspiration — <strong>not</strong> a binding legal oath and <strong>not</strong> a fatwa.</li>
-  </ul>
-</section>
 
-<section class="card" id="privacy">
-  <h2>§A1 · Amānah &amp; privacy</h2>
-  <ul>
-    <li>Sensitive vault material stays <strong>on this device</strong> where implemented that way.</li>
-    <li>Clarity does not store vault passphrases on Clarity servers.</li>
-    <li>Educational screens are learning aids — not court filings or medical records.</li>
-  </ul>
-  <div class="quote">
-    <p class="ar" lang="ar" dir="rtl">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَخُونُوا۟ ٱللَّهَ وَٱلرَّسُولَ وَتَخُونُوٓا۟ أَمَٰنَٰتِكُمْ</p>
-    <p>“O you who believe, do not betray Allah and the Messenger, or betray your trusts while you know.”</p>
-    <cite>Qurʾān 8:27 · <a href="https://quran.com/8/27" rel="noopener" target="_blank">quran.com/8/27</a> · reminder on trust — not a fatwa</cite>
+  <h2 id="a1">§A1 · Amānah &amp; privacy</h2>
+  <p>On-device data is an amānah. Prefer local storage for journals, trees, and ledgers. No silent exfiltration of worship or family data. Export is for the user’s handoff, not the vendor’s dossier.</p>
+
+  <h2 id="h1">§H1 · Heart-safety <span class="new">Fortress</span></h2>
+  <div class="rule fort">
+    <p><strong>H1.1</strong> Copy and UX must not weaponize guilt, hellfire spectacle, or endless “you are behind” pressure to force engagement.</p>
+    <p><strong>H1.2</strong> Missed streaks reset without humiliation language.</p>
+    <p><strong>H1.3</strong> Hope and Allah’s mercy are not buried under productivity aesthetics.</p>
   </div>
-</section>
 
-<section class="card" id="visibility">
-  <h2>§V · Visibility &amp; §R · Richness</h2>
-  <table>
-    <tr><th>ID</th><th>Rule</th></tr>
-    <tr><td>§V1</td><td>Mounted work must be seeable (no accidental <code>display:none</code>, zero height, or near-zero opacity).</td></tr>
-    <tr><td>§V2</td><td>Path lock ≠ hard wipe of markup or canvas.</td></tr>
-    <tr><td>§V3</td><td>Media hosts keep a real minimum height when open.</td></tr>
-    <tr><td>§V4</td><td>Details may open so the user reaches promised enrichment.</td></tr>
-    <tr><td>§R1</td><td>Intro honesty — counts and blurbs match the active path.</td></tr>
-    <tr><td>§R2</td><td>Enrichment holds — no silent de-enrichment without a named migration.</td></tr>
-  </table>
-</section>
-
-<section class="card" id="upgrades">
-  <h2>§U1 · Upgrades (Clarity-wide)</h2>
-  <ul>
-    <li><strong>Additive first</strong> — prefer versioned assets (<code>*-v2.js</code>) over silent overwrite of foundation files.</li>
-    <li><strong>Soft-noop over delete</strong> when neutralizing freeloader scripts — keep ids stable where possible.</li>
-    <li><strong>No cross-room wipe</strong> — a deploy to one door must not erase another room’s content.</li>
-    <li><strong>T0 gate</strong> — if an upgrade glamorizes the tool over worship, or weakens “not a fatwa / not a grade of īmān,” it fails contract.</li>
-    <li>Room boards (Campus D-track, Companion, Yawm, Amānah) may add stricter checklists; they <strong>inherit</strong> this pillar.</li>
-  </ul>
-</section>
-
-<section class="card" id="foundation">
-  <h2>§F1 · Foundation Board (ownership)</h2>
-  <table>
-    <tr><th>Layer</th><th>Owns</th></tr>
-    <tr><td>Port / global chrome</td><td>Door rail, theme pills, shared room nav patterns</td></tr>
-    <tr><td>Room shell</td><td>Room banner, tab rail, room-specific chips (e.g. adhkār)</td></tr>
-    <tr><td>Tab / hall HTML</td><td>Curriculum authority, deep-learning engines, named isolated sections</td></tr>
-    <tr><td>Assets</td><td>Versioned JS/CSS under room <code>assets/</code>; defer; no orphan chrome</td></tr>
-  </table>
-  <p>Do not remove modules that ship together without a <strong>named migration</strong> and snapshot.</p>
-</section>
-
-<section class="card" id="chrome">
-  <h2>§C1 · Islamic topography &amp; chrome</h2>
-  <p><strong>When chrome or surface styling is touched, apply site-wide intent:</strong></p>
-  <ul>
-    <li><strong>Fonts:</strong> Cormorant Garamond (headings) · Georgia (body) · Amiri (Arabic).</li>
-    <li><strong>Color:</strong> deep green fields · gold plaques and lines · readable Day / Night / System.</li>
-    <li><strong>Order:</strong> banner (rooms + theme) → section hero → path/hall rail → full-width content → loop/study aids → Write to Clarity (where offered) → footer.</li>
-    <li><strong>Dedupe:</strong> one rooms strip; no fighting double path bars.</li>
-    <li><strong>Width:</strong> sections expand to viewport with humane padding (avoid accidental tight cages unless a reading measure is intentional).</li>
-  </ul>
-  <p><span class="pill">SEM_TOPO</span><span class="pill">GOV-PAGE-UI-1</span><span class="pill">PAGE_UI</span></p>
-</section>
-
-<section class="card" id="charter">
-  <h2>§CH1 · Charter alignment</h2>
-  <p>The living Charter (<a href="/charter/">/charter/</a>, <a href="/campus/charter/">/campus/charter/</a>) is the product-facing expression of identity and limits.</p>
-  <ul>
-    <li>Must carry Bismillāh, Shahādah, educational limits, and “not a fatwa.”</li>
-    <li>Seeker intention language remains inspirational — not a legal oath.</li>
-    <li>Campus and Port claims must not exceed Charter honesty.</li>
-  </ul>
-</section>
-
-<section class="card" id="mount">
-  <h2>§M1 · Mount isolation</h2>
-  <ul>
-    <li>Room shells <strong>mount</strong> tab/hall HTML; they do not silently rewrite curriculum authority inside a self-contained tab.</li>
-    <li><strong>Authority</strong> of tab engines stays with the tab (or versioned tab assets) after authority port; <strong>load venue</strong> for mounted Companion is governed by §M2.</li>
-    <li>One frozen tab must not crash the whole companion shell (campus-style isolation intent).</li>
-    <li>YouTube and heavy media use isolated controllers where established — no script wars across tabs.</li>
-    <li><strong>§M2</strong> clarifies load venue vs authority for tab engines (see next clause).</li>
-  </ul>
-</section>
-
-<section class="card" id="mount-engines">
-  <h2>§M2 · Tab-engine load venue vs authority (Companion)</h2>
-  <p>Companion mounts tab HTML into the shell (often via <code>innerHTML</code>). Browser behaviour: scripts that exist only inside the injected tab markup <strong>do not run</strong>. Therefore delivery of controllers and ownership of desks must be separated — Ottawa delivers the post; provinces keep the law.</p>
-  <ul>
-    <li><strong>Load venue = shell asset list</strong> — Interactive controllers for mounted tabs (<code>companion/assets/*-engine.js</code>, desk wiring, pill/tab fetch) are listed on the shell load-order / Foundation Board so the controller <em>exists after mount</em>.</li>
-    <li><strong>Authority venue = tab</strong> — Markup, <code>data-section</code>, hierarchy copy, and <code>data-*-wired</code> flags remain tab-owned. Shell must <strong>not</strong> paint, strip, or rewrite desk content as federal chrome.</li>
-    <li><strong>Soft-noop</strong> — A shell-loaded engine does nothing harmful if its section DOM is absent; it wires only when the province’s nodes appear (<code>clarity:tab-mounted</code>, mount observer, or equivalent).</li>
-    <li><strong>Standalone still works</strong> — Tab HTML may also reference the same asset for direct opens; shell must not depend on tab-inline <code>&lt;script&gt;</code> for in-room UX.</li>
-    <li><strong>§F1 board</strong> — New engines get a Foundation Board row (name, tab, load order). No silent accumulation of shell scripts without a board line.</li>
-    <li><strong>§R richness</strong> — Moving load venue to shell must not de-enrich or replace desk HTML.</li>
-  </ul>
-  <p class="meta" style="font-size:.85rem;opacity:.9"><strong>Invoke:</strong> <code>ENGINES_ON_SHELL</code> · <code>Bismillāh · engines on shell</code> — apply §M2 with §M1, not instead of it.</p>
-  <p class="meta" style="font-size:.8rem;opacity:.85">Educational only — not a fatwa. Seal 20261228-GOV-M2.</p>
-</section>
-
-<section class="card" id="dawah">
-  <h2>§D1 · Daʿwah honesty</h2>
-  <ul>
-    <li>No coercion, no fear-farming, no false certainty presented as fatwa.</li>
-    <li>Invite with clarity and adab; leave guidance of hearts to Allah.</li>
-    <li>Translations are approximate aids; point to Arabic and trusted teachers for application.</li>
-    <li>Errors on this site remain ours; cited sources are not responsible for our mistakes.</li>
-  </ul>
-  <div class="quote">
-    <p class="ar" lang="ar" dir="rtl">ٱدْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِٱلْحِكْمَةِ وَٱلْمَوْعِظَةِ ٱلْحَسَنَةِ</p>
-    <p>“Invite to the way of your Lord with wisdom and good instruction…”</p>
-    <cite>Qurʾān 16:125 · <a href="https://quran.com/16/125" rel="noopener" target="_blank">quran.com/16/125</a> · educational — not a fatwa</cite>
+  <h2 id="vr">§V · Visibility &amp; §R · Richness</h2>
+  <div class="rule">
+    <p><strong>§V1</strong> Mounted work must be seeable (no accidental <code>display:none</code>, zero height, or near-zero opacity).</p>
+    <p><strong>§V2</strong> Path lock ≠ hard wipe of markup or canvas.</p>
+    <p><strong>§V3</strong> Media hosts keep a real minimum height when open.</p>
+    <p><strong>§V4</strong> Details may open so the user reaches promised enrichment.</p>
+    <p><strong>§R1</strong> Intro honesty — counts and blurbs match the active path.</p>
+    <p><strong>§R2</strong> Enrichment holds — no silent de-enrichment without a named migration.</p>
   </div>
-</section>
 
-<section class="card" id="build-seal">
-  <h2>§P1 · Build Seal</h2>
-  <p>No “green” claim without:</p>
-  <ol>
-    <li>Crawl live (cache-busted)</li>
-    <li>Multi-cycle sim where applicable</li>
-    <li>Hard errors → zero</li>
-    <li>Snapshot under <code>docs/governance/snapshots/</code></li>
-    <li>Audit gate mapped to this contract</li>
-  </ol>
-  <p>Invoke: <code>BUILD_SEAL</code> or <strong>Bismillāh · Build Seal</strong>.</p>
-</section>
+  <h2 id="u1">§U1 · Upgrades (Clarity-wide)</h2>
+  <p>Additive first — prefer versioned assets (<code>*-v2.js</code>) over silent overwrite of foundation files. Soft-noop over delete when neutralizing freeloader scripts — keep ids stable where possible. No cross-room wipe.</p>
 
-<section class="card" id="binding">
-  <h2>§B1 · Binding force</h2>
+  <h2 id="f1">§F1 · Foundation Board (ownership)</h2>
+  <p>Shell owns chrome (nav, banner, mount). Tabs and rooms own curriculum, desks, and engines. Foundation files are not casual toys.</p>
+
+  <h2 id="c1">§C1 · Islamic topography &amp; chrome</h2>
+  <p>When chrome is touched, preserve or deepen Islamic topography (geometry, calm palette, respectful type). No parody sacred motifs.</p>
+
+  <h2 id="ch1">§CH1 · Charter alignment</h2>
+  <p>Room charters may be stricter; they may not be weaker than this fortress model.</p>
+
+  <h2 id="m1">§M1 · Mount isolation</h2>
+  <p>Mounted tab content must remain intact. Shell routes and mounts; it does not strip desks. Markers such as <code>data-shell-hands-off</code> and <code>data-tab-owned</code> are respected.</p>
+
+  <h2 id="m2">§M2 · Tab-engine load venue vs authority</h2>
+  <p>Engines may load from a shell list for performance. <strong>Authority</strong> to paint desks stays with the tab. Shell does not become the author of Reminder, Notes, or Faculty content.</p>
+
+  <h2 id="i1">§I1 · Named island fortification <span class="new">Fortress</span></h2>
+  <p>Major learning surfaces are <strong>islands</strong>: named, isolated, and non-negotiable under ordinary upgrades.</p>
+  <div class="rule fort">
+    <p><strong>I1.1</strong> Each island has a stable <code>id</code>, <code>data-section</code>, and isolation markers.</p>
+    <p><strong>I1.2</strong> Islands include (Companion examples): Tawḥīd desk, Commands, Five Pillars, Asmāʾ, Qurʾān path, Sīrah desk — and room-equivalents elsewhere.</p>
+    <p><strong>I1.3</strong> An upgrade that deletes an island without a named migration fails §R2 and §I1 together.</p>
+    <p><strong>I1.4</strong> CSS <code>isolation: isolate</code> / containment is preferred on islands to reduce paint bleed.</p>
+  </div>
+
+  <h2 id="x1">§X1 · Cross-wire ban (event ownership) <span class="new">Fortress</span></h2>
+  <p>Learned from live Companion: one click must not wake three engines and flicker a neighbour desk.</p>
+  <div class="rule fort">
+    <p><strong>X1.1</strong> Document-level listeners on broad selectors (<code>[data-rp]</code>, all buttons) require an <strong>ownership matrix</strong>.</p>
+    <p><strong>X1.2</strong> Island controls use capture + <code>stopImmediatePropagation</code> when the island is the exclusive owner.</p>
+    <p><strong>X1.3</strong> Dual capture+bubble on the same global action is forbidden unless each stage has a distinct, documented job.</p>
+    <p><strong>X1.4</strong> A handler in section A must not rebind or repaint section B as a side effect.</p>
+  </div>
+
+  <h2 id="g1">§G1 · Graceful offline dignity <span class="new">Fortress</span></h2>
+  <div class="rule fort">
+    <p><strong>G1.1</strong> Core remembrance and study seeds work without network where practical.</p>
+    <p><strong>G1.2</strong> Fetch failure falls back to seed or a calm “open source link” — never a blank shaming state.</p>
+    <p><strong>G1.3</strong> Offline is a first-class mode for worship aids, not an afterthought error toast.</p>
+  </div>
+
+  <h2 id="d1">§D1 · Daʿwah honesty</h2>
+  <p>Educational only — not a fatwa. Translations approximate. Prefer a local teacher for personal rulings. Public copy must not overclaim scholarly authority.</p>
+
+  <h2 id="e1">§E1 · Error ownership <span class="new">Fortress</span></h2>
+  <div class="rule fort">
+    <p><strong>E1.1</strong> Mistakes in implementation remain ours — sources cited are not responsible for our errors.</p>
+    <p><strong>E1.2</strong> User-facing failure copy stays humble; no blame on the seeker for product bugs.</p>
+    <p><strong>E1.3</strong> Seals that claimed green while islands were broken are corrected with a new seal, not quiet edits only.</p>
+  </div>
+
+  <h2 id="p1">§P1 · Build Seal</h2>
+  <p>Claim green only after BUILD_SEAL. Seals name the contract id, scope, and honest pass/fail. Aspiration is not a seal.</p>
+
+  <h2 id="b1">§B1 · Binding force</h2>
+  <div class="rule">
+    <p>Lesser strings (room boards, phase seals, landing notes) <strong>inherit</strong> §T0–§P1 and all Fortress clauses; they may refine, not contradict.</p>
+    <p>On conflict: <strong>Tawḥīd axis + not-a-fatwa honesty + preserve richness + island/cross-wire safety</strong> win.</p>
+    <p>Keep <code>GOVERNANCE.json</code> and this HTML in sync when clauses change.</p>
+  </div>
+
+  <h2 id="checklist">Upgrade checklist (fortress model)</h2>
   <ul>
-    <li>This document is the <strong>center pillar</strong> for Clarity-wide future upgrades.</li>
-    <li>Lesser strings (room boards, phase seals, landing notes) <strong>inherit</strong> §T0–§P1; they may refine, not contradict.</li>
-    <li>On conflict: <strong>Tawḥīd axis + not-a-fatwa honesty + preserve richness</strong> win.</li>
-    <li>Keep <a href="./GOVERNANCE.json">GOVERNANCE.json</a> and this HTML in sync when clauses change.</li>
-    <li>Human entry: <a href="./README.md">README.md</a></li>
-  </ul>
-</section>
-
-<section class="card" id="checklist">
-  <h2>Upgrade checklist (model)</h2>
-  <ul class="check">
     <li>§T0 — Still serves worship of Allah alone, not the product?</li>
+    <li>§T1 — No certificate-of-īmān framing?</li>
+    <li>§T2 — Worship-first test answered?</li>
     <li>§1 — Still not a fatwa desk / grade of īmān?</li>
-    <li>§S1 — Sources named (collection · number)?</li>
+    <li>§S1–§S2 — Sources named; citations honest?</li>
+    <li>§L1 — Personal rulings deferred to living teachers where needed?</li>
+    <li>§H1 — No despair / riyāʾ farming?</li>
     <li>§R2 — No silent de-enrichment?</li>
     <li>§C1 — Topography if chrome touched?</li>
-    <li>§M1 — Mount isolation respected?</li>
-    <li>§M2 — Tab engines load on shell list; authority stays tab (no shell paint of desks)?</li>
+    <li>§M1–§M2 — Mount isolation; authority stays tab?</li>
+    <li>§I1 — Named islands intact?</li>
+    <li>§X1 — No cross-wire / multi-handler chaos?</li>
+    <li>§G1 — Offline dignity preserved?</li>
+    <li>§E1 — Errors owned; seal honest?</li>
     <li>§P1 — Build Seal before claiming green?</li>
   </ul>
-</section>
 
-<section class="card" id="invoke">
-  <h2>Invoke keys</h2>
-  <p>
-    <span class="pill">Bismillāh</span>
-    <span class="pill">TAWHEED_PILLAR</span>
-    <span class="pill">BUILD_SEAL</span>
-    <span class="pill">SEM_TOPO</span>
-    <span class="pill">GOV-PAGE-UI-1</span>
-    <span class="pill">GOV-MODEL</span>
-  </p>
-  <p>Saying <strong>Bismillāh</strong> on an upgrade task means: apply this whole model pillar — not a partial checklist.</p>
-</section>
+  <h2 id="keys">Invoke keys</h2>
+  <div class="grid two">
+    <div class="pill"><b>Bismillāh</b> Whole fortress model</div>
+    <div class="pill"><b>TAWHEED_PILLAR</b> Axis §T0–§T2</div>
+    <div class="pill fort"><b>TAWHEED_FORTRESS</b> Full fortress layer</div>
+    <div class="pill"><b>BUILD_SEAL</b> §P1 green claim</div>
+    <div class="pill"><b>SEM_TOPO</b> §C1 topography</div>
+    <div class="pill"><b>GOV-PAGE-UI-1</b> Page UI standard</div>
+    <div class="pill fort"><b>ISLAND_FORT</b> §I1 named islands</div>
+    <div class="pill fort"><b>XWIRE_BAN</b> §X1 event ownership</div>
+  </div>
+  <p>Saying <strong>Bismillāh</strong> on an upgrade task means: apply this whole fortress model — not a partial checklist.</p>
 
-<p class="stamp">
-  Educational only — not a fatwa · not a court · not a bank · not a grade of īmān<br/>
-  Errors remain ours · sources cited are not responsible for our mistakes<br/>
-  Translations are approximate aids<br/>
-  Seal <code>20261228-GOV-M2</code> · Build <code>GOV-M2-ENGINES-SHELL-GREEN-20261228</code> · Model document<br/>
-  <a href="#top">Back to top</a>
-</p>
+  <div class="card">
+    <h3 style="margin-top:0">Surprise — Fortress Oath (one breath)</h3>
+    <p lang="en"><em>We build so that a seeker may remember Allah more easily, learn with honesty, act with adab, and never mistake our scaffolding for the Sky.</em></p>
+    <p class="lede" style="margin:0">This oath is ceremonial copy for boards and seals — not a new source of law above revelation.</p>
+  </div>
 
+  <div class="foot">
+    <p>Educational only — not a fatwa · not a court · not a bank · not a grade of īmān</p>
+    <p>Errors remain ours · sources cited are not responsible for our mistakes · translations are approximate aids</p>
+    <p>Seal <code>20261228-GOV-TAWHEED-FORTRESS</code> · Contract <code>GOV-20261228-TAWHEED-FORTRESS</code> · Supersedes GOV-20261227-TAWHEED-MODEL</p>
+    <p><a href="/docs/">Docs hub</a> · <a href="/docs/governance/GOVERNANCE.json">GOVERNANCE.json</a> · <a href="/">Port</a></p>
+  </div>
 </div>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
