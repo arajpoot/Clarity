@@ -1,17 +1,13 @@
-# Clarity Master Foundation Contract
+# Governance · Craft Isnād package
 
-**Seal:** `20261228-GOV-TAWHEED-FORTRESS` · **Build:** `GOV-20261228-TAWHEED-FORTRESS`  
-**Invoke:** `Bismillāh` · **Axis:** Tawḥīd Fortress
+**Bismillāh.**
 
-Educational only — **not a fatwa** · not a court · not a grade of īmān.
-
-## Files
-
-| Path | Role |
+| File | Role |
 |------|------|
-| `docs/governance/index.html` | Human-readable fortress model |
-| `docs/governance/GOVERNANCE.json` | Machine mirror (canonical) |
-| `docs/GOVERNANCE.json` | Root mirror — must match governance/ |
-| `docs/governance/README.md` | This file |
+| CRAFT_ISNAD_HARD_AUDIT.md | Human hard-audit report (GREEN) |
+| CRAFT_ISNAD_HARD_AUDIT.json | Machine audit matrix |
+| BUILD_SEAL_ISNAD1.json | Deploy seal |
 
-Synced by COMPANION-FORTRESS-AUDIT-P0P1-GREEN.
+On GitHub these belong under `docs/governance/` at the repo root (same pattern as other Clarity governance receipts). The desk itself remains only under `craft/`.
+
+Educational only — not a fatwa.
