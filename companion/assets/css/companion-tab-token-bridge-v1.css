@@ -1,6 +1,5 @@
-/*! companion-tab-token-bridge-v1.css · T3
- * Reflection + Action (and notes surfaces) map local hex vars to semantic tokens
- * Scoped under data-cs-tab — does not rewrite engines or markup
+/*! companion-tab-token-bridge-v1.css · T3b hero-safe
+ * Map local var names → tokens; do NOT override hero/card gradients
  */
 body[data-cs-tab="reflection"],
 body[data-cs-tab="action"],
@@ -13,31 +12,14 @@ body[data-cs-tab="about"] {
   --accent: var(--tab-accent, var(--cs-ok));
   --cs-title: var(--cs-gold, #e8d5a3);
   --cs-ink: var(--cs-text);
-  --cs-ink-muted: var(--cs-ink-muted, var(--cs-muted));
 }
 
-/* Reflection cards */
+/* Border hint only — gradients from cs-tab-theme / tab CSS stay */
 body[data-cs-tab="reflection"] .card,
 body[data-cs-tab="reflection"] .cs-plaque,
-body[data-cs-tab="reflection"] .taz-card,
-body[data-cs-tab="reflection"] .dhk-card,
-body[data-cs-tab="reflection"] .hep-card {
-  border-color: var(--tab-accent-soft, var(--cs-edge-soft)) !important;
-  background: var(--cs-plaque) !important;
-  color: var(--cs-text) !important;
-}
-
-/* Action cards */
 body[data-cs-tab="action"] .card,
 body[data-cs-tab="action"] .cs-plaque,
-body[data-cs-tab="action"] section.card {
-  border-color: var(--tab-accent-soft, var(--cs-edge-soft)) !important;
-  background: var(--cs-plaque) !important;
-  color: var(--cs-text) !important;
-}
-
-/* Notes tooling surfaces stay cool accent, same plaque language */
 body[data-cs-tab="notes"] .card,
 body[data-cs-tab="notes"] .cs-plaque {
-  border-color: var(--tab-accent-soft, var(--cs-edge-soft)) !important;
+  border-color: var(--tab-accent-soft, var(--cs-edge-soft));
 }
