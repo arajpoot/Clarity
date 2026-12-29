@@ -352,39 +352,7 @@
 <!-- Reminder lighten L1+L2: large engines deferred from /companion/assets; topo CSS merged; markup remains source of truth · 20261220 -->
 <main role="main" id="reminder-main" data-shell-engines="off" data-self-contained="1" class="cs-tab-main" data-cs-tab-body data-gov-clause="GOV-SEM-TOPO-1" data-islamic-topo="hard" data-sem-topo="GOV-SEM-TOPO-1">
 
-<nav class="rm-deep-nav" id="rm-deep-nav" aria-label="Reminder deep-learning shelves">
-  <button type="button" class="rm-toc-pop-btn" popovertarget="rm-toc-popover" aria-haspopup="true">Shelves menu</button>
-  <div id="rm-toc-popover" popover="auto" class="rm-toc-popover" role="menu" aria-label="Reminder shelves">
-    <p class="rm-toc-kicker">Jump · Reminder</p>
-    <ol class="rm-toc-list">
-      <li><a href="#rp-commands" role="menuitem">Commands</a></li>
-      <li><a href="#rp-arkan-islam" role="menuitem">Five Pillars</a></li>
-      <li><a href="#rp-names" role="menuitem">Beautiful Names</a></li>
-      <li><a href="#rp-samina" role="menuitem">Samiʿnā</a></li>
-      <li><a href="#rp-prophet-spark" role="menuitem">Prophetic spark</a></li>
-      <li><a href="#rp-seerah" role="menuitem">Seerah</a></li>
-    </ol>
-  </div>
-</nav>
-<script id="rm-toc-scroll-v1">
-(function(w,d){
-  "use strict";
-  if (w.__RM_TOC_SCROLL_V1__) return; w.__RM_TOC_SCROLL_V1__ = true;
-  function go(id){
-    var el=d.getElementById(id); if(!el) return;
-    try{ el.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ el.scrollIntoView(true); }
-  }
-  d.addEventListener("click", function(ev){
-    var a=ev.target&&ev.target.closest&&ev.target.closest("#rm-toc-popover a[href^='#'], #rm-deep-nav a[href^='#']");
-    if(!a) return;
-    var id=(a.getAttribute("href")||"").slice(1);
-    if(!id||!d.getElementById(id)) return;
-    ev.preventDefault(); ev.stopPropagation();
-    go(id);
-    try{ var p=d.getElementById("rm-toc-popover"); if(p&&p.hidePopover) p.hidePopover(); }catch(e){}
-  }, true);
-})(window,document);
-</script>
+
 
 <article data-cs-tab-body data-tab="reminder" class="cs-rich-tab cs-rich-reminder">
 
@@ -400,8 +368,77 @@
   <p class="fh-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
   <h1 class="fh-title">Reminder · what Allah and His Messenger taught</h1>
   <p class="fh-lead">Tawḥīd · Commands · Pillars · Names · Samiʿnā · Seerah · Quiz · Flip · Deepen</p>
-  <p class="fh-hadith" id="reminder-hero-hadith" lang="en"><span class="fh-hadith-ar" lang="ar" dir="rtl">بَلِّغُوا عَنِّي وَلَوْ آيَةً</span><br/><span class="fh-hadith-en">“Convey from me, even if it is one verse.”</span> <span class="fh-hadith-ref">— Ṣaḥīḥ al-Bukhārī · educational wording · verify on Sunnah.com</span></p>
+  <p class="fh-hadith" id="reminder-hero-hadith" lang="en" data-gov-hero-hadith="1"><span class="fh-hadith-ar" lang="ar" dir="rtl">بَلِّغُوا عَنِّي وَلَوْ آيَةً</span><br/><span class="fh-hadith-en">“Convey from me, even if it is one verse.”</span><br/><span class="fh-hadith-ref">Ṣaḥīḥ al-Bukhārī 3461 · Kitāb Aḥādīth al-Anbiyāʾ · educational wording · verify on Sunnah.com</span></p>
+
+  <div class="fh-shelves-row">
+    <button type="button" class="rm-toc-pop-btn" popovertarget="rm-toc-popover" aria-haspopup="true">Shelves menu</button>
+    <div id="rm-toc-popover" popover="auto" class="rm-toc-popover" role="menu" aria-label="Reminder shelves">
+      <p class="rm-toc-kicker">Jump · Reminder shelves</p>
+      <ol class="rm-toc-list">
+        <li><a href="#rp-tawheed-desk" role="menuitem">01 Tawḥīd</a></li>
+        <li><a href="#rp-commands" role="menuitem">02 Commands</a></li>
+        <li><a href="#rp-arkan-islam" role="menuitem">03 Five Pillars</a></li>
+        <li><a href="#rp-names" role="menuitem">Beautiful Names</a></li>
+        <li><a href="#rp-samina" role="menuitem">Samiʿnā</a></li>
+        <li><a href="#rp-pname" role="menuitem">Prophet ﷺ names</a></li>
+        <li><a href="#rp-seerah-desk" role="menuitem">Seerah desk</a></li>
+        <li><a href="#fiqh-quiz-card" role="menuitem">Quiz</a></li>
+        <li><a href="#reminder-flip-recall" role="menuitem">Flip recall</a></li>
+      </ol>
+    </div>
+  </div>
 </header>
+
+<style id="companion-hero-hadith-css">
+.cs-foundation-hero .fh-hadith {
+  margin: .65rem auto 0;
+  max-width: 36rem;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: rgba(232,240,234,.9);
+  text-align: center;
+}
+.cs-foundation-hero .fh-hadith-ar {
+  font-family: Amiri, "Scheherazade New", serif;
+  font-size: 1.28rem;
+  line-height: 1.95;
+  color: #d4b45a;
+  display: block;
+  margin-bottom: .3rem;
+}
+.cs-foundation-hero .fh-hadith-ref {
+  display: block;
+  margin-top: .35rem;
+  opacity: .78;
+  font-size: .76rem;
+}
+.cs-foundation-hero .fh-shelves-row {
+  display: flex;
+  justify-content: center;
+  margin-top: .75rem;
+}
+.cs-foundation-hero .rm-toc-pop-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(201,162,39,.4);
+  background: rgba(10,32,24,.9);
+  color: #e8f0ea;
+  padding: .35rem .85rem;
+  font-size: .78rem;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+.rm-toc-popover {
+  border-radius: 12px;
+  border: 1px solid rgba(201,162,39,.35);
+  background: #0f2a22;
+  color: #e8f0ea;
+  padding: .75rem 1rem;
+  max-width: min(20rem, 92vw);
+}
+.rm-toc-popover a { color: #d4b45a; text-decoration: none; }
+.rm-toc-popover a:hover { text-decoration: underline; }
+</style>
+
 
 <style id="rm-hero-cmd-select-css">
 #reminder-hero .fh-hadith {
@@ -2205,6 +2242,25 @@
 <footer role="contentinfo" class="rm-edu-footer" class="cs-tab-foot" style="margin:1.25rem 0 2rem;padding:.75rem 0;font-size:.78rem;color:#a8b5ad;font-family:Georgia,serif">
   <p style="margin:0">Educational only — not a fatwa. Verify with Qurʾān, Sunnah, and a qualified local teacher.</p>
 </footer>
+<script id="rm-toc-scroll-v1">
+(function(w,d){
+  "use strict";
+  if (w.__RM_TOC_SCROLL_V1__) return; w.__RM_TOC_SCROLL_V1__ = true;
+  function go(id){
+    var el=d.getElementById(id); if(!el) return;
+    try{ el.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ el.scrollIntoView(true); }
+  }
+  d.addEventListener("click", function(ev){
+    var a=ev.target&&ev.target.closest&&ev.target.closest("#rm-toc-popover a[href^='#'], #rm-deep-nav a[href^='#']");
+    if(!a) return;
+    var id=(a.getAttribute("href")||"").slice(1);
+    if(!id||!d.getElementById(id)) return;
+    ev.preventDefault(); ev.stopPropagation();
+    go(id);
+    try{ var p=d.getElementById("rm-toc-popover"); if(p&&p.hidePopover) p.hidePopover(); }catch(e){}
+  }, true);
+})(window,document);
+</script>
 </main>
 <!-- calm: deduped cloudflare beacon -->
 <script id="rm-engine-ownership-v1">
@@ -2748,6 +2804,7 @@
 })(window, document);
 </script>
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
