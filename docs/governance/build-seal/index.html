@@ -1,198 +1,178 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><title>BUILD_SEAL · Companion</title>
-<style>body{font-family:Georgia,serif;background:#0b1f1a;color:#e8f0ea;max-width:44rem;margin:1.5rem auto;padding:1rem;line-height:1.55}
-h1,h2{color:#d4b45a}code{color:#d4b45a}pre{background:#0f2a22;padding:1rem;border-radius:12px;overflow:auto;font-size:.8rem}
-.ok{color:#1fa67a}.bad{color:#e07a7a}</style></head><body>
-<h1>BUILD_SEAL · GOV-20261213</h1>
-<p>Invoke key: <code>BUILD_SEAL</code></p>
-<p>Package result: <strong class="ok">GREEN</strong></p>
-<pre>{
-  "invoke": "BUILD_SEAL",
-  "gov": "GOV-20261213",
-  "shell_build_scanned": "CM-COMPANION-SHELL-TAB-STATE-M5-P7-ENGOWN-20261219",
-  "steps": [
-    "crawl_live",
-    "multi_cycle_sim",
-    "fix_until_green",
-    "snapshot",
-    "audit"
-  ],
-  "clause_results": [
-    {
-      "clause": "identity.build_present",
-      "ok": true,
-      "detail": "CM-COMPANION-SHELL-TAB-STATE-M5-P7-ENGOWN-20261219"
-    },
-    {
-      "clause": "educational_disclaimer",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "shell_core.C1.door_rail",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "shell_core.C1.adhkar",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "shell_core.C1.mount",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "shell_core.C1.help_map",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "shell_core.C1.learning_path",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "golden_chrome.C1G.rails",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "mount_protocol.M5",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "tab_state.preferred",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "eng_own.P7_or_P6",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "visibility.V1_mount_css",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "diet.no_tab_owned_siq",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "diet.no_notes_meme_shell",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "diet.no_curriculum_dupe",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "semantic.color_scheme_or_theme",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "sos.recover",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "script_balance",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "no_map_chip_section",
-      "ok": true,
-      "detail": ""
-    }
-  ],
-  "failed": [],
-  "result": "GREEN",
-  "implemented_in_shell": [
-    "cs-gov-build-seal-v1",
-    "ClarityBuildSeal.run",
-    "P7 eng-own if needed",
-    "theme-color meta"
-  ],
-  "educational_only": true,
-  "not_a_fatwa": true,
-  "captured_at": "2026-12-20T02:43:45.939754+00:00",
-  "package_audit": [
-    {
-      "clause": "BUILD_SEAL engine",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "P7 eng-own",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "M5",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "theme-color",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "color-scheme",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "disclaimer",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "rails",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "door-rail",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "adhkar",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "mount",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "no map chip",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "diet siq",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "clause": "bal",
-      "ok": true,
-      "detail": ""
-    }
-  ],
-  "package_result": "GREEN"
-}</pre>
-<p>Educational only — not a fatwa.</p>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Companion Build Seal Checklist — smart-contract-style alternate for Clarity governance. Educational only — not a fatwa."/>
+<meta name="clarity-gov" content="GOV-BUILD-SEAL-CHECKLIST-V1"/>
+<title>BUILD_SEAL Checklist · Companion · Clarity</title>
+<style>
+:root{
+  --bg:#0b1f1a; --card:#0f2a22; --text:#e8f0ea; --muted:#9bb5a8;
+  --gold:#d4b45a; --border:rgba(212,180,90,.28); --soft:rgba(15,76,58,.45);
+  --ok:#1fa67a; --warn:#c9a227;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:46rem;margin:0 auto;padding:1.25rem 1.1rem 3rem}
+.crumb{font-size:.82rem;color:var(--muted);margin-bottom:1rem}
+.crumb a{color:var(--muted)}
+h1{font-size:1.45rem;color:var(--gold);margin:0 0 .4rem;font-weight:800}
+.lede{color:var(--muted);font-size:.95rem;margin:0 0 1rem}
+.stamp{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--border);border-radius:999px;padding:.28rem .65rem;margin:0 .35rem .75rem 0;background:var(--soft)}
+h2{font-size:1.05rem;color:var(--gold);margin:1.5rem 0 .5rem}
+h3{font-size:.95rem;margin:1rem 0 .35rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:.9rem 1rem;margin:.75rem 0}
+.rule{border-left:3px solid var(--gold);padding-left:.75rem;margin:.6rem 0}
+table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.5rem 0}
+th,td{border:1px solid var(--border);padding:.4rem .45rem;text-align:left;vertical-align:top}
+th{color:var(--gold);background:var(--soft)}
+code{font-size:.84em;word-break:break-all}
+ul{margin:.3rem 0 .7rem;padding-left:1.15rem}
+.foot{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted)}
+.bind{border:1px solid var(--gold);border-left:4px solid #c45c26;background:var(--soft);border-radius:12px;padding:.75rem .9rem;margin:0 0 1.25rem;font-size:.88rem}
+.phase{border-left:3px solid var(--ok)}
+.check{list-style:none;padding-left:0}
+.check li{margin:.35rem 0;padding-left:1.4rem;position:relative}
+.check li::before{content:"☐";position:absolute;left:0;color:var(--gold)}
+.ar{direction:rtl;font-family:Amiri,Georgia,serif;font-size:1.05rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="crumb"><a href="/docs/">Docs</a> · <a href="/docs/governance/">Governance</a> · Build Seal checklist</p>
+<p class="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+<span class="stamp">GOV-BUILD-SEAL-CHECKLIST-V1</span>
+<span class="stamp">Inherits GOV-20261227-TAWHEED-MODEL</span>
+<span class="stamp">Educational only — not a fatwa</span>
+
+<h1>Companion Build Seal Checklist</h1>
+<p class="lede">Smart-contract-style alternate for Clarity: reusable gates before any “green” claim. Invoke <strong>Bismillāh · Build Seal</strong> or <code>BUILD_SEAL</code>. Machine mirror: <a href="CHECKLIST.json"><code>CHECKLIST.json</code></a>.</p>
+
+<div class="bind">
+<strong>Binding note.</strong> This checklist refines Master Contract <strong>§P1</strong> (Build Seal). It does not replace §T0–§B1. Room boards may be stricter; they may not be weaker. Educational only — not a fatwa · not a court · not a grade of īmān.
+</div>
+
+<h2>Why this alternate</h2>
+<div class="card">
+<p>Blockchain audits freeze a commit, map authority, run static + dynamic checks, then refuse “secure” without fix verification. Clarity adopts the same discipline for room HTML and shell mount:</p>
+<table>
+<thead><tr><th>Blockchain audit</th><th>Clarity Build Seal</th></tr></thead>
+<tbody>
+<tr><td>Frozen commit hash</td><td>Named build stamp <code>CM-…</code></td></tr>
+<tr><td>Spec / invariants</td><td>§T0–§P1 Master Contract</td></tr>
+<tr><td>Runtime model</td><td>§M1 mount · §M2 load venue vs authority</td></tr>
+<tr><td>Static analysis</td><td>Script hygiene · Board rows · no leaks</td></tr>
+<tr><td>Fuzz / invariants</td><td>Multi-cycle live mount sim (§V)</td></tr>
+<tr><td>Fix review + report</td><td>Re-crawl · residual gaps named · snapshot JSON</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Standing invariants (must hold)</h2>
+<ul class="check">
+<li>Mounted work is seeable — no accidental <code>display:none</code>, zero height, near-zero opacity (§V1)</li>
+<li>Shell mounts; tab keeps curriculum authority (§M1)</li>
+<li>Interactive engines: shell load list and/or in-body; soft-noop if DOM absent (§M2)</li>
+<li>Tools do not replace revelation or a living teacher; not a fatwa; not a grade of īmān (§T0 §1)</li>
+<li>No “green” without crawl + multi-cycle sim + snapshot (§P1)</li>
+</ul>
+
+<h2>Phases (reusable)</h2>
+
+<div class="card phase">
+<h3>P0 · Scope freeze</h3>
+<p><em>Parallel: audit scoping + commit pin · §U1 §F1</em></p>
+<ul class="check">
+<li>List rooms/tabs <strong>in scope</strong> and <strong>out of scope</strong></li>
+<li>Crawl live; record baseline build stamps</li>
+<li>Prefer versioned assets over silent foundation overwrite</li>
+</ul>
+</div>
+
+<div class="card phase">
+<h3>P1 · Authority &amp; threat model</h3>
+<p><em>Parallel: architecture review · §T0 §M1 §M2 §D1</em></p>
+<ul class="check">
+<li>Authority venue = tab markup / desks</li>
+<li>Load venue = shell asset list for controllers after <code>innerHTML</code> mount</li>
+<li>Soft-noop if section DOM absent; no cross-tab script wars</li>
+<li>T0 gate: upgrade does not glamorize tool over worship</li>
+</ul>
+</div>
+
+<div class="card phase">
+<h3>P2 · Static hygiene</h3>
+<p><em>Parallel: static analysis triage · §M1 §M2 §F1</em></p>
+<ul class="check">
+<li><code>&lt;script&gt;</code> tags balanced; no bare engine text leaks</li>
+<li>Critical engines not stranded only after <code>&lt;/article&gt;</code> when mount strips execution</li>
+<li>Each new shell engine has a Foundation Board row</li>
+<li>Beacon / noise single-owner or removed</li>
+</ul>
+</div>
+
+<div class="card phase">
+<h3>P3 · Manual desk review</h3>
+<p><em>Parallel: business-logic review · §S1 §R1 §R2 §D1</em></p>
+<ul class="check">
+<li>Citations honest; translation is a bridge; media secondary</li>
+<li>“Educational only — not a fatwa” on touched surfaces</li>
+<li>Path counts match active path; no silent de-enrichment</li>
+</ul>
+</div>
+
+<div class="card phase">
+<h3>P4 · Dynamic live sim</h3>
+<p><em>Parallel: fuzz / invariants · §V1–V4 §P1</em></p>
+<ul class="check">
+<li>Mount visible; meaningful height</li>
+<li>≥3 sim cycles on critical tab</li>
+<li>Hard errors → zero on critical path</li>
+<li>Media / details keep usable height when open (§V3 §V4)</li>
+</ul>
+</div>
+
+<div class="card phase">
+<h3>P5 · Fix verification</h3>
+<p><em>Parallel: fix review · §U1 §P1</em></p>
+<ul class="check">
+<li>Critical findings closed or residual risk named</li>
+<li>Cache-busted live re-crawl after deploy</li>
+<li>No cross-room wipe</li>
+</ul>
+</div>
+
+<div class="card phase">
+<h3>P6 · Seal &amp; snapshot</h3>
+<p><em>Parallel: final report · §P1 §B1</em></p>
+<ul class="check">
+<li>Write <code>docs/governance/snapshots/YYYYMMDD-*.json</code></li>
+<li>Stamp builds; invoke BUILD_SEAL only if gates pass</li>
+<li>Publish residual gaps honestly</li>
+</ul>
+</div>
+
+<h2>Minimal operator card (30 seconds after deploy)</h2>
+<div class="card rule">
+<ol>
+<li>Hard-refresh companion</li>
+<li>Open each in-scope tab — content seeable?</li>
+<li>One interactive desk works or soft-noops cleanly?</li>
+<li>Other rooms still open?</li>
+<li>If any fail → not sealed; roll back or fix</li>
+</ol>
+</div>
+
+<h2>Invoke</h2>
+<p><code>Bismillāh · Build Seal</code> · <code>BUILD_SEAL</code> · machine id <code>GOV-BUILD-SEAL-CHECKLIST-V1</code></p>
+
+<p class="foot">
+Inherits Master Foundation Contract · Tawḥīd pillar.<br/>
+Educational only — not a fatwa · not a court · not a grade of īmān.<br/>
+Errors remain ours; cited revelation is not responsible for our mistakes.
+</p>
+</main>
+</body>
+</html>

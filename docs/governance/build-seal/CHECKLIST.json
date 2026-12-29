@@ -1,0 +1,156 @@
+{
+  "id": "GOV-BUILD-SEAL-CHECKLIST-V1",
+  "title": "Companion Build Seal Checklist \u2014 Smart-contract-style alternate for Clarity",
+  "invocation": "Bismill\u0101h \u00b7 Build Seal",
+  "inherits": "GOV-20261227-TAWHEED-MODEL",
+  "clauses": [
+    "T0",
+    "S1",
+    "V1-V4",
+    "R1-R2",
+    "U1",
+    "F1",
+    "M1",
+    "M2",
+    "D1",
+    "P1",
+    "B1"
+  ],
+  "educational_only": true,
+  "not_a_fatwa": true,
+  "analogy": {
+    "blockchain_audit": "Clarity governance seal",
+    "frozen_commit": "named build stamp CM-\u2026",
+    "spec_invariants": "\u00a7T0\u2013\u00a7P1 Master Contract",
+    "runtime_model": "\u00a7M1 mount isolation \u00b7 \u00a7M2 shell load vs tab authority",
+    "fix_review": "deploy + live crawl + multi-cycle sim",
+    "green_claim": "\u00a7P1 only after all gates pass"
+  },
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Scope freeze",
+      "blockchain_parallel": "Scoping + commit pin",
+      "gates": [
+        "Name rooms/tabs in scope (e.g. companion/shell + action only)",
+        "Name out-of-scope rooms (do not touch)",
+        "Record baseline build stamps from live crawl",
+        "Refuse silent overwrite of foundation without version bump (\u00a7U1)"
+      ],
+      "contract": [
+        "U1",
+        "F1",
+        "B1"
+      ]
+    },
+    {
+      "id": "P1",
+      "name": "Authority & threat model",
+      "blockchain_parallel": "Architecture + threat model",
+      "gates": [
+        "Tab owns curriculum markup (authority venue)",
+        "Shell owns mount + listed engines (load venue) \u00a7M2",
+        "No cross-tab script wars; soft-noop if DOM absent",
+        "T0 gate: no fatwa claim, no \u012bm\u0101n grade, no tool-over-worship"
+      ],
+      "contract": [
+        "T0",
+        "M1",
+        "M2",
+        "D1",
+        "1"
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "Static hygiene",
+      "blockchain_parallel": "Static analysis triage",
+      "gates": [
+        "Script tags balanced <script> == </script>",
+        "No bare engine text leaks outside tags",
+        "Critical engines not only after </article> when mount uses innerHTML",
+        "Beacons/noise stripped or single-owner",
+        "Foundation Board row exists for each new shell engine (\u00a7F1)"
+      ],
+      "contract": [
+        "M1",
+        "M2",
+        "F1",
+        "U1"
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Manual desk review",
+      "blockchain_parallel": "Manual business-logic review",
+      "gates": [
+        "\u00a7S1: Qur\u02be\u0101n/Sunnah citations present where claims are made; media secondary",
+        "Educational only / not a fatwa visible on touched surfaces",
+        "Path counts match active path (\u00a7R1)",
+        "No silent de-enrichment without named migration (\u00a7R2)"
+      ],
+      "contract": [
+        "S1",
+        "R1",
+        "R2",
+        "D1",
+        "CH1"
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "Dynamic live sim",
+      "blockchain_parallel": "Fuzzing / invariant tests",
+      "gates": [
+        "\u00a7V1: mount display not none; clientHeight meaningful (not ~0)",
+        "Multi-cycle sim (\u22653) on mounted tab",
+        "Hard JS errors \u2192 zero on critical path",
+        "Interactive desks soft-noop when nodes absent"
+      ],
+      "contract": [
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "P1"
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "Fix verification",
+      "blockchain_parallel": "Fix review round",
+      "gates": [
+        "Every critical finding closed or residual risk named",
+        "Re-crawl live after deploy (cache-busted)",
+        "No cross-room wipe observed"
+      ],
+      "contract": [
+        "U1",
+        "P1"
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Seal & snapshot",
+      "blockchain_parallel": "Final report + residual risk",
+      "gates": [
+        "Write docs/governance/snapshots/YYYYMMDD-*.json",
+        "Stamp builds (CM-\u2026)",
+        "Invoke BUILD_SEAL only if all required gates pass",
+        "Publish residual gaps honestly (never fake green)"
+      ],
+      "contract": [
+        "P1",
+        "B1"
+      ]
+    }
+  ],
+  "severity_invariants": [
+    "Mounted work is seeable (\u00a7V1)",
+    "Tab authority not rewritten by shell (\u00a7M1)",
+    "Engines load from shell list or in-body; soft-noop if missing DOM (\u00a7M2)",
+    "Not a fatwa; not a grade of \u012bm\u0101n (\u00a7T0 \u00a71)",
+    "No green without crawl + sim + snapshot (\u00a7P1)"
+  ],
+  "captured_at": "2026-12-28T21:04:00-06:00"
+}
