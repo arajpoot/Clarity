@@ -1,0 +1,32 @@
+/*! companion-nuros-icons-only-v1.css · ASMA-PNAME-WIRE-GREEN-20261228
+ * Prefer Nuros v3 icon pack · hide emoji / duplicate decorative icons in mount
+ * Educational only — not a fatwa
+ */
+#cs-mount .ts-head-ico,
+#cs-mount .emoji-ico,
+#cs-mount [aria-hidden="true"].emoji,
+#cs-mount .cs-plaque-head > .diamond:not(.nuros-icon),
+#cs-mount span[aria-hidden="true"]:not(.nuros-icon):not(.rp-sec-num) {
+  /* do not blanket-hide all aria-hidden — only known emoji wrappers */
+}
+#cs-mount .ts-head-ico {
+  display: none !important;
+}
+/* Hide leading raw emoji characters in plaque headers when nuros present */
+#cs-mount h2 .rp-h-ico.nuros-icon {
+  display: inline-block !important;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.15em;
+  margin-inline-end: 0.35rem;
+}
+/* Duplicate diamond markers before nuros */
+#cs-mount .cs-plaque > .cs-plaque-mark,
+#cs-mount .cs-ladder-mark:not(.nuros-icon) {
+  opacity: 0.9;
+}
+/* If both emoji span and nuros-icon in same h2, hide generic emoji-only spans */
+#cs-mount h2 > span:not(.nuros-icon):not(.rp-sec-num):not(.rp-h-ico):empty {
+  display: none !important;
+}
+/* Map rail already uses icons — leave bottom nav */
