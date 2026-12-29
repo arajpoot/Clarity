@@ -1,0 +1,133 @@
+/*! companion-tokens-v1.css · T0 Unified Companion theme tokens
+ * GOV-20261227-TAWHEED-MODEL · C1 topography · F1 shell chrome · M1 tab isolation
+ * Tier 1 primitives → Tier 2 semantic → Tier 3 data-theme → Tier 4 tab accent (cs-tab-theme)
+ * Educational only — not a fatwa · not a grade of īmān
+ * Load FIRST under companion shell CSS. Additive aliases only — does not strip engines.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap");
+
+/* ========== Tier 1 · Primitives (palette — do not use on components) ========== */
+html[data-clarity-room="companion"],
+html[data-clarity-room="companion"] body,
+body[data-clarity-room="companion"] {
+  --cs-palette-ink-950: #050a09;
+  --cs-palette-ink-900: #0a1210;
+  --cs-palette-ink-850: #0c1c16;
+  --cs-palette-ink-800: #0f1f1a;
+  --cs-palette-mist-100: #e8f0ec;
+  --cs-palette-mist-200: #f3efe6;
+  --cs-palette-gold-400: #e8d5a3;
+  --cs-palette-gold-500: #c9a227;
+  --cs-palette-gold-600: #a8841f;
+  --cs-palette-ok-500: #1e7d5e;
+  --cs-palette-ok-600: #176b50;
+  --cs-palette-sky-500: #3d7ea6;
+  --cs-palette-action-500: #3b6fd9;
+  --cs-palette-slate-400: #8b9aab;
+  --cs-palette-slate-500: #5c7a8c;
+
+  /* ========== Tier 2 · Semantic (components bind here) ========== */
+  --cs-bg: var(--cs-palette-ink-900);
+  --cs-bg-deep: var(--cs-palette-ink-950);
+  --cs-surface: rgba(10, 22, 18, 0.96);
+  --cs-plaque: linear-gradient(165deg, rgba(12, 28, 22, 0.97), rgba(7, 16, 13, 0.99));
+  --cs-text: var(--cs-palette-mist-100);
+  --cs-text-soft: var(--cs-palette-mist-200);
+  --cs-muted: rgba(232, 240, 236, 0.82);
+  --cs-gold: var(--cs-palette-gold-400);
+  --cs-gold-deep: var(--cs-palette-gold-500);
+  --cs-edge: rgba(201, 162, 39, 0.4);
+  --cs-edge-soft: rgba(201, 162, 39, 0.28);
+  --cs-ok: var(--cs-palette-ok-500);
+  --cs-title: var(--cs-palette-gold-400);
+  --cs-ink: var(--cs-palette-mist-100);
+  --cs-ink-muted: rgba(232, 240, 236, 0.78);
+  --cs-font-latin: Quicksand, "Segoe UI", system-ui, sans-serif;
+  --cs-font-display: "Cormorant Garamond", Georgia, serif;
+  --cs-font-arabic: Amiri, "Noto Naskh Arabic", "Times New Roman", serif;
+  --cs-radius-plaque: 16px;
+  --cs-radius-pill: 999px;
+  --cs-lead: 0.86rem;
+  --cs-body: 0.92rem;
+
+  /* Aliases — legacy packs keep working */
+  --cs-sh-bg: var(--cs-bg-deep);
+  --cs-sh-surface: var(--cs-surface);
+  --cs-sh-plaque: var(--cs-plaque);
+  --cs-sh-gold: var(--cs-gold-deep);
+  --cs-sh-gold-soft: var(--cs-edge);
+  --cs-sh-text: var(--cs-text-soft);
+  --cs-sh-muted: var(--cs-muted);
+  --cs-sh-arabic: var(--cs-font-arabic);
+  --cs-sh-latin: var(--cs-font-latin);
+  --gold: var(--cs-gold-deep);
+  --text-muted: var(--cs-muted);
+  --border: var(--cs-edge-soft);
+  --card-bg: var(--cs-surface);
+  --accent: var(--cs-ok);
+}
+
+/* ========== Tier 3 · Mode ========== */
+html[data-clarity-room="companion"][data-theme="light"],
+html[data-clarity-room="companion"] body[data-theme="light"],
+body[data-clarity-room="companion"][data-theme="light"] {
+  --cs-bg: #f4f1ea;
+  --cs-bg-deep: #ebe6dc;
+  --cs-surface: rgba(255, 252, 247, 0.96);
+  --cs-plaque: linear-gradient(165deg, rgba(255, 252, 247, 0.98), rgba(244, 241, 234, 0.95));
+  --cs-text: #1a2420;
+  --cs-text-soft: #24302c;
+  --cs-muted: rgba(26, 36, 32, 0.78);
+  --cs-ink: #1a2420;
+  --cs-ink-muted: rgba(26, 36, 32, 0.72);
+  --cs-edge: rgba(168, 132, 31, 0.45);
+  --cs-edge-soft: rgba(168, 132, 31, 0.3);
+  --cs-sh-bg: var(--cs-bg-deep);
+  --cs-sh-surface: var(--cs-surface);
+  --cs-sh-plaque: var(--cs-plaque);
+  --cs-sh-text: var(--cs-text);
+  --cs-sh-muted: var(--cs-muted);
+  --card-bg: var(--cs-surface);
+  --text-muted: var(--cs-muted);
+  --border: var(--cs-edge-soft);
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-clarity-room="companion"][data-theme="system"],
+  html[data-clarity-room="companion"]:not([data-theme]),
+  body[data-clarity-room="companion"][data-theme="system"] {
+    --cs-bg: #f4f1ea;
+    --cs-bg-deep: #ebe6dc;
+    --cs-surface: rgba(255, 252, 247, 0.96);
+    --cs-plaque: linear-gradient(165deg, rgba(255, 252, 247, 0.98), rgba(244, 241, 234, 0.95));
+    --cs-text: #1a2420;
+    --cs-text-soft: #24302c;
+    --cs-muted: rgba(26, 36, 32, 0.78);
+    --cs-ink: #1a2420;
+    --cs-ink-muted: rgba(26, 36, 32, 0.72);
+  }
+}
+
+/* ========== Soft base (does not fight tab engines) ========== */
+html[data-clarity-room="companion"] body,
+body[data-clarity-room="companion"] {
+  background: var(--cs-bg);
+  color: var(--cs-text);
+  font-family: var(--cs-font-latin);
+  font-size: var(--cs-body);
+}
+
+html[data-clarity-room="companion"] [lang="ar"],
+html[data-clarity-room="companion"] [dir="rtl"],
+html[data-clarity-room="companion"] .cs-ar,
+html[data-clarity-room="companion"] .arabic {
+  font-family: var(--cs-font-arabic);
+  line-height: 1.85;
+}
+
+/* Educational seal line helper (optional class) */
+.cs-edu-only {
+  font-size: 0.72rem;
+  opacity: 0.82;
+  color: var(--cs-muted);
+}
