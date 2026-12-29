@@ -1,29 +1,24 @@
-# Clarity Governance
+# Craft Isnād Graph · GREEN deploy (ISNAD1)
 
-**Contract id:** `GOV-20261210`  
-**Canonical:** https://clarity-dawah.fyi/docs/governance/  
-**Machine-readable:** [GOVERNANCE.json](./GOVERNANCE.json)
+Multi-cycle sandbox sim: **GREEN**  
+Governance audit: **GOVERNANCE_AUDIT_GREEN.json**
 
-## Binding
-
-Every upgrade and deploy is governed by this contract and must pass **BUILD_SEAL**.
-
-Room apps may be stricter; they may not be weaker.
-
-## Invoke
-
+## GitHub root structure (this zip)
 ```
-BUILD_SEAL
+craft/
+  index.html
+  isnad/index.html
+  ISNAD_DESK_CONTRACT.md
+  assets/
+    craft-isnad-graph-v1.css
+    craft-isnad-graph-v1.js
+    data/isnad-curated-v1.json
+DEPLOY_SIMPLE.txt
+GOVERNANCE_AUDIT_GREEN.json
+SMOKE_CHECKLIST.md
+README.md
 ```
 
-or: *Bismillāh · Build Seal*
-
-## Script model (§M1)
-
-Reference: Companion Notes `ClarityMeme` / `ClarityTabModel`.
-
-1. Event policy matrix (`form` | `action` | `ignore`)
-2. Sealed public API
-3. Proxy state + single rAF paint
+Merge `craft/` into repo `craft/`. Do not place these files outside craft.
 
 Educational only — not a fatwa.
