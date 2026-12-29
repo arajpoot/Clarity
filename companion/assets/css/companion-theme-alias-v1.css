@@ -1,0 +1,58 @@
+/*! companion-theme-alias-v1.css · T1
+ * Forces shariah-ui + islamic-topo surfaces to semantic tokens
+ * Does not remove those stylesheets — overrides hard hex where safe
+ * GOV C1 · F1 · M1 · educational only
+ */
+html[data-clarity-room="companion"] {
+  /* Re-bind common hard-coded surfaces if packs ignore vars */
+}
+
+/* Shariah UI surfaces → semantic */
+html[data-clarity-room="companion"] body {
+  background: var(--cs-bg, #0a1210) !important;
+  color: var(--cs-text, #e8f0ec);
+}
+
+html[data-clarity-room="companion"] #cs-mount .cs-plaque,
+html[data-clarity-room="companion"] #cs-mount section.cs-plaque,
+html[data-clarity-room="companion"] #cs-mount .cs-path-tile,
+html[data-clarity-room="companion"] .cs-tab-adhkar,
+html[data-clarity-room="companion"] .cs-yt-collapse {
+  background: var(--cs-plaque) !important;
+  border-color: var(--cs-edge-soft, rgba(201,162,39,.28)) !important;
+  color: var(--cs-text) !important;
+  border-radius: var(--cs-radius-plaque, 16px) !important;
+}
+
+/* Islamic topo plaques → semantic */
+html[data-clarity-room="companion"] #cs-mount .cs-plaque,
+html[data-clarity-room="companion"] #room-content .cs-plaque,
+html[data-clarity-room="companion"] #cs-mount .hep-card,
+html[data-clarity-room="companion"] #cs-mount .hw-card,
+html[data-clarity-room="companion"] #cs-mount .dhk-card,
+html[data-clarity-room="companion"] #cs-mount .taz-card,
+html[data-clarity-room="companion"] #cs-mount .wel-card,
+html[data-clarity-room="companion"] #cs-mount .q-card {
+  border-color: var(--cs-edge-soft, rgba(201,162,39,.28)) !important;
+  background: var(--cs-plaque) !important;
+  color: var(--cs-text) !important;
+}
+
+html[data-clarity-room="companion"] [lang="ar"],
+html[data-clarity-room="companion"] [dir="rtl"],
+html[data-clarity-room="companion"] .cs-ar,
+html[data-clarity-room="companion"] .arabic,
+html[data-clarity-room="companion"] .ar-line {
+  font-family: var(--cs-font-arabic, Amiri, serif) !important;
+}
+
+html[data-clarity-room="companion"] #cs-mount,
+html[data-clarity-room="companion"] #room-content,
+html[data-clarity-room="companion"] main.tab-body {
+  color: var(--cs-text, #e6ece8);
+}
+
+/* Room nav edge from tokens */
+html[data-clarity-room="companion"] .cs-room-nav {
+  border-bottom-color: var(--cs-edge, rgba(201,162,39,.4));
+}
