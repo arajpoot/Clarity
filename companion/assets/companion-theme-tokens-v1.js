@@ -1,4 +1,4 @@
-/*! companion-theme-tokens-v1.js · AMIRI-THEME-HARD-GREEN-20261228
+/*! companion-theme-tokens-v1.js · COMPANION-DAY-PACK-GREEN-20261228
  * Unified theme: Day / Night / System → one attribute pair on <html>
  * Plaques/Arabic read CSS variables only · educational only — not a fatwa
  */

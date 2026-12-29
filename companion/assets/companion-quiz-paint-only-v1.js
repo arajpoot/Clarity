@@ -1,4 +1,4 @@
-/*! companion-quiz-paint-only-v1.js · QUIZ-PAINT-QUIET-GREEN-20261228
+/*! companion-quiz-paint-only-v1.js · COMPANION-DAY-PACK-GREEN-20261228
  * Single quiet painter for Reminder §16 quiz + §17 flip.
  * One authority · no poll storm · no mutation re-paint loop.
  * Educational only — not a fatwa.
