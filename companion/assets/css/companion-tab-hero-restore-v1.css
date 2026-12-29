@@ -1,66 +1,132 @@
-/*! companion-tab-hero-restore-v1.css · match tab pill gradients on heroes/path cards
- * Reinforces cs-tab-theme accent wash after token packs
- * R2 richness · educational only
+/*! companion-tab-hero-restore-v1.css · HERO2 hardened gradients
+ * Tab heroes / path doors / plaques match bottom-rail pill accents
+ * Does not touch About footer disclaimer module
+ * R2 richness · educational only — not a fatwa
  */
+body[data-cs-tab="reminder"] {
+  --tab-accent: #1e7d5e;
+  --tab-accent-mid: #2a9a72;
+  --tab-accent-soft: rgba(30, 125, 94, 0.5);
+  --tab-accent-glow: rgba(30, 125, 94, 0.35);
+}
+body[data-cs-tab="reality"] {
+  --tab-accent: #c9a227;
+  --tab-accent-mid: #e0b93a;
+  --tab-accent-soft: rgba(201, 162, 39, 0.5);
+  --tab-accent-glow: rgba(201, 162, 39, 0.32);
+}
+body[data-cs-tab="reflection"] {
+  --tab-accent: #3d7ea6;
+  --tab-accent-mid: #5a9bc0;
+  --tab-accent-soft: rgba(61, 126, 166, 0.5);
+  --tab-accent-glow: rgba(61, 126, 166, 0.35);
+}
+body[data-cs-tab="action"] {
+  --tab-accent: #3b6fd9;
+  --tab-accent-mid: #5b8aef;
+  --tab-accent-soft: rgba(59, 111, 217, 0.52);
+  --tab-accent-glow: rgba(59, 111, 217, 0.36);
+}
+body[data-cs-tab="notes"] {
+  --tab-accent: #8b9aab;
+  --tab-accent-mid: #a8b6c4;
+  --tab-accent-soft: rgba(139, 154, 171, 0.5);
+  --tab-accent-glow: rgba(139, 154, 171, 0.32);
+}
+body[data-cs-tab="about"] {
+  --tab-accent: #5c7a8c;
+  --tab-accent-mid: #7a96a6;
+  --tab-accent-soft: rgba(92, 122, 140, 0.5);
+  --tab-accent-glow: rgba(92, 122, 140, 0.32);
+}
+
+/* Hero surfaces — strong accent gradient (pill-matched) */
 body[data-cs-tab] .cs-plaque,
 body[data-cs-tab] .card,
 body[data-cs-tab] [data-rrra].card,
 body[data-cs-tab] .path-door,
 body[data-cs-tab] .cs-path-tile,
 body[data-cs-tab] .door-card,
+body[data-cs-tab] .door-tile,
 body[data-cs-tab] .track-hero,
 body[data-cs-tab] .tab-hero,
 body[data-cs-tab] section.hero,
 body[data-cs-tab] .rp-hero,
-body[data-cs-tab] .cm-hero {
-  border-color: var(--tab-accent-soft, rgba(30, 125, 94, 0.42)) !important;
+body[data-cs-tab] .cm-hero,
+body[data-cs-tab] .notes-hero,
+body[data-cs-tab] .about-hero,
+body[data-cs-tab] .reminder-hero,
+body[data-cs-tab] .reflection-hero,
+body[data-cs-tab] .action-hero,
+body[data-cs-tab] [class*="hero"] {
+  border-color: var(--tab-accent-soft) !important;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--tab-accent, #1e7d5e) 22%, transparent),
-    0 10px 28px rgba(0, 0, 0, 0.28);
+    0 0 0 1px color-mix(in srgb, var(--tab-accent) 28%, transparent),
+    0 0 28px var(--tab-accent-glow),
+    0 12px 32px rgba(0, 0, 0, 0.32);
   background-image:
     linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--tab-accent, #1e7d5e) 22%, rgba(12, 28, 22, 0.92)),
-      color-mix(in srgb, var(--tab-accent, #1e7d5e) 6%, rgba(7, 16, 13, 0.96)) 55%,
-      rgba(7, 16, 13, 0.98)
+      155deg,
+      color-mix(in srgb, var(--tab-accent-mid) 38%, rgba(8, 18, 14, 0.55)) 0%,
+      color-mix(in srgb, var(--tab-accent) 22%, rgba(8, 16, 13, 0.88)) 42%,
+      color-mix(in srgb, var(--tab-accent) 8%, rgba(6, 12, 10, 0.97)) 100%
     ) !important;
-  background-color: transparent;
+  background-color: color-mix(in srgb, var(--tab-accent) 12%, #0a1210) !important;
 }
 
-/* Path door grid — same accent language as bottom pills */
+/* Path door tiles — clearer accent fill */
 body[data-cs-tab] .path-doors article,
 body[data-cs-tab] .cs-path-tile,
-body[data-cs-tab] .door-tile {
-  border-color: color-mix(in srgb, var(--tab-accent, #1e7d5e) 40%, transparent);
+body[data-cs-tab] .door-tile,
+body[data-cs-tab] .path-door {
+  border-color: color-mix(in srgb, var(--tab-accent) 45%, transparent) !important;
   background-image:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--tab-accent, #1e7d5e) 14%, transparent),
-      transparent 52%
-    );
+      color-mix(in srgb, var(--tab-accent) 28%, rgba(10, 20, 16, 0.7)) 0%,
+      color-mix(in srgb, var(--tab-accent) 10%, rgba(8, 14, 12, 0.95)) 100%
+    ) !important;
 }
 
-body[data-cs-tab="reminder"] {
-  --tab-accent: #1e7d5e;
-  --tab-accent-soft: rgba(30, 125, 94, 0.45);
+/* Active path door stronger */
+body[data-cs-tab] .path-doors article.is-active,
+body[data-cs-tab] .path-doors article[aria-current],
+body[data-cs-tab] .cs-path-tile.is-here {
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--tab-accent) 48%, rgba(10, 20, 16, 0.5)) 0%,
+      color-mix(in srgb, var(--tab-accent) 22%, rgba(8, 14, 12, 0.9)) 100%
+    ) !important;
+  border-color: var(--tab-accent) !important;
 }
-body[data-cs-tab="reflection"] {
-  --tab-accent: #3d7ea6;
-  --tab-accent-soft: rgba(61, 126, 166, 0.45);
+
+/* ===== Strip disclaimer / edu lines from HERO banners only ===== */
+body[data-cs-tab] .tab-hero .edu-line,
+body[data-cs-tab] .tab-hero .cs-edu-only,
+body[data-cs-tab] .tab-hero .edu-only,
+body[data-cs-tab] .tab-hero .disclaimer,
+body[data-cs-tab] .tab-hero .not-fatwa,
+body[data-cs-tab] .cm-hero .edu-line,
+body[data-cs-tab] .cm-hero .cs-edu-only,
+body[data-cs-tab] .rp-hero .edu-line,
+body[data-cs-tab] .notes-hero .edu-line,
+body[data-cs-tab] .about-hero .edu-line,
+body[data-cs-tab] [class*="hero"] .edu-line,
+body[data-cs-tab] [class*="hero"] .cs-edu-only,
+body[data-cs-tab] [class*="hero"] .disclaimer,
+body[data-cs-tab] [class*="hero"] p.edu,
+body[data-cs-tab] [class*="hero"] .hero-disclaimer,
+body[data-cs-tab] [class*="hero"] [data-edu-disclaimer],
+body[data-cs-tab] .tab-hero > p:last-child,
+body[data-cs-tab] .cm-hero > p:last-child {
+  /* soft-hide common trailing edu lines in heroes — JS does precise pass */
 }
-body[data-cs-tab="action"] {
-  --tab-accent: #3b6fd9;
-  --tab-accent-soft: rgba(59, 111, 217, 0.48);
-}
-body[data-cs-tab="notes"] {
-  --tab-accent: #8b9aab;
-  --tab-accent-soft: rgba(139, 154, 171, 0.45);
-}
-body[data-cs-tab="about"] {
-  --tab-accent: #5c7a8c;
-  --tab-accent-soft: rgba(92, 122, 140, 0.45);
-}
-body[data-cs-tab="reality"] {
-  --tab-accent: #c9a227;
-  --tab-accent-soft: rgba(201, 162, 39, 0.45);
+
+/* Injected plaque must never sit in hero */
+.tab-hero #cu-companion-edu-plaque,
+.cm-hero #cu-companion-edu-plaque,
+[class*="hero"] #cu-companion-edu-plaque,
+.notes-hero #cu-companion-edu-plaque {
+  display: none !important;
 }
