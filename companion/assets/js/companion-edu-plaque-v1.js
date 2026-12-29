@@ -1,26 +1,25 @@
-/*! companion-edu-plaque-v1.js · T4b About-only
- * Educational disclaimer lives on About tab — not above companion banner
- * Removes any top-level plaque left by older builds
+/*! companion-edu-plaque-v1.js · T4c About footer only
+ * 1) Remove plaque from every non-About surface (incl. Notes hero)
+ * 2) On About: place at bottom of tab section, not in hero
+ * 3) Strip hero disclaimer lines on all tabs
  * Educational only — not a fatwa
  */
 (function (g, d) {
   "use strict";
-  if (g.__CU_EDU_PLAQUE_V1__) {
-    /* continue — re-bind */
-  }
   g.__CU_EDU_PLAQUE_V1__ = true;
 
-  function removeTopPlaques() {
-    d.querySelectorAll("#cu-companion-edu-plaque").forEach(function (el) {
-      /* keep if inside about tab root */
-      var about =
-        el.closest('[data-clarity-tab="about"]') ||
-        el.closest('[data-tab-owned="about"]') ||
-        el.closest('[data-cs-tab-panel="about"]') ||
-        el.closest("#tab-about") ||
-        el.closest('[data-self-contained="about"]');
-      if (!about && el.parentNode) el.parentNode.removeChild(el);
-    });
+  var HERO_DISC_RE =
+    /educational\s+only|not a fatwa|not a grade of\s*īmān|not a grade of iman|prefer a local teacher|not an accredited|not a court/i;
+
+  function tabName() {
+    var t = (d.body && d.body.getAttribute("data-cs-tab")) || "";
+    if (t) return t;
+    try {
+      if (g.ClarityTabThemeHard && g.ClarityTabThemeHard.apply) {
+        /* hardener may set attr */
+      }
+    } catch (e) {}
+    return t || "reminder";
   }
 
   function aboutRoot() {
@@ -34,29 +33,39 @@
     );
   }
 
-  function isAbout() {
-    var t = (d.body && d.body.getAttribute("data-cs-tab")) || "";
-    if (t === "about") return true;
-    if (aboutRoot()) {
-      var root = aboutRoot();
-      if (root.offsetParent !== null || root.querySelector) return t === "about" || !!root.closest("#cs-mount");
-    }
-    return t === "about";
+  function removeAllPlaques() {
+    d.querySelectorAll("#cu-companion-edu-plaque").forEach(function (el) {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
   }
 
-  function injectAbout() {
-    removeTopPlaques();
-    if (!isAbout()) return;
-    var root = aboutRoot() || d.querySelector("#cs-mount") || d.body;
-    if (!root) return;
-    if (root.querySelector("#cu-companion-edu-plaque")) return;
+  function stripHeroDisclaimers() {
+    var heroes = d.querySelectorAll(
+      '.tab-hero, .cm-hero, .rp-hero, .notes-hero, .about-hero, .reminder-hero, .reflection-hero, .action-hero, [class*="hero"], .cs-plaque.hero'
+    );
+    heroes.forEach(function (hero) {
+      hero.querySelectorAll("p, .edu-line, .cs-edu-only, .disclaimer, .hero-disclaimer, small, .muted").forEach(function (p) {
+        var tx = (p.textContent || "").replace(/\s+/g, " ").trim();
+        if (tx.length < 220 && HERO_DISC_RE.test(tx)) {
+          p.setAttribute("data-cu-hero-disc-stripped", "1");
+          p.style.display = "none";
+        }
+      });
+      /* nested edu boxes wrongly inside hero */
+      hero.querySelectorAll("#cu-companion-edu-plaque, [data-edu-disclaimer], .edu-plaque").forEach(function (n) {
+        if (n.parentNode) n.parentNode.removeChild(n);
+      });
+    });
+  }
+
+  function buildPlaque() {
     var el = d.createElement("aside");
     el.id = "cu-companion-edu-plaque";
     el.setAttribute("role", "note");
     el.setAttribute("data-gov-clause", "D1 C1");
-    el.setAttribute("data-build-seal", "COMPANION-T4B-ABOUT-20261228");
+    el.setAttribute("data-build-seal", "COMPANION-T4C-ABOUT-FOOTER-20261228");
     el.style.cssText =
-      "max-width:42rem;margin:0.75rem auto 1rem;padding:0.75rem 1rem;" +
+      "max-width:42rem;margin:1.25rem auto 1.5rem;padding:0.85rem 1.05rem;" +
       "border-radius:var(--cs-radius-plaque,16px);" +
       "border:1px solid var(--cs-edge-soft,rgba(201,162,39,.28));" +
       "background:var(--cs-plaque,linear-gradient(165deg,rgba(12,28,22,.97),rgba(7,16,13,.99)));" +
@@ -73,27 +82,60 @@
       '<a href="/" style="color:var(--cs-gold-deep,#c9a227)">Port</a> · ' +
       '<a href="/docs/governance/" style="color:var(--cs-gold-deep,#c9a227)">Governance</a>' +
       "</p>";
-    var h1 = root.querySelector("h1");
-    if (h1 && h1.parentNode) h1.parentNode.insertBefore(el, h1.nextSibling);
-    else root.insertBefore(el, root.firstChild);
+    return el;
+  }
+
+  function placeAboutFooter() {
+    removeAllPlaques();
+    stripHeroDisclaimers();
+    if (tabName() !== "about") return;
+    var root = aboutRoot();
+    if (!root) {
+      /* about content may be full #cs-mount when about active */
+      root = d.getElementById("cs-mount") || d.querySelector("#room-content") || null;
+    }
+    if (!root) return;
+    if (root.querySelector("#cu-companion-edu-plaque")) return;
+    var el = buildPlaque();
+    /* prefer explicit section stack bottom */
+    var sections = root.querySelectorAll("section, article, .cs-plaque, .card");
+    if (sections.length) {
+      var last = sections[sections.length - 1];
+      if (last.parentNode) {
+        if (last.nextSibling) last.parentNode.insertBefore(el, last.nextSibling);
+        else last.parentNode.appendChild(el);
+        return;
+      }
+    }
+    root.appendChild(el);
   }
 
   function boot() {
-    removeTopPlaques();
-    injectAbout();
-    setTimeout(function () {
-      removeTopPlaques();
-      injectAbout();
-    }, 400);
-    setTimeout(function () {
-      removeTopPlaques();
-      injectAbout();
-    }, 1200);
+    placeAboutFooter();
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
   g.addEventListener("clarity:tab-mounted", boot);
   g.addEventListener("clarity:tabchange", boot);
   g.addEventListener("hashchange", boot);
-  g.ClarityCompanionEduPlaque = { version: "20261228T4B", place: "about-only" };
+  setTimeout(boot, 300);
+  setTimeout(boot, 900);
+  setTimeout(boot, 1800);
+  /* observe mount swaps */
+  try {
+    var obs = new MutationObserver(function () {
+      stripHeroDisclaimers();
+      if (tabName() !== "about") removeAllPlaques();
+      else placeAboutFooter();
+    });
+    if (d.body) {
+      obs.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-cs-tab"] });
+    }
+  } catch (e) {}
+
+  g.ClarityCompanionEduPlaque = {
+    version: "20261228T4C",
+    place: "about-footer-only",
+    refresh: boot
+  };
 })(typeof window !== "undefined" ? window : this, document);
