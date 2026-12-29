@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "id": "clarity-craft-isnad-curated-v1",
+    "title": "Authentic Ḥadīth · Isnād Graph (curated subset)",
+    "version": "20261229ISNAD1",
+    "last_verified": "2026-12-29",
+    "purpose": "Educational visualisation of a small, high-confidence subset of well-known transmission paths. Not a complete rijāl database. Not a grading engine.",
+    "disclaimer": "Educational visualisation of transmission relationships only. Not a fatwa desk, not a site-issued authenticity ruling. Verify every report on the linked primary sources and with a qualified local teacher.",
+    "methodology": "Nodes and edges limited to textbook-famous reports with stable sunnah.com collection numbers. Chains simplified to the widely taught primary path only. No AI-generated isnāds. No weak or disputed reports in this pack.",
+    "primary_sources": [
+      {"name": "sunnah.com", "url": "https://sunnah.com", "role": "Numbered English/Arabic reports and grades"},
+      {"name": "fawazahmed0/hadith-api (MIT)", "url": "https://github.com/fawazahmed0/hadith-api", "role": "Structured mirror of sunnah.com collections — cross-check only"}
+    ],
+    "not_used": "Do not treat this graph as dorar.net, classical jarḥ wa taʿdīl, or specialist review. Expand only with pre-validated scholarly data."
+  },
+  "nodes": [
+    {"id": "prophet", "label": "Prophet Muḥammad ﷺ", "label_ar": "النَّبِيُّ ﷺ", "type": "prophet", "generation": 0, "note": "Source of the report"},
+    {"id": "umar", "label": "ʿUmar ibn al-Khaṭṭāb", "label_ar": "عُمَر بن الخطّاب", "type": "companion", "generation": 1, "note": "Companion · Caliph"},
+    {"id": "anas", "label": "Anas ibn Mālik", "label_ar": "أَنَس بن مالِك", "type": "companion", "generation": 1, "note": "Companion · long-lived transmitter"},
+    {"id": "tamim", "label": "Tamīm al-Dārī", "label_ar": "تَمِيم الدّاري", "type": "companion", "generation": 1, "note": "Companion"},
+    {"id": "abu_hurayrah", "label": "Abū Hurayrah", "label_ar": "أبو هُرَيرة", "type": "companion", "generation": 1, "note": "Companion · many transmissions"},
+    {"id": "alqamah", "label": "ʿAlqamah ibn Waqqāṣ", "label_ar": "عَلقَمة بن وقّاص", "type": "successor", "generation": 2, "note": "Tābiʿī"},
+    {"id": "muhammad_taymi", "label": "Muḥammad ibn Ibrāhīm al-Taymī", "label_ar": "محمّد بن إبراهيم التيمي", "type": "successor", "generation": 2, "note": "Tābiʿī"},
+    {"id": "yahya_ansari", "label": "Yaḥyā ibn Saʿīd al-Anṣārī", "label_ar": "يحيى بن سعيد الأنصاري", "type": "successor", "generation": 3, "note": "Trusted Medinan transmitter"},
+    {"id": "sufyan", "label": "Sufyān ibn ʿUyaynah", "label_ar": "سفيان بن عُيَينة", "type": "scholar", "generation": 4, "note": "Major Makkan scholar"},
+    {"id": "humaydi", "label": "al-Ḥumaydī", "label_ar": "الحُمَيدي", "type": "scholar", "generation": 5, "note": "Teacher of al-Bukhārī"},
+    {"id": "qatadah", "label": "Qatādah", "label_ar": "قَتادة", "type": "successor", "generation": 2, "note": "Tābiʿī"},
+    {"id": "shuabah", "label": "Shuʿbah", "label_ar": "شُعبة", "type": "scholar", "generation": 3, "note": "Major Baṣran critic"},
+    {"id": "ibn_sirin", "label": "Muḥammad ibn Sīrīn", "label_ar": "محمّد بن سيرين", "type": "successor", "generation": 2, "note": "Tābiʿī"},
+    {"id": "bukhari_book", "label": "Ṣaḥīḥ al-Bukhārī", "label_ar": "صحيح البخاري", "type": "book", "generation": 6, "note": "Canonical collection"},
+    {"id": "muslim_book", "label": "Ṣaḥīḥ Muslim", "label_ar": "صحيح مسلم", "type": "book", "generation": 6, "note": "Canonical collection"}
+  ],
+  "edges": [
+    {"id": "e1", "from": "prophet", "to": "umar", "report_id": "r_intention", "relation": "narrated"},
+    {"id": "e2", "from": "umar", "to": "alqamah", "report_id": "r_intention", "relation": "narrated"},
+    {"id": "e3", "from": "alqamah", "to": "muhammad_taymi", "report_id": "r_intention", "relation": "narrated"},
+    {"id": "e4", "from": "muhammad_taymi", "to": "yahya_ansari", "report_id": "r_intention", "relation": "narrated"},
+    {"id": "e5", "from": "yahya_ansari", "to": "sufyan", "report_id": "r_intention", "relation": "narrated"},
+    {"id": "e6", "from": "sufyan", "to": "humaydi", "report_id": "r_intention", "relation": "narrated"},
+    {"id": "e7", "from": "humaydi", "to": "bukhari_book", "report_id": "r_intention", "relation": "recorded"},
+
+    {"id": "e8", "from": "prophet", "to": "anas", "report_id": "r_love_brother", "relation": "narrated"},
+    {"id": "e9", "from": "anas", "to": "qatadah", "report_id": "r_love_brother", "relation": "narrated"},
+    {"id": "e10", "from": "qatadah", "to": "shuabah", "report_id": "r_love_brother", "relation": "narrated"},
+    {"id": "e11", "from": "shuabah", "to": "bukhari_book", "report_id": "r_love_brother", "relation": "recorded"},
+    {"id": "e12", "from": "shuabah", "to": "muslim_book", "report_id": "r_love_brother", "relation": "recorded"},
+
+    {"id": "e13", "from": "prophet", "to": "tamim", "report_id": "r_nasiha", "relation": "narrated"},
+    {"id": "e14", "from": "tamim", "to": "ibn_sirin", "report_id": "r_nasiha", "relation": "narrated"},
+    {"id": "e15", "from": "ibn_sirin", "to": "muslim_book", "report_id": "r_nasiha", "relation": "recorded"},
+
+    {"id": "e16", "from": "prophet", "to": "abu_hurayrah", "report_id": "r_last_day", "relation": "narrated"},
+    {"id": "e17", "from": "abu_hurayrah", "to": "bukhari_book", "report_id": "r_last_day", "relation": "recorded"}
+  ],
+  "reports": [
+    {
+      "id": "r_intention",
+      "title": "Actions are by intentions",
+      "text_en": "Actions are but by intention, and every person shall have but that which he intended…",
+      "grade": "Ṣaḥīḥ",
+      "collections": [
+        {"name": "Bukhārī", "number": "1", "url": "https://sunnah.com/bukhari:1"}
+      ],
+      "chain_note": "Widely taught opening isnād of Ṣaḥīḥ al-Bukhārī via al-Ḥumaydī ← Sufyān ← Yaḥyā ibn Saʿīd ← Muḥammad ibn Ibrāhīm ← ʿAlqamah ← ʿUmar. Simplified educational path only — open sunnah.com for the full entry.",
+      "verify": "https://sunnah.com/bukhari:1"
+    },
+    {
+      "id": "r_love_brother",
+      "title": "Love for your brother what you love for yourself",
+      "text_en": "None of you truly believes until he loves for his brother what he loves for himself.",
+      "grade": "Ṣaḥīḥ",
+      "collections": [
+        {"name": "Bukhārī", "number": "13", "url": "https://sunnah.com/bukhari:13"},
+        {"name": "Muslim", "number": "45", "url": "https://sunnah.com/muslim:45"}
+      ],
+      "chain_note": "Famous report via Anas ibn Mālik. Graph shows a simplified textbook path into both Ṣaḥīḥs — verify numbering and full isnād on sunnah.com.",
+      "verify": "https://sunnah.com/bukhari:13"
+    },
+    {
+      "id": "r_nasiha",
+      "title": "Religion is sincerity (naṣīḥah)",
+      "text_en": "The religion is sincerity. We said: To whom? He said: To Allah, to His Book, to His Messenger, to the leaders of the Muslims and to their common folk.",
+      "grade": "Ṣaḥīḥ",
+      "collections": [
+        {"name": "Muslim", "number": "55", "url": "https://sunnah.com/muslim:55"}
+      ],
+      "chain_note": "Classic report associated with Tamīm al-Dārī in Ṣaḥīḥ Muslim. Path simplified for teaching the idea of transmission into the collection.",
+      "verify": "https://sunnah.com/muslim:55"
+    },
+    {
+      "id": "r_last_day",
+      "title": "Honour the guest · speak good or remain silent",
+      "text_en": "Whoever believes in Allah and the Last Day, let him speak good or remain silent; and let him honour his neighbour; and let him honour his guest.",
+      "grade": "Ṣaḥīḥ",
+      "collections": [
+        {"name": "Bukhārī", "number": "6018", "url": "https://sunnah.com/bukhari:6018"},
+        {"name": "Muslim", "number": "47", "url": "https://sunnah.com/muslim:47"}
+      ],
+      "chain_note": "Well-known report from Abū Hurayrah in the two Ṣaḥīḥs. Graph edge to Bukhārī is illustrative of collection membership — always open the primary URL for the full isnād line.",
+      "verify": "https://sunnah.com/bukhari:6018"
+    }
+  ]
+}
