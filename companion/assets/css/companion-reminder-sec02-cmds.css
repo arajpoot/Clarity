@@ -1,0 +1,32 @@
+/*! companion-reminder-sec02-cmds.css · touch + isolation for Commands pills */
+#rp-commands[data-section="commands"],
+#rp-commands {
+  isolation: isolate;
+  position: relative;
+  z-index: 2;
+}
+#rp-commands .rp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.65rem 0 0.35rem;
+}
+#rp-commands .rp-row .rp-btn,
+#rp-commands [data-rp^="cmd-"] {
+  pointer-events: auto !important;
+  cursor: pointer;
+  touch-action: manipulation;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  position: relative;
+  z-index: 3;
+}
+#rp-commands #rp-cmd-ar {
+  font-family: Amiri, "Noto Naskh Arabic", serif;
+  font-size: 1.2rem;
+  line-height: 1.85;
+  direction: rtl;
+  text-align: right;
+}
