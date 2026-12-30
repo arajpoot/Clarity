@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD67";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD68";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD67";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD68";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -2303,6 +2303,229 @@
     return html;
   }
 
+
+  /* ===== Nuskha / matn-context layer (Analysis only) ===== */
+  function topMatnTokens(text, n) {
+    n = n || 12;
+    var stop = {
+      the: 1, and: 1, for: 1, that: 1, with: 1, this: 1, from: 1, his: 1, her: 1,
+      who: 1, was: 1, are: 1, has: 1, have: 1, been: 1, will: 1, not: 1, but: 1,
+      they: 1, their: 1, said: 1, allah: 1, prophet: 1, messenger: 1, upon: 1,
+      him: 1, you: 1, your: 1, our: 1, may: 1, one: 1, all: 1, any: 1,
+      when: 1, then: 1, than: 1, into: 1, also: 1, about: 1
+    };
+    var toks = tokenizeMatn(text);
+    var freq = {};
+    toks.forEach(function (w) {
+      if (stop[w] || w.length < 4) return;
+      freq[w] = (freq[w] || 0) + 1;
+    });
+    return Object.keys(freq)
+      .map(function (w) {
+        return { w: w, c: freq[w] };
+      })
+      .sort(function (a, b) {
+        return b.c - a.c;
+      })
+      .slice(0, n);
+  }
+
+  function renderMatnFingerprint(report) {
+    var toks = topMatnTokens(report && report.text_en, 10);
+    var html = '<div class="ih-fingerprint">';
+    html += "<h4>Matn keyword fingerprint (English tokens)</h4>";
+    if (!toks.length) {
+      html += '<p class="ih-meta">Load English matn to build a fingerprint.</p></div>';
+      return html;
+    }
+    var max = toks[0].c || 1;
+    html += '<div class="ih-fp-bars">';
+    toks.forEach(function (t) {
+      var pct = Math.max(8, Math.round((t.c / max) * 100));
+      html +=
+        '<div class="ih-fp-row"><span class="ih-fp-w">' +
+        escapeHtml(t.w) +
+        '</span><span class="ih-fp-track"><span class="ih-fp-fill" style="width:' +
+        pct +
+        '%"></span></span><span class="ih-fp-c">' +
+        t.c +
+        "</span></div>";
+    });
+    html += "</div>";
+    html +=
+      '<p class="ih-meta">Computational token frequency on this desk — study aid for themes, not tafsīr.</p></div>';
+    return html;
+  }
+
+  function renderEditionRadar(report) {
+    var slots = [
+      { key: "ar", label: "Arabic matn", on: !!(report && report.text_ar) },
+      { key: "en", label: "English matn", on: !!(report && report.text_en) },
+      { key: "sun", label: "sunnah.com link", on: !!(report && report.verify) },
+      { key: "gr", label: "Grade label", on: !!(report && report.grade) },
+      {
+        key: "ch",
+        label: "Chain sketch",
+        on: !!(report && report.chainNames && report.chainNames.length)
+      },
+      {
+        key: "sim",
+        label: "Bank neighbours",
+        on: matnSimilarityHits(report, 1).length > 0
+      }
+    ];
+    var onCount = slots.filter(function (s) {
+      return s.on;
+    }).length;
+    var html = '<div class="ih-radar">';
+    html += "<h4>Edition / context readiness</h4>";
+    html +=
+      '<svg class="ih-radar-svg" viewBox="0 0 200 200" width="180" height="180" role="img" aria-label="Context readiness radar">';
+    html +=
+      '<circle cx="100" cy="100" r="70" fill="none" stroke="rgba(201,162,39,0.2)" />';
+    html +=
+      '<circle cx="100" cy="100" r="45" fill="none" stroke="rgba(201,162,39,0.15)" />';
+    html +=
+      '<circle cx="100" cy="100" r="20" fill="none" stroke="rgba(201,162,39,0.12)" />';
+    slots.forEach(function (s, i) {
+      var ang = (Math.PI * 2 * i) / slots.length - Math.PI / 2;
+      var r = s.on ? 68 : 28;
+      var x = 100 + r * Math.cos(ang);
+      var y = 100 + r * Math.sin(ang);
+      var lx = 100 + 88 * Math.cos(ang);
+      var ly = 100 + 88 * Math.sin(ang);
+      html +=
+        '<line x1="100" y1="100" x2="' +
+        x +
+        '" y2="' +
+        y +
+        '" stroke="' +
+        (s.on ? "rgba(125,211,176,0.7)" : "rgba(201,162,39,0.25)") +
+        '" stroke-width="2" />';
+      html +=
+        '<circle cx="' +
+        x +
+        '" cy="' +
+        y +
+        '" r="' +
+        (s.on ? 7 : 4) +
+        '" fill="' +
+        (s.on ? "#7dd3b0" : "#3d2e14") +
+        '" />';
+      html +=
+        '<text x="' +
+        lx +
+        '" y="' +
+        ly +
+        '" text-anchor="middle" fill="#e8d5a3" font-size="7">' +
+        escapeHtml(s.label.split(" ")[0]) +
+        "</text>";
+    });
+    html += "</svg>";
+    html +=
+      "<p><strong>" +
+      onCount +
+      "/" +
+      slots.length +
+      "</strong> context slots ready on this desk</p>";
+    html += '<ul class="ih-radar-list">';
+    slots.forEach(function (s) {
+      html += "<li>" + (s.on ? "● " : "○ ") + escapeHtml(s.label) + "</li>";
+    });
+    html += "</ul></div>";
+    return html;
+  }
+
+  function nuskhaStudyDoors(report) {
+    var links = externalStudyLinks(report);
+    var col = (report && report.collections && report.collections[0]) || {};
+    var book = (col.name || "hadith").toLowerCase();
+    var doors = [
+      {
+        title: "Primary numbered entry",
+        url: links.sunnahPrimary,
+        note: "Stable sunnah.com number — start here for wording and chapter."
+      },
+      {
+        title: "sunnah.com search (variants / neighbours)",
+        url: links.sunnahSearch,
+        note: "Find related numbers and chapter context."
+      },
+      {
+        title: "dorar.net search (takhrīj / Arabic apparatus)",
+        url: links.dorarHint,
+        note: "External encyclopaedia — open in new tab; not embedded."
+      },
+      {
+        title: "Matn comparison desk (alifta HadithWeb)",
+        url: "https://sunna.alifta.gov.sa/",
+        note: "Official HadithWeb includes matn comparison tools — study wording across books (external)."
+      },
+      {
+        title: "Qurʾān thematic door",
+        url: links.quran,
+        note: "Read harmony prompts below against the mushaf."
+      }
+    ];
+    var html = '<div class="ih-nuskha">';
+    html += "<h4>Nuskha &amp; edition study doors</h4>";
+    html +=
+      '<p class="ih-meta"><strong>Nuskha (نسخة)</strong> in ḥadīth study often means a manuscript copy or a transmitted written exemplar of a collection. Online tools open doors to wording, takhrīj, and parallel matns — they do not replace critical editions or a teacher.</p>';
+    html += "<ul>";
+    doors.forEach(function (d) {
+      html +=
+        '<li><a href="' +
+        escapeHtml(d.url) +
+        '" target="_blank" rel="noopener">' +
+        escapeHtml(d.title) +
+        "</a> — " +
+        escapeHtml(d.note) +
+        "</li>";
+    });
+    html += "</ul>";
+    if (book.indexOf("bukhari") !== -1) {
+      html +=
+        '<p class="ih-meta">Bukhārī nuskha culture is rich (annotated teaching copies, regional lines). Online numbers track received traditions — verify odd wording with a teacher.</p>';
+    }
+    if (book.indexOf("muslim") !== -1) {
+      html +=
+        '<p class="ih-meta">Muslim numbering can differ by edition; prefer the sunnah.com number on this desk when cross-walking.</p>';
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function renderMatnStudyEnriched(report, harm) {
+    var html = '<section class="ih-an-block ih-an-matn-study">';
+    html += "<h3>4 · Matn study · Qurʾān, nuskha doors &amp; context tools</h3>";
+    html += '<div class="ih-matn-tools">';
+    html += renderEditionRadar(report);
+    html += renderMatnFingerprint(report);
+    html += "</div>";
+    html += nuskhaStudyDoors(report);
+    if (harm) {
+      html += "<p>Theme pairing: <strong>" + escapeHtml(harm.label) + "</strong></p><ul>";
+      harm.ayat.forEach(function (a) {
+        html +=
+          '<li><a href="' +
+          escapeHtml(a.url) +
+          '" target="_blank" rel="noopener">' +
+          escapeHtml(a.ref) +
+          "</a> — " +
+          escapeHtml(a.note) +
+          "</li>";
+      });
+      html += "</ul><p>" + escapeHtml(harm.sunnah) + "</p>";
+    } else {
+      html +=
+        "<p>No curated theme pairing for this text yet. Use keyword fingerprint + Qurʾān search with a teacher.</p>";
+    }
+    html +=
+      '<p class="ih-meta">Hierarchy: Qurʾān and established Sunnah guide understanding. Radar / fingerprint / nuskha doors are study prompts — never automated conflict or authenticity verdicts.</p>';
+    html += "</section>";
+    return html;
+  }
+
   function renderAnalysis() {
     var body = $("ih-analysis-body");
     if (!body) return;
@@ -2535,30 +2758,8 @@
 
     html += renderChronology(pathNodes);
 
-    html += '<section class="ih-an-block">';
-    html += "<h3>4 · Matn study · Qurʾān &amp; stronger Sunnah (prompts)</h3>";
-    if (harm) {
-      html += "<p>Theme: <strong>" + escapeHtml(harm.label) + "</strong></p><ul>";
-      harm.ayat.forEach(function (a) {
-        html +=
-          "<li><a href=\"" +
-          escapeHtml(a.url) +
-          "\" target=\"_blank\" rel=\"noopener\">" +
-          escapeHtml(a.ref) +
-          "</a> — " +
-          escapeHtml(a.note) +
-          "</li>";
-      });
-      html += "</ul><p>" + escapeHtml(harm.sunnah) + "</p>";
-    } else {
-      html +=
-        "<p>No curated theme pairing for this text yet. Read the matn on sunnah.com and ask a teacher for thematic study.</p>";
-    }
-    html +=
-      '<p class="ih-meta">Hierarchy: Qurʾān and established Sunnah guide understanding. These links are <strong>study prompts</strong>, not automated conflict or harmony verdicts.</p>';
-    html += "</section>";
+    html += renderMatnStudyEnriched(report, harm);
 
-    html += '<section class="ih-an-block">';
     html += "<h3>5 · Corroboration · within this desk’s data</h3>";
     html +=
       "<p>Related themed reports in curated + on-device bank: <strong>" +
