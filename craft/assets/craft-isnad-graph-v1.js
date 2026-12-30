@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD69";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD70";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD69";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD70";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -2933,21 +2933,41 @@
     });
   }
 
+
   function paintAnalysisCard(report, gradesPayload) {
     var body = $("ih-analysis-body");
     if (!body || !report) return;
+
     var struct = structuralReport(report);
     var harmKey = guessHarmonyKey(report);
-    var harm = harmKey ? MATN_HARMONY[harmKey] : null;
+    var harm = harmKey && MATN_HARMONY[harmKey] ? MATN_HARMONY[harmKey] : null;
     var corr = packCorroboration(report);
-    var cov = coverageScore(report, struct);
+    var pg = pathGraphForReport(report);
+    var br = breadthClassDesk(report, pg, corr);
+    var links = externalStudyLinks(report);
+
+    var pathNodes = [];
+    if (state.data) {
+      var idset = {};
+      (pg.edges || []).forEach(function (e) {
+        idset[e.from] = true;
+        idset[e.to] = true;
+      });
+      pathNodes = (state.data.nodes || []).filter(function (n) {
+        return idset[n.id] && n.type !== "book";
+      });
+    }
 
     var html = "";
-    var links = externalStudyLinks(report);
+
+    /* —— Header: identity + full matn —— */
     html += '<section class="ih-an-block ih-an-matn">';
-    html += "<h3>1 · Full matn · Arabic &amp; English</h3>";
+    html += "<h3>Report · full matn</h3>";
     html += "<p><strong>" + escapeHtml(report.title) + "</strong></p>";
-    html += '<p><span class="ih-grade">' + escapeHtml(report.grade || "Grade not set on this desk") + "</span></p>";
+    html +=
+      '<p><span class="ih-grade">' +
+      escapeHtml(report.grade || "Grade not set on this desk") +
+      "</span></p>";
     if (report.collections && report.collections.length) {
       html += "<ul>";
       report.collections.forEach(function (c) {
@@ -2970,7 +2990,7 @@
         "</p></div>";
     } else {
       html +=
-        '<p class="ih-meta">Arabic matn not loaded yet — open the primary sunnah.com page for the full Arabic text.</p>';
+        '<p class="ih-meta">Arabic matn not loaded yet — open sunnah.com for the full Arabic text.</p>';
     }
     if (report.text_en) {
       html +=
@@ -2980,204 +3000,45 @@
     } else {
       html += '<p class="ih-meta">English matn not available on this desk yet.</p>';
     }
-    html +=
-      '<p class="ih-meta">Text is fetched from the open hadith-api mirror of sunnah.com data when possible. Always confirm the wording on the primary page.</p>';
     if (report.verify) {
       html +=
         '<p><a href="' +
         escapeHtml(report.verify) +
-        '" target="_blank" rel="noopener">Open exact entry on sunnah.com →</a></p>';
+        '" target="_blank" rel="noopener">Verify exact entry on sunnah.com →</a></p>';
     }
+    html +=
+      '<p class="ih-meta">Educational only — not a fatwa · not a site authenticity ruling · not a substitute for a qualified teacher.</p>';
     html += "</section>";
 
-    html += '<section class="ih-an-block">';
-    html += "<h3>1a · External study doors</h3>";
-    html += "<ul>";
-    html +=
-      '<li><a href="' +
-      escapeHtml(links.sunnahPrimary) +
-      '" target="_blank" rel="noopener">Primary sunnah.com entry</a></li>';
-    html +=
-      '<li><a href="' +
-      escapeHtml(links.sunnahSearch) +
-      '" target="_blank" rel="noopener">sunnah.com search</a> (related wording)</li>';
-    html +=
-      '<li><a href="' +
-      escapeHtml(links.dorarHint) +
-      '" target="_blank" rel="noopener">dorar.net search</a> (Arabic encyclopaedia — open externally; not embedded)</li>';
-    html +=
-      '<li><a href="' +
-      escapeHtml(links.quran) +
-      '" target="_blank" rel="noopener">quran.com</a> (for matn study prompts below)</li>';
-    html += "</ul>";
-    html +=
-      '<p class="ih-meta">External sites are opened in a new tab. Clarity does not scrape dorar into this page — link only.</p>';
-    html += "</section>";
+    html += coverageChip(report, struct, br, harm);
 
-    html += renderGradeSection(gradesPayload);
-    var pgL = pathGraphForReport(report);
-    var corrL = packCorroboration(report);
-    var harmL = (function () {
-      var k = guessHarmonyKey(report);
-      return k && MATN_HARMONY[k] ? MATN_HARMONY[k] : null;
-    })();
-    var brL = breadthClassDesk(report, pgL, corrL);
-    html += coverageChip(report, structuralReport(report), brL, harmL);
-    html += renderLayer1Isnad(report, structuralReport(report), pgL, corrL);
-    html += renderRijalBios(
-      (function () {
-        var idset = {};
-        (pgL.edges || []).forEach(function (e) {
-          idset[e.from] = true;
-          idset[e.to] = true;
-        });
-        return (state.data && state.data.nodes ? state.data.nodes : []).filter(function (n) {
-          return idset[n.id] && n.type !== "book";
-        });
-      })()
-    );
-    html += renderLayer3Viz(report, pgL);
-    html += '<div id="ih-layer2-slot" class="ih-layer2-slot"><p class="ih-analysis-empty">Loading Matn–Qurʾān harmony…</p></div>';
-
-
-    html += '<section class="ih-an-block">';
-    html += "<h3>2 · Isnād structure (this graph)</h3>";
-    html +=
-      "<p>Edges: <strong>" +
-      struct.edgeCount +
-      "</strong> · Nodes on path: <strong>" +
-      struct.nodeCount +
-      "</strong> · Prophet linked: " +
-      (struct.hasProphet ? "yes" : "no") +
-      " · Book linked: " +
-      (struct.hasBook ? "yes" : "no") +
-      "</p>";
-    if (struct.gaps.length) {
-      html += "<p><strong>Structural flags</strong></p><ul>";
-      struct.gaps.forEach(function (g) {
-        html += "<li>" + escapeHtml(g) + "</li>";
-      });
-      html += "</ul>";
-    } else if (struct.edgeCount) {
-      html += "<p>No large generation jumps flagged on the visible path (heuristic only).</p>";
+    /* grades (compact, folded) */
+    if (gradesPayload) {
+      html += '<details class="ih-an-fold"><summary>Grades from open mirror (when present)</summary>';
+      html += renderGradeSection(gradesPayload).replace(/^<section[^>]*>/, "").replace(/<\/section>$/, "");
+      html += "</details>";
     }
-    struct.notes.forEach(function (n) {
-      html += '<p class="ih-meta">' + escapeHtml(n) + "</p>";
-    });
-    if (report.chainNames && report.chainNames.length) {
-      html +=
-        '<details open><summary>Name segments on sketch (' +
-        report.chainNames.length +
-        ")</summary><ol class=\"ih-flip-chain ih-ar\" lang=\"ar\" dir=\"rtl\">";
-      report.chainNames.forEach(function (nm) {
-        html += "<li>" + escapeHtml(nm) + "</li>";
-      });
-      html += "</ol></details>";
-    }
+
+    /* LAYER 1 */
+    html += renderLayer1Isnad(report, struct, pg, corr);
+
+    /* LAYER 3 */
+    html += renderLayer3Viz(report, pg);
+
+    /* Rijāl bios — folded */
+    html += renderRijalBiosFolded(pathNodes);
+
+    /* LAYER 2 slot (async verses) */
     html +=
-      '<p class="ih-meta">These are <strong>computational / structural observations</strong> on the desk’s graph — not classical rulings of ittiṣāl, irsāl, or inqiṭāʿ.</p>';
-    html += "</section>";
+      '<div id="ih-layer2-slot" class="ih-layer2-slot"><p class="ih-analysis-empty">Loading Matn–Qurʾān harmony…</p></div>';
 
-    var pg = pathGraphForReport(report);
-    html += '<section class="ih-an-block ih-an-viz">';
-    html += "<h3>2b · Path visualisation (this report)</h3>";
-    html += renderPathVizSvg(report, pg);
-    html += enhancePathVizColors(pg);
-    if (pg.pivot) {
-      html +=
-        "<p><strong>Pivot / madār candidate (computational):</strong> " +
-        escapeHtml(pg.pivot.label) +
-        " · degree on this path: " +
-        pg.pivotDegree +
-        "</p>";
-      html +=
-        '<p class="ih-meta">Highest non-Prophet degree on <em>this path only</em> — not a classical madār ruling. Compare with manuals and teachers.</p>';
-    } else {
-      html += '<p class="ih-meta">No pivot candidate (empty or single-link path).</p>';
-    }
-    // breadth wording — desk coverage only
-    var breadth =
-      pg.edges.length === 0
-        ? "No routes on graph yet"
-        : pg.edges.length <= 2
-          ? "Sparse path in available graph data"
-          : pg.edges.length <= 5
-            ? "Moderate path length in available graph data"
-            : "Longer path in available graph data";
-    html +=
-      "<p><strong>Breadth wording (desk data only):</strong> " +
-      escapeHtml(breadth) +
-      " · <em>not</em> a mutawātir / ʿazīz / gharīb classification.</p>";
-    html += "</section>";
-
-    html += '<section class="ih-an-block">';
-    html += "<h3>3 · Narrator spotlight</h3>";
-    if (state.activeNode && state.activeNode.note) {
-      html +=
-        "<p><strong>" +
-        escapeHtml(state.activeNode.label) +
-        "</strong> — " +
-        escapeHtml(state.activeNode.note) +
-        "</p>";
-    }
-    var pathNodes = [];
-    if (state.data) {
-      var idset = {};
-      (state.data.edges || []).forEach(function (e) {
-        if (e.report_id === report.id) {
-          idset[e.from] = true;
-          idset[e.to] = true;
-        }
-      });
-      pathNodes = (state.data.nodes || []).filter(function (n) {
-        return idset[n.id] && n.type !== "book";
-      });
-    }
-    if (pathNodes.length) {
-      html += "<ul>";
-      pathNodes.slice(0, 12).forEach(function (n) {
-        var rj = matchRijalNote(n.label) || matchRijalNote(n.label_ar);
-        var extra = "";
-        if (rj && rj.note) {
-          extra =
-            " — <em>" +
-            escapeHtml(rj.note) +
-            "</em>" +
-            (rj.url
-              ? ' · <a href="' +
-                escapeHtml(rj.url) +
-                '" target="_blank" rel="noopener">search</a>'
-              : "");
-        } else if (n.note) {
-          extra = " — " + escapeHtml(n.note);
-        }
-        html +=
-          "<li><strong>" +
-          escapeHtml(n.label) +
-          "</strong>" +
-          (n.type ? " · " + escapeHtml(n.type) : "") +
-          extra +
-          "</li>";
-      });
-      html += "</ul>";
-    } else {
-      html +=
-        "<p>No path narrators loaded yet. Use Graph → curated report or Fetch isnād sketch.</p>";
-    }
-    html +=
-      '<p class="ih-meta">Jarḥ wa taʿdīl for individuals requires classical manuals and a teacher. This desk only shows notes already attached to nodes.</p>';
-    html += "</section>";
-
-    html += renderChronology(pathNodes);
-
-    html += renderMatnStudyEnriched(report, harm);
-
-    html += "<h3>5 · Corroboration · within this desk’s data</h3>";
+    /* Corroboration + similarity — single folded block */
+    html += '<details class="ih-an-fold"><summary>Corroboration &amp; matn neighbours (desk data)</summary>';
     html +=
       "<p>Related themed reports in curated + on-device bank: <strong>" +
       corr.count +
       "</strong></p>";
-    if (corr.titles.length) {
+    if (corr.titles && corr.titles.length) {
       html += "<ul>";
       corr.titles.forEach(function (t) {
         html += "<li>" + escapeHtml(t) + "</li>";
@@ -3185,30 +3046,22 @@
       html += "</ul>";
     }
     html +=
-      '<p class="ih-meta">Not a classical mutawātir / ʿazīz / gharīb classification — only coverage inside this educational pack and your device bank.</p>';
-    html += "</section>";
+      '<p class="ih-meta">Not a classical mutawātir / ʿazīz / gharīb classification — only coverage inside this pack and your device bank.</p>';
+    html += renderSimilarityCluster(report)
+      .replace(/^<section[^>]*>/, "")
+      .replace(/<\/section>$/, "");
+    html += "</details>";
 
-    html += renderSimilarityCluster(report);
+    /* Study doors — folded */
+    html += '<details class="ih-an-fold"><summary>External study doors (sunnah · dorar · Qurʾān · HadithWeb)</summary>';
+    html += nuskhaStudyDoors(report);
+    html += "</details>";
 
-    html += '<section class="ih-an-block">';
-    html += "<h3>6 · Data coverage</h3>";
-    html +=
-      "<p>Level: <strong>" +
-      escapeHtml(cov.level) +
-      "</strong> (score " +
-      cov.score +
-      ")</p><ul>";
-    cov.parts.forEach(function (p) {
-      html += "<li>" + escapeHtml(p) + "</li>";
-    });
-    html += "</ul></section>";
-
-    html += provenanceBlock(report, gradesPayload);
-
+    /* Methodology */
     html += '<section class="ih-an-block ih-an-method">';
     html += "<h3>Methodology &amp; limits</h3>";
     html +=
-      "<p>This analysis combines <strong>source-cited labels</strong>, optional <strong>token-overlap similarity</strong> on the device corpus, (when present), <strong>graph structure</strong> on this desk, and <strong>curated study prompts</strong>. It does not invent classical grades, does not replace jarḥ wa taʿdīl manuals, and does not issue fatāwā.</p>";
+      "<p>This desk combines <strong>source-cited labels</strong> (when present), <strong>graph structure on this device</strong>, <strong>curated rijāl notes</strong>, and <strong>thematic Qurʾān prompts</strong>. It does not invent classical grades, does not replace jarḥ wa taʿdīl manuals, and does not issue fatāwā.</p>";
     html +=
       "<p>Always verify on <a href=\"https://sunnah.com\" target=\"_blank\" rel=\"noopener\">sunnah.com</a> and with a living teacher.</p>";
     html +=
@@ -3222,7 +3075,9 @@
       "</div>";
 
     body.innerHTML = html;
-    fillLayer2Harmony(report);
+    try {
+      fillLayer2Harmony(report);
+    } catch (e) {}
 
     body.querySelectorAll("[data-sim-id]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -3236,17 +3091,61 @@
     var sv = $("ih-analysis-save");
     if (sv) {
       sv.addEventListener("click", function () {
-        saveAnalysisToNotes(report, struct, harm, corr, cov);
+        saveAnalysisToNotes(report, struct, harm, corr, coverageScore(report, struct));
       });
     }
     var gg = $("ih-analysis-goto-graph");
     if (gg) {
       gg.addEventListener("click", function () {
-        // switch to graph tab
-        var tab = document.querySelector('.ih-tab[data-tab="graph"]');
+        var tab = document.querySelector('.ih-desk-tabs [data-ih-tab="graph"]');
         if (tab) tab.click();
       });
     }
+  }
+
+  function renderRijalBiosFolded(pathNodes) {
+    var html = '<details class="ih-an-fold ih-rijal-fold"><summary>Rijāl · short biographies on this path (tap to expand)</summary>';
+    html +=
+      '<p class="edu-stamp">Curated study notes — not a full ṭabaqāt encyclopaedia. Jarḥ wa taʿdīl requires classical manuals and a teacher.</p>';
+    if (!pathNodes || !pathNodes.length) {
+      html +=
+        "<p>No path narrators on the graph yet. Select a curated path or fetch an isnād sketch on Graph, then return.</p></details>";
+      return html;
+    }
+    var shown = 0;
+    pathNodes.slice(0, 12).forEach(function (n) {
+      var rj = matchRijalNote(n.label) || matchRijalNote(n.label_ar);
+      var bio =
+        (rj && (rj.bio || rj.note)) ||
+        n.note ||
+        "Sparse bio on this desk for this name — use the search link and classical works.";
+      shown += 1;
+      html += '<article class="ih-bio-card">';
+      html +=
+        "<h4>" +
+        escapeHtml((rj && rj.label) || n.label || "Narrator") +
+        "</h4>";
+      var typ = (rj && rj.type) || n.type;
+      if (typ) html += '<p class="ih-bio-type">' + escapeHtml(typ) + "</p>";
+      if (rj && rj.death_ah)
+        html += '<p class="ih-bio-year">~' + rj.death_ah + " AH (curated chip)</p>";
+      html += "<p>" + escapeHtml(bio) + "</p>";
+      if (rj && rj.url) {
+        html +=
+          '<p><a href="' +
+          escapeHtml(rj.url) +
+          '" target="_blank" rel="noopener">Search related reports →</a></p>';
+      } else if (n.label) {
+        html +=
+          '<p><a href="https://sunnah.com/search?q=' +
+          encodeURIComponent(n.label) +
+          '" target="_blank" rel="noopener">sunnah.com search →</a></p>';
+      }
+      html += "</article>";
+    });
+    if (!shown) html += "<p>Insufficient curated biography data for names on this path.</p>";
+    html += "</details>";
+    return html;
   }
 
   function saveAnalysisToNotes(report, struct, harm, corr, cov) {
