@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD66";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD67";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD66";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD67";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -1590,6 +1590,23 @@
       ],
       sunnah: "Mercy reports are studied with Allah’s names and character of the Prophet ﷺ."
     },
+
+    sincerity: {
+      label: "Sincerity / naṣīḥah",
+      ayat: [
+        { ref: "Qur'ān 4:146", url: "https://quran.com/4/146", note: "Sincerity with Allah." },
+        { ref: "Qur'ān 98:5", url: "https://quran.com/98/5", note: "Worship with pure intention." }
+      ],
+      sunnah: "Religion-is-sincerity reports pair with naṣīḥah to Allah, His Book, His Messenger, and the people."
+    },
+    strength: {
+      label: "Strength of the believer",
+      ayat: [
+        { ref: "Qur'ān 8:60", url: "https://quran.com/8/60", note: "Prepare strength as you are able." },
+        { ref: "Qur'ān 2:286", url: "https://quran.com/2/286", note: "Allah does not burden a soul beyond its capacity." }
+      ],
+      sunnah: "Strong-believer reports are studied with tawakkul and taking means — not worldly arrogance."
+    },
     pillars: {
       label: "Pillars of Islam",
       ayat: [
@@ -1609,6 +1626,8 @@
     if (/silent|speak good|tongue/.test(t)) return "speech";
     if (/merc(y|iful)/.test(t)) return "mercy";
     if (/five|pillar|islam is built/.test(t)) return "pillars";
+    if (/sincer|nasiha|naṣīḥah|naseehah/.test(t)) return "sincerity";
+    if (/strong believer|stronger believer/.test(t)) return "strength";
     return null;
   }
 
@@ -2119,6 +2138,171 @@
     }
   }
 
+
+  /* ===== Phase 4b · matn similarity + visual clusters (Analysis only) ===== */
+  function tokenizeMatn(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .split(/\s+/)
+      .filter(function (w) {
+        return w.length > 2;
+      });
+  }
+
+  function jaccardSimilarity(a, b) {
+    var ta = tokenizeMatn(a);
+    var tb = tokenizeMatn(b);
+    if (!ta.length || !tb.length) return 0;
+    var sa = {};
+    var sb = {};
+    ta.forEach(function (w) {
+      sa[w] = true;
+    });
+    tb.forEach(function (w) {
+      sb[w] = true;
+    });
+    var inter = 0;
+    Object.keys(sa).forEach(function (w) {
+      if (sb[w]) inter += 1;
+    });
+    var union = Object.keys(sa).length + Object.keys(sb).length - inter;
+    return union ? inter / union : 0;
+  }
+
+  function collectCorpusReports() {
+    var list = [];
+    var seen = {};
+    function add(r) {
+      if (!r || !r.id || seen[r.id]) return;
+      seen[r.id] = true;
+      list.push(r);
+    }
+    if (state.data && state.data.reports) state.data.reports.forEach(add);
+    if (state.bank && state.bank.reports) state.bank.reports.forEach(add);
+    return list;
+  }
+
+  function matnSimilarityHits(report, limit) {
+    limit = limit || 6;
+    if (!report || !report.text_en) return [];
+    var corpus = collectCorpusReports();
+    var hits = [];
+    corpus.forEach(function (r) {
+      if (r.id === report.id) return;
+      if (!r.text_en) return;
+      var score = jaccardSimilarity(report.text_en, r.text_en);
+      if (score >= 0.12) {
+        hits.push({
+          id: r.id,
+          title: r.title,
+          score: score,
+          grade: r.grade,
+          verify: r.verify
+        });
+      }
+    });
+    hits.sort(function (a, b) {
+      return b.score - a.score;
+    });
+    return hits.slice(0, limit);
+  }
+
+  function renderSimilarityCluster(report) {
+    var hits = matnSimilarityHits(report, 6);
+    var html = '<section class="ih-an-block ih-an-sim">';
+    html += "<h3>5b · Matn similarity · on-device corpus</h3>";
+    html +=
+      '<p class="ih-meta">Token-overlap (Jaccard) on English matn in curated pack + your device bank. <strong>Not</strong> an embedding model verdict · <strong>not</strong> classical shawāhid grading.</p>';
+    if (!hits.length) {
+      html +=
+        "<p>No close textual neighbours in the available desk corpus yet. Fetch more numbered reports to grow the bank.</p>";
+      html += "</section>";
+      return html;
+    }
+    html += '<div class="ih-sim-bars" role="list">';
+    hits.forEach(function (h) {
+      var pct = Math.round(h.score * 100);
+      html +=
+        '<div class="ih-sim-row" role="listitem">' +
+        '<div class="ih-sim-label"><strong>' +
+        escapeHtml(h.title || h.id) +
+        "</strong> · " +
+        pct +
+        "%</div>" +
+        '<div class="ih-sim-track"><div class="ih-sim-fill" style="width:' +
+        pct +
+        '%"></div></div>';
+      if (h.verify) {
+        html +=
+          '<a class="ih-sim-link" href="' +
+          escapeHtml(h.verify) +
+          '" target="_blank" rel="noopener">sunnah.com</a>';
+      }
+      html +=
+        ' <button type="button" class="ih-btn ih-sim-open" data-sim-id="' +
+        escapeHtml(h.id) +
+        '">Open</button>';
+      html += "</div>";
+    });
+    html += "</div></section>";
+    return html;
+  }
+
+  function chronologyNotes(pathNodes) {
+    var notes = [];
+    if (!pathNodes || !RIJAL) return notes;
+    pathNodes.forEach(function (n) {
+      var rj = matchRijalNote(n.label) || matchRijalNote(n.label_ar);
+      if (rj && rj.death_ah) {
+        notes.push({
+          label: rj.label || n.label,
+          death_ah: rj.death_ah,
+          note: rj.note || ""
+        });
+      }
+    });
+    return notes;
+  }
+
+  function renderChronology(pathNodes) {
+    var notes = chronologyNotes(pathNodes);
+    var html = '<section class="ih-an-block">';
+    html += "<h3>3b · Chronology chips (curated only)</h3>";
+    if (!notes.length) {
+      html +=
+        '<p class="ih-meta">No curated death-year chips for names on this path. Absence of a chip is not a defect ruling.</p>';
+      html += "</section>";
+      return html;
+    }
+    html += '<div class="ih-chrono-row">';
+    notes.forEach(function (n) {
+      html +=
+        '<span class="ih-chrono-chip"><strong>' +
+        escapeHtml(n.label) +
+        "</strong> · ~" +
+        n.death_ah +
+        " AH</span>";
+    });
+    html += "</div>";
+    html +=
+      '<p class="ih-meta">Years are approximate study aids from the curated rijāl pack — verify in classical biographies.</p>';
+    html += "</section>";
+    return html;
+  }
+
+  function enhancePathVizColors(pg) {
+    // reliability tint metadata for legend under viz
+    var html = '<div class="ih-viz-legend">';
+    html += "<span class=\"ih-leg-p\">Prophet</span>";
+    html += "<span class=\"ih-leg-c\">Companion</span>";
+    html += "<span class=\"ih-leg-s\">Scholar / Successor</span>";
+    html += "<span class=\"ih-leg-b\">Book</span>";
+    html += "<span class=\"ih-leg-v\">Pivot candidate</span>";
+    html += "</div>";
+    return html;
+  }
+
   function renderAnalysis() {
     var body = $("ih-analysis-body");
     if (!body) return;
@@ -2263,6 +2447,7 @@
     html += '<section class="ih-an-block ih-an-viz">';
     html += "<h3>2b · Path visualisation (this report)</h3>";
     html += renderPathVizSvg(report, pg);
+    html += enhancePathVizColors(pg);
     if (pg.pivot) {
       html +=
         "<p><strong>Pivot / madār candidate (computational):</strong> " +
@@ -2348,6 +2533,8 @@
       '<p class="ih-meta">Jarḥ wa taʿdīl for individuals requires classical manuals and a teacher. This desk only shows notes already attached to nodes.</p>';
     html += "</section>";
 
+    html += renderChronology(pathNodes);
+
     html += '<section class="ih-an-block">';
     html += "<h3>4 · Matn study · Qurʾān &amp; stronger Sunnah (prompts)</h3>";
     if (harm) {
@@ -2388,6 +2575,8 @@
       '<p class="ih-meta">Not a classical mutawātir / ʿazīz / gharīb classification — only coverage inside this educational pack and your device bank.</p>';
     html += "</section>";
 
+    html += renderSimilarityCluster(report);
+
     html += '<section class="ih-an-block">';
     html += "<h3>6 · Data coverage</h3>";
     html +=
@@ -2406,7 +2595,7 @@
     html += '<section class="ih-an-block ih-an-method">';
     html += "<h3>Methodology &amp; limits</h3>";
     html +=
-      "<p>This analysis combines <strong>source-cited labels</strong> (when present), <strong>graph structure</strong> on this desk, and <strong>curated study prompts</strong>. It does not invent classical grades, does not replace jarḥ wa taʿdīl manuals, and does not issue fatāwā.</p>";
+      "<p>This analysis combines <strong>source-cited labels</strong>, optional <strong>token-overlap similarity</strong> on the device corpus, (when present), <strong>graph structure</strong> on this desk, and <strong>curated study prompts</strong>. It does not invent classical grades, does not replace jarḥ wa taʿdīl manuals, and does not issue fatāwā.</p>";
     html +=
       "<p>Always verify on <a href=\"https://sunnah.com\" target=\"_blank\" rel=\"noopener\">sunnah.com</a> and with a living teacher.</p>";
     html +=
@@ -2421,6 +2610,15 @@
 
     body.innerHTML = html;
 
+    body.querySelectorAll("[data-sim-id]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-sim-id");
+        if (id) {
+          selectReport(id);
+          refreshAnalysisIfOpen();
+        }
+      });
+    });
     var sv = $("ih-analysis-save");
     if (sv) {
       sv.addEventListener("click", function () {
