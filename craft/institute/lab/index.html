@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-clarity-room="craft">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="clarity-build" content="20261230DVI-GROKLAB1" />
+  <title>Grok Lab · How Isnād Graph was built · Craft · Clarity</title>
+  <meta name="description" content="Educational walkthrough of the Isnād Graph reference app: architecture, source chips, disclaimer pattern, graph + analysis layers. Not a fatwa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/craft/assets/craft-room-footer-v1.css?v=20261118C21F3" />
+  <link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261118C21F2" />
+  <link rel="stylesheet" href="/craft/assets/craft-atelier-v1.css?v=20261118C21F2" />
+  <script>window.__CLARITY_ROOM__ = "craft";</script>
+  <style>
+    :root { --g: #1e7d5e; --gold: #e8d5a3; --panel: rgba(0,0,0,0.28); }
+    body { margin: 0; font-family: Quicksand, system-ui, sans-serif; background: #071612; color: #e8efe9; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+    .crumb { font-size: 0.8rem; opacity: 0.85; margin-bottom: 0.75rem; }
+    .crumb a { color: var(--gold); text-decoration: none; }
+    .hero {
+      border-radius: 20px; border: 1px solid rgba(232,213,163,0.35);
+      padding: 1.35rem 1.25rem; margin-bottom: 1.25rem;
+      background: radial-gradient(100% 80% at 0% 0%, rgba(30,125,94,0.35), transparent 55%),
+                  linear-gradient(165deg, rgba(7,22,18,0.96), rgba(0,0,0,0.5));
+    }
+    .hero h1 { margin: 0 0 0.4rem; color: var(--gold); font-size: clamp(1.25rem, 3vw, 1.65rem); }
+    .hero p { margin: 0; line-height: 1.5; opacity: 0.95; }
+    .badge {
+      display: inline-block; margin-bottom: 0.55rem; padding: 0.2rem 0.65rem;
+      border-radius: 999px; border: 1px solid rgba(232,213,163,0.4);
+      background: rgba(30,125,94,0.3); color: var(--gold); font-size: 0.72rem; font-weight: 700;
+    }
+    .card {
+      border-radius: 16px; border: 1px solid rgba(212,180,90,0.28);
+      background: var(--panel); padding: 1.1rem 1.15rem; margin-bottom: 1rem;
+    }
+    .card h2 { margin: 0 0 0.45rem; color: var(--gold); font-size: 1.08rem; }
+    .card p, .card li { font-size: 0.9rem; line-height: 1.5; opacity: 0.94; }
+    .card ul, .card ol { margin: 0.35rem 0 0 1.1rem; padding: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.55rem 0 0; }
+    .chips span {
+      font-size: 0.72rem; font-weight: 600; padding: 0.28rem 0.6rem; border-radius: 999px;
+      border: 1px solid rgba(212,180,90,0.28); background: rgba(0,0,0,0.28); color: var(--gold);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
+    .actions a {
+      display: inline-flex; padding: 0.48rem 0.9rem; border-radius: 12px;
+      font-weight: 700; font-size: 0.84rem; text-decoration: none;
+      border: 1px solid rgba(232,213,163,0.4);
+    }
+    .actions a.primary { background: linear-gradient(135deg, #1e7d5e, #0f4c3a); color: #fff; }
+    .actions a.ghost { background: rgba(0,0,0,0.28); color: var(--gold); }
+    .stamp {
+      margin-top: 1.25rem; font-size: 0.78rem; line-height: 1.45; opacity: 0.9;
+      border-left: 3px solid rgba(212,180,90,0.55); padding-left: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="crumb"><a href="/craft/">Craft</a> · <a href="/craft/institute/">Dawah Vocational Institute</a> · Grok Lab</p>
+
+    <header class="hero">
+      <span class="badge">L5 · tools_craft · reference walkthrough</span>
+      <h1>How the Isnād Graph was built</h1>
+      <p>Teaching artefact for the App Building Lab. The live desk at <strong>/craft/isnad/</strong> stays the center keep — this page only explains the pattern so the next daʿwah micro-app can follow the same governance-safe shape.</p>
+      <div class="actions">
+        <a class="primary" href="/craft/isnad/?v=20261230ISNAD71">Open live Isnād desk →</a>
+        <a class="ghost" href="/craft/institute/?v=20261230DVI-GROKLAB1#grok-lab-plaque">Back to Lab plaque</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1 · Architecture (Craft isolation)</h2>
+      <ul>
+        <li><strong>Surface:</strong> static HTML + modular CSS/JS under <code>/craft/isnad/</code> and <code>/craft/assets/</code>.</li>
+        <li><strong>Graph:</strong> force-directed narrator network (nodes = narrators / books / Prophet ﷺ; edges = transmission links).</li>
+        <li><strong>State:</strong> curated JSON bank + optional device bank in localStorage (searches, pinned chains, notes).</li>
+        <li><strong>Tabs:</strong> Graph · Study methods · How to learn · Analysis — Analysis is read-only enrichment over the same selection.</li>
+        <li><strong>No cross-room engines:</strong> no Companion shell, no Amānah vault, no Campus progress coupling.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2 · Source chips &amp; provenance</h2>
+      <p>Every curated report carries collection · number · classical grade label when known, plus outbound verification.</p>
+      <div class="chips">
+        <span>sunnah.com</span>
+        <span>fawazahmed0/hadith-api (mirror)</span>
+        <span>Qur’ān APIs / quran.com</span>
+        <span>Curated rijāl chips (desk-only)</span>
+      </div>
+      <p style="margin-top:0.65rem">Heuristic chain parses from Arabic editions are labelled as such. Sparse data shows “insufficient data” instead of invented links.</p>
+    </section>
+
+    <section class="card">
+      <h2>3 · Disclaimer pattern (always visible)</h2>
+      <ul>
+        <li>Educational visualisation only — <strong>not a fatwa</strong>.</li>
+        <li><strong>Not</strong> a site authenticity ruling · <strong>not</strong> a grade of īmān.</li>
+        <li>Structural walks (continuity, breadth class, pivot candidate) are <em>desk-graph observations</em>, never classical ittiṣāl / irṣāl rulings.</li>
+        <li>Verify with primary texts and a living teacher where it matters.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4 · Analysis layers (educational desk)</h2>
+      <ol>
+        <li><strong>Deepened isnād structure</strong> — continuity heuristic, breadth class from available routes, pivot note, folded rijāl bios.</li>
+        <li><strong>Matn–Qur’ān harmony</strong> — related verses with study notes and quran.com links (observation only).</li>
+        <li><strong>Analytical visualisation</strong> — path-strength strip / flow, context radar, keyword fingerprint when data exists.</li>
+      </ol>
+      <p style="margin-top:0.55rem">One-click save pushes a text snapshot into Craft Notes (personal library on this device).</p>
+    </section>
+
+    <section class="card">
+      <h2>5 · Clone checklist for the next Lab app</h2>
+      <ol>
+        <li>On-device first (localStorage / export), no forced accounts.</li>
+        <li>Primary-source deep links on every claim that can be numbered.</li>
+        <li>Educational stamp after hard-refresh (screenshot-visible).</li>
+        <li>Stay inside Craft; do not thin the Isnād center keep.</li>
+        <li>Label computational observations vs classical grades explicitly.</li>
+        <li>Graceful degradation when data is sparse.</li>
+      </ol>
+      <div class="actions">
+        <a class="primary" href="/craft/isnad/?v=20261230ISNAD71">Study the live reference →</a>
+        <a class="ghost" href="/craft/institute/?v=20261230DVI-GROKLAB1">App Building Lab</a>
+      </div>
+    </section>
+
+    <p class="stamp"><strong>Governance note:</strong> enrichment: added · visibility: seen · arch: L5 · tools_craft. This Lab surface teaches builders; it does not move or replace <code>/craft/isnad/</code>. Generated external apps stay outside Companion / Campus / Amānah.</p>
+    <p class="stamp">Educational only — not a fatwa · not legal advice · not a site authenticity ruling.</p>
+  </div>
+  <script src="/craft/assets/craft-room-footer-v1.js?v=20261118C21F3" defer></script>
+</body>
+</html>
