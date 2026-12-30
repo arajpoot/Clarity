@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD5";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD6";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD5";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD6";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -1310,6 +1310,15 @@
           return;
         }
         applyParsedChain(report, names);
+        // sync flip-card mirror
+        state.bank.recentOnline = (state.bank.recentOnline || []).map(function (x) {
+          if (x.id === report.id) {
+            x.hasChain = true;
+            x.chainNames = names;
+          }
+          return x;
+        });
+        saveBank();
         selectReport(report.id);
         paintGraph();
         renderSide();
@@ -1334,56 +1343,125 @@
         '<p class="ih-recent-empty">No online fetches yet. Search <code>bukhari 1</code> or a keyword to bank authentic texts on this device.</p>';
       return;
     }
-    var html = '<h3 class="ih-recent-title">Last online fetches · on this device</h3><div class="ih-recent-row">';
-    list.forEach(function (r) {
+    var html =
+      '<h3 class="ih-recent-title">Last online fetches · flip cards · on this device</h3>' +
+      '<p class="ih-recent-hint">Front = ḥadīth + grade · Back = isnād sketch · Tap card to flip (Companion notes style)</p>' +
+      '<div class="ih-recent-row">';
+    list.forEach(function (r, idx) {
+      var full = reportById(r.id) || r;
+      var chainNames = full.chainNames || r.chainNames || [];
+      var chainHtml = "";
+      if (chainNames.length) {
+        chainHtml =
+          '<ol class="ih-flip-chain">' +
+          chainNames
+            .map(function (n) {
+              return "<li>" + escapeHtml(n) + "</li>";
+            })
+            .join("") +
+          "</ol>" +
+          '<p class="ih-flip-chain-note">Educational parse · verify on sunnah.com</p>';
+      } else {
+        chainHtml =
+          '<p class="ih-flip-empty-chain">No isnād sketch yet.</p>' +
+          '<button type="button" class="ih-flip-act" data-recent-chain="' +
+          escapeHtml(r.id) +
+          '">Fetch isnād sketch</button>';
+      }
+      var text = (r.text_en || full.text_en || "").slice(0, 180);
+      if ((r.text_en || full.text_en || "").length > 180) text += "…";
       html +=
-        '<article class="ih-recent-card" data-recent="' +
+        '<div class="ih-flip-scene">' +
+        '<article class="ih-flip-card" tabindex="0" role="button" aria-label="Flip ḥadīth card" data-flip-id="' +
         escapeHtml(r.id) +
         '">' +
+        '<div class="ih-flip-face ih-flip-front">' +
+        '<span class="ih-flip-badge">Front · text</span>' +
         "<h4>" +
         escapeHtml(r.title) +
         "</h4>" +
         '<p class="ih-recent-grade">' +
-        escapeHtml(r.grade || "") +
-        (r.hasChain ? " · chain sketched" : "") +
+        escapeHtml(r.grade || full.grade || "") +
+        (r.hasChain || chainNames.length ? " · chain available" : "") +
         "</p>" +
         "<p>" +
-        escapeHtml((r.text_en || "").slice(0, 110)) +
-        (r.text_en && r.text_en.length > 110 ? "…" : "") +
+        escapeHtml(text) +
         "</p>" +
-        '<div class="ih-recent-actions">' +
-        '<button type="button" data-recent-open="' +
+        '<p class="ih-flip-tap">Tap to see isnād →</p>' +
+        "</div>" +
+        '<div class="ih-flip-face ih-flip-back">' +
+        '<span class="ih-flip-badge">Back · isnād</span>' +
+        "<h4>" +
+        escapeHtml(r.title) +
+        "</h4>" +
+        chainHtml +
+        '<div class="ih-recent-actions ih-flip-actions">' +
+        '<button type="button" class="ih-flip-act" data-recent-open="' +
         escapeHtml(r.id) +
-        '">Open</button>' +
-        '<button type="button" data-recent-chain="' +
+        '">Open on graph</button>' +
+        '<button type="button" class="ih-flip-act" data-recent-chain="' +
         escapeHtml(r.id) +
-        '">Fetch isnād sketch</button>' +
+        '">Refresh sketch</button>' +
+        '<button type="button" class="ih-flip-act" data-recent-pin="' +
+        escapeHtml(r.id) +
+        '">Pin to bank</button>' +
         (r.verify
-          ? '<a href="' +
+          ? '<a class="ih-flip-act" href="' +
             escapeHtml(r.verify) +
             '" target="_blank" rel="noopener">sunnah.com</a>'
           : "") +
-        "</div></article>";
+        "</div>" +
+        "</div>" +
+        "</article></div>";
     });
     html += "</div>";
     html +=
-      '<p class="ih-recent-note">Fetch isnād sketch reads the free Arabic edition (hadith-api) and parses transmission verbs into graph nodes. Educational only — not a fatwa, not specialist rijāl.</p>';
+      '<p class="ih-recent-note">Flip cards keep text and chain on this device. Educational only — not a fatwa, not specialist rijāl.</p>';
     el.innerHTML = html;
+
+    el.querySelectorAll(".ih-flip-card").forEach(function (card) {
+      function toggle() {
+        card.classList.toggle("is-flipped");
+      }
+      card.addEventListener("click", function (ev) {
+        if (ev.target.closest(".ih-flip-act, a")) return;
+        toggle();
+      });
+      card.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          toggle();
+        }
+      });
+    });
     el.querySelectorAll("[data-recent-open]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
         selectReport(btn.getAttribute("data-recent-open"));
       });
     });
     el.querySelectorAll("[data-recent-chain]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
         var id = btn.getAttribute("data-recent-chain");
         var r = reportById(id);
-        if (r) fetchArabicChain(r);
-        else setStatus("Report not in bank — open it first.");
+        if (r) {
+          fetchArabicChain(r);
+        } else setStatus("Report not in bank — open it first.");
+      });
+    });
+    el.querySelectorAll("[data-recent-pin]").forEach(function (btn) {
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var id = btn.getAttribute("data-recent-pin");
+        var r = reportById(id);
+        if (r) {
+          state.activeReport = r;
+          pinActiveChainToBank();
+        } else setStatus("Open the report first, then pin.");
       });
     });
   }
-
 
   function mergeOverlayIntoData() {
     if (!state.data) return;
