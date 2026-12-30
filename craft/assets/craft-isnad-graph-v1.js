@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261229ISNAD2B";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261229ISNAD2C";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261229ISNAD2";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261229ISNAD2C";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -21,6 +21,7 @@
     filterBook: "all",
     filterGen: "all",
     query: "",
+    searchQuery: "",
     scale: 1,
     panX: 0,
     panY: 0,
@@ -293,15 +294,29 @@
     { keys: ["strong believer", "weak believer"], ref: "muslim 2664" },
     { keys: ["actions are but by", "deeds depend"], ref: "bukhari 1" },
     { keys: ["cleanliness", "half of faith", "purity is half"], ref: "muslim 223" },
-    { keys: ["who cheats", "not of us"], ref: "muslim 102" }
+    { keys: ["who cheats", "not of us"], ref: "muslim 102" },
+    { keys: ["mother", "your mother", "mothers", "paradise under", "parent", "parents", "bir al-walidayn", "birr"], ref: "bukhari 5971" },
+    { keys: ["neighbor", "neighbour"], ref: "bukhari 6018" },
+    { keys: ["guest"], ref: "bukhari 6018" }
   ];
 
   function keywordToRef(q) {
     var nq = normalize(q);
+    // Prefer longer keys first to reduce false hits
+    var pairs = [];
     for (var i = 0; i < KEYWORD_MAP.length; i++) {
       for (var k = 0; k < KEYWORD_MAP[i].keys.length; k++) {
-        if (nq.indexOf(KEYWORD_MAP[i].keys[k]) !== -1) return parseRef(KEYWORD_MAP[i].ref);
+        pairs.push({ key: KEYWORD_MAP[i].keys[k], ref: KEYWORD_MAP[i].ref, len: KEYWORD_MAP[i].keys[k].length });
       }
+    }
+    pairs.sort(function (a, b) { return b.len - a.len; });
+    for (var p = 0; p < pairs.length; p++) {
+      var key = pairs[p].key;
+      // whole-phrase or whole-word style match
+      if (nq === key || nq.indexOf(" " + key + " ") !== -1 || nq.indexOf(key + " ") === 0 || nq.lastIndexOf(" " + key) === nq.length - key.length - 1) {
+        return parseRef(pairs[p].ref);
+      }
+      if (key.length >= 5 && nq.indexOf(key) !== -1) return parseRef(pairs[p].ref);
     }
     return null;
   }
@@ -435,11 +450,16 @@
       data.notes = data.notes.slice(0, 200);
       data.selectedId = note.id;
       localStorage.setItem(NOTES_KEY, JSON.stringify(data));
-      setStatus("Saved to Craft Notes on this device.");
+      setStatus("Saved to Craft Notes on this device · open Craft Notes to read it.");
       var link = $("ih-notes-link");
       if (link) {
         link.href = "/craft/notes/";
         link.hidden = false;
+      }
+      var openPill = $("ih-open-notes-pill");
+      if (openPill) {
+        openPill.textContent = "Open Notes ✓";
+        openPill.style.borderColor = "rgba(201,162,39,0.7)";
       }
     } catch (e) {
       setStatus("Could not write notes (storage full or blocked).");
@@ -465,11 +485,11 @@
 
   function matchesFilters(node) {
     if (state.filterGen !== "all" && String(node.generation) !== state.filterGen) return false;
-    if (state.query) {
+    // state.searchQuery is for report search only — never blank the whole graph
+    if (state.query && state.query !== state.searchQuery) {
       var q = state.query.toLowerCase();
       var blob = (node.label + " " + (node.label_ar || "") + " " + (node.note || "")).toLowerCase();
-      if (blob.indexOf(q) === -1 && !(state.activeReport && nodeIdsForReport(state.activeReport.id)[node.id]))
-        return false;
+      if (blob.indexOf(q) === -1) return false;
     }
     return true;
   }
@@ -567,11 +587,24 @@
     }
   }
 
+
+  function updateSavePill() {
+    var pill = $("ih-save-pill");
+    if (!pill) return;
+    if (state.activeReport) {
+      pill.hidden = false;
+      pill.textContent = "Save to Craft Notes";
+    } else {
+      pill.hidden = true;
+    }
+  }
+
   function selectReport(id) {
     state.activeReport = reportById(id);
     state.activeNode = null;
     renderSide();
     paintGraph();
+    updateSavePill();
     setStatus(state.activeReport ? "Showing: " + state.activeReport.title : "");
   }
 
@@ -583,6 +616,7 @@
     state.activeNode = n;
     renderSide();
     paintGraph();
+    updateSavePill();
   }
 
   function buildSimNodes() {
@@ -743,15 +777,22 @@
       search.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter") {
           ev.preventDefault();
-          state.query = search.value.trim();
-          runSearch(state.query);
+          state.searchQuery = search.value.trim();
+          runSearch(state.searchQuery);
         }
       });
     }
     if (go) {
       go.addEventListener("click", function () {
-        state.query = (search && search.value.trim()) || "";
-        runSearch(state.query);
+        state.searchQuery = (search && search.value.trim()) || "";
+        runSearch(state.searchQuery);
+      });
+    }
+    var savePill = $("ih-save-pill");
+    if (savePill) {
+      savePill.addEventListener("click", function () {
+        if (state.activeReport) saveToCraftNotes(state.activeReport);
+        else setStatus("Select or fetch a report first, then save.");
       });
     }
     if (book)
@@ -769,6 +810,7 @@
         state.activeReport = null;
         state.activeNode = null;
         state.query = "";
+        state.searchQuery = "";
         state.filterBook = "all";
         state.filterGen = "all";
         state.scale = 1;
@@ -848,6 +890,7 @@
         bindControls();
         renderSide();
         paintGraph();
+        updateSavePill();
         var nBank = (state.bank.reports || []).length;
         setStatus(
           "Pack " +
