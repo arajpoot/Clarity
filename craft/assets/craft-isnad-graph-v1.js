@@ -5,9 +5,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261229ISNAD1";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261229ISNAD2";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261229ISNAD1";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261229ISNAD2";
   var state = {
     data: null,
     nodes: [],
