@@ -1,4 +1,4 @@
-/*! companion-asma-pname-wire-v1.js · COMPANION-DAY-PACK-GREEN-20261228
+/*! companion-asma-pname-wire-v1.js · ASMA-PNAME-WIRE-GREEN-20261228
  * Wire Asma + Prophet name desks after shell mount · quiet · educational only — not a fatwa
  */
 (function (w, d) {

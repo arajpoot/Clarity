@@ -1,9 +1,9 @@
-/*! companion-reminder-quiz-flip-repair-v1.js · SECONDARY-MIN-QUIZ-PAINT-GREEN-20261228
+/*! companion-reminder-quiz-flip-repair-v1.js · BRIDGE-EXT-SAFE-GREEN-20261228
  * Thin paint after shell mount · educational only — not a fatwa
  */
 (function (w, d) {
   "use strict";
-  w.__CLARITY_QUIZ_PAINT_MIN__ = "SECONDARY-MIN-QUIZ-PAINT-GREEN-20261228";
+  w.__CLARITY_QUIZ_PAINT_MIN__ = "BRIDGE-EXT-SAFE-GREEN-20261228";
 
   var BANK = [
     { q: "How many pillars of Islam are classically taught?", opts: ["3", "4", "5", "7"], a: 2, g: "Five: shahāda, ṣalāh, zakāh, ṣawm, ḥajj." },
