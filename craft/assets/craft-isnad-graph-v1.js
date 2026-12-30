@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD6";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD61";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD6";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD61";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -532,7 +532,7 @@
     if (state.activeNode) {
       var n = state.activeNode;
       html += "<h2>" + escapeHtml(n.label) + "</h2>";
-      if (n.label_ar) html += '<p lang="ar" dir="rtl">' + escapeHtml(n.label_ar) + "</p>";
+      if (n.label_ar) html += '<p class="ih-ar" lang="ar" dir="rtl">' + escapeHtml(n.label_ar) + "</p>";
       html += "<p>" + escapeHtml(n.note || n.type) + "</p>";
       html += '<p class="ih-meta">Type: ' + escapeHtml(n.type) + " · generation: " + n.generation + "</p>";
     }
@@ -540,8 +540,29 @@
       var r = state.activeReport;
       html += "<h3>Report</h3>";
       html += "<p><strong>" + escapeHtml(r.title) + "</strong></p>";
-      html += "<p>" + escapeHtml(r.text_en) + "</p>";
-      html += '<span class="ih-grade">' + escapeHtml(r.grade) + "</span>";
+      html += '<span class="ih-grade">' + escapeHtml(r.grade || "") + "</span>";
+      if (r.text_ar) {
+        html +=
+          '<div class="ih-ar ih-matn-ar" lang="ar" dir="rtl"><p>' +
+          escapeHtml(r.text_ar) +
+          "</p></div>";
+      }
+      html +=
+        '<div class="ih-matn-en"><p>' +
+        escapeHtml(r.text_en || "") +
+        "</p></div>";
+      if (r.chainNames && r.chainNames.length) {
+        html +=
+          '<details class="ih-expand-text" open><summary>Isnād sketch (' +
+          r.chainNames.length +
+          " names)</summary>" +
+          '<ol class="ih-flip-chain ih-ar" lang="ar" dir="rtl">';
+        r.chainNames.forEach(function (nm) {
+          html += "<li>" + escapeHtml(nm) + "</li>";
+        });
+        html +=
+          '</ol><p class="ih-meta">Educational parse from Arabic edition · verify on sunnah.com</p></details>';
+      }
       html += "<ul>";
       (r.collections || []).forEach(function (c) {
         html +=
@@ -808,7 +829,7 @@
         '<circle r="' +
         r +
         '" />' +
-        '<text text-anchor="middle" y="' +
+        '<text text-anchor="middle" style="font-family:var(--ih-ar-font),serif;font-size:11px" y="' +
         (r + 12) +
         '">' +
         escapeHtml(label) +
@@ -1304,6 +1325,10 @@
       .then(function (j) {
         var h = j.hadiths && j.hadiths[0];
         var text = h && h.text;
+        if (text) {
+          report.text_ar = text;
+          upsertBankReport(report);
+        }
         var names = parseArabicIsnad(text);
         if (!names.length) {
           setStatus("Could not parse narrators from Arabic text. Open sunnah.com for the full isnād.");

@@ -1,3 +1,101 @@
+
+/* ISNAD6.1 — desktop full-width · Indo-Pak Nastaliq Arabic */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap");
+
+:root {
+  --ih-ar-font: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Jameel Noori Nastaleeq", "Al Qalam Quran Majeed", "Pak Nastaleeq", serif;
+  --ih-max: 100%;
+}
+
+.ih-page,
+.ih-studio,
+.ih-main,
+.ih-wrap,
+main.ih-main,
+#ih-app {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+.ih-studio-inner,
+.ih-layout,
+.ih-graph-layout {
+  max-width: min(100%, 1400px);
+  margin-inline: auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+/* Desktop: graph + side stretch full usable width */
+@media (min-width: 960px) {
+  .ih-work {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.9fr) !important;
+    gap: 1rem !important;
+    width: 100% !important;
+    align-items: stretch;
+  }
+  .ih-canvas-shell,
+  .ih-canvas-wrap {
+    width: 100% !important;
+    min-height: 72vh !important;
+  }
+  .ih-side {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  .ih-recent-row {
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)) !important;
+  }
+  .ih-side .ih-text-full {
+    display: block;
+  }
+  .ih-side .ih-text-short {
+    display: none;
+  }
+}
+
+@media (max-width: 959px) {
+  .ih-side .ih-text-full {
+    display: none;
+  }
+  .ih-side .ih-text-short {
+    display: block;
+  }
+}
+
+/* Arabic / Urdu Indo-Pak face */
+.ih-ar,
+[lang="ar"],
+.ih-node-label-ar,
+.ih-flip-chain,
+.ih-flip-chain li,
+.ih-canvas-wrap text.ih-ar-label {
+  font-family: var(--ih-ar-font) !important;
+  font-size: 1.05em;
+  line-height: 1.85;
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+
+.ih-node text {
+  font-family: var(--ih-ar-font), system-ui, sans-serif;
+}
+
+.ih-expand-text {
+  margin-top: 0.35rem;
+}
+.ih-expand-text summary {
+  cursor: pointer;
+  color: #e8d5a3;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.ih-expand-text[open] summary {
+  margin-bottom: 0.35rem;
+}
+
 /*! craft-isnad-graph-v1.css · Authentic Ḥadīth desk · educational only — not a fatwa */
 .ih-desk { max-width: 72rem; margin: 0 auto; padding: 0 1rem 3rem; }
 .ih-disclaimer {
@@ -497,3 +595,49 @@ html[data-theme="light"] .ih-side {
   display: inline-block;
 }
 a.ih-flip-act { line-height: 1.6; }
+
+.ih-page-wide,
+.ih-page-wide .ih-studio,
+.ih-page-wide .ih-hero,
+.ih-page-wide .ih-filters,
+.ih-page-wide .ih-work,
+.ih-page-wide .ih-recent-bank {
+  max-width: 100% !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+.ih-page-wide .ih-studio {
+  padding-inline: clamp(0.6rem, 2.2vw, 1.75rem);
+}
+.ih-matn-ar {
+  margin: 0.55rem 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(201,162,39,0.22);
+  font-size: 1.05rem;
+  line-height: 2;
+}
+.ih-matn-en {
+  margin: 0.45rem 0 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.ih-side {
+  overflow-y: auto;
+  max-height: none;
+}
+@media (min-width: 960px) {
+  .ih-side {
+    max-height: calc(72vh + 2rem);
+  }
+  .ih-matn-en p {
+    font-size: 0.95rem;
+  }
+}
+/* Graph SVG Arabic labels */
+.ih-canvas-wrap text.ih-ar-label,
+.ih-canvas-wrap text {
+  font-family: var(--ih-ar-font), system-ui, sans-serif !important;
+}
