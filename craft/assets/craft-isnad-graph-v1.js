@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD64";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD65";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD64";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD65";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -1859,6 +1859,95 @@
     return html;
   }
 
+
+  /* ===== Phase 3 · full matn + external study links ===== */
+  function ensureFullMatn(report, done) {
+    if (!report) {
+      done(report);
+      return;
+    }
+    var needEng = !(report.text_en && String(report.text_en).length > 40);
+    var needAra = !(report.text_ar && String(report.text_ar).length > 20);
+    if (!needEng && !needAra) {
+      done(report);
+      return;
+    }
+    var ek = editionKeyFromReport(report);
+    if (!ek) {
+      done(report);
+      return;
+    }
+    var pending = (needEng ? 1 : 0) + (needAra ? 1 : 0);
+    function oneDone() {
+      pending -= 1;
+      if (pending <= 0) {
+        try {
+          upsertBankReport(report);
+        } catch (e) {}
+        done(report);
+      }
+    }
+    if (needEng) {
+      fetch(API_BASE + ek.eng + "/" + ek.num + ".json", { mode: "cors" })
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (j) {
+          var h = j && j.hadiths && j.hadiths[0];
+          if (h && h.text) report.text_en = h.text;
+          oneDone();
+        })
+        .catch(function () {
+          oneDone();
+        });
+    }
+    if (needAra) {
+      var araMap = {
+        bukhari: "ara-bukhari",
+        muslim: "ara-muslim",
+        tirmidhi: "ara-tirmidhi",
+        abudawud: "ara-abudawud",
+        nasai: "ara-nasai",
+        ibnmajah: "ara-ibnmajah"
+      };
+      var ara = araMap[ek.book];
+      if (!ara) {
+        oneDone();
+      } else {
+        fetch(API_BASE + ara + "/" + ek.num + ".json", { mode: "cors" })
+          .then(function (r) {
+            return r.ok ? r.json() : null;
+          })
+          .then(function (j) {
+            var h = j && j.hadiths && j.hadiths[0];
+            if (h && h.text) report.text_ar = h.text;
+            oneDone();
+          })
+          .catch(function () {
+            oneDone();
+          });
+      }
+    }
+  }
+
+  function externalStudyLinks(report) {
+    var q = "";
+    if (report && report.collections && report.collections[0]) {
+      q = (report.collections[0].name || "") + " " + (report.collections[0].number || "");
+    } else if (report && report.title) {
+      q = report.title;
+    }
+    q = String(q).trim() || "hadith";
+    var enc = encodeURIComponent(q);
+    var textQ = encodeURIComponent((report && report.text_en ? report.text_en.slice(0, 80) : q));
+    return {
+      sunnahSearch: "https://sunnah.com/search?q=" + enc,
+      sunnahPrimary: (report && report.verify) || "https://sunnah.com/",
+      dorarHint: "https://dorar.net/hadith/search?q=" + textQ,
+      quran: "https://quran.com/"
+    };
+  }
+
   function renderAnalysis() {
     var body = $("ih-analysis-body");
     if (!body) return;
@@ -1868,10 +1957,12 @@
         '<p class="ih-analysis-empty">Select a report on the <strong>Graph</strong> tab (search, curated list, or online bank), then return here.</p>';
       return;
     }
-    body.innerHTML = '<p class="ih-analysis-empty">Building educational analysis…</p>';
+    body.innerHTML = '<p class="ih-analysis-empty">Loading full matn &amp; building educational analysis…</p>';
     loadRijal(function () {
-      fetchApiGrades(report, function (gradesPayload) {
-        paintAnalysisCard(report, gradesPayload);
+      ensureFullMatn(report, function (rep) {
+        fetchApiGrades(rep, function (gradesPayload) {
+          paintAnalysisCard(rep, gradesPayload);
+        });
       });
     });
   }
@@ -1886,8 +1977,9 @@
     var cov = coverageScore(report, struct);
 
     var html = "";
-    html += '<section class="ih-an-block">';
-    html += "<h3>1 · Report identity</h3>";
+    var links = externalStudyLinks(report);
+    html += '<section class="ih-an-block ih-an-matn">';
+    html += "<h3>1 · Full matn · Arabic &amp; English</h3>";
     html += "<p><strong>" + escapeHtml(report.title) + "</strong></p>";
     html += '<p><span class="ih-grade">' + escapeHtml(report.grade || "Grade not set on this desk") + "</span></p>";
     if (report.collections && report.collections.length) {
@@ -1905,14 +1997,55 @@
       });
       html += "</ul>";
     }
+    if (report.text_ar) {
+      html +=
+        '<div class="ih-ar ih-matn-ar ih-an-matn-ar" lang="ar" dir="rtl"><p>' +
+        escapeHtml(report.text_ar) +
+        "</p></div>";
+    } else {
+      html +=
+        '<p class="ih-meta">Arabic matn not loaded yet — open the primary sunnah.com page for the full Arabic text.</p>';
+    }
+    if (report.text_en) {
+      html +=
+        '<div class="ih-matn-en ih-an-matn-en"><p>' +
+        escapeHtml(report.text_en) +
+        "</p></div>";
+    } else {
+      html += '<p class="ih-meta">English matn not available on this desk yet.</p>';
+    }
+    html +=
+      '<p class="ih-meta">Text is fetched from the open hadith-api mirror of sunnah.com data when possible. Always confirm the wording on the primary page.</p>';
     if (report.verify) {
       html +=
         '<p><a href="' +
         escapeHtml(report.verify) +
-        '" target="_blank" rel="noopener">Verify primary source →</a></p>';
+        '" target="_blank" rel="noopener">Open exact entry on sunnah.com →</a></p>';
     }
+    html += "</section>";
+
+    html += '<section class="ih-an-block">';
+    html += "<h3>1a · External study doors</h3>";
+    html += "<ul>";
     html +=
-      '<p class="ih-meta">Classical / collection labels shown here are <strong>cited from sources</strong>, not issued by Clarity.</p>';
+      '<li><a href="' +
+      escapeHtml(links.sunnahPrimary) +
+      '" target="_blank" rel="noopener">Primary sunnah.com entry</a></li>';
+    html +=
+      '<li><a href="' +
+      escapeHtml(links.sunnahSearch) +
+      '" target="_blank" rel="noopener">sunnah.com search</a> (related wording)</li>';
+    html +=
+      '<li><a href="' +
+      escapeHtml(links.dorarHint) +
+      '" target="_blank" rel="noopener">dorar.net search</a> (Arabic encyclopaedia — open externally; not embedded)</li>';
+    html +=
+      '<li><a href="' +
+      escapeHtml(links.quran) +
+      '" target="_blank" rel="noopener">quran.com</a> (for matn study prompts below)</li>';
+    html += "</ul>";
+    html +=
+      '<p class="ih-meta">External sites are opened in a new tab. Clarity does not scrape dorar into this page — link only.</p>';
     html += "</section>";
 
     html += renderGradeSection(gradesPayload);
