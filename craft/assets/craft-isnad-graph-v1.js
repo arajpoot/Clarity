@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD65";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD66";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD65";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD66";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -651,6 +651,7 @@
         pinActiveChainToBank();
       });
     }
+    refreshAnalysisIfOpen();
   }
 
 
@@ -666,7 +667,7 @@
   }
 
   function selectReport(id) {
-    /* analysis follows selection */
+    /* analysis follows selection — refresh handled via renderSide/refreshAnalysisIfOpen */
     state.activeReport = reportById(id);
     state.activeNode = null;
     renderSide();
@@ -1948,6 +1949,176 @@
     };
   }
 
+
+  /* ===== Phase 4a · path viz + pivot + provenance (Analysis only) ===== */
+  function pathGraphForReport(report) {
+    var edges = [];
+    var nodes = [];
+    var idset = {};
+    if (!report || !state.data) return { nodes: [], edges: [], degrees: {}, pivot: null };
+    (state.data.edges || []).forEach(function (e) {
+      if (e.report_id === report.id) {
+        edges.push(e);
+        idset[e.from] = true;
+        idset[e.to] = true;
+      }
+    });
+    (state.data.nodes || []).forEach(function (n) {
+      if (idset[n.id]) nodes.push(n);
+    });
+    var degrees = {};
+    edges.forEach(function (e) {
+      degrees[e.from] = (degrees[e.from] || 0) + 1;
+      degrees[e.to] = (degrees[e.to] || 0) + 1;
+    });
+    var pivot = null;
+    var best = 0;
+    Object.keys(degrees).forEach(function (id) {
+      if (degrees[id] > best && id !== "prophet") {
+        best = degrees[id];
+        pivot = id;
+      }
+    });
+    var pivotNode = null;
+    if (pivot) {
+      nodes.forEach(function (n) {
+        if (n.id === pivot) pivotNode = n;
+      });
+    }
+    return {
+      nodes: nodes,
+      edges: edges,
+      degrees: degrees,
+      pivot: pivotNode,
+      pivotDegree: best
+    };
+  }
+
+  function orderPathNodes(pg) {
+    // Simple topological-ish order: prefer prophet last in display (right), books near end
+    var nodes = pg.nodes.slice();
+    nodes.sort(function (a, b) {
+      var ga = a.generation != null ? a.generation : 50;
+      var gb = b.generation != null ? b.generation : 50;
+      if (a.type === "prophet") ga = 0;
+      if (b.type === "prophet") gb = 0;
+      if (a.type === "book") ga = 99;
+      if (b.type === "book") gb = 99;
+      return ga - gb;
+    });
+    return nodes;
+  }
+
+  function renderPathVizSvg(report, pg) {
+    var ordered = orderPathNodes(pg);
+    if (!ordered.length) {
+      return '<p class="ih-meta">No path edges to visualise yet.</p>';
+    }
+    var w = Math.max(320, ordered.length * 72 + 40);
+    var h = 120;
+    var svg =
+      '<svg class="ih-path-viz" viewBox="0 0 ' +
+      w +
+      " " +
+      h +
+      '" width="100%" height="' +
+      h +
+      '" role="img" aria-label="Selected isnād path strength strip">';
+    var coords = {};
+    ordered.forEach(function (n, i) {
+      var x = 30 + i * ((w - 60) / Math.max(1, ordered.length - 1));
+      if (ordered.length === 1) x = w / 2;
+      var y = h / 2;
+      coords[n.id] = { x: x, y: y, n: n };
+    });
+    // edges
+    pg.edges.forEach(function (e) {
+      var a = coords[e.from],
+        b = coords[e.to];
+      if (!a || !b) return;
+      var thick = 2 + Math.min(4, (pg.degrees[e.from] || 1) + (pg.degrees[e.to] || 1)) / 2;
+      svg +=
+        '<line x1="' +
+        a.x +
+        '" y1="' +
+        a.y +
+        '" x2="' +
+        b.x +
+        '" y2="' +
+        b.y +
+        '" stroke="rgba(201,162,39,0.75)" stroke-width="' +
+        thick +
+        '" />';
+    });
+    ordered.forEach(function (n) {
+      var c = coords[n.id];
+      var isPivot = pg.pivot && pg.pivot.id === n.id;
+      var r = isPivot ? 11 : n.type === "prophet" ? 10 : 8;
+      var fill =
+        n.type === "prophet"
+          ? "#c9a227"
+          : n.type === "book"
+            ? "#3d2e14"
+            : n.type === "companion"
+              ? "#1e7d5e"
+              : "#245b4a";
+      if (isPivot) fill = "#7dd3b0";
+      svg +=
+        '<circle cx="' +
+        c.x +
+        '" cy="' +
+        c.y +
+        '" r="' +
+        r +
+        '" fill="' +
+        fill +
+        '" stroke="rgba(232,213,163,0.5)" stroke-width="1.5" />';
+      var lab = (n.label || "").slice(0, 14);
+      svg +=
+        '<text x="' +
+        c.x +
+        '" y="' +
+        (c.y + 28) +
+        '" text-anchor="middle" fill="#e8d5a3" font-size="9">' +
+        escapeHtml(lab) +
+        "</text>";
+    });
+    svg += "</svg>";
+    svg +=
+      '<p class="ih-meta">Path strength strip · thicker lines ≈ higher local degree on <em>this</em> path · teal ring candidate = computational pivot · educational only</p>';
+    return svg;
+  }
+
+  function provenanceBlock(report, gradesPayload) {
+    var lines = [];
+    lines.push("Desk: Clarity Craft · Isnād Analysis");
+    lines.push("Pack: isnad-curated + on-device bank");
+    if (report.source) lines.push("Report source tag: " + report.source);
+    if (gradesPayload && gradesPayload.fetchedAt)
+      lines.push("Mirror grades checked: " + new Date(gradesPayload.fetchedAt).toISOString());
+    if (report.chainParsed) lines.push("Arabic sketch parse: yes (verify names)");
+    lines.push("Generated: " + new Date().toISOString());
+    lines.push("Last-verified by user: open sunnah.com primary link above");
+    var html = '<section class="ih-an-block ih-an-prov">';
+    html += "<h3>Provenance</h3><ul>";
+    lines.forEach(function (L) {
+      html += "<li>" + escapeHtml(L) + "</li>";
+    });
+    html +=
+      '</ul><p class="ih-meta">Timestamps are device-local. This tool does not certify authenticity.</p></section>';
+    return html;
+  }
+
+
+  function refreshAnalysisIfOpen() {
+    var analysis = $("ih-panel-analysis");
+    if (analysis && !analysis.hidden) {
+      try {
+        renderAnalysis();
+      } catch (err) {}
+    }
+  }
+
   function renderAnalysis() {
     var body = $("ih-analysis-body");
     if (!body) return;
@@ -2088,6 +2259,37 @@
       '<p class="ih-meta">These are <strong>computational / structural observations</strong> on the desk’s graph — not classical rulings of ittiṣāl, irsāl, or inqiṭāʿ.</p>';
     html += "</section>";
 
+    var pg = pathGraphForReport(report);
+    html += '<section class="ih-an-block ih-an-viz">';
+    html += "<h3>2b · Path visualisation (this report)</h3>";
+    html += renderPathVizSvg(report, pg);
+    if (pg.pivot) {
+      html +=
+        "<p><strong>Pivot / madār candidate (computational):</strong> " +
+        escapeHtml(pg.pivot.label) +
+        " · degree on this path: " +
+        pg.pivotDegree +
+        "</p>";
+      html +=
+        '<p class="ih-meta">Highest non-Prophet degree on <em>this path only</em> — not a classical madār ruling. Compare with manuals and teachers.</p>';
+    } else {
+      html += '<p class="ih-meta">No pivot candidate (empty or single-link path).</p>';
+    }
+    // breadth wording — desk coverage only
+    var breadth =
+      pg.edges.length === 0
+        ? "No routes on graph yet"
+        : pg.edges.length <= 2
+          ? "Sparse path in available graph data"
+          : pg.edges.length <= 5
+            ? "Moderate path length in available graph data"
+            : "Longer path in available graph data";
+    html +=
+      "<p><strong>Breadth wording (desk data only):</strong> " +
+      escapeHtml(breadth) +
+      " · <em>not</em> a mutawātir / ʿazīz / gharīb classification.</p>";
+    html += "</section>";
+
     html += '<section class="ih-an-block">';
     html += "<h3>3 · Narrator spotlight</h3>";
     if (state.activeNode && state.activeNode.note) {
@@ -2198,6 +2400,8 @@
       html += "<li>" + escapeHtml(p) + "</li>";
     });
     html += "</ul></section>";
+
+    html += provenanceBlock(report, gradesPayload);
 
     html += '<section class="ih-an-block ih-an-method">';
     html += "<h3>Methodology &amp; limits</h3>";
