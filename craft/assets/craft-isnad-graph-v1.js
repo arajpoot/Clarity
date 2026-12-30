@@ -6,16 +6,16 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261229ISNAD3";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD4";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261229ISNAD3";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD4";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
 
   var state = {
     data: null,
-    bank: { reports: [], fetchedAt: {} },
+    bank: { reports: [], fetchedAt: {}, recentOnline: [] },
     activeReport: null,
     activeNode: null,
     filterBook: "all",
@@ -59,6 +59,7 @@
       if (j && Array.isArray(j.reports)) {
         state.bank.reports = j.reports.slice(0, 80);
         state.bank.fetchedAt = j.fetchedAt || {};
+        state.bank.recentOnline = Array.isArray(j.recentOnline) ? j.recentOnline.slice(0, 5) : [];
       }
     } catch (e) {
       state.bank = { reports: [], fetchedAt: {} };
@@ -72,6 +73,7 @@
         JSON.stringify({
           reports: state.bank.reports.slice(0, 80),
           fetchedAt: state.bank.fetchedAt,
+          recentOnline: (state.bank.recentOnline || []).slice(0, 5),
           updatedAt: Date.now()
         })
       );
@@ -97,6 +99,26 @@
     return null;
   }
 
+
+  function pushRecentOnline(report) {
+    if (!report || !report.id) return;
+    state.bank.recentOnline = state.bank.recentOnline || [];
+    state.bank.recentOnline = state.bank.recentOnline.filter(function (r) { return r.id !== report.id; });
+    state.bank.recentOnline.unshift({
+      id: report.id,
+      title: report.title,
+      grade: report.grade,
+      verify: report.verify,
+      text_en: (report.text_en || "").slice(0, 160),
+      collections: report.collections || [],
+      source: report.source || "online",
+      hasChain: !!report.chainParsed
+    });
+    state.bank.recentOnline = state.bank.recentOnline.slice(0, 5);
+    saveBank();
+    renderRecentBank();
+  }
+
   function upsertBankReport(r) {
     if (!r || !r.id) return;
     var found = false;
@@ -109,7 +131,8 @@
     }
     if (!found) state.bank.reports.unshift(r);
     state.bank.fetchedAt[r.id] = Date.now();
-    saveBank();
+    if (r.source === "online" || r.source === "online_chain") pushRecentOnline(r);
+    else saveBank();
   }
 
   /* ---------- search helpers ---------- */
@@ -532,11 +555,12 @@
       html +=
         '<div class="ih-side-actions">' +
         '<button type="button" id="ih-save-note" class="ih-btn">Save to Craft Notes</button> ' +
+        '<button type="button" id="ih-fetch-chain" class="ih-btn">Fetch isnād sketch</button> ' +
         '<a id="ih-notes-link" class="ih-btn ih-btn-link" href="/craft/notes/" hidden>Open Notes →</a>' +
         "</div>";
-      if (r.source === "online") {
+      if (r.source === "online" || r.source === "online_chain") {
         html +=
-          '<p class="ih-meta">Stored on this device for quick access. Graph shows book link only — full isnād on sunnah.com.</p>';
+          '<p class="ih-meta">On-device bank. Isnād sketch parses Arabic transmission verbs — always verify names on sunnah.com. Not a fatwa.</p>';
       }
     } else if (!state.activeNode) {
       html += "<h2>Isnād graph</h2>";
@@ -583,6 +607,12 @@
     if (sn) {
       sn.addEventListener("click", function () {
         saveToCraftNotes(state.activeReport);
+      });
+    }
+    var fc = $("ih-fetch-chain");
+    if (fc) {
+      fc.addEventListener("click", function () {
+        if (state.activeReport) fetchArabicChain(state.activeReport);
       });
     }
   }
@@ -987,6 +1017,251 @@
     });
   }
 
+
+  var ARA_EDITION = {
+    bukhari: "ara-bukhari",
+    muslim: "ara-muslim",
+    tirmidhi: "ara-tirmidhi",
+    abudawud: "ara-abudawud",
+    nasai: "ara-nasai",
+    ibnmajah: "ara-ibnmajah"
+  };
+
+  /** Educational parser: split Arabic matn on common transmission verbs. Not specialist jarḥ. */
+  function parseArabicIsnad(arText) {
+    if (!arText) return [];
+    var t = String(arText)
+      .replace(/[ًٌٍَُِّْـ]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    // Cut matn after prophet speech markers when present
+    var cut = t.search(/يقول\s*:|قال\s*:|\"|«/);
+    if (cut > 40) t = t.slice(0, cut);
+    var parts = t.split(
+      /(?:حدثنا|حدثني|حدثه|اخبرنا|اخبرني|انبانا|انباني|سمعت|سمعنا|سمع)\s+/
+    );
+    var names = [];
+    for (var i = 1; i < parts.length; i++) {
+      var seg = parts[i].replace(/^قال\s*:?\s*/g, "").replace(/،.*/, "").replace(/,.*/, "");
+      seg = seg.replace(/\s+(قال|يقول|انه|انها|عن)\s+.*/g, "").trim();
+      // take up to ~6 words as name
+      var words = seg.split(/\s+/).slice(0, 6).join(" ");
+      words = words.replace(/[^\u0600-\u06FF\s]/g, "").trim();
+      if (words.length >= 3 && words.length < 60) names.push(words);
+      if (names.length >= 10) break;
+    }
+    // Also try "عن X" segments
+    if (names.length < 2) {
+      var an = t.split(/\s+عن\s+/);
+      for (var j = 1; j < an.length && names.length < 8; j++) {
+        var w = an[j].split(/\s+/).slice(0, 5).join(" ").replace(/[^\u0600-\u06FF\s]/g, "").trim();
+        if (w.length >= 3) names.push(w);
+      }
+    }
+    return names;
+  }
+
+  function slugNarrator(name, idx) {
+    return "p_" + idx + "_" + String(name).replace(/\s+/g, "_").slice(0, 24);
+  }
+
+  function applyParsedChain(report, names) {
+    if (!state.data || !report || !names || !names.length) return false;
+    var bookId =
+      report.collections && /bukh/i.test(report.collections[0].name || "")
+        ? "bukhari_book"
+        : report.collections && /muslim/i.test(report.collections[0].name || "")
+          ? "muslim_book"
+          : "online_book_" + (report.api_edition || "misc");
+    if (!state.data.nodes.some(function (n) { return n.id === bookId; })) {
+      state.data.nodes.push({
+        id: bookId,
+        label: (report.collections && report.collections[0].name) || "Collection",
+        type: "book",
+        generation: 6,
+        note: "Book node · verify on sunnah.com"
+      });
+    }
+    // Remove prior online_record-only edges for this report
+    state.data.edges = state.data.edges.filter(function (e) {
+      return !(e.report_id === report.id && e.relation === "online_record");
+    });
+    // Chain: prophet <- companion ... <- book  (display order prophet to book)
+    // names are typically teacher→student chronological as narrated (from collector back)
+    // Arabic isnad usually: collector ... → companion → prophet (but text lists from collector downward to prophet)
+    // Parsed names are in transmission order from start of isnad (near collector) toward companion
+    var nodeIds = [];
+    names.forEach(function (nm, i) {
+      var id = "online_" + report.id + "_n" + i;
+      nodeIds.push(id);
+      if (!state.data.nodes.some(function (n) { return n.id === id; })) {
+        var gen = i === names.length - 1 ? 1 : Math.min(5, 2 + Math.floor(i / 2));
+        state.data.nodes.push({
+          id: id,
+          label: nm,
+          label_ar: nm,
+          type: i === names.length - 1 ? "companion" : "scholar",
+          generation: gen,
+          note: "Parsed from Arabic isnād text · educational only · verify names on sunnah.com"
+        });
+      }
+    });
+    // Edges: name[0] → name[1] → ... → prophet → book? 
+    // Standard written order: حدثنا A قال حدثنا B ... عن Companion عن النبي
+    // So edges A→B→...→Companion→Prophet, and last→book recorded
+    for (var k = 0; k < nodeIds.length - 1; k++) {
+      var eid = "oe_" + report.id + "_" + k;
+      if (!state.data.edges.some(function (e) { return e.id === eid; })) {
+        state.data.edges.push({
+          id: eid,
+          from: nodeIds[k],
+          to: nodeIds[k + 1],
+          report_id: report.id,
+          relation: "narrated_parsed"
+        });
+      }
+    }
+    // Link first (collector side) toward book as recorded endpoint
+    var eBook = "oe_" + report.id + "_book";
+    if (!state.data.edges.some(function (e) { return e.id === eBook; })) {
+      state.data.edges.push({
+        id: eBook,
+        from: nodeIds[0],
+        to: bookId,
+        report_id: report.id,
+        relation: "recorded_parsed"
+      });
+    }
+    // Link last name to prophet if not already looking like prophet
+    var eProp = "oe_" + report.id + "_prop";
+    if (!state.data.edges.some(function (e) { return e.id === eProp; })) {
+      state.data.edges.push({
+        id: eProp,
+        from: nodeIds[nodeIds.length - 1],
+        to: "prophet",
+        report_id: report.id,
+        relation: "narrated_parsed"
+      });
+    }
+    report.chainParsed = true;
+    report.chainNames = names;
+    report.chain_note =
+      (report.chain_note || "") +
+      " Chain nodes were parsed automatically from the Arabic edition text (transmission verbs). This is an educational sketch — not a specialist isnād edition. Verify every name and link on sunnah.com.";
+    report.source = "online_chain";
+    upsertBankReport(report);
+    return true;
+  }
+
+  function fetchArabicChain(report) {
+    if (!report || !report.collections || !report.collections[0]) {
+      setStatus("Select an online report with a collection number first.");
+      return;
+    }
+    var col = report.collections[0];
+    var bookKey = "bukhari";
+    var name = (col.name || "").toLowerCase();
+    if (name.indexOf("muslim") !== -1) bookKey = "muslim";
+    else if (name.indexOf("tirmidh") !== -1) bookKey = "tirmidhi";
+    else if (name.indexOf("dāw") !== -1 || name.indexOf("dawud") !== -1) bookKey = "abudawud";
+    else if (name.indexOf("nas") !== -1) bookKey = "nasai";
+    else if (name.indexOf("mājah") !== -1 || name.indexOf("majah") !== -1) bookKey = "ibnmajah";
+    var ara = ARA_EDITION[bookKey];
+    var num = col.number;
+    if (!ara || !num) {
+      setStatus("Could not map collection for Arabic fetch.");
+      return;
+    }
+    setStatus("Fetching Arabic isnād text for educational parse…");
+    var url = API_BASE + ara + "/" + num + ".json";
+    fetch(url, { mode: "cors" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (j) {
+        var h = j.hadiths && j.hadiths[0];
+        var text = h && h.text;
+        var names = parseArabicIsnad(text);
+        if (!names.length) {
+          setStatus("Could not parse narrators from Arabic text. Open sunnah.com for the full isnād.");
+          return;
+        }
+        applyParsedChain(report, names);
+        selectReport(report.id);
+        paintGraph();
+        renderSide();
+        renderRecentBank();
+        setStatus(
+          "Parsed " +
+            names.length +
+            " name segment(s) into the graph · educational sketch only · verify on sunnah.com"
+        );
+      })
+      .catch(function () {
+        setStatus("Arabic fetch failed. Use sunnah.com for the chain.");
+      });
+  }
+
+  function renderRecentBank() {
+    var el = $("ih-recent-bank");
+    if (!el) return;
+    var list = state.bank.recentOnline || [];
+    if (!list.length) {
+      el.innerHTML =
+        '<p class="ih-recent-empty">No online fetches yet. Search <code>bukhari 1</code> or a keyword to bank authentic texts on this device.</p>';
+      return;
+    }
+    var html = '<h3 class="ih-recent-title">Last online fetches · on this device</h3><div class="ih-recent-row">';
+    list.forEach(function (r) {
+      html +=
+        '<article class="ih-recent-card" data-recent="' +
+        escapeHtml(r.id) +
+        '">' +
+        "<h4>" +
+        escapeHtml(r.title) +
+        "</h4>" +
+        '<p class="ih-recent-grade">' +
+        escapeHtml(r.grade || "") +
+        (r.hasChain ? " · chain sketched" : "") +
+        "</p>" +
+        "<p>" +
+        escapeHtml((r.text_en || "").slice(0, 110)) +
+        (r.text_en && r.text_en.length > 110 ? "…" : "") +
+        "</p>" +
+        '<div class="ih-recent-actions">' +
+        '<button type="button" data-recent-open="' +
+        escapeHtml(r.id) +
+        '">Open</button>' +
+        '<button type="button" data-recent-chain="' +
+        escapeHtml(r.id) +
+        '">Fetch isnād sketch</button>' +
+        (r.verify
+          ? '<a href="' +
+            escapeHtml(r.verify) +
+            '" target="_blank" rel="noopener">sunnah.com</a>'
+          : "") +
+        "</div></article>";
+    });
+    html += "</div>";
+    html +=
+      '<p class="ih-recent-note">Fetch isnād sketch reads the free Arabic edition (hadith-api) and parses transmission verbs into graph nodes. Educational only — not a fatwa, not specialist rijāl.</p>';
+    el.innerHTML = html;
+    el.querySelectorAll("[data-recent-open]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selectReport(btn.getAttribute("data-recent-open"));
+      });
+    });
+    el.querySelectorAll("[data-recent-chain]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-recent-chain");
+        var r = reportById(id);
+        if (r) fetchArabicChain(r);
+        else setStatus("Report not in bank — open it first.");
+      });
+    });
+  }
+
   function bindControls() {
     var search = $("ih-search");
     var book = $("ih-filter-book");
@@ -1112,6 +1387,7 @@
         renderSide();
         paintGraph();
         updateSavePill();
+        renderRecentBank();
         var nBank = (state.bank.reports || []).length;
         setStatus(
           "Pack " +
