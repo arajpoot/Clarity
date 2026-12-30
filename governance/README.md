@@ -1,24 +1,20 @@
-# Craft Isnād Graph · GREEN deploy (ISNAD1)
+# Craft · Isnād Graph + Grok Lab plaque · GREEN deploy
 
-Multi-cycle sandbox sim: **GREEN**  
-Governance audit: **GOVERNANCE_AUDIT_GREEN.json**
+**Builds:** `20261230ISNAD71` · `20261230DVI-GROKLAB1`
 
-## GitHub root structure (this zip)
+## Root structure
 ```
 craft/
   index.html
   isnad/index.html
-  ISNAD_DESK_CONTRACT.md
-  assets/
-    craft-isnad-graph-v1.css
-    craft-isnad-graph-v1.js
-    data/isnad-curated-v1.json
+  institute/index.html      ← full-width Grok Lab poster on App Building Lab
+  institute/lab/index.html  ← architecture walkthrough
+  assets/craft-isnad-graph-v1.{js,css}
+  assets/data/*.json
+docs/governance/
 DEPLOY_SIMPLE.txt
-GOVERNANCE_AUDIT_GREEN.json
-SMOKE_CHECKLIST.md
-README.md
 ```
 
-Merge `craft/` into repo `craft/`. Do not place these files outside craft.
+Merge `craft/` into the live repo `craft/` only.
 
 Educational only — not a fatwa.
