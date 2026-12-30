@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD63";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD64";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD63";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD64";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -1734,6 +1734,131 @@
     return { score: score, level: level, parts: parts };
   }
 
+
+  /* ===== Phase 2 · grades fetch + curated rijāl ===== */
+  var RIJAL = null;
+  var gradeCache = {};
+
+  function loadRijal(cb) {
+    if (RIJAL) {
+      if (cb) cb(RIJAL);
+      return;
+    }
+    fetch("/craft/assets/data/isnad-rijal-curated-v1.json")
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (j) {
+        RIJAL = j;
+        if (cb) cb(RIJAL);
+      })
+      .catch(function () {
+        RIJAL = { narrators: {} };
+        if (cb) cb(RIJAL);
+      });
+  }
+
+  function matchRijalNote(label) {
+    if (!RIJAL || !RIJAL.narrators) return null;
+    var s = String(label || "").toLowerCase();
+    var best = null;
+    Object.keys(RIJAL.narrators).forEach(function (k) {
+      var n = RIJAL.narrators[k];
+      var aliases = (n.aliases || []).concat([n.label || "", k]);
+      for (var i = 0; i < aliases.length; i++) {
+        var a = String(aliases[i]).toLowerCase();
+        if (a && (s.indexOf(a) !== -1 || a.indexOf(s.slice(0, 12)) !== -1)) {
+          best = n;
+          return;
+        }
+      }
+    });
+    return best;
+  }
+
+  function editionKeyFromReport(report) {
+    if (!report || !report.collections || !report.collections[0]) return null;
+    var name = (report.collections[0].name || "").toLowerCase();
+    var num = report.collections[0].number;
+    if (!num) return null;
+    var book = "bukhari";
+    if (name.indexOf("muslim") !== -1) book = "muslim";
+    else if (name.indexOf("tirmidh") !== -1) book = "tirmidhi";
+    else if (name.indexOf("dāw") !== -1 || name.indexOf("dawud") !== -1) book = "abudawud";
+    else if (name.indexOf("nas") !== -1) book = "nasai";
+    else if (name.indexOf("mājah") !== -1 || name.indexOf("majah") !== -1) book = "ibnmajah";
+    return { book: book, num: num, eng: "eng-" + book };
+  }
+
+  function fetchApiGrades(report, done) {
+    var ek = editionKeyFromReport(report);
+    if (!ek) {
+      done(null);
+      return;
+    }
+    var cacheKey = ek.eng + ":" + ek.num;
+    if (gradeCache[cacheKey]) {
+      done(gradeCache[cacheKey]);
+      return;
+    }
+    var url = API_BASE + ek.eng + "/" + ek.num + ".json";
+    fetch(url, { mode: "cors" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("http");
+        return res.json();
+      })
+      .then(function (j) {
+        var h = j.hadiths && j.hadiths[0];
+        var grades = (h && h.grades) || [];
+        var payload = {
+          grades: grades,
+          source: "fawazahmed0/hadith-api mirror",
+          edition: ek.eng,
+          number: ek.num,
+          fetchedAt: Date.now()
+        };
+        gradeCache[cacheKey] = payload;
+        done(payload);
+      })
+      .catch(function () {
+        done(null);
+      });
+  }
+
+  function renderGradeSection(gradesPayload) {
+    var html = '<section class="ih-an-block">';
+    html += "<h3>1b · Grades from open mirror (when present)</h3>";
+    if (!gradesPayload) {
+      html +=
+        "<p>No grade array returned for this number in the open hadith-api mirror (common for some Ṣaḥīḥ entries). Rely on the collection label and <a href=\"https://sunnah.com\" target=\"_blank\" rel=\"noopener\">sunnah.com</a>.</p>";
+    } else if (!gradesPayload.grades || !gradesPayload.grades.length) {
+      html +=
+        "<p>Mirror returned an <strong>empty grades list</strong> for " +
+        escapeHtml(gradesPayload.edition) +
+        " #" +
+        escapeHtml(String(gradesPayload.number)) +
+        ". That does not mean weak — many Ṣaḥīḥ reports carry no extra grader row in this dataset.</p>";
+      html +=
+        '<p class="ih-meta">Source: ' +
+        escapeHtml(gradesPayload.source) +
+        " · educational cross-check only.</p>";
+    } else {
+      html += "<ul>";
+      gradesPayload.grades.forEach(function (g) {
+        var name = typeof g === "string" ? g : g.name || g.grade || JSON.stringify(g);
+        var by = typeof g === "object" && g.graded_by ? " · " + g.graded_by : "";
+        html += "<li>" + escapeHtml(String(name)) + escapeHtml(by) + "</li>";
+      });
+      html += "</ul>";
+      html +=
+        '<p class="ih-meta">Source: ' +
+        escapeHtml(gradesPayload.source) +
+        " · named graders when present · <strong>not a Clarity ruling</strong>.</p>";
+    }
+    html += "</section>";
+    return html;
+  }
+
   function renderAnalysis() {
     var body = $("ih-analysis-body");
     if (!body) return;
@@ -1743,6 +1868,17 @@
         '<p class="ih-analysis-empty">Select a report on the <strong>Graph</strong> tab (search, curated list, or online bank), then return here.</p>';
       return;
     }
+    body.innerHTML = '<p class="ih-analysis-empty">Building educational analysis…</p>';
+    loadRijal(function () {
+      fetchApiGrades(report, function (gradesPayload) {
+        paintAnalysisCard(report, gradesPayload);
+      });
+    });
+  }
+
+  function paintAnalysisCard(report, gradesPayload) {
+    var body = $("ih-analysis-body");
+    if (!body || !report) return;
     var struct = structuralReport(report);
     var harmKey = guessHarmonyKey(report);
     var harm = harmKey ? MATN_HARMONY[harmKey] : null;
@@ -1778,6 +1914,8 @@
     html +=
       '<p class="ih-meta">Classical / collection labels shown here are <strong>cited from sources</strong>, not issued by Clarity.</p>';
     html += "</section>";
+
+    html += renderGradeSection(gradesPayload);
 
     html += '<section class="ih-an-block">';
     html += "<h3>2 · Isnād structure (this graph)</h3>";
@@ -1843,12 +1981,27 @@
     if (pathNodes.length) {
       html += "<ul>";
       pathNodes.slice(0, 12).forEach(function (n) {
+        var rj = matchRijalNote(n.label) || matchRijalNote(n.label_ar);
+        var extra = "";
+        if (rj && rj.note) {
+          extra =
+            " — <em>" +
+            escapeHtml(rj.note) +
+            "</em>" +
+            (rj.url
+              ? ' · <a href="' +
+                escapeHtml(rj.url) +
+                '" target="_blank" rel="noopener">search</a>'
+              : "");
+        } else if (n.note) {
+          extra = " — " + escapeHtml(n.note);
+        }
         html +=
           "<li><strong>" +
           escapeHtml(n.label) +
           "</strong>" +
           (n.type ? " · " + escapeHtml(n.type) : "") +
-          (n.note ? " — " + escapeHtml(n.note) : "") +
+          extra +
           "</li>";
       });
       html += "</ul>";
