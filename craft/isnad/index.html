@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="clarity-build" content="20261229ISNAD2C" />
+  <meta name="clarity-build" content="20261229ISNAD3" />
   <title>Authentic Ḥadīth · Isnād Graph · Craft · Clarity</title>
   <meta name="description" content="Educational isnād / narrator network graph for a curated subset of well-known authentic reports. Not a fatwa desk. Verify on sunnah.com." />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/craft/assets/craft-room-footer-v1.css?v=20261118C21F3" />
   <link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261118C21F2" />
   <link rel="stylesheet" href="/craft/assets/craft-atelier-v1.css?v=20261118C21F2" />
-  <link rel="stylesheet" href="/craft/assets/craft-isnad-graph-v1.css?v=20261229ISNAD2C" />
+  <link rel="stylesheet" href="/craft/assets/craft-isnad-graph-v1.css?v=20261229ISNAD3" />
   <script>window.__CLARITY_ROOM__ = "craft";</script>
   <style>
     .ih-tutorial {
@@ -114,6 +114,13 @@
     <p class="ih-status" id="ih-status" aria-live="polite"></p>
     <p class="ih-zoom-hint">Scroll or use Zoom · drag to pan · educational graph only</p>
 
+    
+    <div class="ih-desk-tabs" role="tablist" aria-label="Isnād desk panels">
+      <button type="button" role="tab" data-ih-tab="graph" aria-selected="true">Graph</button>
+      <button type="button" role="tab" data-ih-tab="study" aria-selected="false">Study methods</button>
+      <button type="button" role="tab" data-ih-tab="tutorial" aria-selected="false">How to learn</button>
+    </div>
+
     <div class="ih-legend" aria-hidden="true">
       <span><i style="background:#c9a227"></i> Prophet ﷺ</span>
       <span><i style="background:#1e7d5e"></i> Companion</span>
@@ -122,6 +129,7 @@
       <span><i style="background:#3d2e14"></i> Book</span>
     </div>
 
+    <div id="ih-panel-graph" class="ih-panel" role="tabpanel">
     <div class="ih-layout">
       <div class="ih-canvas-wrap" id="ih-canvas-wrap" aria-label="Interactive isnād graph">
         <div class="ih-empty">Loading graph…</div>
@@ -131,8 +139,14 @@
         <p>Select a curated report or a node to inspect citations.</p>
       </aside>
     </div>
+    </div>
 
-    <section class="ih-tutorial" aria-label="How to learn with this graph">
+    <div id="ih-panel-study" class="ih-panel ih-study" role="tabpanel" hidden>
+      <h2>Isnād study steps</h2>
+      <p>Select a report to begin the educational worksheet.</p>
+    </div>
+
+    <section id="ih-panel-tutorial" class="ih-panel ih-tutorial" role="tabpanel" hidden aria-label="How to learn with this graph">
       <h2>How to learn with this graph</h2>
       <p class="ih-tut-lead">
         This desk is a quiet map — not a ruling engine. Use it to see how a well-known report
@@ -162,6 +176,6 @@
 
   <script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261118C21F2" defer></script>
   <script src="/craft/assets/craft-room-footer-v1.js?v=20261118C21F3" defer></script>
-  <script src="/craft/assets/craft-isnad-graph-v1.js?v=20261229ISNAD2C" defer></script>
+  <script src="/craft/assets/craft-isnad-graph-v1.js?v=20261229ISNAD3" defer></script>
 </body>
 </html>
