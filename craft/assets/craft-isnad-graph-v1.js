@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261229ISNAD2C";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261229ISNAD3";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261229ISNAD2C";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261229ISNAD3";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -22,7 +22,7 @@
     filterGen: "all",
     query: "",
     searchQuery: "",
-    scale: 1,
+    scale: 1.15,
     panX: 0,
     panY: 0,
     dragging: false,
@@ -605,6 +605,7 @@
     renderSide();
     paintGraph();
     updateSavePill();
+    if ($('ih-panel-study') && !$('ih-panel-study').hidden) renderStudy();
     setStatus(state.activeReport ? "Showing: " + state.activeReport.title : "");
   }
 
@@ -617,6 +618,7 @@
     renderSide();
     paintGraph();
     updateSavePill();
+    if ($('ih-panel-study') && !$('ih-panel-study').hidden) renderStudy();
   }
 
   function buildSimNodes() {
@@ -646,7 +648,7 @@
     var wrap = $("ih-canvas-wrap");
     if (!wrap || !state.data) return;
     var width = wrap.clientWidth || 640;
-    var height = 448;
+    var height = Math.max(wrap.clientHeight || 0, 420);
     var nodes = buildSimNodes();
     var nodeMap = {};
     nodes.forEach(function (n) {
@@ -767,6 +769,224 @@
     });
   }
 
+
+  var STUDY_KEY = "clarity.craft.isnad.study.v1";
+  var STUDY_STEPS = [
+    {
+      id: "ittisal",
+      title: "Ittiṣāl — continuous chain",
+      ar: "اتصال السند",
+      help: "Ask: does each narrator meet the next without a break? Check death dates and teacher–student links in classical rijāl works. This app does not settle that for you."
+    },
+    {
+      id: "adalah",
+      title: "ʿAdālah — upright character",
+      ar: "العدالة",
+      help: "Transmitters should be known for integrity (adult Muslim, sound mind, not openly sinful in a way that breaks trust). Refer to jarḥ wa taʿdīl books — not a website grade alone."
+    },
+    {
+      id: "dabt",
+      title: "Ḍabṭ — precision of memory / writing",
+      ar: "الضبط",
+      help: "Was the narrator careful and precise, or known for frequent errors? Scholars weighed this from peer testimony and comparison of reports."
+    },
+    {
+      id: "shudhudh",
+      title: "No shudhūdh — not anomalous",
+      ar: "عدم الشذوذ",
+      help: "Does this report contradict stronger, better-supported paths? Compare routes. A lone trustworthy narrator against many stronger ones may be shādhdh."
+    },
+    {
+      id: "illah",
+      title: "No ʿillah — no hidden damaging defect",
+      ar: "عدم العلة",
+      help: "Subtle defects: misattribution, inverted names, inserted commentary. Specialists gather all paths of the same matn to spot them."
+    },
+    {
+      id: "matn",
+      title: "Matn check — text vs stronger sources",
+      ar: "نقد المتن",
+      help: "Read the text against the Qur’an and well-established Sunnah. Matn criticism is secondary but real — still for qualified study, not DIY fatwa."
+    },
+    {
+      id: "primary",
+      title: "Primary source + teacher",
+      ar: "الرجوع إلى المصدر والمعلم",
+      help: "Open the sunnah.com (or print) entry for collection · number. For rulings, sit with a teacher you trust. Clarity never issues authenticity rulings."
+    }
+  ];
+
+  function loadStudy() {
+    try {
+      var raw = localStorage.getItem(STUDY_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function saveStudy(map) {
+    try {
+      localStorage.setItem(STUDY_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+  function studyIdForReport(r) {
+    return r && r.id ? r.id : "_none";
+  }
+  function renderStudy() {
+    var panel = $("ih-panel-study");
+    if (!panel) return;
+    var r = state.activeReport;
+    var map = loadStudy();
+    var rid = studyIdForReport(r);
+    var checks = map[rid] || {};
+    var html = "";
+    html += "<h2>Isnād study steps</h2>";
+    html +=
+      '<p class="ih-study-lead"><strong>Educational worksheet only.</strong> These are classical questions scholars use when examining a chain (ittiṣāl, ʿadālah, ḍabṭ, shudhūdh, ʿillah, matn). ' +
+      "Checking a box records <em>your study progress on this device</em> — it is <strong>not</strong> a grade, fatwa, or site authenticity ruling.</p>";
+    if (!r) {
+      html +=
+        "<p>Select a curated or saved report first (side list or search). Then walk each step while the graph path is visible.</p>";
+    } else {
+      html +=
+        "<p><strong>Working on:</strong> " +
+        escapeHtml(r.title) +
+        " · " +
+        escapeHtml(r.grade) +
+        "</p>";
+      if (r.verify) {
+        html +=
+          '<p><a href="' +
+          escapeHtml(r.verify) +
+          '" target="_blank" rel="noopener">Open primary entry on sunnah.com →</a></p>';
+      }
+    }
+    var done = 0;
+    STUDY_STEPS.forEach(function (s, idx) {
+      var on = !!checks[s.id];
+      if (on) done++;
+      html +=
+        '<div class="ih-study-step">' +
+        "<label>" +
+        '<input type="checkbox" data-study-step="' +
+        s.id +
+        '"' +
+        (on ? " checked" : "") +
+        (r ? "" : " disabled") +
+        " />" +
+        "<span><strong>" +
+        (idx + 1) +
+        ". " +
+        escapeHtml(s.title) +
+        '</strong><span class="ih-step-ar" lang="ar" dir="rtl">' +
+        escapeHtml(s.ar) +
+        '</span><span class="ih-step-help">' +
+        escapeHtml(s.help) +
+        "</span></span></label></div>";
+    });
+    html +=
+      '<p class="ih-study-progress">' +
+      done +
+      " / " +
+      STUDY_STEPS.length +
+      " steps noted on this device" +
+      (done === STUDY_STEPS.length && r ? " · worksheet complete — still verify with a teacher" : "") +
+      "</p>";
+    html +=
+      '<div class="ih-study-actions">' +
+      '<button type="button" class="ih-btn" id="ih-study-to-notes"' +
+      (r ? "" : " disabled") +
+      ">Save worksheet to Craft Notes</button> " +
+      '<button type="button" class="ih-btn" id="ih-study-reset"' +
+      (r ? "" : " disabled") +
+      ">Clear checks for this report</button>" +
+      "</div>";
+    panel.innerHTML = html;
+    panel.querySelectorAll("[data-study-step]").forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        if (!state.activeReport) return;
+        var m = loadStudy();
+        var id = studyIdForReport(state.activeReport);
+        m[id] = m[id] || {};
+        m[id][inp.getAttribute("data-study-step")] = !!inp.checked;
+        saveStudy(m);
+        renderStudy();
+      });
+    });
+    var toNotes = $("ih-study-to-notes");
+    if (toNotes) {
+      toNotes.addEventListener("click", function () {
+        exportStudyToNotes();
+      });
+    }
+    var rst = $("ih-study-reset");
+    if (rst) {
+      rst.addEventListener("click", function () {
+        if (!state.activeReport) return;
+        var m = loadStudy();
+        delete m[studyIdForReport(state.activeReport)];
+        saveStudy(m);
+        renderStudy();
+        setStatus("Study checks cleared for this report.");
+      });
+    }
+  }
+  function exportStudyToNotes() {
+    var r = state.activeReport;
+    if (!r) return;
+    var checks = loadStudy()[studyIdForReport(r)] || {};
+    var body = "# Isnād study worksheet\n\nReport: " + (r.title || "") + "\nGrade label in pack: " + (r.grade || "") + "\n";
+    (r.collections || []).forEach(function (c) {
+      body += c.name + " " + c.number + " — " + c.url + "\n";
+    });
+    body += "\nClassical study steps (my checklist on this device):\n";
+    STUDY_STEPS.forEach(function (s, i) {
+      body += (checks[s.id] ? "[x] " : "[ ] ") + (i + 1) + ". " + s.title + " (" + s.ar + ")\n";
+    });
+    body +=
+      "\nThis is a personal study aid — not a fatwa and not a site authenticity ruling. Verify on primary sources and with a qualified teacher.\n";
+    var note = {
+      id: "cn-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
+      title: "Isnād study · " + (r.title || "Report").slice(0, 60),
+      body: body,
+      tag: "hadith-study",
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    };
+    try {
+      var raw = localStorage.getItem(NOTES_KEY);
+      var data = raw ? JSON.parse(raw) : { notes: [] };
+      if (!Array.isArray(data.notes)) data.notes = [];
+      data.notes.unshift(note);
+      data.notes = data.notes.slice(0, 200);
+      data.selectedId = note.id;
+      localStorage.setItem(NOTES_KEY, JSON.stringify(data));
+      setStatus("Study worksheet saved to Craft Notes.");
+    } catch (e) {
+      setStatus("Could not save worksheet.");
+    }
+  }
+  function bindTabs() {
+    var tabs = d.querySelectorAll(".ih-desk-tabs [data-ih-tab]");
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var name = btn.getAttribute("data-ih-tab");
+        tabs.forEach(function (b) {
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        var graph = $("ih-panel-graph");
+        var study = $("ih-panel-study");
+        var tut = $("ih-panel-tutorial");
+        if (graph) graph.hidden = name !== "graph";
+        if (study) {
+          study.hidden = name !== "study";
+          if (name === "study") renderStudy();
+        }
+        if (tut) tut.hidden = name !== "tutorial";
+      });
+    });
+  }
+
   function bindControls() {
     var search = $("ih-search");
     var book = $("ih-filter-book");
@@ -813,7 +1033,7 @@
         state.searchQuery = "";
         state.filterBook = "all";
         state.filterGen = "all";
-        state.scale = 1;
+        state.scale = 1.15;
         state.panX = 0;
         state.panY = 0;
         if (search) search.value = "";
@@ -888,6 +1108,7 @@
           if (r.source === "online") attachOnlineToGraph(r);
         });
         bindControls();
+        bindTabs();
         renderSide();
         paintGraph();
         updateSavePill();

@@ -51,11 +51,12 @@
   background:
     radial-gradient(ellipse 70% 60% at 50% 40%, rgba(30,125,94,0.12), transparent 60%),
     rgba(6,14,12,0.92);
-  min-height: 28rem;
+  min-height: min(70vh, 42rem);
+  height: min(70vh, 42rem);
   overflow: hidden;
   touch-action: none;
 }
-.ih-canvas-wrap svg { display: block; width: 100%; height: 28rem; }
+.ih-canvas-wrap svg { display: block; width: 100%; height: 100%; min-height: min(70vh, 42rem); }
 .ih-node circle {
   stroke: rgba(201,162,39,0.55);
   stroke-width: 1.5;
@@ -218,4 +219,79 @@ html[data-theme="light"] .ih-side {
   padding: 0.4rem 0.85rem;
   text-decoration: none;
   font-size: 0.85rem;
+}
+
+.ih-desk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0.85rem;
+}
+.ih-desk-tabs button {
+  border-radius: 999px;
+  border: 1px solid rgba(201,162,39,0.35);
+  background: rgba(0,0,0,0.25);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+.ih-desk-tabs button[aria-selected="true"] {
+  background: #1e7d5e;
+  border-color: transparent;
+  color: #fff;
+}
+.ih-panel[hidden] { display: none !important; }
+.ih-study {
+  margin: 0.5rem 0 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(201,162,39,0.3);
+  background: linear-gradient(165deg, rgba(15,76,58,0.2), rgba(0,0,0,0.28));
+}
+.ih-study h2 { margin: 0 0 0.35rem; color: #e8d5a3; font-size: 1.1rem; }
+.ih-study .ih-study-lead { font-size: 0.88rem; line-height: 1.45; margin: 0 0 0.85rem; opacity: 0.95; }
+.ih-study-step {
+  border-radius: 12px;
+  border: 1px solid rgba(201,162,39,0.22);
+  background: rgba(0,0,0,0.2);
+  padding: 0.7rem 0.85rem;
+  margin: 0 0 0.5rem;
+}
+.ih-study-step label {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.ih-study-step input { margin-top: 0.25rem; accent-color: #1e7d5e; flex-shrink: 0; }
+.ih-study-step .ih-step-ar {
+  display: block;
+  font-family: Amiri, serif;
+  color: #e8d5a3;
+  font-size: 0.92rem;
+  margin: 0.15rem 0 0.25rem;
+}
+.ih-study-step .ih-step-help {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.88;
+  margin-top: 0.25rem;
+}
+.ih-study-progress {
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+  color: #e8d5a3;
+}
+.ih-study-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
+.ih-layout { min-height: min(70vh, 42rem); }
+@media (max-width: 860px) {
+  .ih-canvas-wrap, .ih-canvas-wrap svg {
+    min-height: 55vh;
+    height: 55vh;
+  }
 }
