@@ -6,16 +6,16 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD4";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD5";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD4";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD5";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
 
   var state = {
     data: null,
-    bank: { reports: [], fetchedAt: {}, recentOnline: [] },
+    bank: { reports: [], fetchedAt: {}, recentOnline: [], graphOverlay: { nodes: [], edges: [] } },
     activeReport: null,
     activeNode: null,
     filterBook: "all",
@@ -60,6 +60,9 @@
         state.bank.reports = j.reports.slice(0, 80);
         state.bank.fetchedAt = j.fetchedAt || {};
         state.bank.recentOnline = Array.isArray(j.recentOnline) ? j.recentOnline.slice(0, 5) : [];
+        state.bank.graphOverlay = j.graphOverlay && Array.isArray(j.graphOverlay.nodes)
+          ? { nodes: j.graphOverlay.nodes.slice(0, 120), edges: (j.graphOverlay.edges || []).slice(0, 200) }
+          : { nodes: [], edges: [] };
       }
     } catch (e) {
       state.bank = { reports: [], fetchedAt: {} };
@@ -74,6 +77,10 @@
           reports: state.bank.reports.slice(0, 80),
           fetchedAt: state.bank.fetchedAt,
           recentOnline: (state.bank.recentOnline || []).slice(0, 5),
+          graphOverlay: {
+            nodes: (state.bank.graphOverlay && state.bank.graphOverlay.nodes) || [],
+            edges: (state.bank.graphOverlay && state.bank.graphOverlay.edges) || []
+          },
           updatedAt: Date.now()
         })
       );
@@ -556,7 +563,9 @@
         '<div class="ih-side-actions">' +
         '<button type="button" id="ih-save-note" class="ih-btn">Save to Craft Notes</button> ' +
         '<button type="button" id="ih-fetch-chain" class="ih-btn">Fetch isnād sketch</button> ' +
+        '<button type="button" id="ih-pin-chain" class="ih-btn">Pin chain to graph bank</button> ' +
         '<a id="ih-notes-link" class="ih-btn ih-btn-link" href="/craft/notes/" hidden>Open Notes →</a>' +
+        '<span id="ih-pin-status" class="ih-meta"></span>' +
         "</div>";
       if (r.source === "online" || r.source === "online_chain") {
         html +=
@@ -613,6 +622,12 @@
     if (fc) {
       fc.addEventListener("click", function () {
         if (state.activeReport) fetchArabicChain(state.activeReport);
+      });
+    }
+    var pinBtn = $("ih-pin-chain");
+    if (pinBtn) {
+      pinBtn.addEventListener("click", function () {
+        pinActiveChainToBank();
       });
     }
   }
@@ -751,9 +766,18 @@
         b = nodeMap[e.to];
       if (!a || !b) return;
       var active = state.activeReport && e.report_id === state.activeReport.id;
+      var hit =
+        state.highlightEdgeId && state.highlightEdgeId === e.id
+          ? " is-hit"
+          : "";
       svg +=
         '<line class="ih-edge' +
         (active ? " is-active" : "") +
+        hit +
+        '" data-edge="' +
+        e.id +
+        '" data-report="' +
+        (e.report_id || "") +
         '" x1="' +
         a.x +
         '" y1="' +
@@ -762,7 +786,7 @@
         b.x +
         '" y2="' +
         b.y +
-        '" />';
+        '" stroke-width="6" />';
     });
     nodes.forEach(function (n) {
       if (!n.visible) return;
@@ -793,10 +817,108 @@
     svg += "</svg>";
     wrap.innerHTML = svg;
     wrap.querySelectorAll("[data-node]").forEach(function (g) {
-      g.addEventListener("click", function () {
+      g.addEventListener("click", function (ev) {
+        ev.stopPropagation();
         selectNode(g.getAttribute("data-node"));
+        hideEdgePopup();
       });
     });
+    wrap.querySelectorAll("[data-edge]").forEach(function (ln) {
+      ln.style.cursor = "pointer";
+      ln.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var eid = ln.getAttribute("data-edge");
+        var rid = ln.getAttribute("data-report");
+        state.highlightEdgeId = eid;
+        if (rid) {
+          state.activeReport = reportById(rid);
+          state.activeNode = null;
+          renderSide();
+          updateSavePill();
+        }
+        paintGraph();
+        showEdgePopup(eid, rid, ev);
+      });
+    });
+  }
+
+  function hideEdgePopup() {
+    var p = $("ih-edge-popup");
+    if (p) p.hidden = true;
+    state.highlightEdgeId = null;
+  }
+
+  function showEdgePopup(edgeId, reportId, ev) {
+    var p = $("ih-edge-popup");
+    if (!p) return;
+    var r = reportById(reportId);
+    var edge = null;
+    (state.data.edges || []).forEach(function (e) {
+      if (e.id === edgeId) edge = e;
+    });
+    var fromN = null, toN = null;
+    if (edge) {
+      (state.data.nodes || []).forEach(function (n) {
+        if (n.id === edge.from) fromN = n;
+        if (n.id === edge.to) toN = n;
+      });
+    }
+    var html = "";
+    if (fromN && toN) {
+      html +=
+        '<p class="ih-pop-link"><strong>' +
+        escapeHtml(fromN.label) +
+        "</strong> → <strong>" +
+        escapeHtml(toN.label) +
+        "</strong></p>";
+      html +=
+        '<p class="ih-pop-meta">' +
+        escapeHtml(edge.relation || "link") +
+        "</p>";
+    }
+    if (r) {
+      html += "<h4>" + escapeHtml(r.title) + "</h4>";
+      html += "<p>" + escapeHtml((r.text_en || "").slice(0, 280)) + ((r.text_en || "").length > 280 ? "…" : "") + "</p>";
+      html += '<p class="ih-pop-meta">' + escapeHtml(r.grade || "") + "</p>";
+      if (r.verify) {
+        html +=
+          '<p><a href="' +
+          escapeHtml(r.verify) +
+          '" target="_blank" rel="noopener">Open on sunnah.com →</a></p>';
+      }
+      html +=
+        '<div class="ih-pop-actions">' +
+        '<button type="button" id="ih-pop-focus">Focus path</button> ' +
+        '<button type="button" id="ih-pop-pin">Pin chain to graph bank</button> ' +
+        '<button type="button" id="ih-pop-close">Close</button>' +
+        "</div>";
+    } else {
+      html += "<p>No report text for this link.</p>";
+      html += '<button type="button" id="ih-pop-close">Close</button>';
+    }
+    p.innerHTML = html;
+    p.hidden = false;
+    // position near click if possible
+    try {
+      var rect = ($("ih-canvas-wrap") || d.body).getBoundingClientRect();
+      var x = (ev && ev.clientX ? ev.clientX : rect.left + 40) - rect.left;
+      var y = (ev && ev.clientY ? ev.clientY : rect.top + 40) - rect.top;
+      p.style.left = Math.max(8, Math.min(x, rect.width - 220)) + "px";
+      p.style.top = Math.max(8, Math.min(y, rect.height - 120)) + "px";
+    } catch (err) {}
+    var c = $("ih-pop-close");
+    if (c) c.addEventListener("click", hideEdgePopup);
+    var f = $("ih-pop-focus");
+    if (f)
+      f.addEventListener("click", function () {
+        if (reportId) selectReport(reportId);
+        hideEdgePopup();
+      });
+    var pin = $("ih-pop-pin");
+    if (pin)
+      pin.addEventListener("click", function () {
+        pinActiveChainToBank();
+      });
   }
 
 
@@ -1262,6 +1384,54 @@
     });
   }
 
+
+  function mergeOverlayIntoData() {
+    if (!state.data) return;
+    var ov = state.bank.graphOverlay || { nodes: [], edges: [] };
+    (ov.nodes || []).forEach(function (n) {
+      if (!state.data.nodes.some(function (x) { return x.id === n.id; })) {
+        state.data.nodes.push(n);
+      }
+    });
+    (ov.edges || []).forEach(function (e) {
+      if (!state.data.edges.some(function (x) { return x.id === e.id; })) {
+        state.data.edges.push(e);
+      }
+    });
+  }
+
+  function pinActiveChainToBank() {
+    if (!state.activeReport || !state.data) {
+      setStatus("Select a report with a chain first.");
+      return;
+    }
+    var rid = state.activeReport.id;
+    var nodeIds = nodeIdsForReport(rid);
+    var nodes = state.data.nodes.filter(function (n) { return nodeIds[n.id]; });
+    var edges = state.data.edges.filter(function (e) { return e.report_id === rid; });
+    if (!edges.length) {
+      setStatus("No chain edges yet — use Fetch isnād sketch first.");
+      return;
+    }
+    state.bank.graphOverlay = state.bank.graphOverlay || { nodes: [], edges: [] };
+    nodes.forEach(function (n) {
+      if (!state.bank.graphOverlay.nodes.some(function (x) { return x.id === n.id; })) {
+        state.bank.graphOverlay.nodes.push(n);
+      }
+    });
+    edges.forEach(function (e) {
+      if (!state.bank.graphOverlay.edges.some(function (x) { return x.id === e.id; })) {
+        state.bank.graphOverlay.edges.push(e);
+      }
+    });
+    // keep report in bank
+    upsertBankReport(state.activeReport);
+    saveBank();
+    setStatus("Chain pinned to on-device graph bank · shows with curated paths after refresh.");
+    var pin = $("ih-pin-status");
+    if (pin) pin.textContent = "Pinned ✓";
+  }
+
   function bindControls() {
     var search = $("ih-search");
     var book = $("ih-filter-book");
@@ -1378,10 +1548,12 @@
       .then(function (data) {
         if (!data || !data.nodes || !data.edges || !data.reports) throw new Error("Invalid pack");
         state.data = data;
+        mergeOverlayIntoData();
         // re-attach bank online reports to graph
         (state.bank.reports || []).forEach(function (r) {
-          if (r.source === "online") attachOnlineToGraph(r);
+          if (r.source === "online" || r.source === "online_chain") attachOnlineToGraph(r);
         });
+        mergeOverlayIntoData();
         bindControls();
         bindTabs();
         renderSide();
