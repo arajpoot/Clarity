@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD68";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD69";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD68";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD69";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -2526,6 +2526,370 @@
     return html;
   }
 
+
+  /* ===== Three-layer Analysis enrichment + rijāl bios ===== */
+  var QURAN_VERSE_CACHE = {};
+  var HARMONY_VERSES = {
+    mother: [
+      { key: "17:23", surah: 17, ayah: 23, note: "Kindness and humility toward parents." },
+      { key: "17:24", surah: 17, ayah: 24, note: "Wing of humility from mercy." },
+      { key: "31:14", surah: 31, ayah: 14, note: "Mother carried in hardship upon hardship." },
+      { key: "46:15", surah: 46, ayah: 15, note: "We have enjoined on man kindness to parents." }
+    ],
+    intention: [
+      { key: "98:5", surah: 98, ayah: 5, note: "Worship with sincerity." },
+      { key: "6:162", surah: 6, ayah: 162, note: "Prayer and sacrifice for Allah." },
+      { key: "4:146", surah: 4, ayah: 146, note: "Sincerity with Allah." }
+    ],
+    brother: [
+      { key: "49:10", surah: 49, ayah: 10, note: "Believers are brothers." },
+      { key: "59:9", surah: 59, ayah: 9, note: "Preferring others over themselves." },
+      { key: "3:103", surah: 3, ayah: 103, note: "Hold firmly to the rope of Allah together." }
+    ],
+    speech: [
+      { key: "17:53", surah: 17, ayah: 53, note: "Say that which is best." },
+      { key: "4:148", surah: 4, ayah: 148, note: "Allah does not like public evil talk except by one wronged." },
+      { key: "33:70", surah: 33, ayah: 70, note: "Speak words straight to the point." }
+    ],
+    mercy: [
+      { key: "21:107", surah: 21, ayah: 107, note: "Mercy to the worlds." },
+      { key: "7:156", surah: 7, ayah: 156, note: "My mercy encompasses all things." },
+      { key: "6:12", surah: 6, ayah: 12, note: "He has prescribed mercy upon Himself." }
+    ],
+    pillars: [
+      { key: "2:43", surah: 2, ayah: 43, note: "Establish prayer and give zakāh." },
+      { key: "3:97", surah: 3, ayah: 97, note: "Ḥajj to the House." },
+      { key: "2:183", surah: 2, ayah: 183, note: "Fasting prescribed as for those before you." }
+    ],
+    sincerity: [
+      { key: "98:5", surah: 98, ayah: 5, note: "Pure religion for Allah." },
+      { key: "39:2", surah: 39, ayah: 2, note: "Worship Allah, sincere to Him in religion." }
+    ],
+    strength: [
+      { key: "8:60", surah: 8, ayah: 60, note: "Prepare strength as you are able." },
+      { key: "2:286", surah: 2, ayah: 286, note: "Allah does not burden a soul beyond its capacity." }
+    ]
+  };
+
+  function fetchQuranAyah(surah, ayah, done) {
+    var key = surah + ":" + ayah;
+    if (QURAN_VERSE_CACHE[key]) {
+      done(QURAN_VERSE_CACHE[key]);
+      return;
+    }
+    // fawazahmed0 quran-api style CDN
+    var url =
+      "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/eng-sahih-international/" +
+      surah +
+      "/" +
+      ayah +
+      ".json";
+    var urlAr =
+      "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranuthmanihaf/" +
+      surah +
+      "/" +
+      ayah +
+      ".json";
+    var out = { key: key, surah: surah, ayah: ayah, text_en: "", text_ar: "" };
+    var left = 2;
+    function fin() {
+      left -= 1;
+      if (left <= 0) {
+        QURAN_VERSE_CACHE[key] = out;
+        done(out);
+      }
+    }
+    fetch(url, { mode: "cors" })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (j) {
+        if (j && j.text) out.text_en = j.text;
+        else if (j && j.verse && j.verse.text) out.text_en = j.verse.text;
+        fin();
+      })
+      .catch(function () {
+        fin();
+      });
+    fetch(urlAr, { mode: "cors" })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (j) {
+        if (j && j.text) out.text_ar = j.text;
+        else if (j && j.verse && j.verse.text) out.text_ar = j.verse.text;
+        fin();
+      })
+      .catch(function () {
+        fin();
+      });
+  }
+
+  function continuityAssessment(struct, pg) {
+    var flags = [];
+    var label = "Insufficient path data";
+    if (!struct.edgeCount) {
+      flags.push("No edges on desk graph for this report.");
+      return { label: label, flags: flags, classicalHint: "Cannot speak of ittiṣāl without a visible path." };
+    }
+    if (struct.hasProphet && struct.edgeCount >= 1) {
+      label = "Connected path present (desk data)";
+    }
+    if (struct.gaps.length) {
+      label = "Path with structural flags";
+      flags = flags.concat(struct.gaps);
+    }
+    if (!struct.hasProphet) flags.push("Prophet ﷺ endpoint not linked on this path.");
+    if (!struct.hasBook) flags.push("Book node not linked on this path.");
+    return {
+      label: label,
+      flags: flags,
+      classicalHint:
+        "Heuristic continuity only. Classical muttaṣil / munqaṭiʿ / mursal rulings require specialist isnād criticism — not this desk."
+    };
+  }
+
+  function breadthClassDesk(report, pg, corr) {
+    // Honest desk-coverage class — NOT classical frequency taxonomy without source
+    var routes = (pg && pg.edges && pg.edges.length) || 0;
+    var neighbours = (corr && corr.count) || 0;
+    var pack = "desk graph + on-device bank";
+    if (routes === 0 && neighbours === 0) {
+      return {
+        code: "insufficient",
+        label: "Insufficient data for frequency class",
+        detail: "No routes on graph and no themed neighbours in bank.",
+        pack: pack
+      };
+    }
+    if (routes <= 2 && neighbours <= 1) {
+      return {
+        code: "sparse",
+        label: "Sparse coverage in available desk data",
+        detail:
+          "Few edges / neighbours visible here. Classical terms (gharīb / ʿazīz / mashhūr / mutawātir) are NOT assigned from this count.",
+        pack: pack
+      };
+    }
+    if (neighbours >= 3 || routes >= 5) {
+      return {
+        code: "several",
+        label: "Several related items in desk data",
+        detail:
+          "Multiple themed or path items on this desk. Still not a classical mutawātir ruling.",
+        pack: pack
+      };
+    }
+    return {
+      code: "partial",
+      label: "Partial coverage in available desk data",
+      detail: "Some path/neighbour data present. Insufficient for classical frequency taxonomy.",
+      pack: pack
+    };
+  }
+
+  function renderLayer1Isnad(report, struct, pg, corr) {
+    var cont = continuityAssessment(struct, pg);
+    var br = breadthClassDesk(report, pg, corr);
+    var html = '<section class="ih-an-block ih-layer1">';
+    html += "<h3>Layer 1 · Deepened isnād structure</h3>";
+    html +=
+      '<p class="edu-stamp">Educational / structural observations only — not classical rulings of ittiṣāl, irsāl, or inqiṭāʿ.</p>';
+    html +=
+      "<p><strong>Continuity (heuristic):</strong> " +
+      escapeHtml(cont.label) +
+      "</p>";
+    html +=
+      "<p>Edges: <strong>" +
+      struct.edgeCount +
+      "</strong> · Nodes: <strong>" +
+      struct.nodeCount +
+      "</strong> · Prophet linked: " +
+      (struct.hasProphet ? "yes" : "no") +
+      " · Book linked: " +
+      (struct.hasBook ? "yes" : "no") +
+      "</p>";
+    if (cont.flags.length) {
+      html += "<ul>";
+      cont.flags.forEach(function (f) {
+        html += "<li>" + escapeHtml(f) + "</li>";
+      });
+      html += "</ul>";
+    }
+    html += '<p class="ih-meta">' + escapeHtml(cont.classicalHint) + "</p>";
+
+    html +=
+      "<p><strong>Transmission breadth (desk data only):</strong> " +
+      escapeHtml(br.label) +
+      "</p>";
+    html += '<p class="ih-meta">' + escapeHtml(br.detail) + " · Provenance: " + escapeHtml(br.pack) + "</p>";
+
+    if (pg.pivot) {
+      html +=
+        "<p><strong>Pivot / madār candidate (computational):</strong> " +
+        escapeHtml(pg.pivot.label) +
+        " · local degree " +
+        pg.pivotDegree +
+        "</p>";
+      html +=
+        '<p class="ih-meta">Highest non-Prophet degree on <em>this path only</em> — not a classical madār ruling.</p>';
+    } else {
+      html +=
+        '<p class="ih-meta">No pivot candidate (empty or single-link path) — insufficient data.</p>';
+    }
+    html +=
+      '<p class="ih-meta">Provenance: desk graph pack · optional fawazahmed0 mirror grades · curated rijāl chips. dorar.net is link-only.</p>';
+    html += "</section>";
+    return html;
+  }
+
+  function renderLayer3Viz(report, pg) {
+    var html = '<section class="ih-an-block ih-layer3">';
+    html += "<h3>Layer 3 · Path-strength visualisation</h3>";
+    html +=
+      '<p class="edu-stamp">Thicker lines ≈ higher local connectivity in the desk’s graph data. Teal = computational pivot candidate. Educational only.</p>';
+    html += renderPathVizSvg(report, pg);
+    html += enhancePathVizColors(pg);
+    // mini sankey-style ordered flow using same coords metaphor
+    var ordered = orderPathNodes(pg);
+    if (ordered.length > 1) {
+      html += '<div class="ih-sankey-flow" aria-label="Ordered transmission flow">';
+      ordered.forEach(function (n, i) {
+        var isPivot = pg.pivot && pg.pivot.id === n.id;
+        html +=
+          '<span class="ih-sk-node' +
+          (isPivot ? " is-pivot" : "") +
+          (n.type === "prophet" ? " is-prophet" : "") +
+          '">' +
+          escapeHtml((n.label || "").slice(0, 18)) +
+          "</span>";
+        if (i < ordered.length - 1) html += '<span class="ih-sk-arrow" aria-hidden="true">→</span>';
+      });
+      html += "</div>";
+    }
+    html += "</section>";
+    return html;
+  }
+
+  function renderRijalBios(pathNodes) {
+    var html = '<section class="ih-an-block ih-rijal-bios">';
+    html += "<h3>Rijāl spotlight · short biographies</h3>";
+    html +=
+      '<p class="edu-stamp">Curated study notes only — not a full ṭabaqāt encyclopaedia. Jarḥ wa taʿdīl requires classical manuals and a teacher.</p>';
+    if (!pathNodes || !pathNodes.length) {
+      html +=
+        "<p>No path narrators on the graph yet. Select a curated path or fetch an isnād sketch on Graph, then return.</p></section>";
+      return html;
+    }
+    var shown = 0;
+    pathNodes.slice(0, 10).forEach(function (n) {
+      var rj = matchRijalNote(n.label) || matchRijalNote(n.label_ar);
+      var bio = (rj && (rj.bio || rj.note)) || n.note || "";
+      if (!bio && !n.label) return;
+      shown += 1;
+      html += '<article class="ih-bio-card">';
+      html += "<h4>" + escapeHtml(n.label || (rj && rj.label) || "Narrator") + "</h4>";
+      if (n.type || (rj && rj.type))
+        html += '<p class="ih-bio-type">' + escapeHtml(n.type || rj.type) + "</p>";
+      if (rj && rj.death_ah)
+        html += '<p class="ih-bio-year">~' + rj.death_ah + " AH (curated chip)</p>";
+      if (bio) html += "<p>" + escapeHtml(bio) + "</p>";
+      else
+        html +=
+          '<p class="ih-meta">Sparse bio on this desk — open sunnah.com search for this name.</p>';
+      if (rj && rj.url)
+        html +=
+          '<p><a href="' +
+          escapeHtml(rj.url) +
+          '" target="_blank" rel="noopener">Search related reports →</a></p>';
+      html += "</article>";
+    });
+    if (!shown)
+      html += "<p>Insufficient curated biography data for names on this path.</p>";
+    html += "</section>";
+    return html;
+  }
+
+  function renderLayer2Harmony(report, harm, versePayloads) {
+    var html = '<section class="ih-an-block ih-layer2">';
+    html += "<h3>Layer 2 · Matn–Qurʾān harmony</h3>";
+    html +=
+      '<p class="edu-stamp">Study aid for thematic proximity only. Not tafsīr, not a ruling, and not a claim that the ḥadīth is explained by or limited to these verses.</p>';
+    if (!harm) {
+      html +=
+        "<p>No curated theme map for this matn yet — insufficient data for a verse pairing on this desk.</p>";
+      html +=
+        '<p class="ih-meta">Open <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a> and study with a teacher.</p>';
+      html += "</section>";
+      return html;
+    }
+    html += "<p>Theme: <strong>" + escapeHtml(harm.label) + "</strong></p>";
+    var list = HARMONY_VERSES[guessHarmonyKey(report)] || [];
+    if (!list.length && harm.ayat) {
+      // fallback to link-only from old MATN_HARMONY
+      html += "<ul>";
+      harm.ayat.forEach(function (a) {
+        html +=
+          '<li><a href="' +
+          escapeHtml(a.url) +
+          '" target="_blank" rel="noopener">' +
+          escapeHtml(a.ref) +
+          "</a> — " +
+          escapeHtml(a.note) +
+          "</li>";
+      });
+      html += "</ul>";
+    } else {
+      html += '<div class="ih-verse-cards">';
+      list.slice(0, 5).forEach(function (v, i) {
+        var payload = (versePayloads && versePayloads[v.key]) || {};
+        html += '<article class="ih-verse-card">';
+        html +=
+          "<h4><a href=\"https://quran.com/" +
+          v.surah +
+          "/" +
+          v.ayah +
+          '" target="_blank" rel="noopener">Qurʾān ' +
+          escapeHtml(v.key) +
+          "</a></h4>";
+        if (payload.text_ar)
+          html +=
+            '<p class="ih-ar" lang="ar" dir="rtl">' + escapeHtml(payload.text_ar) + "</p>";
+        if (payload.text_en) html += "<p>" + escapeHtml(payload.text_en) + "</p>";
+        if (!payload.text_en && !payload.text_ar)
+          html +=
+            '<p class="ih-meta">Verse text not loaded yet — use the quran.com link.</p>';
+        html += '<p class="ih-meta">' + escapeHtml(v.note) + "</p>";
+        html += "</article>";
+      });
+      html += "</div>";
+    }
+    html +=
+      "<p><strong>Study note:</strong> " +
+      escapeHtml(harm.sunnah || "") +
+      " Read these āyāt as mutual reinforcement or qualification prompts alongside the matn — always under a living teacher. Hierarchy remains: Qurʾān and the established Sunnah guide understanding; this panel does not issue tafsīr.</p>";
+    html += "</section>";
+    return html;
+  }
+
+  function coverageChip(report, struct, br, harm) {
+    var bits = [];
+    if (report && report.grade) bits.push("grade label");
+    if (struct.edgeCount) bits.push("desk path");
+    if (harm) bits.push("theme map");
+    if (report && report.text_ar) bits.push("Arabic matn");
+    var level = bits.length >= 3 ? "Stronger desk coverage" : bits.length ? "Partial desk coverage" : "Sparse desk coverage";
+    return (
+      '<div class="ih-coverage-chip" role="status"><strong>' +
+      escapeHtml(level) +
+      "</strong> · " +
+      escapeHtml(bits.join(" · ") || "insufficient data") +
+      " · " +
+      escapeHtml(br.label) +
+      "</div>"
+    );
+  }
+
   function renderAnalysis() {
     var body = $("ih-analysis-body");
     if (!body) return;
@@ -2541,6 +2905,30 @@
         fetchApiGrades(rep, function (gradesPayload) {
           paintAnalysisCard(rep, gradesPayload);
         });
+      });
+    });
+  }
+
+
+  function fillLayer2Harmony(report) {
+    var slot = $("ih-layer2-slot");
+    if (!slot) return;
+    var k = guessHarmonyKey(report);
+    var harm = k && MATN_HARMONY[k] ? MATN_HARMONY[k] : null;
+    var list = (k && HARMONY_VERSES[k]) || [];
+    if (!list.length) {
+      slot.innerHTML = renderLayer2Harmony(report, harm, {});
+      return;
+    }
+    var payloads = {};
+    var left = list.length;
+    list.forEach(function (v) {
+      fetchQuranAyah(v.surah, v.ayah, function (p) {
+        payloads[v.key] = p;
+        left -= 1;
+        if (left <= 0) {
+          slot.innerHTML = renderLayer2Harmony(report, harm, payloads);
+        }
       });
     });
   }
@@ -2627,6 +3015,30 @@
     html += "</section>";
 
     html += renderGradeSection(gradesPayload);
+    var pgL = pathGraphForReport(report);
+    var corrL = packCorroboration(report);
+    var harmL = (function () {
+      var k = guessHarmonyKey(report);
+      return k && MATN_HARMONY[k] ? MATN_HARMONY[k] : null;
+    })();
+    var brL = breadthClassDesk(report, pgL, corrL);
+    html += coverageChip(report, structuralReport(report), brL, harmL);
+    html += renderLayer1Isnad(report, structuralReport(report), pgL, corrL);
+    html += renderRijalBios(
+      (function () {
+        var idset = {};
+        (pgL.edges || []).forEach(function (e) {
+          idset[e.from] = true;
+          idset[e.to] = true;
+        });
+        return (state.data && state.data.nodes ? state.data.nodes : []).filter(function (n) {
+          return idset[n.id] && n.type !== "book";
+        });
+      })()
+    );
+    html += renderLayer3Viz(report, pgL);
+    html += '<div id="ih-layer2-slot" class="ih-layer2-slot"><p class="ih-analysis-empty">Loading Matn–Qurʾān harmony…</p></div>';
+
 
     html += '<section class="ih-an-block">';
     html += "<h3>2 · Isnād structure (this graph)</h3>";
@@ -2810,6 +3222,7 @@
       "</div>";
 
     body.innerHTML = html;
+    fillLayer2Harmony(report);
 
     body.querySelectorAll("[data-sim-id]").forEach(function (btn) {
       btn.addEventListener("click", function () {
