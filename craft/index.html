@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="clarity-build" content="C21F3CASTLE1" />
+  <meta name="clarity-build" content="C21F3CASTLE2" />
   <title>Craft Atelier · Clarity</title>
   <meta name="description" content="Self-contained Craft room — Isnād Graph at the heart, Meme, Tajweed, Calligraphy, Quiz, Notes, DVI. Educational only — not a fatwa." />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/craft/assets/craft-atelier-v1.css?v=20261118C21F2" />
   <link rel="stylesheet" href="/craft/assets/craft-write-to-clarity-v1.css?v=20261118C21F2" />
   <link rel="stylesheet" href="/craft/assets/craft-atelier-polish-v1.css?v=20261118C21F2" />
-  <link rel="stylesheet" href="/craft/assets/craft-landing-castle-v1.css?v=20261229CASTLE1" />
+  <link rel="stylesheet" href="/craft/assets/craft-landing-castle-v1.css?v=20261229CASTLE2" />
   <link rel="stylesheet" href="/companion/assets/companion-nuros-tokens-v1.css?v=20261127GH"/>
   <script>window.__CLARITY_ROOM__ = "craft";</script>
 </head>
@@ -29,13 +29,6 @@
       <p class="edu-stamp">Educational only — not a fatwa. Verify primary texts. On-device where possible.</p>
     </div>
   </header>
-
-  <aside class="companion-calling" aria-label="Bridge links">
-    <span class="calling-label">Bridge links</span>
-    <a href="/companion/?tab=action">Companion Action</a>
-    <a href="/companion/?tab=reality">Companion Meme</a>
-    <a href="/" class="calling-home">Home</a>
-  </aside>
 
   <main class="craft-atelier-main" id="craft-main">
     <section class="craft-how" aria-label="How the atelier works">
@@ -66,7 +59,6 @@
     </div>
 
     <div class="craft-sym-grid" role="list">
-      <!-- Center keep -->
       <a class="craft-tower craft-tower-keep" href="/craft/isnad/?v=20261229ISNAD1" role="listitem">
         <span class="t-ico" aria-hidden="true">📜</span>
         <h3>Authentic Ḥadīth · Isnād Graph</h3>
@@ -83,7 +75,6 @@
           <li>Search · filter · zoom · pan</li>
         </ul>
         <span class="t-enter">Enter Isnād Graph →</span>
-        <p class="keep-stamp">Educational visualisation only — not a fatwa desk · not a site authenticity ruling</p>
       </a>
 
       <a class="craft-tower craft-tower-meme" href="/craft/meme/?v=20261118C21F2" role="listitem">
@@ -212,28 +203,51 @@
     </div>
   </section>
 
+  <!-- Write to Clarity: shell matches craft-write-to-clarity-v1.js (Companion About parity) -->
   <section class="craft-write-clarity" id="craft-write-clarity" data-clarity-owned="craft-write-v1">
-    <div class="cwc-inner">
-      <h2>Write to Clarity</h2>
-      <p>Craft room · suggestions · questions · gentle reports · <strong>not a fatwa desk</strong></p>
-      <div class="cwc-types" role="group" aria-label="Note type">
-        <button type="button" data-cwc-type="suggestion">Suggestion</button>
-        <button type="button" data-cwc-type="question">Question</button>
-        <button type="button" data-cwc-type="bug">Bug / glitch</button>
-        <button type="button" data-cwc-type="barakah">Barakah note</button>
+    <div class="cwc-card">
+      <header class="cwc-head">
+        <div>
+          <h2 class="cwc-title">Write to Clarity</h2>
+          <p class="cwc-sub">Craft room · suggestions · questions · gentle reports · <strong>not a fatwa desk</strong></p>
+        </div>
+        <button type="button" class="cwc-toggle" aria-expanded="false" aria-controls="cwc-body">Open</button>
+      </header>
+      <div id="cwc-body" class="cwc-body" hidden>
+        <p class="cwc-stamp">Educational only — not a fatwa · not legal advice · verify with a teacher you trust</p>
+        <div class="cwc-chips" role="group" aria-label="Message type">
+          <button type="button" class="cwc-chip active" data-cwc-type="suggestion">Suggestion</button>
+          <button type="button" class="cwc-chip" data-cwc-type="question">Question</button>
+          <button type="button" class="cwc-chip" data-cwc-type="bug">Bug / glitch</button>
+          <button type="button" class="cwc-chip" data-cwc-type="barakah">Barakah note</button>
+        </div>
+        <label class="cwc-label" for="cwc-input">Your note</label>
+        <textarea id="cwc-input" class="cwc-input" rows="4" maxlength="2000" placeholder="Write briefly — bench feedback, a missing plaque idea, or a question about Craft (not a personal ruling)."></textarea>
+        <div class="cwc-meta"><span id="cwc-count">0 / 2000</span></div>
+        <div class="cwc-actions">
+          <button type="button" class="cwc-send" id="cwc-send">Send to Clarity</button>
+          <button type="button" class="cwc-copy" id="cwc-copy">Copy</button>
+          <button type="button" class="cwc-mail" id="cwc-mail">Mail app</button>
+        </div>
+        <p class="cwc-status" id="cwc-status" role="status" aria-live="polite"></p>
       </div>
-      <label for="cwc-input">Your note</label>
-      <textarea id="cwc-input" maxlength="2000" rows="4" placeholder="Write gently…"></textarea>
-      <p id="cwc-count">0 / 2000</p>
-      <div class="cwc-actions">
-        <button type="button" id="cwc-send">Send to Clarity</button>
-        <button type="button" id="cwc-copy">Copy</button>
-        <button type="button" id="cwc-mail">Mail app</button>
-      </div>
-      <p id="cwc-status" class="cwc-status" aria-live="polite"></p>
-      <p class="cwc-stamp">Educational only — not a fatwa · not legal advice · verify with a teacher you trust</p>
     </div>
   </section>
+
+  <p class="craft-foot-disclaimer" role="note">
+    <strong>Shared disclaimer.</strong>
+    Educational visualisation and tools only — not a fatwa desk, not a site-issued authenticity ruling, not legal advice.
+    Verify every report on linked primary sources (prefer sunnah.com · quran.com) and with a qualified local teacher.
+    Private data stays on this device unless you export it.
+  </p>
+
+  <aside class="companion-calling craft-bridge-bottom" aria-label="Bridge links">
+    <span class="calling-label">Bridge</span>
+    <a href="/companion/?tab=action">Companion Action</a>
+    <a href="/companion/?tab=reality">Companion Meme</a>
+    <a href="/companion/?tab=about">Companion About</a>
+    <a href="/" class="calling-home">Port · Home</a>
+  </aside>
 
   <footer class="craft-footer clarity-app-footer clarity-app-footer--niyyah" data-clarity-footer="niyyah-v1">
     <p>Five rooms · Craft atelier · educational only · not a fatwa</p>
