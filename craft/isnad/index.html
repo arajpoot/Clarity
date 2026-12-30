@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="clarity-build" content="20261229ISNAD2" />
+  <meta name="clarity-build" content="20261229ISNAD2B" />
   <title>Authentic Ḥadīth · Isnād Graph · Craft · Clarity</title>
   <meta name="description" content="Educational isnād / narrator network graph for a curated subset of well-known authentic reports. Not a fatwa desk. Verify on sunnah.com." />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/craft/assets/craft-room-footer-v1.css?v=20261118C21F3" />
   <link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261118C21F2" />
   <link rel="stylesheet" href="/craft/assets/craft-atelier-v1.css?v=20261118C21F2" />
-  <link rel="stylesheet" href="/craft/assets/craft-isnad-graph-v1.css?v=20261229ISNAD2" />
+  <link rel="stylesheet" href="/craft/assets/craft-isnad-graph-v1.css?v=20261229ISNAD2B" />
   <script>window.__CLARITY_ROOM__ = "craft";</script>
   <style>
     .ih-tutorial {
@@ -81,8 +81,11 @@
     </div>
 
     <div class="ih-toolbar" role="search">
+      <div class="ih-search-row">
       <label class="visually-hidden" for="ih-search">Search narrators</label>
-      <input id="ih-search" type="search" placeholder="Search narrator or keyword" autocomplete="off" />
+      <input id="ih-search" type="search" placeholder="Keyword or bukhari 1 · muslim 55" autocomplete="off" />
+      <button type="button" id="ih-search-go">Search</button>
+      </div>
       <label class="visually-hidden" for="ih-filter-book">Filter by book</label>
       <select id="ih-filter-book" aria-label="Filter by book">
         <option value="all">All books</option>
@@ -105,6 +108,7 @@
       <button type="button" id="ih-reset">Reset view</button>
     </div>
 
+    <div id="ih-search-hits" aria-live="polite"></div>
     <p class="ih-status" id="ih-status" aria-live="polite"></p>
     <p class="ih-zoom-hint">Scroll or use Zoom · drag to pan · educational graph only</p>
 
@@ -133,12 +137,14 @@
         moved from the Prophet ﷺ through narrators into a book, then leave Clarity and verify the full text.
       </p>
       <ol>
+        <li><strong>Search</strong> by keyword or type <code>bukhari 13</code> — if missing locally, Clarity fetches the open authentic mirror, saves it on this device, and links the book (never invents an isnād).</li>
         <li><strong>Pick a curated report</strong> from the side list (e.g. “Actions are by intentions”). The graph highlights that path only.</li>
         <li><strong>Read the dots</strong> — gold is the Prophet ﷺ; green tones are companions and later narrators; brown is a book (Bukhārī / Muslim).</li>
         <li><strong>Follow the lines</strong> left-to-right in spirit: who heard from whom, until the report is written in a Ṣaḥīḥ.</li>
         <li><strong>Open the side card</strong> — grade, collection number, and a short chain note appear. Tap any sunnah.com link.</li>
         <li><strong>Click a narrator</strong> to see their role (companion, successor, scholar). Search the toolbar if the name is long.</li>
         <li><strong>Zoom and pan</strong> on small screens: Zoom + / −, scroll wheel, or drag the canvas. Reset view restores the full subset.</li>
+        <li><strong>Save to Craft Notes</strong> with one tap on the side card — opens your on-device notes bench.</li>
         <li><strong>Verify outside Clarity</strong> — always open the primary URL and, for rulings, ask a teacher you trust. This map never replaces that.</li>
       </ol>
       <p class="ih-tut-tip">
@@ -154,6 +160,6 @@
 
   <script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261118C21F2" defer></script>
   <script src="/craft/assets/craft-room-footer-v1.js?v=20261118C21F3" defer></script>
-  <script src="/craft/assets/craft-isnad-graph-v1.js?v=20261229ISNAD2" defer></script>
+  <script src="/craft/assets/craft-isnad-graph-v1.js?v=20261229ISNAD2B" defer></script>
 </body>
 </html>
