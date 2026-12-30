@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD61";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD62";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD61";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD62";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -899,7 +899,9 @@
     }
     if (r) {
       html += "<h4>" + escapeHtml(r.title) + "</h4>";
-      html += "<p>" + escapeHtml((r.text_en || "").slice(0, 280)) + ((r.text_en || "").length > 280 ? "…" : "") + "</p>";
+      var isWidePop = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
+      var lim = isWidePop ? 900 : 280;
+      html += "<p>" + escapeHtml((r.text_en || "").slice(0, lim)) + ((r.text_en || "").length > lim ? "…" : "") + "</p>";
       html += '<p class="ih-pop-meta">' + escapeHtml(r.grade || "") + "</p>";
       if (r.verify) {
         html +=
@@ -1393,8 +1395,11 @@
           escapeHtml(r.id) +
           '">Fetch isnād sketch</button>';
       }
-      var text = (r.text_en || full.text_en || "").slice(0, 180);
-      if ((r.text_en || full.text_en || "").length > 180) text += "…";
+      var fullTxt = r.text_en || full.text_en || "";
+      var isWide = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
+      var limit = isWide ? 420 : 180;
+      var text = fullTxt.slice(0, limit);
+      if (fullTxt.length > limit) text += "…";
       html +=
         '<div class="ih-flip-scene">' +
         '<article class="ih-flip-card" tabindex="0" role="button" aria-label="Flip ḥadīth card" data-flip-id="' +
