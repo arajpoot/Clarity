@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD70";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD71";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD70";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD71";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -1970,18 +1970,42 @@
 
 
   /* ===== Phase 4a · path viz + pivot + provenance (Analysis only) ===== */
+
   function pathGraphForReport(report) {
     var edges = [];
     var nodes = [];
     var idset = {};
-    if (!report || !state.data) return { nodes: [], edges: [], degrees: {}, pivot: null };
+    if (!report || !state.data) return { nodes: [], edges: [], degrees: {}, pivot: null, pivotDegree: 0 };
+    var rid = report.id;
+    var colNum =
+      report.collections && report.collections[0]
+        ? String(report.collections[0].number)
+        : "";
+    var colName =
+      report.collections && report.collections[0]
+        ? String(report.collections[0].name || "").toLowerCase()
+        : "";
     (state.data.edges || []).forEach(function (e) {
-      if (e.report_id === report.id) {
+      var ok = e.report_id === rid;
+      if (!ok && e.report_id && rid && String(e.report_id).indexOf(String(rid)) !== -1) ok = true;
+      // secondary: same collection number tag on edge
+      if (!ok && colNum && e.label && String(e.label).indexOf(colNum) !== -1) ok = true;
+      if (ok) {
         edges.push(e);
         idset[e.from] = true;
         idset[e.to] = true;
       }
     });
+    // If still empty, try active graph selection: all edges currently highlighted / all edges for any matching report title
+    if (!edges.length && state.activeReport && state.activeReport.id === rid) {
+      (state.data.edges || []).forEach(function (e) {
+        if (e.highlight || e.selected) {
+          edges.push(e);
+          idset[e.from] = true;
+          idset[e.to] = true;
+        }
+      });
+    }
     (state.data.nodes || []).forEach(function (n) {
       if (idset[n.id]) nodes.push(n);
     });
@@ -2743,30 +2767,72 @@
     return html;
   }
 
+
   function renderLayer3Viz(report, pg) {
     var html = '<section class="ih-an-block ih-layer3">';
-    html += "<h3>Layer 3 · Path-strength visualisation</h3>";
+    html += "<h3>Layer 3 · Analytical visualisation</h3>";
     html +=
-      '<p class="edu-stamp">Thicker lines ≈ higher local connectivity in the desk’s graph data. Teal = computational pivot candidate. Educational only.</p>';
-    html += renderPathVizSvg(report, pg);
-    html += enhancePathVizColors(pg);
-    // mini sankey-style ordered flow using same coords metaphor
-    var ordered = orderPathNodes(pg);
-    if (ordered.length > 1) {
-      html += '<div class="ih-sankey-flow" aria-label="Ordered transmission flow">';
-      ordered.forEach(function (n, i) {
-        var isPivot = pg.pivot && pg.pivot.id === n.id;
-        html +=
-          '<span class="ih-sk-node' +
-          (isPivot ? " is-pivot" : "") +
-          (n.type === "prophet" ? " is-prophet" : "") +
-          '">' +
-          escapeHtml((n.label || "").slice(0, 18)) +
-          "</span>";
-        if (i < ordered.length - 1) html += '<span class="ih-sk-arrow" aria-hidden="true">→</span>';
-      });
+      '<p class="edu-stamp">Thicker lines ≈ higher local connectivity in the desk’s graph data. Teal = computational pivot candidate. Educational only — not a classical ruling.</p>';
+
+    var edgeN = (pg && pg.edges && pg.edges.length) || 0;
+    var nodeN = (pg && pg.nodes && pg.nodes.length) || 0;
+
+    if (edgeN === 0) {
+      // Fallback visual: book → report → prophet sketch from report identity alone
+      html += '<div class="ih-viz-empty">';
+      html +=
+        "<p><strong>No path edges on the graph for this report yet.</strong> Open Graph, select a curated path or use <em>Fetch isnād sketch</em>, then return — the strip will fill.</p>";
+      html += '<div class="ih-sankey-flow ih-sankey-fallback" aria-label="Placeholder transmission flow">';
+      var book = "Collection";
+      if (report.collections && report.collections[0])
+        book = (report.collections[0].name || "Book") + " " + (report.collections[0].number || "");
+      html += '<span class="ih-sk-node">' + escapeHtml(book) + "</span>";
+      html += '<span class="ih-sk-arrow">→</span>';
+      html +=
+        '<span class="ih-sk-node">' +
+        escapeHtml((report.title || "Report").slice(0, 22)) +
+        "</span>";
+      html += '<span class="ih-sk-arrow">→</span>';
+      html += '<span class="ih-sk-node is-prophet">Prophet ﷺ</span>';
       html += "</div>";
+      html +=
+        '<p class="ih-meta">Placeholder only — not an isnād. Fetch or pick a curated path for real edges.</p>';
+      html += "</div>";
+    } else {
+      html += renderPathVizSvg(report, pg);
+      html += enhancePathVizColors(pg);
+      var ordered = orderPathNodes(pg);
+      if (ordered.length > 1) {
+        html += '<div class="ih-sankey-flow" aria-label="Ordered transmission flow">';
+        ordered.forEach(function (n, i) {
+          var isPivot = pg.pivot && pg.pivot.id === n.id;
+          html +=
+            '<span class="ih-sk-node' +
+            (isPivot ? " is-pivot" : "") +
+            (n.type === "prophet" ? " is-prophet" : "") +
+            '">' +
+            escapeHtml((n.label || "").slice(0, 18)) +
+            "</span>";
+          if (i < ordered.length - 1)
+            html += '<span class="ih-sk-arrow" aria-hidden="true">→</span>';
+        });
+        html += "</div>";
+      }
+      if (pg.pivot) {
+        html +=
+          "<p><strong>Pivot candidate:</strong> " +
+          escapeHtml(pg.pivot.label) +
+          " · degree " +
+          pg.pivotDegree +
+          " <span class=\"ih-meta\">(computational · this path only)</span></p>";
+      }
     }
+
+    // Always show radar + fingerprint row (high-visibility tools)
+    html += '<div class="ih-matn-tools ih-viz-tools">';
+    html += renderEditionRadar(report);
+    html += renderMatnFingerprint(report);
+    html += "</div>";
     html += "</section>";
     return html;
   }
