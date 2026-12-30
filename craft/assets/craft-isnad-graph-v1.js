@@ -6,9 +6,9 @@
 (function (w, d) {
   "use strict";
   if (w.__CLARITY_CRAFT_ISNAD_V1__) return;
-  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD62";
+  w.__CLARITY_CRAFT_ISNAD_V1__ = "20261230ISNAD63";
 
-  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD62";
+  var DATA_URL = "/craft/assets/data/isnad-curated-v1.json?v=20261230ISNAD63";
   var BANK_KEY = "clarity.craft.isnad.bank.v1";
   var NOTES_KEY = "clarity.craft.notes.v1";
   var API_BASE = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
@@ -666,6 +666,7 @@
   }
 
   function selectReport(id) {
+    /* analysis follows selection */
     state.activeReport = reportById(id);
     state.activeNode = null;
     renderSide();
@@ -1152,12 +1153,17 @@
         var graph = $("ih-panel-graph");
         var study = $("ih-panel-study");
         var tut = $("ih-panel-tutorial");
+        var analysis = $("ih-panel-analysis");
         if (graph) graph.hidden = name !== "graph";
         if (study) {
           study.hidden = name !== "study";
           if (name === "study") renderStudy();
         }
         if (tut) tut.hidden = name !== "tutorial";
+        if (analysis) {
+          analysis.hidden = name !== "analysis";
+          if (name === "analysis") renderAnalysis();
+        }
       });
     });
   }
@@ -1538,6 +1544,440 @@
     setStatus("Chain pinned to on-device graph bank · shows with curated paths after refresh.");
     var pin = $("ih-pin-status");
     if (pin) pin.textContent = "Pinned ✓";
+  }
+
+
+  /* ===== Phase 1 Analysis tab (isolated, read-only) ===== */
+  var MATN_HARMONY = {
+    mother: {
+      label: "Parents / mother",
+      ayat: [
+        { ref: "Qur'ān 17:23–24", url: "https://quran.com/17/23-24", note: "Kindness to parents; lower the wing of humility." },
+        { ref: "Qur'ān 31:14", url: "https://quran.com/31/14", note: "Mother carried in hardship upon hardship." }
+      ],
+      sunnah: "Reports on mother’s rights (e.g. Bukhārī 5971) are often studied with these āyāt as mutual reinforcement — educational pairing only."
+    },
+    intention: {
+      label: "Intention / deeds",
+      ayat: [
+        { ref: "Qur'ān 98:5", url: "https://quran.com/98/5", note: "Worship with sincerity (mukhliṣīn)." },
+        { ref: "Qur'ān 6:162", url: "https://quran.com/6/162", note: "Prayer and sacrifice for Allah." }
+      ],
+      sunnah: "The intentions ḥadīth is a foundation of niyyah studies — pair with sincerity āyāt; not a fatwa on individual cases."
+    },
+    brother: {
+      label: "Brotherhood / love",
+      ayat: [
+        { ref: "Qur'ān 49:10", url: "https://quran.com/49/10", note: "Believers are brothers." },
+        { ref: "Qur'ān 59:9", url: "https://quran.com/59/9", note: "Preferring others over oneself." }
+      ],
+      sunnah: "Love-for-brother reports are studied with īmān and community ethics — educational only."
+    },
+    speech: {
+      label: "Speech / silence",
+      ayat: [
+        { ref: "Qur'ān 17:53", url: "https://quran.com/17/53", note: "Say that which is best." },
+        { ref: "Qur'ān 4:148", url: "https://quran.com/4/148", note: "Allah does not like public evil talk except by one wronged." }
+      ],
+      sunnah: "Speak-good-or-remain-silent is often paired with adab of the tongue."
+    },
+    mercy: {
+      label: "Mercy",
+      ayat: [
+        { ref: "Qur'ān 21:107", url: "https://quran.com/21/107", note: "Mercy to the worlds." },
+        { ref: "Qur'ān 7:156", url: "https://quran.com/7/156", note: "My mercy encompasses all things." }
+      ],
+      sunnah: "Mercy reports are studied with Allah’s names and character of the Prophet ﷺ."
+    },
+    pillars: {
+      label: "Pillars of Islam",
+      ayat: [
+        { ref: "Qur'ān 2:43", url: "https://quran.com/2/43", note: "Establish prayer and give zakāh." },
+        { ref: "Qur'ān 3:97", url: "https://quran.com/3/97", note: "Ḥajj to the House." }
+      ],
+      sunnah: "Five-pillar reports summarize worship structure — details of fiqh need a teacher."
+    }
+  };
+
+  function guessHarmonyKey(report) {
+    if (!report) return null;
+    var t = ((report.title || "") + " " + (report.text_en || "")).toLowerCase();
+    if (/mother|parent|father/.test(t)) return "mother";
+    if (/intention|niyyah|deeds depend/.test(t)) return "intention";
+    if (/brother|loves for his/.test(t)) return "brother";
+    if (/silent|speak good|tongue/.test(t)) return "speech";
+    if (/merc(y|iful)/.test(t)) return "mercy";
+    if (/five|pillar|islam is built/.test(t)) return "pillars";
+    return null;
+  }
+
+  function structuralReport(report) {
+    var out = {
+      edgeCount: 0,
+      nodeCount: 0,
+      generations: [],
+      hasBook: false,
+      hasProphet: false,
+      parsed: false,
+      curated: false,
+      gaps: [],
+      notes: []
+    };
+    if (!report || !state.data) {
+      out.notes.push("No report selected.");
+      return out;
+    }
+    var edges = (state.data.edges || []).filter(function (e) {
+      return e.report_id === report.id;
+    });
+    var idset = {};
+    edges.forEach(function (e) {
+      idset[e.from] = true;
+      idset[e.to] = true;
+    });
+    var nodes = (state.data.nodes || []).filter(function (n) {
+      return idset[n.id];
+    });
+    out.edgeCount = edges.length;
+    out.nodeCount = nodes.length;
+    out.parsed = !!(report.chainParsed || report.source === "online_chain");
+    out.curated = report.source !== "online" && report.source !== "online_chain";
+    nodes.forEach(function (n) {
+      if (n.generation != null) out.generations.push(n.generation);
+      if (n.type === "book" || /book/i.test(n.id || "")) out.hasBook = true;
+      if (n.id === "prophet" || n.type === "prophet") out.hasProphet = true;
+    });
+    if (!edges.length) {
+      out.gaps.push("No chain edges on the graph for this report yet — open Graph and use Fetch isnād sketch, or pick a curated path.");
+    } else {
+      if (!out.hasProphet)
+        out.gaps.push("Prophet ﷺ node not linked on this path (may be incomplete parse or book-only link).");
+      if (!out.hasBook)
+        out.gaps.push("Book node not linked on this path.");
+      // simple generation jump heuristic
+      var gens = out.generations.slice().sort(function (a, b) {
+        return a - b;
+      });
+      for (var i = 1; i < gens.length; i++) {
+        if (gens[i] - gens[i - 1] > 2) {
+          out.gaps.push(
+            "Generation step larger than 2 between some nodes (structural flag only — not a classical defect ruling)."
+          );
+          break;
+        }
+      }
+    }
+    if (out.parsed)
+      out.notes.push("Part of this path was parsed from Arabic edition text (transmission verbs). Educational sketch — verify names on sunnah.com.");
+    if (out.curated)
+      out.notes.push("Path includes curated high-confidence edges from this desk’s data pack.");
+    return out;
+  }
+
+  function packCorroboration(report) {
+    if (!report || !state.data) return { count: 0, titles: [] };
+    var key = guessHarmonyKey(report);
+    var titles = [];
+    (state.data.reports || []).concat(state.bank.reports || []).forEach(function (r) {
+      if (!r || r.id === report.id) return;
+      if (key && guessHarmonyKey(r) === key) titles.push(r.title);
+      else if (
+        report.collections &&
+        r.collections &&
+        report.collections[0] &&
+        r.collections[0] &&
+        report.collections[0].name === r.collections[0].name
+      ) {
+        /* same book only — weak signal, skip unless theme match */
+      }
+    });
+    // unique
+    var seen = {};
+    titles = titles.filter(function (t) {
+      if (seen[t]) return false;
+      seen[t] = true;
+      return true;
+    });
+    return { count: titles.length, titles: titles.slice(0, 8), theme: key };
+  }
+
+  function coverageScore(report, struct) {
+    var score = 0;
+    var parts = [];
+    if (report && report.grade && /ṣaḥīḥ|sahih|collection/i.test(report.grade)) {
+      score += 2;
+      parts.push("Collection / grade label present");
+    }
+    if (report && report.verify) {
+      score += 1;
+      parts.push("Primary URL present");
+    }
+    if (struct.edgeCount > 0) {
+      score += 2;
+      parts.push("Graph path edges available");
+    }
+    if (struct.curated) {
+      score += 1;
+      parts.push("Curated pack path");
+    }
+    if (struct.parsed) {
+      score += 1;
+      parts.push("Parsed Arabic sketch (verify)");
+    }
+    if (guessHarmonyKey(report)) {
+      score += 1;
+      parts.push("Theme harmony prompts available");
+    }
+    var level = "Sparse";
+    if (score >= 6) level = "Stronger (for this desk)";
+    else if (score >= 3) level = "Partial";
+    return { score: score, level: level, parts: parts };
+  }
+
+  function renderAnalysis() {
+    var body = $("ih-analysis-body");
+    if (!body) return;
+    var report = state.activeReport;
+    if (!report) {
+      body.innerHTML =
+        '<p class="ih-analysis-empty">Select a report on the <strong>Graph</strong> tab (search, curated list, or online bank), then return here.</p>';
+      return;
+    }
+    var struct = structuralReport(report);
+    var harmKey = guessHarmonyKey(report);
+    var harm = harmKey ? MATN_HARMONY[harmKey] : null;
+    var corr = packCorroboration(report);
+    var cov = coverageScore(report, struct);
+
+    var html = "";
+    html += '<section class="ih-an-block">';
+    html += "<h3>1 · Report identity</h3>";
+    html += "<p><strong>" + escapeHtml(report.title) + "</strong></p>";
+    html += '<p><span class="ih-grade">' + escapeHtml(report.grade || "Grade not set on this desk") + "</span></p>";
+    if (report.collections && report.collections.length) {
+      html += "<ul>";
+      report.collections.forEach(function (c) {
+        html +=
+          "<li>" +
+          escapeHtml(c.name) +
+          " " +
+          escapeHtml(String(c.number)) +
+          (c.url
+            ? ' · <a href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener">sunnah.com</a>'
+            : "") +
+          "</li>";
+      });
+      html += "</ul>";
+    }
+    if (report.verify) {
+      html +=
+        '<p><a href="' +
+        escapeHtml(report.verify) +
+        '" target="_blank" rel="noopener">Verify primary source →</a></p>';
+    }
+    html +=
+      '<p class="ih-meta">Classical / collection labels shown here are <strong>cited from sources</strong>, not issued by Clarity.</p>';
+    html += "</section>";
+
+    html += '<section class="ih-an-block">';
+    html += "<h3>2 · Isnād structure (this graph)</h3>";
+    html +=
+      "<p>Edges: <strong>" +
+      struct.edgeCount +
+      "</strong> · Nodes on path: <strong>" +
+      struct.nodeCount +
+      "</strong> · Prophet linked: " +
+      (struct.hasProphet ? "yes" : "no") +
+      " · Book linked: " +
+      (struct.hasBook ? "yes" : "no") +
+      "</p>";
+    if (struct.gaps.length) {
+      html += "<p><strong>Structural flags</strong></p><ul>";
+      struct.gaps.forEach(function (g) {
+        html += "<li>" + escapeHtml(g) + "</li>";
+      });
+      html += "</ul>";
+    } else if (struct.edgeCount) {
+      html += "<p>No large generation jumps flagged on the visible path (heuristic only).</p>";
+    }
+    struct.notes.forEach(function (n) {
+      html += '<p class="ih-meta">' + escapeHtml(n) + "</p>";
+    });
+    if (report.chainNames && report.chainNames.length) {
+      html +=
+        '<details open><summary>Name segments on sketch (' +
+        report.chainNames.length +
+        ")</summary><ol class=\"ih-flip-chain ih-ar\" lang=\"ar\" dir=\"rtl\">";
+      report.chainNames.forEach(function (nm) {
+        html += "<li>" + escapeHtml(nm) + "</li>";
+      });
+      html += "</ol></details>";
+    }
+    html +=
+      '<p class="ih-meta">These are <strong>computational / structural observations</strong> on the desk’s graph — not classical rulings of ittiṣāl, irsāl, or inqiṭāʿ.</p>';
+    html += "</section>";
+
+    html += '<section class="ih-an-block">';
+    html += "<h3>3 · Narrator spotlight</h3>";
+    if (state.activeNode && state.activeNode.note) {
+      html +=
+        "<p><strong>" +
+        escapeHtml(state.activeNode.label) +
+        "</strong> — " +
+        escapeHtml(state.activeNode.note) +
+        "</p>";
+    }
+    var pathNodes = [];
+    if (state.data) {
+      var idset = {};
+      (state.data.edges || []).forEach(function (e) {
+        if (e.report_id === report.id) {
+          idset[e.from] = true;
+          idset[e.to] = true;
+        }
+      });
+      pathNodes = (state.data.nodes || []).filter(function (n) {
+        return idset[n.id] && n.type !== "book";
+      });
+    }
+    if (pathNodes.length) {
+      html += "<ul>";
+      pathNodes.slice(0, 12).forEach(function (n) {
+        html +=
+          "<li><strong>" +
+          escapeHtml(n.label) +
+          "</strong>" +
+          (n.type ? " · " + escapeHtml(n.type) : "") +
+          (n.note ? " — " + escapeHtml(n.note) : "") +
+          "</li>";
+      });
+      html += "</ul>";
+    } else {
+      html +=
+        "<p>No path narrators loaded yet. Use Graph → curated report or Fetch isnād sketch.</p>";
+    }
+    html +=
+      '<p class="ih-meta">Jarḥ wa taʿdīl for individuals requires classical manuals and a teacher. This desk only shows notes already attached to nodes.</p>';
+    html += "</section>";
+
+    html += '<section class="ih-an-block">';
+    html += "<h3>4 · Matn study · Qurʾān &amp; stronger Sunnah (prompts)</h3>";
+    if (harm) {
+      html += "<p>Theme: <strong>" + escapeHtml(harm.label) + "</strong></p><ul>";
+      harm.ayat.forEach(function (a) {
+        html +=
+          "<li><a href=\"" +
+          escapeHtml(a.url) +
+          "\" target=\"_blank\" rel=\"noopener\">" +
+          escapeHtml(a.ref) +
+          "</a> — " +
+          escapeHtml(a.note) +
+          "</li>";
+      });
+      html += "</ul><p>" + escapeHtml(harm.sunnah) + "</p>";
+    } else {
+      html +=
+        "<p>No curated theme pairing for this text yet. Read the matn on sunnah.com and ask a teacher for thematic study.</p>";
+    }
+    html +=
+      '<p class="ih-meta">Hierarchy: Qurʾān and established Sunnah guide understanding. These links are <strong>study prompts</strong>, not automated conflict or harmony verdicts.</p>';
+    html += "</section>";
+
+    html += '<section class="ih-an-block">';
+    html += "<h3>5 · Corroboration · within this desk’s data</h3>";
+    html +=
+      "<p>Related themed reports in curated + on-device bank: <strong>" +
+      corr.count +
+      "</strong></p>";
+    if (corr.titles.length) {
+      html += "<ul>";
+      corr.titles.forEach(function (t) {
+        html += "<li>" + escapeHtml(t) + "</li>";
+      });
+      html += "</ul>";
+    }
+    html +=
+      '<p class="ih-meta">Not a classical mutawātir / ʿazīz / gharīb classification — only coverage inside this educational pack and your device bank.</p>';
+    html += "</section>";
+
+    html += '<section class="ih-an-block">';
+    html += "<h3>6 · Data coverage</h3>";
+    html +=
+      "<p>Level: <strong>" +
+      escapeHtml(cov.level) +
+      "</strong> (score " +
+      cov.score +
+      ")</p><ul>";
+    cov.parts.forEach(function (p) {
+      html += "<li>" + escapeHtml(p) + "</li>";
+    });
+    html += "</ul></section>";
+
+    html += '<section class="ih-an-block ih-an-method">';
+    html += "<h3>Methodology &amp; limits</h3>";
+    html +=
+      "<p>This analysis combines <strong>source-cited labels</strong> (when present), <strong>graph structure</strong> on this desk, and <strong>curated study prompts</strong>. It does not invent classical grades, does not replace jarḥ wa taʿdīl manuals, and does not issue fatāwā.</p>";
+    html +=
+      "<p>Always verify on <a href=\"https://sunnah.com\" target=\"_blank\" rel=\"noopener\">sunnah.com</a> and with a living teacher.</p>";
+    html +=
+      '<p class="edu-stamp">Educational only — not a fatwa · not a site authenticity ruling.</p>';
+    html += "</section>";
+
+    html +=
+      '<div class="ih-side-actions">' +
+      '<button type="button" class="ih-btn" id="ih-analysis-save">Save analysis to Craft Notes</button> ' +
+      '<button type="button" class="ih-btn" id="ih-analysis-goto-graph">Open on Graph</button>' +
+      "</div>";
+
+    body.innerHTML = html;
+
+    var sv = $("ih-analysis-save");
+    if (sv) {
+      sv.addEventListener("click", function () {
+        saveAnalysisToNotes(report, struct, harm, corr, cov);
+      });
+    }
+    var gg = $("ih-analysis-goto-graph");
+    if (gg) {
+      gg.addEventListener("click", function () {
+        // switch to graph tab
+        var tab = document.querySelector('.ih-tab[data-tab="graph"]');
+        if (tab) tab.click();
+      });
+    }
+  }
+
+  function saveAnalysisToNotes(report, struct, harm, corr, cov) {
+    if (!report) return;
+    var lines = [];
+    lines.push("Isnād Analysis · " + (report.title || ""));
+    lines.push("Grade/label: " + (report.grade || "—"));
+    lines.push("Structure: edges " + struct.edgeCount + ", nodes " + struct.nodeCount);
+    if (struct.gaps.length) lines.push("Flags: " + struct.gaps.join(" | "));
+    if (harm) lines.push("Theme study: " + harm.label);
+    lines.push("Desk corroboration count: " + corr.count);
+    lines.push("Coverage: " + cov.level);
+    lines.push("Educational only — not a fatwa. Verify on sunnah.com and with a teacher.");
+    if (report.verify) lines.push(report.verify);
+    var title = "Analysis · " + (report.title || "report");
+    var body = lines.join("\n");
+    try {
+      var key = "clarity.craft.notes.v1";
+      var raw = localStorage.getItem(key);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) arr = [];
+      arr.unshift({
+        id: "an_" + Date.now(),
+        title: title,
+        body: body,
+        source: "isnad-analysis",
+        createdAt: Date.now()
+      });
+      localStorage.setItem(key, JSON.stringify(arr.slice(0, 100)));
+      setStatus("Analysis saved to Craft Notes (this device).");
+    } catch (e) {
+      setStatus("Could not save note on this device.");
+    }
   }
 
   function bindControls() {
