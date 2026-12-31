@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-clarity-room="campus" data-campus-hall="portal"
-  data-campus-hk="D8" data-campus-diet="D1" data-invocation-key="Bismillāh"
-  data-gov-build="CAMPUS-PORTAL-PILLS-20261231">
+<html lang="en" data-theme="light" data-clarity-room="university" data-campus-hall="portal"
+  data-campus-hk="D8" data-campus-diet="D1" data-campus-page="portal"
+  data-invocation-key="Bismillāh" data-gov-build="CAMPUS-PORTAL-FW-20261231">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Student portal · Clarity University</title>
-<meta name="clarity-build" content="CAMPUS-PORTAL-PILLS-20261231"/>
+<meta name="clarity-build" content="CAMPUS-PORTAL-FW-20261231"/>
 <meta name="clarity-gov" content="GOV-PAGE-UI-1"/>
-<meta name="description" content="Student portal — on-device path desk. Educational only — not a fatwa, not a physical university, not a grade of īmān."/>
+<meta name="description" content="Student portal — full-width campus desk. Educational only — not a fatwa, not a physical university, not a grade of īmān."/>
 
+<link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261104C10"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-critical-v1.css?v=20261024R9"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-mobile-day-v1.css?v=20261024R9"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-shell-n1.css?v=20261024R9"/>
@@ -27,169 +28,222 @@
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-chrome-hk-d8.css?v=20261227CAMPUS-D8"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-edu-chrome-v1.css?v=20261231CAMPUS-FIX1"/>
 
-<style id="cu-portal-pills-css">
-/* Isolated portal desk · pills not full-width bars */
-.cu-portal-wrap{max-width:min(44rem,100%);margin:0 auto;padding:0 .75rem 2.5rem}
-.cu-portal-desk{
-  margin:1rem 0 1.25rem;padding:1rem 1rem 1.15rem;border-radius:18px;
-  border:1px solid rgba(212,180,90,.32);
-  background:linear-gradient(165deg,rgba(14,36,28,.94),rgba(6,14,12,.98));
-  box-shadow:0 12px 40px rgba(0,0,0,.25);
+<style id="cu-portal-fw-css">
+html,body{max-width:100%;overflow-x:hidden;margin:0}
+/* Full-bleed sections */
+.cu-fw{width:100%;max-width:100%;box-sizing:border-box;padding:1rem 1.1rem;margin:0}
+.cu-fw-inner{width:100%;max-width:min(72rem,100%);margin:0 auto;box-sizing:border-box}
+.cu-hero-fw{
+  width:100%;box-sizing:border-box;padding:1.25rem 1.1rem 1.1rem;text-align:center;
+  border-bottom:1px solid rgba(212,180,90,.22);
+  background:linear-gradient(180deg,rgba(15,76,58,.28),rgba(6,14,12,.5));
 }
-.cu-portal-desk h2{
-  margin:0 0 .35rem;font-family:Cormorant Garamond,Georgia,serif;
-  color:#e8d5a3;font-size:1.15rem;font-weight:700
+.cu-hero-fw h1{
+  margin:.25rem 0 .35rem;font-family:Cormorant Garamond,Georgia,serif;
+  color:#e8d5a3;font-size:clamp(1.45rem,4vw,1.85rem);font-weight:700
 }
-.cu-portal-desk .cu-desk-lead{margin:0 0 .85rem;font-size:.84rem;line-height:1.45;color:#9bb5a8}
-.cu-pill-rail{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .65rem}
-.cu-pill-rail a,.cu-pill{
-  display:inline-flex;align-items:center;gap:.35rem;
-  padding:.42rem .85rem;border-radius:999px;font-size:.82rem;font-weight:600;
-  text-decoration:none;color:#e8f0ea;
-  border:1px solid rgba(212,180,90,.38);background:rgba(15,42,34,.55);
-  transition:border-color .15s, background .15s, transform .12s;
+.cu-hero-fw .lead{margin:0 auto;max-width:36rem;font-size:.9rem;line-height:1.5;color:#b7c9c0}
+.cu-section{
+  width:100%;box-sizing:border-box;margin:.85rem 0;padding:1.1rem 1.15rem;border-radius:16px;
+  border:1px solid rgba(212,180,90,.3);
+  background:linear-gradient(165deg,rgba(14,36,28,.92),rgba(8,18,14,.96));
 }
-.cu-pill-rail a:hover,.cu-pill:hover{
-  border-color:#c9a227;background:rgba(201,162,39,.16);transform:translateY(-1px)
+.cu-section h2{
+  margin:0 0 .4rem;font-family:Cormorant Garamond,Georgia,serif;
+  color:#e8d5a3;font-size:1.15rem
 }
-.cu-pill-rail a em,.cu-pill em{font-style:normal;font-weight:500;opacity:.72;font-size:.72rem}
-.cu-pill-rail a[aria-current="page"]{border-color:#1fa67a;background:rgba(31,166,122,.2)}
-.cu-desk-label{
-  display:block;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;
-  color:#c9a227;margin:0.75rem 0 .4rem
+.cu-section .sub{font-size:.82rem;color:#9bb5a8;margin:0 0 .75rem;line-height:1.45}
+/* Path rail pills */
+.cu-path-rail{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0}
+.cu-path-rail a,.cu-path-rail span.cu-path-label{
+  display:inline-flex;align-items:center;padding:.4rem .8rem;border-radius:999px;
+  font-size:.8rem;font-weight:600;text-decoration:none;color:#e8f0ea;
+  border:1px solid rgba(212,180,90,.35);background:rgba(15,42,34,.55)
 }
-/* Force seq injectors into pill layout — kill long bars */
+.cu-path-rail a:hover{border-color:#c9a227;background:rgba(201,162,39,.15)}
+.cu-path-rail a.is-here{border-color:#1fa67a;background:rgba(31,166,122,.22)}
+.cu-path-rail span.cu-path-label{opacity:.7;font-weight:500;border-style:dashed}
+/* Quick halls grid full width */
+.cu-quick{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;width:100%
+}
+.cu-quick a{
+  display:flex;flex-direction:column;gap:.15rem;padding:.75rem .7rem;border-radius:14px;
+  text-decoration:none;color:#e8f0ea;border:1px solid rgba(212,180,90,.28);
+  background:rgba(10,28,22,.75);min-height:3.6rem
+}
+.cu-quick a strong{font-size:.88rem;color:#e8d5a3;font-weight:700}
+.cu-quick a span{font-size:.72rem;color:#9bb5a8}
+.cu-quick a:hover{border-color:#c9a227;background:rgba(201,162,39,.1)}
+/* Faculty desk */
+.cu-faculty-desk .cu-faculty-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}
+.cu-faculty-desk a.btn{
+  display:inline-flex;padding:.5rem .95rem;border-radius:999px;font-size:.86rem;
+  text-decoration:none;color:#e8f0ea;border:1px solid rgba(212,180,90,.4);
+  background:rgba(31,166,122,.2)
+}
+.cu-faculty-desk a.ghost{
+  background:transparent;border-color:rgba(155,181,168,.35);color:#c5d4cc
+}
+/* Seq injectors full width + pills */
+#seq-continue-slot,#seq-stage-map{width:100%;max-width:100%}
 #seq-stage-map,.seq-stage-map{
-  display:flex!important;flex-wrap:wrap!important;gap:.45rem!important;
-  max-width:100%!important;margin:.5rem 0 1rem!important
+  display:flex!important;flex-wrap:wrap!important;gap:.45rem!important
 }
-#seq-stage-map a,.seq-stage-map a,
-#seq-stage-map button,.seq-stage-map button,
-#seq-stage-map .seq-stage,#seq-stage-map [class*="stage"]{
-  display:inline-flex!important;width:auto!important;max-width:100%!important;
-  flex:0 1 auto!important;min-height:0!important;
-  padding:.42rem .85rem!important;border-radius:999px!important;
-  border:1px solid rgba(212,180,90,.35)!important;
-  background:rgba(15,42,34,.5)!important;color:#e8f0ea!important;
-  text-decoration:none!important;font-size:.8rem!important;line-height:1.3!important;
-  box-sizing:border-box!important
+#seq-stage-map a,.seq-stage-map a{
+  border-radius:999px!important;width:auto!important
 }
-#seq-continue-slot{margin:.5rem 0 1rem}
-#seq-continue-slot a,#seq-continue-slot button{
-  border-radius:999px!important
-}
-/* Hide diploma inject noise if script paints broken bare text */
-#cu-diploma-mount:empty{display:none}
-.cu-records-card{
-  margin:1rem 0;padding:1rem;border-radius:16px;
-  border:1px solid rgba(212,180,90,.28);
-  background:rgba(8,18,14,.9)
-}
-.cu-records-card h2{color:#e8d5a3;font-family:Cormorant Garamond,Georgia,serif;margin:0 0 .4rem;font-size:1.1rem}
-.cu-records-card p{font-size:.86rem;line-height:1.5;margin:.35rem 0}
-.cu-name-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.cu-name-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
 .cu-name-row input{
   flex:1;min-width:10rem;padding:.45rem .65rem;border-radius:10px;
   border:1px solid rgba(212,180,90,.3);background:rgba(0,0,0,.25);color:#e8f0ea;font:inherit
 }
 .cu-name-row button{
-  font:inherit;padding:.45rem .8rem;border-radius:999px;cursor:pointer;
+  font:inherit;padding:.45rem .85rem;border-radius:999px;cursor:pointer;
   border:1px solid rgba(212,180,90,.4);background:rgba(31,166,122,.2);color:#e8f0ea
 }
-.uni-nav{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1rem}
-.uni-nav a{
-  padding:.35rem .7rem;border-radius:999px;font-size:.78rem;text-decoration:none;
-  border:1px solid rgba(155,181,168,.3);color:#c5d4cc
-}
-.uni-nav a.here{border-color:#c9a227;color:#e8d5a3}
+/* Room nav on top, full width */
+.clarity-room-nav{width:100%;box-sizing:border-box}
 </style>
+<script>
+(function(){
+  try {
+    document.documentElement.setAttribute("data-clarity-room","university");
+    document.addEventListener("DOMContentLoaded", function(){
+      document.querySelectorAll(".clarity-room-nav a").forEach(function(a){
+        var uni = a.getAttribute("data-room-link")==="university" || ((a.getAttribute("href")||"").indexOf("/campus")===0);
+        a.classList.toggle("is-here", !!uni);
+        if (uni) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+      });
+    });
+  } catch(e) {}
+})();
+</script>
 </head>
-<body class="cu-page">
-<header class="cu-banner">
+<body class="cu-page" data-campus-page="portal">
+
+<!-- 1) Clarity University room bar — TOP, above hero -->
+<nav class="clarity-room-nav" data-room="university" aria-label="Clarity rooms">
+  <a href="/companion/" data-room-link="companion"><span class="crn-label">Companion</span></a>
+  <a href="/daily/" data-room-link="yawm"><span class="crn-label">Yawm</span></a>
+  <a href="/" data-room-link="port"><span class="crn-label">Port</span></a>
+  <a href="/campus/" data-room-link="university"><span class="crn-label">University</span></a>
+  <a href="/amana/" data-room-link="amanah"><span class="crn-label">Amānah</span></a>
+  <a href="/craft/" data-room-link="craft"><span class="crn-label">Craft</span></a>
+</nav>
+
+<!-- 2) Banner -->
+<header class="cu-banner" id="cu-banner">
   <a class="cu-brand" href="/campus/">
-    <span class="cu-brand-mark">ن</span>
-    <div><small>Student portal</small><strong>Clarity University</strong></div>
+    <span class="cu-brand-mark" aria-hidden="true">ن</span>
+    <div><small>On-device campus</small><strong>Clarity University</strong></div>
   </a>
   <div class="cu-banner-actions">
-    <a class="cu-main-link" href="/campus/">Campus</a>
-    <a class="cu-main-link" href="/campus/admission/">Admission</a>
+    <button type="button" class="cu-theme-pill" data-cu-theme="light">Day</button>
+    <button type="button" class="cu-theme-pill" data-cu-theme="dark">Night</button>
+    <button type="button" class="cu-theme-pill" data-cu-theme="system">Auto</button>
     <a class="cu-main-link" href="/companion/">← Companion</a>
   </div>
 </header>
 
-<main class="cu-wrap cu-portal-wrap">
-  <p class="cu-meta" style="margin:0 0 .25rem">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-  <h1 class="cu-h1">Student portal</h1>
-  <p class="cu-lead">On-device dashboard — continue the path, open a stage, or visit a hall. Educational only — <strong>not a physical university</strong>, <strong>not a fatwa</strong>, <strong>not a grade of īmān</strong>.</p>
+<!-- 3) Hero full width -->
+<section class="cu-hero-fw" aria-label="Portal hero">
+  <p class="cu-meta" style="margin:0">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <h1>Student portal</h1>
+  <p class="lead">Your on-device dashboard — stages, faculty, and halls. Educational only — not a physical university · not a fatwa · not a grade of īmān.</p>
+</section>
 
-  <nav class="uni-nav" aria-label="University">
-    <a href="/campus/">Campus</a>
-    <a href="/campus/desk/">Desk</a>
-    <a href="/campus/faculty/">Faculty</a>
-    <a href="/campus/bots/">Bots</a>
-    <a href="/campus/grading/">Progress</a>
-    <a href="/campus/lab/">Lab</a>
-    <a href="/campus/library/">Library</a>
-    <a href="/campus/charter/">Charter</a>
-    <a href="/companion/">Companion</a>
-  </nav>
+<main class="cu-fw">
+  <div class="cu-fw-inner">
 
-  <!-- Live seq hooks (pill-styled) -->
-  <div id="seq-continue-slot"></div>
-  <div id="seq-stage-map" class="seq-stage-map" aria-label="Stage map"></div>
+    <!-- Path rail -->
+    <section class="cu-section" aria-label="Path">
+      <p class="sub" style="margin:0 0 .4rem;text-align:center;color:#c9a227;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase">Campus · Portal</p>
+      <div class="cu-path-rail" role="navigation" aria-label="Stage path">
+        <span class="cu-path-label">PATH</span>
+        <a href="/campus/desk/">Desk</a>
+        <a href="/campus/desk/seeker/">Seeker</a>
+        <a href="/campus/desk/practice/">Practice</a>
+        <a href="/campus/desk/consistency/">Consistency</a>
+        <a href="/campus/desk/transmission/">Transmission</a>
+        <a href="/campus/grading/">Progress</a>
+        <a class="is-here" href="/campus/portal/" aria-current="page">Portal</a>
+      </div>
+      <div class="cu-path-rail">
+        <a href="/campus/#more-halls">More · halls &amp; modules</a>
+      </div>
+    </section>
 
-  <!-- Isolated path desk · static pills (always present even if seq lags) -->
-  <section class="cu-portal-desk" aria-label="Path desk">
-    <h2>Path desk</h2>
-    <p class="cu-desk-lead">Four stages in order. Markers are a study mirror — not a grade of īmān.</p>
-    <span class="cu-desk-label">Stages</span>
-    <div class="cu-pill-rail" role="list">
-      <a role="listitem" href="/campus/desk/seeker/">Seeker <em>Essentials</em></a>
-      <a role="listitem" href="/campus/desk/practice/">Practice <em>Foundations</em></a>
-      <a role="listitem" href="/campus/desk/consistency/">Consistency</a>
-      <a role="listitem" href="/campus/desk/transmission/">Transmission</a>
-    </div>
-    <span class="cu-desk-label">Halls &amp; services</span>
-    <div class="cu-pill-rail" role="list">
-      <a role="listitem" href="/campus/faculty/">Faculty</a>
-      <a role="listitem" href="/campus/grading/">Progress</a>
-      <a role="listitem" href="/campus/lab/">Lab</a>
-      <a role="listitem" href="/campus/library/">Library</a>
-      <a role="listitem" href="/campus/bots/">Bots</a>
-      <a role="listitem" href="/campus/desk/">Desk hub</a>
-      <a role="listitem" href="/campus/orientation/">Orientation</a>
-      <a role="listitem" href="/campus/admission/">Admission</a>
-      <a role="listitem" href="/campus/vault/">Vault</a>
-    </div>
-  </section>
+    <!-- Continue + stage map (seq) -->
+    <div id="seq-continue-slot"></div>
+    <div id="seq-stage-map" class="seq-stage-map" aria-label="Stage map"></div>
 
-  <!-- Records · no broken script paint; name via storage -->
-  <section class="cu-records-card" aria-label="Study mirror records">
-    <h2>Study mirror · records</h2>
-    <p>Local recognition on this device only — <strong>not</strong> an ijāzah, fatwa license, or grade of īmān.</p>
-    <div class="cu-name-row">
-      <label class="cu-meta" for="cu-learner-name">Learner name</label>
-      <input id="cu-learner-name" type="text" maxlength="80" placeholder="Optional · stays on this device" autocomplete="nickname"/>
-      <button type="button" id="cu-learner-save">Save</button>
-    </div>
-    <p class="cu-meta" id="cu-learner-status"></p>
-    <div class="cu-pill-rail" style="margin-top:.5rem">
-      <a href="/campus/grading/">Progress mirror</a>
-      <a href="/campus/desk/seeker/">Seeker desk</a>
-      <a href="/campus/">Campus map</a>
-    </div>
-    <!-- Optional mount for existing diploma scripts (styled empty-safe) -->
-    <div id="cu-diploma-mount" class="cu-diploma-mount" hidden></div>
-    <div id="clarity-phase-plaque-rail" class="clarity-phase-plaque-rail" hidden></div>
-  </section>
+    <!-- Faculty desk (replaces Study loop) -->
+    <section class="cu-section cu-faculty-desk" aria-label="Faculty desk">
+      <h2>Faculty desk</h2>
+      <p class="sub">Guided lesson from the current module — educational tracks only. The path loop lives on the bottom bar (Learn · Practice · Review · Hall).</p>
+      <p class="sub">Open Faculty for a paced reading of what you are on. Not a substitute for a living teacher · not a fatwa.</p>
+      <div class="cu-faculty-actions">
+        <a class="btn" href="/campus/faculty/">Open Faculty →</a>
+        <a class="ghost" href="/campus/desk/seeker/">Seeker desk</a>
+        <a class="ghost" href="/campus/orientation/">Orientation</a>
+        <a class="ghost" href="/campus/grading/">Progress mirror</a>
+      </div>
+    </section>
 
-  <p class="cu-meta">Primary reading:
-    <a href="https://quran.com" rel="noopener noreferrer" target="_blank">quran.com</a> ·
-    <a href="https://sunnah.com" rel="noopener noreferrer" target="_blank">sunnah.com</a>
-  </p>
-  <p class="cu-meta">Educational only — not a fatwa · not a court · not a grade of īmān · prefer a living teacher for application.</p>
+    <!-- More · halls & modules (was missing) -->
+    <section class="cu-section" id="more-halls" aria-label="More halls and modules">
+      <h2>More · halls &amp; modules</h2>
+      <p class="sub">Full Campus map from the portal — educational only · not a fatwa</p>
+      <div class="cu-quick">
+        <a href="/campus/desk/seeker/"><strong>Seeker desk</strong><span>Essentials</span></a>
+        <a href="/campus/desk/practice/"><strong>Practice desk</strong><span>Purification path</span></a>
+        <a href="/campus/desk/consistency/"><strong>Consistency</strong><span>Steady craft</span></a>
+        <a href="/campus/desk/transmission/"><strong>Transmission</strong><span>Share with adab</span></a>
+        <a href="/campus/desk/"><strong>All stages</strong><span>Map &amp; locks</span></a>
+        <a href="/campus/lab/"><strong>Lab hub</strong><span>Arabic &amp; tools</span></a>
+        <a href="/campus/lab/arabic/"><strong>Arabic lab</strong><span>Letters</span></a>
+        <a href="/campus/faculty/"><strong>Faculty</strong><span>Guided tracks</span></a>
+        <a href="/campus/library/"><strong>Library</strong><span>Shelves &amp; scout</span></a>
+        <a href="/campus/grading/"><strong>Progress</strong><span>Study mirror</span></a>
+        <a href="/campus/bots/"><strong>Bots</strong><span>On-device ops</span></a>
+        <a href="/campus/vault/"><strong>Vault</strong><span>Pins</span></a>
+        <a href="/campus/orientation/"><strong>Orientation</strong><span>How Campus works</span></a>
+        <a href="/campus/buddy/"><strong>Buddy</strong><span>Where next</span></a>
+        <a href="/campus/charter/"><strong>Charter</strong><span>Limits</span></a>
+        <a href="/campus/admission/"><strong>Admission</strong><span>Gate</span></a>
+        <a href="/campus/journey/"><strong>Journey</strong><span>Roadmap</span></a>
+        <a href="/campus/"><strong>Campus home</strong><span>Gate map</span></a>
+      </div>
+    </section>
+
+    <!-- Records -->
+    <section class="cu-section" aria-label="Study mirror records">
+      <h2>Study mirror · records</h2>
+      <p class="sub">Local recognition on this device only — not an ijāzah, fatwa license, or grade of īmān.</p>
+      <div class="cu-name-row">
+        <label class="cu-meta" for="cu-learner-name">Learner name</label>
+        <input id="cu-learner-name" type="text" maxlength="80" placeholder="Optional · stays on this device" autocomplete="nickname"/>
+        <button type="button" id="cu-learner-save">Save</button>
+      </div>
+      <p class="cu-meta" id="cu-learner-status"></p>
+      <div class="cu-path-rail" style="margin-top:.5rem">
+        <a href="/campus/grading/">Progress mirror</a>
+        <a href="/campus/desk/seeker/">Seeker desk</a>
+        <a href="/campus/">Campus map</a>
+      </div>
+    </section>
+
+    <p class="cu-meta">Primary reading:
+      <a href="https://quran.com" rel="noopener noreferrer" target="_blank">quran.com</a> ·
+      <a href="https://sunnah.com" rel="noopener noreferrer" target="_blank">sunnah.com</a> ·
+      <a href="/campus/charter/">Campus charter</a>
+    </p>
+    <p class="cu-meta">Educational only — not a fatwa · not a court · not a grade of īmān · prefer a living teacher for application.</p>
+  </div>
 </main>
 
+<script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261104C10" defer></script>
 <script src="/campus/assets/js/cu-seq-modules-v1.js?v=20261024R9" defer></script>
 <script src="/campus/assets/js/cu-seq-progress-v1.js?v=20261024R9" defer></script>
 <script src="/campus/assets/js/cu-seq-campus-v1.js?v=20261024R9" defer></script>
@@ -201,48 +255,29 @@
 <script src="/campus/assets/js/cu-campus-chrome-hk-d8.js?v=20261227CAMPUS-D8" defer></script>
 <script src="/campus/assets/js/cu-campus-edu-chrome-v1.js?v=20261231CAMPUS-FIX1" defer></script>
 <script id="cu-portal-learner-v1">
-/*! Portal learner name · cu_admission_v1 · educational only — not a fatwa */
 (function(w,d){
   var KEY="cu_admission_v1";
-  function read(){
-    try{ return JSON.parse(w.localStorage.getItem(KEY)||"null"); }catch(e){ return null; }
-  }
-  function write(partial){
+  function read(){ try{return JSON.parse(w.localStorage.getItem(KEY)||"null");}catch(e){return null;} }
+  function write(name){
     var cur=read()||{};
-    var next={
-      version:1,
-      name: partial.name!=null?String(partial.name):(cur.name||""),
-      intent: cur.intent||"",
-      declared: !!cur.declared,
-      ts: Date.now(),
-      hall: cur.hall||"portal"
-    };
-    try{ w.localStorage.setItem(KEY, JSON.stringify(next)); }catch(e){}
-    return next;
+    try{
+      w.localStorage.setItem(KEY, JSON.stringify({
+        version:1, name:name||"", intent:cur.intent||"", declared:!!cur.declared,
+        ts:Date.now(), hall:cur.hall||"portal"
+      }));
+    }catch(e){}
   }
   var input=d.getElementById("cu-learner-name");
   var status=d.getElementById("cu-learner-status");
   var btn=d.getElementById("cu-learner-save");
   var a=read();
-  if(input && a && a.name){ input.value=a.name; }
-  if(status && a && a.name){ status.textContent="Saved on this device · "+a.name; }
-  if(btn){
-    btn.addEventListener("click", function(){
-      var name=(input&&input.value||"").trim();
-      write({name:name});
-      if(status) status.textContent=name ? ("Saved on this device · "+name) : "Name cleared on this device";
-    });
-  }
-  /* If seq paints oversized nodes later, re-assert pill class on map */
-  function softenMap(){
-    var map=d.getElementById("seq-stage-map");
-    if(!map) return;
-    map.querySelectorAll("a,button,div").forEach(function(el){
-      if(el.children && el.children.length>3) return;
-      el.style.borderRadius="999px";
-    });
-  }
-  d.addEventListener("DOMContentLoaded", function(){ setTimeout(softenMap, 400); setTimeout(softenMap, 1500); });
+  if(input&&a&&a.name) input.value=a.name;
+  if(status&&a&&a.name) status.textContent="Saved on this device · "+a.name;
+  if(btn) btn.addEventListener("click", function(){
+    var name=(input&&input.value||"").trim();
+    write(name);
+    if(status) status.textContent=name?("Saved on this device · "+name):"Name cleared on this device";
+  });
 })(window,document);
 </script>
 </body>
