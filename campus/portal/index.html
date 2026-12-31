@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-clarity-room="university" data-campus-hall="portal"
   data-campus-hk="D8" data-campus-diet="D1" data-campus-page="portal"
-  data-invocation-key="Bismillāh" data-gov-build="CAMPUS-PORTAL-SLEEK-20261231">
+  data-invocation-key="Bismillāh" data-gov-build="CAMPUS-PORTAL-FOOTER-HARDEN-20261231">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Student portal · Clarity University</title>
-<meta name="clarity-build" content="CAMPUS-PORTAL-SLEEK-20261231"/>
+<meta name="clarity-build" content="CAMPUS-PORTAL-FOOTER-HARDEN-20261231"/>
 <meta name="clarity-gov" content="GOV-PAGE-UI-1"/>
 <meta name="description" content="Student portal — full-width campus desk. Educational only — not a fatwa, not a physical university, not a grade of īmān."/>
 
@@ -22,7 +22,6 @@
 <link rel="stylesheet" href="/campus/assets/css/cu-seq-v1.css?v=20261024R9"/>
 <script src="/campus/assets/js/cu-theme-early-v1.js?v=20261024R9"></script>
 <script src="/campus/assets/js/cu-uni-theme-v1.js?v=20261024R9"></script>
-<link rel="stylesheet" href="/campus/assets/css/cu-niyyah-footer-v1.css?v=20261119U26"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-diet-d2.css?v=20261227CAMPUS-D0D7"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-topo-c4.css?v=20261227CAMPUS-D0D7"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-chrome-hk-d8.css?v=20261227CAMPUS-D8"/>
@@ -220,6 +219,75 @@ footer .clarity-room-nav,
 .cu-merged-foot .cu-sources{font-size:.75rem;margin-top:.5rem}
 </style>
 
+
+<style id="cu-portal-footer-kill">
+/* Only our merged foot may speak at the bottom */
+footer.cu-foot,
+footer.cu-niyyah-footer,
+footer.cu-seq-footer,
+#cu-seq-footer,
+footer.cu-edu-chrome,
+footer.cu-edu-stamp-host,
+.cu-edu-stamp-footer,
+[data-cu-footer-injected],
+.cu-chrome-footer-extra,
+body > footer:not(.cu-merged-foot){
+  display:none!important;
+  visibility:hidden!important;
+  height:0!important;
+  max-height:0!important;
+  overflow:hidden!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+}
+/* duplicate room pills under footer */
+body > footer:not(.cu-merged-foot) .clarity-room-nav,
+.cu-niyyah-footer .clarity-room-nav,
+.cu-foot .clarity-room-nav,
+#cu-seq-footer .clarity-room-nav{
+  display:none!important
+}
+</style>
+<script id="cu-portal-footer-guard">
+/*! Portal footer guard · one disclaimer only · educational only — not a fatwa */
+(function(d){
+  function isOurs(el){
+    return el && el.classList && el.classList.contains("cu-merged-foot");
+  }
+  function obliterate(){
+    d.querySelectorAll("footer, #cu-seq-footer, [data-cu-footer-injected]").forEach(function(el){
+      if(isOurs(el)) return;
+      /* keep if inside main content sections */
+      if(el.closest && el.closest("main")) return;
+      try{ el.remove(); }catch(e){
+        el.style.display="none";
+        el.setAttribute("hidden","true");
+        el.setAttribute("aria-hidden","true");
+      }
+    });
+    /* room nav: keep only the first (top) */
+    var navs=d.querySelectorAll(".clarity-room-nav");
+    for(var i=1;i<navs.length;i++){
+      try{ navs[i].remove(); }catch(e){ navs[i].style.display="none"; }
+    }
+  }
+  function arm(){
+    obliterate();
+    try{
+      var mo=new MutationObserver(function(){ obliterate(); });
+      mo.observe(d.body,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", arm);
+  else arm();
+  setTimeout(obliterate, 0);
+  setTimeout(obliterate, 400);
+  setTimeout(obliterate, 1200);
+  setTimeout(obliterate, 3000);
+})(document);
+</script>
+
 </head>
 <body class="cu-page" data-campus-page="portal">
 
@@ -360,13 +428,10 @@ footer .clarity-room-nav,
 <script src="/campus/assets/js/cu-seq-modules-v1.js?v=20261024R9" defer></script>
 <script src="/campus/assets/js/cu-seq-progress-v1.js?v=20261024R9" defer></script>
 <script src="/campus/assets/js/cu-seq-campus-v1.js?v=20261024R9" defer></script>
-<script src="/campus/assets/js/cu-seq-footer-v1.js?v=20261024R9" defer></script>
 <script src="/campus/assets/js/cu-campus-foundation-v1.js?v=20261120U36" defer></script>
 <script src="/campus/assets/js/cu-campus-chrome-v2.js?v=20261120U45" defer></script>
-<script src="/campus/assets/js/cu-niyyah-footer-v1.js?v=20261119U26" defer></script>
 <script src="/campus/assets/js/cu-campus-shell-diet-d1.js?v=20261227CAMPUS-D0D7" defer></script>
 <script src="/campus/assets/js/cu-campus-chrome-hk-d8.js?v=20261227CAMPUS-D8" defer></script>
-<script src="/campus/assets/js/cu-campus-edu-chrome-v1.js?v=20261231CAMPUS-FIX1" defer></script>
 <script id="cu-portal-learner-v1">
 (function(w,d){
   var KEY="cu_admission_v1";
@@ -416,5 +481,6 @@ footer .clarity-room-nav,
 })(document);
 </script>
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
