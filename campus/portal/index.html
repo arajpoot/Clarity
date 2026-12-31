@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-clarity-room="university" data-campus-hall="portal"
   data-campus-hk="D8" data-campus-diet="D1" data-campus-page="portal"
-  data-invocation-key="Bismillāh" data-gov-build="CAMPUS-PORTAL-FW-20261231">
+  data-invocation-key="Bismillāh" data-gov-build="CAMPUS-PORTAL-FACULTY-PILLS-20261231">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Student portal · Clarity University</title>
-<meta name="clarity-build" content="CAMPUS-PORTAL-FW-20261231"/>
+<meta name="clarity-build" content="CAMPUS-PORTAL-FACULTY-PILLS-20261231"/>
 <meta name="clarity-gov" content="GOV-PAGE-UI-1"/>
 <meta name="description" content="Student portal — full-width campus desk. Educational only — not a fatwa, not a physical university, not a grade of īmān."/>
 
@@ -104,6 +104,41 @@ html,body{max-width:100%;overflow-x:hidden;margin:0}
 }
 /* Room nav on top, full width */
 .clarity-room-nav{width:100%;box-sizing:border-box}
+
+/* Sleek single-line top rails */
+.clarity-room-nav{
+  display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;gap:.35rem!important;justify-content:center!important;
+  padding:.45rem .65rem!important;scrollbar-width:none;
+}
+.clarity-room-nav::-webkit-scrollbar{display:none}
+.clarity-room-nav a{
+  flex:0 0 auto!important;white-space:nowrap!important;
+  padding:.35rem .7rem!important;border-radius:999px!important;font-size:.78rem!important
+}
+.cu-banner{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:nowrap}
+.cu-banner-actions{display:flex;flex-wrap:nowrap;gap:.3rem;align-items:center;overflow-x:auto}
+.cu-banner-actions .cu-theme-pill,.cu-banner-actions .cu-main-link{flex:0 0 auto;white-space:nowrap}
+.cu-path-rail{
+  display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;gap:.35rem!important;justify-content:flex-start!important;
+  scrollbar-width:none;padding-bottom:.15rem
+}
+.cu-path-rail::-webkit-scrollbar{display:none}
+.cu-path-rail a,.cu-path-rail span.cu-path-label{flex:0 0 auto;white-space:nowrap}
+.cu-faculty-tracks{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0 .35rem}
+.cu-faculty-tracks a{
+  display:inline-flex;padding:.42rem .85rem;border-radius:999px;font-size:.82rem;font-weight:600;
+  text-decoration:none;color:#e8f0ea;border:1px solid rgba(212,180,90,.38);
+  background:rgba(15,42,34,.55)
+}
+.cu-faculty-tracks a:hover{border-color:#c9a227;background:rgba(201,162,39,.14)}
+/* Hide duplicate room strip if chrome/footer injects another room nav at bottom */
+footer .clarity-room-nav,
+.cu-foot .clarity-room-nav,
+#cu-room-nav-bottom,
+.cu-niyyah-footer .clarity-room-nav{display:none!important}
+
 </style>
 <script>
 (function(){
@@ -178,13 +213,21 @@ html,body{max-width:100%;overflow-x:hidden;margin:0}
     <div id="seq-continue-slot"></div>
     <div id="seq-stage-map" class="seq-stage-map" aria-label="Stage map"></div>
 
-    <!-- Faculty desk (replaces Study loop) -->
+    <!-- Faculty desk · track pills (live /campus/faculty/*) -->
     <section class="cu-section cu-faculty-desk" aria-label="Faculty desk">
       <h2>Faculty desk</h2>
-      <p class="sub">Guided lesson from the current module — educational tracks only. The path loop lives on the bottom bar (Learn · Practice · Review · Hall).</p>
-      <p class="sub">Open Faculty for a paced reading of what you are on. Not a substitute for a living teacher · not a fatwa.</p>
+      <p class="sub">Guided tracks on this device — educational only. Not a substitute for a living teacher · not a fatwa. Path loop stays on the bottom bar (Learn · Practice · Review · Hall).</p>
+      <p class="cu-meta" style="margin:0 0 .35rem">Tracks</p>
+      <div class="cu-faculty-tracks" role="list">
+        <a role="listitem" href="/campus/faculty/aqidah/">ʿAqīdah</a>
+        <a role="listitem" href="/campus/faculty/arabic/">Arabic</a>
+        <a role="listitem" href="/campus/faculty/fiqh/">Fiqh</a>
+        <a role="listitem" href="/campus/faculty/quran/">Qurʾān</a>
+        <a role="listitem" href="/campus/faculty/seerah/">Sīrah</a>
+        <a role="listitem" href="/campus/faculty/tajweed/">Tajwīd</a>
+      </div>
       <div class="cu-faculty-actions">
-        <a class="btn" href="/campus/faculty/">Open Faculty →</a>
+        <a class="btn" href="/campus/faculty/">Faculty hub →</a>
         <a class="ghost" href="/campus/desk/seeker/">Seeker desk</a>
         <a class="ghost" href="/campus/orientation/">Orientation</a>
         <a class="ghost" href="/campus/grading/">Progress mirror</a>
@@ -280,5 +323,28 @@ html,body{max-width:100%;overflow-x:hidden;margin:0}
   });
 })(window,document);
 </script>
+
+<script id="cu-portal-dedupe-rooms">
+(function(d){
+  function hideDup(){
+    var navs=d.querySelectorAll(".clarity-room-nav");
+    if(navs.length>1){
+      for(var i=1;i<navs.length;i++){ navs[i].setAttribute("hidden","true"); navs[i].style.display="none"; }
+    }
+    /* footer room chip rows that repeat Companion Yawm Port University */
+    d.querySelectorAll("footer, .cu-foot, .cu-niyyah-footer, [data-cu-footer]").forEach(function(f){
+      f.querySelectorAll("a[href='/campus/'], a[href='/companion/'], a[href='/daily/']").forEach(function(a){
+        var row=a.parentElement;
+        if(row && row.querySelectorAll("a").length>=4 && row!==d.querySelector(".clarity-room-nav")){
+          /* only hide compact chip rows under footer, not main content links */
+          if(f.contains(row) && row.tagName!=="NAV"){ /* leave */ }
+        }
+      });
+    });
+  }
+  d.addEventListener("DOMContentLoaded", function(){ hideDup(); setTimeout(hideDup, 600); setTimeout(hideDup, 1800); });
+})(document);
+</script>
+
 </body>
 </html>
