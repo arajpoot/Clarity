@@ -1,0 +1,383 @@
+/*! cu-campus-charter-chrome-v1 · 20261231CAMPUS-CHROME1
+ * Binding Campus page UI — harmonized with live Charter (/charter/ · /campus/charter/)
+ * Tokens · banner · cards · quotes · stamps · topography
+ * Educational only — not a fatwa
+ */
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&display=swap");
+
+/* ── Design tokens (Charter lockup) ── */
+html[data-clarity-room="campus"] ,
+html[data-clarity-room="university"],
+html[data-campus-surface="1"] {
+  --cu-ch-bg: #070f0c;
+  --cu-ch-panel: rgba(12, 28, 20, 0.92);
+  --cu-ch-line: rgba(201, 162, 39, 0.48);
+  --cu-ch-gold: #c9a227;
+  --cu-ch-gold-soft: #e8d5a3;
+  --cu-ch-text: #e8f0ea;
+  --cu-ch-muted: #a8b8ae;
+  --cu-ch-green: #0d4f3c;
+  --cu-ch-green-deep: #0a2e24;
+  --cu-ch-banner-top: #0f3d30;
+  --cu-ch-radius: 16px;
+  --cu-ch-font-display: "Cormorant Garamond", Georgia, serif;
+  --cu-ch-font-arabic: Amiri, "Noto Naskh Arabic", serif;
+  --cu-ch-font-body: Georgia, "Times New Roman", serif;
+}
+
+html[data-theme="light"][data-clarity-room="campus"],
+html[data-theme="light"][data-clarity-room="university"],
+html[data-theme="light"][data-campus-surface="1"] {
+  --cu-ch-bg: #f3efe4;
+  --cu-ch-panel: #fffcf5;
+  --cu-ch-line: rgba(30, 80, 60, 0.22);
+  --cu-ch-gold: #8a6a20;
+  --cu-ch-gold-soft: #6b5420;
+  --cu-ch-text: #1a221c;
+  --cu-ch-muted: #5a6a60;
+  --cu-ch-green: #1e7d5e;
+  --cu-ch-green-deep: #e8f2ec;
+  --cu-ch-banner-top: #1e7d5e;
+}
+
+/* ── Body canvas (Charter atmosphere) ── */
+html[data-clarity-room="campus"] body,
+html[data-clarity-room="university"] body,
+html[data-campus-surface="1"] body {
+  margin: 0;
+  font-family: var(--cu-ch-font-body) !important;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(201, 162, 39, 0.12), transparent 45%),
+    radial-gradient(ellipse at 100% 40%, rgba(13, 79, 60, 0.25), transparent 40%),
+    var(--cu-ch-bg) !important;
+  color: var(--cu-ch-text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+html[data-clarity-room="campus"] a,
+html[data-clarity-room="university"] a,
+html[data-campus-surface="1"] a {
+  color: var(--cu-ch-gold);
+}
+
+/* ── Top banner · single rooms row (Charter .cu-banner) ── */
+.cu-banner,
+.cu-topbar,
+.lab-topstrip,
+.campus-chrome-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.65rem clamp(0.75rem, 2.5vw, 1.35rem);
+  background:
+    linear-gradient(135deg, rgba(201, 162, 39, 0.18) 0%, transparent 42%),
+    linear-gradient(180deg, var(--cu-ch-banner-top) 0%, var(--cu-ch-green-deep) 48%, #081f18 100%);
+  border-bottom: 2px solid var(--cu-ch-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.12), 0 8px 24px rgba(0, 0, 0, 0.35);
+  color: #f6e7b2;
+  width: 100%;
+  box-sizing: border-box;
+  backdrop-filter: blur(6px);
+}
+
+.cu-banner a,
+.cu-topbar a,
+.campus-chrome-banner a {
+  color: #f6e7b2;
+  text-decoration: none;
+}
+
+.cu-brand,
+.cu-topbar-brand {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.cu-brand-mark,
+.cu-topbar-brand .mark {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #1a6b52, #0a3d2f);
+  border: 1px solid var(--cu-ch-gold);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--cu-ch-gold);
+  box-shadow: 0 0 12px rgba(201, 162, 39, 0.25);
+  font-family: var(--cu-ch-font-arabic);
+}
+
+.cu-brand strong,
+.cu-topbar-brand strong {
+  font-family: var(--cu-ch-font-display);
+  font-size: 1.05rem;
+  color: #f6e7b2;
+}
+
+.cu-brand small,
+.cu-topbar-brand small {
+  display: block;
+  font-size: 0.62rem;
+  opacity: 0.88;
+  letter-spacing: 0.04em;
+}
+
+.room-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+}
+
+.room-pills a {
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: 999px;
+  padding: 0.32rem 0.72rem;
+  font-size: 0.78rem;
+  background: rgba(0, 0, 0, 0.22);
+  color: #f6e7b2 !important;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.room-pills a:hover,
+.room-pills a[aria-current="page"] {
+  border-color: var(--cu-ch-gold);
+  background: rgba(201, 162, 39, 0.22);
+  color: #fff8e7 !important;
+}
+
+/* ── Main stream width (Charter GOV-WIDTH) ── */
+html[data-clarity-room="campus"] main,
+html[data-clarity-room="university"] main,
+html[data-campus-surface="1"] main,
+main.ch-main,
+main.lab-main,
+main.cu-main {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 1.15rem clamp(0.85rem, 3vw, 2rem) 3rem !important;
+  box-sizing: border-box;
+}
+
+/* ── Hero · basmala · shahādah (topography §C1) ── */
+.ch-hero,
+.cu-hero,
+.campus-hero {
+  text-align: center;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.ch-bismillah,
+.cu-bismillah,
+.campus-bismillah {
+  font-family: var(--cu-ch-font-arabic);
+  font-size: clamp(1.4rem, 4.2vw, 1.95rem);
+  color: var(--cu-ch-gold);
+  margin: 0 0 0.2rem;
+}
+
+.ch-bismillah-en,
+.cu-bismillah-en {
+  font-size: 0.8rem;
+  opacity: 0.88;
+  margin: 0 0 0.85rem;
+}
+
+.ch-shahadah,
+.cu-shahadah {
+  font-family: var(--cu-ch-font-arabic);
+  font-size: clamp(1.05rem, 3vw, 1.32rem);
+  color: var(--cu-ch-gold-soft);
+  margin: 0 0 0.3rem;
+  line-height: 1.75;
+}
+
+.ch-shahadah-en {
+  font-size: 0.86rem;
+  opacity: 0.9;
+  margin: 0 0 1rem;
+}
+
+.ch-hero h1,
+.cu-hero h1,
+.campus-hero h1,
+html[data-clarity-room="campus"] h1,
+html[data-clarity-room="university"] h1 {
+  font-family: var(--cu-ch-font-display);
+  font-size: clamp(1.65rem, 4vw, 2.15rem);
+  color: var(--cu-ch-gold);
+  margin: 0.15rem 0 0.4rem;
+  font-weight: 600;
+}
+
+.ch-lead {
+  max-width: 42rem;
+  margin: 0 auto;
+  font-size: 0.93rem;
+}
+
+/* ── Cards · panels (Charter .ch-card → Campus surfaces) ── */
+.ch-card,
+.cu-card,
+.campus-card,
+html[data-clarity-room="campus"] .dvi-panel,
+html[data-clarity-room="campus"] .lab-panel,
+html[data-clarity-room="campus"] .lab-card,
+html[data-clarity-room="campus"] .uni-panel,
+html[data-clarity-room="campus"] section.tool-section,
+html[data-clarity-room="university"] .dvi-panel,
+html[data-clarity-room="university"] .lab-panel,
+html[data-campus-surface="1"] .cu-panel {
+  border: 1.5px solid rgba(201, 162, 39, 0.5) !important;
+  border-radius: var(--cu-ch-radius) !important;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(201, 162, 39, 0.08), transparent 50%),
+    linear-gradient(165deg, rgba(12, 28, 20, 0.97), rgba(8, 16, 12, 0.98)) !important;
+  padding: 1.1rem 1.15rem;
+  margin: 0 0 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--cu-ch-text);
+}
+
+html[data-theme="light"][data-clarity-room="campus"] .ch-card,
+html[data-theme="light"][data-clarity-room="campus"] .dvi-panel,
+html[data-theme="light"][data-clarity-room="campus"] .lab-panel {
+  background: linear-gradient(165deg, #fffcf5, #f5efe0) !important;
+}
+
+.ch-card h2,
+.cu-card h2,
+.campus-card h2,
+html[data-clarity-room="campus"] .dvi-panel h2,
+html[data-clarity-room="campus"] .lab-panel h2,
+html[data-clarity-room="university"] h2 {
+  font-family: var(--cu-ch-font-display) !important;
+  color: var(--cu-ch-gold) !important;
+  font-size: 1.22rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+/* ── Quote / āyah blocks ── */
+.ch-quote,
+.cu-quote,
+.campus-quote {
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid var(--cu-ch-gold);
+  background: rgba(201, 162, 39, 0.07);
+  border-radius: 0 12px 12px 0;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ch-quote .ch-ar,
+.cu-quote .ch-ar {
+  font-family: var(--cu-ch-font-arabic);
+  font-size: 1.15rem;
+  color: var(--cu-ch-gold);
+  margin: 0 0 0.35rem;
+  line-height: 1.7;
+}
+
+.ch-quote cite,
+.cu-quote cite {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.88;
+  margin-top: 0.35rem;
+  font-style: normal;
+}
+
+/* ── Pills / chips ── */
+.lab-chip,
+.cu-chip,
+.chips button,
+html[data-clarity-room="campus"] .chip {
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.78rem;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--cu-ch-gold-soft);
+  cursor: pointer;
+}
+
+.lab-chip:hover,
+.chips button.active,
+.chips button:hover {
+  border-color: var(--cu-ch-gold);
+  background: rgba(201, 162, 39, 0.22);
+}
+
+/* ── Stamps · footers (honesty + topography) ── */
+.ch-stamp,
+.cu-edu-stamp,
+.edu-stamp,
+.lab-note,
+.cu-foot,
+.ch-footer,
+.cu-edu-chrome-foot {
+  font-size: 0.84rem;
+  opacity: 0.92;
+  line-height: 1.45;
+}
+
+.ch-footer,
+.cu-foot,
+.cu-edu-chrome-foot,
+#cu-edu-chrome-foot-static {
+  margin-top: 1.25rem;
+  padding: 1rem clamp(0.85rem, 3vw, 2rem) 1.5rem;
+  border-top: 1px solid var(--cu-ch-line);
+  text-align: center;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.cu-edu-chrome-foot .cu-edu-bismillah,
+#cu-edu-chrome-foot-static .cu-edu-bismillah {
+  font-family: var(--cu-ch-font-arabic);
+  font-size: 1.05rem;
+  color: var(--cu-ch-gold);
+  margin: 0 0 0.35rem;
+}
+
+.cu-edu-chrome-foot .cu-edu-stamp,
+#cu-edu-chrome-foot-static .cu-edu-stamp {
+  color: var(--cu-ch-gold-soft);
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+
+.cu-edu-chrome-foot a,
+#cu-edu-chrome-foot-static a,
+.ch-footer a {
+  color: var(--cu-ch-gold);
+}
+
+/* ── Theme pills (Day / Night / System) if present ── */
+.cu-theme-pill {
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.72rem;
+  background: rgba(0, 0, 0, 0.2);
+  color: #f6e7b2;
+}
+
+/* ── Reduce clash with older campus diet skins ── */
+html[data-clarity-room="campus"] .lab-topstrip {
+  /* prefer cu-topbar charter style when both exist */
+}
