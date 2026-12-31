@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-clarity-room="university" data-campus-hall="faculty" data-campus-hk="D8" data-campus-page="faculty" data-gov-build="CAMPUS-FACULTY-HK-20261231">
+<html lang="en" data-theme="light" data-clarity-room="university" data-campus-hall="faculty" data-campus-hk="D8" data-campus-page="faculty" data-gov-build="CAMPUS-FACULTY-STREAM-20261231">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Faculty · Clarity University</title>
-<meta name="clarity-build" content="CAMPUS-FACULTY-HK-20261231"/>
+<meta name="clarity-build" content="CAMPUS-FACULTY-STREAM-20261231"/>
 <link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261104C10"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-critical-v1.css?v=20261024R9"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-shell-n1.css?v=20261024R9"/>
@@ -43,6 +43,13 @@ footer.cu-foot,footer.cu-niyyah-footer,#cu-seq-footer,body>footer:not(.cu-merged
 .cu-merged-foot .ayah{font-family:Amiri,serif;color:#e8d5a3;font-size:1.05rem}
 .cu-merged-foot p{margin:.35rem auto;max-width:36rem;font-size:.8rem;line-height:1.45;color:#9bb5a8}
 .cu-merged-foot a{color:#c9a227}
+
+/* faculty streamline — block legacy injectors */
+#fac-office-line,.cu-staff-strip,#cu-staff-strip,#cu-assign-slot,#cu-mirror-line,
+#cu-seal-slot,#cu-grad-slot,#seq-faculty-root,#fac-lesson,#fac-grid,
+[data-cu-resources],.cu-res-rail,.fac-modal,.faculty-tip-layer,
+.cu-faculty-drawer,.vle-faculty-panel{display:none!important;height:0!important;overflow:hidden!important}
+
 </style>
 </head>
 <body data-campus-page="faculty">
@@ -142,10 +149,7 @@ footer.cu-foot,footer.cu-niyyah-footer,#cu-seq-footer,body>footer:not(.cu-merged
       <a class="ghost" href="/companion/#action">Companion Action (shell)</a>
     </div>
   </section>
-  <div id="fac-lesson" hidden></div>
-  <div id="cu-staff-strip"></div>
-  <div id="seq-faculty-root"></div>
-</main>
+  </main>
 <footer class="cu-merged-foot">
   <p class="ayah" lang="ar" dir="rtl">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
   <p>Quran 20:114 · <a href="https://quran.com/20/114" target="_blank" rel="noopener">quran.com/20/114</a></p>
@@ -156,19 +160,5 @@ footer.cu-foot,footer.cu-niyyah-footer,#cu-seq-footer,body>footer:not(.cu-merged
 <script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261104C10" defer></script>
 <script src="/campus/assets/js/cu-campus-chrome-v2.js?v=20261120U45" defer></script>
 <script src="/campus/assets/js/cu-campus-chrome-hk-d8.js?v=20261227CAMPUS-D8" defer></script>
-<script src="/campus/assets/faculty/faculty-controller-v1.js?v=20261024LIB" defer></script>
-<script src="/campus/assets/js/cu-faculty-lifecycle-v1.js?v=20261024LIB" defer></script>
-<script src="/campus/assets/js/cu-seq-faculty-v1.js?v=20261024LIB" defer></script>
-<script>
-(function(d){function go(){
-d.querySelectorAll("footer,#cu-seq-footer").forEach(function(el){
-if(el.classList&&el.classList.contains("cu-merged-foot"))return;
-try{el.remove()}catch(e){el.style.display="none"}});
-} 
-if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",go);else go();
-setTimeout(go,500);
-try{new MutationObserver(go).observe(d.body,{childList:true,subtree:true})}catch(e){}
-})(document);
-</script>
-</body>
+
 </html>
