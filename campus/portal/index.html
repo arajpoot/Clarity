@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-clarity-room="university" data-campus-hall="portal"
   data-campus-hk="D8" data-campus-diet="D1" data-campus-page="portal"
-  data-invocation-key="Bismillāh" data-gov-build="CAMPUS-PORTAL-FACULTY-PILLS-20261231">
+  data-invocation-key="Bismillāh" data-gov-build="CAMPUS-PORTAL-SLEEK-20261231">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Student portal · Clarity University</title>
-<meta name="clarity-build" content="CAMPUS-PORTAL-FACULTY-PILLS-20261231"/>
+<meta name="clarity-build" content="CAMPUS-PORTAL-SLEEK-20261231"/>
 <meta name="clarity-gov" content="GOV-PAGE-UI-1"/>
 <meta name="description" content="Student portal — full-width campus desk. Educational only — not a fatwa, not a physical university, not a grade of īmān."/>
 
@@ -154,6 +154,72 @@ footer .clarity-room-nav,
   } catch(e) {}
 })();
 </script>
+
+<style id="cu-portal-compact-v1">
+/* One-line room + brand bar */
+.clarity-room-nav{
+  display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch;gap:.28rem!important;justify-content:center!important;
+  padding:.28rem .5rem!important;min-height:0!important;scrollbar-width:none;
+  border-bottom:1px solid rgba(212,180,90,.15);
+}
+.clarity-room-nav::-webkit-scrollbar{display:none}
+.clarity-room-nav a{
+  flex:0 0 auto!important;white-space:nowrap!important;
+  padding:.22rem .55rem!important;border-radius:999px!important;font-size:.72rem!important;
+  line-height:1.2!important
+}
+.cu-banner{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:.4rem!important;flex-wrap:nowrap!important;
+  padding:.28rem .65rem!important;min-height:0!important;
+  border-bottom:1px solid rgba(212,180,90,.12);
+}
+.cu-banner .cu-brand{display:flex;align-items:center;gap:.4rem;text-decoration:none;min-width:0}
+.cu-banner .cu-brand-mark{font-size:.95rem;line-height:1}
+.cu-banner .cu-brand small{display:none} /* drop second line under brand */
+.cu-banner .cu-brand strong{font-size:.82rem;white-space:nowrap}
+.cu-banner-actions{display:flex;flex-wrap:nowrap;gap:.25rem;align-items:center}
+.cu-banner-actions .cu-theme-pill{
+  padding:.18rem .45rem!important;font-size:.68rem!important;line-height:1.2!important;
+  min-height:0!important
+}
+.cu-banner-actions .cu-main-link{font-size:.72rem;padding:.18rem .4rem;white-space:nowrap}
+.cu-hero-fw{padding:.85rem 1rem .75rem!important}
+.cu-hero-fw h1{margin:.15rem 0 .3rem!important;font-size:clamp(1.35rem,3.8vw,1.7rem)!important}
+/* Path under hero */
+.cu-path-under-hero{
+  width:100%;box-sizing:border-box;padding:.45rem .75rem .55rem;
+  border-bottom:1px solid rgba(212,180,90,.14);
+  background:rgba(8,18,14,.55)
+}
+.cu-path-under-hero .cu-path-rail{
+  display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+  gap:.32rem!important;justify-content:center!important;scrollbar-width:none;
+  margin:0!important
+}
+.cu-path-under-hero .cu-path-rail::-webkit-scrollbar{display:none}
+.cu-path-under-hero .cu-path-rail a,
+.cu-path-under-hero .cu-path-rail span.cu-path-label{
+  flex:0 0 auto;white-space:nowrap;
+  padding:.32rem .7rem!important;font-size:.75rem!important
+}
+/* Merged footer disclaimer */
+.cu-merged-foot{
+  width:100%;box-sizing:border-box;margin:1.25rem 0 0;padding:1rem 1.1rem 1.35rem;
+  border-top:1px solid rgba(212,180,90,.28);
+  background:linear-gradient(180deg,rgba(8,18,14,.4),rgba(4,10,8,.95));
+  text-align:center
+}
+.cu-merged-foot .ayah{
+  font-family:Amiri,serif;color:#e8d5a3;font-size:1.05rem;margin:0 0 .25rem
+}
+.cu-merged-foot .ayah-ref{font-size:.78rem;margin:0 0 .65rem;opacity:.9}
+.cu-merged-foot p{margin:.35rem auto;max-width:36rem;font-size:.8rem;line-height:1.45;color:#9bb5a8}
+.cu-merged-foot a{color:#c9a227}
+.cu-merged-foot .cu-sources{font-size:.75rem;margin-top:.5rem}
+</style>
+
 </head>
 <body class="cu-page" data-campus-page="portal">
 
@@ -188,26 +254,23 @@ footer .clarity-room-nav,
   <p class="lead">Your on-device dashboard — stages, faculty, and halls. Educational only — not a physical university · not a fatwa · not a grade of īmān.</p>
 </section>
 
+<div class="cu-path-under-hero" aria-label="Stage path">
+  <div class="cu-path-rail" role="navigation">
+    <span class="cu-path-label">PATH</span>
+    <a href="/campus/desk/">Desk</a>
+    <a href="/campus/desk/seeker/">Seeker</a>
+    <a href="/campus/desk/practice/">Practice</a>
+    <a href="/campus/desk/consistency/">Consistency</a>
+    <a href="/campus/desk/transmission/">Transmission</a>
+    <a href="/campus/grading/">Progress</a>
+    <a class="is-here" href="/campus/portal/" aria-current="page">Portal</a>
+  </div>
+</div>
+
+
 <main class="cu-fw">
   <div class="cu-fw-inner">
 
-    <!-- Path rail -->
-    <section class="cu-section" aria-label="Path">
-      <p class="sub" style="margin:0 0 .4rem;text-align:center;color:#c9a227;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase">Campus · Portal</p>
-      <div class="cu-path-rail" role="navigation" aria-label="Stage path">
-        <span class="cu-path-label">PATH</span>
-        <a href="/campus/desk/">Desk</a>
-        <a href="/campus/desk/seeker/">Seeker</a>
-        <a href="/campus/desk/practice/">Practice</a>
-        <a href="/campus/desk/consistency/">Consistency</a>
-        <a href="/campus/desk/transmission/">Transmission</a>
-        <a href="/campus/grading/">Progress</a>
-        <a class="is-here" href="/campus/portal/" aria-current="page">Portal</a>
-      </div>
-      <div class="cu-path-rail">
-        <a href="/campus/#more-halls">More · halls &amp; modules</a>
-      </div>
-    </section>
 
     <!-- Continue + stage map (seq) -->
     <div id="seq-continue-slot"></div>
@@ -276,15 +339,22 @@ footer .clarity-room-nav,
         <a href="/campus/">Campus map</a>
       </div>
     </section>
-
-    <p class="cu-meta">Primary reading:
-      <a href="https://quran.com" rel="noopener noreferrer" target="_blank">quran.com</a> ·
-      <a href="https://sunnah.com" rel="noopener noreferrer" target="_blank">sunnah.com</a> ·
-      <a href="/campus/charter/">Campus charter</a>
-    </p>
-    <p class="cu-meta">Educational only — not a fatwa · not a court · not a grade of īmān · prefer a living teacher for application.</p>
   </div>
 </main>
+
+<footer class="cu-merged-foot" role="contentinfo">
+  <p class="ayah" lang="ar" dir="rtl">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
+  <p class="ayah-ref">Qurʾān 20:114 · <a href="https://quran.com/20/114" rel="noopener noreferrer" target="_blank">quran.com/20/114</a></p>
+  <p>Clarity University is an ordered path on this device — stages, practice, and a study mirror — not a campus certificate, not a fatwa desk, not a grade of īmān. Knowledge is sought for Allāh; teachers of flesh and blood remain the guide.</p>
+  <p class="cu-sources">Primary texts:
+    <a href="https://quran.com" rel="noopener noreferrer" target="_blank">quran.com</a> ·
+    <a href="https://sunnah.com" rel="noopener noreferrer" target="_blank">sunnah.com</a> ·
+    <a href="/campus/charter/">Campus charter</a>
+  </p>
+  <p style="font-size:.72rem;opacity:.85;margin-top:.55rem">Educational only — not a fatwa · not a court · not a grade of īmān · not an ijāzah · prefer a living teacher for application. Progress stays on this device unless you export it.</p>
+</footer>
+
+
 
 <script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261104C10" defer></script>
 <script src="/campus/assets/js/cu-seq-modules-v1.js?v=20261024R9" defer></script>
