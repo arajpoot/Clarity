@@ -1,13 +1,17 @@
-# Governance · Craft Isnād package
+# Governance seals · Craft Isnād / Institute pack
 
-**Bismillāh.**
+**Master (live):** https://clarity-dawah.fyi/docs/governance/ · `GOV-20261228-TAWHEED-FORTRESS`  
+**Castle:** https://clarity-dawah.fyi/docs/GOVERNANCE_CONTRACT.md  
 
 | File | Role |
 |------|------|
-| CRAFT_ISNAD_HARD_AUDIT.md | Human hard-audit report (GREEN) |
-| CRAFT_ISNAD_HARD_AUDIT.json | Machine audit matrix |
-| BUILD_SEAL_ISNAD1.json | Deploy seal |
+| `CRAFT_CONTRACT.md` | Filled Craft room board (FORTRESS1) |
+| `CRAFT_FORTRESS_CLAUSE_AUDIT.md` | Clause-by-clause gap fill audit |
+| `CRAFT_FORTRESS_CLAUSE_AUDIT.json` | Machine mirror |
+| `GOVERNANCE.FORTRESS.json` | Snapshot of live fortress machine mirror |
+| `GOVERNANCE_CONTRACT.CASTLE.md` | Snapshot of castle-wide contract |
+| `CRAFT_ISNAD_HARD_AUDIT.*` | Prior Isnād hard audit |
 
-On GitHub these belong under `docs/governance/` at the repo root (same pattern as other Clarity governance receipts). The desk itself remains only under `craft/`.
+Deploy Craft board to repo `craft/CRAFT_CONTRACT.md` and optionally mirror under `docs/governance/`.
 
 Educational only — not a fatwa.
