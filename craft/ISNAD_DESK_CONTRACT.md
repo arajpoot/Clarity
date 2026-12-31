@@ -1,19 +1,26 @@
-# Craft · Authentic Ḥadīth Isnād Graph desk · ISNAD1
+# Craft · Authentic Ḥadīth Isnād Graph desk
 
-**Bismillāh.** Educational only — not a fatwa.
+**Bismillāh.** Educational only — not a fatwa · not a site authenticity ruling.
+
+## Parent boards
+- Master: `GOV-20261228-TAWHEED-FORTRESS`
+- Craft room: `craft/CRAFT_CONTRACT.md` · `20261230CRAFT-FORTRESS1`
+- Castle: `docs/GOVERNANCE_CONTRACT.md` (§3 enrichment hold)
 
 ## Scope
-- **Additional Craft workbench** (alongside meme · tajweed · calligraphy · quiz · notes · institute). Same Craft isolation rules.
 - Path: `/craft/isnad/` only
-- Assets: `/craft/assets/craft-isnad-graph-v1.*` + `/craft/assets/data/isnad-curated-v1.json`
+- Assets: `/craft/assets/craft-isnad-graph-v1.*` + `/craft/assets/data/isnad-*.json`
 - Isolation: Craft only — no Companion shell, no Amānah vault, no Campus desk, no Yawm SoT
 
-## Rules
-1. Curated high-confidence subset only; never invent isnāds or grades.
-2. Every report: collection · number · grade · sunnah.com URL.
-3. Permanent disclaimer on desk.
-4. Fail closed if data pack missing.
-5. Storage if added later: `clarity.craft.isnad.*` only.
+## Rules (stricter)
+1. Curated high-confidence subset; never invent isnāds or grades.
+2. Every report: collection · number · grade (when known) · sunnah.com URL.
+3. Analysis layers = educational structural observations on desk data — **not** classical rulings of authenticity.
+4. Permanent disclaimer on desk; visible after hard-refresh (§V).
+5. Storage: `clarity.craft.isnad.*` only.
+6. Fail closed / honest sparse states if data missing (§G1).
 
 ## Governance
-Bound under root Craft contract + castle unified governance (Bismillāh key). Enrichment hold: other Craft plaques unchanged.
+Bound under Craft FORTRESS1 board + master fortress. Enrichment hold: other Craft islands unchanged unless named in the same seal.
+
+Pack reference: `20261230ISNAD71`
