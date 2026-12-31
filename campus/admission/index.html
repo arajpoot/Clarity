@@ -13,7 +13,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Admission · Gate · Clarity University</title>
-<meta name="clarity-build" content="CAMPUS-G1-ADMISSION-CHROME-20261231"/>
+<meta name="clarity-build" content="CAMPUS-G1-STORAGE-20261231"/>
 <meta name="clarity-gov" content="GOV-PAGE-UI-1"/>
 <meta name="description" content="On-device admission gate for Clarity University. Educational only — not a fatwa, not a physical university, not a grade of īmān."/>
 
@@ -194,63 +194,219 @@ html,body{max-width:100%;overflow-x:hidden}
 <!-- §C1 chrome engines · soft-noop outside their DOM -->
 <script src="/campus/assets/js/cu-campus-foundation-v1.js?v=20261120U36" defer></script>
 <script src="/campus/assets/js/cu-campus-chrome-v2.js?v=20261120U45" defer></script>
+
+<script id="cu-campus-storage-v1">
+/*! Clarity Campus localStorage contract · educational only — not a fatwa
+ * Keys (this device only):
+ *   cu_admission_v1  — registration / declarations
+ *   cu_campus_door_v1 — landing door seen + path
+ * Schema is versioned; readers tolerate missing fields.
+ */
+(function (w) {
+  "use strict";
+  if (w.ClarityCampusStorage) return;
+
+  var KEYS = {
+    admission: "cu_admission_v1",
+    door: "cu_campus_door_v1"
+  };
+  var VERSION = 1;
+
+  function safeParse(raw) {
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+  function read(key) {
+    try { return safeParse(w.localStorage.getItem(key)); } catch (e) { return null; }
+  }
+  function write(key, obj) {
+    try {
+      w.localStorage.setItem(key, JSON.stringify(obj));
+      return true;
+    } catch (e) { return false; }
+  }
+  function remove(key) {
+    try { w.localStorage.removeItem(key); return true; } catch (e) { return false; }
+  }
+
+  function getAdmission() {
+    var a = read(KEYS.admission);
+    if (!a || typeof a !== "object") return null;
+    return a;
+  }
+  function setAdmission(partial) {
+    var cur = getAdmission() || {};
+    var next = {
+      version: VERSION,
+      name: (partial.name != null ? String(partial.name) : cur.name) || "",
+      intent: (partial.intent != null ? String(partial.intent) : cur.intent) || "",
+      declared: partial.declared != null ? !!partial.declared : !!cur.declared,
+      ts: partial.ts || Date.now(),
+      hall: "admission"
+    };
+    write(KEYS.admission, next);
+    return next;
+  }
+  function clearAdmission() {
+    remove(KEYS.admission);
+  }
+
+  function getDoor() {
+    var d = read(KEYS.door);
+    if (!d || typeof d !== "object") return null;
+    return d;
+  }
+  function setDoor(partial) {
+    var cur = getDoor() || {};
+    var next = {
+      version: VERSION,
+      seen: partial.seen != null ? !!partial.seen : (cur.seen != null ? !!cur.seen : true),
+      path: partial.path || cur.path || "",
+      ts: partial.ts || Date.now()
+    };
+    write(KEYS.door, next);
+    return next;
+  }
+  function clearDoor() {
+    remove(KEYS.door);
+  }
+
+  /** Returning = door already seen OR admission record exists */
+  function isReturning() {
+    var d = getDoor();
+    var a = getAdmission();
+    if (d && d.seen) return true;
+    if (a && (a.name || a.declared || a.ts)) return true;
+    return false;
+  }
+
+  function resetAll() {
+    clearAdmission();
+    clearDoor();
+  }
+
+  w.ClarityCampusStorage = {
+    KEYS: KEYS,
+    VERSION: VERSION,
+    getAdmission: getAdmission,
+    setAdmission: setAdmission,
+    clearAdmission: clearAdmission,
+    getDoor: getDoor,
+    setDoor: setDoor,
+    clearDoor: clearDoor,
+    isReturning: isReturning,
+    resetAll: resetAll
+  };
+})(window);
+</script>
+
 <script src="/campus/assets/js/cu-admission-flow-v1.js?v=20261024R9" defer></script>
 <script src="/campus/assets/js/cu-niyyah-footer-v1.js?v=20261119U26" defer></script>
 <script src="/campus/assets/js/cu-campus-shell-diet-d1.js?v=20261227CAMPUS-D0D7" defer></script>
 <script src="/campus/assets/js/cu-campus-chrome-hk-d8.js?v=20261227CAMPUS-D8" defer></script>
 <script src="/campus/assets/js/cu-campus-edu-chrome-v1.js?v=20261231CAMPUS-FIX1" defer></script>
-<script>
-/*! Admission step fallback · educational only — not a fatwa */
-(function(){
-  function show(n){
-    n=Number(n)||0;
-    document.querySelectorAll('.adm-panel').forEach(function(p){
-      p.classList.toggle('on', Number(p.getAttribute('data-panel'))===n);
+
+
+<script id="cu-admission-ui-v1">
+/*! Admission UI + ClarityCampusStorage · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  var S = w.ClarityCampusStorage;
+
+  function show(n) {
+    n = Number(n) || 0;
+    d.querySelectorAll(".adm-panel").forEach(function (p) {
+      p.classList.toggle("on", Number(p.getAttribute("data-panel")) === n);
     });
-    document.querySelectorAll('#adm-steps [data-step]').forEach(function(b){
-      b.classList.toggle('on', Number(b.getAttribute('data-step'))===n);
+    d.querySelectorAll("#adm-steps [data-step]").forEach(function (b) {
+      b.classList.toggle("on", Number(b.getAttribute("data-step")) === n);
     });
   }
-  document.addEventListener('click', function(ev){
-    var t=ev.target.closest('[data-next]');
-    if(t){ show(t.getAttribute('data-next')); return; }
-    var s=ev.target.closest('#adm-steps [data-step]');
-    if(s){ show(s.getAttribute('data-step')); return; }
-    if(ev.target.id==='adm-decl-next'){
-      var ok=['adm-d1','adm-d2','adm-d3','adm-d4'].every(function(id){
-        var el=document.getElementById(id); return el && el.checked;
-      });
-      var err=document.getElementById('adm-decl-err');
-      if(err) err.hidden=ok;
-      if(ok) show(3);
+
+  function paintReturning() {
+    if (!S) return;
+    var a = S.getAdmission();
+    var ret = d.getElementById("adm-returning");
+    var nm = d.getElementById("adm-returning-name");
+    if (a && (a.name || a.declared)) {
+      if (ret) ret.hidden = false;
+      if (nm) nm.textContent = a.name || "seeker";
+      var nameInput = d.getElementById("adm-name");
+      var intentInput = d.getElementById("adm-intent");
+      if (nameInput && a.name) nameInput.value = a.name;
+      if (intentInput && a.intent) intentInput.value = a.intent;
+    }
+  }
+
+  d.addEventListener("click", function (ev) {
+    var t = ev.target.closest("[data-next]");
+    if (t) {
+      show(t.getAttribute("data-next"));
       return;
     }
-    if(ev.target.id==='adm-register'){
-      try{
-        var name=(document.getElementById('adm-name')||{}).value||'';
-        var intent=(document.getElementById('adm-intent')||{}).value||'';
-        localStorage.setItem('cu_admission_v1', JSON.stringify({name:name,intent:intent,ts:Date.now()}));
-      }catch(e){}
-      show(4);
+    var s = ev.target.closest("#adm-steps [data-step]");
+    if (s) {
+      show(s.getAttribute("data-step"));
+      return;
     }
-    if(ev.target.id==='adm-reset'){
-      try{ localStorage.removeItem('cu_admission_v1'); }catch(e){}
-      var ret=document.getElementById('adm-returning');
-      if(ret) ret.hidden=true;
+    if (ev.target.id === "adm-decl-next") {
+      var ok = ["adm-d1", "adm-d2", "adm-d3", "adm-d4"].every(function (id) {
+        var el = d.getElementById(id);
+        return el && el.checked;
+      });
+      var err = d.getElementById("adm-decl-err");
+      if (err) err.hidden = ok;
+      if (ok) {
+        if (S) S.setAdmission({ declared: true, ts: Date.now() });
+        show(3);
+      }
+      return;
+    }
+    if (ev.target.id === "adm-register") {
+      var name = (d.getElementById("adm-name") || {}).value || "";
+      var intent = (d.getElementById("adm-intent") || {}).value || "";
+      if (S) {
+        S.setAdmission({ name: name, intent: intent, declared: true, ts: Date.now() });
+        S.setDoor({ seen: true, path: "new", ts: Date.now() });
+      } else {
+        try {
+          localStorage.setItem(
+            "cu_admission_v1",
+            JSON.stringify({ version: 1, name: name, intent: intent, declared: true, ts: Date.now() })
+          );
+        } catch (e) {}
+      }
+      paintReturning();
+      show(4);
+      return;
+    }
+    if (ev.target.id === "adm-reset") {
+      if (S) {
+        S.clearAdmission();
+        S.clearDoor();
+      } else {
+        try {
+          localStorage.removeItem("cu_admission_v1");
+          localStorage.removeItem("cu_campus_door_v1");
+        } catch (e) {}
+      }
+      var ret = d.getElementById("adm-returning");
+      if (ret) ret.hidden = true;
+      ["adm-d1", "adm-d2", "adm-d3", "adm-d4"].forEach(function (id) {
+        var el = d.getElementById(id);
+        if (el) el.checked = false;
+      });
+      var nameInput = d.getElementById("adm-name");
+      var intentInput = d.getElementById("adm-intent");
+      if (nameInput) nameInput.value = "";
+      if (intentInput) intentInput.value = "";
       show(0);
     }
   });
-  try{
-    var raw=localStorage.getItem('cu_admission_v1');
-    if(raw){
-      var data=JSON.parse(raw);
-      var ret=document.getElementById('adm-returning');
-      var nm=document.getElementById('adm-returning-name');
-      if(ret) ret.hidden=false;
-      if(nm) nm.textContent=data.name||'seeker';
-    }
-  }catch(e){}
-})();
+
+  paintReturning();
+})(window, document);
 </script>
+
 </body>
 </html>
