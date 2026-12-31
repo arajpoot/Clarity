@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <link rel="canonical" href="https://clarity-dawah.fyi/campus/"/>
-<meta name="clarity-build" content="CAMPUS-G1-LANDING-DOOR-20261231" />
+<meta name="clarity-build" content="CAMPUS-G1-STORAGE-20261231" />
 <title>Clarity University</title>
 <meta name="description" content="Bismillah. On-device educational path. Not a physical university."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -459,74 +459,206 @@ body.cu-returning .cu-first-only{display:none!important}
     <a href="/campus/admission/">Admission gate</a>
   </div>
 </div>
+
+<script id="cu-campus-storage-v1">
+/*! Clarity Campus localStorage contract · educational only — not a fatwa
+ * Keys (this device only):
+ *   cu_admission_v1  — registration / declarations
+ *   cu_campus_door_v1 — landing door seen + path
+ * Schema is versioned; readers tolerate missing fields.
+ */
+(function (w) {
+  "use strict";
+  if (w.ClarityCampusStorage) return;
+
+  var KEYS = {
+    admission: "cu_admission_v1",
+    door: "cu_campus_door_v1"
+  };
+  var VERSION = 1;
+
+  function safeParse(raw) {
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+  function read(key) {
+    try { return safeParse(w.localStorage.getItem(key)); } catch (e) { return null; }
+  }
+  function write(key, obj) {
+    try {
+      w.localStorage.setItem(key, JSON.stringify(obj));
+      return true;
+    } catch (e) { return false; }
+  }
+  function remove(key) {
+    try { w.localStorage.removeItem(key); return true; } catch (e) { return false; }
+  }
+
+  function getAdmission() {
+    var a = read(KEYS.admission);
+    if (!a || typeof a !== "object") return null;
+    return a;
+  }
+  function setAdmission(partial) {
+    var cur = getAdmission() || {};
+    var next = {
+      version: VERSION,
+      name: (partial.name != null ? String(partial.name) : cur.name) || "",
+      intent: (partial.intent != null ? String(partial.intent) : cur.intent) || "",
+      declared: partial.declared != null ? !!partial.declared : !!cur.declared,
+      ts: partial.ts || Date.now(),
+      hall: "admission"
+    };
+    write(KEYS.admission, next);
+    return next;
+  }
+  function clearAdmission() {
+    remove(KEYS.admission);
+  }
+
+  function getDoor() {
+    var d = read(KEYS.door);
+    if (!d || typeof d !== "object") return null;
+    return d;
+  }
+  function setDoor(partial) {
+    var cur = getDoor() || {};
+    var next = {
+      version: VERSION,
+      seen: partial.seen != null ? !!partial.seen : (cur.seen != null ? !!cur.seen : true),
+      path: partial.path || cur.path || "",
+      ts: partial.ts || Date.now()
+    };
+    write(KEYS.door, next);
+    return next;
+  }
+  function clearDoor() {
+    remove(KEYS.door);
+  }
+
+  /** Returning = door already seen OR admission record exists */
+  function isReturning() {
+    var d = getDoor();
+    var a = getAdmission();
+    if (d && d.seen) return true;
+    if (a && (a.name || a.declared || a.ts)) return true;
+    return false;
+  }
+
+  function resetAll() {
+    clearAdmission();
+    clearDoor();
+  }
+
+  w.ClarityCampusStorage = {
+    KEYS: KEYS,
+    VERSION: VERSION,
+    getAdmission: getAdmission,
+    setAdmission: setAdmission,
+    clearAdmission: clearAdmission,
+    getDoor: getDoor,
+    setDoor: setDoor,
+    clearDoor: clearDoor,
+    isReturning: isReturning,
+    resetAll: resetAll
+  };
+})(window);
+</script>
+
 <script id="cu-landing-gate-js">
-/*! Campus landing door · first visit modal · returning streamline · educational only — not a fatwa */
-(function(){
-  var KEY='cu_campus_door_v1';
-  var ADM='cu_admission_v1';
-  function read(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
-  function write(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-  function $(id){ return document.getElementById(id); }
+/*! Campus landing door + ClarityCampusStorage · educational only — not a fatwa */
+(function (w, d) {
+  "use strict";
+  var S = w.ClarityCampusStorage;
 
-  var door=read(KEY);
-  var adm=read(ADM);
-  var returning= !!(door && door.seen) || !!(adm && (adm.name || adm.ts));
+  function $(id) { return d.getElementById(id); }
 
-  var modal=$('cu-door-modal');
-  var strip=$('cu-return-strip');
-
-  function placeStrip(){
-    if(!strip) return;
-    var main=document.querySelector('main')||document.body;
-    var anchor=document.querySelector('.cu-sec, #seq-continue-slot, h2');
-    if(anchor && anchor.parentNode){
+  function placeStrip() {
+    var strip = $("cu-return-strip");
+    if (!strip) return;
+    var main = d.querySelector("main") || d.body;
+    var anchor = d.querySelector("#seq-continue-slot, h2.cu-sec, h2");
+    if (anchor && anchor.parentNode) {
       anchor.parentNode.insertBefore(strip, anchor);
-    } else {
+    } else if (main && main.firstChild) {
       main.insertBefore(strip, main.firstChild);
     }
   }
 
-  if(returning){
-    document.body.classList.add('cu-returning');
+  function showReturningUI() {
+    d.body.classList.add("cu-returning");
     placeStrip();
-    if(strip){
-      strip.hidden=false;
-      var nm=$('cu-return-name');
-      if(nm && adm && adm.name) nm.textContent=' · ' + adm.name;
+    var strip = $("cu-return-strip");
+    if (strip) {
+      strip.hidden = false;
+      var nm = $("cu-return-name");
+      var a = S && S.getAdmission();
+      if (nm && a && a.name) nm.textContent = " · " + a.name;
     }
-    if(modal) modal.hidden=true;
+    var modal = $("cu-door-modal");
+    if (modal) modal.hidden = true;
+    d.body.style.overflow = "";
+  }
+
+  function openDoor() {
+    var modal = $("cu-door-modal");
+    if (modal) {
+      modal.hidden = false;
+      d.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeDoor(path) {
+    var modal = $("cu-door-modal");
+    if (modal) modal.hidden = true;
+    d.body.style.overflow = "";
+    if (S) S.setDoor({ seen: true, path: path || "returning", ts: Date.now() });
+  }
+
+  var returning = S ? S.isReturning() : false;
+  if (!S) {
+    try {
+      var d0 = JSON.parse(w.localStorage.getItem("cu_campus_door_v1") || "null");
+      var a0 = JSON.parse(w.localStorage.getItem("cu_admission_v1") || "null");
+      returning = !!(d0 && d0.seen) || !!(a0 && (a0.name || a0.ts));
+    } catch (e) {}
+  }
+
+  if (returning) {
+    showReturningUI();
   } else {
-    if(modal){
-      modal.hidden=false;
-      document.body.style.overflow='hidden';
-    }
+    openDoor();
   }
 
-  function closeDoor(mark){
-    if(modal){ modal.hidden=true; }
-    document.body.style.overflow='';
-    if(mark!==false) write(KEY, {seen:true, ts:Date.now()});
-  }
-
-  var retBtn=$('cu-door-returning');
-  if(retBtn){
-    retBtn.addEventListener('click', function(){
-      closeDoor(true);
-      document.body.classList.add('cu-returning');
-      placeStrip();
-      if(strip) strip.hidden=false;
-      var cont=document.getElementById('seq-continue-slot')||document.querySelector('h2.cu-sec');
-      if(cont) try{ cont.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+  var retBtn = $("cu-door-returning");
+  if (retBtn) {
+    retBtn.addEventListener("click", function () {
+      closeDoor("returning");
+      showReturningUI();
+      var cont = $("seq-continue-slot") || d.querySelector("h2.cu-sec");
+      if (cont) {
+        try { cont.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+      }
     });
   }
-  var neu=$('cu-door-new');
-  if(neu){
-    neu.addEventListener('click', function(){ write(KEY,{seen:true,ts:Date.now(),path:'new'}); });
+
+  var neu = $("cu-door-new");
+  if (neu) {
+    neu.addEventListener("click", function () {
+      if (S) S.setDoor({ seen: true, path: "new", ts: Date.now() });
+    });
   }
-  if(modal){
-    modal.addEventListener('click', function(ev){ if(ev.target===modal) closeDoor(true); });
+
+  var modal = $("cu-door-modal");
+  if (modal) {
+    modal.addEventListener("click", function (ev) {
+      if (ev.target === modal) {
+        closeDoor("dismiss");
+        showReturningUI();
+      }
+    });
   }
-})();
+})(window, document);
 </script>
 
 </body>
