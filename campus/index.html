@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <link rel="canonical" href="https://clarity-dawah.fyi/campus/"/>
-<meta name="clarity-build" content="U59UX" />
+<meta name="clarity-build" content="CAMPUS-G1-HUB-SLIM-20261231" />
 <title>Clarity University</title>
 <meta name="description" content="Bismillah. On-device educational path. Not a physical university."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -236,116 +236,16 @@ Amānah vault is at <a href="/amana/">/amana/</a>. Educational only — not a fa
   <div id="seq-stage-map" class="seq-stage-map"></div>
 
   <h2 class="cu-sec">Admission</h2>
-  
-
-
-  <div class="adm-returning" id="adm-returning" hidden>
-    <p><strong>Welcome back</strong> · <span id="adm-returning-name"></span></p>
-    <p class="adm-actions" style="justify-content:center">
-      <a class="btn" href="/campus/portal/">Enter student portal →</a>
-      <button type="button" class="ghost" id="adm-reset">Start admission again</button>
+  <section class="cu-plaque" id="adm-gate-cta" style="padding:1.1rem 1.15rem;border-radius:16px;border:1px solid rgba(212,180,90,.4);background:linear-gradient(165deg,rgba(14,36,28,.95),rgba(8,18,14,.98));margin:.75rem 0 1rem;text-align:center">
+    <p style="margin:0 0 .35rem;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#c9a227">Gate · on this device</p>
+    <p style="margin:0 0 .65rem;font-size:1.05rem;color:#e8d5a3;font-family:Cormorant Garamond,Georgia,serif">Welcome, register, then enter the portal</p>
+    <p style="margin:0 0 .9rem;font-size:.88rem;line-height:1.5;color:#c5d4cc">Five short steps on the admission hall: Welcome → Charter → Declaration → Register → Orientation. Educational only — not a fatwa · not a grade of īmān · not a physical university.</p>
+    <p style="margin:0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center">
+      <a class="btn" href="/campus/admission/" style="display:inline-block;padding:.55rem 1rem;border-radius:12px;border:1px solid rgba(212,180,90,.5);background:rgba(31,166,122,.22);color:#e8f0ea;text-decoration:none;font-size:.9rem">Open admission gate →</a>
+      <a href="/campus/portal/" style="display:inline-block;padding:.55rem 1rem;border-radius:12px;border:1px solid rgba(155,181,168,.35);color:#c5d4cc;text-decoration:none;font-size:.9rem">Already registered · Portal</a>
+      <a href="/campus/charter/" style="display:inline-block;padding:.55rem 1rem;border-radius:12px;border:1px solid rgba(155,181,168,.35);color:#c5d4cc;text-decoration:none;font-size:.9rem">Charter · limits</a>
     </p>
-  </div>
-
-  <nav class="adm-steps" aria-label="Admission steps" id="adm-steps">
-    <button type="button" data-step="0" class="on">1 · Welcome</button>
-    <button type="button" data-step="1">2 · Charter</button>
-    <button type="button" data-step="2">3 · Declaration</button>
-    <button type="button" data-step="3">4 · Register</button>
-    <button type="button" data-step="4">5 · Orientation</button>
-  </nav>
-
-  <section class="adm-panel on cu-plaque" data-panel="0">
-    <h2>Welcome, seeker</h2>
-    <p>This path mirrors the <em>shape</em> of serious study — stages, practice halls, records, adab — as a private tool on this device.</p>
-    <ul>
-      <li><strong>Academics</strong> — Seeker → Practice → Consistency → Transmission</li>
-      <li><strong>Practice halls</strong> — Arabic, Tajweed, Recite, Calligraphy…</li>
-      <li><strong>Services</strong> — Buddy, Transcript, Schedule, Assignments</li>
-      <li><strong>Sources</strong> — Library · Vault notes · Companion Amanah for private trusts</li>
-    </ul>
-    <p class="adm-note">No tuition · no foreign campus certificate · progress stays in your browser.</p>
-    <div class="adm-actions">
-      <button type="button" data-next="1">Begin admission →</button>
-      <a class="ghost btn" href="/campus/portal/">I already registered</a>
-    </div>
   </section>
-
-  <section class="adm-panel cu-plaque" data-panel="1" id="adm-faculty-slot">
-    <h2>Charter · limits</h2>
-    <ul>
-      <li>Not a physical university or accredited degree</li>
-      <li>Not affiliated with Al-Azhar, Madinah, IIUM, or any institution</li>
-      <li>Not a fatwa service · not a substitute for a living teacher</li>
-      <li>Not a grade of īmān</li>
-      <li>Not legal advice for courts or estates</li>
-    </ul>
-    <p>Full text: <a href="/charter/">Charter page</a>.</p>
-    <div class="adm-actions">
-      <button type="button" class="ghost" data-next="0">← Back</button>
-      <button type="button" data-next="2">I understand →</button>
-    </div>
-  </section>
-
-  <section class="adm-panel cu-plaque" data-panel="2">
-    <h2>Declaration</h2>
-    <label class="adm-check"><input type="checkbox" id="adm-d1"/> I will use this for education and practice only.</label>
-    <label class="adm-check"><input type="checkbox" id="adm-d2"/> I will ask a trusted local teacher for personal rulings.</label>
-    <label class="adm-check"><input type="checkbox" id="adm-d3"/> I understand progress is stored only on this device.</label>
-    <label class="adm-check"><input type="checkbox" id="adm-d4"/> I will not present local “diploma” or transcript as official ijāzah or university credential.</label>
-    <p id="adm-decl-err" class="adm-note" style="color:#e88" hidden>Please check all four declarations.</p>
-    <div class="adm-actions">
-      <button type="button" class="ghost" data-next="1">← Back</button>
-      <button type="button" id="adm-decl-next">Sign &amp; continue →</button>
-    </div>
-  </section>
-
-  <section class="adm-panel cu-plaque" data-panel="3">
-    <h2>Registration</h2>
-    <label class="cu-meta">Preferred name</label>
-    <input class="adm-input" id="adm-name" type="text" autocomplete="name" placeholder="e.g. Momin" maxlength="80"/>
-    <label class="cu-meta">Intention (optional)</label>
-    <input class="adm-input" id="adm-intent" type="text" placeholder="e.g. Steady foundations with adab" maxlength="120"/>
-    <p class="adm-note">Saved on this device only.</p>
-    <div class="adm-actions">
-      <button type="button" class="ghost" data-next="2">← Back</button>
-      <button type="button" id="adm-register">Register on this device →</button>
-    </div>
-  </section>
-
-  <section class="adm-panel cu-plaque" data-panel="4">
-    <h2>Orientation</h2>
-    <ol>
-      <li><strong>Today on the path</strong> — one desk module · one lab · seal with adab.</li>
-      <li><strong>Seeker first</strong> — foundations before Transmission.</li>
-      <li><strong>Lab after lesson</strong> — practice reinforces the desk.</li>
-      <li><strong>Buddy</strong> — where to go next; never personal fatwa.</li>
-    </ol>
-    <div class="adm-actions">
-      <button type="button" class="ghost" data-next="3">← Back</button>
-      <a class="btn" href="/campus/portal/">Enter student portal →</a>
-      <a class="ghost btn" href="/campus/orientation/">Orientation desk</a>
-    </div>
-  </section>
-
-  <!-- How phases work — plaque from prior build language -->
-  <aside class="cu-info-plaque cu-plaque" aria-label="How phases work">
-    <strong style="color:#e8d5a3">How phases work</strong>
-    <ol style="margin:.45rem 0 0 1.1rem;padding:0">
-      <li>One module open — only the current lesson is unlocked.</li>
-      <li>Spark quiz — answer correctly to open the next module.</li>
-      <li>All modules complete — then a short phase check.</li>
-      <li>Pass the check — unlock the next phase (no skipping ahead).</li>
-    </ol>
-  </aside>
-
-  <p class="cu-emboss">Academic precinct · journey preview</p>
-
-  <!-- Rich tiles like previous Journey Map -->
-  
-
-  <section id="seq-after-clarity" aria-label="After Clarity paths"></section>
-</div>
 <p class="cu-micro" style="margin:1rem 0"><a href="/campus/journey/">Journey roadmap</a></p>
 </main>
 
@@ -499,5 +399,6 @@ Amānah vault is at <a href="/amana/">/amana/</a>. Educational only — not a fa
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="/campus/assets/js/cu-campus-banner-lock.js?v=20261227CAMPUS-LH" defer></script>
 <script defer src="/campus/assets/js/cu-campus-edu-chrome-v1.js?v=20261231CAMPUS-FIX1"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
