@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  data-campus-hk="D8"
+  data-campus-diet="D1"
+  data-campus-hall="admission"
+  data-clarity-room="campus"
+  data-gov-build="CAMPUS-G1-ADMISSION-CHROME-20261231"
+  data-invocation-key="Bismillāh"
+  data-theme="light"
+  data-mahtaab="1">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Admission · Gate · Clarity University</title>
+<meta name="clarity-build" content="CAMPUS-G1-ADMISSION-CHROME-20261231"/>
+<meta name="clarity-gov" content="GOV-PAGE-UI-1"/>
+<meta name="description" content="On-device admission gate for Clarity University. Educational only — not a fatwa, not a physical university, not a grade of īmān."/>
+
+<!-- §C1 / GOV-TOPO-CHROME · critical shell -->
+<link rel="stylesheet" href="/campus/assets/css/cu-campus-critical-v1.css?v=20261024R9"/>
+<link rel="stylesheet" href="/campus/assets/css/cu-mobile-day-v1.css?v=20261024R9"/>
+<link rel="stylesheet" href="/campus/assets/css/cu-shell-n1.css?v=20261024R9"/>
+<link rel="stylesheet" href="/campus/assets/css/cu-viewport-v1.css?v=20261024R9"/>
+<link rel="stylesheet" href="/campus/assets/css/cu-layout-wide-v1.css?v=20261024R9"/>
+<link rel="stylesheet" href="/campus/assets/css/cu-campus-form-v1.css?v=20261024R9"/>
+<link rel="stylesheet" href="/campus/assets/css/cu-css-reconcile-v1.css?v=20261024R9"/>
+<link rel="stylesheet" href="/campus/assets/css/cu-uni-nav-v1.css?v=20261024R9"/>
+<script src="/campus/assets/js/cu-theme-early-v1.js?v=20261024R9"></script>
+<script src="/campus/assets/js/cu-uni-theme-v1.js?v=20261024R9"></script>
+
+<!-- niyyah + Campus D-track chrome -->
+<link rel="stylesheet" href="/campus/assets/css/cu-niyyah-footer-v1.css?v=20261119U26"/>
+<link rel="stylesheet" href="/campus/assets/css/cu-campus-diet-d2.css?v=20261227CAMPUS-D0D7"/>
+<link rel="stylesheet" href="/campus/assets/css/cu-campus-topo-c4.css?v=20261227CAMPUS-D0D7"/>
+<link rel="stylesheet" href="/campus/assets/css/cu-campus-chrome-hk-d8.css?v=20261227CAMPUS-D8"/>
+<link rel="stylesheet" href="/campus/assets/css/cu-campus-edu-chrome-v1.css?v=20261231CAMPUS-FIX1"/>
+
+<style>
+/* Hall-local admission UI — topology inherits D8/edu chrome */
+.adm-wrap{max-width:min(42rem,100%);margin:0 auto;padding:0 .5rem 2.5rem}
+.adm-steps{display:flex;flex-wrap:wrap;gap:.35rem;margin:1rem 0;justify-content:center}
+.adm-steps button{
+  font:inherit;font-size:.78rem;padding:.4rem .65rem;border-radius:999px;
+  border:1px solid rgba(212,180,90,.35);background:rgba(15,42,34,.55);color:#e8f0ea;cursor:pointer}
+.adm-steps button.on{border-color:#c9a227;background:rgba(201,162,39,.18);color:#e8d5a3}
+.adm-panel{display:none;padding:1rem 1.15rem;border-radius:16px;margin:.75rem 0;
+  border:1px solid rgba(212,180,90,.32);
+  background:linear-gradient(165deg,rgba(14,36,28,.92),rgba(8,18,14,.96))}
+.adm-panel.on{display:block}
+.adm-panel h2{color:#e8d5a3;font-family:Cormorant Garamond,Georgia,serif;margin:0 0 .5rem;font-size:1.2rem}
+.adm-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;align-items:center}
+.adm-actions .btn,.adm-actions button,.adm-actions a.btn{
+  font:inherit;font-size:.88rem;padding:.5rem .9rem;border-radius:12px;
+  border:1px solid rgba(212,180,90,.45);background:rgba(31,166,122,.2);color:#e8f0ea;text-decoration:none;cursor:pointer}
+.adm-actions .ghost,a.ghost{background:transparent;border-color:rgba(155,181,168,.35)}
+.adm-note{font-size:.82rem;color:#9bb5a8;margin:.6rem 0}
+.adm-check{display:block;margin:.45rem 0;font-size:.9rem;line-height:1.45}
+.adm-input{width:100%;box-sizing:border-box;margin:.25rem 0 .75rem;padding:.55rem .7rem;border-radius:10px;
+  border:1px solid rgba(212,180,90,.3);background:rgba(0,0,0,.25);color:#e8f0ea;font:inherit}
+.adm-returning{text-align:center;padding:1rem;border-radius:14px;border:1px solid rgba(31,166,122,.35);margin:1rem 0}
+.cu-sources{font-size:.82rem;margin:1.25rem 0;line-height:1.5}
+.cu-sources a{color:#c9a227}
+html,body{max-width:100%;overflow-x:hidden}
+</style>
+</head>
+<body class="cu-page" data-campus-hall="admission">
+<header class="cu-banner">
+  <a class="cu-brand" href="/campus/">
+    <span class="cu-brand-mark">ن</span>
+    <div><small>Admission</small><strong>Clarity University</strong></div>
+  </a>
+  <div class="cu-banner-actions">
+    <a class="cu-main-link" href="/campus/charter/">Charter</a>
+    <a class="cu-main-link" href="/campus/portal/">Portal</a>
+    <a class="cu-main-link" href="/campus/">← Campus</a>
+  </div>
+</header>
+
+<main class="cu-wrap adm-wrap">
+  <p class="cu-meta" style="margin:0 0 .35rem">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <h1 class="cu-h1">Admission gate</h1>
+  <p class="cu-lead">On-device educational path only — <strong>not a physical university</strong>, <strong>not a fatwa</strong>, <strong>not a grade of īmān</strong>.</p>
+
+  <div class="adm-returning" id="adm-returning" hidden>
+    <p><strong>Welcome back</strong> · <span id="adm-returning-name"></span></p>
+    <p class="adm-actions" style="justify-content:center">
+      <a class="btn" href="/campus/portal/">Enter student portal →</a>
+      <button type="button" class="ghost" id="adm-reset">Start admission again</button>
+    </p>
+  </div>
+
+  <nav class="adm-steps" aria-label="Admission steps" id="adm-steps">
+    <button type="button" data-step="0" class="on">1 · Welcome</button>
+    <button type="button" data-step="1">2 · Charter</button>
+    <button type="button" data-step="2">3 · Declaration</button>
+    <button type="button" data-step="3">4 · Register</button>
+    <button type="button" data-step="4">5 · Orientation</button>
+  </nav>
+
+  <section class="adm-panel on cu-plaque" data-panel="0">
+    <h2>Welcome, seeker</h2>
+    <p>This path mirrors the <em>shape</em> of serious study — stages, practice halls, records, adab — as a private tool on this device.</p>
+    <ul>
+      <li><strong>Academics</strong> — Seeker → Practice → Consistency → Transmission</li>
+      <li><strong>Practice halls</strong> — Arabic, Tajweed, Lab…</li>
+      <li><strong>Services</strong> — Buddy, Portal, Library, Vault</li>
+      <li><strong>Sources</strong> — Qurʾān &amp; Sunnah first · Charter limits</li>
+    </ul>
+    <p class="adm-note">No tuition · no campus certificate · progress stays in your browser.</p>
+    <div class="adm-actions">
+      <button type="button" data-next="1">Begin admission →</button>
+      <a class="ghost btn" href="/campus/portal/">I already registered</a>
+    </div>
+  </section>
+
+  <section class="adm-panel cu-plaque" data-panel="1">
+    <h2>Charter · limits</h2>
+    <ul>
+      <li>Not a physical university or accredited degree</li>
+      <li>Not affiliated with Al-Azhar, Madinah, IIUM, or any institution</li>
+      <li>Not a fatwa service · not a substitute for a living teacher</li>
+      <li>Not a grade of īmān</li>
+      <li>Not legal advice for courts or estates</li>
+    </ul>
+    <p>Full text: <a href="/campus/charter/">Campus charter</a> · <a href="/charter/">Root charter</a>.</p>
+    <div class="adm-actions">
+      <button type="button" class="ghost" data-next="0">← Back</button>
+      <button type="button" data-next="2">I understand →</button>
+    </div>
+  </section>
+
+  <section class="adm-panel cu-plaque" data-panel="2">
+    <h2>Declaration</h2>
+    <label class="adm-check"><input type="checkbox" id="adm-d1"/> I will use this for education and practice only.</label>
+    <label class="adm-check"><input type="checkbox" id="adm-d2"/> I will ask a trusted local teacher for personal rulings.</label>
+    <label class="adm-check"><input type="checkbox" id="adm-d3"/> I understand progress is stored only on this device.</label>
+    <label class="adm-check"><input type="checkbox" id="adm-d4"/> I will not present local “diploma” or transcript as official ijāzah or university credential.</label>
+    <p id="adm-decl-err" class="adm-note" style="color:#e88" hidden>Please check all four declarations.</p>
+    <div class="adm-actions">
+      <button type="button" class="ghost" data-next="1">← Back</button>
+      <button type="button" id="adm-decl-next">Sign &amp; continue →</button>
+    </div>
+  </section>
+
+  <section class="adm-panel cu-plaque" data-panel="3">
+    <h2>Registration</h2>
+    <label class="cu-meta">Preferred name</label>
+    <input class="adm-input" id="adm-name" type="text" autocomplete="name" placeholder="e.g. Momin" maxlength="80"/>
+    <label class="cu-meta">Intention (optional)</label>
+    <input class="adm-input" id="adm-intent" type="text" placeholder="e.g. Steady foundations with adab" maxlength="120"/>
+    <p class="adm-note">Saved on this device only · not sent to Clarity servers as a student record.</p>
+    <div class="adm-actions">
+      <button type="button" class="ghost" data-next="2">← Back</button>
+      <button type="button" id="adm-register">Register on this device →</button>
+    </div>
+  </section>
+
+  <section class="adm-panel cu-plaque" data-panel="4">
+    <h2>Orientation</h2>
+    <ol>
+      <li><strong>Today on the path</strong> — one desk module · one lab · seal with adab.</li>
+      <li><strong>Seeker first</strong> — foundations before Transmission.</li>
+      <li><strong>Lab after lesson</strong> — practice reinforces the desk.</li>
+      <li><strong>Buddy</strong> — where to go next; never personal fatwa.</li>
+    </ol>
+    <div class="adm-actions">
+      <button type="button" class="ghost" data-next="3">← Back</button>
+      <a class="btn" href="/campus/portal/">Enter student portal →</a>
+      <a class="ghost btn" href="/campus/orientation/">Orientation desk</a>
+      <a class="ghost btn" href="/campus/desk/seeker/">Seeker desk</a>
+    </div>
+  </section>
+
+  <aside class="cu-plaque" style="padding:1rem;margin:1rem 0;border-radius:14px;border:1px solid rgba(212,180,90,.28)">
+    <strong style="color:#e8d5a3">How phases work</strong>
+    <ol style="margin:.45rem 0 0 1.1rem;padding:0;font-size:.88rem">
+      <li>One module open — only the current lesson is unlocked.</li>
+      <li>Spark quiz — answer correctly to open the next module.</li>
+      <li>All modules complete — then a short phase check.</li>
+      <li>Pass the check — unlock the next phase (no skipping ahead).</li>
+    </ol>
+  </aside>
+
+  <p class="cu-sources">Primary reading:
+    <a href="https://quran.com" rel="noopener noreferrer" target="_blank">quran.com</a> ·
+    <a href="https://sunnah.com" rel="noopener noreferrer" target="_blank">sunnah.com</a> ·
+    <a href="/docs/sources/">Sources policy</a> ·
+    <a href="/docs/governance/">Master contract</a>
+  </p>
+  <p class="cu-meta">Educational only — not a fatwa · not a court · not a grade of īmān · prefer a living teacher for application.</p>
+</main>
+
+<!-- §C1 chrome engines · soft-noop outside their DOM -->
+<script src="/campus/assets/js/cu-campus-foundation-v1.js?v=20261120U36" defer></script>
+<script src="/campus/assets/js/cu-campus-chrome-v2.js?v=20261120U45" defer></script>
+<script src="/campus/assets/js/cu-admission-flow-v1.js?v=20261024R9" defer></script>
+<script src="/campus/assets/js/cu-niyyah-footer-v1.js?v=20261119U26" defer></script>
+<script src="/campus/assets/js/cu-campus-shell-diet-d1.js?v=20261227CAMPUS-D0D7" defer></script>
+<script src="/campus/assets/js/cu-campus-chrome-hk-d8.js?v=20261227CAMPUS-D8" defer></script>
+<script src="/campus/assets/js/cu-campus-edu-chrome-v1.js?v=20261231CAMPUS-FIX1" defer></script>
+<script>
+/*! Admission step fallback · educational only — not a fatwa */
+(function(){
+  function show(n){
+    n=Number(n)||0;
+    document.querySelectorAll('.adm-panel').forEach(function(p){
+      p.classList.toggle('on', Number(p.getAttribute('data-panel'))===n);
+    });
+    document.querySelectorAll('#adm-steps [data-step]').forEach(function(b){
+      b.classList.toggle('on', Number(b.getAttribute('data-step'))===n);
+    });
+  }
+  document.addEventListener('click', function(ev){
+    var t=ev.target.closest('[data-next]');
+    if(t){ show(t.getAttribute('data-next')); return; }
+    var s=ev.target.closest('#adm-steps [data-step]');
+    if(s){ show(s.getAttribute('data-step')); return; }
+    if(ev.target.id==='adm-decl-next'){
+      var ok=['adm-d1','adm-d2','adm-d3','adm-d4'].every(function(id){
+        var el=document.getElementById(id); return el && el.checked;
+      });
+      var err=document.getElementById('adm-decl-err');
+      if(err) err.hidden=ok;
+      if(ok) show(3);
+      return;
+    }
+    if(ev.target.id==='adm-register'){
+      try{
+        var name=(document.getElementById('adm-name')||{}).value||'';
+        var intent=(document.getElementById('adm-intent')||{}).value||'';
+        localStorage.setItem('cu_admission_v1', JSON.stringify({name:name,intent:intent,ts:Date.now()}));
+      }catch(e){}
+      show(4);
+    }
+    if(ev.target.id==='adm-reset'){
+      try{ localStorage.removeItem('cu_admission_v1'); }catch(e){}
+      var ret=document.getElementById('adm-returning');
+      if(ret) ret.hidden=true;
+      show(0);
+    }
+  });
+  try{
+    var raw=localStorage.getItem('cu_admission_v1');
+    if(raw){
+      var data=JSON.parse(raw);
+      var ret=document.getElementById('adm-returning');
+      var nm=document.getElementById('adm-returning-name');
+      if(ret) ret.hidden=false;
+      if(nm) nm.textContent=data.name||'seeker';
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
