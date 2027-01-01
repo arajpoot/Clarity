@@ -2831,10 +2831,12 @@
 <script id="clarity-daily-ayah-v1">
 (function(w){
   "use strict";
-  if (w.ClarityDailyAyah) return;
+  /* Daily āyah + growing offline bank · educational only — not a fatwa */
   var TOTAL = 6236;
   var EPOCH = Date.UTC(2024, 0, 1);
-  var KEY = "cu_daily_ayah_v1";
+  var DAY_KEY = "cu_daily_ayah_v1";
+  var BANK_KEY = "cu_daily_ayah_bank_v1";
+  var BANK_MAX = 6236; /* theoretical full muṣḥaf-sized bank */
 
   function dayIndex(d){
     d = d || new Date();
@@ -2845,13 +2847,58 @@
   }
   function cacheGet(n){
     try {
-      var s = JSON.parse(localStorage.getItem(KEY) || "{}");
+      var s = JSON.parse(localStorage.getItem(DAY_KEY) || "{}");
       if (s.n === n && s.ar && s.en) return s;
     } catch (e) {}
     return null;
   }
   function cacheSet(o){
-    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+    try { localStorage.setItem(DAY_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function bankLoad(){
+    try {
+      var b = JSON.parse(localStorage.getItem(BANK_KEY) || "[]");
+      return Array.isArray(b) ? b : [];
+    } catch (e) { return []; }
+  }
+  function bankSave(list){
+    try {
+      if (list.length > BANK_MAX) list = list.slice(list.length - BANK_MAX);
+      localStorage.setItem(BANK_KEY, JSON.stringify(list));
+    } catch (e) {
+      /* quota — drop oldest half and retry once */
+      try {
+        list = list.slice(Math.floor(list.length / 2));
+        localStorage.setItem(BANK_KEY, JSON.stringify(list));
+      } catch (e2) {}
+    }
+  }
+  function bankUpsert(entry){
+    if (!entry || !entry.n || !entry.ar) return bankLoad();
+    var list = bankLoad();
+    var i, found = -1;
+    for (i = 0; i < list.length; i++) {
+      if (list[i] && list[i].n === entry.n) { found = i; break; }
+    }
+    var row = {
+      n: entry.n,
+      ar: entry.ar,
+      en: entry.en || "",
+      ref: entry.ref || ("Ayah " + entry.n),
+      surahNum: entry.surahNum || null,
+      ayahInSurah: entry.ayahInSurah || null,
+      quranCom: entry.quranCom || "",
+      savedAt: entry.savedAt || new Date().toISOString().slice(0, 10)
+    };
+    if (found >= 0) list[found] = row;
+    else list.push(row);
+    bankSave(list);
+    return list;
+  }
+  function bankFind(n){
+    var list = bankLoad(), i;
+    for (i = 0; i < list.length; i++) if (list[i] && list[i].n === n) return list[i];
+    return null;
   }
   function parsePayload(j, n){
     if (!j || j.code !== 200 || !j.data) throw new Error("bad payload");
@@ -2876,14 +2923,23 @@
       n: n, ar: ar, en: en, ref: ref,
       surahNum: surahNum, ayahInSurah: ayahInSurah,
       edition: "quran-uthmani + en.sahih",
-      quranCom: (surahNum && ayahInSurah) ? ("https://quran.com/" + surahNum + "/" + ayahInSurah) : "https://quran.com"
+      quranCom: (surahNum && ayahInSurah) ? ("https://quran.com/" + surahNum + "/" + ayahInSurah) : "https://quran.com",
+      savedAt: new Date().toISOString().slice(0, 10)
     };
   }
   function fetchAyah(n, force){
     n = n || dayIndex();
     if (!force) {
       var c = cacheGet(n);
-      if (c) return Promise.resolve(c);
+      if (c) {
+        bankUpsert(c); /* ensure bank has today's cache */
+        return Promise.resolve(c);
+      }
+      var b = bankFind(n);
+      if (b) {
+        cacheSet(b);
+        return Promise.resolve(b);
+      }
     }
     var url = "https://api.alquran.cloud/v1/ayah/" + n + "/editions/quran-uthmani,en.sahih";
     return fetch(url, { cache: "default" })
@@ -2891,16 +2947,87 @@
       .then(function(j){
         var data = parsePayload(j, n);
         cacheSet(data);
+        bankUpsert(data); /* grow offline bank */
         return data;
       });
   }
+  function fallback(){
+    return {
+      n: 1,
+      ar: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      en: "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+      ref: "1:1 · offline fallback",
+      surahNum: 1, ayahInSurah: 1,
+      quranCom: "https://quran.com/1/1",
+      edition: "offline"
+    };
+  }
+
   w.ClarityDailyAyah = {
     TOTAL: TOTAL,
     dayIndex: dayIndex,
     fetch: fetchAyah,
-    key: KEY
+    bank: {
+      key: BANK_KEY,
+      load: bankLoad,
+      find: bankFind,
+      upsert: bankUpsert,
+      count: function(){ return bankLoad().length; }
+    },
+    dayKey: DAY_KEY,
+    fallback: fallback
   };
 })(typeof window !== "undefined" ? window : this);
+</script>
+
+
+<script id="clarity-daily-ayah-bank-bridge">
+(function(){
+  var bi = 0;
+  function paintBankEntry(entry, label){
+    if(!entry) return;
+    var ar=document.getElementById("rp-verse-ar"), en=document.getElementById("rp-verse-en");
+    var ref=document.getElementById("rp-verse-ref"), st=document.getElementById("rp-verse-status");
+    if(ar) ar.textContent = entry.ar || "";
+    if(en) en.textContent = entry.en || "";
+    if(ref) ref.textContent = "Qurʾān " + (entry.ref||"") + " · offline bank · educational only";
+    if(st) st.textContent = (label||"Bank") + " · saved " + (entry.savedAt||"");
+    var q = document.getElementById("rp-verse-quran");
+    if (q && entry.quranCom) { q.href = entry.quranCom; }
+  }
+  function refreshCount(){
+    var el = document.getElementById("rp-bank-count");
+    if (!el || !window.ClarityDailyAyah) return;
+    var n = ClarityDailyAyah.bank.count();
+    el.textContent = "Offline bank · " + n + " saved āyah" + (n===1?"":"s");
+  }
+  document.addEventListener("click", function(ev){
+    var b = ev.target && ev.target.closest && ev.target.closest("[data-rp]");
+    if(!b || !window.ClarityDailyAyah) return;
+    var a = b.getAttribute("data-rp");
+    if (a === "verse-bank-prev" || a === "verse-bank-next") {
+      var list = ClarityDailyAyah.bank.load();
+      if (!list.length) {
+        var st=document.getElementById("rp-verse-status");
+        if(st) st.textContent = "Offline bank empty — open on a connected day to grow it";
+        return;
+      }
+      if (a === "verse-bank-next") bi = (bi + 1) % list.length;
+      else bi = (bi - 1 + list.length) % list.length;
+      paintBankEntry(list[bi], "Bank " + (bi+1) + "/" + list.length);
+      refreshCount();
+    }
+  }, true);
+  function boot(){
+    refreshCount();
+    /* seed bank from today's fetch if online */
+    if (window.ClarityDailyAyah) {
+      ClarityDailyAyah.fetch().then(function(){ refreshCount(); }).catch(function(){ refreshCount(); });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
 </script>
 
 </body>
