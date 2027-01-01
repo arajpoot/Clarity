@@ -1,6 +1,6 @@
 /*! companion-lazy-engines-v1 · Slim-5 · Action loads LMR final
  * Educational only — not a fatwa
- * Seal: COMPANION-ACTION-COMPANION-ACTION-FULL-REBUILD-20261231
+ * Seal: COMPANION-ACTION-COMPANION-ACTION-DELEGATE-20261231
  */
 (function(w,d){
   "use strict";
@@ -12,7 +12,7 @@
     action: [
       "/companion/assets/companion-action-wiring-v1.js?v=20261117S4",
       "/companion/assets/companion-hifz-engine-v1.js?v=20261117S4",
-      "/companion/assets/companion-action-lmr-final-v1.js?v=COMPANION-ACTION-FULL-REBUILD-20261231",
+      "/companion/assets/companion-action-lmr-final-v1.js?v=COMPANION-ACTION-DELEGATE-20261231",
       "/companion/assets/companion-craft-studios-v1.js?v=20261117S4"
     ]
   };
@@ -70,5 +70,5 @@
   }
   if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot);
   else boot();
-  w.ClarityLazyEngines={ensure:ensure,version:"Slim5-COMPANION-ACTION-COMPANION-ACTION-FULL-REBUILD-20261231"};
+  w.ClarityLazyEngines={ensure:ensure,version:"Slim5-COMPANION-ACTION-COMPANION-ACTION-DELEGATE-20261231"};
 })(window,document);

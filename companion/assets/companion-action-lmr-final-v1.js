@@ -2,7 +2,7 @@
  * Document-level EVENT DELEGATION — survives shell mount/remount
  * No once()-on-node (nodes die when #cs-mount is replaced)
  * Educational only — not a fatwa · not a qāriʾ grade
- * Seal: COMPANION-ACTION-FULL-REBUILD-20261231
+ * Seal: COMPANION-ACTION-DELEGATE-20261231
  */
 (function (w, d) {
   "use strict";
@@ -266,7 +266,7 @@
     paintDaily(0);
     setStep(1);
     if (!state.masterUrl) fetchVerse();
-    status("LMR live · " + "COMPANION-ACTION-FULL-REBUILD-20261231".slice(-12));
+    status("LMR live · " + "COMPANION-ACTION-DELEGATE-20261231".slice(-12));
   }
 
   /* ——— DELEGATION: one listener, survives every shell remount ——— */
@@ -342,7 +342,7 @@
     playMaster: playMaster,
     fetchVerse: fetchVerse,
     hydrate: hydrate,
-    seal: "COMPANION-ACTION-FULL-REBUILD-20261231"
+    seal: "COMPANION-ACTION-DELEGATE-20261231"
   };
 
   d.addEventListener("clarity:tab-mounted", onMounted);
