@@ -6,7 +6,7 @@
 <title>Qur’an track · Faculty track · Clarity University</title>
 <meta name="description" content="Qur’an track — archive chrome · deep modules · study cards · spine. Educational only."/>
 <meta name="clarity-gov" content="GOV-PAGE-UI-1"/>
-<meta name="clarity-build" content="CAMPUS-FAC-ARCHIVE-DEEP-20270101"/>
+<meta name="clarity-build" content="CAMPUS-FAC-QURAN-DAILY-20270101"/>
 <link rel="stylesheet" href="/campus/lab/shared/lab-shell.css?v=20261226STK"/>
 <style>
 html,body{max-width:100%;overflow-x:hidden}
@@ -69,11 +69,18 @@ a.spine strong{display:block;color:var(--lab-gold,#d4b45a);font-size:.85rem;marg
 a.spine span{font-size:.74rem;color:var(--lab-muted,#9bb5a8);line-height:1.35}
 a.spine em{display:block;font-style:normal;font-size:.68rem;color:#1fa67a;margin-top:.3rem}
 .check{display:flex;align-items:flex-start;gap:.4rem;margin:.3rem 0;font-size:.86rem;color:var(--lab-muted,#9bb5a8)}
+
+.daily-ayah-stage{margin:.5rem 0;padding:1rem 1.05rem;border-radius:12px;border:1px solid rgba(212,180,90,.28);background:rgba(0,0,0,.22)}
+.daily-ayah-stage .ar{font-family:Amiri,serif;font-size:1.35rem;line-height:2;direction:rtl;text-align:right;color:#f0e6c8}
+.daily-ayah-stage .en{font-size:.9rem;color:var(--lab-muted,#9bb5a8);margin-top:.55rem;line-height:1.5}
+.daily-ayah-stage .ref{font-size:.75rem;color:var(--lab-gold,#d4b45a);margin-top:.45rem}
+.daily-ayah-stage .err{color:#c9a227;font-size:.85rem}
+
 </style>
 </head>
 <body class="lab-surface" data-campus-page="faculty-track" data-track="quran" data-gov-page-ui="1">
 
-<header class="cu-topbar" data-build-seal="CAMPUS-FAC-ARCHIVE-DEEP-20270101">
+<header class="cu-topbar" data-build-seal="CAMPUS-FAC-QURAN-DAILY-20270101">
   <a class="cu-topbar-brand" href="/campus/" title="Clarity University">
     <span class="mark" aria-hidden="true">ن</span>
     <span><small>UNIVERSITY</small><strong>Clarity University</strong></span>
@@ -172,6 +179,21 @@ a.spine em{display:block;font-style:normal;font-size:.68rem;color:#1fa67a;margin
       <label class="check"><input type="checkbox" data-week-check="0"/> Hear Al-Fātiḥah carefully</label><label class="check"><input type="checkbox" data-week-check="1"/> One Tajweed lab cycle</label><label class="check"><input type="checkbox" data-week-check="2"/> Do not rush volume</label>
       <p class="track-note">Mirror only — not a grade of īmān.</p>
     </section>
+    
+    <section class="track-card" id="daily-ayah-card" aria-labelledby="daily-ayah-h">
+      <h2 id="daily-ayah-h">Daily āyah · AlQuran Cloud</h2>
+      <p class="track-note">On-device rotation: days since a fixed epoch → ayah 1–6236. Editions: <code>quran-uthmani</code> · <code>en.sahih</code>. Educational only — not a fatwa.</p>
+      <div id="daily-ayah-stage" class="daily-ayah-stage" aria-live="polite">
+        <p class="track-note" id="daily-ayah-status">Loading today’s āyah…</p>
+      </div>
+      <div class="mod-actions" style="margin-top:.55rem">
+        <button type="button" class="pill" id="daily-ayah-refresh">Refresh</button>
+        <a class="pill ghost" id="daily-ayah-qurancom" href="https://quran.com" target="_blank" rel="noopener">Open on quran.com</a>
+        <button type="button" class="pill ghost" id="daily-ayah-copy">Copy text</button>
+      </div>
+      <p class="track-note" id="daily-ayah-meta"></p>
+    </section>
+
     <section class="track-card">
       <h2>Practice doors</h2>
       <div style="display:flex;flex-wrap:wrap;gap:.35rem"><a class="pill" href="/campus/desk/seeker/">Desk hub</a> <a class="pill" href="/campus/lab/recite/">Recite lab</a> <a class="pill" href="/campus/lab/hifz/">Ḥifẓ</a> <a class="pill" href="/campus/lab/tajweed/">Tajweed lab</a> <a class="pill" href="/campus/faculty/">Faculty hub</a> <a class="pill" href="/campus/grading/">Progress</a> </div>
@@ -260,5 +282,124 @@ paint();
   });
 })();
 </script>
+
+<script>
+(function(){
+  var TOTAL = 6236;
+  /* Fixed epoch: 2024-01-01 UTC — stable day index across devices */
+  var EPOCH = Date.UTC(2024, 0, 1);
+  var KEY = 'cu_fac_quran_daily_v1';
+
+  function dayIndex(d){
+    d = d || new Date();
+    var utc = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    var days = Math.floor((utc - EPOCH) / 86400000);
+    if(days < 0) days = 0;
+    return (days % TOTAL) + 1;
+  }
+
+  function cacheGet(n){
+    try{
+      var s = JSON.parse(localStorage.getItem(KEY) || '{}');
+      if(s.n === n && s.ar && s.en) return s;
+    }catch(e){}
+    return null;
+  }
+  function cacheSet(obj){
+    try{ localStorage.setItem(KEY, JSON.stringify(obj)); }catch(e){}
+  }
+
+  function paint(data, note){
+    var stage = document.getElementById('daily-ayah-stage');
+    var meta = document.getElementById('daily-ayah-meta');
+    var link = document.getElementById('daily-ayah-qurancom');
+    if(!stage) return;
+    var surah = data.surah || data.number || '';
+    var ref = data.ref || ('Ayah ' + data.n);
+    stage.innerHTML =
+      '<div class="ar" lang="ar" dir="rtl">' + (data.ar || '') + '</div>' +
+      '<div class="en">' + (data.en || '') + '</div>' +
+      '<div class="ref">' + ref + (data.edition ? (' · ' + data.edition) : '') + '</div>';
+    if(meta) meta.textContent = (note || '') + ' · index ' + data.n + ' / ' + TOTAL + ' · key ' + KEY;
+    if(link && data.surahNum && data.ayahInSurah){
+      link.href = 'https://quran.com/' + data.surahNum + '/' + data.ayahInSurah;
+      link.textContent = 'Open ' + data.surahNum + ':' + data.ayahInSurah + ' on quran.com';
+    }
+  }
+
+  function fallback(n, msg){
+    paint({
+      n: n,
+      ar: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+      en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful. (offline fallback — Al-Fātiḥah 1:1)',
+      ref: 'Fallback · 1:1',
+      surahNum: 1,
+      ayahInSurah: 1,
+      edition: 'offline'
+    }, msg || 'Offline fallback');
+  }
+
+  function fetchAyah(n){
+    var status = document.getElementById('daily-ayah-status');
+    if(status) status.textContent = 'Fetching āyah ' + n + '…';
+    var cached = cacheGet(n);
+    if(cached){
+      paint(cached, 'From device cache');
+      return Promise.resolve(cached);
+    }
+    var url = 'https://api.alquran.cloud/v1/ayah/' + n + '/editions/quran-uthmani,en.sahih';
+    return fetch(url, { cache: 'default' })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(j){
+        if(!j || j.code !== 200 || !j.data) throw new Error('Bad payload');
+        var rows = Array.isArray(j.data) ? j.data : [j.data];
+        var ar = '', en = '', surahNum = null, ayahInSurah = null, surahName = '';
+        rows.forEach(function(row){
+          var ed = (row.edition && row.edition.identifier) || '';
+          if(ed.indexOf('uthmani') >= 0 || ed === 'quran-uthmani') ar = row.text || ar;
+          if(ed.indexOf('sahih') >= 0 || ed === 'en.sahih') en = row.text || en;
+          if(row.surah){
+            surahNum = row.surah.number;
+            surahName = row.surah.englishName || row.surah.name || '';
+          }
+          if(row.numberInSurah) ayahInSurah = row.numberInSurah;
+        });
+        if(!ar && rows[0]) ar = rows[0].text || '';
+        if(!en && rows[1]) en = rows[1].text || '';
+        var ref = (surahNum && ayahInSurah) ? (surahName + ' ' + surahNum + ':' + ayahInSurah) : ('Ayah ' + n);
+        var data = {
+          n: n, ar: ar, en: en, ref: ref,
+          surahNum: surahNum, ayahInSurah: ayahInSurah,
+          edition: 'quran-uthmani + en.sahih'
+        };
+        cacheSet(data);
+        paint(data, 'Live · AlQuran Cloud');
+        return data;
+      })
+      .catch(function(err){
+        fallback(n, 'Could not reach API (' + (err && err.message ? err.message : 'error') + ')');
+      });
+  }
+
+  function boot(){
+    var n = dayIndex(new Date());
+    fetchAyah(n);
+    var btn = document.getElementById('daily-ayah-refresh');
+    if(btn) btn.onclick = function(){ fetchAyah(dayIndex(new Date())); };
+    var copy = document.getElementById('daily-ayah-copy');
+    if(copy) copy.onclick = function(){
+      var stage = document.getElementById('daily-ayah-stage');
+      if(!stage) return;
+      var t = stage.innerText || '';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){ copy.textContent = 'Copied'; setTimeout(function(){ copy.textContent = 'Copy text'; }, 1200); });
+      }
+    };
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
 </body>
 </html>
