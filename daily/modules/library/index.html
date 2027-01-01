@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html data-yawm-module="library" lang="en" data-theme="dark" data-gov-build="YAWM-LIBRARY-EMBED-20270101" data-invocation-key="Bismillāh" data-room="yawm">
+<html data-yawm-module="library" lang="en" data-theme="dark" data-gov-build="YAWM-LIBRARY-MAX-BANK-20270101" data-invocation-key="Bismillāh" data-room="yawm">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Reading bench · Free Islamic library · Yawm · Clarity</title>
 <meta name="description" content="Yawm reading bench — free online Islamic libraries (Arabic &amp; English). Educational only — not a fatwa."/>
-<meta name="clarity-build" content="YAWM-LIBRARY-EMBED-20270101"/>
+<meta name="clarity-build" content="YAWM-LIBRARY-MAX-BANK-20270101"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/daily/assets/daily.css?v=20261029R1"/>
 <link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261223YAWM-ASSETS1"/>
@@ -47,6 +47,27 @@ a.lib-card.is-dim{opacity:.35;pointer-events:none}
 .iframe-shell{margin-top:.6rem;border-radius:12px;overflow:hidden;border:1px solid rgba(212,180,90,.25);background:#000}
 .iframe-shell iframe{width:100%;height:min(70vh,640px);border:0;display:block;background:#111}
 .iframe-note{font-size:.72rem;color:#9bb5a8;margin:.35rem 0 0}
+
+#lib-frame-wrap.is-max{
+  position:fixed; inset:0; z-index:9999; margin:0; border-radius:0; border:none;
+  height:100vh; height:100dvh; background:#000;
+}
+#lib-frame-wrap.is-max iframe{height:100%; min-height:100%}
+#lib-max-bar{
+  display:none; position:fixed; top:0; left:0; right:0; z-index:10000;
+  padding:.4rem .75rem; background:rgba(7,20,15,.94); border-bottom:1px solid rgba(212,180,90,.35);
+  align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap;
+}
+#lib-frame-wrap.is-max + #lib-max-bar, body.is-reader-max #lib-max-bar{display:flex}
+body.is-reader-max{overflow:hidden}
+.bank-list{display:grid; gap:.4rem; margin-top:.5rem}
+.bank-item{
+  display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; justify-content:space-between;
+  padding:.55rem .7rem; border-radius:10px; border:1px solid rgba(212,180,90,.22); background:rgba(0,0,0,.2);
+}
+.bank-item strong{color:#e8d5a3; font-size:.85rem}
+.bank-item span{font-size:.72rem; color:#9bb5a8}
+
 </style>
 </head>
 <body data-yawm="1" data-module="library">
@@ -110,13 +131,39 @@ a.lib-card.is-dim{opacity:.35;pointer-events:none}
       <button type="button" data-reader="ia-collection">Archive · Islamic collection</button>
     </div>
     <div class="actions" style="margin-top:.45rem">
+      <button type="button" class="pill" id="reader-maximize">Maximize viewport</button>
+      <button type="button" class="pill ghost" id="reader-download">Save / download source</button>
       <a class="pill ghost" id="reader-open-external" href="https://quran.com" target="_blank" rel="noopener">Open current host full page</a>
       <a class="pill ghost" href="https://ikhtisasinstitute.com/library.html?b=9472&amp;p=0" target="_blank" rel="noopener">Ikhtisas (full page only)</a>
     </div>
     <div class="iframe-shell" id="lib-frame-wrap">
-      <iframe id="lib-reader-frame" title="Free Islamic reader" src="https://quran.com/embed/v1?verses=1%3A1-7&amp;mushaf=kfgqpc_v2" loading="lazy" allow="clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe id="lib-reader-frame" title="Free Islamic reader" src="https://quran.com/embed/v1?verses=1%3A1-7&amp;mushaf=kfgqpc_v2" loading="lazy" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div id="lib-max-bar" aria-hidden="true">
+      <strong style="color:#e8d5a3;font-size:.85rem">Reading bench · maximized</strong>
+      <div class="actions" style="margin:0">
+        <button type="button" class="pill" id="reader-restore">Restore viewport</button>
+        <button type="button" class="pill ghost" id="reader-download-max">Save / download</button>
+      </div>
     </div>
     <p class="iframe-note" id="reader-note">Qurʾān.com official ayah embed · Arabic + interaction on host · educational only.</p>
+
+    <section class="glass-plaque" id="bench-device-bank" style="margin-top:.85rem;padding:.85rem .9rem">
+      <h2 style="margin:0 0 .35rem;font-size:1.05rem;color:#e8d5a3">On-device book bank</h2>
+      <p class="note" style="margin:0 0 .5rem">Open a free PDF already on your phone/computer and read it here. Metadata is stored on-device (cu_lib_bank_v1). Clarity does not upload your files.</p>
+      <div class="actions">
+        <label class="pill" style="cursor:pointer">
+          Open PDF on device
+          <input type="file" id="lib-device-file" accept="application/pdf,.pdf" hidden />
+        </label>
+        <button type="button" class="pill ghost" id="lib-bank-clear">Clear bank list</button>
+      </div>
+      <div id="lib-pdf-host" class="iframe-shell" style="margin-top:.55rem;display:none;min-height:70vh">
+        <iframe id="lib-pdf-frame" title="On-device PDF" style="width:100%;height:min(75vh,720px);border:0;background:#111"></iframe>
+      </div>
+      <div class="bank-list" id="lib-bank-list" aria-live="polite"></div>
+      <p class="note" id="lib-bank-status" style="margin-top:.4rem">Bank empty · educational only</p>
+    </section>
   </section>
 
 
@@ -449,83 +496,211 @@ a.lib-card.is-dim{opacity:.35;pointer-events:none}
 
 <script id="yawm-library-embed-readers">
 (function(){
+  "use strict";
+  var BANK_KEY = "cu_lib_bank_v1";
+  var currentKey = "quran-fatiha";
   var READERS = {
     "quran-fatiha": {
       src: "https://quran.com/embed/v1?verses=1%3A1-7&mushaf=kfgqpc_v2",
       external: "https://quran.com/1",
-      note: "Qurʾān.com embed · Al-Fātiḥah 1:1–7 · official embed API"
+      download: "https://quran.com",
+      note: "Qurʾān.com embed · Al-Fātiḥah 1:1–7 · official embed API",
+      title: "Qurʾān · Al-Fātiḥah"
     },
     "quran-kursi": {
       src: "https://quran.com/embed/v1?verses=2%3A255&mushaf=kfgqpc_v2",
       external: "https://quran.com/2/255",
-      note: "Qurʾān.com embed · Āyat al-Kursī 2:255"
+      download: "https://quran.com/2/255",
+      note: "Qurʾān.com embed · Āyat al-Kursī 2:255",
+      title: "Āyat al-Kursī"
     },
     "quran-today": {
-      src: null, /* filled from day index */
+      src: null,
       external: "https://quran.com",
-      note: "Qurʾān.com embed · today’s day-index āyah"
+      download: "https://quran.com",
+      note: "Qurʾān.com embed · today’s day-index āyah",
+      title: "Today’s āyah"
     },
     "tanzil": {
       src: "https://tanzil.net/#1:1",
       external: "https://tanzil.net",
-      note: "Tanzil.net · full Qurʾān reader (Arabic + translations on host)"
+      download: "https://tanzil.net/download/",
+      note: "Tanzil.net · full Qurʾān reader (Arabic + translations on host)",
+      title: "Tanzil · full reader"
     },
     "clearquran": {
       src: "https://www.clearquran.com",
       external: "https://www.clearquran.com",
-      note: "Clear Quran · English translation reader"
+      download: "https://www.clearquran.com",
+      note: "Clear Quran · English translation reader",
+      title: "Clear Quran · EN"
     },
     "wbw": {
       src: "https://quranwbw.com/1",
       external: "https://quranwbw.com",
-      note: "QuranWBW · word-by-word Arabic–English"
+      download: "https://quranwbw.com",
+      note: "QuranWBW · word-by-word Arabic–English",
+      title: "Word-by-word"
     },
     "ia-quran-en": {
       src: "https://archive.org/embed/TheHolyQuranEnglish_201409",
       external: "https://archive.org/details/TheHolyQuranEnglish_201409",
-      note: "Internet Archive bookreader · The Holy Quran English"
+      download: "https://archive.org/details/TheHolyQuranEnglish_201409",
+      note: "Internet Archive bookreader · The Holy Quran English",
+      title: "Archive · Holy Quran EN"
     },
     "ia-quran-color": {
       src: "https://archive.org/embed/TheHolyQuranColor_20190522",
       external: "https://archive.org/details/TheHolyQuranColor_20190522",
-      note: "Internet Archive bookreader · Color Quran"
+      download: "https://archive.org/details/TheHolyQuranColor_20190522",
+      note: "Internet Archive bookreader · Color Quran",
+      title: "Archive · Color Quran"
     },
     "ia-riyad": {
       src: "https://archive.org/embed/RiyadUsSaliheen",
       external: "https://archive.org/details/RiyadUsSaliheen",
-      note: "Internet Archive bookreader · Riyāḍ al-Ṣāliḥīn"
+      download: "https://archive.org/details/RiyadUsSaliheen",
+      note: "Internet Archive bookreader · Riyāḍ al-Ṣāliḥīn",
+      title: "Archive · Riyāḍ al-Ṣāliḥīn"
     },
     "ia-collection": {
       src: "https://archive.org/embed/CollectionOfIslamicBooks",
       external: "https://archive.org/details/CollectionOfIslamicBooks",
-      note: "Internet Archive · multi-book Islamic collection"
+      download: "https://archive.org/details/CollectionOfIslamicBooks",
+      note: "Internet Archive · multi-book Islamic collection",
+      title: "Archive · Islamic collection"
     }
   };
+
+  function bankLoad(){
+    try {
+      var b = JSON.parse(localStorage.getItem(BANK_KEY) || "[]");
+      return Array.isArray(b) ? b : [];
+    } catch (e) { return []; }
+  }
+  function bankSave(list){
+    try { localStorage.setItem(BANK_KEY, JSON.stringify(list.slice(0, 40))); } catch (e) {}
+  }
+  function bankAdd(entry){
+    var list = bankLoad().filter(function(x){ return x.id !== entry.id; });
+    list.unshift(entry);
+    bankSave(list);
+    paintBank();
+  }
+  function paintBank(){
+    var list = bankLoad();
+    var host = document.getElementById("lib-bank-list");
+    var st = document.getElementById("lib-bank-status");
+    if (!host) return;
+    host.innerHTML = "";
+    list.forEach(function(item){
+      var row = document.createElement("div");
+      row.className = "bank-item";
+      row.innerHTML = "<div><strong></strong><br><span></span></div>";
+      row.querySelector("strong").textContent = item.title || "Book";
+      row.querySelector("span").textContent = (item.kind || "link") + " · " + (item.savedAt || "");
+      var actions = document.createElement("div");
+      actions.className = "actions";
+      actions.style.margin = "0";
+      if (item.kind === "device" && item.blobId) {
+        var openBtn = document.createElement("button");
+        openBtn.type = "button"; openBtn.className = "pill"; openBtn.textContent = "Read on device";
+        openBtn.onclick = function(){ openBlob(item.blobId, item.title); };
+        actions.appendChild(openBtn);
+      } else if (item.href) {
+        var a = document.createElement("a");
+        a.className = "pill ghost"; a.href = item.href; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Open source";
+        actions.appendChild(a);
+      }
+      row.appendChild(actions);
+      host.appendChild(row);
+    });
+    if (st) st.textContent = list.length ? ("Bank · " + list.length + " saved on this device · educational only") : "Bank empty · educational only";
+  }
+
+  /* IndexedDB for device PDFs */
+  var DB_NAME = "cu_lib_blobs_v1";
+  function idb(){
+    return new Promise(function(resolve, reject){
+      var req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = function(){
+        var db = req.result;
+        if (!db.objectStoreNames.contains("pdfs")) db.createObjectStore("pdfs");
+      };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ reject(req.error); };
+    });
+  }
+  function putBlob(id, blob){
+    return idb().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction("pdfs", "readwrite");
+        tx.objectStore("pdfs").put(blob, id);
+        tx.oncomplete = function(){ resolve(); };
+        tx.onerror = function(){ reject(tx.error); };
+      });
+    });
+  }
+  function getBlob(id){
+    return idb().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction("pdfs", "readonly");
+        var req = tx.objectStore("pdfs").get(id);
+        req.onsuccess = function(){ resolve(req.result); };
+        req.onerror = function(){ reject(req.error); };
+      });
+    });
+  }
+  function openBlob(id, title){
+    getBlob(id).then(function(blob){
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var host = document.getElementById("lib-pdf-host");
+      var frame = document.getElementById("lib-pdf-frame");
+      if (host) host.style.display = "block";
+      if (frame) frame.src = url;
+      var note = document.getElementById("reader-note");
+      if (note) note.textContent = "On-device PDF · " + (title || "file") + " · not uploaded · educational only";
+      host && host.scrollIntoView({behavior:"smooth", block:"start"});
+    }).catch(function(){});
+  }
+
+  function setMaximized(on){
+    var wrap = document.getElementById("lib-frame-wrap");
+    if (!wrap) return;
+    wrap.classList.toggle("is-max", !!on);
+    document.body.classList.toggle("is-reader-max", !!on);
+    var bar = document.getElementById("lib-max-bar");
+    if (bar) bar.setAttribute("aria-hidden", on ? "false" : "true");
+    var btn = document.getElementById("reader-maximize");
+    if (btn) btn.textContent = on ? "Maximized" : "Maximize viewport";
+  }
 
   function setReader(key){
     var r = READERS[key];
     if (!r) return;
+    currentKey = key;
     var frame = document.getElementById("lib-reader-frame");
     var note = document.getElementById("reader-note");
     var ext = document.getElementById("reader-open-external");
-    var src = r.src;
     if (key === "quran-today" && window.ClarityDailyAyah) {
-      var n = ClarityDailyAyah.dayIndex();
-      /* map absolute ayah to surah:ayah via API cache if available */
       ClarityDailyAyah.fetch().then(function(d){
         if (d.surahNum && d.ayahInSurah) {
           var v = encodeURIComponent(d.surahNum + ":" + d.ayahInSurah);
           frame.src = "https://quran.com/embed/v1?verses=" + v + "&mushaf=kfgqpc_v2";
           if (ext) ext.href = d.quranCom || ("https://quran.com/" + d.surahNum + "/" + d.ayahInSurah);
           if (note) note.textContent = "Qurʾān.com embed · today " + (d.ref || "") + " · educational only";
+          r.external = ext ? ext.href : r.external;
+          r.download = r.external;
         } else {
           frame.src = "https://quran.com/embed/v1?verses=1%3A1&mushaf=kfgqpc_v2";
         }
       }).catch(function(){
         frame.src = "https://quran.com/embed/v1?verses=1%3A1&mushaf=kfgqpc_v2";
       });
-    } else if (src) {
-      frame.src = src;
+    } else if (r.src) {
+      frame.src = r.src;
       if (ext) ext.href = r.external;
       if (note) note.textContent = r.note + " · educational only";
     }
@@ -534,12 +709,73 @@ a.lib-card.is-dim{opacity:.35;pointer-events:none}
     });
   }
 
+  function saveCurrent(){
+    var r = READERS[currentKey] || {};
+    /* open download/source in new tab — hosts control actual file */
+    var href = r.download || r.external || "https://quran.com";
+    bankAdd({
+      id: "src-" + currentKey + "-" + Date.now(),
+      title: r.title || currentKey,
+      kind: "source",
+      href: href,
+      savedAt: new Date().toISOString().slice(0,10)
+    });
+    window.open(href, "_blank", "noopener");
+  }
+
   function boot(){
     document.querySelectorAll("#reader-pills [data-reader]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        setReader(btn.getAttribute("data-reader"));
-      });
+      btn.addEventListener("click", function(){ setReader(btn.getAttribute("data-reader")); });
     });
+    var maxBtn = document.getElementById("reader-maximize");
+    var restBtn = document.getElementById("reader-restore");
+    if (maxBtn) maxBtn.onclick = function(){ setMaximized(true); };
+    if (restBtn) restBtn.onclick = function(){ setMaximized(false); };
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape") setMaximized(false);
+    });
+    var dl = document.getElementById("reader-download");
+    var dl2 = document.getElementById("reader-download-max");
+    if (dl) dl.onclick = saveCurrent;
+    if (dl2) dl2.onclick = saveCurrent;
+
+    var file = document.getElementById("lib-device-file");
+    if (file) file.addEventListener("change", function(){
+      var f = file.files && file.files[0];
+      if (!f) return;
+      var id = "pdf-" + Date.now();
+      putBlob(id, f).then(function(){
+        bankAdd({
+          id: id,
+          blobId: id,
+          title: f.name,
+          kind: "device",
+          savedAt: new Date().toISOString().slice(0,10)
+        });
+        openBlob(id, f.name);
+      }).catch(function(){
+        /* fallback: object URL only this session */
+        var url = URL.createObjectURL(f);
+        var host = document.getElementById("lib-pdf-host");
+        var frame = document.getElementById("lib-pdf-frame");
+        if (host) host.style.display = "block";
+        if (frame) frame.src = url;
+        bankAdd({ id: id, title: f.name, kind: "device-session", href: "", savedAt: new Date().toISOString().slice(0,10) });
+      });
+      file.value = "";
+    });
+    var clear = document.getElementById("lib-bank-clear");
+    if (clear) clear.onclick = function(){
+      bankSave([]);
+      paintBank();
+      try {
+        idb().then(function(db){
+          var tx = db.transaction("pdfs", "readwrite");
+          tx.objectStore("pdfs").clear();
+        });
+      } catch (e) {}
+    };
+    paintBank();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
