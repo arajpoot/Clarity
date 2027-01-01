@@ -147,6 +147,12 @@ Support services · campus spine</h2>
     <a id="fac-daily-link" href="https://quran.com" target="_blank" rel="noopener" style="padding:.35rem .7rem;border-radius:999px;border:1px solid rgba(212,180,90,.38);background:transparent;color:inherit;text-decoration:none;font-size:.78rem;font-weight:600">quran.com</a>
     <a href="/campus/faculty/quran/" style="padding:.35rem .7rem;border-radius:999px;border:1px solid rgba(212,180,90,.38);background:transparent;color:inherit;text-decoration:none;font-size:.78rem;font-weight:600">Qurʾān track →</a>
   </div>
+
+    <p id="fac-bank-count" style="font-size:.75rem;color:#9bb5a8;margin:.45rem 0 0">Offline bank · 0 saved</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.35rem">
+      <button type="button" id="fac-bank-prev" style="padding:.3rem .65rem;border-radius:999px;border:1px solid rgba(212,180,90,.3);background:transparent;color:inherit;cursor:pointer;font-size:.75rem">Bank ←</button>
+      <button type="button" id="fac-bank-next" style="padding:.3rem .65rem;border-radius:999px;border:1px solid rgba(212,180,90,.3);background:transparent;color:inherit;cursor:pointer;font-size:.75rem">Bank →</button>
+    </div>
 </section>
 
 </main>
@@ -178,10 +184,12 @@ try{new MutationObserver(go).observe(d.body,{childList:true,subtree:true})}catch
 <script id="clarity-daily-ayah-v1">
 (function(w){
   "use strict";
-  if (w.ClarityDailyAyah) return;
+  /* Daily āyah + growing offline bank · educational only — not a fatwa */
   var TOTAL = 6236;
   var EPOCH = Date.UTC(2024, 0, 1);
-  var KEY = "cu_daily_ayah_v1";
+  var DAY_KEY = "cu_daily_ayah_v1";
+  var BANK_KEY = "cu_daily_ayah_bank_v1";
+  var BANK_MAX = 6236; /* theoretical full muṣḥaf-sized bank */
 
   function dayIndex(d){
     d = d || new Date();
@@ -192,13 +200,58 @@ try{new MutationObserver(go).observe(d.body,{childList:true,subtree:true})}catch
   }
   function cacheGet(n){
     try {
-      var s = JSON.parse(localStorage.getItem(KEY) || "{}");
+      var s = JSON.parse(localStorage.getItem(DAY_KEY) || "{}");
       if (s.n === n && s.ar && s.en) return s;
     } catch (e) {}
     return null;
   }
   function cacheSet(o){
-    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+    try { localStorage.setItem(DAY_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function bankLoad(){
+    try {
+      var b = JSON.parse(localStorage.getItem(BANK_KEY) || "[]");
+      return Array.isArray(b) ? b : [];
+    } catch (e) { return []; }
+  }
+  function bankSave(list){
+    try {
+      if (list.length > BANK_MAX) list = list.slice(list.length - BANK_MAX);
+      localStorage.setItem(BANK_KEY, JSON.stringify(list));
+    } catch (e) {
+      /* quota — drop oldest half and retry once */
+      try {
+        list = list.slice(Math.floor(list.length / 2));
+        localStorage.setItem(BANK_KEY, JSON.stringify(list));
+      } catch (e2) {}
+    }
+  }
+  function bankUpsert(entry){
+    if (!entry || !entry.n || !entry.ar) return bankLoad();
+    var list = bankLoad();
+    var i, found = -1;
+    for (i = 0; i < list.length; i++) {
+      if (list[i] && list[i].n === entry.n) { found = i; break; }
+    }
+    var row = {
+      n: entry.n,
+      ar: entry.ar,
+      en: entry.en || "",
+      ref: entry.ref || ("Ayah " + entry.n),
+      surahNum: entry.surahNum || null,
+      ayahInSurah: entry.ayahInSurah || null,
+      quranCom: entry.quranCom || "",
+      savedAt: entry.savedAt || new Date().toISOString().slice(0, 10)
+    };
+    if (found >= 0) list[found] = row;
+    else list.push(row);
+    bankSave(list);
+    return list;
+  }
+  function bankFind(n){
+    var list = bankLoad(), i;
+    for (i = 0; i < list.length; i++) if (list[i] && list[i].n === n) return list[i];
+    return null;
   }
   function parsePayload(j, n){
     if (!j || j.code !== 200 || !j.data) throw new Error("bad payload");
@@ -223,14 +276,23 @@ try{new MutationObserver(go).observe(d.body,{childList:true,subtree:true})}catch
       n: n, ar: ar, en: en, ref: ref,
       surahNum: surahNum, ayahInSurah: ayahInSurah,
       edition: "quran-uthmani + en.sahih",
-      quranCom: (surahNum && ayahInSurah) ? ("https://quran.com/" + surahNum + "/" + ayahInSurah) : "https://quran.com"
+      quranCom: (surahNum && ayahInSurah) ? ("https://quran.com/" + surahNum + "/" + ayahInSurah) : "https://quran.com",
+      savedAt: new Date().toISOString().slice(0, 10)
     };
   }
   function fetchAyah(n, force){
     n = n || dayIndex();
     if (!force) {
       var c = cacheGet(n);
-      if (c) return Promise.resolve(c);
+      if (c) {
+        bankUpsert(c); /* ensure bank has today's cache */
+        return Promise.resolve(c);
+      }
+      var b = bankFind(n);
+      if (b) {
+        cacheSet(b);
+        return Promise.resolve(b);
+      }
     }
     var url = "https://api.alquran.cloud/v1/ayah/" + n + "/editions/quran-uthmani,en.sahih";
     return fetch(url, { cache: "default" })
@@ -238,14 +300,35 @@ try{new MutationObserver(go).observe(d.body,{childList:true,subtree:true})}catch
       .then(function(j){
         var data = parsePayload(j, n);
         cacheSet(data);
+        bankUpsert(data); /* grow offline bank */
         return data;
       });
   }
+  function fallback(){
+    return {
+      n: 1,
+      ar: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      en: "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+      ref: "1:1 · offline fallback",
+      surahNum: 1, ayahInSurah: 1,
+      quranCom: "https://quran.com/1/1",
+      edition: "offline"
+    };
+  }
+
   w.ClarityDailyAyah = {
     TOTAL: TOTAL,
     dayIndex: dayIndex,
     fetch: fetchAyah,
-    key: KEY
+    bank: {
+      key: BANK_KEY,
+      load: bankLoad,
+      find: bankFind,
+      upsert: bankUpsert,
+      count: function(){ return bankLoad().length; }
+    },
+    dayKey: DAY_KEY,
+    fallback: fallback
   };
 })(typeof window !== "undefined" ? window : this);
 </script>
@@ -271,6 +354,47 @@ try{new MutationObserver(go).observe(d.body,{childList:true,subtree:true})}catch
     load(false);
     var b=document.getElementById("fac-daily-refresh");
     if(b) b.onclick=function(){ load(true); };
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+
+
+<script>
+(function(){
+  var bi=0;
+  function count(){
+    var el=document.getElementById("fac-bank-count");
+    if(!el||!window.ClarityDailyAyah) return;
+    var n=ClarityDailyAyah.bank.count();
+    el.textContent="Offline bank · "+n+" saved āyah"+(n===1?"":"s")+" · grows when Cloud fetch succeeds";
+  }
+  function paint(d, note){
+    var stage=document.getElementById("fac-daily-stage");
+    if(!stage||!d) return;
+    stage.innerHTML =
+      '<div style="font-family:Amiri,serif;font-size:1.25rem;line-height:1.95;direction:rtl;text-align:right;color:#f0e6c8" lang="ar">'+(d.ar||"")+'</div>'+
+      '<div style="font-size:.9rem;color:#b7c9c0;margin-top:.45rem;line-height:1.5">'+(d.en||"")+'</div>'+
+      '<div style="font-size:.75rem;color:#c9a227;margin-top:.35rem">'+(d.ref||"")+(note?(" · "+note):"")+'</div>';
+  }
+  function boot(){
+    count();
+    var prev=document.getElementById("fac-bank-prev");
+    var next=document.getElementById("fac-bank-next");
+    function step(dir){
+      if(!window.ClarityDailyAyah) return;
+      var list=ClarityDailyAyah.bank.load();
+      if(!list.length){ paint(ClarityDailyAyah.fallback(),"bank empty"); return; }
+      bi = (bi + dir + list.length) % list.length;
+      paint(list[bi], "bank "+(bi+1)+"/"+list.length);
+      count();
+    }
+    if(prev) prev.onclick=function(){ step(-1); };
+    if(next) next.onclick=function(){ step(1); };
+    if(window.ClarityDailyAyah){
+      ClarityDailyAyah.fetch().then(function(d){ paint(d,"live · saved to bank"); count(); })
+        .catch(function(){ paint(ClarityDailyAyah.fallback(),"offline"); count(); });
+    }
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
