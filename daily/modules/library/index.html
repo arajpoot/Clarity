@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html data-yawm-module="library" lang="en" data-theme="dark" data-gov-build="YAWM-LIBRARY-BENCH-20270101" data-invocation-key="Bismillāh" data-room="yawm">
+<html data-yawm-module="library" lang="en" data-theme="dark" data-gov-build="YAWM-LIBRARY-EMBED-20270101" data-invocation-key="Bismillāh" data-room="yawm">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Reading bench · Free Islamic library · Yawm · Clarity</title>
 <meta name="description" content="Yawm reading bench — free online Islamic libraries (Arabic &amp; English). Educational only — not a fatwa."/>
-<meta name="clarity-build" content="YAWM-LIBRARY-BENCH-20270101"/>
+<meta name="clarity-build" content="YAWM-LIBRARY-EMBED-20270101"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/daily/assets/daily.css?v=20261029R1"/>
 <link rel="stylesheet" href="/assets/room-nav/clarity-room-nav-v1.css?v=20261223YAWM-ASSETS1"/>
@@ -93,19 +93,32 @@ a.lib-card.is-dim{opacity:.35;pointer-events:none}
     </div>
   </section>
 
+  
   <section class="glass-plaque" id="bench-featured">
-    <h2>Featured host · Ikhtisas Institute</h2>
-    <p class="lead">Large free Islamic library (subject browse + search). Opens on their site — if the frame is blocked by the host, use <strong>Open full page</strong>.</p>
-    <div class="actions">
-      <a class="pill" href="https://ikhtisasinstitute.com/library.html?b=9472&amp;p=0" target="_blank" rel="noopener">Open full page</a>
-      <a class="pill ghost" href="https://ikhtisasinstitute.com/index.html" target="_blank" rel="noopener">Ikhtisas home</a>
-      <button type="button" class="pill ghost" id="lib-toggle-frame">Show / hide embed</button>
+    <h2>In-viewport reader · free hosts that allow embedding</h2>
+    <p class="lead">Ikhtisas and many publishers block iframes. These hosts <strong>allow</strong> reading inside Clarity’s viewport. Educational only — not a fatwa.</p>
+    <div class="lang-bar" id="reader-pills" role="tablist" aria-label="Embeddable readers">
+      <button type="button" class="on" data-reader="quran-fatiha">Qurʾān · Al-Fātiḥah</button>
+      <button type="button" data-reader="quran-kursi">Āyat al-Kursī</button>
+      <button type="button" data-reader="quran-today">Today’s āyah card</button>
+      <button type="button" data-reader="tanzil">Tanzil · full reader</button>
+      <button type="button" data-reader="clearquran">Clear Quran · EN</button>
+      <button type="button" data-reader="wbw">Word-by-word</button>
+      <button type="button" data-reader="ia-quran-en">Archive · Holy Quran EN</button>
+      <button type="button" data-reader="ia-quran-color">Archive · Color Quran</button>
+      <button type="button" data-reader="ia-riyad">Archive · Riyāḍ al-Ṣāliḥīn</button>
+      <button type="button" data-reader="ia-collection">Archive · Islamic collection</button>
     </div>
-    <div class="iframe-shell" id="lib-frame-wrap" hidden>
-      <iframe title="Ikhtisas Institute library" src="https://ikhtisasinstitute.com/library.html?b=9472&amp;p=0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="actions" style="margin-top:.45rem">
+      <a class="pill ghost" id="reader-open-external" href="https://quran.com" target="_blank" rel="noopener">Open current host full page</a>
+      <a class="pill ghost" href="https://ikhtisasinstitute.com/library.html?b=9472&amp;p=0" target="_blank" rel="noopener">Ikhtisas (full page only)</a>
     </div>
-    <p class="iframe-note">Some libraries block embedding — full-page open always works. Educational pointer only.</p>
+    <div class="iframe-shell" id="lib-frame-wrap">
+      <iframe id="lib-reader-frame" title="Free Islamic reader" src="https://quran.com/embed/v1?verses=1%3A1-7&amp;mushaf=kfgqpc_v2" loading="lazy" allow="clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <p class="iframe-note" id="reader-note">Qurʾān.com official ayah embed · Arabic + interaction on host · educational only.</p>
   </section>
+
 
   <section class="glass-plaque">
     <h2>Language filter</h2>
@@ -433,5 +446,105 @@ a.lib-card.is-dim{opacity:.35;pointer-events:none}
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
 })();
 </script>
+
+<script id="yawm-library-embed-readers">
+(function(){
+  var READERS = {
+    "quran-fatiha": {
+      src: "https://quran.com/embed/v1?verses=1%3A1-7&mushaf=kfgqpc_v2",
+      external: "https://quran.com/1",
+      note: "Qurʾān.com embed · Al-Fātiḥah 1:1–7 · official embed API"
+    },
+    "quran-kursi": {
+      src: "https://quran.com/embed/v1?verses=2%3A255&mushaf=kfgqpc_v2",
+      external: "https://quran.com/2/255",
+      note: "Qurʾān.com embed · Āyat al-Kursī 2:255"
+    },
+    "quran-today": {
+      src: null, /* filled from day index */
+      external: "https://quran.com",
+      note: "Qurʾān.com embed · today’s day-index āyah"
+    },
+    "tanzil": {
+      src: "https://tanzil.net/#1:1",
+      external: "https://tanzil.net",
+      note: "Tanzil.net · full Qurʾān reader (Arabic + translations on host)"
+    },
+    "clearquran": {
+      src: "https://www.clearquran.com",
+      external: "https://www.clearquran.com",
+      note: "Clear Quran · English translation reader"
+    },
+    "wbw": {
+      src: "https://quranwbw.com/1",
+      external: "https://quranwbw.com",
+      note: "QuranWBW · word-by-word Arabic–English"
+    },
+    "ia-quran-en": {
+      src: "https://archive.org/embed/TheHolyQuranEnglish_201409",
+      external: "https://archive.org/details/TheHolyQuranEnglish_201409",
+      note: "Internet Archive bookreader · The Holy Quran English"
+    },
+    "ia-quran-color": {
+      src: "https://archive.org/embed/TheHolyQuranColor_20190522",
+      external: "https://archive.org/details/TheHolyQuranColor_20190522",
+      note: "Internet Archive bookreader · Color Quran"
+    },
+    "ia-riyad": {
+      src: "https://archive.org/embed/RiyadUsSaliheen",
+      external: "https://archive.org/details/RiyadUsSaliheen",
+      note: "Internet Archive bookreader · Riyāḍ al-Ṣāliḥīn"
+    },
+    "ia-collection": {
+      src: "https://archive.org/embed/CollectionOfIslamicBooks",
+      external: "https://archive.org/details/CollectionOfIslamicBooks",
+      note: "Internet Archive · multi-book Islamic collection"
+    }
+  };
+
+  function setReader(key){
+    var r = READERS[key];
+    if (!r) return;
+    var frame = document.getElementById("lib-reader-frame");
+    var note = document.getElementById("reader-note");
+    var ext = document.getElementById("reader-open-external");
+    var src = r.src;
+    if (key === "quran-today" && window.ClarityDailyAyah) {
+      var n = ClarityDailyAyah.dayIndex();
+      /* map absolute ayah to surah:ayah via API cache if available */
+      ClarityDailyAyah.fetch().then(function(d){
+        if (d.surahNum && d.ayahInSurah) {
+          var v = encodeURIComponent(d.surahNum + ":" + d.ayahInSurah);
+          frame.src = "https://quran.com/embed/v1?verses=" + v + "&mushaf=kfgqpc_v2";
+          if (ext) ext.href = d.quranCom || ("https://quran.com/" + d.surahNum + "/" + d.ayahInSurah);
+          if (note) note.textContent = "Qurʾān.com embed · today " + (d.ref || "") + " · educational only";
+        } else {
+          frame.src = "https://quran.com/embed/v1?verses=1%3A1&mushaf=kfgqpc_v2";
+        }
+      }).catch(function(){
+        frame.src = "https://quran.com/embed/v1?verses=1%3A1&mushaf=kfgqpc_v2";
+      });
+    } else if (src) {
+      frame.src = src;
+      if (ext) ext.href = r.external;
+      if (note) note.textContent = r.note + " · educational only";
+    }
+    document.querySelectorAll("#reader-pills [data-reader]").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-reader") === key);
+    });
+  }
+
+  function boot(){
+    document.querySelectorAll("#reader-pills [data-reader]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        setReader(btn.getAttribute("data-reader"));
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+
 </body>
 </html>
