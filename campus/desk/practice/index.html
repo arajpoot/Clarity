@@ -2,12 +2,12 @@
 <html lang="en" data-theme="light" data-clarity-room="university" data-campus-hall="desk-practice"
   data-campus-hk="D8" data-campus-diet="D1" data-campus-page="practice"
   data-seq-stage="practice" data-invocation-key="Bismillāh"
-  data-gov-build="CAMPUS-PRACTICE-HK-20261231">
+  data-gov-build="CAMPUS-PRACTICE-ENRICH-20270102">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Practice · Foundations · Clarity University</title>
-<meta name="clarity-build" content="CAMPUS-PRACTICE-HK-20261231"/>
+<meta name="clarity-build" content="CAMPUS-PRACTICE-ENRICH-20270102"/>
 <meta name="clarity-gov" content="GOV-PAGE-UI-1"/>
 <meta name="description" content="Practice · Foundations — ṭahārah and ṣalāh with understanding. Educational only — not a fatwa."/>
 
@@ -121,7 +121,7 @@ a.classList.toggle("is-here",!!uni);if(uni)a.setAttribute("aria-current","page")
   <a href="/campus/desk/amanah/">4 · Amānah</a>
 </nav>
 
-<main class="cu-uplift-shell cu-wrap">
+<main class="cu-uplift-shell cu-wrap" id="practice-foundations-main">
   <p style="text-align:center;margin:0"><span class="cu-badge">Stage 2 · Practice</span></p>
   <h1>Practice · Foundations</h1>
   <p class="cu-uplift-lead">Establish ṭahārah and ṣalāh with understanding. Educational outlines only — follow a local teacher for your school of practice.</p>
@@ -131,11 +131,47 @@ a.classList.toggle("is-here",!!uni);if(uni)a.setAttribute("aria-current","page")
     <div style="margin-top:.5rem"><a class="cu-btn" href="/campus/desk/seeker/">Open previous stage →</a></div>
   </div>
 
+  <!-- Path intelligence plaque (static mirror of NUR path engine) -->
+  <section class="cu-glass" aria-label="Path intelligence" id="path-intelligence">
+    <p class="cu-badge" style="display:inline-block">NUR path engine · staged</p>
+    <h2 style="margin:.35rem 0">Path intelligence · this level only</h2>
+    <p class="cu-disc">Modules are assigned by learning level — not stacked on every desk. Rule-based · this browser only.</p>
+    <p><strong>Level 2 · Practice (Worship maps)</strong> — Ṣalāh, purity, fasting maps</p>
+    <div class="cu-learn-grid" style="margin-top:.55rem">
+      <div class="pill-card" style="cursor:default"><strong>Primary · Level 2 · Practice</strong><span>Worship maps · ṣalāh, purity, fasting</span></div>
+      <a class="pill-card" href="/craft/"><strong>Craft · Notes</strong><span>One action for today</span><em>Craft →</em></a>
+      <a class="pill-card" href="/campus/lab/tajweed/"><strong>Craft · Tajweed</strong><span>Begin careful recitation</span><em>Lab →</em></a>
+    </div>
+    <p class="cu-disc" style="margin-top:.5rem;font-size:.78rem">Educational router — not a fatwa · not a grade of īmān</p>
+  </section>
+
   <section class="cu-glass cu-verse-plaque" aria-label="Anchor text">
     <div class="ar" lang="ar" dir="rtl">وَٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ</div>
     <div class="en">Seek help through patience and prayer.</div>
     <div class="src"><a href="https://quran.com/2/45" rel="noopener noreferrer" target="_blank" style="color:#c9a227">Qurʾān 2:45 · quran.com/2/45</a></div>
     <p class="cu-disc" style="font-size:.8rem;opacity:.88;margin-top:.45rem"><strong>Context:</strong> Prayer is among the first deeds accounted for — confirm full wording and grade with a teacher.</p>
+  </section>
+
+  <!-- Practice desk of the day -->
+  <section class="cu-glass" aria-label="Practice desk of the day" id="practice-desk-today">
+    <h2>Practice desk · today</h2>
+    <p class="cu-disc">One small, finishable action. Consistency before volume. Educational only.</p>
+    <ol>
+      <li><strong>Wuḍūʾ with presence</strong> — renew before the next prayer; if unsure what breaks it, ask a teacher (do not invent).</li>
+      <li><strong>One calm ṣalāh</strong> — protect the opening takbīr and Al-Fātiḥah; shorten distractions.</li>
+      <li><strong>One āyah after prayer</strong> — or open Yawm · Ṣalāh map for times.</li>
+    </ol>
+    <p>
+      <a class="cu-btn" href="/daily/modules/salah/">Yawm · Farḍ map</a>
+      <a class="cu-btn ghost" href="/daily/modules/library/">Reading bench</a>
+      <a class="cu-btn ghost" href="/companion/">Companion reminder</a>
+    </p>
+    <div style="margin-top:.55rem">
+      <label style="display:flex;gap:.45rem;align-items:flex-start;font-size:.88rem;margin:.25rem 0"><input type="checkbox" data-practice-check="wudu"/> Wuḍūʾ renewed today</label>
+      <label style="display:flex;gap:.45rem;align-items:flex-start;font-size:.88rem;margin:.25rem 0"><input type="checkbox" data-practice-check="salah"/> One calm ṣalāh protected</label>
+      <label style="display:flex;gap:.45rem;align-items:flex-start;font-size:.88rem;margin:.25rem 0"><input type="checkbox" data-practice-check="ayah"/> One āyah or adhkār after prayer</label>
+      <p class="cu-disc" id="practice-check-status" style="font-size:.78rem;margin-top:.35rem">On-device checklist · cu_practice_day_v1 · not a grade of īmān</p>
+    </div>
   </section>
 
   <section class="cu-glass" aria-label="Secondary practice doors">
@@ -168,6 +204,113 @@ a.classList.toggle("is-here",!!uni);if(uni)a.setAttribute("aria-current","page")
     </p>
   </section>
 
+  <!-- Static curriculum (body enrichment — survives offline JS failure) -->
+  <section class="cu-glass" aria-label="Curriculum lessons" id="curriculum-static">
+    <h2>Curriculum lessons</h2>
+    <p class="cu-disc">Loaded as static study cards · educational only — not a fatwa. Stage packs may still enrich this host.</p>
+    <p style="text-align:center;color:#c9a227;font-weight:700;margin:.4rem 0">New Muslim · Practice</p>
+    <p class="cu-disc" style="text-align:center">Build purification and prayer with confidence and community.</p>
+
+    <article class="cu-glass" style="margin:.55rem 0;padding:.85rem">
+      <h3 style="margin:0 0 .35rem;color:#e8d5a3;font-size:1rem">You are not alone</h3>
+      <p class="cu-disc">Entering Islam is a beginning of mercy and learning.</p>
+      <ul>
+        <li>Allah is Forgiving and Merciful to the sincere.</li>
+        <li>Ask questions; good teachers welcome learners.</li>
+        <li>One step at a time is a prophetic way.</li>
+      </ul>
+    </article>
+
+    <article class="cu-glass" style="margin:.55rem 0;padding:.85rem">
+      <h3 style="margin:0 0 .35rem;color:#e8d5a3;font-size:1rem">Shahādah — living meaning</h3>
+      <p class="cu-disc">The testimony is belief, word, and life direction.</p>
+      <ul>
+        <li>No deity worthy of worship except Allah.</li>
+        <li>Muhammad ﷺ is His messenger.</li>
+        <li>Renew intention when you learn a new practice.</li>
+      </ul>
+    </article>
+
+    <article class="cu-glass" style="margin:.55rem 0;padding:.85rem">
+      <h3 style="margin:0 0 .35rem;color:#e8d5a3;font-size:1rem">Cleanliness is half of faith</h3>
+      <p class="cu-disc">Purity prepares the body and heart for worship.</p>
+      <ul>
+        <li>Learn wuḍūʾ step by step with a reliable guide.</li>
+        <li>Remove impurities from body, clothes, and place of prayer.</li>
+        <li>When unsure, ask — do not guess rulings.</li>
+      </ul>
+    </article>
+
+    <article class="cu-glass" style="margin:.55rem 0;padding:.85rem">
+      <h3 style="margin:0 0 .35rem;color:#e8d5a3;font-size:1rem">Purification and prayer foundations</h3>
+      <p class="cu-disc">Salah needs purity as a condition in normal cases.</p>
+      <ul>
+        <li>Connect wuḍūʾ to the next prayer time.</li>
+        <li>Keep a small clean space for prayer if possible.</li>
+        <li>Educational tools are not a substitute for local teaching.</li>
+      </ul>
+    </article>
+
+    <article class="cu-glass" style="margin:.55rem 0;padding:.85rem">
+      <h3 style="margin:0 0 .35rem;color:#e8d5a3;font-size:1rem">Five prayers — the spine of the day</h3>
+      <p class="cu-disc">Salah structures time around remembrance of Allah.</p>
+      <ul>
+        <li>Learn the names and rough times of the five prayers.</li>
+        <li>Pray on time as best you can; improve gradually.</li>
+        <li>Use an adhān alert as a helper, not a judge.</li>
+      </ul>
+    </article>
+
+    <article class="cu-glass" style="margin:.55rem 0;padding:.85rem">
+      <h3 style="margin:0 0 .35rem;color:#e8d5a3;font-size:1rem">What to recite first</h3>
+      <p class="cu-disc">Start with Al-Fātiḥah and short sūrahs.</p>
+      <ul>
+        <li>Al-Fātiḥah is the opening of every rakʿah.</li>
+        <li>Add short sūrahs as you memorize.</li>
+        <li>Tajwīd grows with listening and gentle practice.</li>
+      </ul>
+    </article>
+
+    <article class="cu-glass" style="margin:.55rem 0;padding:.85rem">
+      <h3 style="margin:0 0 .35rem;color:#e8d5a3;font-size:1rem">Check yourself kindly</h3>
+      <p class="cu-disc">Self-check is growth, not shame.</p>
+      <ul>
+        <li>Review one part of prayer each week.</li>
+        <li>Celebrate consistency more than perfection.</li>
+        <li>Seek a local class when ready.</li>
+      </ul>
+    </article>
+
+    <article class="cu-glass" style="margin:.55rem 0;padding:.85rem">
+      <h3 style="margin:0 0 .35rem;color:#e8d5a3;font-size:1rem">Halal daily choices</h3>
+      <p class="cu-disc">Faith appears in food, speech, and earnings at a basic level.</p>
+      <ul>
+        <li>Avoid clear ḥarām as you learn.</li>
+        <li>When food is unclear, choose the safer known option.</li>
+        <li>Honesty in speech is part of daily practice.</li>
+      </ul>
+    </article>
+
+    <article class="cu-glass" style="margin:.55rem 0;padding:.85rem">
+      <h3 style="margin:0 0 .35rem;color:#e8d5a3;font-size:1rem">A calm Muslim day</h3>
+      <p class="cu-disc">Morning and evening remembrances protect the heart.</p>
+      <ul>
+        <li>Learn a short morning and evening adhkār set.</li>
+        <li>Keep them brief so you continue.</li>
+        <li>Pair adhkār with an existing habit (after Fajr, after Maghrib).</li>
+      </ul>
+    </article>
+
+    <article class="cu-glass" style="margin:.55rem 0;padding:.85rem">
+      <h3 style="margin:0 0 .35rem;color:#e8d5a3;font-size:1rem">Extra study pointers</h3>
+      <ul>
+        <li><strong>welcome</strong> — You are not alone; the community and Allah’s mercy surround the sincere. Learn one small practice well before adding another.</li>
+        <li><strong>ṭahārah</strong> — Purity is half of faith; wuḍūʾ prepares the heart for ṣalāh. When in doubt about a ruling, ask a qualified local teacher.</li>
+        <li><strong>ṣalāh</strong> — The five prayers are the spine of the day. Consistency matters more than perfection at the start.</li>
+      </ul>
+    </article>
+  </section>
+
   <!-- Hosts for on-device curriculum injectors (keep for stage packs) -->
   <div id="cu-phase-plaque-root" aria-live="polite"></div>
   <div id="cu-curriculum-host" data-stage="practice"></div>
@@ -184,6 +327,14 @@ a.classList.toggle("is-here",!!uni);if(uni)a.setAttribute("aria-current","page")
       <a class="cu-btn ghost" href="/daily/">Yawm</a>
     </p>
   </section>
+
+  <footer class="cu-merged-foot cu-glass" style="margin-top:1rem;text-align:center">
+    <p lang="ar" dir="rtl" style="font-family:Amiri,serif;font-size:1.15rem;color:#e8d5a3;margin:.2rem 0">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
+    <p class="cu-disc">Qurʾān 20:114 · <a href="https://quran.com/20/114" target="_blank" rel="noopener" style="color:#c9a227">quran.com/20/114</a></p>
+    <p class="cu-disc">Practice · Foundations is Stage 2 on the ordered path — educational outlines only, not a fatwa desk, not a grade of īmān. Teachers of flesh and blood remain the guide for ṣalāh form and ṭahārah detail.</p>
+    <p class="cu-disc">Primary texts: <a href="https://quran.com" style="color:#c9a227">quran.com</a> · <a href="https://sunnah.com" style="color:#c9a227">sunnah.com</a> · <a href="/campus/charter/" style="color:#c9a227">Campus charter</a></p>
+    <p class="cu-disc">Educational only — not a fatwa · not a court · not a grade of īmān · not an ijāzah · prefer a living teacher. Progress stays on this device unless you export it.</p>
+  </footer>
 </main>
 
 <footer class="cu-merged-foot" role="contentinfo">
@@ -214,6 +365,40 @@ a.classList.toggle("is-here",!!uni);if(uni)a.setAttribute("aria-current","page")
 <script src="/campus/assets/js/cu-campus-chrome-v2.js?v=20261120U45" defer></script>
 <script src="/campus/assets/js/cu-campus-shell-diet-d1.js?v=20261227CAMPUS-D0D7" defer></script>
 <script src="/campus/assets/js/cu-campus-chrome-hk-d8.js?v=20261227CAMPUS-D8" defer></script>
+
+<script id="cu-practice-day-check">
+(function(){
+  var KEY="cu_practice_day_v1";
+  function day(){ var d=new Date(); return d.toISOString().slice(0,10); }
+  function load(){
+    try{
+      var s=JSON.parse(localStorage.getItem(KEY)||"{}");
+      if(s.day!==day()) return {};
+      return s.flags||{};
+    }catch(e){return {};}
+  }
+  function save(flags){
+    try{ localStorage.setItem(KEY, JSON.stringify({day:day(), flags:flags})); }catch(e){}
+  }
+  function boot(){
+    var flags=load();
+    document.querySelectorAll("[data-practice-check]").forEach(function(cb){
+      var k=cb.getAttribute("data-practice-check");
+      cb.checked=!!flags[k];
+      cb.addEventListener("change", function(){
+        flags[k]=!!cb.checked;
+        save(flags);
+        var st=document.getElementById("practice-check-status");
+        var n=Object.keys(flags).filter(function(x){return flags[x];}).length;
+        if(st) st.textContent="Today · "+n+"/3 checked · on-device only · not a grade of īmān";
+      });
+    });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+
 <script id="cu-practice-footer-guard">
 (function(d){function go(){
 d.querySelectorAll("footer,#cu-seq-footer").forEach(function(el){
@@ -227,5 +412,6 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",go);else go();
 setTimeout(go,400);setTimeout(go,1500);
 try{new MutationObserver(go).observe(d.body,{childList:true,subtree:true});}catch(e){}})(document);
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
