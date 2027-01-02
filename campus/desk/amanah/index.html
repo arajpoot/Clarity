@@ -17,6 +17,12 @@
 <link rel="stylesheet" href="/campus/assets/css/cu-desk-shelf-v1.css?v=20261119U30"/>
 <link rel="stylesheet" href="/campus/assets/curriculum/shared/phase-plaque.css?v=20261119U30"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-edu-chrome-v1.css?v=20261231CAMPUS-FIX1" />
+
+<style id="cu-desk-noise-kill">
+footer:not(.cu-merged-foot),#cu-seq-footer,.cu-amal-bridge,#cu-amal-bridge,#cu-curriculum-host,#cu-curriculum-body,#cu-phase-plaque-root,.cu-path-ai-plaque,#cu-junior-station{display:none!important;height:0!important;overflow:hidden!important;pointer-events:none!important}
+footer.cu-merged-foot ~ footer.cu-merged-foot{display:none!important}
+</style>
+
 </head>
 <body data-campus-page="amanah">
 <script src="/campus/assets/js/cu-smart-nav-v1.js?v=20261112E1"></script>
@@ -69,14 +75,65 @@
     <p class="cse-stamp">Verify important practice with a teacher you trust. Progress stays on this device.</p>
   </div>
 </section>
-<footer class="cu-footer">Clarity University · on-device educational path · not an accredited degree · Companion section separate</footer>
+
 </div>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="/campus/assets/js/cu-nav-integrity-v1.js?v=20261112NAV3" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="/campus/assets/js/cu-chrome-harmony-v1.js?v=20261119U26" defer></script>
 <script src="/campus/assets/js/cu-niyyah-footer-v1.js?v=20261119U26" defer></script>
-<script src="/campus/assets/js/cu-junior-station-v1.js?v=20261120U33" defer></script>
+<!-- noise removed -->
 <script defer src="/campus/assets/js/cu-campus-edu-chrome-v1.js?v=20261231CAMPUS-FIX1"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+  <section class="cu-glass" aria-label="Amanah of knowledge" style="margin:1rem 0;padding:1rem;border-radius:14px;border:1px solid rgba(212,180,90,.28)">
+    <h2>Amānah · trust checklist</h2>
+    <ul>
+      <li>Cite the āyah or report you rely on</li>
+      <li>Separate educational outline from personal ruling</li>
+      <li>Do not rank yourself against others in īmān</li>
+      <li>Return difficult cases to a living teacher</li>
+    </ul>
+    <p>
+      <a class="cu-btn" href="/campus/charter/">Charter limits</a>
+      <a class="cu-btn ghost" href="/campus/faculty/">Faculty</a>
+      <a class="cu-btn ghost" href="/campus/library/">Library</a>
+    </p>
+  </section>
+
+
+<footer class="cu-merged-foot" role="contentinfo" data-noise-lock="1">
+  <p class="ayah" lang="ar" dir="rtl">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
+  <p class="ayah-ref">Qurʾān 20:114 · <a href="https://quran.com/20/114" rel="noopener noreferrer" target="_blank">quran.com/20/114</a></p>
+  <p>Amānah of knowledge — trust, citation, and limits. Knowledge is a trust, not a brand.</p>
+  <p>Primary texts: <a href="https://quran.com">quran.com</a> · <a href="https://sunnah.com">sunnah.com</a> · <a href="/campus/charter/">Campus charter</a></p>
+  <p>Educational only — not a fatwa · not a court · not a grade of īmān · not an ijāzah · prefer a living teacher. Progress stays on this device unless you export it.</p>
+</footer>
+
+
+<script id="cu-desk-noise-guard">
+(function(d){
+  "use strict";
+  function strip(){
+    try{
+      /* keep only first .cu-merged-foot */
+      var foots = d.querySelectorAll("footer.cu-merged-foot, .cu-merged-foot");
+      for (var i = 1; i < foots.length; i++) {
+        try { foots[i].remove(); } catch(e) { foots[i].style.display="none"; }
+      }
+      d.querySelectorAll("footer:not(.cu-merged-foot), #cu-seq-footer, footer.cu-niyyah-footer, .cu-amal-bridge, #cu-amal-bridge, #cu-curriculum-host, #cu-curriculum-body, #cu-phase-plaque-root, .cu-path-ai-plaque, #cu-junior-station").forEach(function(el){
+        if (el.classList && el.classList.contains("cu-merged-foot")) return;
+        if (el.getAttribute && el.getAttribute("data-noise-lock")==="1") return;
+        try { el.remove(); } catch(e) { try{el.style.display="none";}catch(e2){} }
+      });
+      var navs=d.querySelectorAll("nav.clarity-room-nav");
+      for (var n=1;n<navs.length;n++){ try{navs[n].remove();}catch(e){navs[n].style.display="none";} }
+    }catch(e){}
+  }
+  function boot(){ strip(); setTimeout(strip,300); setTimeout(strip,1200); try{ new MutationObserver(strip).observe(d.documentElement,{childList:true,subtree:true}); }catch(e){} }
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded",boot); else boot();
+})(document);
+</script>
+
 </body>
 </html>
