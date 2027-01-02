@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html data-gov-build="CAMPUS-PROGRESS-HARD-20270102" lang="en" data-theme="light" data-clarity-room="university" data-invocation-key="Bismillāh">
+<html data-gov-build="CAMPUS-PROGRESS-SPINE-20270102" lang="en" data-theme="light" data-clarity-room="university" data-invocation-key="Bismillāh">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="CAMPUS-PROGRESS-HARD-20270102"/>
+<meta name="viewport" content="CAMPUS-PROGRESS-SPINE-20270102"/>
 <title>Progress · study mirror · Clarity University</title>
 <meta name="clarity-build" content="U29R3"/>
 <meta name="description" content="On-device study mirror. Not a grade of īmān."/>
@@ -147,6 +147,19 @@ footer.cu-merged-foot ~ footer{display:none!important}
     <p class="cu-disc">Educational only · <a href="/campus/charter/" style="color:#c9a227">Charter</a> · <a href="/" style="color:#c9a227">Port</a></p>
   </section>
 
+  
+  <section class="cu-glass" aria-label="How this mirror thinks" data-noise-lock="1">
+    <h2>How this study mirror thinks</h2>
+    <p class="cu-disc">Educational design only — not a school GPA and never a grade of īmān.</p>
+    <ul>
+      <li><strong>Ordered path</strong> — Seeker → Practice → Consistency → Transmission (nothing before its time).</li>
+      <li><strong>Habit mirror</strong> — small weekly checks (like mutābaʿah), not public ranks.</li>
+      <li><strong>Spaced return</strong> — conductor suggests return windows; consistency beats volume.</li>
+      <li><strong>Separate dimensions</strong> — desk adab · lab drills · faculty tracks stay distinct; this page only mirrors what you mark on-device.</li>
+      <li><strong>Living teacher</strong> — when two reports need fiqh, print both and ask a scholar.</li>
+    </ul>
+  </section>
+
   <section class="cu-glass" aria-label="Automated desk mirror" id="cu-auto-desk-mirror" data-noise-lock="1">
     <h2>Automated desk mirror</h2>
     <p class="cu-disc">Reads on-device checklists from the ordered path. Refreshes from this browser only. Educational only — not a grade of īmān · not an ijāzah.</p>
@@ -253,97 +266,56 @@ footer.cu-merged-foot ~ footer{display:none!important}
 <script defer src="/campus/assets/js/cu-campus-edu-chrome-v1.js?v=20261231CAMPUS-FIX1"></script>
 <script src="/campus/assets/js/cu-campus-chrome-hk-d8.js?v=20261227CAMPUS-D8" defer></script>
 
-<script id="cu-progress-auto-desk-v2">
+
+<script id="cu-progress-auto-desk-v3">
 (function(){
   "use strict";
-  var MAX=5;
-  function countFlags(obj){
-    if(!obj||typeof obj!=="object") return 0;
-    var n=0; for(var k in obj){ if(obj[k]) n++; } return n;
-  }
-  function parseKey(key){
-    try{
-      var raw=localStorage.getItem(key);
-      if(!raw) return {n:0, meta:""};
-      var data=JSON.parse(raw);
-      if(data && data.flags) return {n:countFlags(data.flags), meta:data.week||""};
-      return {n:countFlags(data), meta:""};
-    }catch(e){ return {n:0, meta:""}; }
-  }
-  function paint(id, barId, info){
-    var el=document.getElementById(id); if(!el) return;
-    var label=info.n+"/"+MAX+(info.meta?" · "+info.meta:"");
-    if(info.n===0) label="not started";
-    el.textContent=label;
-    el.className=info.n>0?"auto-ok":"auto-miss";
-    var bar=document.getElementById(barId);
-    if(bar) bar.style.width=Math.min(100, Math.round((info.n/MAX)*100))+"%";
-  }
-  function suggest(rows){
-    var order=[
-      {key:"practice", href:"/campus/desk/practice/", name:"Practice · Foundations"},
-      {key:"consistency", href:"/campus/desk/consistency/", name:"Consistency · weekly desk"},
-      {key:"transmission", href:"/campus/desk/transmission/", name:"Transmission · adab"},
-      {key:"amanah", href:"/campus/desk/amanah/", name:"Amānah · trust checklist"}
-    ];
-    for(var i=0;i<order.length;i++){
-      var r=rows[order[i].key];
-      if(!r || r.n<MAX){
-        return {html:'Suggested next: <a href="'+order[i].href+'" style="color:#c9a227">'+order[i].name+'</a> · mark one sincere item · educational only', href:order[i].href};
+  function paintFromSpine(){
+    if(!window.CUProgressSpine) return;
+    try{ CUProgressSpine.migrateLegacy(); }catch(e){}
+    var ids=["practice","consistency","transmission","amanah"];
+    var map={practice:"auto-practice",consistency:"auto-consistency",transmission:"auto-transmission",amanah:"auto-amanah"};
+    var bar={practice:"bar-practice",consistency:"bar-consistency",transmission:"bar-transmission",amanah:"bar-amanah"};
+    ids.forEach(function(id){
+      var d=CUProgressSpine.readDesk(id);
+      var el=document.getElementById(map[id]);
+      var total=d.total||5, done=d.done||0;
+      if(el){
+        el.textContent = done? (done+"/"+total+(d.week?" · "+d.week:"")) : "not started";
+        el.className = done>0?"auto-ok":"auto-miss";
       }
-    }
-    return {html:"Path checklists complete on this device · still not a grade of īmān · review with a teacher", href:"/campus/desk/"};
-  }
-  function snapshot(rows){
-    return JSON.stringify({
-      v:"cu_progress_auto_v2",
-      at:new Date().toISOString(),
-      note:"Educational only — not a grade of īmān — not an ijāzah",
-      desks:rows
-    }, null, 2);
-  }
-  function boot(){
-    var rows={
-      practice: parseKey("cu_practice_day_v1").n ? parseKey("cu_practice_day_v1") : parseKey("cu_practice_check_v1"),
-      consistency: parseKey("cu_consistency_week_v1"),
-      transmission: parseKey("cu_transmission_adab_v1"),
-      amanah: parseKey("cu_amanah_check_v1")
-    };
-    paint("auto-practice","bar-practice", rows.practice);
-    paint("auto-consistency","bar-consistency", rows.consistency);
-    paint("auto-transmission","bar-transmission", rows.transmission);
-    paint("auto-amanah","bar-amanah", rows.amanah);
-    var sug=suggest(rows);
+      var b=document.getElementById(bar[id]);
+      if(b) b.style.width=Math.min(100, Math.round((done/total)*100))+"%";
+    });
+    var hint=CUProgressSpine.pathHint();
     var box=document.getElementById("auto-next-suggest");
-    if(box) box.innerHTML=sug.html;
+    if(box){
+      box.innerHTML='Suggested next: <a href="'+hint.href+'" style="color:#c9a227">'+(hint.label||hint.id)+'</a> · '+hint.done+'/'+hint.total+' · educational only';
+    }
     var link=document.getElementById("gr-suggest-link");
-    if(link && sug.href) link.setAttribute("href", sug.href);
+    if(link) link.setAttribute("href", hint.href);
     var st=document.getElementById("auto-desk-status");
-    if(st) st.textContent="cu_progress_auto_v2 · synced "+new Date().toLocaleTimeString()+" · educational only · not a grade of īmān";
-    return rows;
+    if(st) st.textContent="cu_progress_spine_v1 · synced · educational only · not a grade of īmān";
   }
   function wire(){
-    var last=boot();
+    paintFromSpine();
     var rb=document.getElementById("auto-refresh-btn");
-    if(rb) rb.addEventListener("click", function(){ last=boot(); });
+    if(rb) rb.addEventListener("click", paintFromSpine);
     var eb=document.getElementById("auto-export-btn");
     var ex=document.getElementById("auto-export-box");
     if(eb && ex){
       eb.addEventListener("click", function(){
-        last=boot();
+        paintFromSpine();
         ex.hidden=false;
-        ex.textContent=snapshot({
-          practice:last.practice,
-          consistency:last.consistency,
-          transmission:last.transmission,
-          amanah:last.amanah
-        });
+        ex.textContent=JSON.stringify(CUProgressSpine.snapshot(), null, 2);
       });
     }
+    try{ window.addEventListener("cu-progress-spine", paintFromSpine); }catch(e){}
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", wire); else wire();
 })();
 </script>
+
 
 
 <script id="cu-desk-noise-guard">
@@ -365,5 +337,6 @@ footer.cu-merged-foot ~ footer{display:none!important}
 })(document);
 </script>
 
+<script src="/campus/assets/js/cu-progress-spine-v1.js?v=20270102S1"></script>
 </body>
 </html>
