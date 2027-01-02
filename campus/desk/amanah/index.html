@@ -320,5 +320,37 @@ footer.cu-merged-foot ~ footer{display:none!important}
   if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot); else boot();
 })(document);
 </script>
+
+<script src="/campus/assets/js/cu-progress-spine-v1.js?v=20270102S1"></script>
+<script id="cu-desk-spine-reporter">
+(function(){
+  if(!window.CUProgressSpine) return;
+  var desk = document.body && (document.body.getAttribute("data-seq-stage") || document.body.getAttribute("data-campus-page") || "");
+  if(!desk) return;
+  // normalize
+  if(desk==="grading") return;
+  function collect(sel){
+    var flags={};
+    document.querySelectorAll(sel).forEach(function(cb){
+      var k=cb.getAttribute("data-amanah-check")||cb.getAttribute("data-cons-check")||cb.getAttribute("data-tx-check")||cb.getAttribute("data-practice-check")||cb.id||("i"+Math.random());
+      flags[k]=!!cb.checked;
+    });
+    return flags;
+  }
+  function push(){
+    var flags=collect("input[type=checkbox][data-amanah-check],input[type=checkbox][data-cons-check],input[type=checkbox][data-tx-check],input[type=checkbox][data-practice-check]");
+    if(!Object.keys(flags).length) return;
+    var meta={total:Object.keys(flags).length, label:desk};
+    if(desk==="consistency") meta.week = CUProgressSpine.weekId();
+    CUProgressSpine.report(desk, flags, meta);
+  }
+  document.addEventListener("change", function(e){
+    if(e.target && e.target.matches && e.target.matches("input[type=checkbox]")) push();
+  });
+  // initial
+  setTimeout(push, 500);
+})();
+</script>
+
 </body>
 </html>
