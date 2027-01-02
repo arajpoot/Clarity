@@ -2,12 +2,12 @@
 <html lang="en" data-theme="light" data-clarity-room="university" data-campus-hall="desk-practice"
   data-campus-hk="D8" data-campus-diet="D1" data-campus-page="practice"
   data-seq-stage="practice" data-invocation-key="Bismillāh"
-  data-gov-build="CAMPUS-PRACTICE-ENRICH-20270102">
+  data-gov-build="CAMPUS-PRACTICE-HARD-20270102">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Practice · Foundations · Clarity University</title>
-<meta name="clarity-build" content="CAMPUS-PRACTICE-ENRICH-20270102"/>
+<meta name="clarity-build" content="CAMPUS-PRACTICE-HARD-20270102"/>
 <meta name="clarity-gov" content="GOV-PAGE-UI-1"/>
 <meta name="description" content="Practice · Foundations — ṭahārah and ṣalāh with understanding. Educational only — not a fatwa."/>
 
@@ -22,10 +22,10 @@
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-topo-c4.css?v=20261227CAMPUS-D0D7"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-chrome-hk-d8.css?v=20261227CAMPUS-D8"/>
 <link rel="stylesheet" href="/campus/assets/css/cu-campus-uplift-v1.css?v=20261112U1"/>
-<link rel="stylesheet" href="/campus/assets/css/cu-curriculum-enrich-v1.css?v=20261114C1"/>
-<link rel="stylesheet" href="/campus/assets/curriculum/shared/phase-plaque.css?v=20261119U28S"/>
-<link rel="stylesheet" href="/campus/assets/css/cu-nuros-stage-v1.css?v=20261122U64"/>
-<link rel="stylesheet" href="/campus/assets/css/cu-campus-path-ai-v1.css?v=20261122U64"/>
+<!-- noise css removed -->
+<!-- noise css removed -->
+<!-- noise css removed -->
+<!-- noise css removed -->
 <link rel="stylesheet" href="/assets/nuros/nuros-type-icons-v1.css?v=20261104P2"/>
 
 <style id="cu-practice-hk-css">
@@ -79,6 +79,22 @@ document.querySelectorAll(".clarity-room-nav a").forEach(function(a){
 var uni=a.getAttribute("data-room-link")==="university"||((a.getAttribute("href")||"").indexOf("/campus")===0);
 a.classList.toggle("is-here",!!uni);if(uni)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});});}catch(e){}})();
 </script>
+
+<style id="cu-practice-noise-kill">
+footer:not(.cu-merged-foot),
+#cu-seq-footer,
+.cu-amal-bridge,
+#cu-amal-bridge,
+.cu-path-ai-plaque,
+#cu-path-ai-root,
+#cu-junior-station,
+.cu-stage-station-overlay,
+#cu-curriculum-host,
+#cu-curriculum-body,
+#cu-phase-plaque-root,
+.cu-curriculum-injected{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important;pointer-events:none!important}
+</style>
+
 </head>
 <body class="cu-page" data-campus-page="desk-practice" data-seq-stage="practice">
 
@@ -132,7 +148,7 @@ a.classList.toggle("is-here",!!uni);if(uni)a.setAttribute("aria-current","page")
   </div>
 
   <!-- Path intelligence plaque (static mirror of NUR path engine) -->
-  <section class="cu-glass" aria-label="Path intelligence" id="path-intelligence">
+  <section class="cu-glass" aria-label="Path intelligence" id="path-intelligence" data-static-path="1" data-noise-lock="1">
     <p class="cu-badge" style="display:inline-block">NUR path engine · staged</p>
     <h2 style="margin:.35rem 0">Path intelligence · this level only</h2>
     <p class="cu-disc">Modules are assigned by learning level — not stacked on every desk. Rule-based · this browser only.</p>
@@ -205,7 +221,7 @@ a.classList.toggle("is-here",!!uni);if(uni)a.setAttribute("aria-current","page")
   </section>
 
   <!-- Static curriculum (body enrichment — survives offline JS failure) -->
-  <section class="cu-glass" aria-label="Curriculum lessons" id="curriculum-static">
+  <section class="cu-glass" aria-label="Curriculum lessons" id="curriculum-static" data-static-curriculum="1" data-noise-lock="1">
     <h2>Curriculum lessons</h2>
     <p class="cu-disc">Loaded as static study cards · educational only — not a fatwa. Stage packs may still enrich this host.</p>
     <p style="text-align:center;color:#c9a227;font-weight:700;margin:.4rem 0">New Muslim · Practice</p>
@@ -312,11 +328,7 @@ a.classList.toggle("is-here",!!uni);if(uni)a.setAttribute("aria-current","page")
   </section>
 
   <!-- Hosts for on-device curriculum injectors (keep for stage packs) -->
-  <div id="cu-phase-plaque-root" aria-live="polite"></div>
-  <div id="cu-curriculum-host" data-stage="practice"></div>
-  <div id="cu-curriculum-body"></div>
-
-  <section class="cu-glass" aria-label="Teacher guidance">
+<section class="cu-glass" aria-label="Teacher guidance">
     <h2>Teacher guidance · educational persona</h2>
     <p>Not a living scholar or fatwa service. Markers are a <strong>study mirror</strong>, not a grade of īmān.</p>
     <p><strong>Limit:</strong> This page does not issue a verdict on disputed rulings. Ask a trusted teacher.</p>
@@ -351,18 +363,18 @@ a.classList.toggle("is-here",!!uni);if(uni)a.setAttribute("aria-current","page")
 
 <!-- Stage + curriculum engines (kept) -->
 <script src="/campus/assets/js/cu-seq-progress-v1.js?v=20261024R9" defer></script>
-<script src="/campus/assets/js/cu-curriculum-enrich-v1.js?v=20261114C1" defer></script>
-<script src="/campus/assets/curriculum/practice/loader.js?v=20261120U37" defer></script>
-<script src="/campus/assets/js/cu-junior-station-v1.js?v=20261120U33" defer></script>
-<script src="/campus/assets/js/cu-stage-station-v1.js?v=20261120U37" defer></script>
-<script src="/campus/assets/js/cu-nuros-stage-v1.js?v=20261122U64" defer></script>
-<script src="/campus/assets/js/cu-campus-path-ai-v1.js?v=20261122U64" defer></script>
-<script src="/campus/assets/js/cu-campus-s1-practice-v1.js?v=20261226P3" defer></script>
-<script src="/campus/assets/js/cu-campus-amal-bridge-v1.js?v=20261226P" defer></script>
+<!-- noise script removed -->
+<!-- noise script removed -->
+<!-- noise script removed -->
+<!-- noise script removed -->
+<!-- noise script removed -->
+<!-- noise script removed -->
+<!-- noise script removed -->
+<!-- noise script removed -->
 <!-- Campus chrome (no footer fighters) -->
 <script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261104C10" defer></script>
-<script src="/campus/assets/js/cu-campus-foundation-v1.js?v=20261120U36" defer></script>
-<script src="/campus/assets/js/cu-campus-chrome-v2.js?v=20261120U45" defer></script>
+<!-- noise script removed -->
+<!-- noise script removed -->
 <script src="/campus/assets/js/cu-campus-shell-diet-d1.js?v=20261227CAMPUS-D0D7" defer></script>
 <script src="/campus/assets/js/cu-campus-chrome-hk-d8.js?v=20261227CAMPUS-D8" defer></script>
 
@@ -399,19 +411,65 @@ a.classList.toggle("is-here",!!uni);if(uni)a.setAttribute("aria-current","page")
 })();
 </script>
 
-<script id="cu-practice-footer-guard">
-(function(d){function go(){
-d.querySelectorAll("footer,#cu-seq-footer").forEach(function(el){
-if(el.classList&&el.classList.contains("cu-merged-foot"))return;
-if(el.closest&&el.closest("main"))return;
-try{el.remove();}catch(e){el.style.display="none";}});
-var navs=d.querySelectorAll(".clarity-room-nav");
-for(var i=1;i<navs.length;i++){try{navs[i].remove();}catch(e){navs[i].style.display="none";}}
-}
-if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",go);else go();
-setTimeout(go,400);setTimeout(go,1500);
-try{new MutationObserver(go).observe(d.body,{childList:true,subtree:true});}catch(e){}})(document);
-</script>
+
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script id="cu-practice-noise-guard">
+(function(d){
+  "use strict";
+  var KILL_SEL = [
+    "footer:not(.cu-merged-foot)",
+    "#cu-seq-footer",
+    "footer.cu-niyyah-footer",
+    ".cu-amal-bridge",
+    "#cu-amal-bridge",
+    "[data-amal-bridge]",
+    ".cu-path-ai-plaque",
+    "#cu-path-ai-root",
+    ".cu-nuros-stage-clone",
+    "#cu-junior-station",
+    ".cu-stage-station-overlay",
+    "#cu-curriculum-host",
+    "#cu-curriculum-body",
+    "#cu-phase-plaque-root",
+    ".cu-curriculum-injected",
+    "[data-injected-curriculum]"
+  ].join(",");
+
+  function strip(){
+    try {
+      d.querySelectorAll(KILL_SEL).forEach(function(el){
+        if (el.classList && el.classList.contains("cu-merged-foot")) return;
+        if (el.id === "curriculum-static" || el.getAttribute("data-noise-lock") === "1") return;
+        if (el.closest && el.closest("[data-noise-lock='1']")) return;
+        try { el.remove(); } catch (e) { try { el.style.display = "none"; } catch (e2) {} }
+      });
+      /* single room nav */
+      var navs = d.querySelectorAll("nav.clarity-room-nav");
+      for (var i = 1; i < navs.length; i++) {
+        try { navs[i].remove(); } catch (e) { navs[i].style.display = "none"; }
+      }
+      /* single path rail if clones appear */
+      var rails = d.querySelectorAll(".cu-path-rail");
+      for (var j = 1; j < rails.length; j++) {
+        try { rails[j].remove(); } catch (e) { rails[j].style.display = "none"; }
+      }
+    } catch (e) {}
+  }
+
+  function boot(){
+    strip();
+    setTimeout(strip, 200);
+    setTimeout(strip, 800);
+    setTimeout(strip, 2000);
+    try {
+      new MutationObserver(function(){ strip(); }).observe(d.documentElement, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})(document);
+</script>
+
 </body>
 </html>
