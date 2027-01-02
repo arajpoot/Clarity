@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html data-gov-build="CAMPUS-PROGRESS-ENRICH-20270102" lang="en" data-theme="light" data-clarity-room="university" data-invocation-key="Bismillāh">
+<html data-gov-build="CAMPUS-PROGRESS-HARD-20270102" lang="en" data-theme="light" data-clarity-room="university" data-invocation-key="Bismillāh">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="CAMPUS-PROGRESS-ENRICH-20270102"/>
+<meta name="viewport" content="CAMPUS-PROGRESS-HARD-20270102"/>
 <title>Progress · study mirror · Clarity University</title>
 <meta name="clarity-build" content="U29R3"/>
 <meta name="description" content="On-device study mirror. Not a grade of īmān."/>
@@ -87,9 +87,18 @@ footer.cu-merged-foot ~ footer{display:none!important}
 .cu-merged-foot{margin:1.25rem 0 0;padding:1rem;border-top:1px solid rgba(212,180,90,.28);text-align:center}
 </style>
 
+
+<style id="cu-progress-hard-css">
+#cu-auto-desk-mirror .auto-row{align-items:center}
+.auto-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:.25rem}
+.auto-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1e7d5e,#c9a227);border-radius:99px;transition:width .35s ease}
+.auto-actions{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+#auto-next-suggest{margin-top:.5rem;padding:.65rem;border-radius:10px;border:1px dashed rgba(212,180,90,.35);font-size:.86rem}
+#auto-export-box{display:none;margin-top:.5rem;padding:.55rem;border-radius:10px;background:rgba(0,0,0,.25);font-size:.72rem;white-space:pre-wrap;word-break:break-all;max-height:9rem;overflow:auto}
+</style>
+
 </head>
 <body data-campus-page="grading" data-seq-stage="progress">
-
 <nav class="clarity-room-nav" data-room="university" aria-label="Clarity rooms">
   <a href="/companion/" data-room-link="companion"><span class="crn-label">Companion</span></a>
   <a href="/daily/" data-room-link="yawm"><span class="crn-label">Yawm</span></a>
@@ -122,7 +131,6 @@ footer.cu-merged-foot ~ footer{display:none!important}
   <a class="is-here" href="/campus/grading/" aria-current="page">Progress</a>
 </nav>
 
-
 <main class="cu-wrap uni-clean" id="progress-main">
   <p style="text-align:center;margin:0"><span class="cu-badge" style="display:inline-block;font-size:.68rem;font-weight:800;padding:.18rem .55rem;border-radius:999px;background:#1e7d5e;color:#fff">Study mirror</span></p>
   <h1 style="font-family:Cormorant Garamond,Georgia,serif;color:#e8d5a3;text-align:center">Progress</h1>
@@ -141,20 +149,28 @@ footer.cu-merged-foot ~ footer{display:none!important}
 
   <section class="cu-glass" aria-label="Automated desk mirror" id="cu-auto-desk-mirror" data-noise-lock="1">
     <h2>Automated desk mirror</h2>
-    <p class="cu-disc">Reads on-device checklists from Practice · Consistency · Transmission · Amānah desks. Educational only — not a grade of īmān.</p>
-    <div id="auto-desk-rows">
-      <div class="auto-row"><span>Practice foundations</span><span id="auto-practice" class="auto-miss">—</span></div>
-      <div class="auto-row"><span>Consistency week</span><span id="auto-consistency" class="auto-miss">—</span></div>
-      <div class="auto-row"><span>Transmission adab</span><span id="auto-transmission" class="auto-miss">—</span></div>
-      <div class="auto-row"><span>Amānah trust</span><span id="auto-amanah" class="auto-miss">—</span></div>
-    </div>
-    <p class="cu-disc" id="auto-desk-status">cu_progress_auto_v1 · waiting · educational only</p>
-    <p>
-      <a class="cu-btn" href="/campus/desk/practice/">Practice</a>
+    <p class="cu-disc">Reads on-device checklists from the ordered path. Refreshes from this browser only. Educational only — not a grade of īmān · not an ijāzah.</p>
+
+    <div class="auto-row"><span>Practice foundations</span><span id="auto-practice" class="auto-miss">—</span></div>
+    <div class="auto-bar" aria-hidden="true"><i id="bar-practice"></i></div>
+    <div class="auto-row"><span>Consistency week</span><span id="auto-consistency" class="auto-miss">—</span></div>
+    <div class="auto-bar" aria-hidden="true"><i id="bar-consistency"></i></div>
+    <div class="auto-row"><span>Transmission adab</span><span id="auto-transmission" class="auto-miss">—</span></div>
+    <div class="auto-bar" aria-hidden="true"><i id="bar-transmission"></i></div>
+    <div class="auto-row"><span>Amānah trust</span><span id="auto-amanah" class="auto-miss">—</span></div>
+    <div class="auto-bar" aria-hidden="true"><i id="bar-amanah"></i></div>
+
+    <div id="auto-next-suggest" class="cu-disc">Suggested next: open a desk and mark one sincere item.</div>
+    <p class="cu-disc" id="auto-desk-status">cu_progress_auto_v2 · idle · educational only</p>
+    <div class="auto-actions">
+      <button type="button" class="cu-btn" id="auto-refresh-btn">Refresh mirror</button>
+      <button type="button" class="cu-btn ghost" id="auto-export-btn">Export snapshot</button>
+      <a class="cu-btn ghost" href="/campus/desk/practice/">Practice</a>
       <a class="cu-btn ghost" href="/campus/desk/consistency/">Consistency</a>
       <a class="cu-btn ghost" href="/campus/desk/transmission/">Transmission</a>
       <a class="cu-btn ghost" href="/campus/desk/amanah/">Amānah</a>
-    </p>
+    </div>
+    <div id="auto-export-box" hidden></div>
   </section>
 
   <section class="cu-glass" aria-label="Progress kernel">
@@ -179,10 +195,11 @@ footer.cu-merged-foot ~ footer{display:none!important}
     <h2>Tutorial</h2>
     <ol>
       <li>Review conductor next steps</li>
-      <li>Export learner pack if you want a backup</li>
+      <li>Mark desk checklist items as you practice</li>
+      <li>Export learner pack if you want a private backup</li>
       <li>Faculty signatures stay on-device</li>
     </ol>
-    <p class="cu-disc">Campus kernel maps modules on this browser · LRS statements on-device · educational only · not a fatwa</p>
+    <p class="cu-disc">Campus kernel maps modules on this browser · educational only · not a fatwa</p>
   </section>
 
   <section id="cu-diploma-office-host" class="cu-diploma-office-host cu-glass" data-clarity-owned="r3-diplomas" aria-label="Study mirror records">
@@ -233,46 +250,98 @@ footer.cu-merged-foot ~ footer{display:none!important}
 <script defer src="/campus/assets/js/cu-campus-space-v1.js?v=20261226B"></script>
 <script defer src="/campus/assets/js/cu-campus-conductor-v1.js?v=20261226E2C3"></script>
 <script defer src="/campus/assets/js/cu-campus-micro-v1.js?v=20261226B2"></script>
-<script defer src="/campus/assets/js/cu-campus-amal-bridge-v1.js?v=20261226P"></script>
-<script defer src="/campus/assets/js/cu-campus-page-ui-v1.js?v=20261226P1"></script>
-<script defer src="/campus/assets/js/cu-campus-tutorial-disclaimer-v1.js?v=20261226P2"></script>
 <script defer src="/campus/assets/js/cu-campus-edu-chrome-v1.js?v=20261231CAMPUS-FIX1"></script>
 <script src="/campus/assets/js/cu-campus-chrome-hk-d8.js?v=20261227CAMPUS-D8" defer></script>
 
-<script id="cu-progress-auto-desk">
+<script id="cu-progress-auto-desk-v2">
 (function(){
+  "use strict";
+  var MAX=5;
   function countFlags(obj){
-    if(!obj || typeof obj!=="object") return 0;
+    if(!obj||typeof obj!=="object") return 0;
     var n=0; for(var k in obj){ if(obj[k]) n++; } return n;
   }
-  function read(key, path){
+  function parseKey(key){
     try{
       var raw=localStorage.getItem(key);
-      if(!raw) return {n:0,label:"not started"};
+      if(!raw) return {n:0, meta:""};
       var data=JSON.parse(raw);
-      if(path==="week"){ var flags=data.flags||{}; var n=countFlags(flags); return {n:n,label:n+"/5 · "+(data.week||"week")}; }
-      var n=countFlags(data); return {n:n,label:n+"/5"};
-    }catch(e){ return {n:0,label:"—"}; }
+      if(data && data.flags) return {n:countFlags(data.flags), meta:data.week||""};
+      return {n:countFlags(data), meta:""};
+    }catch(e){ return {n:0, meta:""}; }
   }
-  function paint(id, info){
+  function paint(id, barId, info){
     var el=document.getElementById(id); if(!el) return;
-    el.textContent=info.label;
+    var label=info.n+"/"+MAX+(info.meta?" · "+info.meta:"");
+    if(info.n===0) label="not started";
+    el.textContent=label;
     el.className=info.n>0?"auto-ok":"auto-miss";
+    var bar=document.getElementById(barId);
+    if(bar) bar.style.width=Math.min(100, Math.round((info.n/MAX)*100))+"%";
+  }
+  function suggest(rows){
+    var order=[
+      {key:"practice", href:"/campus/desk/practice/", name:"Practice · Foundations"},
+      {key:"consistency", href:"/campus/desk/consistency/", name:"Consistency · weekly desk"},
+      {key:"transmission", href:"/campus/desk/transmission/", name:"Transmission · adab"},
+      {key:"amanah", href:"/campus/desk/amanah/", name:"Amānah · trust checklist"}
+    ];
+    for(var i=0;i<order.length;i++){
+      var r=rows[order[i].key];
+      if(!r || r.n<MAX){
+        return {html:'Suggested next: <a href="'+order[i].href+'" style="color:#c9a227">'+order[i].name+'</a> · mark one sincere item · educational only', href:order[i].href};
+      }
+    }
+    return {html:"Path checklists complete on this device · still not a grade of īmān · review with a teacher", href:"/campus/desk/"};
+  }
+  function snapshot(rows){
+    return JSON.stringify({
+      v:"cu_progress_auto_v2",
+      at:new Date().toISOString(),
+      note:"Educational only — not a grade of īmān — not an ijāzah",
+      desks:rows
+    }, null, 2);
   }
   function boot(){
-    paint("auto-practice", read("cu_practice_day_v1") || read("cu_practice_check_v1"));
-    // practice may use different key - try common
-    try{
-      var p=JSON.parse(localStorage.getItem("cu_practice_day_v1")||"null");
-      if(!p){ /* soft */ }
-    }catch(e){}
-    paint("auto-consistency", read("cu_consistency_week_v1","week"));
-    paint("auto-transmission", read("cu_transmission_adab_v1"));
-    paint("auto-amanah", read("cu_amanah_check_v1"));
+    var rows={
+      practice: parseKey("cu_practice_day_v1").n ? parseKey("cu_practice_day_v1") : parseKey("cu_practice_check_v1"),
+      consistency: parseKey("cu_consistency_week_v1"),
+      transmission: parseKey("cu_transmission_adab_v1"),
+      amanah: parseKey("cu_amanah_check_v1")
+    };
+    paint("auto-practice","bar-practice", rows.practice);
+    paint("auto-consistency","bar-consistency", rows.consistency);
+    paint("auto-transmission","bar-transmission", rows.transmission);
+    paint("auto-amanah","bar-amanah", rows.amanah);
+    var sug=suggest(rows);
+    var box=document.getElementById("auto-next-suggest");
+    if(box) box.innerHTML=sug.html;
+    var link=document.getElementById("gr-suggest-link");
+    if(link && sug.href) link.setAttribute("href", sug.href);
     var st=document.getElementById("auto-desk-status");
-    if(st) st.textContent="cu_progress_auto_v1 · synced · educational only · not a grade of īmān";
+    if(st) st.textContent="cu_progress_auto_v2 · synced "+new Date().toLocaleTimeString()+" · educational only · not a grade of īmān";
+    return rows;
   }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  function wire(){
+    var last=boot();
+    var rb=document.getElementById("auto-refresh-btn");
+    if(rb) rb.addEventListener("click", function(){ last=boot(); });
+    var eb=document.getElementById("auto-export-btn");
+    var ex=document.getElementById("auto-export-box");
+    if(eb && ex){
+      eb.addEventListener("click", function(){
+        last=boot();
+        ex.hidden=false;
+        ex.textContent=snapshot({
+          practice:last.practice,
+          consistency:last.consistency,
+          transmission:last.transmission,
+          amanah:last.amanah
+        });
+      });
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", wire); else wire();
 })();
 </script>
 
@@ -283,7 +352,7 @@ footer.cu-merged-foot ~ footer{display:none!important}
     try{
       var foots=d.querySelectorAll("footer.cu-merged-foot,.cu-merged-foot");
       for(var i=1;i<foots.length;i++){ try{foots[i].remove();}catch(e){foots[i].style.display="none";} }
-      d.querySelectorAll("footer:not(.cu-merged-foot),#cu-seq-footer,footer.cu-foot,.cu-amal-bridge,.cu-niyyah-footer").forEach(function(el){
+      d.querySelectorAll("footer:not(.cu-merged-foot),#cu-seq-footer,footer.cu-foot,.cu-amal-bridge,#cu-amal-bridge,.cu-niyyah-footer").forEach(function(el){
         if(el.getAttribute&&el.getAttribute("data-noise-lock")==="1") return;
         try{el.remove();}catch(e){try{el.style.display="none";}catch(e2){}}
       });
@@ -291,7 +360,7 @@ footer.cu-merged-foot ~ footer{display:none!important}
       for(var n=1;n<navs.length;n++){ try{navs[n].remove();}catch(e){} }
     }catch(e){}
   }
-  function boot(){ strip(); setTimeout(strip,400); setTimeout(strip,1500); try{new MutationObserver(strip).observe(d.documentElement,{childList:true,subtree:true});}catch(e){} }
+  function boot(){ strip(); setTimeout(strip,300); setTimeout(strip,1200); setTimeout(strip,3000); try{new MutationObserver(strip).observe(d.documentElement,{childList:true,subtree:true});}catch(e){} }
   if(d.readyState==="loading") d.addEventListener("DOMContentLoaded", boot); else boot();
 })(document);
 </script>
