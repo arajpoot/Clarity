@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-clarity-room="university" data-campus-hall="desk-seeker"
   data-campus-hk="D8" data-campus-diet="D1" data-campus-page="seeker" data-seq-stage="seeker"
-  data-invocation-key="Bismillāh" data-gov-build="CAMPUS-SEEKER-HK-20261231">
+  data-invocation-key="Bismillāh" data-gov-build="CAMPUS-DESK-SUITE-20270102">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Seeker · Essentials · Clarity University</title>
-<meta name="clarity-build" content="CAMPUS-SEEKER-HK-20261231"/>
+<meta name="clarity-build" content="CAMPUS-DESK-SUITE-20270102"/>
 <meta name="clarity-gov" content="GOV-PAGE-UI-1"/>
 <meta name="description" content="Seeker desk — tawḥīd and map of īmān. Educational only — not a fatwa, not a grade of īmān."/>
 
@@ -113,6 +113,12 @@ footer.cu-foot,footer.cu-niyyah-footer,#cu-seq-footer,body>footer:not(.cu-merged
   }catch(e){}
 })();
 </script>
+
+<style id="cu-desk-noise-kill">
+footer:not(.cu-merged-foot),#cu-seq-footer,.cu-amal-bridge,#cu-amal-bridge,#cu-curriculum-host,#cu-curriculum-body,#cu-phase-plaque-root,.cu-path-ai-plaque,#cu-junior-station{display:none!important;height:0!important;overflow:hidden!important;pointer-events:none!important}
+footer.cu-merged-foot ~ footer.cu-merged-foot{display:none!important}
+</style>
+
 </head>
 <body class="cu-page" data-campus-page="seeker" data-seq-stage="seeker">
 
@@ -265,22 +271,22 @@ footer.cu-foot,footer.cu-niyyah-footer,#cu-seq-footer,body>footer:not(.cu-merged
   </section>
 </main>
 
-<footer class="cu-merged-foot" role="contentinfo">
+<footer class="cu-merged-foot" role="contentinfo" data-noise-lock="1">
   <p class="ayah" lang="ar" dir="rtl">وَقُل رَّبِّ زِدْنِي عِلْمًا</p>
   <p class="ayah-ref">Qurʾān 20:114 · <a href="https://quran.com/20/114" rel="noopener noreferrer" target="_blank">quran.com/20/114</a></p>
-  <p>Seeker desk is Stage 1 of an ordered path on this device — not a campus certificate, not a fatwa desk, not a grade of īmān. Teachers of flesh and blood remain the guide.</p>
-  <p>Primary texts:
-    <a href="https://quran.com" rel="noopener noreferrer" target="_blank">quran.com</a> ·
-    <a href="https://sunnah.com" rel="noopener noreferrer" target="_blank">sunnah.com</a> ·
-    <a href="/campus/charter/">Campus charter</a>
-  </p>
-  <p style="font-size:.72rem;opacity:.85;margin-top:.55rem">Educational only — not a fatwa · not a court · not a grade of īmān · not an ijāzah · prefer a living teacher for application. Progress stays on this device unless you export it.</p>
+  <p>Seeker · Essentials — ordered entry desk. Stability before volume. Educational only — not a fatwa.</p>
+  <p>Primary texts: <a href="https://quran.com">quran.com</a> · <a href="https://sunnah.com">sunnah.com</a> · <a href="/campus/charter/">Campus charter</a></p>
+  <p>Educational only — not a fatwa · not a court · not a grade of īmān · not an ijāzah · prefer a living teacher. Progress stays on this device unless you export it.</p>
 </footer>
+
+
+
+
 
 <script src="/assets/room-nav/clarity-room-nav-v1.js?v=20261104C10" defer></script>
 <script src="/campus/assets/js/cu-seq-progress-v1.js?v=20261024R9" defer></script>
-<script src="/campus/assets/js/cu-campus-foundation-v1.js?v=20261120U36" defer></script>
-<script src="/campus/assets/js/cu-campus-chrome-v2.js?v=20261120U45" defer></script>
+<!-- noise removed -->
+<!-- noise removed -->
 <script src="/campus/assets/js/cu-campus-shell-diet-d1.js?v=20261227CAMPUS-D0D7" defer></script>
 <script src="/campus/assets/js/cu-campus-chrome-hk-d8.js?v=20261227CAMPUS-D8" defer></script>
 <script id="cu-seeker-footer-guard">
@@ -299,5 +305,31 @@ footer.cu-foot,footer.cu-niyyah-footer,#cu-seq-footer,body>footer:not(.cu-merged
   try{ new MutationObserver(go).observe(d.body,{childList:true,subtree:true}); }catch(e){}
 })(document);
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"157c910764cd44f79370f8b885647367","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script id="cu-desk-noise-guard">
+(function(d){
+  "use strict";
+  function strip(){
+    try{
+      /* keep only first .cu-merged-foot */
+      var foots = d.querySelectorAll("footer.cu-merged-foot, .cu-merged-foot");
+      for (var i = 1; i < foots.length; i++) {
+        try { foots[i].remove(); } catch(e) { foots[i].style.display="none"; }
+      }
+      d.querySelectorAll("footer:not(.cu-merged-foot), #cu-seq-footer, footer.cu-niyyah-footer, .cu-amal-bridge, #cu-amal-bridge, #cu-curriculum-host, #cu-curriculum-body, #cu-phase-plaque-root, .cu-path-ai-plaque, #cu-junior-station").forEach(function(el){
+        if (el.classList && el.classList.contains("cu-merged-foot")) return;
+        if (el.getAttribute && el.getAttribute("data-noise-lock")==="1") return;
+        try { el.remove(); } catch(e) { try{el.style.display="none";}catch(e2){} }
+      });
+      var navs=d.querySelectorAll("nav.clarity-room-nav");
+      for (var n=1;n<navs.length;n++){ try{navs[n].remove();}catch(e){navs[n].style.display="none";} }
+    }catch(e){}
+  }
+  function boot(){ strip(); setTimeout(strip,300); setTimeout(strip,1200); try{ new MutationObserver(strip).observe(d.documentElement,{childList:true,subtree:true}); }catch(e){} }
+  if(d.readyState==="loading") d.addEventListener("DOMContentLoaded",boot); else boot();
+})(document);
+</script>
+
 </body>
 </html>
